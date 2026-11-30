@@ -569,7 +569,7 @@ import { Icon } from "@adtrue/icons";
 <Icon name="search" label="Search" />
 ```
 
-Available names: `dashboard`, `smart_toy`, `perm_media`, `queue_music`, `calendar_month`, `inbox`, `monitor`, `hub`, `devices`, `lan`, `bar_chart`, `settings`, `person`, `group`, `apartment`, `apps`, `mail`, `history`, `logout`, `search`, `add`, `edit`, `delete`, `download`, `upload`, `filter_list`, `more_vert`, `chevron_left`, `chevron_right`, `keyboard_arrow_down`, `close`, `check`, `info`, `warning`, `error`, `check_circle`, `menu`, `dark_mode`, `light_mode`, `language`, `visibility`, `visibility_off`.
+Available names: `dashboard`, `smart_toy`, `perm_media`, `queue_music`, `calendar_month`, `inbox`, `monitor`, `hub`, `devices`, `lan`, `bar_chart`, `settings`, `person`, `group`, `apartment`, `apps`, `mail`, `history`, `logout`, `search`, `add`, `edit`, `delete`, `download`, `upload`, `filter_list`, `more_vert`, `chevron_left`, `chevron_right`, `keyboard_arrow_down`, `close`, `check`, `info`, `warning`, `error`, `check_circle`, `menu`, `dark_mode`, `light_mode`, `language`, `visibility`, `visibility_off`, `chat`, `send`, `stop`, `attach_file`, `content_copy`, `thumb_up`, `thumb_down`, `build`, `description`, `table_chart`, `picture_as_pdf`, `draft`, `image`, `arrow_downward`, `schedule`, `more_horiz`.
 
 ## Primitive scales (do not use directly)
 
@@ -1428,6 +1428,12 @@ A 2–4 column grid that becomes one column on phones.
   <div class="at-grid__cell">TP.HCM · 20 màn hình</div>
   <div class="at-grid__cell" data-at-longtext>Đà Nẵng · 5 màn hình</div>
 </div>
+<div class="at-grid at-grid--dense">
+  <div class="at-grid__cell">LED 01</div>
+  <div class="at-grid__cell">LED 02</div>
+  <div class="at-grid__cell">Kiosk 03</div>
+  <div class="at-grid__cell">LCD 04</div>
+</div>
 ```
 
 ## React
@@ -1456,11 +1462,19 @@ import { Grid, GridCell } from "@adtrue/react";
 
 export default function Example() {
   return (
+    <>
     <Grid cols={2}>
       <GridCell>Hà Nội · 18 màn hình</GridCell>
       <GridCell>TP.HCM · 20 màn hình</GridCell>
       <GridCell data-at-longtext="">Đà Nẵng · 5 màn hình</GridCell>
     </Grid>
+    <Grid dense>
+      <GridCell>LED 01</GridCell>
+      <GridCell>LED 02</GridCell>
+      <GridCell>Kiosk 03</GridCell>
+      <GridCell>LCD 04</GridCell>
+    </Grid>
+    </>
   );
 }
 ```
@@ -1470,12 +1484,13 @@ export default function Example() {
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `cols` | `2 \| 3 \| 4` | no | Columns from 1024px (2 from 768px, 1 on phones). |
+| `dense` | `boolean` | no | Small tiles (thumbnails): 2 columns on phones, 3 from 768px, 4 from 1024px. Overrides cols. |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-grid--cols-2`, `at-grid--cols-3`, `at-grid--cols-4`
+- Modifiers: `at-grid--cols-2`, `at-grid--cols-3`, `at-grid--cols-4`, `at-grid--dense`
 - Elements: `at-grid__cell`
 
 ## States
@@ -1776,7 +1791,7 @@ export default function Example() {
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `label` | `string` | yes | Accessible name (aria-label), required. |
-| `icon` | `"warning" \| "info" \| "dashboard" \| "smart_toy" \| "perm_media" \| "queue_music" \| "calendar_month" \| "inbox" \| "monitor" \| "hub" \| "devices" \| "lan" \| "bar_chart" \| "settings" \| "person" \| "group" \| "apartment" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "add" \| "edit" \| "delete" \| "download" \| "upload" \| "filter_list" \| "more_vert" \| "chevron_left" \| "chevron_right" \| "keyboard_arrow_down" \| "close" \| "check" \| "error" \| "check_circle" \| "menu" \| "dark_mode" \| "light_mode" \| "language" \| "visibility" \| "visibility_off"` | yes |  |
+| `icon` | `"warning" \| "info" \| "dashboard" \| "smart_toy" \| "perm_media" \| "queue_music" \| "calendar_month" \| "inbox" \| "monitor" \| "hub" \| "devices" \| "lan" \| "bar_chart" \| "settings" \| "person" \| "group" \| "apartment" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "add" \| "edit" \| "delete" \| "download" \| "upload" \| "filter_list" \| "more_vert" \| "chevron_left" \| "chevron_right" \| "keyboard_arrow_down" \| "close" \| "check" \| "error" \| "check_circle" \| "menu" \| "dark_mode" \| "light_mode" \| "language" \| "visibility" \| "visibility_off" \| "chat" \| "send" \| "stop" \| "attach_file" \| "content_copy" \| "thumb_up" \| "thumb_down" \| "build" \| "description" \| "table_chart" \| "picture_as_pdf" \| "draft" \| "image" \| "arrow_downward" \| "schedule" \| "more_horiz"` | yes |  |
 | `variant` | `"secondary"` | no |  |
 | `size` | `"sm" \| "md" \| "lg"` | no |  |
 
@@ -4909,7 +4924,7 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `title` | `ReactNode` | yes |  |
+| `title` | `ReactNode` | no | Header title. Omit (with closeLabel) for a headerless panel that labels itself (e.g. a Chat); then pass aria-labelledby. |
 | `titleId` | `string` | no | Id of the title (default `<id>-t`). |
 | `closeLabel` | `string` | no | Accessible name of the header close button; omit to hide it. |
 | `footer` | `ReactNode` | no |  |
@@ -6667,6 +6682,7 @@ export default function Example() {
 | `titleId` | `string` | yes | Id of the title (aria-labelledby). |
 | `meta` | `ReactNode` | no |  |
 | `summary` | `string` | no | Text summary of what the chart shows (aria-label of the canvas). |
+| `ratio` | `string` | no | Canvas aspect ratio, e.g. "3 / 1" (sets --at-chart-ratio; default 16 / 9). |
 | `legend` | `{ label: ReactNode; series: 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8; }[]` | no |  |
 | `legendLabel` | `string` | no |  |
 | `empty` | `ReactNode` | no | Shown instead of the canvas when there is no data. |
@@ -6698,3 +6714,1469 @@ Fully static; a chart library (M4) draws into __canvas and reads --series-color 
 - Wrong: `fill="#5b3cc4"`
   Right: `class="at-chart-series-1" (fill: var(--series-color))`
   Why: Series colors must follow light/dark tokens.
+
+# Auth layout
+
+Class root: `at-auth` · group: layout
+
+## Purpose
+
+Sign-in page: navy brand panel on the left, the form centred on the right; on phones the brand panel becomes a top strip.
+
+## Use when
+
+- Sign in, forgotten password, password reset, choosing a company after sign-in
+
+## Do not use when
+
+- Pages inside the app (use app shell)
+
+## HTML
+
+```html
+<div class="at-auth">
+  <div class="at-auth__brand">
+    <img class="at-auth__brand-logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE">
+    <p class="at-auth__pitch">Quản lý màn hình quảng cáo, lịch phát và báo cáo ở một nơi.</p>
+  </div>
+  <div class="at-auth__main">
+    <div class="at-auth__card">
+      <h1 class="at-auth__title">Đăng nhập</h1>
+      <form class="at-auth__form" method="post" action="#">
+        <div class="at-field"><label class="at-field__label" for="au-1-u">Email</label><div class="at-field__control"><input class="at-input" id="au-1-u" type="email" name="email" autocomplete="username" required></div></div>
+        <div class="at-field"><label class="at-field__label" for="au-1-p">Mật khẩu</label><div class="at-field__control"><input class="at-input" id="au-1-p" type="password" name="password" autocomplete="current-password" required></div></div>
+        <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="remember"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Ghi nhớ đăng nhập</span></label>
+        <button class="at-btn at-btn--primary at-btn--block" type="submit">Đăng nhập</button>
+      </form>
+      <p class="at-auth__foot"><a href="#">Quên mật khẩu?</a></p>
+    </div>
+  </div>
+</div>
+```
+
+### States
+
+```html
+<div class="at-auth">
+  <div class="at-auth__brand">
+    <img class="at-auth__brand-logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE">
+    <p class="at-auth__pitch">Quản lý màn hình quảng cáo, lịch phát và báo cáo ở một nơi.</p>
+  </div>
+  <div class="at-auth__main">
+    <div class="at-auth__card">
+      <h1 class="at-auth__title">Đăng nhập</h1>
+      <div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-error"/></svg><div class="at-alert__body"><p class="at-alert__title">Sai email hoặc mật khẩu</p><p class="at-alert__text">Kiểm tra lại rồi thử lần nữa.</p></div></div>
+      <form class="at-auth__form" method="post" action="#">
+        <div class="at-field"><label class="at-field__label" for="au-2-u">Email</label><div class="at-field__control"><input class="at-input" id="au-2-u" type="email" name="email" autocomplete="username" required></div></div>
+        <div class="at-field"><label class="at-field__label" for="au-2-p">Mật khẩu</label><div class="at-field__control"><input class="at-input" id="au-2-p" type="password" name="password" autocomplete="current-password" required></div></div>
+        <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="remember"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Ghi nhớ đăng nhập</span></label>
+        <button class="at-btn at-btn--primary at-btn--block" type="submit">Đăng nhập</button>
+      </form>
+      <p class="at-auth__foot"><a href="#">Quên mật khẩu?</a></p>
+    </div>
+  </div>
+</div>
+```
+
+## React
+
+Import from `@adtrue/react`: `AuthLayout`, `AuthBrand`, `AuthBrandLogo`, `AuthPitch`, `AuthMain`, `AuthCard`, `AuthTitle`, `AuthForm`, `AuthFoot`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { ADTRUE_UI_BASE } from "@adtrue/icons";
+import { AuthBrand, AuthBrandLogo, AuthCard, AuthFoot, AuthForm, AuthLayout, AuthMain, AuthPitch, AuthTitle, Button, Checkbox, FormField, FormFieldControl, FormFieldLabel, Input } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <AuthLayout>
+      <AuthBrand>
+        <AuthBrandLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" />
+        <AuthPitch>Quản lý màn hình quảng cáo, lịch phát và báo cáo ở một nơi.</AuthPitch>
+      </AuthBrand>
+      <AuthMain>
+        <AuthCard>
+          <AuthTitle>Đăng nhập</AuthTitle>
+
+          <AuthForm method="post" action="#">
+            <FormField>
+              <FormFieldLabel htmlFor="au-1-u">Email</FormFieldLabel>
+              <FormFieldControl><Input id="au-1-u" type="email" name="email" autoComplete="username" required /></FormFieldControl>
+            </FormField>
+            <FormField>
+              <FormFieldLabel htmlFor="au-1-p">Mật khẩu</FormFieldLabel>
+              <FormFieldControl><Input id="au-1-p" type="password" name="password" autoComplete="current-password" required /></FormFieldControl>
+            </FormField>
+            <Checkbox name="remember" label="Ghi nhớ đăng nhập" />
+            <Button type="submit" variant="primary" block>Đăng nhập</Button>
+          </AuthForm>
+          <AuthFoot><a href="#">Quên mật khẩu?</a></AuthFoot>
+        </AuthCard>
+      </AuthMain>
+    </AuthLayout>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { ADTRUE_UI_BASE } from "@adtrue/icons";
+import { Alert, AuthBrand, AuthBrandLogo, AuthCard, AuthFoot, AuthForm, AuthLayout, AuthMain, AuthPitch, AuthTitle, Button, Checkbox, FormField, FormFieldControl, FormFieldLabel, Input } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <AuthLayout>
+      <AuthBrand>
+        <AuthBrandLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" />
+        <AuthPitch>Quản lý màn hình quảng cáo, lịch phát và báo cáo ở một nơi.</AuthPitch>
+      </AuthBrand>
+      <AuthMain>
+        <AuthCard>
+          <AuthTitle>Đăng nhập</AuthTitle>
+          <Alert status="danger" title="Sai email hoặc mật khẩu">Kiểm tra lại rồi thử lần nữa.</Alert>
+          <AuthForm method="post" action="#">
+            <FormField>
+              <FormFieldLabel htmlFor="au-2-u">Email</FormFieldLabel>
+              <FormFieldControl><Input id="au-2-u" type="email" name="email" autoComplete="username" required /></FormFieldControl>
+            </FormField>
+            <FormField>
+              <FormFieldLabel htmlFor="au-2-p">Mật khẩu</FormFieldLabel>
+              <FormFieldControl><Input id="au-2-p" type="password" name="password" autoComplete="current-password" required /></FormFieldControl>
+            </FormField>
+            <Checkbox name="remember" label="Ghi nhớ đăng nhập" />
+            <Button type="submit" variant="primary" block>Đăng nhập</Button>
+          </AuthForm>
+          <AuthFoot><a href="#">Quên mật khẩu?</a></AuthFoot>
+        </AuthCard>
+      </AuthMain>
+    </AuthLayout>
+  );
+}
+```
+
+### Props of `AuthLayout`
+
+No own props.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-auth__brand`, `at-auth__brand-logo`, `at-auth__pitch`, `at-auth__main`, `at-auth__card`, `at-auth__title`, `at-auth__form`, `at-auth__foot`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Put the page's <main> around .at-auth__main (or make .at-auth__main the <main>); the brand panel is decoration around the logo's alt text.
+- The card title is the page's h1.
+- Inputs use autocomplete="username" / "current-password".
+
+## Without JavaScript
+
+Fully static; the form posts normally.
+
+## Common mistakes
+
+- Wrong: `<div class="at-auth__brand" style="background: linear-gradient(...)">`
+  Right: `<div class="at-auth__brand">`
+  Why: The brand panel is flat navy; gradients are only allowed inside the logo.
+
+# Message
+
+Class root: `at-message` · group: agent
+
+## Purpose
+
+One message in an assistant conversation: user, assistant or system; with streaming and error states.
+
+## Use when
+
+- Messages in an AI assistant chat
+
+## Do not use when
+
+- System notices outside a chat (use alert or toast)
+
+## HTML
+
+```html
+<div class="at-stack at-stack--gap-4"><div class="at-message at-message--user"><div class="at-message__body"><p>Màn hình nào ở Hà Nội đang offline?</p></div><p class="at-message__meta"><span class="at-message__author">Bạn</span> · <time datetime="2026-11-30T09:12">09:12</time></p></div><div class="at-message at-message--assistant"><span class="at-message__avatar" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg></span><div class="at-message__body"><p>Có 2 màn hình offline ở Hà Nội: <strong>Vincom Bà Triệu · LED 01</strong> (3 giờ) và <strong>Royal City · LCD 04</strong> (25 phút).</p></div><p class="at-message__meta"><span class="at-message__author">Trợ lý</span> · <time datetime="2026-11-30T09:13">09:13</time></p><div class="at-message__actions"><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Chép câu trả lời"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-content_copy"/></svg></button></div></div></div>
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--gap-4"><div class="at-message at-message--system"><p class="at-message__body">Hội thoại mới · 30/11/2026</p></div><div class="at-message at-message--assistant" data-state="streaming"><span class="at-message__avatar" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg></span><div class="at-message__body"><p>Đang tổng hợp lượt phát 7 ngày qua</p></div><p class="at-message__meta"><span class="at-message__author">Trợ lý</span> · <time datetime="2026-11-30T09:14">09:14</time></p></div><div class="at-message at-message--assistant" data-state="error"><span class="at-message__avatar" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg></span><div class="at-message__body"><p>Không lấy được dữ liệu báo cáo. Thử lại sau ít phút.</p></div><p class="at-message__meta"><span class="at-message__author">Trợ lý</span> · Lỗi · <time datetime="2026-11-30T09:15">09:15</time></p></div></div>
+```
+
+## React
+
+Import from `@adtrue/react`: `Message`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { IconButton, Message, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={4}>
+      <Message role="user" author="Bạn" time="09:12" dateTime="2026-11-30T09:12"><p>Màn hình nào ở Hà Nội đang offline?</p></Message>
+      <Message role="assistant" author="Trợ lý" time="09:13" dateTime="2026-11-30T09:13" actions={<IconButton size="sm" label="Chép câu trả lời" icon="content_copy" />}><p>Có 2 màn hình offline ở Hà Nội: <strong>Vincom Bà Triệu · LED 01</strong> (3 giờ) và <strong>Royal City · LCD 04</strong> (25 phút).</p></Message>
+    </Stack>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Message, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={4}>
+      <Message role="system">Hội thoại mới · 30/11/2026</Message>
+      <Message role="assistant" author="Trợ lý" time="09:14" dateTime="2026-11-30T09:14" streaming><p>Đang tổng hợp lượt phát 7 ngày qua</p></Message>
+      <Message role="assistant" error meta={<><span className="at-message__author">Trợ lý</span> · Lỗi · <time dateTime="2026-11-30T09:15">09:15</time></>}><p>Không lấy được dữ liệu báo cáo. Thử lại sau ít phút.</p></Message>
+    </Stack>
+  );
+}
+```
+
+### Props of `Message`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `role` | `"user" \| "assistant" \| "system"` | yes |  |
+| `author` | `ReactNode` | no | Shown in the meta line ("Bạn", "Trợ lý"). |
+| `time` | `string` | no | Display time ("09:12") and its machine value (ISO). |
+| `dateTime` | `string` | no |  |
+| `meta` | `ReactNode` | no | Replaces the whole meta line. |
+| `avatar` | `ReactNode` | no | Assistant avatar; defaults to the smart_toy icon. Pass null for none. |
+| `actions` | `ReactNode` | no | Row under the message (copy, feedback). |
+| `streaming` | `boolean` | no | The answer is still arriving (blinking caret). |
+| `error` | `boolean` | no | The answer failed; say so in `meta`. |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: `at-message--user`, `at-message--assistant`, `at-message--system`
+- Elements: `at-message__avatar`, `at-message__body`, `at-message__meta`, `at-message__author`, `at-message__actions`
+
+## States
+
+- `data-state` = `streaming` / `error`: streaming: the answer is still arriving (blinking caret); error: the answer failed (meta says so in text)
+
+## Accessibility
+
+- Messages sit in the chat log (role="log"), which announces new ones politely.
+- The author name is real text in .at-message__meta, so screen readers know who spoke.
+- The streaming caret is decorative and stops under prefers-reduced-motion.
+
+## Without JavaScript
+
+Fully static; the app renders messages.
+
+## Common mistakes
+
+- Wrong: `<div class="at-message at-message--user" style="background: var(--at-color-primary)">`
+  Right: `<div class="at-message at-message--user">`
+  Why: User bubbles use the subtle selected surface, never filled brand purple.
+- Wrong: `<div class="at-message"><span class="at-spinner"></span>…</div>`
+  Right: `<div class="at-message at-message--assistant" data-state="streaming">…</div>`
+  Why: Streaming is a state of the message (caret), not a separate spinner.
+
+# Prose
+
+Class root: `at-prose` · group: agent
+
+## Purpose
+
+Typography for Markdown-rendered content (assistant answers, long descriptions): paragraphs, lists, tables, quotes, inline code.
+
+## Use when
+
+- Assistant answers
+- Markdown written by users or AI
+
+## Do not use when
+
+- Regular app UI (use components)
+
+## HTML
+
+```html
+<div class="at-prose">
+  <h3>Tóm tắt 7 ngày</h3>
+  <p>Tổng <strong>8.420 lượt phát</strong>, tăng 12% so với tuần trước. Dùng lệnh <code>/baocao</code> để xuất file.</p>
+  <ul><li>Cao nhất: thứ Năm, 1.540 lượt</li><li>Thấp nhất: Chủ nhật, 860 lượt</li></ul>
+  <table><thead><tr><th scope="col">Khu vực</th><th scope="col">Lượt phát</th></tr></thead><tbody><tr><td>Hà Nội</td><td>4.120</td></tr><tr><td>TP.HCM</td><td>3.300</td></tr></tbody></table>
+  <blockquote><p>Số liệu tính đến 09:00 hôm nay.</p></blockquote>
+</div>
+```
+
+### States
+
+```html
+<div class="at-prose">
+  <p>Các bước tạo lịch phát:</p>
+  <ol><li>Chọn playlist</li><li>Chọn màn hình hoặc nhóm màn hình</li><li>Đặt khung giờ và ngày</li></ol>
+  <p>Xem thêm ở <a href="#">hướng dẫn lịch phát</a>.</p>
+  <hr>
+  <p><em>Lưu ý:</em> lịch trùng giờ sẽ bị từ chối.</p>
+</div>
+```
+
+## React
+
+Import from `@adtrue/react`: `Prose`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Prose } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Prose>
+      <h3>Tóm tắt 7 ngày</h3>
+      <p>Tổng <strong>8.420 lượt phát</strong>, tăng 12% so với tuần trước. Dùng lệnh <code>/baocao</code> để xuất file.</p>
+      <ul><li>Cao nhất: thứ Năm, 1.540 lượt</li><li>Thấp nhất: Chủ nhật, 860 lượt</li></ul>
+      <table><thead><tr><th scope="col">Khu vực</th><th scope="col">Lượt phát</th></tr></thead><tbody><tr><td>Hà Nội</td><td>4.120</td></tr><tr><td>TP.HCM</td><td>3.300</td></tr></tbody></table>
+      <blockquote><p>Số liệu tính đến 09:00 hôm nay.</p></blockquote>
+    </Prose>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Prose } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Prose>
+      <p>Các bước tạo lịch phát:</p>
+      <ol><li>Chọn playlist</li><li>Chọn màn hình hoặc nhóm màn hình</li><li>Đặt khung giờ và ngày</li></ol>
+      <p>Xem thêm ở <a href="#">hướng dẫn lịch phát</a>.</p>
+      <hr />
+      <p><em>Lưu ý:</em> lịch trùng giờ sẽ bị từ chối.</p>
+    </Prose>
+  );
+}
+```
+
+### Props of `Prose`
+
+No own props.
+
+## Variants
+
+- Modifiers: none
+- Elements: none
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Headings inside answers start at h3 so they never outrank the page's h1/h2.
+- Wide tables scroll inside the prose block instead of widening the page.
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Wrong: `<table class="at-table"> generated from Markdown without a wrapper`
+  Right: `<div class="at-prose"><table>…</table></div>`
+  Why: Markdown output has bare tags; at-prose is the only place where bare tags get styled.
+
+# Code block
+
+Class root: `at-code` · group: agent · JS behavior: `data-at-copy`
+
+## Purpose
+
+Code in an answer: language label, copy button, horizontal scrolling for long lines.
+
+## Use when
+
+- Code, SQL, commands or JSON in an assistant answer
+
+## Do not use when
+
+- A keyword inside a sentence (use <code> in at-prose)
+
+## HTML
+
+```html
+<div class="at-code"><div class="at-code__head"><span class="at-code__lang">SQL</span><button class="at-icon-btn at-icon-btn--sm at-code__copy" type="button" aria-label="Chép code" data-at-copy="cb-1-src" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-content_copy"/></svg></button></div><pre class="at-code__body" tabindex="0" aria-label="Code SQL"><code id="cb-1-src">SELECT screen, COUNT(*) AS plays
+FROM playback
+WHERE day = '2026-11-30'
+GROUP BY screen;</code></pre></div>
+```
+
+### States
+
+```html
+<div class="at-code"><div class="at-code__head"><span class="at-code__lang">JSON</span><button class="at-icon-btn at-icon-btn--sm at-code__copy" type="button" aria-label="Chép code" data-at-copy="cb-2-src" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-content_copy"/></svg></button></div><pre class="at-code__body" tabindex="0" aria-label="Code JSON"><code id="cb-2-src">{
+  "screen": "LED 01",
+  "status": "offline",
+  "since": "06:12"
+}</code></pre></div>
+```
+
+## React
+
+Import from `@adtrue/react`: `CodeBlock`.
+Client component (`"use client"`): it attaches the `copy` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { CodeBlock } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <CodeBlock id="cb-1" lang="SQL" code={"SELECT screen, COUNT(*) AS plays\nFROM playback\nWHERE day = '2026-11-30'\nGROUP BY screen;"} />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { CodeBlock } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <CodeBlock id="cb-2" lang="JSON" code={'{\n  "screen": "LED 01",\n  "status": "offline",\n  "since": "06:12"\n}'} />
+  );
+}
+```
+
+### Props of `CodeBlock`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `id` | `string` | yes | Base id: the <code> gets `<id>-src` (the copy button points at it). |
+| `code` | `string` | yes |  |
+| `lang` | `string` | yes | Label shown in the header ("SQL", "JSON"). |
+| `copyLabel` | `string` | no |  |
+| `codeProps` | `HTMLAttributes<HTMLElement>` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-code__head`, `at-code__lang`, `at-code__copy`, `at-code__body`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- The <pre> is focusable (tabindex="0") and labelled, so keyboard users can scroll it.
+- The copy button has an aria-label; after copying it announces "Đã chép".
+- MUST: `.at-code__copy` has `aria-label` — Icon-only copy button needs a name. (AT-ARIA-01)
+
+## Without JavaScript
+
+The code is readable and selectable; the copy button (data-at-js-only) stays hidden.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Tool call
+
+Class root: `at-tool-call` · group: agent
+
+## Purpose
+
+One step where the assistant calls a tool: tool name, status, duration; expands to show input and output.
+
+## Use when
+
+- Showing what the assistant is doing (querying data, building a report, sending a command)
+
+## Do not use when
+
+- The final result for the user (write it in the answer)
+
+## HTML
+
+```html
+<ul class="at-tool-call__group" aria-label="Các bước"><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">list_screens</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">0,4 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"region": "Hà Nội", "status": "offline"}</pre></div></details></li><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">playback_stats</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">1,2 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"days": 7, "total": 8420}</pre></div></details></li></ul>
+```
+
+### States
+
+```html
+<ul class="at-tool-call__group" aria-label="Các bước"><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">list_screens</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">0,4 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"region": "Hà Nội", "status": "offline"}</pre></div></details></li><li><details class="at-tool-call" data-state="running"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">export_report</span><span class="at-tool-call__status at-status at-status--info"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Đang chạy</span></span><span class="at-tool-call__time">…</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"region": "Hà Nội", "status": "offline"}</pre></div></details></li><li><details class="at-tool-call" data-state="error"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">send_command</span><span class="at-tool-call__status at-status at-status--danger"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Lỗi</span></span><span class="at-tool-call__time">2,0 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">Màn hình không phản hồi sau 2 giây.</pre></div></details></li></ul>
+```
+
+## React
+
+Import from `@adtrue/react`: `ToolCall`, `ToolCallGroup`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { ToolCall, ToolCallGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <ToolCallGroup aria-label="Các bước">
+      <ToolCall status="done" name="list_screens" time="0,4 giây" io={'{"region": "Hà Nội", "status": "offline"}'} />
+      <ToolCall status="done" name="playback_stats" time="1,2 giây" io={'{"days": 7, "total": 8420}'} />
+    </ToolCallGroup>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { ToolCall, ToolCallGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <ToolCallGroup aria-label="Các bước">
+      <ToolCall status="done" name="list_screens" time="0,4 giây" io={'{"region": "Hà Nội", "status": "offline"}'} />
+      <ToolCall status="running" name="export_report" time="…" io={'{"region": "Hà Nội", "status": "offline"}'} />
+      <ToolCall status="error" name="send_command" time="2,0 giây" io={"Màn hình không phản hồi sau 2 giây."} />
+    </ToolCallGroup>
+  );
+}
+```
+
+### Props of `ToolCall`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `name` | `string` | yes | Tool name (monospace). |
+| `status` | `"error" \| "running" \| "done"` | yes |  |
+| `time` | `ReactNode` | no | Duration ("0,4 giây"). |
+| `io` | `string` | no | Input/output shown when expanded (plain text, monospace). Use children for richer content. |
+| `label` | `string` | no | Visually hidden lead-in so the step reads as a sentence. |
+| `statusLabels` | `Partial<Record<"error" \| "running" \| "done", string>>` | no |  |
+| `nameProps` | `HTMLAttributes<HTMLSpanElement>` | no |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "name">` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-tool-call__group`, `at-tool-call__summary`, `at-tool-call__name`, `at-tool-call__status`, `at-tool-call__time`, `at-tool-call__detail`, `at-tool-call__io`
+- May sit outside `at-tool-call`: `at-tool-call__group`
+
+## States
+
+- `data-state` = `running` / `done` / `error`: Shown as a status dot plus text in .at-tool-call__status
+
+## Accessibility
+
+- The summary starts with visually hidden text ("Công cụ: ") so the step reads as a sentence.
+- Status is a dot plus text, never color alone.
+
+## Without JavaScript
+
+Native <details>: expands without JavaScript.
+
+## Common mistakes
+
+- Wrong: `<details class="at-tool-call" style="background: var(--at-color-danger-subtle)">`
+  Right: `<details class="at-tool-call" data-state="error">`
+  Why: Status shows as a dot and text; the block is never filled with a status color.
+
+# Attachment
+
+Class root: `at-attachment` · group: agent
+
+## Purpose
+
+A file attached to a question (in the composer or in a message): icon or thumbnail, name, size, upload progress, remove button.
+
+## Use when
+
+- Files and screenshots a user attaches when asking the assistant
+
+## Do not use when
+
+- Files the assistant produced (use file-card)
+- A drop zone (use file-upload)
+
+## HTML
+
+```html
+<ul class="at-attachment__list" aria-label="File đính kèm"><li class="at-attachment"><span class="at-attachment__icon" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-table_chart"/></svg></span><span class="at-attachment__name">lich-phat-thang-12.xlsx</span><span class="at-attachment__size">24 KB</span><button class="at-icon-btn at-icon-btn--sm at-attachment__remove" type="button" aria-label="Bỏ lich-phat-thang-12.xlsx"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></li><li class="at-attachment at-attachment--image"><img class="at-attachment__thumb" src="/adtrue-ui/brand/logo.png" alt=""><span class="at-attachment__name">anh-man-hinh.png</span><span class="at-attachment__size">310 KB</span><button class="at-icon-btn at-icon-btn--sm at-attachment__remove" type="button" aria-label="Bỏ anh-man-hinh.png"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></li></ul>
+```
+
+### States
+
+```html
+<ul class="at-attachment__list" aria-label="File đính kèm"><li class="at-attachment"><span class="at-attachment__icon" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-draft"/></svg></span><span class="at-attachment__name">video-khuyen-mai.mp4</span><span class="at-attachment__size">18 MB</span><span class="at-progress at-attachment__progress" role="progressbar" aria-label="Đang tải video-khuyen-mai.mp4" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 45%"><span class="at-progress__bar"></span></span><button class="at-icon-btn at-icon-btn--sm at-attachment__remove" type="button" aria-label="Bỏ video-khuyen-mai.mp4"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></li><li class="at-attachment"><span class="at-attachment__icon" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-picture_as_pdf"/></svg></span><span class="at-attachment__name">bao-cao.pdf</span><span class="at-attachment__size">1,2 MB</span></li></ul>
+```
+
+## React
+
+Import from `@adtrue/react`: `Attachment`, `AttachmentList`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Attachment, AttachmentList } from "@adtrue/react";
+import { ADTRUE_UI_BASE } from "@adtrue/icons";
+
+export default function Example() {
+  return (
+    <AttachmentList aria-label="File đính kèm">
+      <Attachment name="lich-phat-thang-12.xlsx" size="24 KB" kind="table_chart" />
+      <Attachment name="anh-man-hinh.png" size="310 KB" thumb={`${ADTRUE_UI_BASE}/brand/logo.png`} />
+    </AttachmentList>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Attachment, AttachmentList } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <AttachmentList aria-label="File đính kèm">
+      <Attachment name="video-khuyen-mai.mp4" size="18 MB" kind="draft" progress={45} />
+      <Attachment name="bao-cao.pdf" size="1,2 MB" kind="picture_as_pdf" removable={false} />
+    </AttachmentList>
+  );
+}
+```
+
+### Props of `Attachment`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `name` | `string` | yes |  |
+| `size` | `string` | yes | Human size ("24 KB"). |
+| `kind` | `"warning" \| "info" \| "dashboard" \| "smart_toy" \| "perm_media" \| "queue_music" \| "calendar_month" \| "inbox" \| "monitor" \| "hub" \| "devices" \| "lan" \| "bar_chart" \| "settings" \| "person" \| "group" \| "apartment" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "add" \| "edit" \| "delete" \| "download" \| "upload" \| "filter_list" \| "more_vert" \| "chevron_left" \| "chevron_right" \| "keyboard_arrow_down" \| "close" \| "check" \| "error" \| "check_circle" \| "menu" \| "dark_mode" \| "light_mode" \| "language" \| "visibility" \| "visibility_off" \| "chat" \| "send" \| "stop" \| "attach_file" \| "content_copy" \| "thumb_up" \| "thumb_down" \| "build" \| "description" \| "table_chart" \| "picture_as_pdf" \| "draft" \| "image" \| "arrow_downward" \| "schedule" \| "more_horiz"` | no | File-type icon (ignored when `thumb` is set). |
+| `thumb` | `string` | no | Image preview URL. |
+| `progress` | `number` | no | Upload progress 0–100. |
+| `removable` | `boolean` | no | Show the remove button (default true). |
+| `removeLabel` | `string` | no |  |
+| `removeProps` | `ButtonHTMLAttributes<HTMLButtonElement>` | no |  |
+| `nameProps` | `HTMLAttributes<HTMLSpanElement>` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLLIElement>` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: `at-attachment--image`
+- Elements: `at-attachment__list`, `at-attachment__icon`, `at-attachment__thumb`, `at-attachment__name`, `at-attachment__size`, `at-attachment__progress`, `at-attachment__remove`
+- May sit outside `at-attachment`: `at-attachment__list`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Attachments sit in a list (.at-attachment__list) with an aria-label.
+- The remove button names the file: "Bỏ <tên file>".
+- MUST: `.at-attachment__remove` has `aria-label` — The remove button must name the file. (AT-ARIA-01)
+
+## Without JavaScript
+
+Static; removing a file is the app's job (a form button works without JS).
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# File card
+
+Class root: `at-file-card` · group: agent
+
+## Purpose
+
+A file the assistant produced (Excel report, CSV, PDF): name, format, size, download button.
+
+## Use when
+
+- Reports and data exports the assistant just made
+
+## Do not use when
+
+- Files the user attached (use attachment)
+
+## HTML
+
+```html
+<div class="at-file-card"><span class="at-file-card__icon" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-table_chart"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="fc-1">bao-cao-luot-phat-7-ngay.xlsx</p><p class="at-file-card__meta">Excel · 48 KB</p></div><a class="at-btn at-btn--secondary at-btn--sm at-file-card__action" href="#" download aria-describedby="fc-1"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div>
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--gap-2"><div class="at-file-card"><span class="at-file-card__icon" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-description"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="fc-2">danh-sach-man-hinh.csv</p><p class="at-file-card__meta">CSV · 12 KB</p></div><a class="at-btn at-btn--secondary at-btn--sm at-file-card__action" href="#" download aria-describedby="fc-2"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div><div class="at-file-card"><span class="at-file-card__icon" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-picture_as_pdf"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="fc-3">bao-cao-thang-11.pdf</p><p class="at-file-card__meta">PDF · 1,4 MB</p></div><a class="at-btn at-btn--secondary at-btn--sm at-file-card__action" href="#" download aria-describedby="fc-3"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div></div>
+```
+
+## React
+
+Import from `@adtrue/react`: `FileCard`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { FileCard } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <FileCard id="fc-1" name="bao-cao-luot-phat-7-ngay.xlsx" format="Excel" size="48 KB" icon="table_chart" href="#" />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { FileCard, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={2}>
+      <FileCard id="fc-2" name="danh-sach-man-hinh.csv" format="CSV" size="12 KB" icon="description" href="#" />
+      <FileCard id="fc-3" name="bao-cao-thang-11.pdf" format="PDF" size="1,4 MB" icon="picture_as_pdf" href="#" />
+    </Stack>
+  );
+}
+```
+
+### Props of `FileCard`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `id` | `string` | yes | Id of the file name (the download link is described by it). |
+| `name` | `string` | yes |  |
+| `format` | `string` | yes | "Excel", "CSV", "PDF". |
+| `size` | `string` | yes |  |
+| `href` | `string` | yes |  |
+| `icon` | `"warning" \| "info" \| "dashboard" \| "smart_toy" \| "perm_media" \| "queue_music" \| "calendar_month" \| "inbox" \| "monitor" \| "hub" \| "devices" \| "lan" \| "bar_chart" \| "settings" \| "person" \| "group" \| "apartment" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "add" \| "edit" \| "delete" \| "download" \| "upload" \| "filter_list" \| "more_vert" \| "chevron_left" \| "chevron_right" \| "keyboard_arrow_down" \| "close" \| "check" \| "error" \| "check_circle" \| "menu" \| "dark_mode" \| "light_mode" \| "language" \| "visibility" \| "visibility_off" \| "chat" \| "send" \| "stop" \| "attach_file" \| "content_copy" \| "thumb_up" \| "thumb_down" \| "build" \| "description" \| "table_chart" \| "picture_as_pdf" \| "draft" \| "image" \| "arrow_downward" \| "schedule" \| "more_horiz"` | no |  |
+| `downloadLabel` | `string` | no |  |
+| `nameProps` | `HTMLAttributes<HTMLParagraphElement>` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-file-card__icon`, `at-file-card__text`, `at-file-card__name`, `at-file-card__meta`, `at-file-card__action`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- The download link is described by the file name (aria-describedby), so "Tải về" is not ambiguous.
+
+## Without JavaScript
+
+Static; the download is a plain link.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Action proposal
+
+Class root: `at-proposal` · group: agent
+
+## Purpose
+
+The assistant proposes a change that needs human approval (create a schedule, send a command to screens): reason, scope, Approve / Skip, outcome.
+
+## Use when
+
+- Any write or command the assistant initiates
+
+## Do not use when
+
+- Confirmations not proposed by the assistant (use confirm)
+
+## HTML
+
+```html
+<section class="at-proposal" aria-labelledby="pr-1-t"><h3 class="at-proposal__title" id="pr-1-t">Tạo lịch phát Khuyến mãi cuối năm</h3><p class="at-proposal__reason">Playlist mới chưa có lịch; 12 màn hình ở Hà Nội đang trống khung 18:00–22:00.</p><p class="at-proposal__scope">Ảnh hưởng: 12 màn hình · 01/12 – 31/12/2026</p><div class="at-proposal__actions"><button class="at-btn at-btn--primary at-btn--sm" type="button">Duyệt</button><button class="at-btn at-btn--ghost at-btn--sm" type="button">Bỏ qua</button></div></section>
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--gap-3"><section class="at-proposal" data-state="approved" aria-labelledby="pr-2-t"><h3 class="at-proposal__title" id="pr-2-t">Khởi động lại LED 01</h3><p class="at-proposal__reason">Màn hình offline 3 giờ.</p><p class="at-proposal__scope">Ảnh hưởng: 1 màn hình</p><div class="at-proposal__actions"><button class="at-btn at-btn--primary at-btn--sm" type="button" disabled>Duyệt</button><button class="at-btn at-btn--ghost at-btn--sm" type="button" disabled>Bỏ qua</button></div><p class="at-proposal__result" role="status"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check_circle"/></svg>Đã duyệt lúc 09:20 · Lịch phát đã tạo.</p></section><section class="at-proposal" data-state="rejected" aria-labelledby="pr-3-t"><h3 class="at-proposal__title" id="pr-3-t">Xoá playlist cũ</h3><p class="at-proposal__reason">Playlist không phát trong 90 ngày.</p><p class="at-proposal__scope">Ảnh hưởng: 1 playlist</p><div class="at-proposal__actions"><button class="at-btn at-btn--primary at-btn--sm" type="button" disabled>Duyệt</button><button class="at-btn at-btn--ghost at-btn--sm" type="button" disabled>Bỏ qua</button></div><p class="at-proposal__result" role="status"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg>Đã bỏ qua.</p></section></div>
+```
+
+## React
+
+Import from `@adtrue/react`: `Proposal`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Proposal } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Proposal titleId="pr-1-t" title="Tạo lịch phát Khuyến mãi cuối năm" reason="Playlist mới chưa có lịch; 12 màn hình ở Hà Nội đang trống khung 18:00–22:00." scope="Ảnh hưởng: 12 màn hình · 01/12 – 31/12/2026" />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Proposal, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={3}>
+      <Proposal titleId="pr-2-t" title="Khởi động lại LED 01" reason="Màn hình offline 3 giờ." scope="Ảnh hưởng: 1 màn hình" state="approved" result="Đã duyệt lúc 09:20 · Lịch phát đã tạo." />
+      <Proposal titleId="pr-3-t" title="Xoá playlist cũ" reason="Playlist không phát trong 90 ngày." scope="Ảnh hưởng: 1 playlist" state="rejected" result="Đã bỏ qua." />
+    </Stack>
+  );
+}
+```
+
+### Props of `Proposal`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `titleId` | `string` | yes |  |
+| `title` | `ReactNode` | yes |  |
+| `reason` | `ReactNode` | yes |  |
+| `scope` | `ReactNode` | no |  |
+| `state` | `"approved" \| "rejected"` | no | Decided: buttons are disabled and `result` is shown. |
+| `result` | `ReactNode` | no |  |
+| `approveLabel` | `ReactNode` | no |  |
+| `rejectLabel` | `ReactNode` | no |  |
+| `onApprove` | `MouseEventHandler<HTMLButtonElement>` | no |  |
+| `onReject` | `MouseEventHandler<HTMLButtonElement>` | no |  |
+| `titleProps` | `HTMLAttributes<HTMLHeadingElement>` | no |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-proposal__title`, `at-proposal__reason`, `at-proposal__scope`, `at-proposal__actions`, `at-proposal__result`
+
+## States
+
+- `data-state` = `approved` / `rejected`: Decided: buttons are disabled and .at-proposal__result says what happened
+
+## Accessibility
+
+- The proposal is a section labelled by its title.
+- The result is a status message (role="status") so the decision is announced.
+
+## Without JavaScript
+
+Static; the buttons post to the app (wrap them in a form for no-JS).
+
+## Common mistakes
+
+- Wrong: `Running the action as soon as the assistant decides`
+  Right: `Show an at-proposal and act only after Duyệt`
+  Why: Writes and commands proposed by AI always need a human approval step.
+
+# Suggestions
+
+Class root: `at-suggestions` · group: agent
+
+## Purpose
+
+A row of quick prompts; clicking one fills the composer.
+
+## Use when
+
+- At the start of a conversation
+- Follow-up questions after an answer
+
+## Do not use when
+
+- Choices in a form (use radio or segmented)
+
+## HTML
+
+```html
+<ul class="at-suggestions" aria-label="Gợi ý câu hỏi"><li><button class="at-suggestions__item" type="button">Màn hình nào đang offline?</button></li><li><button class="at-suggestions__item" type="button">Lượt phát hôm nay</button></li><li><button class="at-suggestions__item" type="button">Tạo lịch phát mới</button></li></ul>
+```
+
+### States
+
+```html
+<ul class="at-suggestions" aria-label="Gợi ý câu hỏi"><li><button class="at-suggestions__item" type="button">Xuất báo cáo tuần này</button></li><li><button class="at-suggestions__item" type="button">So với tuần trước</button></li></ul>
+```
+
+## React
+
+Import from `@adtrue/react`: `Suggestions`, `Suggestion`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Suggestion, Suggestions } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Suggestions aria-label="Gợi ý câu hỏi">
+      <Suggestion>Màn hình nào đang offline?</Suggestion>
+      <Suggestion>Lượt phát hôm nay</Suggestion>
+      <Suggestion>Tạo lịch phát mới</Suggestion>
+    </Suggestions>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Suggestion, Suggestions } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Suggestions aria-label="Gợi ý câu hỏi">
+      <Suggestion>Xuất báo cáo tuần này</Suggestion>
+      <Suggestion>So với tuần trước</Suggestion>
+    </Suggestions>
+  );
+}
+```
+
+### Props of `Suggestions`
+
+No own props.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-suggestions__item`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- The list has an aria-label ("Gợi ý câu hỏi").
+
+## Without JavaScript
+
+Buttons need the app's handler; without JS, render them as links to a prefilled question URL.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Feedback
+
+Class root: `at-feedback` · group: agent · JS behavior: `data-at-feedback`
+
+## Purpose
+
+Thumbs up / down on an assistant answer; press again to clear.
+
+## Use when
+
+- Under each assistant answer
+
+## Do not use when
+
+- Multi-level ratings (use radio)
+
+## HTML
+
+```html
+<div class="at-feedback" role="group" aria-label="Đánh giá câu trả lời" data-at-feedback><button class="at-icon-btn at-icon-btn--sm at-feedback__up" type="button" aria-pressed="false" aria-label="Hữu ích"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_up"/></svg></button><button class="at-icon-btn at-icon-btn--sm at-feedback__down" type="button" aria-pressed="false" aria-label="Chưa đúng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_down"/></svg></button></div>
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--gap-2"><div class="at-feedback" role="group" aria-label="Đánh giá câu trả lời" data-at-feedback><button class="at-icon-btn at-icon-btn--sm at-feedback__up" type="button" aria-pressed="true" aria-label="Hữu ích"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_up"/></svg></button><button class="at-icon-btn at-icon-btn--sm at-feedback__down" type="button" aria-pressed="false" aria-label="Chưa đúng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_down"/></svg></button></div><div class="at-feedback" role="group" aria-label="Đánh giá câu trả lời" data-at-feedback><button class="at-icon-btn at-icon-btn--sm at-feedback__up" type="button" aria-pressed="false" aria-label="Hữu ích"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_up"/></svg></button><button class="at-icon-btn at-icon-btn--sm at-feedback__down" type="button" aria-pressed="true" aria-label="Chưa đúng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_down"/></svg></button></div></div>
+```
+
+## React
+
+Import from `@adtrue/react`: `Feedback`.
+Client component (`"use client"`): it attaches the `feedback` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Feedback } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Feedback />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Feedback, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={2}>
+      <Feedback defaultValue="up" />
+      <Feedback defaultValue="down" />
+    </Stack>
+  );
+}
+```
+
+### Props of `Feedback`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `value` | `FeedbackValue` | no |  |
+| `defaultValue` | `FeedbackValue` | no |  |
+| `onValueChange` | `(value: FeedbackValue) => void` | no |  |
+| `label` | `string` | no |  |
+| `upLabel` | `string` | no |  |
+| `downLabel` | `string` | no |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "defaultValue">` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-feedback__up`, `at-feedback__down`
+
+## States
+
+- `aria-pressed` = `true` / `false`: The current vote (at most one pressed)
+
+## Accessibility
+
+- The pair is a labelled group; each button is a toggle with aria-pressed and an aria-label.
+- MUST: `.at-feedback` has `aria-label` — Name the group ("Đánh giá câu trả lời"). (AT-ARIA-01)
+- MUST: `.at-feedback__up` has `aria-pressed`, `aria-label` — Toggle buttons need aria-pressed and a name. (AT-ARIA-01)
+- MUST: `.at-feedback__down` has `aria-pressed`, `aria-label` — Toggle buttons need aria-pressed and a name. (AT-ARIA-01)
+
+## Without JavaScript
+
+The buttons render but do nothing; send votes through the app's own form if JS is off.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Conversation list
+
+Class root: `at-conversations` · group: agent
+
+## Purpose
+
+Past assistant conversations: title, time, the open one, delete button.
+
+## Use when
+
+- The history column of the assistant page
+- The history menu of the assistant panel
+
+## Do not use when
+
+- Business data lists (use list or table)
+
+## HTML
+
+```html
+<nav class="at-conversations" aria-label="Lịch sử hội thoại"><ul class="at-conversations__list"><li class="at-conversations__item"><a class="at-conversations__link" href="#" aria-current="page"><span class="at-conversations__title">Màn hình offline ở Hà Nội</span><span class="at-conversations__time">09:12</span></a><button class="at-icon-btn at-icon-btn--sm at-conversations__delete" type="button" aria-label="Xoá hội thoại Màn hình offline ở Hà Nội"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-delete"/></svg></button></li><li class="at-conversations__item"><a class="at-conversations__link" href="#"><span class="at-conversations__title">Báo cáo lượt phát tuần 47</span><span class="at-conversations__time">Hôm qua</span></a><button class="at-icon-btn at-icon-btn--sm at-conversations__delete" type="button" aria-label="Xoá hội thoại Báo cáo lượt phát tuần 47"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-delete"/></svg></button></li><li class="at-conversations__item"><a class="at-conversations__link" href="#"><span class="at-conversations__title">Tạo lịch phát Tết</span><span class="at-conversations__time">28/11</span></a><button class="at-icon-btn at-icon-btn--sm at-conversations__delete" type="button" aria-label="Xoá hội thoại Tạo lịch phát Tết"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-delete"/></svg></button></li></ul></nav>
+```
+
+### States
+
+```html
+<nav class="at-conversations" aria-label="Lịch sử hội thoại"><ul class="at-conversations__list"><li class="at-conversations__item"><a class="at-conversations__link" href="#" aria-current="page"><span class="at-conversations__title">Hội thoại mới</span><span class="at-conversations__time">Vừa xong</span></a><button class="at-icon-btn at-icon-btn--sm at-conversations__delete" type="button" aria-label="Xoá hội thoại Hội thoại mới"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-delete"/></svg></button></li></ul></nav>
+```
+
+## React
+
+Import from `@adtrue/react`: `ConversationList`, `ConversationItem`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { ConversationItem, ConversationList } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <ConversationList>
+      <ConversationItem href="#" title="Màn hình offline ở Hà Nội" time="09:12" current />
+      <ConversationItem href="#" title="Báo cáo lượt phát tuần 47" time="Hôm qua" />
+      <ConversationItem href="#" title="Tạo lịch phát Tết" time="28/11" />
+    </ConversationList>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { ConversationItem, ConversationList } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <ConversationList>
+      <ConversationItem href="#" title="Hội thoại mới" time="Vừa xong" current />
+    </ConversationList>
+  );
+}
+```
+
+### Props of `ConversationList`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-conversations__list`, `at-conversations__item`, `at-conversations__link`, `at-conversations__title`, `at-conversations__time`, `at-conversations__delete`
+
+## States
+
+- `aria-current` = `page`: The conversation that is open
+
+## Accessibility
+
+- It is a nav landmark with an aria-label.
+- Long titles are cut with an ellipsis; the full title stays in the delete button's label.
+- MUST: `.at-conversations` has `aria-label` — Name the navigation ("Lịch sử hội thoại"). (AT-ARIA-01)
+- MUST: `.at-conversations__delete` has `aria-label` — The delete button must name the conversation. (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static: links open conversations; delete posts through the app.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Composer
+
+Class root: `at-composer` · group: agent · JS behavior: `data-at-composer`
+
+## Purpose
+
+Where the user writes to the assistant: auto-growing, Enter sends, Shift+Enter adds a line, Stop while the assistant answers, "/" command menu, attachments.
+
+## Use when
+
+- The input at the bottom of an assistant chat
+
+## Do not use when
+
+- Multi-line fields in forms (use textarea)
+
+## HTML
+
+```html
+<form class="at-composer" method="post" action="#" data-at-composer><label class="at-sr-only" for="cp-1">Câu hỏi cho trợ lý</label><textarea class="at-composer__input" id="cp-1" name="message" rows="1" placeholder="Hỏi trợ lý… (gõ / để xem lệnh)" aria-describedby="cp-1-h"></textarea><div class="at-composer__bar"><button class="at-icon-btn at-composer__attach" type="button" aria-label="Đính kèm file"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-attach_file"/></svg></button><p class="at-composer__hint" id="cp-1-h">Enter để gửi, Shift+Enter để xuống dòng.</p><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-send"/></svg><span class="at-btn__label">Gửi</span></button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-stop"/></svg><span class="at-btn__label">Dừng</span></button></div><script type="application/json" data-at-composer-commands data-at-js-only>[{"label":"/baocao","value":"/baocao ","hint":"Xuất báo cáo lượt phát"},{"label":"/lichphat","value":"/lichphat ","hint":"Tạo lịch phát"},{"label":"/manhinh","value":"/manhinh ","hint":"Tìm màn hình"}]</script></form>
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--gap-4"><form class="at-composer" method="post" action="#" data-at-composer data-state="running"><label class="at-sr-only" for="cp-2">Câu hỏi cho trợ lý</label><textarea class="at-composer__input" id="cp-2" name="message" rows="1" placeholder="Hỏi trợ lý… (gõ / để xem lệnh)" aria-describedby="cp-2-h"></textarea><div class="at-composer__bar"><button class="at-icon-btn at-composer__attach" type="button" aria-label="Đính kèm file"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-attach_file"/></svg></button><p class="at-composer__hint" id="cp-2-h">Enter để gửi, Shift+Enter để xuống dòng.</p><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-send"/></svg><span class="at-btn__label">Gửi</span></button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-stop"/></svg><span class="at-btn__label">Dừng</span></button></div><script type="application/json" data-at-composer-commands data-at-js-only>[{"label":"/baocao","value":"/baocao ","hint":"Xuất báo cáo lượt phát"},{"label":"/lichphat","value":"/lichphat ","hint":"Tạo lịch phát"},{"label":"/manhinh","value":"/manhinh ","hint":"Tìm màn hình"}]</script></form><form class="at-composer" method="post" action="#" data-at-composer><label class="at-sr-only" for="cp-3">Câu hỏi cho trợ lý</label><ul class="at-attachment__list" aria-label="File đính kèm"><li class="at-attachment"><span class="at-attachment__icon" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-table_chart"/></svg></span><span class="at-attachment__name">lich-phat-thang-12.xlsx</span><span class="at-attachment__size">24 KB</span><button class="at-icon-btn at-icon-btn--sm at-attachment__remove" type="button" aria-label="Bỏ lich-phat-thang-12.xlsx"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></li></ul><textarea class="at-composer__input" id="cp-3" name="message" rows="1" placeholder="Hỏi trợ lý… (gõ / để xem lệnh)" aria-describedby="cp-3-h">Gửi báo cáo này cho chị Lan</textarea><div class="at-composer__bar"><button class="at-icon-btn at-composer__attach" type="button" aria-label="Đính kèm file"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-attach_file"/></svg></button><p class="at-composer__hint" id="cp-3-h">Enter để gửi, Shift+Enter để xuống dòng.</p><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-send"/></svg><span class="at-btn__label">Gửi</span></button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-stop"/></svg><span class="at-btn__label">Dừng</span></button></div><script type="application/json" data-at-composer-commands data-at-js-only>[{"label":"/baocao","value":"/baocao ","hint":"Xuất báo cáo lượt phát"},{"label":"/lichphat","value":"/lichphat ","hint":"Tạo lịch phát"},{"label":"/manhinh","value":"/manhinh ","hint":"Tìm màn hình"}]</script></form></div>
+```
+
+## React
+
+Import from `@adtrue/react`: `Composer`.
+Client component (`"use client"`): it attaches the `composer` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Composer } from "@adtrue/react";
+
+const commands = [
+  { label: "/baocao", value: "/baocao ", hint: "Xuất báo cáo lượt phát" },
+  { label: "/lichphat", value: "/lichphat ", hint: "Tạo lịch phát" },
+  { label: "/manhinh", value: "/manhinh ", hint: "Tìm màn hình" },
+];
+
+export default function Example() {
+  return (
+    <Composer id="cp-1" label="Câu hỏi cho trợ lý" commands={commands} />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Attachment, AttachmentList, Composer, Stack } from "@adtrue/react";
+
+const commands = [
+  { label: "/baocao", value: "/baocao ", hint: "Xuất báo cáo lượt phát" },
+  { label: "/lichphat", value: "/lichphat ", hint: "Tạo lịch phát" },
+  { label: "/manhinh", value: "/manhinh ", hint: "Tìm màn hình" },
+];
+
+export default function Example() {
+  return (
+    <Stack gap={4}>
+      <Composer id="cp-2" label="Câu hỏi cho trợ lý" commands={commands} running />
+      <Composer
+        id="cp-3"
+        label="Câu hỏi cho trợ lý"
+        commands={commands}
+        defaultValue="Gửi báo cáo này cho chị Lan"
+        attachments={
+          <AttachmentList aria-label="File đính kèm">
+            <Attachment name="lich-phat-thang-12.xlsx" size="24 KB" kind="table_chart" />
+          </AttachmentList>
+        }
+      />
+    </Stack>
+  );
+}
+```
+
+### Props of `Composer`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `id` | `string` | yes | Id of the textarea. |
+| `label` | `string` | yes | Accessible name of the textarea (visually hidden). |
+| `name` | `string` | no |  |
+| `placeholder` | `string` | no |  |
+| `hint` | `ReactNode` | no |  |
+| `running` | `boolean` | no | The assistant is answering: Send becomes Stop and Enter does not send. |
+| `onSubmit` | `(value: string) => void` | no | Trimmed text; the box is cleared after it fires. |
+| `onStop` | `() => void` | no |  |
+| `commands` | `ComposerCommand[]` | no | "/" command menu. |
+| `attachments` | `ReactNode` | no | AttachmentList shown above the textarea. |
+| `attachLabel` | `string` | no |  |
+| `sendLabel` | `ReactNode` | no |  |
+| `stopLabel` | `ReactNode` | no |  |
+| `defaultValue` | `string` | no |  |
+| `textareaProps` | `TextareaHTMLAttributes<HTMLTextAreaElement>` | no |  |
+
+Also accepts: `Omit<FormHTMLAttributes<HTMLFormElement>, "onSubmit">` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-composer__input`, `at-composer__bar`, `at-composer__attach`, `at-composer__hint`, `at-composer__send`, `at-composer__stop`, `at-composer__listbox`, `at-composer__option`
+
+## States
+
+- `data-state` = `running`: The assistant is answering: Send is replaced by Stop and Enter does not send
+
+## Accessibility
+
+- The textarea has a (visually hidden) label and is described by the key hint.
+- Enter never sends while an IME is composing (Vietnamese Telex, Japanese).
+- The command menu is a listbox: arrows move, Enter picks, Esc closes.
+- MUST: `.at-composer__attach` has `aria-label` — Icon-only attach button needs a name. (AT-ARIA-01)
+
+## Without JavaScript
+
+A plain form: the textarea posts with the Send button; Stop and the command menu need JavaScript.
+
+## Common mistakes
+
+- Wrong: `Sending on keydown Enter without checking isComposing`
+  Right: `Use the composer behavior (it ignores Enter during IME composition)`
+  Why: Vietnamese and Japanese input methods use Enter to confirm a word.
+
+# Chat
+
+Class root: `at-chat` · group: agent · JS behavior: `data-at-chat`
+
+## Purpose
+
+The assistant conversation: header, message log, composer, note. As a page, or as a panel inside a drawer opened by a floating button.
+
+## Use when
+
+- The AI assistant page
+- An assistant panel docked on the right of any page
+
+## Do not use when
+
+- One-way notices (use toast or alert)
+
+## HTML
+
+```html
+<section class="at-chat" aria-labelledby="ch-1-t" data-at-chat><header class="at-chat__head"><h2 class="at-chat__title" id="ch-1-t">Trợ lý AI</h2><div class="at-chat__tools"><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Hội thoại mới"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-add"/></svg></button><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Lịch sử"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-history"/></svg></button></div></header><div class="at-chat__log" role="log" aria-live="polite" aria-label="Hội thoại" tabindex="0"><div class="at-message at-message--user"><div class="at-message__body"><p>Màn hình nào ở Hà Nội đang offline? Xuất giúp tôi danh sách.</p></div><p class="at-message__meta"><span class="at-message__author">Bạn</span> · <time datetime="2026-11-30T09:12">09:12</time></p></div><div class="at-message at-message--assistant"><span class="at-message__avatar" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg></span><div class="at-message__body"><ul class="at-tool-call__group" aria-label="Các bước"><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">list_screens</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">0,4 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"region": "Hà Nội", "status": "offline"}</pre></div></details></li><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">export_report</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">1,1 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"format": "xlsx", "rows": 2}</pre></div></details></li></ul><div class="at-prose"><p>Có <strong>2 màn hình offline</strong> ở Hà Nội:</p><ul><li>Vincom Bà Triệu · LED 01 (3 giờ)</li><li>Royal City · LCD 04 (25 phút)</li></ul></div><div class="at-file-card"><span class="at-file-card__icon" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-table_chart"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="ch-fc-1">man-hinh-offline-ha-noi.xlsx</p><p class="at-file-card__meta">Excel · 9 KB</p></div><a class="at-btn at-btn--secondary at-btn--sm at-file-card__action" href="#" download aria-describedby="ch-fc-1"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div></div><p class="at-message__meta"><span class="at-message__author">Trợ lý</span> · <time datetime="2026-11-30T09:13">09:13</time></p><div class="at-message__actions"><div class="at-feedback" role="group" aria-label="Đánh giá câu trả lời" data-at-feedback><button class="at-icon-btn at-icon-btn--sm at-feedback__up" type="button" aria-pressed="false" aria-label="Hữu ích"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_up"/></svg></button><button class="at-icon-btn at-icon-btn--sm at-feedback__down" type="button" aria-pressed="false" aria-label="Chưa đúng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_down"/></svg></button></div></div></div><ul class="at-suggestions" aria-label="Gợi ý câu hỏi"><li><button class="at-suggestions__item" type="button">Khởi động lại LED 01</button></li><li><button class="at-suggestions__item" type="button">Lượt phát hôm nay</button></li></ul></div><div class="at-chat__foot"><form class="at-composer" method="post" action="#" data-at-composer><label class="at-sr-only" for="cp-ch1">Câu hỏi cho trợ lý</label><textarea class="at-composer__input" id="cp-ch1" name="message" rows="1" placeholder="Hỏi trợ lý… (gõ / để xem lệnh)" aria-describedby="cp-ch1-h"></textarea><div class="at-composer__bar"><button class="at-icon-btn at-composer__attach" type="button" aria-label="Đính kèm file"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-attach_file"/></svg></button><p class="at-composer__hint" id="cp-ch1-h">Enter để gửi, Shift+Enter để xuống dòng.</p><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-send"/></svg><span class="at-btn__label">Gửi</span></button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-stop"/></svg><span class="at-btn__label">Dừng</span></button></div><script type="application/json" data-at-composer-commands data-at-js-only>[{"label":"/baocao","value":"/baocao ","hint":"Xuất báo cáo lượt phát"},{"label":"/lichphat","value":"/lichphat ","hint":"Tạo lịch phát"},{"label":"/manhinh","value":"/manhinh ","hint":"Tìm màn hình"}]</script></form><p class="at-chat__note">Trợ lý có thể sai. Kiểm tra trước khi duyệt thay đổi.</p></div></section>
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--gap-4"><section class="at-chat" aria-labelledby="ch-2-t" data-at-chat><header class="at-chat__head"><h2 class="at-chat__title" id="ch-2-t">Trợ lý AI (đang trả lời)</h2><div class="at-chat__tools"><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Hội thoại mới"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-add"/></svg></button><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Lịch sử"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-history"/></svg></button></div></header><div class="at-chat__log" role="log" aria-live="polite" aria-label="Hội thoại" tabindex="0"><div class="at-message at-message--user"><div class="at-message__body"><p>Màn hình nào ở Hà Nội đang offline? Xuất giúp tôi danh sách.</p></div><p class="at-message__meta"><span class="at-message__author">Bạn</span> · <time datetime="2026-11-30T09:12">09:12</time></p></div><div class="at-message at-message--assistant"><span class="at-message__avatar" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg></span><div class="at-message__body"><ul class="at-tool-call__group" aria-label="Các bước"><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">list_screens</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">0,4 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"region": "Hà Nội", "status": "offline"}</pre></div></details></li><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">export_report</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">1,1 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"format": "xlsx", "rows": 2}</pre></div></details></li></ul><div class="at-prose"><p>Có <strong>2 màn hình offline</strong> ở Hà Nội:</p><ul><li>Vincom Bà Triệu · LED 01 (3 giờ)</li><li>Royal City · LCD 04 (25 phút)</li></ul></div><section class="at-proposal" aria-labelledby="ch-pr-2"><h3 class="at-proposal__title" id="ch-pr-2">Khởi động lại Vincom Bà Triệu · LED 01</h3><p class="at-proposal__reason">Màn hình offline 3 giờ; lần khởi động lại gần nhất đã khắc phục lỗi tương tự.</p><p class="at-proposal__scope">Ảnh hưởng: 1 màn hình</p><div class="at-proposal__actions"><button class="at-btn at-btn--primary at-btn--sm" type="button">Duyệt</button><button class="at-btn at-btn--ghost at-btn--sm" type="button">Bỏ qua</button></div></section></div><p class="at-message__meta"><span class="at-message__author">Trợ lý</span> · <time datetime="2026-11-30T09:13">09:13</time></p><div class="at-message__actions"><div class="at-feedback" role="group" aria-label="Đánh giá câu trả lời" data-at-feedback><button class="at-icon-btn at-icon-btn--sm at-feedback__up" type="button" aria-pressed="false" aria-label="Hữu ích"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_up"/></svg></button><button class="at-icon-btn at-icon-btn--sm at-feedback__down" type="button" aria-pressed="false" aria-label="Chưa đúng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_down"/></svg></button></div></div></div><div class="at-message at-message--assistant" data-state="streaming"><span class="at-message__avatar" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg></span><div class="at-message__body"><p>Đang kiểm tra lịch sử kết nối của LED 01</p></div><p class="at-message__meta"><span class="at-message__author">Trợ lý</span> · <time datetime="2026-11-30T09:13">09:13</time></p></div></div><div class="at-chat__foot"><form class="at-composer" method="post" action="#" data-at-composer data-state="running"><label class="at-sr-only" for="cp-ch2">Câu hỏi cho trợ lý</label><textarea class="at-composer__input" id="cp-ch2" name="message" rows="1" placeholder="Hỏi trợ lý… (gõ / để xem lệnh)" aria-describedby="cp-ch2-h"></textarea><div class="at-composer__bar"><button class="at-icon-btn at-composer__attach" type="button" aria-label="Đính kèm file"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-attach_file"/></svg></button><p class="at-composer__hint" id="cp-ch2-h">Enter để gửi, Shift+Enter để xuống dòng.</p><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-send"/></svg><span class="at-btn__label">Gửi</span></button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-stop"/></svg><span class="at-btn__label">Dừng</span></button></div><script type="application/json" data-at-composer-commands data-at-js-only>[{"label":"/baocao","value":"/baocao ","hint":"Xuất báo cáo lượt phát"},{"label":"/lichphat","value":"/lichphat ","hint":"Tạo lịch phát"},{"label":"/manhinh","value":"/manhinh ","hint":"Tìm màn hình"}]</script></form><p class="at-chat__note">Trợ lý có thể sai. Kiểm tra trước khi duyệt thay đổi.</p></div></section><button class="at-btn at-btn--primary at-chat__launcher" type="button" aria-label="Mở trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg><span class="at-btn__label">Trợ lý</span></button></div>
+```
+
+## React
+
+Import from `@adtrue/react`: `Chat`, `ChatLog`, `ChatFoot`, `ChatNote`, `ChatLauncher`.
+Client component (`"use client"`): it attaches the `chat` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Chat, ChatFoot, ChatLog, ChatNote, Composer, Feedback, FileCard, IconButton, Message, Prose, Suggestion, Suggestions, ToolCall, ToolCallGroup } from "@adtrue/react";
+
+const commands = [
+  { label: "/baocao", value: "/baocao ", hint: "Xuất báo cáo lượt phát" },
+  { label: "/lichphat", value: "/lichphat ", hint: "Tạo lịch phát" },
+  { label: "/manhinh", value: "/manhinh ", hint: "Tìm màn hình" },
+];
+const tools = (
+  <>
+    <IconButton size="sm" label="Hội thoại mới" icon="add" />
+    <IconButton size="sm" label="Lịch sử" icon="history" />
+  </>
+);
+const steps = (
+  <ToolCallGroup aria-label="Các bước">
+    <ToolCall status="done" name="list_screens" time="0,4 giây" io={'{"region": "Hà Nội", "status": "offline"}'} />
+    <ToolCall status="done" name="export_report" time="1,1 giây" io={'{"format": "xlsx", "rows": 2}'} />
+  </ToolCallGroup>
+);
+const answer = (
+  <Prose>
+    <p>Có <strong>2 màn hình offline</strong> ở Hà Nội:</p>
+    <ul><li>Vincom Bà Triệu · LED 01 (3 giờ)</li><li>Royal City · LCD 04 (25 phút)</li></ul>
+  </Prose>
+);
+const question = (
+  <Message role="user" author="Bạn" time="09:12" dateTime="2026-11-30T09:12"><p>Màn hình nào ở Hà Nội đang offline? Xuất giúp tôi danh sách.</p></Message>
+);
+
+export default function Example() {
+  return (
+    <Chat title="Trợ lý AI" titleId="ch-1-t" tools={tools}>
+      <ChatLog>
+        {question}
+        <Message role="assistant" author="Trợ lý" time="09:13" dateTime="2026-11-30T09:13" actions={<Feedback />}>
+          {steps}
+          {answer}
+          <FileCard id="ch-fc-1" name="man-hinh-offline-ha-noi.xlsx" format="Excel" size="9 KB" icon="table_chart" href="#" />
+        </Message>
+        <Suggestions aria-label="Gợi ý câu hỏi">
+          <Suggestion>Khởi động lại LED 01</Suggestion>
+          <Suggestion>Lượt phát hôm nay</Suggestion>
+        </Suggestions>
+      </ChatLog>
+      <ChatFoot>
+        <Composer id="cp-ch1" label="Câu hỏi cho trợ lý" commands={commands} />
+        <ChatNote>Trợ lý có thể sai. Kiểm tra trước khi duyệt thay đổi.</ChatNote>
+      </ChatFoot>
+    </Chat>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Chat, ChatFoot, ChatLauncher, ChatLog, ChatNote, Composer, Feedback, IconButton, Message, Proposal, Prose, Stack, ToolCall, ToolCallGroup } from "@adtrue/react";
+
+const commands = [
+  { label: "/baocao", value: "/baocao ", hint: "Xuất báo cáo lượt phát" },
+  { label: "/lichphat", value: "/lichphat ", hint: "Tạo lịch phát" },
+  { label: "/manhinh", value: "/manhinh ", hint: "Tìm màn hình" },
+];
+const tools = (
+  <>
+    <IconButton size="sm" label="Hội thoại mới" icon="add" />
+    <IconButton size="sm" label="Lịch sử" icon="history" />
+  </>
+);
+const steps = (
+  <ToolCallGroup aria-label="Các bước">
+    <ToolCall status="done" name="list_screens" time="0,4 giây" io={'{"region": "Hà Nội", "status": "offline"}'} />
+    <ToolCall status="done" name="export_report" time="1,1 giây" io={'{"format": "xlsx", "rows": 2}'} />
+  </ToolCallGroup>
+);
+const answer = (
+  <Prose>
+    <p>Có <strong>2 màn hình offline</strong> ở Hà Nội:</p>
+    <ul><li>Vincom Bà Triệu · LED 01 (3 giờ)</li><li>Royal City · LCD 04 (25 phút)</li></ul>
+  </Prose>
+);
+const question = (
+  <Message role="user" author="Bạn" time="09:12" dateTime="2026-11-30T09:12"><p>Màn hình nào ở Hà Nội đang offline? Xuất giúp tôi danh sách.</p></Message>
+);
+
+export default function Example() {
+  return (
+    <Stack gap={4}>
+      <Chat title="Trợ lý AI (đang trả lời)" titleId="ch-2-t" tools={tools}>
+        <ChatLog>
+          {question}
+          <Message role="assistant" author="Trợ lý" time="09:13" dateTime="2026-11-30T09:13" actions={<Feedback />}>
+            {steps}
+            {answer}
+            <Proposal titleId="ch-pr-2" title="Khởi động lại Vincom Bà Triệu · LED 01" reason="Màn hình offline 3 giờ; lần khởi động lại gần nhất đã khắc phục lỗi tương tự." scope="Ảnh hưởng: 1 màn hình" />
+          </Message>
+          <Message role="assistant" author="Trợ lý" time="09:13" dateTime="2026-11-30T09:13" streaming><p>Đang kiểm tra lịch sử kết nối của LED 01</p></Message>
+        </ChatLog>
+        <ChatFoot>
+          <Composer id="cp-ch2" label="Câu hỏi cho trợ lý" commands={commands} running />
+          <ChatNote>Trợ lý có thể sai. Kiểm tra trước khi duyệt thay đổi.</ChatNote>
+        </ChatFoot>
+      </Chat>
+      <ChatLauncher label="Mở trợ lý AI" />
+    </Stack>
+  );
+}
+```
+
+### Props of `Chat`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `title` | `ReactNode` | yes |  |
+| `titleId` | `string` | yes |  |
+| `tools` | `ReactNode` | no | Icon buttons in the header (new conversation, history). |
+| `variant` | `"page" \| "panel"` | no | "panel": borderless, to fill a Drawer. |
+| `titleProps` | `HTMLAttributes<HTMLHeadingElement>` | no |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: `at-chat--panel`
+- Elements: `at-chat__head`, `at-chat__title`, `at-chat__tools`, `at-chat__log`, `at-chat__jump`, `at-chat__foot`, `at-chat__note`, `at-chat__launcher`
+- May sit outside `at-chat`: `at-chat__launcher`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- The log is role="log" with aria-live="polite": new messages are announced without stealing focus.
+- The log follows new messages only while the reader is at the bottom; otherwise a "Tin mới" button appears.
+- The panel form lives in an at-drawer (focus trap, Esc closes, focus returns to the launcher).
+- MUST: `.at-chat__log` has `role`, `aria-label` — The log needs role="log" and a name. (AT-ARIA-01)
+
+## Without JavaScript
+
+Static log and a plain form composer (full page reload per question). New-message following needs JavaScript.
+
+## Common mistakes
+
+- Wrong: `log.scrollTop = log.scrollHeight on every streamed chunk`
+  Right: `Let the chat behavior follow only while the reader is at the bottom`
+  Why: Jumping to the bottom while someone reads an earlier answer loses their place.

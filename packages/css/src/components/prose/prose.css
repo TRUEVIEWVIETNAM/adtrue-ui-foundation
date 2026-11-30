@@ -1,0 +1,88 @@
+.at-prose {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+  overflow-wrap: anywhere;
+}
+.at-prose > :first-child {
+  margin-top: 0;
+}
+.at-prose > :last-child {
+  margin-bottom: 0;
+}
+.at-prose p,
+.at-prose ul,
+.at-prose ol,
+.at-prose blockquote,
+.at-prose table,
+.at-prose pre {
+  margin: 0 0 var(--at-space-3);
+}
+.at-prose h2,
+.at-prose h3,
+.at-prose h4 {
+  margin: var(--at-space-4) 0 var(--at-space-2);
+  font-weight: var(--at-font-weight-semibold);
+}
+.at-prose h2 {
+  font-size: var(--at-font-size-lg);
+  line-height: var(--at-line-height-lg);
+}
+.at-prose h3,
+.at-prose h4 {
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+}
+.at-prose ul,
+.at-prose ol {
+  padding-left: var(--at-space-6);
+}
+.at-prose li + li {
+  margin-top: var(--at-space-1);
+}
+.at-prose strong {
+  font-weight: var(--at-font-weight-semibold);
+}
+.at-prose a {
+  color: var(--at-color-link);
+}
+.at-prose code {
+  padding: 0 var(--at-space-1);
+  color: inherit;
+  border-radius: var(--at-radius-sm);
+  background-color: var(--at-color-surface-hover);
+  font-family: var(--at-font-mono);
+  font-size: var(--at-font-size-sm);
+}
+.at-prose blockquote {
+  padding-left: var(--at-space-3);
+  border-left: 2px solid var(--at-color-border);
+  color: var(--at-color-text-muted);
+}
+.at-prose hr {
+  margin: var(--at-space-4) 0;
+  border: 0;
+  border-top: 1px solid var(--at-color-border);
+}
+.at-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--at-font-size-sm);
+  font-feature-settings: "tnum" 1;
+}
+.at-prose th,
+.at-prose td {
+  padding: var(--at-space-1) var(--at-space-3);
+  border-bottom: 1px solid var(--at-color-border);
+  text-align: left;
+}
+.at-prose th {
+  color: var(--at-color-text-muted);
+  font-weight: var(--at-font-weight-medium);
+}

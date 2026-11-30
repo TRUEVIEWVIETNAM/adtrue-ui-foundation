@@ -1,0 +1,115 @@
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  .ent-wrap{display:grid;gap:30px}
+  .ent{display:flex;min-height:380px;border-radius:10px;overflow:hidden;font-family:Inter,sans-serif;font-size:13px;color:#18181b;background:#fafafa;border:1px solid #e4e4e7;font-feature-settings:"tnum" 1}
+  .ent *{box-sizing:border-box}
+  .ent-side{width:176px;flex:none;padding:14px 10px;display:flex;flex-direction:column}
+  .ent-logo{font-family:Montserrat,sans-serif;font-weight:800;font-size:17px;margin:2px 8px 18px;letter-spacing:-.4px}
+  .ent-logo span{background:linear-gradient(90deg,#76f2f5,#855dff 45%,#bb40ff 70%,#ea694d);-webkit-background-clip:text;color:transparent}
+  .ent-sec{font-size:11px;font-weight:500;margin:14px 8px 4px}
+  .ent-nav{padding:6px 8px;border-radius:6px;margin-bottom:1px;display:flex;gap:8px;align-items:center}
+  .ent-nav i{width:14px;height:14px;border-radius:3px;border:1.5px solid currentColor;opacity:.7;flex:none}
+  .ent-main{flex:1;padding:18px 22px;min-width:0}
+  .ent-crumb{font-size:12px;color:#71717a;margin-bottom:4px}
+  .ent-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}
+  .ent-h{font-size:20px;font-weight:600;margin:0;letter-spacing:-.2px}
+  .ent-actions{display:flex;gap:8px}
+  .ent-btn{border:1px solid transparent;border-radius:6px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:500;color:#fff;background:#5b3cc4}
+  .ent-btn2{border:1px solid #e4e4e7;border-radius:6px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:500;background:#fff;color:#27272a}
+  .ent-input{border:1px solid #e4e4e7;border-radius:6px;padding:6px 10px;font:inherit;font-size:12.5px;width:180px;background:#fff}
+  .ent-stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #e4e4e7;border-radius:8px;background:#fff;margin-bottom:14px}
+  .ent-stat{padding:12px 14px}
+  .ent-stat+.ent-stat{border-left:1px solid #f0f0f2}
+  .ent-lbl{font-size:12px;color:#71717a;font-weight:500}
+  .ent-num{font-size:22px;font-weight:600;margin-top:4px;letter-spacing:-.3px}
+  .ent-num small{font-size:13px;color:#a1a1aa;font-weight:500}
+  .ent-delta{font-size:11.5px;margin-top:2px;color:#71717a}
+  .ent-delta.up{color:#15803d}.ent-delta.dn{color:#b91c1c}
+  .ent-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e4e4e7;border-radius:8px;overflow:hidden}
+  .ent-table caption{text-align:left;font-weight:600;font-size:13.5px;padding:0 0 8px}
+  .ent-table th{text-align:left;font-size:11.5px;font-weight:500;color:#71717a;background:#fafafa;padding:8px 12px;border-bottom:1px solid #e4e4e7}
+  .ent-table td{padding:9px 12px;border-bottom:1px solid #f0f0f2}
+  .ent-table tr:last-child td{border-bottom:0}
+  .ent-table td.num{text-align:right;color:#3f3f46}
+  .ent-st{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#3f3f46}
+  .ent-st::before{content:"";width:7px;height:7px;border-radius:50%}
+  .ent-st.ok::before{background:#16a34a}.ent-st.bad::before{background:#dc2626}.ent-st.warn::before{background:#d97706}
+  .ent-link{color:#5b3cc4;font-weight:500}
+  .ent-note{font-size:13px;line-height:1.55;margin-top:8px}
+
+  /* D — sidebar sáng */
+  .D .ent-side{background:#fff;border-right:1px solid #e4e4e7;color:#3f3f46}
+  .D .ent-sec{color:#a1a1aa}
+  .D .ent-nav.on{background:#f4f2fb;color:#4c2fae;font-weight:500}
+  .D .ent-nav.on i{opacity:1}
+
+  /* E — sidebar navy */
+  .E .ent-side{background:#1b1440;color:#c9c4e6}
+  .E .ent-sec{color:#8a83b8}
+  .E .ent-nav.on{background:rgba(255,255,255,.09);color:#fff;font-weight:500}
+
+  /* F — sidebar trung tính đậm */
+  .F .ent-side{background:#18181b;color:#d4d4d8}
+  .F .ent-sec{color:#71717a}
+  .F .ent-nav.on{background:#27272a;color:#fff;font-weight:500}
+  .F .ent-nav.on i{border-color:#a48bff;opacity:1}
+
+  .ent-card.selected{outline:3px solid #5b3cc4;outline-offset:5px;border-radius:12px}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:6px 0 22px}
+  .rules div{border:1px solid var(--border,#e4e4e7);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.5}
+</style>
+
+<h2>Hướng “enterprise”: tiết chế màu</h2>
+<p class="subtitle">Bỏ thẻ tô màu và vạch màu. Màu thương hiệu chỉ còn ở logo, nút chính, mục đang chọn và liên kết. Màu trạng thái chỉ là chấm nhỏ. Cả ba bản dùng chung phần nội dung, chỉ khác thanh bên trái.</p>
+
+<div class="rules">
+  <div><b>Một font Inter</b> cho toàn bộ giao diện, số căn đều (tabular). Montserrat chỉ còn trong logo.</div>
+  <div><b>Tím #5b3cc4</b>, trầm hơn tím của Cloud và Hub; chiếm dưới khoảng 5% diện tích màn hình.</div>
+  <div><b>Nền xám trung tính</b>, viền 1px, bo góc 6–8px, không bóng, không gradient (trừ logo).</div>
+  <div><b>Bảng là nhân vật chính</b>: chữ 13px, dòng thoáng, nhãn cột xám, số căn phải.</div>
+</div>
+
+<div class="ent-wrap">
+<!-- shared content via repetition -->
+  <div class="ent-card" data-choice="d" onclick="toggleSelect(this)">
+    <h3>D · Thanh bên sáng (kiểu Stripe, Vercel)</h3>
+    <div class="ent D">
+      <div class="ent-side"><div class="ent-logo"><span>adtrue</span></div><div class="ent-nav on"><i></i>Tổng quan</div><div class="ent-sec">Nội dung</div><div class="ent-nav"><i></i>Thư viện media</div><div class="ent-nav"><i></i>Playlists</div><div class="ent-sec">Thiết bị</div><div class="ent-nav"><i></i>Màn hình</div><div class="ent-nav"><i></i>Nhóm màn hình</div></div>
+      <div class="ent-main">
+        <div class="ent-crumb">Công ty ATT Việt Nam</div>
+        <div class="ent-top"><p class="ent-h">Tổng quan</p><div class="ent-actions"><input class="ent-input" placeholder="Tìm màn hình…"><button class="ent-btn2">Xuất báo cáo</button><button class="ent-btn">Thêm màn hình</button></div></div>
+        <div class="ent-stats"><div class="ent-stat"><div class="ent-lbl">Màn hình online</div><div class="ent-num">2 <small>/ 43</small></div><div class="ent-delta up">+1 so với hôm qua</div></div><div class="ent-stat"><div class="ent-lbl">Phát thành công</div><div class="ent-num">100%</div><div class="ent-delta">64 lượt phát</div></div><div class="ent-stat"><div class="ent-lbl">Đạt kế hoạch phát</div><div class="ent-num">1,4%</div><div class="ent-delta dn">223 / 15.442 lượt</div></div><div class="ent-stat"><div class="ent-lbl">Lỗi phát</div><div class="ent-num">0</div><div class="ent-delta">Không đổi</div></div></div>
+        <table class="ent-table"><caption>Màn hình cần chú ý</caption><thead><tr><th>Màn hình</th><th>Nhóm</th><th>Trạng thái</th><th style="text-align:right">Lượt phát hôm nay</th><th></th></tr></thead><tbody><tr><td>Vincom Bà Triệu · LED 01</td><td>Hà Nội</td><td><span class="ent-st ok">Online</span></td><td class="num">1.204</td><td><span class="ent-link">Xem</span></td></tr><tr><td>Aeon Tân Phú · Kiosk 03</td><td>TP.HCM</td><td><span class="ent-st bad">Offline 3 giờ</span></td><td class="num">0</td><td><span class="ent-link">Xem</span></td></tr><tr><td>Big C Đà Nẵng · LCD 12</td><td>Miền Trung</td><td><span class="ent-st warn">Lỗi file</span></td><td class="num">87</td><td><span class="ent-link">Xem</span></td></tr></tbody></table>
+      </div>
+    </div>
+    <p class="ent-note">Sạch và “phẳng” nhất, nội dung nổi lên trên hết. Đổi lại, thương hiệu AdTRUE nhạt hơn: chỉ còn nhận ra qua logo và nút tím.</p>
+  </div>
+
+  <div class="ent-card" data-choice="e" onclick="toggleSelect(this)">
+    <h3>E · Giữ thanh bên navy AdTRUE (kiểu Atlassian, Azure) — mình đề xuất</h3>
+    <div class="ent E">
+      <div class="ent-side"><div class="ent-logo"><span>adtrue</span></div><div class="ent-nav on"><i></i>Tổng quan</div><div class="ent-sec">Nội dung</div><div class="ent-nav"><i></i>Thư viện media</div><div class="ent-nav"><i></i>Playlists</div><div class="ent-sec">Thiết bị</div><div class="ent-nav"><i></i>Màn hình</div><div class="ent-nav"><i></i>Nhóm màn hình</div></div>
+      <div class="ent-main">
+        <div class="ent-crumb">Công ty ATT Việt Nam</div>
+        <div class="ent-top"><p class="ent-h">Tổng quan</p><div class="ent-actions"><input class="ent-input" placeholder="Tìm màn hình…"><button class="ent-btn2">Xuất báo cáo</button><button class="ent-btn">Thêm màn hình</button></div></div>
+        <div class="ent-stats"><div class="ent-stat"><div class="ent-lbl">Màn hình online</div><div class="ent-num">2 <small>/ 43</small></div><div class="ent-delta up">+1 so với hôm qua</div></div><div class="ent-stat"><div class="ent-lbl">Phát thành công</div><div class="ent-num">100%</div><div class="ent-delta">64 lượt phát</div></div><div class="ent-stat"><div class="ent-lbl">Đạt kế hoạch phát</div><div class="ent-num">1,4%</div><div class="ent-delta dn">223 / 15.442 lượt</div></div><div class="ent-stat"><div class="ent-lbl">Lỗi phát</div><div class="ent-num">0</div><div class="ent-delta">Không đổi</div></div></div>
+        <table class="ent-table"><caption>Màn hình cần chú ý</caption><thead><tr><th>Màn hình</th><th>Nhóm</th><th>Trạng thái</th><th style="text-align:right">Lượt phát hôm nay</th><th></th></tr></thead><tbody><tr><td>Vincom Bà Triệu · LED 01</td><td>Hà Nội</td><td><span class="ent-st ok">Online</span></td><td class="num">1.204</td><td><span class="ent-link">Xem</span></td></tr><tr><td>Aeon Tân Phú · Kiosk 03</td><td>TP.HCM</td><td><span class="ent-st bad">Offline 3 giờ</span></td><td class="num">0</td><td><span class="ent-link">Xem</span></td></tr><tr><td>Big C Đà Nẵng · LCD 12</td><td>Miền Trung</td><td><span class="ent-st warn">Lỗi file</span></td><td class="num">87</td><td><span class="ent-link">Xem</span></td></tr></tbody></table>
+      </div>
+    </div>
+    <p class="ent-note">Vùng nội dung vẫn tiết chế như D, nhưng thanh navy #1b1440 (đang dùng ở cả Cloud lẫn Hub) giữ nhận diện AdTRUE. Người dùng cũ chuyển sang không thấy lạ. Mình chọn bản này.</p>
+  </div>
+
+  <div class="ent-card" data-choice="f" onclick="toggleSelect(this)">
+    <h3>F · Thanh bên trung tính đậm (kiểu GitHub, Linear)</h3>
+    <div class="ent F">
+      <div class="ent-side"><div class="ent-logo"><span>adtrue</span></div><div class="ent-nav on"><i></i>Tổng quan</div><div class="ent-sec">Nội dung</div><div class="ent-nav"><i></i>Thư viện media</div><div class="ent-nav"><i></i>Playlists</div><div class="ent-sec">Thiết bị</div><div class="ent-nav"><i></i>Màn hình</div><div class="ent-nav"><i></i>Nhóm màn hình</div></div>
+      <div class="ent-main">
+        <div class="ent-crumb">Công ty ATT Việt Nam</div>
+        <div class="ent-top"><p class="ent-h">Tổng quan</p><div class="ent-actions"><input class="ent-input" placeholder="Tìm màn hình…"><button class="ent-btn2">Xuất báo cáo</button><button class="ent-btn">Thêm màn hình</button></div></div>
+        <div class="ent-stats"><div class="ent-stat"><div class="ent-lbl">Màn hình online</div><div class="ent-num">2 <small>/ 43</small></div><div class="ent-delta up">+1 so với hôm qua</div></div><div class="ent-stat"><div class="ent-lbl">Phát thành công</div><div class="ent-num">100%</div><div class="ent-delta">64 lượt phát</div></div><div class="ent-stat"><div class="ent-lbl">Đạt kế hoạch phát</div><div class="ent-num">1,4%</div><div class="ent-delta dn">223 / 15.442 lượt</div></div><div class="ent-stat"><div class="ent-lbl">Lỗi phát</div><div class="ent-num">0</div><div class="ent-delta">Không đổi</div></div></div>
+        <table class="ent-table"><caption>Màn hình cần chú ý</caption><thead><tr><th>Màn hình</th><th>Nhóm</th><th>Trạng thái</th><th style="text-align:right">Lượt phát hôm nay</th><th></th></tr></thead><tbody><tr><td>Vincom Bà Triệu · LED 01</td><td>Hà Nội</td><td><span class="ent-st ok">Online</span></td><td class="num">1.204</td><td><span class="ent-link">Xem</span></td></tr><tr><td>Aeon Tân Phú · Kiosk 03</td><td>TP.HCM</td><td><span class="ent-st bad">Offline 3 giờ</span></td><td class="num">0</td><td><span class="ent-link">Xem</span></td></tr><tr><td>Big C Đà Nẵng · LCD 12</td><td>Miền Trung</td><td><span class="ent-st warn">Lỗi file</span></td><td class="num">87</td><td><span class="ent-link">Xem</span></td></tr></tbody></table>
+      </div>
+    </div>
+    <p class="ent-note">Nghiêm túc, trung tính nhất, hợp công cụ kỹ thuật. Nhưng trông giống hàng nghìn sản phẩm khác, gần như mất màu AdTRUE.</p>
+  </div>
+</div>

@@ -34,4 +34,19 @@ describe("events and imperative API", () => {
     expect(() => setValue(div, 1)).not.toThrow();
     expect(() => setOpen(div, true)).not.toThrow();
   });
+
+  it("composer and feedback register in lib without auto-init", () => {
+    document.body.innerHTML = `<div class="at-feedback" role="group" aria-label="x" data-at-feedback><button class="at-feedback__up" type="button" aria-pressed="false" aria-label="up"></button><button class="at-feedback__down" type="button" aria-pressed="false" aria-label="down"></button></div>`;
+    const fb = document.querySelector<HTMLElement>(".at-feedback")!;
+    const seen: unknown[] = [];
+    fb.addEventListener("at:change", (e) => seen.push((e as CustomEvent).detail.value));
+    fb.querySelector<HTMLButtonElement>(".at-feedback__up")!.click();
+    expect(seen).toEqual([]); // not initialised yet: lib never auto-inits
+    init(document);
+    fb.querySelector<HTMLButtonElement>(".at-feedback__up")!.click();
+    expect(seen).toEqual(["up"]);
+    setValue(fb, "down");
+    expect(fb.querySelector(".at-feedback__down")!.getAttribute("aria-pressed")).toBe("true");
+    expect(seen).toEqual(["up"]);
+  });
 });

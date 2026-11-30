@@ -89,3 +89,8 @@ body { font-feature-settings: "tnum" 1; }
   color: var(--at-color-text);
   font-weight: 600;
 }
+
+/* The chat launcher floats bottom-right in an app; inside an example frame it stays in the flow. */
+.at-doc-demo .at-chat__launcher {
+  position: static;
+}

@@ -33,6 +33,12 @@ A 2–4 column grid that becomes one column on phones.
   <div class="at-grid__cell">TP.HCM · 20 màn hình</div>
   <div class="at-grid__cell" data-at-longtext>Đà Nẵng · 5 màn hình</div>
 </div>
+<div class="at-grid at-grid--dense">
+  <div class="at-grid__cell">LED 01</div>
+  <div class="at-grid__cell">LED 02</div>
+  <div class="at-grid__cell">Kiosk 03</div>
+  <div class="at-grid__cell">LCD 04</div>
+</div>
 ```
 
 ## React
@@ -61,11 +67,19 @@ import { Grid, GridCell } from "@adtrue/react";
 
 export default function Example() {
   return (
+    <>
     <Grid cols={2}>
       <GridCell>Hà Nội · 18 màn hình</GridCell>
       <GridCell>TP.HCM · 20 màn hình</GridCell>
       <GridCell data-at-longtext="">Đà Nẵng · 5 màn hình</GridCell>
     </Grid>
+    <Grid dense>
+      <GridCell>LED 01</GridCell>
+      <GridCell>LED 02</GridCell>
+      <GridCell>Kiosk 03</GridCell>
+      <GridCell>LCD 04</GridCell>
+    </Grid>
+    </>
   );
 }
 ```
@@ -75,12 +89,13 @@ export default function Example() {
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `cols` | `2 \| 3 \| 4` | no | Columns from 1024px (2 from 768px, 1 on phones). |
+| `dense` | `boolean` | no | Small tiles (thumbnails): 2 columns on phones, 3 from 768px, 4 from 1024px. Overrides cols. |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-grid--cols-2`, `at-grid--cols-3`, `at-grid--cols-4`
+- Modifiers: `at-grid--cols-2`, `at-grid--cols-3`, `at-grid--cols-4`, `at-grid--dense`
 - Elements: `at-grid__cell`
 
 ## States

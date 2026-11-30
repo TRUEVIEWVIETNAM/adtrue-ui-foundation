@@ -15,6 +15,11 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Plain links (no component class) inside an AdTRUE region use the link token, not the browser's blue. */
+.at-root :where(a:not([class])) {
+  color: var(--at-color-link);
+}
+
 /* Visually hidden, still read by screen readers. */
 .at-sr-only {
   position: absolute;

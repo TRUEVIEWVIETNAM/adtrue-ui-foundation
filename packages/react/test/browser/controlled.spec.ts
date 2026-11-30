@@ -199,3 +199,39 @@ test("DateRangePicker uncontrolled: hidden inputs keep the picked range", async 
   await expect(page.locator('input[data-at-iso="dr-1-from"]')).toHaveValue("2026-11-10");
   await expect(page.locator('input[data-at-iso="dr-1-to"]')).toHaveValue("2026-11-12");
 });
+
+test("Composer onSubmit gets the text; running shows Stop and onStop fires", async ({ page }) => {
+  await page.goto(fixture("composer-submit"));
+  await ready(page);
+  const box = page.locator(".at-composer__input");
+  await box.fill("Màn hình nào offline?");
+  await box.press("Enter");
+  await expect.poll(() => page.evaluate(() => window.__sent)).toEqual(["Màn hình nào offline?"]);
+  await expect(page.locator(".at-composer__stop")).toBeVisible();
+  await page.locator(".at-composer__stop").click();
+  await expect.poll(() => page.evaluate(() => window.__stops)).toBe(1);
+  await expect(page.locator(".at-composer__send")).toBeVisible();
+});
+
+test("Feedback controlled: parent can reject a vote", async ({ page }) => {
+  await page.goto(fixture("feedback-controlled"));
+  await ready(page);
+  await page.locator(".at-feedback__up").click();
+  await expect(page.locator(".at-feedback__up")).toHaveAttribute("aria-pressed", "true");
+  await page.locator(".at-feedback__down").click();
+  await expect.poll(() => page.evaluate(() => window.__votes)).toEqual(["up", "down"]);
+  await expect(page.locator(".at-feedback__up")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".at-feedback__down")).toHaveAttribute("aria-pressed", "false");
+});
+
+test("Chat keeps the reader's position while React appends streamed text", async ({ page }) => {
+  await page.goto(fixture("chat-stream"));
+  await ready(page);
+  const log = page.locator(".at-chat__log");
+  await log.evaluate((el) => (el.scrollTop = 100));
+  await log.dispatchEvent("scroll");
+  await page.evaluate(() => window.__startStream());
+  await page.waitForTimeout(500);
+  expect(await log.evaluate((el) => el.scrollTop)).toBe(100);
+  await expect(page.locator(".at-chat__jump")).toBeVisible();
+});

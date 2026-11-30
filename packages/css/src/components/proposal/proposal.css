@@ -1,0 +1,48 @@
+.at-proposal {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--at-space-2);
+  max-width: 560px;
+  margin: 0;
+  padding: var(--at-space-4);
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+}
+.at-proposal__title {
+  margin: 0;
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-md);
+  overflow-wrap: anywhere;
+}
+.at-proposal__reason {
+  margin: 0;
+}
+.at-proposal__scope {
+  margin: 0;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+}
+.at-proposal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--at-space-2);
+  margin: var(--at-space-1) 0 0;
+}
+.at-proposal__result {
+  display: flex;
+  align-items: center;
+  gap: var(--at-space-2);
+  margin: 0;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+}
+.at-proposal[data-state="approved"] .at-proposal__result {
+  color: var(--at-color-success-text);
+}

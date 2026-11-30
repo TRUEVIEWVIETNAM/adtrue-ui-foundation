@@ -8,12 +8,25 @@ const POSITION_ONLY = /^(\s*(position|left|top|right|bottom|inset)\s*:[^;]*;?)+\
 export function normalizeHtml(html: string): string {
   const { document } = parseHTML(`<!doctype html><html><body><div id="__root">${html}</div></body></html>`);
   const out: string[] = [];
+  const text = (t: string, depth: number) => {
+    const v = t.replace(/\s+/g, " ").trim();
+    if (v) out.push(`${"  ".repeat(depth)}"${v}"`);
+  };
+  /** Adjacent text nodes count as one (linkedom splits text at entities such as &quot;). */
+  const children = (parent: Node, depth: number) => {
+    let buf = "";
+    parent.childNodes.forEach((c) => {
+      if (c.nodeType === 3) {
+        buf += c.textContent ?? "";
+        return;
+      }
+      text(buf, depth);
+      buf = "";
+      walk(c, depth);
+    });
+    text(buf, depth);
+  };
   const walk = (node: Node, depth: number) => {
-    if (node.nodeType === 3) {
-      const t = (node.textContent ?? "").replace(/\s+/g, " ").trim();
-      if (t) out.push(`${"  ".repeat(depth)}"${t}"`);
-      return;
-    }
     if (node.nodeType !== 1) return;
     const el = node as Element;
     // React 19 server rendering hoists resource hints (<link rel="preload">) for images; not component markup.
@@ -34,8 +47,8 @@ export function normalizeHtml(html: string): string {
       })
       .sort();
     out.push(`${"  ".repeat(depth)}<${el.tagName.toLowerCase()}${attrs.length ? " " + attrs.join(" ") : ""}>`);
-    el.childNodes.forEach((c) => walk(c, depth + 1));
+    children(el, depth + 1);
   };
-  document.getElementById("__root")!.childNodes.forEach((c) => walk(c, 0));
+  children(document.getElementById("__root")!, 0);
   return out.join("\n");
 }

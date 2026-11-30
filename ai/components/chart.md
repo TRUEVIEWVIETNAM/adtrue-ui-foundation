@@ -85,6 +85,7 @@ export default function Example() {
 | `titleId` | `string` | yes | Id of the title (aria-labelledby). |
 | `meta` | `ReactNode` | no |  |
 | `summary` | `string` | no | Text summary of what the chart shows (aria-label of the canvas). |
+| `ratio` | `string` | no | Canvas aspect ratio, e.g. "3 / 1" (sets --at-chart-ratio; default 16 / 9). |
 | `legend` | `{ label: ReactNode; series: 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8; }[]` | no |  |
 | `legendLabel` | `string` | no |  |
 | `empty` | `ReactNode` | no | Shown instead of the canvas when there is no data. |

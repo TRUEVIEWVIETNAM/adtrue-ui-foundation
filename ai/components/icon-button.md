@@ -66,7 +66,7 @@ export default function Example() {
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `label` | `string` | yes | Accessible name (aria-label), required. |
-| `icon` | `"warning" \| "info" \| "dashboard" \| "smart_toy" \| "perm_media" \| "queue_music" \| "calendar_month" \| "inbox" \| "monitor" \| "hub" \| "devices" \| "lan" \| "bar_chart" \| "settings" \| "person" \| "group" \| "apartment" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "add" \| "edit" \| "delete" \| "download" \| "upload" \| "filter_list" \| "more_vert" \| "chevron_left" \| "chevron_right" \| "keyboard_arrow_down" \| "close" \| "check" \| "error" \| "check_circle" \| "menu" \| "dark_mode" \| "light_mode" \| "language" \| "visibility" \| "visibility_off"` | yes |  |
+| `icon` | `"warning" \| "info" \| "dashboard" \| "smart_toy" \| "perm_media" \| "queue_music" \| "calendar_month" \| "inbox" \| "monitor" \| "hub" \| "devices" \| "lan" \| "bar_chart" \| "settings" \| "person" \| "group" \| "apartment" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "add" \| "edit" \| "delete" \| "download" \| "upload" \| "filter_list" \| "more_vert" \| "chevron_left" \| "chevron_right" \| "keyboard_arrow_down" \| "close" \| "check" \| "error" \| "check_circle" \| "menu" \| "dark_mode" \| "light_mode" \| "language" \| "visibility" \| "visibility_off" \| "chat" \| "send" \| "stop" \| "attach_file" \| "content_copy" \| "thumb_up" \| "thumb_down" \| "build" \| "description" \| "table_chart" \| "picture_as_pdf" \| "draft" \| "image" \| "arrow_downward" \| "schedule" \| "more_horiz"` | yes |  |
 | `variant` | `"secondary"` | no |  |
 | `size` | `"sm" \| "md" \| "lg"` | no |  |
 

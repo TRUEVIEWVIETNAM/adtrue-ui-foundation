@@ -238,11 +238,12 @@ Hướng dẫn này không có nghĩa là chuyển Cloud ngay đợt này. Mục
 | Nhóm | Component |
 |---|---|
 | Nền | màu, chữ, khoảng cách, bo góc, viền, độ nổi, icon, logo, breakpoint, chuyển động |
-| Bố cục | app shell, sidebar (navy; thu gọn thành rail; thành drawer trên điện thoại), topbar, breadcrumb, page header, container, grid, stack, divider |
+| Bố cục | app shell, sidebar (navy; thu gọn thành rail; thành drawer trên điện thoại), topbar, breadcrumb, page header, container, grid, stack, divider, khung đăng nhập (`auth-layout`: khối thương hiệu navy + cột form) |
 | Nhập liệu | button, icon button, button group, input, textarea, select, combobox / tìm có gợi ý, multi-select, checkbox, radio, switch, slider, date picker, time picker, date-range picker, file upload / dropzone, form field (nhãn, gợi ý, lỗi), search |
 | Hiển thị dữ liệu | card, stat strip, data table (sắp xếp, chọn dòng, chọn cột; thành danh sách trên điện thoại), list, description list, badge, status dot, tag / chip, avatar, tooltip, timeline, tree, khung biểu đồ + bảng màu biểu đồ, media thumbnail |
 | Điều hướng | tabs, segmented control, pagination, dropdown menu, command palette, stepper |
 | Phản hồi | alert / banner, toast, dialog, drawer, popover, confirm, progress, spinner, skeleton, empty state, error page |
+| Agent kit (trợ lý AI; PO yêu cầu 30/11/2026) | khung chat (trang, panel bên phải, nút nổi), tin nhắn (người dùng / trợ lý / hệ thống; đang stream; lỗi), nội dung câu trả lời (prose), khối code có nút chép, bước gọi công cụ (tool call), file đính kèm, file do agent tạo (file card), đề xuất hành động cần duyệt, gợi ý câu hỏi, đánh giá câu trả lời, ô soạn (Enter gửi, Dừng, menu lệnh "/"), danh sách hội thoại |
 
 Mỗi component phải có đủ:
 - **Các trạng thái:** mặc định, hover, focus, active, disabled, loading, lỗi (khi có).
@@ -263,6 +264,7 @@ Mỗi component phải có đủ:
 7. Báo cáo: chọn khoảng ngày, biểu đồ, bảng, xuất file
 8. Thư viện media: lưới thumbnail, kéo thả upload
 9. Trang trống, 403, 404, 500
+10. Trợ lý AI: trang hội thoại (lịch sử, tin nhắn có tool call, file xuất ra, đề xuất hành động, ô soạn) và panel trợ lý gắn bên phải trang Tổng quan *(thêm theo yêu cầu Agent kit của PO, 30/11/2026)*
 
 Mỗi màn có đủ bốn tổ hợp: sáng và tối, desktop và điện thoại.
 
@@ -313,7 +315,7 @@ Mỗi màn có đủ bốn tổ hợp: sáng và tối, desktop và điện tho�
 | M1 | Dựng monorepo, token (sáng / tối), font, icon, `AGENTS.md`, khung trang docs song ngữ; khung sinh file `ai/` (`llms.txt`, `rules.md`, `tokens.md/json`) và khung `adtrue-ui check` (quy tắc màu, chữ, khoảng cách) | Trang docs hiện đủ trang token; `tokens.css` và theme Tailwind dùng được; `ai/` sinh tự động |
 | M2 | `@adtrue/css` + `@adtrue/js`: toàn bộ §6, có trang docs bản HTML; `components.json` + `components/<tên>.md`; linter kiểm class và ARIA | Mọi component chạy không JS; trang thử nhúng cạnh Tabler không vỡ; mọi component có file AI |
 | M3 | `@adtrue/react` khớp từng component (render đúng markup HTML, dùng lại `@adtrue/js`) | Kiểm trùng khớp HTML/React xanh |
-| M4 | Màn demo §7 (HTML + Next.js); `patterns/`, `examples/`, `recipes/`, gồm cả `migrate-from-tabler-bootstrap.md` + `migrate-map.json` + mẫu FAPI + `check --migrate` | Đủ 9 màn × sáng/tối × desktop/điện thoại; demo sạch `adtrue-ui check`; đề eval chuyển trang Drupal mẫu qua |
+| M4 | Màn demo §7 (HTML + Next.js); `patterns/`, `examples/`, `recipes/`, gồm cả `migrate-from-tabler-bootstrap.md` + `migrate-map.json` + mẫu FAPI + `check --migrate` | Đủ 10 màn × sáng/tối × desktop/điện thoại; demo sạch `adtrue-ui check`; đề eval chuyển trang Drupal mẫu qua |
 | M5 | Bộ khởi động cho dự án (`AGENTS.md` mẫu, skill `adtrue-ui`, cursor rules), eval AI, bản dịch tiếng Anh docs, host công khai (sau khi PO chốt tên miền), phát hành 1.0 | Mọi đề eval qua; `llms.txt` hoạt động; docs công khai có link; GitHub Release 1.0 có tarball và file zip dist |
 
 ## 11. Phần để builder quyết định

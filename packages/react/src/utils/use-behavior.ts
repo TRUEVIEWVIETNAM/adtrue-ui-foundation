@@ -9,6 +9,10 @@ export interface BehaviorHandlers {
   onOpenChange?: (open: boolean) => void;
   /** `at:sort` from the table behavior in external-sort mode. */
   onSort?: (sort: { column: string; direction: "ascending" | "descending" }) => void;
+  /** `at:submit` from the composer behavior. */
+  onSubmit?: (value: string) => void;
+  /** `at:stop` from the composer behavior. */
+  onStop?: () => void;
 }
 
 /**
@@ -32,12 +36,22 @@ export function useBehavior<T extends HTMLElement>(handlers: BehaviorHandlers = 
     };
     el.addEventListener("at:change", onChange);
     el.addEventListener("at:openchange", onOpen);
+    const onSubmit = (e: Event) => {
+      if (e.target === el) latest.current.onSubmit?.((e as CustomEvent<{ value: string }>).detail.value);
+    };
+    const onStop = (e: Event) => {
+      if (e.target === el) latest.current.onStop?.();
+    };
     el.addEventListener("at:sort", onSort);
+    el.addEventListener("at:submit", onSubmit);
+    el.addEventListener("at:stop", onStop);
     init(el);
     return () => {
       el.removeEventListener("at:change", onChange);
       el.removeEventListener("at:openchange", onOpen);
       el.removeEventListener("at:sort", onSort);
+      el.removeEventListener("at:submit", onSubmit);
+      el.removeEventListener("at:stop", onStop);
       destroy(el);
     };
   }, []);

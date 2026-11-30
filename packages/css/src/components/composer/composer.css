@@ -1,0 +1,102 @@
+.at-composer {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--at-space-2);
+  margin: 0;
+  padding: var(--at-space-2);
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-lg);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+}
+.at-composer:focus-within {
+  border-color: var(--at-color-focus-ring);
+}
+.at-composer__input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: calc(var(--at-line-height-md) + 2 * var(--at-space-2));
+  margin: 0;
+  padding: var(--at-space-2);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+  resize: none;
+  overflow-y: hidden;
+}
+.at-composer__input:focus {
+  outline: none;
+}
+.at-composer__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--at-space-2);
+}
+.at-composer__attach {
+  flex: none;
+}
+.at-composer__hint {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  line-height: var(--at-line-height-xs);
+}
+.at-composer__send,
+.at-composer__stop {
+  flex: none;
+}
+.at-composer__stop {
+  display: none;
+}
+.at-composer[data-state="running"] .at-composer__send {
+  display: none;
+}
+.at-composer[data-state="running"] .at-composer__stop {
+  display: inline-flex;
+}
+.at-composer__listbox {
+  box-sizing: border-box;
+  position: absolute;
+  bottom: calc(100% + var(--at-space-1));
+  left: 0;
+  z-index: var(--at-z-dropdown);
+  width: 100%;
+  max-height: 240px;
+  margin: 0;
+  padding: var(--at-space-1);
+  overflow-y: auto;
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-overlay);
+  list-style: none;
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+}
+.at-composer__listbox[hidden] {
+  display: none;
+}
+.at-composer__option {
+  padding: var(--at-space-1) var(--at-space-2);
+  border-radius: var(--at-radius-sm);
+  font-family: var(--at-font-mono);
+  cursor: pointer;
+}
+.at-composer__option[data-active],
+.at-composer__option:hover {
+  background-color: var(--at-color-surface-hover);
+}
+@media (max-width: 599px) {
+  .at-composer__hint {
+    display: none;
+  }
+}

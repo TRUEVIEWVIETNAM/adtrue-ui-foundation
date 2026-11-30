@@ -74,14 +74,15 @@ function shared<T>(key: string, make: () => T): T {
 }
 
 /** Set an input's value the way a user would, so framework value trackers (React onChange) see the change. */
-export function setInputValue(input: HTMLInputElement, value: string): void {
-  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+export function setInputValue(input: HTMLInputElement | HTMLTextAreaElement, value: string): void {
+  const proto = input instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
   if (setter) setter.call(input, value);
   else input.value = value;
 }
 
 /** Dispatch a bubbling AdTRUE event (`at:change` / `at:openchange`) from a component root. */
-export function emit(el: Element, type: "at:change" | "at:openchange" | "at:sort", detail: unknown): void {
+export function emit(el: Element, type: "at:change" | "at:openchange" | "at:sort" | "at:submit" | "at:stop", detail: unknown): void {
   el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail }));
 }
 

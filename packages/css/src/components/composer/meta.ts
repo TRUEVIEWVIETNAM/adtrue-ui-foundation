@@ -1,0 +1,102 @@
+import { defineComponent } from "../../registry/define";
+
+export default defineComponent({
+  "name": "composer",
+  "group": "agent",
+  "title": {
+    "vi": "Ô soạn tin",
+    "en": "Composer"
+  },
+  "summary": {
+    "vi": "Ô soạn câu hỏi cho trợ lý: tự giãn, Enter gửi, Shift+Enter xuống dòng, nút Dừng khi trợ lý đang trả lời, menu lệnh \"/\", file đính kèm.",
+    "en": "Where the user writes to the assistant: auto-growing, Enter sends, Shift+Enter adds a line, Stop while the assistant answers, \"/\" command menu, attachments."
+  },
+  "use": {
+    "vi": [
+      "Ô nhập ở cuối khung chat với trợ lý"
+    ],
+    "en": [
+      "The input at the bottom of an assistant chat"
+    ]
+  },
+  "avoid": {
+    "vi": [
+      "Ô nhập nhiều dòng trong form (dùng textarea)"
+    ],
+    "en": [
+      "Multi-line fields in forms (use textarea)"
+    ]
+  },
+  "root": "at-composer",
+  "elements": [
+    "input",
+    "bar",
+    "attach",
+    "hint",
+    "send",
+    "stop",
+    "listbox",
+    "option"
+  ],
+  "states": [
+    {
+      "attr": "data-state",
+      "values": [
+        "running"
+      ],
+      "meaning": "The assistant is answering: Send is replaced by Stop and Enter does not send"
+    }
+  ],
+  "behavior": "composer",
+  "noJs": "A plain form: the textarea posts with the Send button; Stop and the command menu need JavaScript.",
+  "a11y": [
+    "The textarea has a (visually hidden) label and is described by the key hint.",
+    "Enter never sends while an IME is composing (Vietnamese Telex, Japanese).",
+    "The command menu is a listbox: arrows move, Enter picks, Esc closes."
+  ],
+  "aria": [
+    {
+      "selector": ".at-composer__attach",
+      "requires": [
+        "aria-label"
+      ],
+      "message": "Icon-only attach button needs a name."
+    }
+  ],
+  "mistakes": [
+    {
+      "bad": "Sending on keydown Enter without checking isComposing",
+      "good": "Use the composer behavior (it ignores Enter during IME composition)",
+      "why": "Vietnamese and Japanese input methods use Enter to confirm a word."
+    }
+  ],
+  "modifiers": [],
+  "parents": [],
+  "examples": [
+    {
+      "id": "basic",
+      "title": {
+        "vi": "Cơ bản",
+        "en": "Basic"
+      },
+      "file": "basic.html"
+    },
+    {
+      "id": "states",
+      "title": {
+        "vi": "Trạng thái",
+        "en": "States"
+      },
+      "file": "states.html"
+    },
+    {
+      "id": "longtext",
+      "title": {
+        "vi": "Chữ dài",
+        "en": "Long text"
+      },
+      "file": "longtext.html",
+      "longText": true
+    }
+  ]
+});

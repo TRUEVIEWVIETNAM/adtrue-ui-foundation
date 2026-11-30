@@ -6,7 +6,8 @@ import { useBehavior, useBehaviorNode, useControlledOpen } from "../utils/use-be
 import { Button, type ButtonProps } from "./button";
 
 export interface DialogProps extends Omit<DialogHTMLAttributes<HTMLDialogElement>, "title" | "open"> {
-  title: ReactNode;
+  /** Header title. Omit (with closeLabel) for a headerless panel that labels itself (e.g. a Chat); then pass aria-labelledby. */
+  title?: ReactNode;
   /** Id of the title (default `<id>-t`). */
   titleId?: string;
   /** Accessible name of the header close button; omit to hide it. */
@@ -27,10 +28,12 @@ export function createDialogComponent(root: "at-dialog" | "at-drawer", displayNa
   function D({ title, titleId, closeLabel, footer, size, side, open, onOpenChange, inline, id, className, children, ...rest }: DialogProps) {
     const { ref, node, rev } = useBehaviorNode<HTMLDialogElement>({ onOpenChange });
     useControlledOpen(node, inline ? undefined : open, rev);
-    const tid = titleId ?? (id ? `${id}-t` : undefined);
+    const headless = title == null && !closeLabel;
+    const tid = headless ? undefined : (titleId ?? (id ? `${id}-t` : undefined));
     const extraClass = root === "at-dialog" ? size && `at-dialog--${size}` : side === "start" ? "at-drawer--start" : undefined;
     return (
       <dialog ref={ref} id={id} className={cx(root, extraClass, className)} aria-labelledby={tid} open={inline || undefined} {...rest}>
+        {!headless && (
         <header className={`${root}__header`}>
           <h2 className={`${root}__title`} id={tid}>
             {title}
@@ -41,6 +44,7 @@ export function createDialogComponent(root: "at-dialog" | "at-drawer", displayNa
             </button>
           )}
         </header>
+        )}
         <div className={`${root}__body`}>{children}</div>
         {footer != null && <footer className={`${root}__footer`}>{footer}</footer>}
       </dialog>

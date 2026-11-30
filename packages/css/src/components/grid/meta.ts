@@ -31,7 +31,8 @@ export default defineComponent({
   "modifiers": [
     "cols-2",
     "cols-3",
-    "cols-4"
+    "cols-4",
+    "dense"
   ],
   "elements": [
     "cell"

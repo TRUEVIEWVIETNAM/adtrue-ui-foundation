@@ -1,4 +1,17 @@
 import type { ComponentMeta } from "../registry/types";
+import chatMeta from "./chat/meta";
+import composerMeta from "./composer/meta";
+import conversationListMeta from "./conversation-list/meta";
+import feedbackMeta from "./feedback/meta";
+import suggestionsMeta from "./suggestions/meta";
+import proposalMeta from "./proposal/meta";
+import fileCardMeta from "./file-card/meta";
+import attachmentMeta from "./attachment/meta";
+import toolCallMeta from "./tool-call/meta";
+import codeBlockMeta from "./code-block/meta";
+import proseMeta from "./prose/meta";
+import messageMeta from "./message/meta";
+import authLayoutMeta from "./auth-layout/meta";
 import chartMeta from "./chart/meta";
 import fileUploadMeta from "./file-upload/meta";
 import dateRangePickerMeta from "./date-range-picker/meta";
@@ -118,4 +131,17 @@ export const components: ComponentMeta[] = [
   dateRangePickerMeta,
   fileUploadMeta,
   chartMeta,
+  authLayoutMeta,
+  messageMeta,
+  proseMeta,
+  codeBlockMeta,
+  toolCallMeta,
+  attachmentMeta,
+  fileCardMeta,
+  proposalMeta,
+  suggestionsMeta,
+  feedbackMeta,
+  conversationListMeta,
+  composerMeta,
+  chatMeta,
 ];

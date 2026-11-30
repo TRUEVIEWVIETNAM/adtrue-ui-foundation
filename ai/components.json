@@ -455,7 +455,8 @@
       "modifiers": [
         "cols-2",
         "cols-3",
-        "cols-4"
+        "cols-4",
+        "dense"
       ],
       "elements": [
         "cell"
@@ -488,6 +489,12 @@
             "type": "2 | 3 | 4",
             "required": false,
             "description": "Columns from 1024px (2 from 768px, 1 on phones)."
+          },
+          {
+            "name": "dense",
+            "type": "boolean",
+            "required": false,
+            "description": "Small tiles (thumbnails): 2 columns on phones, 3 from 768px, 4 from 1024px. Overrides cols."
           }
         ],
         "extends": [
@@ -731,7 +738,7 @@
           },
           {
             "name": "icon",
-            "type": "\"warning\" | \"info\" | \"dashboard\" | \"smart_toy\" | \"perm_media\" | \"queue_music\" | \"calendar_month\" | \"inbox\" | \"monitor\" | \"hub\" | \"devices\" | \"lan\" | \"bar_chart\" | \"settings\" | \"person\" | \"group\" | \"apartment\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"add\" | \"edit\" | \"delete\" | \"download\" | \"upload\" | \"filter_list\" | \"more_vert\" | \"chevron_left\" | \"chevron_right\" | \"keyboard_arrow_down\" | \"close\" | \"check\" | \"error\" | \"check_circle\" | \"menu\" | \"dark_mode\" | \"light_mode\" | \"language\" | \"visibility\" | \"visibility_off\"",
+            "type": "\"warning\" | \"info\" | \"dashboard\" | \"smart_toy\" | \"perm_media\" | \"queue_music\" | \"calendar_month\" | \"inbox\" | \"monitor\" | \"hub\" | \"devices\" | \"lan\" | \"bar_chart\" | \"settings\" | \"person\" | \"group\" | \"apartment\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"add\" | \"edit\" | \"delete\" | \"download\" | \"upload\" | \"filter_list\" | \"more_vert\" | \"chevron_left\" | \"chevron_right\" | \"keyboard_arrow_down\" | \"close\" | \"check\" | \"error\" | \"check_circle\" | \"menu\" | \"dark_mode\" | \"light_mode\" | \"language\" | \"visibility\" | \"visibility_off\" | \"chat\" | \"send\" | \"stop\" | \"attach_file\" | \"content_copy\" | \"thumb_up\" | \"thumb_down\" | \"build\" | \"description\" | \"table_chart\" | \"picture_as_pdf\" | \"draft\" | \"image\" | \"arrow_downward\" | \"schedule\" | \"more_horiz\"",
             "required": true,
             "description": ""
           },
@@ -2757,8 +2764,8 @@
           {
             "name": "title",
             "type": "ReactNode",
-            "required": true,
-            "description": ""
+            "required": false,
+            "description": "Header title. Omit (with closeLabel) for a headerless panel that labels itself (e.g. a Chat); then pass aria-labelledby."
           },
           {
             "name": "titleId",
@@ -4209,6 +4216,12 @@
             "description": "Text summary of what the chart shows (aria-label of the canvas)."
           },
           {
+            "name": "ratio",
+            "type": "string",
+            "required": false,
+            "description": "Canvas aspect ratio, e.g. \"3 / 1\" (sets --at-chart-ratio; default 16 / 9)."
+          },
+          {
             "name": "legend",
             "type": "{ label: ReactNode; series: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8; }[]",
             "required": false,
@@ -4225,6 +4238,1128 @@
             "type": "ReactNode",
             "required": false,
             "description": "Shown instead of the canvas when there is no data."
+          },
+          {
+            "name": "titleProps",
+            "type": "HTMLAttributes<HTMLHeadingElement>",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLElement>, \"title\">"
+        ]
+      }
+    },
+    "auth-layout": {
+      "group": "layout",
+      "title": "Auth layout",
+      "root": "at-auth",
+      "modifiers": [],
+      "elements": [
+        "brand",
+        "brand-logo",
+        "pitch",
+        "main",
+        "card",
+        "title",
+        "form",
+        "foot"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static; the form posts normally.",
+      "files": {
+        "doc": "components/auth-layout.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "AuthLayout",
+          "AuthBrand",
+          "AuthBrandLogo",
+          "AuthPitch",
+          "AuthMain",
+          "AuthCard",
+          "AuthTitle",
+          "AuthForm",
+          "AuthFoot"
+        ],
+        "client": false,
+        "props": [],
+        "extends": []
+      }
+    },
+    "message": {
+      "group": "agent",
+      "title": "Message",
+      "root": "at-message",
+      "modifiers": [
+        "user",
+        "assistant",
+        "system"
+      ],
+      "elements": [
+        "avatar",
+        "body",
+        "meta",
+        "author",
+        "actions"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "data-state",
+          "values": [
+            "streaming",
+            "error"
+          ],
+          "meaning": "streaming: the answer is still arriving (blinking caret); error: the answer failed (meta says so in text)"
+        }
+      ],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static; the app renders messages.",
+      "files": {
+        "doc": "components/message.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Message"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "role",
+            "type": "\"user\" | \"assistant\" | \"system\"",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "author",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Shown in the meta line (\"Bạn\", \"Trợ lý\")."
+          },
+          {
+            "name": "time",
+            "type": "string",
+            "required": false,
+            "description": "Display time (\"09:12\") and its machine value (ISO)."
+          },
+          {
+            "name": "dateTime",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "meta",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Replaces the whole meta line."
+          },
+          {
+            "name": "avatar",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Assistant avatar; defaults to the smart_toy icon. Pass null for none."
+          },
+          {
+            "name": "actions",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Row under the message (copy, feedback)."
+          },
+          {
+            "name": "streaming",
+            "type": "boolean",
+            "required": false,
+            "description": "The answer is still arriving (blinking caret)."
+          },
+          {
+            "name": "error",
+            "type": "boolean",
+            "required": false,
+            "description": "The answer failed; say so in `meta`."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
+        ]
+      }
+    },
+    "prose": {
+      "group": "agent",
+      "title": "Prose",
+      "root": "at-prose",
+      "modifiers": [],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/prose.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Prose"
+        ],
+        "client": false,
+        "props": [],
+        "extends": []
+      }
+    },
+    "code-block": {
+      "group": "agent",
+      "title": "Code block",
+      "root": "at-code",
+      "modifiers": [],
+      "elements": [
+        "head",
+        "lang",
+        "copy",
+        "body"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-code__copy",
+          "requires": [
+            "aria-label"
+          ],
+          "message": "Icon-only copy button needs a name."
+        }
+      ],
+      "parents": [],
+      "behavior": "copy",
+      "noJs": "The code is readable and selectable; the copy button (data-at-js-only) stays hidden.",
+      "files": {
+        "doc": "components/code-block.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "CodeBlock"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "Base id: the <code> gets `<id>-src` (the copy button points at it)."
+          },
+          {
+            "name": "code",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "lang",
+            "type": "string",
+            "required": true,
+            "description": "Label shown in the header (\"SQL\", \"JSON\")."
+          },
+          {
+            "name": "copyLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "codeProps",
+            "type": "HTMLAttributes<HTMLElement>",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
+        ]
+      }
+    },
+    "tool-call": {
+      "group": "agent",
+      "title": "Tool call",
+      "root": "at-tool-call",
+      "modifiers": [],
+      "elements": [
+        "group",
+        "summary",
+        "name",
+        "status",
+        "time",
+        "detail",
+        "io"
+      ],
+      "freeElements": [
+        "group"
+      ],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "data-state",
+          "values": [
+            "running",
+            "done",
+            "error"
+          ],
+          "meaning": "Shown as a status dot plus text in .at-tool-call__status"
+        }
+      ],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Native <details>: expands without JavaScript.",
+      "files": {
+        "doc": "components/tool-call.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "ToolCall",
+          "ToolCallGroup"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "description": "Tool name (monospace)."
+          },
+          {
+            "name": "status",
+            "type": "\"error\" | \"running\" | \"done\"",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "time",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Duration (\"0,4 giây\")."
+          },
+          {
+            "name": "io",
+            "type": "string",
+            "required": false,
+            "description": "Input/output shown when expanded (plain text, monospace). Use children for richer content."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": false,
+            "description": "Visually hidden lead-in so the step reads as a sentence."
+          },
+          {
+            "name": "statusLabels",
+            "type": "Partial<Record<\"error\" | \"running\" | \"done\", string>>",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "nameProps",
+            "type": "HTMLAttributes<HTMLSpanElement>",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDetailsElement>, \"name\">"
+        ]
+      }
+    },
+    "attachment": {
+      "group": "agent",
+      "title": "Attachment",
+      "root": "at-attachment",
+      "modifiers": [
+        "image"
+      ],
+      "elements": [
+        "list",
+        "icon",
+        "thumb",
+        "name",
+        "size",
+        "progress",
+        "remove"
+      ],
+      "freeElements": [
+        "list"
+      ],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-attachment__remove",
+          "requires": [
+            "aria-label"
+          ],
+          "message": "The remove button must name the file."
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Static; removing a file is the app's job (a form button works without JS).",
+      "files": {
+        "doc": "components/attachment.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Attachment",
+          "AttachmentList"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "size",
+            "type": "string",
+            "required": true,
+            "description": "Human size (\"24 KB\")."
+          },
+          {
+            "name": "kind",
+            "type": "\"warning\" | \"info\" | \"dashboard\" | \"smart_toy\" | \"perm_media\" | \"queue_music\" | \"calendar_month\" | \"inbox\" | \"monitor\" | \"hub\" | \"devices\" | \"lan\" | \"bar_chart\" | \"settings\" | \"person\" | \"group\" | \"apartment\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"add\" | \"edit\" | \"delete\" | \"download\" | \"upload\" | \"filter_list\" | \"more_vert\" | \"chevron_left\" | \"chevron_right\" | \"keyboard_arrow_down\" | \"close\" | \"check\" | \"error\" | \"check_circle\" | \"menu\" | \"dark_mode\" | \"light_mode\" | \"language\" | \"visibility\" | \"visibility_off\" | \"chat\" | \"send\" | \"stop\" | \"attach_file\" | \"content_copy\" | \"thumb_up\" | \"thumb_down\" | \"build\" | \"description\" | \"table_chart\" | \"picture_as_pdf\" | \"draft\" | \"image\" | \"arrow_downward\" | \"schedule\" | \"more_horiz\"",
+            "required": false,
+            "description": "File-type icon (ignored when `thumb` is set)."
+          },
+          {
+            "name": "thumb",
+            "type": "string",
+            "required": false,
+            "description": "Image preview URL."
+          },
+          {
+            "name": "progress",
+            "type": "number",
+            "required": false,
+            "description": "Upload progress 0–100."
+          },
+          {
+            "name": "removable",
+            "type": "boolean",
+            "required": false,
+            "description": "Show the remove button (default true)."
+          },
+          {
+            "name": "removeLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "removeProps",
+            "type": "ButtonHTMLAttributes<HTMLButtonElement>",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "nameProps",
+            "type": "HTMLAttributes<HTMLSpanElement>",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLLIElement>"
+        ]
+      }
+    },
+    "file-card": {
+      "group": "agent",
+      "title": "File card",
+      "root": "at-file-card",
+      "modifiers": [],
+      "elements": [
+        "icon",
+        "text",
+        "name",
+        "meta",
+        "action"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Static; the download is a plain link.",
+      "files": {
+        "doc": "components/file-card.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "FileCard"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "Id of the file name (the download link is described by it)."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "format",
+            "type": "string",
+            "required": true,
+            "description": "\"Excel\", \"CSV\", \"PDF\"."
+          },
+          {
+            "name": "size",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "href",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "icon",
+            "type": "\"warning\" | \"info\" | \"dashboard\" | \"smart_toy\" | \"perm_media\" | \"queue_music\" | \"calendar_month\" | \"inbox\" | \"monitor\" | \"hub\" | \"devices\" | \"lan\" | \"bar_chart\" | \"settings\" | \"person\" | \"group\" | \"apartment\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"add\" | \"edit\" | \"delete\" | \"download\" | \"upload\" | \"filter_list\" | \"more_vert\" | \"chevron_left\" | \"chevron_right\" | \"keyboard_arrow_down\" | \"close\" | \"check\" | \"error\" | \"check_circle\" | \"menu\" | \"dark_mode\" | \"light_mode\" | \"language\" | \"visibility\" | \"visibility_off\" | \"chat\" | \"send\" | \"stop\" | \"attach_file\" | \"content_copy\" | \"thumb_up\" | \"thumb_down\" | \"build\" | \"description\" | \"table_chart\" | \"picture_as_pdf\" | \"draft\" | \"image\" | \"arrow_downward\" | \"schedule\" | \"more_horiz\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "downloadLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "nameProps",
+            "type": "HTMLAttributes<HTMLParagraphElement>",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
+        ]
+      }
+    },
+    "proposal": {
+      "group": "agent",
+      "title": "Action proposal",
+      "root": "at-proposal",
+      "modifiers": [],
+      "elements": [
+        "title",
+        "reason",
+        "scope",
+        "actions",
+        "result"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "data-state",
+          "values": [
+            "approved",
+            "rejected"
+          ],
+          "meaning": "Decided: buttons are disabled and .at-proposal__result says what happened"
+        }
+      ],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Static; the buttons post to the app (wrap them in a form for no-JS).",
+      "files": {
+        "doc": "components/proposal.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Proposal"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "titleId",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "reason",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "scope",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "state",
+            "type": "\"approved\" | \"rejected\"",
+            "required": false,
+            "description": "Decided: buttons are disabled and `result` is shown."
+          },
+          {
+            "name": "result",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "approveLabel",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "rejectLabel",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onApprove",
+            "type": "MouseEventHandler<HTMLButtonElement>",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onReject",
+            "type": "MouseEventHandler<HTMLButtonElement>",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "titleProps",
+            "type": "HTMLAttributes<HTMLHeadingElement>",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLElement>, \"title\">"
+        ]
+      }
+    },
+    "suggestions": {
+      "group": "agent",
+      "title": "Suggestions",
+      "root": "at-suggestions",
+      "modifiers": [],
+      "elements": [
+        "item"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Buttons need the app's handler; without JS, render them as links to a prefilled question URL.",
+      "files": {
+        "doc": "components/suggestions.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Suggestions",
+          "Suggestion"
+        ],
+        "client": false,
+        "props": [],
+        "extends": []
+      }
+    },
+    "feedback": {
+      "group": "agent",
+      "title": "Feedback",
+      "root": "at-feedback",
+      "modifiers": [],
+      "elements": [
+        "up",
+        "down"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "aria-pressed",
+          "values": [
+            "true",
+            "false"
+          ],
+          "meaning": "The current vote (at most one pressed)"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-feedback",
+          "requires": [
+            "aria-label"
+          ],
+          "message": "Name the group (\"Đánh giá câu trả lời\")."
+        },
+        {
+          "selector": ".at-feedback__up",
+          "requires": [
+            "aria-pressed",
+            "aria-label"
+          ],
+          "message": "Toggle buttons need aria-pressed and a name."
+        },
+        {
+          "selector": ".at-feedback__down",
+          "requires": [
+            "aria-pressed",
+            "aria-label"
+          ],
+          "message": "Toggle buttons need aria-pressed and a name."
+        }
+      ],
+      "parents": [],
+      "behavior": "feedback",
+      "noJs": "The buttons render but do nothing; send votes through the app's own form if JS is off.",
+      "files": {
+        "doc": "components/feedback.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Feedback"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "value",
+            "type": "FeedbackValue",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultValue",
+            "type": "FeedbackValue",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: FeedbackValue) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "upLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "downLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDivElement>, \"defaultValue\">"
+        ]
+      }
+    },
+    "conversation-list": {
+      "group": "agent",
+      "title": "Conversation list",
+      "root": "at-conversations",
+      "modifiers": [],
+      "elements": [
+        "list",
+        "item",
+        "link",
+        "title",
+        "time",
+        "delete"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "aria-current",
+          "values": [
+            "page"
+          ],
+          "meaning": "The conversation that is open"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-conversations",
+          "requires": [
+            "aria-label"
+          ],
+          "message": "Name the navigation (\"Lịch sử hội thoại\")."
+        },
+        {
+          "selector": ".at-conversations__delete",
+          "requires": [
+            "aria-label"
+          ],
+          "message": "The delete button must name the conversation."
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static: links open conversations; delete posts through the app.",
+      "files": {
+        "doc": "components/conversation-list.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "ConversationList",
+          "ConversationItem"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLElement>"
+        ]
+      }
+    },
+    "composer": {
+      "group": "agent",
+      "title": "Composer",
+      "root": "at-composer",
+      "modifiers": [],
+      "elements": [
+        "input",
+        "bar",
+        "attach",
+        "hint",
+        "send",
+        "stop",
+        "listbox",
+        "option"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "data-state",
+          "values": [
+            "running"
+          ],
+          "meaning": "The assistant is answering: Send is replaced by Stop and Enter does not send"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-composer__attach",
+          "requires": [
+            "aria-label"
+          ],
+          "message": "Icon-only attach button needs a name."
+        }
+      ],
+      "parents": [],
+      "behavior": "composer",
+      "noJs": "A plain form: the textarea posts with the Send button; Stop and the command menu need JavaScript.",
+      "files": {
+        "doc": "components/composer.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Composer"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "Id of the textarea."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Accessible name of the textarea (visually hidden)."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "hint",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "running",
+            "type": "boolean",
+            "required": false,
+            "description": "The assistant is answering: Send becomes Stop and Enter does not send."
+          },
+          {
+            "name": "onSubmit",
+            "type": "(value: string) => void",
+            "required": false,
+            "description": "Trimmed text; the box is cleared after it fires."
+          },
+          {
+            "name": "onStop",
+            "type": "() => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "commands",
+            "type": "ComposerCommand[]",
+            "required": false,
+            "description": "\"/\" command menu."
+          },
+          {
+            "name": "attachments",
+            "type": "ReactNode",
+            "required": false,
+            "description": "AttachmentList shown above the textarea."
+          },
+          {
+            "name": "attachLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "sendLabel",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "stopLabel",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "textareaProps",
+            "type": "TextareaHTMLAttributes<HTMLTextAreaElement>",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<FormHTMLAttributes<HTMLFormElement>, \"onSubmit\">"
+        ]
+      }
+    },
+    "chat": {
+      "group": "agent",
+      "title": "Chat",
+      "root": "at-chat",
+      "modifiers": [
+        "panel"
+      ],
+      "elements": [
+        "head",
+        "title",
+        "tools",
+        "log",
+        "jump",
+        "foot",
+        "note",
+        "launcher"
+      ],
+      "freeElements": [
+        "launcher"
+      ],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-chat__log",
+          "requires": [
+            "role",
+            "aria-label"
+          ],
+          "message": "The log needs role=\"log\" and a name."
+        }
+      ],
+      "parents": [],
+      "behavior": "chat",
+      "noJs": "Static log and a plain form composer (full page reload per question). New-message following needs JavaScript.",
+      "files": {
+        "doc": "components/chat.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Chat",
+          "ChatLog",
+          "ChatFoot",
+          "ChatNote",
+          "ChatLauncher"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "titleId",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "tools",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Icon buttons in the header (new conversation, history)."
+          },
+          {
+            "name": "variant",
+            "type": "\"page\" | \"panel\"",
+            "required": false,
+            "description": "\"panel\": borderless, to fill a Drawer."
           },
           {
             "name": "titleProps",

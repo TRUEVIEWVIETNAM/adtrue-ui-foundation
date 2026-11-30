@@ -84,7 +84,7 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `title` | `ReactNode` | yes |  |
+| `title` | `ReactNode` | no | Header title. Omit (with closeLabel) for a headerless panel that labels itself (e.g. a Chat); then pass aria-labelledby. |
 | `titleId` | `string` | no | Id of the title (default `<id>-t`). |
 | `closeLabel` | `string` | no | Accessible name of the header close button; omit to hide it. |
 | `footer` | `ReactNode` | no |  |

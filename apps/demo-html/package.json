@@ -1,0 +1,13 @@
+{
+  "name": "demo-html",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "build": "tsx scripts/link.ts"
+  },
+  "devDependencies": {
+    "@adtrue/css": "workspace:*"
+  }
+}

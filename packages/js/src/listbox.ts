@@ -9,7 +9,7 @@ export interface ListboxOptions {
   /** Called after the user picks an option (already applied). */
   onChange?: (value: string) => void;
   root: string;
-  input: HTMLInputElement;
+  input: HTMLInputElement | HTMLTextAreaElement;
   container: HTMLElement;
   /** Options for the current query. */
   items: (query: string) => string[];
@@ -112,8 +112,9 @@ export function listbox(o: ListboxOptions) {
   };
   const onInput = () => open(o.input.value);
   const onClick = (e: Event) => pick((e.target as Element).closest<HTMLElement>(`.${o.root}__option`) ?? undefined);
-  o.input.addEventListener("keydown", onKey);
-  o.input.addEventListener("input", onInput);
+  const field: HTMLElement = o.input;
+  field.addEventListener("keydown", onKey);
+  field.addEventListener("input", onInput);
   const onDown = (e: Event) => e.preventDefault();
   list.addEventListener("mousedown", onDown);
   list.addEventListener("click", onClick);
@@ -124,8 +125,8 @@ export function listbox(o: ListboxOptions) {
     destroy() {
       close();
       stopOutside();
-      o.input.removeEventListener("keydown", onKey);
-      o.input.removeEventListener("input", onInput);
+      field.removeEventListener("keydown", onKey);
+      field.removeEventListener("input", onInput);
       list.removeEventListener("mousedown", onDown);
       list.removeEventListener("click", onClick);
       if (existing) list.innerHTML = "";

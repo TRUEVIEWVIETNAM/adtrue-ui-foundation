@@ -15,8 +15,12 @@ import { toastBehavior } from "./behaviors/toast";
 import { tooltip } from "./behaviors/tooltip";
 import { tree } from "./behaviors/tree";
 import { upload } from "./behaviors/upload";
+import { chat } from "./behaviors/chat";
+import { composer } from "./behaviors/composer";
+import { copy } from "./behaviors/copy";
+import { feedback } from "./behaviors/feedback";
 
-for (const b of [shell, search, table, menu, popover, tooltip, dialog, dialogElement, toastBehavior, tabs, tree, command, combobox, multiselect, timepicker, datepicker, daterange, upload]) define(b);
+for (const b of [shell, search, table, menu, popover, tooltip, dialog, dialogElement, toastBehavior, tabs, tree, command, combobox, multiselect, timepicker, datepicker, daterange, upload, chat, composer, feedback, copy]) define(b);
 
 export { define, destroy, emit, init, setOpen, setValue } from "./core";
 export type { Behavior, Controller } from "./core";

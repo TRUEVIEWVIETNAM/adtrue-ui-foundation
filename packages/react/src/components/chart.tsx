@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { cx } from "../utils/cx";
 
 /** Class that sets --series-color to chart token n (1–8) for SVG fills, legends and chart libraries. */
@@ -11,6 +11,8 @@ export interface ChartProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   meta?: ReactNode;
   /** Text summary of what the chart shows (aria-label of the canvas). */
   summary?: string;
+  /** Canvas aspect ratio, e.g. "3 / 1" (sets --at-chart-ratio; default 16 / 9). */
+  ratio?: string;
   legend?: { label: ReactNode; series: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 }[];
   legendLabel?: string;
   /** Shown instead of the canvas when there is no data. */
@@ -18,7 +20,7 @@ export interface ChartProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   titleProps?: HTMLAttributes<HTMLHeadingElement>;
 }
 /** Frame for charts (a card): title, canvas (children, e.g. SVG), legend, empty state. */
-export function Chart({ title, titleId, meta, summary, legend, legendLabel = "Chú thích", empty, titleProps, className, children, ...rest }: ChartProps) {
+export function Chart({ title, titleId, meta, summary, ratio, legend, legendLabel = "Chú thích", empty, titleProps, className, children, ...rest }: ChartProps) {
   return (
     <section className={cx("at-chart", "at-card", className)} aria-labelledby={titleId} {...rest}>
       <header className="at-chart__header">
@@ -28,7 +30,7 @@ export function Chart({ title, titleId, meta, summary, legend, legendLabel = "Ch
       {empty != null ? (
         <div className="at-chart__empty at-empty">{empty}</div>
       ) : (
-        <div className="at-chart__canvas" role="img" aria-label={summary}>{children}</div>
+        <div className="at-chart__canvas" style={ratio ? ({ ["--at-chart-ratio" as string]: ratio } as CSSProperties) : undefined} role="img" aria-label={summary}>{children}</div>
       )}
       {legend && (
         <ul className="at-chart__legend" aria-label={legendLabel}>
