@@ -1,0 +1,106 @@
+.at-shell {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "topbar" "main";
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--at-color-bg);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+}
+.at-shell__topbar {
+  grid-area: topbar;
+  position: sticky;
+  top: 0;
+  z-index: var(--at-z-sticky);
+}
+.at-shell__main {
+  grid-area: main;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--at-space-4);
+}
+/* Phones: the sidebar is a drawer, opened by :target (no JS) or data-state="open" (JS). */
+.at-shell__sidebar {
+  display: none;
+}
+.at-shell__sidebar:has(.at-sidebar:target),
+.at-shell[data-state="open"] .at-shell__sidebar {
+  display: block;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: var(--at-z-overlay);
+  width: min(280px, 85vw);
+  box-shadow: var(--at-shadow-dialog);
+}
+.at-shell .at-sidebar__close {
+  display: inline-flex;
+}
+@media (min-width: 768px) {
+  .at-shell {
+    grid-template-columns: var(--at-space-16) minmax(0, 1fr);
+    grid-template-areas: "sidebar topbar" "sidebar main";
+  }
+  .at-shell__sidebar,
+  .at-shell__sidebar:has(.at-sidebar:target),
+  .at-shell[data-state="open"] .at-shell__sidebar {
+    display: block;
+    grid-area: sidebar;
+    position: sticky;
+    top: 0;
+    width: auto;
+    height: 100vh;
+    box-shadow: none;
+  }
+  .at-shell .at-sidebar__close,
+  .at-shell .at-topbar__menu {
+    display: none;
+  }
+  .at-shell__main {
+    padding: var(--at-space-6);
+  }
+  /* Rail: icons only, labels kept for assistive tech. */
+  .at-shell .at-sidebar__label,
+  .at-shell .at-sidebar__section,
+  .at-shell .at-sidebar__count {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .at-shell .at-sidebar__item {
+    justify-content: center;
+  }
+  .at-shell .at-sidebar__logo {
+    width: var(--at-space-8);
+    object-fit: cover;
+    object-position: left;
+  }
+}
+@media (min-width: 1200px) {
+  .at-shell {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  .at-shell .at-sidebar__label,
+  .at-shell .at-sidebar__section,
+  .at-shell .at-sidebar__count {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+  .at-shell .at-sidebar__item {
+    justify-content: flex-start;
+  }
+  .at-shell .at-sidebar__logo {
+    width: auto;
+  }
+}

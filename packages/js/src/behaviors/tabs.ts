@@ -1,0 +1,60 @@
+import type { Behavior } from "../core";
+
+/** Tabs: upgrades link tabs to an ARIA tablist with automatic activation. */
+export const tabs: Behavior = {
+  name: "tabs",
+  selector: "[data-at-tabs]",
+  attach(el) {
+    const list = el.querySelector<HTMLElement>(".at-tabs__list");
+    const tabEls = [...el.querySelectorAll<HTMLElement>(".at-tabs__tab[data-at-tab]")];
+    if (!list || !tabEls.length) return;
+    const panelOf = (t: HTMLElement) => document.getElementById(t.getAttribute("data-at-tab") ?? "");
+    list.setAttribute("role", "tablist");
+    const initial = Math.max(0, tabEls.findIndex((t) => t.getAttribute("aria-current") === "page"));
+    tabEls.forEach((t) => {
+      t.setAttribute("role", "tab");
+      t.removeAttribute("aria-current");
+      if (!t.id) t.id = `${t.getAttribute("data-at-tab")}-tab`;
+      const p = panelOf(t);
+      if (p) {
+        t.setAttribute("aria-controls", p.id);
+        p.setAttribute("role", "tabpanel");
+        p.setAttribute("aria-labelledby", t.id);
+        p.removeAttribute("aria-label");
+        p.tabIndex = 0;
+      }
+    });
+    const select = (i: number, focus: boolean) => {
+      tabEls.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        const p = panelOf(t);
+        if (p) p.hidden = !on;
+      });
+      if (focus) tabEls[i].focus();
+    };
+    const onClick = (e: Event) => {
+      const t = (e.target as Element).closest<HTMLElement>(".at-tabs__tab");
+      if (!t) return;
+      e.preventDefault();
+      select(tabEls.indexOf(t), true);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      const i = tabEls.indexOf(document.activeElement as HTMLElement);
+      if (i < 0) return;
+      const n = tabEls.length;
+      const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      select(next, true);
+    };
+    list.addEventListener("click", onClick);
+    list.addEventListener("keydown", onKey);
+    select(initial, false);
+    return () => {
+      list.removeEventListener("click", onClick);
+      list.removeEventListener("keydown", onKey);
+    };
+  },
+};

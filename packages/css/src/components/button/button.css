@@ -1,0 +1,172 @@
+.at-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--at-space-2);
+  position: relative;
+  min-height: 32px;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--at-space-1) var(--at-space-3);
+  border: 1px solid var(--at-color-border-input);
+  border-radius: var(--at-radius-sm);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-sm);
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  appearance: none;
+  overflow-wrap: anywhere;
+  transition: background-color var(--at-duration-fast) var(--at-easing-standard), border-color var(--at-duration-fast) var(--at-easing-standard);
+}
+/*
+ * Bridge for pages that keep Tabler/Bootstrap 5 classes during migration (e.g. "btn btn-primary at-btn at-btn--primary"):
+ * Tabler's higher-specificity :focus-visible/:active/:disabled rules read these variables, so they resolve to AdTRUE values.
+ */
+.at-btn {
+  --tblr-btn-color: var(--at-color-text);
+  --tblr-btn-bg: var(--at-color-surface);
+  --tblr-btn-border-color: var(--at-color-border-input);
+  --tblr-btn-hover-color: var(--at-color-text);
+  --tblr-btn-hover-bg: var(--at-color-surface-hover);
+  --tblr-btn-hover-border-color: var(--at-color-border-input);
+  --tblr-btn-active-color: var(--at-color-text);
+  --tblr-btn-active-bg: var(--at-color-surface-hover);
+  --tblr-btn-active-border-color: var(--at-color-border-strong);
+  --tblr-btn-disabled-color: var(--at-color-text-subtle);
+  --tblr-btn-disabled-bg: var(--at-color-surface-subtle);
+  --tblr-btn-disabled-border-color: var(--at-color-border);
+  --tblr-btn-disabled-opacity: 1;
+  --tblr-btn-focus-box-shadow: 0 0 0 2px var(--at-color-surface), 0 0 0 4px var(--at-color-focus-ring);
+}
+.at-btn--primary {
+  --tblr-btn-color: var(--at-color-text-on-primary);
+  --tblr-btn-bg: var(--at-color-primary);
+  --tblr-btn-border-color: var(--at-color-primary);
+  --tblr-btn-hover-color: var(--at-color-text-on-primary);
+  --tblr-btn-hover-bg: var(--at-color-primary-hover);
+  --tblr-btn-hover-border-color: var(--at-color-primary-hover);
+  --tblr-btn-active-color: var(--at-color-text-on-primary);
+  --tblr-btn-active-bg: var(--at-color-primary-active);
+  --tblr-btn-active-border-color: var(--at-color-primary-active);
+}
+.at-btn--ghost {
+  --tblr-btn-bg: transparent;
+  --tblr-btn-border-color: transparent;
+  --tblr-btn-hover-border-color: transparent;
+  --tblr-btn-active-border-color: transparent;
+}
+.at-btn--danger {
+  --tblr-btn-color: var(--at-color-text-on-primary);
+  --tblr-btn-bg: var(--at-color-danger);
+  --tblr-btn-border-color: var(--at-color-danger);
+  --tblr-btn-hover-color: var(--at-color-danger-subtle);
+  --tblr-btn-hover-bg: var(--at-color-danger-text);
+  --tblr-btn-hover-border-color: var(--at-color-danger-text);
+  --tblr-btn-active-color: var(--at-color-danger-subtle);
+  --tblr-btn-active-bg: var(--at-color-danger-text);
+  --tblr-btn-active-border-color: var(--at-color-danger-text);
+}
+.at-btn:hover {
+  background-color: var(--at-color-surface-hover);
+}
+.at-btn:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+.at-btn--secondary {
+  background-color: var(--at-color-surface);
+  border-color: var(--at-color-border-input);
+  color: var(--at-color-text);
+}
+.at-btn--primary {
+  background-color: var(--at-color-primary);
+  border-color: var(--at-color-primary);
+  color: var(--at-color-text-on-primary);
+}
+.at-btn--primary:hover {
+  background-color: var(--at-color-primary-hover);
+  border-color: var(--at-color-primary-hover);
+}
+.at-btn--primary:active {
+  background-color: var(--at-color-primary-active);
+  border-color: var(--at-color-primary-active);
+}
+.at-btn--ghost {
+  background-color: transparent;
+  border-color: transparent;
+}
+.at-btn--danger {
+  background-color: var(--at-color-danger);
+  border-color: var(--at-color-danger);
+  color: var(--at-color-text-on-primary);
+}
+.at-btn--danger:hover {
+  background-color: var(--at-color-danger-text);
+  border-color: var(--at-color-danger-text);
+  color: var(--at-color-danger-subtle);
+}
+.at-btn--sm {
+  min-height: 28px;
+  padding: 0 var(--at-space-2);
+  font-size: var(--at-font-size-sm);
+}
+.at-btn--lg {
+  min-height: 40px;
+  padding: var(--at-space-2) var(--at-space-4);
+}
+.at-btn--block {
+  display: flex;
+  width: 100%;
+}
+.at-btn__icon,
+.at-btn .at-icon {
+  flex: none;
+}
+.at-btn__label {
+  min-width: 0;
+}
+.at-btn:disabled,
+.at-btn[aria-disabled="true"] {
+  background-color: var(--at-color-surface-subtle);
+  border-color: var(--at-color-border);
+  color: var(--at-color-text-subtle);
+  cursor: not-allowed;
+}
+.at-btn[aria-busy="true"] {
+  pointer-events: none;
+  cursor: progress;
+}
+.at-btn[aria-busy="true"]::before {
+  content: "";
+  flex: none;
+  width: var(--at-space-3);
+  height: var(--at-space-3);
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--at-radius-full);
+  animation: at-btn-spin 0.8s linear infinite;
+}
+@keyframes at-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-btn[aria-busy="true"]::before {
+    animation-duration: 2.4s;
+  }
+}
+@media (pointer: coarse) {
+  .at-btn,
+  .at-btn--sm,
+  .at-btn--lg {
+    min-height: 44px;
+  }
+}

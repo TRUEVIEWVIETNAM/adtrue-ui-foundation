@@ -8,7 +8,10 @@
     "./adtrue.css": "./dist/adtrue.css",
     "./adtrue.min.css": "./dist/adtrue.min.css",
     "./adtrue-reset.css": "./dist/adtrue-reset.css",
-    "./dist/*": "./dist/*"
+    "./dist/*": "./dist/*",
+    "./registry": "./src/registry/index.ts",
+    "./components/*": "./dist/components/*",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist"
@@ -17,12 +20,14 @@
     "build": "tsx scripts/build.ts"
   },
   "dependencies": {
+    "@adtrue/icons": "workspace:*",
     "@adtrue/tokens": "workspace:*",
     "@fontsource-variable/inter": "^5.1.0",
-    "@adtrue/icons": "workspace:*"
+    "@adtrue/js": "workspace:*"
   },
   "devDependencies": {
     "lightningcss": "^1.28.2",
+    "linkedom": "^0.18.5",
     "postcss": "^8.4.49",
     "postcss-import": "^16.1.0"
   }

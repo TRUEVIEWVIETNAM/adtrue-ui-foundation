@@ -1,0 +1,26 @@
+.at-grid {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--at-space-4);
+  margin: 0;
+  padding: 0;
+}
+.at-grid__cell {
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .at-grid--cols-2,
+  .at-grid--cols-3,
+  .at-grid--cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .at-grid--cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .at-grid--cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

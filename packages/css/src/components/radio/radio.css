@@ -1,0 +1,96 @@
+.at-radio {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--at-space-2);
+  margin: 0;
+  padding: var(--at-space-1) 0;
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+  cursor: pointer;
+}
+.at-radio__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  opacity: 0;
+}
+.at-radio__box {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--at-space-4);
+  height: var(--at-space-4);
+  margin: var(--at-space-1) 0 0;
+  border: 1px solid var(--at-color-border-strong);
+  border-radius: var(--at-radius-full);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text-on-primary);
+}
+.at-radio__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.at-radio__input:checked + .at-radio__box,
+.at-radio__input:indeterminate + .at-radio__box {
+  border-color: var(--at-color-primary);
+  background-color: var(--at-color-primary);
+}
+.at-radio__input:focus-visible + .at-radio__box {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+.at-radio__input:disabled + .at-radio__box {
+  border-color: var(--at-color-border);
+  background-color: var(--at-color-surface-subtle);
+}
+.at-radio__input:disabled ~ .at-radio__label {
+  color: var(--at-color-text-muted);
+  cursor: not-allowed;
+}
+@media (pointer: coarse) {
+  .at-radio {
+    min-height: 44px;
+    align-items: center;
+  }
+  .at-radio__box {
+    margin: 0;
+  }
+}
+.at-radio__input:checked + .at-radio__box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--at-space-2);
+  height: var(--at-space-2);
+  border-radius: var(--at-radius-full);
+  background-color: currentColor;
+}
+.at-radio__group {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--at-space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.at-radio__legend {
+  margin: 0 0 var(--at-space-1);
+  padding: 0;
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-sm);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-sm);
+}

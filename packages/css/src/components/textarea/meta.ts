@@ -1,0 +1,82 @@
+import { defineComponent } from "../../registry/define";
+
+export default defineComponent({
+  "name": "textarea",
+  "title": {
+    "vi": "Ô nhập nhiều dòng",
+    "en": "Textarea"
+  },
+  "summary": {
+    "vi": "Ô nhập nhiều dòng, kéo dọc được.",
+    "en": "Multi-line input, vertically resizable."
+  },
+  "use": {
+    "vi": [
+      "Ghi chú, mô tả"
+    ],
+    "en": [
+      "Notes, descriptions"
+    ]
+  },
+  "avoid": {
+    "vi": [
+      "Một dòng (dùng input)"
+    ],
+    "en": [
+      "Single line (use input)"
+    ]
+  },
+  "root": "at-textarea",
+  "group": "input",
+  "noJs": "Fully static (native control).",
+  "a11y": [],
+  "states": [
+    {
+      "attr": "aria-invalid",
+      "values": [
+        "true"
+      ],
+      "meaning": "Value has an error"
+    }
+  ],
+  "aria": [
+    {
+      "selector": ".at-input, .at-textarea, .at-select__control",
+      "requires": [
+        "id|aria-label|aria-labelledby"
+      ],
+      "message": "form control needs a <label for> (id) or aria-label"
+    }
+  ],
+  "modifiers": [],
+  "elements": [],
+  "parents": [],
+  "mistakes": [],
+  "examples": [
+    {
+      "id": "basic",
+      "title": {
+        "vi": "Cơ bản",
+        "en": "Basic"
+      },
+      "file": "basic.html"
+    },
+    {
+      "id": "states",
+      "title": {
+        "vi": "Trạng thái",
+        "en": "States"
+      },
+      "file": "states.html"
+    },
+    {
+      "id": "longtext",
+      "title": {
+        "vi": "Chữ dài",
+        "en": "Long text"
+      },
+      "file": "longtext.html",
+      "longText": true
+    }
+  ]
+});

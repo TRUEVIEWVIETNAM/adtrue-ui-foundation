@@ -1,0 +1,91 @@
+import { defineComponent } from "../../registry/define";
+
+export default defineComponent({
+  "name": "date-picker",
+  "group": "input",
+  "title": {
+    "vi": "Chọn ngày",
+    "en": "Date picker"
+  },
+  "summary": {
+    "vi": "Ô nhập ngày dd/mm/yyyy kèm lịch nổi; tuần bắt đầu thứ Hai.",
+    "en": "dd/mm/yyyy date input with a calendar popup; weeks start on Monday."
+  },
+  "use": {
+    "vi": [
+      "Một ngày cụ thể"
+    ],
+    "en": [
+      "A single date"
+    ]
+  },
+  "avoid": {
+    "vi": [
+      "Khoảng ngày (dùng date-range-picker)"
+    ],
+    "en": [
+      "A date range (use date-range-picker)"
+    ]
+  },
+  "root": "at-datepicker",
+  "a11y": [
+    "With JS: calendar grid role=grid; Arrow keys move days, PageUp/PageDown months, Enter selects, Esc closes.",
+    "The form still submits ISO yyyy-mm-dd through a hidden input."
+  ],
+  "elements": [
+    "input",
+    "toggle",
+    "popover"
+  ],
+  "extraClasses": [
+    "at-calendar",
+    "at-calendar__header",
+    "at-calendar__title",
+    "at-calendar__nav",
+    "at-calendar__grid",
+    "at-calendar__weekday",
+    "at-calendar__day"
+  ],
+  "aria": [
+    {
+      "selector": ".at-datepicker__input",
+      "requires": [
+        "id|aria-label|aria-labelledby"
+      ],
+      "message": "date input needs a label"
+    }
+  ],
+  "behavior": "datepicker",
+  "noJs": "<input type=\"date\"> with the browser's own picker; the value is ISO yyyy-mm-dd.",
+  "modifiers": [],
+  "states": [],
+  "parents": [],
+  "mistakes": [],
+  "examples": [
+    {
+      "id": "basic",
+      "title": {
+        "vi": "Cơ bản",
+        "en": "Basic"
+      },
+      "file": "basic.html"
+    },
+    {
+      "id": "states",
+      "title": {
+        "vi": "Trạng thái",
+        "en": "States"
+      },
+      "file": "states.html"
+    },
+    {
+      "id": "longtext",
+      "title": {
+        "vi": "Chữ dài",
+        "en": "Long text"
+      },
+      "file": "longtext.html",
+      "longText": true
+    }
+  ]
+});

@@ -19,7 +19,7 @@ export const SEMANTIC_NAMES = [
   "color-border", "color-border-strong", "color-border-input", "color-focus-ring",
   "color-text", "color-text-muted", "color-text-subtle", "color-text-on-primary", "color-link",
   "color-primary", "color-primary-hover", "color-primary-active", "color-primary-subtle",
-  "color-sidebar-bg", "color-sidebar-text", "color-sidebar-text-muted", "color-sidebar-active-bg", "color-sidebar-active-text", "color-sidebar-focus-ring",
+  "color-sidebar-bg", "color-sidebar-text", "color-sidebar-text-muted", "color-sidebar-active-bg", "color-sidebar-active-text", "color-sidebar-focus-ring", "color-backdrop",
   ...STATUSES.flatMap((s) => [`color-${s}`, `color-${s}-subtle`, `color-${s}-text`]),
   ...Array.from({ length: 8 }, (_, i) => `color-chart-${i + 1}`),
   "font-sans", "font-mono",
@@ -58,7 +58,8 @@ describe("AdTRUE token values", () => {
     ["text", "bg"], ["text", "surface"], ["text-muted", "surface"], ["link", "surface"],
     ["text-muted", "bg"], ["text-muted", "surface-subtle"], ["text-muted", "surface-hover"], ["text-muted", "surface-selected"],
     ["text", "surface-hover"], ["text", "surface-selected"],
-    ["text-on-primary", "primary"], ["text-on-primary", "primary-hover"],
+    ["text-on-primary", "primary"], ["text-on-primary", "primary-hover"], ["text-on-primary", "danger"],
+    ["danger-subtle", "danger-text"],
     ...STATUSES.map((s): [string, string] => [`${s}-text`, `${s}-subtle`]),
     ["sidebar-text", "sidebar-bg"], ["sidebar-active-text", "sidebar-active-bg"],
   ];
@@ -82,6 +83,11 @@ describe("AdTRUE token values", () => {
       });
     }
   }
+
+  it("backdrop is a translucent black", () => {
+    expect(get("color-backdrop").light).toBe("rgb(0 0 0 / 0.4)");
+    expect(get("color-backdrop").dark).toBe("rgb(0 0 0 / 0.6)");
+  });
 
   it("spacing is multiple of 4", () => {
     for (const t of tokens.filter((t) => t.name.startsWith("space-"))) {

@@ -486,6 +486,17 @@
             }
           }
         }
+      },
+      "backdrop": {
+        "$type": "color",
+        "$value": "rgb(0 0 0 / 0.4)",
+        "$extensions": {
+          "at": {
+            "dark": "rgb(0 0 0 / 0.6)",
+            "usage": "modal dialog and drawer backdrop only",
+            "avoid": "any surface, text or border"
+          }
+        }
       }
     },
     "font": {

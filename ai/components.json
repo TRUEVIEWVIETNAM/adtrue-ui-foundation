@@ -1,0 +1,2292 @@
+{
+  "$meta": {
+    "generated": "tools/ai-gen; do not edit; version 0.1.0",
+    "version": "0.1.0"
+  },
+  "components": {
+    "divider": {
+      "group": "layout",
+      "title": "Divider",
+      "root": "at-divider",
+      "modifiers": [
+        "vertical"
+      ],
+      "elements": [
+        "label"
+      ],
+      "freeElements": [
+        "label"
+      ],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-divider--vertical",
+          "requires": [
+            "role"
+          ],
+          "message": "vertical divider needs role=separator"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/divider.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "app-shell": {
+      "group": "layout",
+      "title": "App shell",
+      "root": "at-shell",
+      "modifiers": [],
+      "elements": [
+        "sidebar",
+        "topbar",
+        "main"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "data-state",
+          "values": [
+            "open",
+            "closed"
+          ],
+          "meaning": "Mobile drawer open (set by JS); without JS the sidebar opens via :target"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-shell__main",
+          "requires": [
+            "id"
+          ],
+          "message": "main content needs an id for skip links"
+        }
+      ],
+      "parents": [],
+      "behavior": "shell",
+      "noJs": "Below 768px the menu link (href=\"#at-nav\") opens the sidebar via :target and the close link (href=\"#\") hides it.",
+      "files": {
+        "doc": "components/app-shell.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "sidebar": {
+      "group": "layout",
+      "title": "Sidebar",
+      "root": "at-sidebar",
+      "modifiers": [],
+      "elements": [
+        "brand",
+        "logo",
+        "nav",
+        "section",
+        "item",
+        "label",
+        "count",
+        "footer",
+        "close"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "aria-current",
+          "values": [
+            "page"
+          ],
+          "meaning": "The active item"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-sidebar",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "sidebar needs an accessible name"
+        },
+        {
+          "selector": ".at-sidebar__nav",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "sidebar nav needs an accessible name"
+        },
+        {
+          "selector": ".at-sidebar__logo",
+          "requires": [
+            "alt"
+          ],
+          "message": "logo needs alt text"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static; on phones it opens through the app shell's :target link.",
+      "files": {
+        "doc": "components/sidebar.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "topbar": {
+      "group": "layout",
+      "title": "Top bar",
+      "root": "at-topbar",
+      "modifiers": [],
+      "elements": [
+        "menu",
+        "title",
+        "spacer",
+        "action"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-topbar__menu, .at-topbar__action",
+          "requires": [
+            "aria-label"
+          ],
+          "message": "icon-only topbar controls need aria-label"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static; the menu link targets #at-nav.",
+      "files": {
+        "doc": "components/topbar.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "breadcrumb": {
+      "group": "layout",
+      "title": "Breadcrumb",
+      "root": "at-breadcrumb",
+      "modifiers": [],
+      "elements": [
+        "list",
+        "item",
+        "link",
+        "current"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "aria-current",
+          "values": [
+            "page"
+          ],
+          "meaning": "Current page (last item)"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-breadcrumb",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "breadcrumb nav needs aria-label"
+        },
+        {
+          "selector": ".at-breadcrumb__current",
+          "requires": [
+            "aria-current"
+          ],
+          "message": "current item needs aria-current=page"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/breadcrumb.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "page-header": {
+      "group": "layout",
+      "title": "Page header",
+      "root": "at-page-header",
+      "modifiers": [],
+      "elements": [
+        "main",
+        "title",
+        "description",
+        "actions",
+        "link"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/page-header.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "container": {
+      "group": "layout",
+      "title": "Container",
+      "root": "at-container",
+      "modifiers": [
+        "narrow"
+      ],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/container.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "grid": {
+      "group": "layout",
+      "title": "Grid",
+      "root": "at-grid",
+      "modifiers": [
+        "cols-2",
+        "cols-3",
+        "cols-4"
+      ],
+      "elements": [
+        "cell"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/grid.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "stack": {
+      "group": "layout",
+      "title": "Stack",
+      "root": "at-stack",
+      "modifiers": [
+        "row",
+        "wrap",
+        "between",
+        "center",
+        "gap-1",
+        "gap-2",
+        "gap-3",
+        "gap-4",
+        "gap-6",
+        "gap-8"
+      ],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/stack.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "button": {
+      "group": "input",
+      "title": "Button",
+      "root": "at-btn",
+      "modifiers": [
+        "primary",
+        "secondary",
+        "ghost",
+        "danger",
+        "sm",
+        "lg",
+        "block"
+      ],
+      "elements": [
+        "icon",
+        "label"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "disabled",
+          "meaning": "Not available"
+        },
+        {
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "Working; clicks are ignored and a spinner shows"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-btn[aria-busy='true']",
+          "requires": [
+            "aria-live|aria-label|aria-describedby"
+          ],
+          "message": "a busy button should announce its state"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static (native control).",
+      "files": {
+        "doc": "components/button.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "icon-button": {
+      "group": "input",
+      "title": "Icon button",
+      "root": "at-icon-btn",
+      "modifiers": [
+        "secondary",
+        "sm",
+        "lg"
+      ],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-icon-btn",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "icon-only button needs aria-label"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static (native control).",
+      "files": {
+        "doc": "components/icon-button.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "button-group": {
+      "group": "input",
+      "title": "Button group",
+      "root": "at-btn-group",
+      "modifiers": [],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-btn-group",
+          "requires": [
+            "role",
+            "aria-label|aria-labelledby"
+          ],
+          "message": "button group needs role=group and a name"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static (native control).",
+      "files": {
+        "doc": "components/button-group.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "input": {
+      "group": "input",
+      "title": "Input",
+      "root": "at-input",
+      "modifiers": [
+        "sm",
+        "lg",
+        "prefix",
+        "suffix"
+      ],
+      "elements": [
+        "wrap",
+        "prefix",
+        "suffix"
+      ],
+      "freeElements": [
+        "wrap",
+        "prefix",
+        "suffix"
+      ],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Value has an error"
+        },
+        {
+          "attr": "disabled",
+          "meaning": "Not editable"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-input, .at-textarea, .at-select__control",
+          "requires": [
+            "id|aria-label|aria-labelledby"
+          ],
+          "message": "form control needs a <label for> (id) or aria-label"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static (native control).",
+      "files": {
+        "doc": "components/input.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "textarea": {
+      "group": "input",
+      "title": "Textarea",
+      "root": "at-textarea",
+      "modifiers": [],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Value has an error"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-input, .at-textarea, .at-select__control",
+          "requires": [
+            "id|aria-label|aria-labelledby"
+          ],
+          "message": "form control needs a <label for> (id) or aria-label"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static (native control).",
+      "files": {
+        "doc": "components/textarea.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "select": {
+      "group": "input",
+      "title": "Select",
+      "root": "at-select",
+      "modifiers": [
+        "sm",
+        "lg"
+      ],
+      "elements": [
+        "control"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Value has an error"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-input, .at-textarea, .at-select__control",
+          "requires": [
+            "id|aria-label|aria-labelledby"
+          ],
+          "message": "form control needs a <label for> (id) or aria-label"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static (native control).",
+      "files": {
+        "doc": "components/select.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "checkbox": {
+      "group": "input",
+      "title": "Checkbox",
+      "root": "at-checkbox",
+      "modifiers": [],
+      "elements": [
+        "input",
+        "box",
+        "label"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "checked",
+          "meaning": "Selected"
+        },
+        {
+          "attr": "indeterminate",
+          "meaning": "Partly selected (set by JS)"
+        }
+      ],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static (native control).",
+      "files": {
+        "doc": "components/checkbox.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "radio": {
+      "group": "input",
+      "title": "Radio",
+      "root": "at-radio",
+      "modifiers": [],
+      "elements": [
+        "input",
+        "box",
+        "label",
+        "group",
+        "legend"
+      ],
+      "freeElements": [
+        "group",
+        "legend"
+      ],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-radio__group:not(fieldset)",
+          "requires": [
+            "role"
+          ],
+          "message": "radio groups use <fieldset> or role=radiogroup"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static (native control).",
+      "files": {
+        "doc": "components/radio.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "switch": {
+      "group": "input",
+      "title": "Switch",
+      "root": "at-switch",
+      "modifiers": [],
+      "elements": [
+        "input",
+        "track",
+        "label"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-switch__input",
+          "requires": [
+            "role"
+          ],
+          "message": "switch input needs role=switch"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static (native control).",
+      "files": {
+        "doc": "components/switch.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "slider": {
+      "group": "input",
+      "title": "Slider",
+      "root": "at-slider",
+      "modifiers": [],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-slider",
+          "requires": [
+            "id|aria-label|aria-labelledby"
+          ],
+          "message": "slider needs a label"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static (native control).",
+      "files": {
+        "doc": "components/slider.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "form-field": {
+      "group": "input",
+      "title": "Form field",
+      "root": "at-field",
+      "modifiers": [
+        "required"
+      ],
+      "elements": [
+        "label",
+        "control",
+        "hint",
+        "error"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-field [aria-invalid='true']",
+          "requires": [
+            "aria-describedby"
+          ],
+          "message": "invalid control must point to its error with aria-describedby"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static (native control).",
+      "files": {
+        "doc": "components/form-field.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "search": {
+      "group": "input",
+      "title": "Search",
+      "root": "at-search",
+      "modifiers": [],
+      "elements": [
+        "input",
+        "clear"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-search",
+          "requires": [
+            "role",
+            "aria-label|aria-labelledby"
+          ],
+          "message": "search form needs role=search and a name"
+        }
+      ],
+      "parents": [],
+      "behavior": "search",
+      "noJs": "type=\"search\" keeps the browser's own clear control; the AdTRUE clear button stays hidden.",
+      "files": {
+        "doc": "components/search.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "card": {
+      "group": "data",
+      "title": "Card",
+      "root": "at-card",
+      "modifiers": [
+        "flush"
+      ],
+      "elements": [
+        "header",
+        "title",
+        "actions",
+        "link",
+        "body",
+        "footer"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/card.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "stat-strip": {
+      "group": "data",
+      "title": "Stat strip",
+      "root": "at-stats",
+      "modifiers": [],
+      "elements": [
+        "item",
+        "label",
+        "value",
+        "total",
+        "delta"
+      ],
+      "freeElements": [],
+      "extraClasses": [
+        "at-stats__delta--up",
+        "at-stats__delta--down"
+      ],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/stat-strip.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "list": {
+      "group": "data",
+      "title": "List",
+      "root": "at-list",
+      "modifiers": [],
+      "elements": [
+        "item",
+        "body",
+        "title",
+        "meta",
+        "actions",
+        "link"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "aria-selected",
+          "values": [
+            "true"
+          ],
+          "meaning": "Selected row in an interactive list"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-list[role='listbox'] .at-list__item",
+          "requires": [
+            "role",
+            "aria-selected"
+          ],
+          "message": "listbox items need role=option and aria-selected"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/list.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "description-list": {
+      "group": "data",
+      "title": "Description list",
+      "root": "at-dl",
+      "modifiers": [],
+      "elements": [
+        "row",
+        "term",
+        "detail"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/description-list.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "badge": {
+      "group": "data",
+      "title": "Badge",
+      "root": "at-badge",
+      "modifiers": [
+        "neutral",
+        "success",
+        "warning",
+        "danger",
+        "info"
+      ],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/badge.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "status-dot": {
+      "group": "data",
+      "title": "Status dot",
+      "root": "at-status",
+      "modifiers": [
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral"
+      ],
+      "elements": [
+        "dot",
+        "text"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-status__dot",
+          "requires": [
+            "aria-hidden"
+          ],
+          "message": "the dot is decorative; the text carries meaning"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/status-dot.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "tag": {
+      "group": "data",
+      "title": "Tag",
+      "root": "at-tag",
+      "modifiers": [],
+      "elements": [
+        "label",
+        "remove"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-tag__remove",
+          "requires": [
+            "aria-label"
+          ],
+          "message": "remove button needs aria-label with the tag name"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "The remove control is a real <button>; inside a form it can submit to remove the filter server-side.",
+      "files": {
+        "doc": "components/tag.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "avatar": {
+      "group": "data",
+      "title": "Avatar",
+      "root": "at-avatar",
+      "modifiers": [
+        "sm",
+        "lg"
+      ],
+      "elements": [
+        "image"
+      ],
+      "freeElements": [],
+      "extraClasses": [
+        "at-avatar-group"
+      ],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-avatar:not(:has(img))",
+          "requires": [
+            "aria-label|title"
+          ],
+          "message": "initials avatar needs aria-label"
+        },
+        {
+          "selector": ".at-avatar__image",
+          "requires": [
+            "alt"
+          ],
+          "message": "avatar image needs alt"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/avatar.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "timeline": {
+      "group": "data",
+      "title": "Timeline",
+      "root": "at-timeline",
+      "modifiers": [],
+      "elements": [
+        "item",
+        "dot",
+        "body",
+        "title",
+        "time"
+      ],
+      "freeElements": [],
+      "extraClasses": [
+        "at-timeline__item--success",
+        "at-timeline__item--warning",
+        "at-timeline__item--danger",
+        "at-timeline__item--info"
+      ],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/timeline.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "media-thumb": {
+      "group": "data",
+      "title": "Media thumbnail",
+      "root": "at-media",
+      "modifiers": [
+        "square",
+        "portrait"
+      ],
+      "elements": [
+        "frame",
+        "image",
+        "badge",
+        "title"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-media__image",
+          "requires": [
+            "alt"
+          ],
+          "message": "thumbnail needs alt"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/media-thumb.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "table": {
+      "group": "data",
+      "title": "Data table",
+      "root": "at-table",
+      "modifiers": [
+        "compact",
+        "no-stack"
+      ],
+      "elements": [
+        "toolbar",
+        "columns",
+        "bulk",
+        "bulk-count",
+        "select",
+        "sort",
+        "num",
+        "actions"
+      ],
+      "freeElements": [],
+      "extraClasses": [
+        "at-table-wrap"
+      ],
+      "states": [
+        {
+          "attr": "aria-sort",
+          "values": [
+            "none",
+            "ascending",
+            "descending"
+          ],
+          "meaning": "Sort state of a column"
+        },
+        {
+          "attr": "aria-selected",
+          "values": [
+            "true"
+          ],
+          "meaning": "Selected row (set by JS)"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-table th",
+          "requires": [
+            "scope"
+          ],
+          "message": "every th needs scope"
+        },
+        {
+          "selector": ".at-table:not(.at-table--no-stack) tbody td",
+          "requires": [
+            "data-label"
+          ],
+          "message": "cells need data-label so the phone card layout can label them"
+        }
+      ],
+      "parents": [],
+      "behavior": "table",
+      "noJs": "Sort headers are links (?sort=…) the server handles; selection checkboxes submit with the form; the bulk bar and column toggles need JS.",
+      "files": {
+        "doc": "components/table.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "alert": {
+      "group": "feedback",
+      "title": "Alert",
+      "root": "at-alert",
+      "modifiers": [
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "banner"
+      ],
+      "elements": [
+        "body",
+        "title",
+        "text",
+        "dismiss"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-alert",
+          "requires": [
+            "role"
+          ],
+          "message": "alert needs role=status (info/success) or role=alert (warning/danger)"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "The close control is a form/link handled by the server.",
+      "files": {
+        "doc": "components/alert.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "progress": {
+      "group": "feedback",
+      "title": "Progress",
+      "root": "at-progress",
+      "modifiers": [],
+      "elements": [
+        "bar",
+        "label"
+      ],
+      "freeElements": [
+        "label"
+      ],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-progress",
+          "requires": [
+            "role",
+            "aria-valuenow",
+            "aria-valuemin",
+            "aria-valuemax",
+            "aria-label|aria-labelledby"
+          ],
+          "message": "progress needs role=progressbar, values and a name"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/progress.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "spinner": {
+      "group": "feedback",
+      "title": "Spinner",
+      "root": "at-spinner",
+      "modifiers": [
+        "sm",
+        "lg"
+      ],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-spinner",
+          "requires": [
+            "role"
+          ],
+          "message": "spinner needs role=status and hidden text"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/spinner.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "skeleton": {
+      "group": "feedback",
+      "title": "Skeleton",
+      "root": "at-skeleton",
+      "modifiers": [
+        "text",
+        "circle",
+        "block"
+      ],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [
+        "at-skeleton-group"
+      ],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-skeleton-group",
+          "requires": [
+            "role",
+            "aria-busy",
+            "aria-label|aria-labelledby"
+          ],
+          "message": "the loading region needs aria-busy and a name"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/skeleton.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "empty-state": {
+      "group": "feedback",
+      "title": "Empty state",
+      "root": "at-empty",
+      "modifiers": [],
+      "elements": [
+        "title",
+        "text",
+        "actions"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/empty-state.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "error-page": {
+      "group": "feedback",
+      "title": "Error page",
+      "root": "at-error-page",
+      "modifiers": [],
+      "elements": [
+        "code",
+        "title",
+        "text",
+        "actions"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/error-page.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "dropdown-menu": {
+      "group": "navigation",
+      "title": "Dropdown menu",
+      "root": "at-menu",
+      "modifiers": [
+        "end"
+      ],
+      "elements": [
+        "trigger",
+        "content",
+        "item",
+        "label",
+        "separator"
+      ],
+      "freeElements": [],
+      "extraClasses": [
+        "at-menu__item--danger"
+      ],
+      "states": [
+        {
+          "attr": "open",
+          "meaning": "Menu is open (details)"
+        },
+        {
+          "attr": "aria-expanded",
+          "values": [
+            "true",
+            "false"
+          ],
+          "meaning": "Set on the trigger by JS"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-menu__trigger",
+          "requires": [
+            "aria-haspopup"
+          ],
+          "message": "trigger needs aria-haspopup=menu"
+        },
+        {
+          "selector": ".at-menu__content",
+          "requires": [
+            "role",
+            "aria-label|aria-labelledby"
+          ],
+          "message": "menu needs role=menu and a name"
+        },
+        {
+          "selector": ".at-menu__item",
+          "requires": [
+            "role"
+          ],
+          "message": "menu items need role=menuitem"
+        }
+      ],
+      "parents": [],
+      "behavior": "menu",
+      "noJs": "<details>/<summary> opens and closes the menu; items are normal links and buttons.",
+      "files": {
+        "doc": "components/dropdown-menu.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "popover": {
+      "group": "feedback",
+      "title": "Popover",
+      "root": "at-popover",
+      "modifiers": [
+        "end"
+      ],
+      "elements": [
+        "trigger",
+        "content",
+        "title"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-popover__content",
+          "requires": [
+            "role",
+            "aria-label|aria-labelledby"
+          ],
+          "message": "popover content needs role=dialog and a name"
+        }
+      ],
+      "parents": [],
+      "behavior": "popover",
+      "noJs": "<details>/<summary> opens and closes it.",
+      "files": {
+        "doc": "components/popover.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "tooltip": {
+      "group": "data",
+      "title": "Tooltip",
+      "root": "at-tooltip",
+      "modifiers": [],
+      "elements": [
+        "content"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-tooltip__content",
+          "requires": [
+            "role",
+            "id"
+          ],
+          "message": "tooltip needs role=tooltip and an id referenced by aria-describedby"
+        }
+      ],
+      "parents": [],
+      "behavior": "tooltip",
+      "noJs": "Shows on :hover and :focus-within with CSS.",
+      "files": {
+        "doc": "components/tooltip.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "dialog": {
+      "group": "feedback",
+      "title": "Dialog",
+      "root": "at-dialog",
+      "modifiers": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "elements": [
+        "header",
+        "title",
+        "body",
+        "footer"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-dialog",
+          "requires": [
+            "aria-labelledby|aria-label"
+          ],
+          "message": "dialog needs a name"
+        },
+        {
+          "selector": "[data-at-dialog-open]",
+          "requires": [
+            "aria-haspopup"
+          ],
+          "message": "dialog trigger needs aria-haspopup=dialog"
+        }
+      ],
+      "parents": [],
+      "behavior": "dialog",
+      "noJs": "The trigger links to a route that renders <dialog open> in the page flow.",
+      "files": {
+        "doc": "components/dialog.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "confirm": {
+      "group": "feedback",
+      "title": "Confirm",
+      "root": "at-confirm",
+      "modifiers": [],
+      "elements": [
+        "icon",
+        "title",
+        "text",
+        "actions"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-confirm",
+          "requires": [
+            "role",
+            "aria-labelledby",
+            "aria-describedby"
+          ],
+          "message": "confirm needs role=alertdialog, a title and a description"
+        }
+      ],
+      "parents": [],
+      "behavior": "dialog",
+      "noJs": "Rendered as its own page with the two actions as a form.",
+      "files": {
+        "doc": "components/confirm.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "drawer": {
+      "group": "feedback",
+      "title": "Drawer",
+      "root": "at-drawer",
+      "modifiers": [
+        "start"
+      ],
+      "elements": [
+        "header",
+        "title",
+        "body",
+        "footer"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-drawer",
+          "requires": [
+            "aria-labelledby|aria-label"
+          ],
+          "message": "dialog needs a name"
+        },
+        {
+          "selector": "[data-at-dialog-open]",
+          "requires": [
+            "aria-haspopup"
+          ],
+          "message": "dialog trigger needs aria-haspopup=dialog"
+        }
+      ],
+      "parents": [],
+      "behavior": "dialog",
+      "noJs": "Same as dialog: a route renders <dialog open> in the flow.",
+      "files": {
+        "doc": "components/drawer.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "toast": {
+      "group": "feedback",
+      "title": "Toast",
+      "root": "at-toast",
+      "modifiers": [
+        "success",
+        "warning",
+        "danger",
+        "info"
+      ],
+      "elements": [
+        "dot",
+        "text",
+        "action"
+      ],
+      "freeElements": [],
+      "extraClasses": [
+        "at-toaster"
+      ],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-toaster",
+          "requires": [
+            "role",
+            "aria-label"
+          ],
+          "message": "toaster needs role=region and a name"
+        },
+        {
+          "selector": ".at-toast",
+          "requires": [
+            "role"
+          ],
+          "message": "toast needs role=status (role=alert for errors)"
+        }
+      ],
+      "parents": [],
+      "behavior": "toast",
+      "noJs": "Render the message server-side as an at-alert (flash message).",
+      "files": {
+        "doc": "components/toast.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "tabs": {
+      "group": "navigation",
+      "title": "Tabs",
+      "root": "at-tabs",
+      "modifiers": [],
+      "elements": [
+        "list",
+        "tab",
+        "panel"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "aria-current",
+          "values": [
+            "page"
+          ],
+          "meaning": "Active tab without JS"
+        },
+        {
+          "attr": "aria-selected",
+          "values": [
+            "true",
+            "false"
+          ],
+          "meaning": "Active tab with JS"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-tabs__list",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "tab list needs a name"
+        }
+      ],
+      "parents": [],
+      "behavior": "tabs",
+      "noJs": "Tabs are links (?tab=…); the server renders the active panel and marks the tab aria-current=\"page\".",
+      "files": {
+        "doc": "components/tabs.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "segmented": {
+      "group": "navigation",
+      "title": "Segmented control",
+      "root": "at-segmented",
+      "modifiers": [],
+      "elements": [
+        "item",
+        "input",
+        "label"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-segmented",
+          "requires": [
+            "role",
+            "aria-label|aria-labelledby"
+          ],
+          "message": "segmented needs role=radiogroup and a name"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/segmented.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "pagination": {
+      "group": "navigation",
+      "title": "Pagination",
+      "root": "at-pagination",
+      "modifiers": [],
+      "elements": [
+        "prev",
+        "next",
+        "list",
+        "page",
+        "ellipsis",
+        "summary"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-pagination",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "pagination nav needs aria-label"
+        },
+        {
+          "selector": ".at-pagination__prev, .at-pagination__next",
+          "requires": [
+            "aria-label"
+          ],
+          "message": "prev/next need aria-label"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/pagination.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "stepper": {
+      "group": "navigation",
+      "title": "Stepper",
+      "root": "at-stepper",
+      "modifiers": [],
+      "elements": [
+        "step",
+        "marker",
+        "label"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "data-state",
+          "values": [
+            "complete",
+            "current",
+            "upcoming"
+          ],
+          "meaning": "Step status"
+        },
+        {
+          "attr": "aria-current",
+          "values": [
+            "step"
+          ],
+          "meaning": "Current step"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-stepper",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "stepper needs a name"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/stepper.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "tree": {
+      "group": "data",
+      "title": "Tree",
+      "root": "at-tree",
+      "modifiers": [],
+      "elements": [
+        "item",
+        "group",
+        "label",
+        "children",
+        "leaf"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-tree",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "tree needs a name"
+        }
+      ],
+      "parents": [],
+      "behavior": "tree",
+      "noJs": "<details>/<summary> expand and collapse; leaves are links.",
+      "files": {
+        "doc": "components/tree.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "command-palette": {
+      "group": "navigation",
+      "title": "Command palette",
+      "root": "at-command",
+      "modifiers": [],
+      "elements": [
+        "trigger",
+        "kbd",
+        "search",
+        "input",
+        "list",
+        "group",
+        "option",
+        "empty"
+      ],
+      "freeElements": [
+        "trigger",
+        "kbd"
+      ],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-command__input",
+          "requires": [
+            "role",
+            "aria-controls",
+            "aria-label|aria-labelledby"
+          ],
+          "message": "palette input needs role=combobox, aria-controls and a name"
+        },
+        {
+          "selector": ".at-command__list",
+          "requires": [
+            "role"
+          ],
+          "message": "results need role=listbox"
+        }
+      ],
+      "parents": [],
+      "behavior": "command",
+      "noJs": "The trigger is a link to the search page; the palette (data-at-js-only) is never shown.",
+      "files": {
+        "doc": "components/command-palette.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "combobox": {
+      "group": "input",
+      "title": "Combobox",
+      "root": "at-combobox",
+      "modifiers": [],
+      "elements": [
+        "input",
+        "listbox",
+        "option",
+        "match"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-combobox__input",
+          "requires": [
+            "id|aria-label|aria-labelledby"
+          ],
+          "message": "combobox input needs a label"
+        }
+      ],
+      "parents": [],
+      "behavior": "combobox",
+      "noJs": "<input list> with a <datalist> gives native suggestions.",
+      "files": {
+        "doc": "components/combobox.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "multi-select": {
+      "group": "input",
+      "title": "Multi-select",
+      "root": "at-multiselect",
+      "modifiers": [],
+      "elements": [
+        "native",
+        "control",
+        "input",
+        "listbox",
+        "option"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-multiselect__native",
+          "requires": [
+            "id|aria-label|aria-labelledby"
+          ],
+          "message": "multi-select needs a label"
+        }
+      ],
+      "parents": [],
+      "behavior": "multiselect",
+      "noJs": "A native <select multiple> (Ctrl/⌘-click to pick several).",
+      "files": {
+        "doc": "components/multi-select.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "date-picker": {
+      "group": "input",
+      "title": "Date picker",
+      "root": "at-datepicker",
+      "modifiers": [],
+      "elements": [
+        "input",
+        "toggle",
+        "popover"
+      ],
+      "freeElements": [],
+      "extraClasses": [
+        "at-calendar",
+        "at-calendar__header",
+        "at-calendar__title",
+        "at-calendar__nav",
+        "at-calendar__grid",
+        "at-calendar__weekday",
+        "at-calendar__day"
+      ],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-datepicker__input",
+          "requires": [
+            "id|aria-label|aria-labelledby"
+          ],
+          "message": "date input needs a label"
+        }
+      ],
+      "parents": [],
+      "behavior": "datepicker",
+      "noJs": "<input type=\"date\"> with the browser's own picker; the value is ISO yyyy-mm-dd.",
+      "files": {
+        "doc": "components/date-picker.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "time-picker": {
+      "group": "input",
+      "title": "Time picker",
+      "root": "at-timepicker",
+      "modifiers": [],
+      "elements": [
+        "input",
+        "listbox",
+        "option"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-timepicker__input",
+          "requires": [
+            "id|aria-label|aria-labelledby"
+          ],
+          "message": "time input needs a label"
+        }
+      ],
+      "parents": [],
+      "behavior": "timepicker",
+      "noJs": "<input type=\"time\">.",
+      "files": {
+        "doc": "components/time-picker.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "date-range-picker": {
+      "group": "input",
+      "title": "Date range picker",
+      "root": "at-daterange",
+      "modifiers": [],
+      "elements": [
+        "legend",
+        "label",
+        "from",
+        "to",
+        "toggle",
+        "popover",
+        "presets",
+        "preset",
+        "calendars"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": "daterange",
+      "noJs": "Two <input type=\"date\"> fields (from, to).",
+      "files": {
+        "doc": "components/date-range-picker.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "file-upload": {
+      "group": "input",
+      "title": "File upload",
+      "root": "at-upload",
+      "modifiers": [],
+      "elements": [
+        "zone",
+        "text",
+        "browse",
+        "hint",
+        "input",
+        "error",
+        "list",
+        "file",
+        "name",
+        "size",
+        "remove"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "data-state",
+          "values": [
+            "dragover"
+          ],
+          "meaning": "A file is being dragged over the zone"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-upload__input",
+          "requires": [
+            "id",
+            "aria-describedby"
+          ],
+          "message": "file input needs an id (for the zone label) and aria-describedby for hint and error"
+        }
+      ],
+      "parents": [],
+      "behavior": "upload",
+      "noJs": "The native file input inside the zone label still opens the picker and submits with the form.",
+      "files": {
+        "doc": "components/file-upload.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    },
+    "chart": {
+      "group": "data",
+      "title": "Chart frame",
+      "root": "at-chart",
+      "modifiers": [],
+      "elements": [
+        "header",
+        "title",
+        "meta",
+        "canvas",
+        "axis",
+        "legend",
+        "legend-item",
+        "swatch",
+        "empty"
+      ],
+      "freeElements": [],
+      "extraClasses": [
+        "at-chart-series-1",
+        "at-chart-series-2",
+        "at-chart-series-3",
+        "at-chart-series-4",
+        "at-chart-series-5",
+        "at-chart-series-6",
+        "at-chart-series-7",
+        "at-chart-series-8"
+      ],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-chart__canvas",
+          "requires": [
+            "role",
+            "aria-label|aria-labelledby"
+          ],
+          "message": "chart canvas needs role=img and a text summary (or a hidden data table)"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static; a chart library (M4) draws into __canvas and reads --series-color from at-chart-series-n.",
+      "files": {
+        "doc": "components/chart.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      }
+    }
+  }
+}

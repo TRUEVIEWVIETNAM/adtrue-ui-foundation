@@ -1,0 +1,78 @@
+.at-checkbox {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--at-space-2);
+  margin: 0;
+  padding: var(--at-space-1) 0;
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+  cursor: pointer;
+}
+.at-checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  opacity: 0;
+}
+.at-checkbox__box {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--at-space-4);
+  height: var(--at-space-4);
+  margin: var(--at-space-1) 0 0;
+  border: 1px solid var(--at-color-border-strong);
+  border-radius: calc(var(--at-radius-sm) - 2px);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text-on-primary);
+}
+.at-checkbox__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.at-checkbox__input:checked + .at-checkbox__box,
+.at-checkbox__input:indeterminate + .at-checkbox__box {
+  border-color: var(--at-color-primary);
+  background-color: var(--at-color-primary);
+}
+.at-checkbox__input:focus-visible + .at-checkbox__box {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+.at-checkbox__input:disabled + .at-checkbox__box {
+  border-color: var(--at-color-border);
+  background-color: var(--at-color-surface-subtle);
+}
+.at-checkbox__input:disabled ~ .at-checkbox__label {
+  color: var(--at-color-text-muted);
+  cursor: not-allowed;
+}
+@media (pointer: coarse) {
+  .at-checkbox {
+    min-height: 44px;
+    align-items: center;
+  }
+  .at-checkbox__box {
+    margin: 0;
+  }
+}
+.at-checkbox__input:checked + .at-checkbox__box::after,
+.at-checkbox__input:indeterminate + .at-checkbox__box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.4 11.2 3.2 8l1.1-1.1 2.1 2.1 5.3-5.3 1.1 1.1z'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+.at-checkbox__input:indeterminate + .at-checkbox__box::after {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 7.25h9v1.5h-9z'/%3E%3C/svg%3E");
+}

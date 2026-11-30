@@ -1,0 +1,95 @@
+.at-command {
+  box-sizing: border-box;
+  width: min(640px, calc(100vw - var(--at-space-8)));
+  max-height: min(480px, calc(100vh - var(--at-space-16)));
+  margin: var(--at-space-16) auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-lg);
+  background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-dialog);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+}
+.at-command[open] {
+  display: flex;
+  flex-direction: column;
+}
+.at-command::backdrop {
+  background-color: var(--at-color-backdrop);
+}
+.at-command__trigger {
+  gap: var(--at-space-2);
+}
+.at-command__kbd {
+  margin: 0;
+  padding: 0 var(--at-space-1);
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-sm);
+  color: var(--at-color-text-muted);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-xs);
+  line-height: var(--at-line-height-xs);
+}
+.at-command__search {
+  display: flex;
+  align-items: center;
+  gap: var(--at-space-2);
+  padding: 0 var(--at-space-4);
+  border-bottom: 1px solid var(--at-color-border);
+  color: var(--at-color-text-muted);
+}
+.at-command__input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--at-color-text);
+  font: inherit;
+  outline: none;
+}
+.at-command__input::placeholder {
+  color: var(--at-color-text-muted);
+}
+.at-command__list {
+  flex: 1;
+  margin: 0;
+  padding: var(--at-space-2);
+  overflow-y: auto;
+  list-style: none;
+}
+.at-command__group {
+  margin: 0;
+  padding: var(--at-space-2) var(--at-space-2) var(--at-space-1);
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  font-weight: var(--at-font-weight-medium);
+}
+.at-command__option {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  margin: 0;
+  padding: var(--at-space-1) var(--at-space-2);
+  border-radius: var(--at-radius-sm);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.at-command__option[aria-selected="true"] {
+  background-color: var(--at-color-surface-selected);
+}
+.at-command__empty {
+  margin: 0;
+  padding: var(--at-space-6) var(--at-space-4);
+  color: var(--at-color-text-muted);
+  text-align: center;
+}
+.at-command__empty[hidden] {
+  display: none;
+}

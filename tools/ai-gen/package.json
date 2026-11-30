@@ -8,6 +8,7 @@
   "dependencies": {
     "@adtrue/icons": "workspace:*",
     "@adtrue/lint": "workspace:*",
-    "@adtrue/tokens": "workspace:*"
+    "@adtrue/tokens": "workspace:*",
+    "@adtrue/css": "workspace:*"
   }
 }

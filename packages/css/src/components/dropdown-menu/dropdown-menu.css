@@ -1,0 +1,94 @@
+.at-menu {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  vertical-align: middle;
+}
+.at-menu__trigger {
+  list-style: none;
+}
+.at-menu__trigger::-webkit-details-marker {
+  display: none;
+}
+.at-menu__trigger::marker {
+  content: "";
+}
+.at-menu--end .at-menu__content {
+  right: 0;
+  left: auto;
+}
+.at-menu__content {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: var(--at-space-1);
+  position: absolute;
+  top: calc(100% + var(--at-space-1));
+  left: 0;
+  z-index: var(--at-z-dropdown);
+  min-width: 200px;
+  max-width: min(320px, calc(100vw - var(--at-space-8)));
+  margin: 0;
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-overlay);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+  text-align: left;
+}
+.at-menu__label {
+  margin: 0;
+  padding: var(--at-space-2) var(--at-space-2) var(--at-space-1);
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-xs);
+}
+.at-menu__item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--at-space-2);
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: var(--at-space-1) var(--at-space-2);
+  border: 0;
+  border-radius: var(--at-radius-sm);
+  background-color: transparent;
+  color: var(--at-color-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.at-menu__item:hover,
+.at-menu__item:focus-visible {
+  background-color: var(--at-color-surface-hover);
+  outline: none;
+}
+.at-menu__item:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--at-color-focus-ring);
+}
+.at-menu__item .at-icon {
+  color: var(--at-color-text-muted);
+}
+.at-menu__item--danger,
+.at-menu__item--danger .at-icon {
+  color: var(--at-color-danger-text);
+}
+.at-menu__separator {
+  height: 0;
+  margin: var(--at-space-1) 0;
+  border: 0;
+  border-top: 1px solid var(--at-color-border);
+}
+@media (pointer: coarse) {
+  .at-menu__item {
+    min-height: 44px;
+  }
+}

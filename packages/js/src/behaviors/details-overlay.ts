@@ -1,0 +1,86 @@
+import type { Behavior } from "../core";
+import { restoreFocus } from "../focus";
+import { float, onOutside } from "../overlay";
+
+/** Shared logic for <details>-based overlays (menu, popover). */
+function attachDetails(el: HTMLElement, opts: { root: string; roving: boolean }) {
+  const details = el as HTMLDetailsElement;
+  const trigger = el.querySelector<HTMLElement>(`.${opts.root}__trigger`);
+  const content = el.querySelector<HTMLElement>(`.${opts.root}__content`);
+  if (!trigger || !content) return;
+  const items = () => [...content.querySelectorAll<HTMLElement>(`.${opts.root}__item:not([disabled])`)];
+  let stopFloat: (() => void) | undefined;
+  let stopOutside: (() => void) | undefined;
+
+  const sync = () => {
+    trigger.setAttribute("aria-expanded", String(details.open));
+    if (details.open) {
+      stopFloat?.();
+      stopFloat = float(trigger, content, el.classList.contains(`${opts.root}--end`) ? "bottom-end" : "bottom-start");
+    } else {
+      stopFloat?.();
+      content.removeAttribute("style");
+    }
+  };
+  const close = (focusTrigger: boolean) => {
+    details.open = false;
+    if (focusTrigger) restoreFocus(trigger);
+  };
+  const focusItem = (i: number) => {
+    const list = items();
+    if (!list.length) return;
+    list[(i + list.length) % list.length].focus();
+  };
+
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "Escape" && details.open) {
+      e.preventDefault();
+      close(true);
+      return;
+    }
+    if (!opts.roving) return;
+    const list = items();
+    const idx = list.indexOf(document.activeElement as HTMLElement);
+    if (e.target === trigger && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      e.preventDefault();
+      details.open = true;
+      sync();
+      focusItem(e.key === "ArrowDown" ? 0 : -1);
+    } else if (content.contains(e.target as Node)) {
+      if (e.key === "ArrowDown") focusItem(idx + 1);
+      else if (e.key === "ArrowUp") focusItem(idx - 1);
+      else if (e.key === "Home") focusItem(0);
+      else if (e.key === "End") focusItem(-1);
+      else if (e.key === "Tab") close(false);
+      else if (e.key.length === 1 && /\S/.test(e.key)) {
+        const k = e.key.toLocaleLowerCase("vi");
+        const start = idx + 1;
+        const next = [...list.slice(start), ...list.slice(0, start)].find((it) => it.textContent!.trim().toLocaleLowerCase("vi").startsWith(k));
+        next?.focus();
+      } else return;
+      e.preventDefault();
+    }
+  };
+  const onItemClick = (e: Event) => {
+    if ((e.target as Element).closest(`.${opts.root}__item`)) close(true);
+  };
+
+  // Registered for the element's lifetime: the toggle event is async, so a quick outside click must still close it.
+  stopOutside = onOutside([el], () => {
+    if (details.open) close(false);
+  });
+  details.addEventListener("toggle", sync);
+  el.addEventListener("keydown", onKey);
+  content.addEventListener("click", onItemClick);
+  sync();
+  return () => {
+    details.removeEventListener("toggle", sync);
+    el.removeEventListener("keydown", onKey);
+    content.removeEventListener("click", onItemClick);
+    stopFloat?.();
+    stopOutside?.();
+  };
+}
+
+export const menu: Behavior = { name: "menu", selector: "details[data-at-menu]", attach: (el) => attachDetails(el, { root: "at-menu", roving: true }) };
+export const popover: Behavior = { name: "popover", selector: "details[data-at-popover]", attach: (el) => attachDetails(el, { root: "at-popover", roving: false }) };

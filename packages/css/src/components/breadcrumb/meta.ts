@@ -1,0 +1,96 @@
+import { defineComponent } from "../../registry/define";
+
+export default defineComponent({
+  "name": "breadcrumb",
+  "group": "layout",
+  "title": {
+    "vi": "Đường dẫn",
+    "en": "Breadcrumb"
+  },
+  "summary": {
+    "vi": "Cho biết trang hiện tại nằm ở đâu. Trên điện thoại chỉ còn mục cha gần nhất.",
+    "en": "Shows where the current page sits. On phones only the nearest parent remains."
+  },
+  "use": {
+    "vi": [
+      "Trang chi tiết, trang con từ cấp 2 trở xuống"
+    ],
+    "en": [
+      "Detail pages and pages two or more levels deep"
+    ]
+  },
+  "avoid": {
+    "vi": [
+      "Trang cấp đầu (đã có sidebar)"
+    ],
+    "en": [
+      "Top-level pages (the sidebar already shows them)"
+    ]
+  },
+  "root": "at-breadcrumb",
+  "elements": [
+    "list",
+    "item",
+    "link",
+    "current"
+  ],
+  "states": [
+    {
+      "attr": "aria-current",
+      "values": [
+        "page"
+      ],
+      "meaning": "Current page (last item)"
+    }
+  ],
+  "aria": [
+    {
+      "selector": ".at-breadcrumb",
+      "requires": [
+        "aria-label|aria-labelledby"
+      ],
+      "message": "breadcrumb nav needs aria-label"
+    },
+    {
+      "selector": ".at-breadcrumb__current",
+      "requires": [
+        "aria-current"
+      ],
+      "message": "current item needs aria-current=page"
+    }
+  ],
+  "noJs": "Fully static.",
+  "a11y": [
+    "Use <nav aria-label> with an <ol>; separators are CSS and not read out."
+  ],
+  "modifiers": [],
+  "parents": [],
+  "mistakes": [],
+  "examples": [
+    {
+      "id": "basic",
+      "title": {
+        "vi": "Cơ bản",
+        "en": "Basic"
+      },
+      "file": "basic.html"
+    },
+    {
+      "id": "states",
+      "title": {
+        "vi": "Trạng thái",
+        "en": "States"
+      },
+      "file": "states.html"
+    },
+    {
+      "id": "longtext",
+      "title": {
+        "vi": "Chữ dài",
+        "en": "Long text"
+      },
+      "file": "longtext.html",
+      "longText": true
+    }
+  ]
+});

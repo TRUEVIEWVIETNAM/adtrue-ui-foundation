@@ -7,15 +7,21 @@
 
 1. [Rules](./rules.md): normative MUST / MUST NOT rules with IDs, plus the visual direction.
 2. [Tokens](./tokens.md): every semantic token with light/dark values and when to use it; icons.
-3. [Tokens (JSON)](./tokens.json): the same data, machine-readable.
+3. [Decision tree](./decision-tree.md): which component fits the job.
+4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript).
+5. [Components (JSON)](./components.json): every class, modifier, element, state and required ARIA; then open `components/<name>.md` for the component you use.
+6. [Tokens (JSON)](./tokens.json): token data, machine-readable.
 
-Components, page patterns, stack recipes and examples are added in later milestones.
+Page patterns, stack recipes and full example screens are added in a later milestone.
 
 ## Files
 
 - [rules.md](./rules.md)
 - [tokens.md](./tokens.md)
 - [tokens.json](./tokens.json)
+- [components.json](./components.json)
+- [decision-tree.md](./decision-tree.md)
+- components/<name>.md: one file per component
 - [llms-full.txt](./llms-full.txt): everything above in one file
 
 ## Verify

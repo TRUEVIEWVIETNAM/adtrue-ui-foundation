@@ -1,0 +1,75 @@
+.at-tree,
+.at-tree__children {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+  color: var(--at-color-text);
+}
+.at-tree__children {
+  padding: 0 0 0 var(--at-space-4);
+}
+.at-tree__item {
+  margin: 0;
+}
+.at-tree__group {
+  margin: 0;
+}
+.at-tree__label,
+.at-tree__leaf {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--at-space-1);
+  min-height: 32px;
+  padding: var(--at-space-1) var(--at-space-2);
+  border-radius: var(--at-radius-sm);
+  color: var(--at-color-text);
+  text-decoration: none;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.at-tree__label {
+  list-style: none;
+  font-weight: var(--at-font-weight-medium);
+}
+.at-tree__label::-webkit-details-marker {
+  display: none;
+}
+.at-tree__label::before {
+  content: "";
+  flex: none;
+  width: var(--at-space-4);
+  height: var(--at-space-4);
+  background-color: var(--at-color-text-muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3.4 10.6 8 6 12.6 4.9 11.5 8.4 8 4.9 4.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform var(--at-duration-fast) var(--at-easing-standard);
+}
+.at-tree__group[open] > .at-tree__label::before {
+  transform: rotate(90deg);
+}
+.at-tree__leaf {
+  padding-left: var(--at-space-6);
+}
+.at-tree__label:hover,
+.at-tree__leaf:hover {
+  background-color: var(--at-color-surface-hover);
+}
+.at-tree__leaf[aria-current="page"] {
+  background-color: var(--at-color-surface-selected);
+}
+.at-tree__label:focus-visible,
+.at-tree__leaf:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+  outline-offset: -2px;
+}
+@media (pointer: coarse) {
+  .at-tree__label,
+  .at-tree__leaf {
+    min-height: 44px;
+  }
+}

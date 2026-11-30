@@ -1,0 +1,39 @@
+---
+import { Code, TabItem, Tabs } from "@astrojs/starlight/components";
+
+interface Props {
+  id: string;
+  title: string;
+  html: string;
+  lang: "vi" | "en";
+}
+const { id, title, html, lang } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const live = html.replaceAll("/adtrue-ui/", `${base}/adtrue-ui/`);
+const t = lang === "vi" ? { light: "Sáng", dark: "Tối", theme: "Chế độ màu của ví dụ", react: "Bản React có ở M3 (@adtrue/react)." } : { light: "Light", dark: "Dark", theme: "Example color mode", react: "The React version arrives in M3 (@adtrue/react)." };
+---
+<section class="at-doc-example" aria-labelledby={`${id}-title`}>
+  <div class="at-doc-example__bar">
+    <h3 class="at-doc-example__title" id={`${id}-title`}>{title}</h3>
+    <div class="at-doc-example__theme" role="group" aria-label={t.theme}>
+      <button type="button" data-doc-theme="light" aria-pressed="true">{t.light}</button>
+      <button type="button" data-doc-theme="dark" aria-pressed="false">{t.dark}</button>
+    </div>
+  </div>
+  <div class="at-doc-demo at-root not-content" data-theme="light" set:html={live} />
+  <Tabs>
+    <TabItem label="HTML"><Code code={html.trim()} lang="html" /></TabItem>
+    <TabItem label="React"><p>{t.react}</p></TabItem>
+  </Tabs>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>(".at-doc-example").forEach((ex) => {
+    const demo = ex.querySelector<HTMLElement>(".at-doc-demo")!;
+    ex.querySelectorAll<HTMLButtonElement>("[data-doc-theme]").forEach((b) =>
+      b.addEventListener("click", () => {
+        demo.dataset.theme = b.dataset.docTheme!;
+        ex.querySelectorAll("[data-doc-theme]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      }),
+    );
+  });
+</script>

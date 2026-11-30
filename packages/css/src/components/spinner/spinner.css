@@ -1,0 +1,37 @@
+.at-spinner {
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--at-radius-full);
+  color: var(--at-color-text-muted);
+  vertical-align: middle;
+  animation: at-spinner-spin 0.8s linear infinite;
+}
+.at-spinner--sm {
+  width: var(--at-space-4);
+  height: var(--at-space-4);
+}
+.at-spinner--lg {
+  width: var(--at-space-6);
+  height: var(--at-space-6);
+}
+@keyframes at-spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes at-spinner-fade {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-spinner {
+    animation: at-spinner-fade 1.6s ease-in-out infinite;
+  }
+}

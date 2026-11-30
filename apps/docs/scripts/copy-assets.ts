@@ -10,5 +10,5 @@ const pub = join(app, "public");
 mkdirSync(pub, { recursive: true });
 rmSync(join(pub, "adtrue-ui"), { recursive: true, force: true });
 cpSync(join(repo, "packages", "css", "dist"), join(pub, "adtrue-ui"), { recursive: true });
-for (const f of readdirSync(join(repo, "ai"))) cpSync(join(repo, "ai", f), join(pub, f));
+for (const f of readdirSync(join(repo, "ai"))) cpSync(join(repo, "ai", f), join(pub, f), { recursive: true });
 console.log("docs: assets copied");

@@ -1,0 +1,124 @@
+import { float, onOutside } from "./overlay";
+import { fold } from "./text";
+
+let uid = 0;
+export const nextId = (p: string) => `${p}-${++uid}`;
+
+export interface ListboxOptions {
+  root: string;
+  input: HTMLInputElement;
+  container: HTMLElement;
+  /** Options for the current query. */
+  items: (query: string) => string[];
+  isSelected?: (value: string) => boolean;
+  onPick: (value: string) => void;
+  multiselectable?: boolean;
+  /** Highlight the query inside option text. */
+  highlight?: boolean;
+  /** Keep open after picking (multi-select). */
+  stayOpen?: boolean;
+}
+
+/** A combobox popup listbox: filtering, aria-activedescendant, keyboard, outside click. */
+export function listbox(o: ListboxOptions) {
+  const list = document.createElement("ul");
+  list.className = `${o.root}__listbox`;
+  list.id = nextId(o.root);
+  list.setAttribute("role", "listbox");
+  if (o.multiselectable) list.setAttribute("aria-multiselectable", "true");
+  list.hidden = true;
+  o.container.append(list);
+  o.input.setAttribute("role", "combobox");
+  o.input.setAttribute("aria-autocomplete", "list");
+  o.input.setAttribute("aria-controls", list.id);
+  o.input.setAttribute("aria-expanded", "false");
+  let active = -1;
+  let stopFloat: (() => void) | undefined;
+
+  const opts = () => [...list.querySelectorAll<HTMLElement>(`.${o.root}__option`)];
+  const setActive = (i: number) => {
+    const all = opts();
+    all.forEach((el) => el.removeAttribute("data-active"));
+    if (!all.length) {
+      active = -1;
+      o.input.removeAttribute("aria-activedescendant");
+      return;
+    }
+    active = (i + all.length) % all.length;
+    all[active].setAttribute("data-active", "");
+    o.input.setAttribute("aria-activedescendant", all[active].id);
+    all[active].scrollIntoView({ block: "nearest" });
+  };
+  const render = (query: string) => {
+    list.innerHTML = "";
+    const q = fold(query.trim());
+    o.items(query).forEach((value, i) => {
+      const li = document.createElement("li");
+      li.className = `${o.root}__option`;
+      li.id = `${list.id}-${i}`;
+      li.setAttribute("role", "option");
+      li.dataset.value = value;
+      li.setAttribute("aria-selected", String(o.isSelected?.(value) ?? false));
+      const at = q ? fold(value).indexOf(q) : -1;
+      if (o.highlight && at >= 0) {
+        const mark = document.createElement("mark");
+        mark.className = `${o.root}__match`;
+        mark.textContent = value.slice(at, at + q.length);
+        li.append(value.slice(0, at), mark, value.slice(at + q.length));
+      } else li.textContent = value;
+      list.append(li);
+    });
+    active = -1;
+    o.input.removeAttribute("aria-activedescendant");
+  };
+  const open = (query = "") => {
+    render(query);
+    list.hidden = false;
+    o.input.setAttribute("aria-expanded", "true");
+    stopFloat ??= float(o.input.closest(`.${o.root}__control`) as HTMLElement ?? o.input, list);
+  };
+  const close = () => {
+    list.hidden = true;
+    o.input.setAttribute("aria-expanded", "false");
+    o.input.removeAttribute("aria-activedescendant");
+    stopFloat?.();
+    stopFloat = undefined;
+    list.removeAttribute("style");
+  };
+  const pick = (el: HTMLElement | undefined) => {
+    if (!el) return;
+    o.onPick(el.dataset.value!);
+    if (o.stayOpen) {
+      const keep = active;
+      render(o.input.value);
+      setActive(keep);
+    } else close();
+  };
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (list.hidden) open(o.input.value);
+      setActive(active + (e.key === "ArrowDown" ? 1 : -1));
+    } else if (e.key === "Enter" && !list.hidden && active >= 0) pick(opts()[active]);
+    else if (e.key === "Escape" && !list.hidden) close();
+    else return;
+    e.preventDefault();
+  };
+  const onInput = () => open(o.input.value);
+  const onClick = (e: Event) => pick((e.target as Element).closest<HTMLElement>(`.${o.root}__option`) ?? undefined);
+  o.input.addEventListener("keydown", onKey);
+  o.input.addEventListener("input", onInput);
+  list.addEventListener("mousedown", (e) => e.preventDefault());
+  list.addEventListener("click", onClick);
+  const stopOutside = onOutside([o.container], close);
+  return {
+    open,
+    close,
+    destroy() {
+      close();
+      stopOutside();
+      o.input.removeEventListener("keydown", onKey);
+      o.input.removeEventListener("input", onInput);
+      list.remove();
+    },
+  };
+}

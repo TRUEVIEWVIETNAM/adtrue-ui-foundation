@@ -1,0 +1,19 @@
+{
+  "name": "@adtrue/js",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./adtrue.js": "./dist/adtrue.js",
+    "./adtrue.esm.js": "./dist/adtrue.esm.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=iife --global-name=AdtrueUI --target=es2020 --minify --outfile=dist/adtrue.js && esbuild src/index.ts --bundle --format=esm --target=es2020 --outfile=dist/adtrue.esm.js"
+  },
+  "dependencies": { "@floating-ui/dom": "^1.6.12" },
+  "devDependencies": { "esbuild": "^0.24.0", "happy-dom": "^15.11.7" }
+}

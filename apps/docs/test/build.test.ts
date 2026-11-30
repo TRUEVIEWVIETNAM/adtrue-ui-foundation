@@ -25,8 +25,19 @@ function build(base: string, out: string) {
   });
 }
 
+/** Site pages only: the vendored AdTRUE UI dist under adtrue-ui/ is copied as static assets. */
 const files = (dir: string, ext: string) =>
-  readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith(ext)).map((f) => join(dir, f));
+  readdirSync(dir, { recursive: true })
+    .map(String)
+    .filter((f) => f.endsWith(ext) && !f.startsWith("adtrue-ui/"))
+    .map((f) => join(dir, f));
+
+import { components } from "@adtrue/css/registry";
+
+const decode = (s: string) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+const norm = (s: string) => s.replace(/\s+/g, " ").trim();
+const exampleHtml = (c: string, f: string, base: string) =>
+  readFileSync(join(repo, "packages", "css", "src", "components", c, "examples", f), "utf8").replaceAll("/adtrue-ui/", `${base}adtrue-ui/`);
 
 const tokens = JSON.parse(readFileSync(join(repo, "packages", "tokens", "dist", "tokens.json"), "utf8"));
 
@@ -75,6 +86,35 @@ describe("docs site build", () => {
   it("assets are served from the site", () => {
     expect(existsSync(join(outRoot, "adtrue-ui", "adtrue.css"))).toBe(true);
     expect(existsSync(join(outRoot, "adtrue-ui", "icons", "sprite.svg"))).toBe(true);
+  });
+
+  it("every component has vi and en pages", () => {
+    for (const c of components) {
+      expect(existsSync(join(outRoot, "components", c.name, "index.html")), c.name).toBe(true);
+      expect(existsSync(join(outRoot, "en", "components", c.name, "index.html")), c.name).toBe(true);
+    }
+  });
+
+  it("component page contains each example's html in a code block and live", () => {
+    for (const c of components) {
+      const page = readFileSync(join(outRoot, "components", c.name, "index.html"), "utf8");
+      const text = norm(decode(page.replace(/<[^>]+>/g, "")));
+      for (const ex of c.examples.filter((e) => e.file !== "longtext.html")) {
+        const html = norm(exampleHtml(c.name, ex.file, "/"));
+        expect(norm(page).includes(html), `${c.name}/${ex.file} live`).toBe(true);
+        const firstLine = norm(exampleHtml(c.name, ex.file, "/").split("\n")[0]);
+        expect(text.includes(norm(decode(firstLine.replace(/<[^>]+>/g, "")))) || norm(decode(page)).includes(firstLine), `${c.name}/${ex.file} code`).toBe(true);
+      }
+    }
+  });
+
+  it("sidebar lists all components", () => {
+    const page = readFileSync(join(outRoot, "components", "button", "index.html"), "utf8");
+    for (const c of components) expect(page, c.name).toContain(`href="/components/${c.name}/"`);
+  });
+
+  it("adtrue.js loaded with base", () => {
+    expect(readFileSync(join(outSub, "components", "button", "index.html"), "utf8")).toMatch(/<script[^>]*src="\/ui\/adtrue-ui\/adtrue\.js"/);
   });
 
   it("base path respected", () => {

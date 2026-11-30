@@ -1,0 +1,83 @@
+import { defineComponent } from "../../registry/define";
+
+export default defineComponent({
+  "name": "multi-select",
+  "group": "input",
+  "title": {
+    "vi": "Chọn nhiều",
+    "en": "Multi-select"
+  },
+  "summary": {
+    "vi": "Chọn nhiều giá trị, hiện thành các tag; Backspace xoá tag cuối.",
+    "en": "Pick several values shown as tags; Backspace removes the last one."
+  },
+  "use": {
+    "vi": [
+      "Chọn nhiều khu vực, nhiều nhóm màn hình"
+    ],
+    "en": [
+      "Pick several regions or screen groups"
+    ]
+  },
+  "avoid": {
+    "vi": [
+      "2–5 lựa chọn (dùng checkbox)"
+    ],
+    "en": [
+      "2–5 options (use checkboxes)"
+    ]
+  },
+  "root": "at-multiselect",
+  "a11y": [
+    "With JS: input role=combobox; listbox aria-multiselectable=true; tags have remove buttons."
+  ],
+  "elements": [
+    "native",
+    "control",
+    "input",
+    "listbox",
+    "option"
+  ],
+  "aria": [
+    {
+      "selector": ".at-multiselect__native",
+      "requires": [
+        "id|aria-label|aria-labelledby"
+      ],
+      "message": "multi-select needs a label"
+    }
+  ],
+  "behavior": "multiselect",
+  "noJs": "A native <select multiple> (Ctrl/⌘-click to pick several).",
+  "modifiers": [],
+  "states": [],
+  "parents": [],
+  "mistakes": [],
+  "examples": [
+    {
+      "id": "basic",
+      "title": {
+        "vi": "Cơ bản",
+        "en": "Basic"
+      },
+      "file": "basic.html"
+    },
+    {
+      "id": "states",
+      "title": {
+        "vi": "Trạng thái",
+        "en": "States"
+      },
+      "file": "states.html"
+    },
+    {
+      "id": "longtext",
+      "title": {
+        "vi": "Chữ dài",
+        "en": "Long text"
+      },
+      "file": "longtext.html",
+      "longText": true
+    }
+  ]
+});

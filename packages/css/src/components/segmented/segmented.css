@@ -1,0 +1,61 @@
+.at-segmented {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--at-space-1);
+  max-width: 100%;
+  margin: 0;
+  padding: var(--at-space-1);
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface-subtle);
+  font-family: var(--at-font-sans);
+}
+.at-segmented__item {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  margin: 0;
+}
+.at-segmented__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  opacity: 0;
+}
+.at-segmented__label {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: var(--at-space-1) var(--at-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--at-radius-sm);
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-sm);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.at-segmented__input:checked + .at-segmented__label {
+  border-color: var(--at-color-border);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text);
+}
+.at-segmented__input:focus-visible + .at-segmented__label {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+.at-segmented__input:disabled + .at-segmented__label {
+  color: var(--at-color-text-subtle);
+  cursor: not-allowed;
+}
+@media (pointer: coarse) {
+  .at-segmented__label {
+    min-height: 44px;
+  }
+}

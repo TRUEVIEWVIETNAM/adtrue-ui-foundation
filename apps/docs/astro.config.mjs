@@ -20,7 +20,10 @@ export default defineConfig({
         root: { label: "Tiếng Việt", lang: "vi" },
         en: { label: "English", lang: "en" },
       },
-      head: [{ tag: "link", attrs: { rel: "stylesheet", href: withBase("adtrue-ui/adtrue.css") } }],
+      head: [
+        { tag: "link", attrs: { rel: "stylesheet", href: withBase("adtrue-ui/adtrue.css") } },
+        { tag: "script", attrs: { src: withBase("adtrue-ui/adtrue.js"), defer: true } },
+      ],
       customCss: ["./src/styles/theme.css"],
       // Wrapped code never scrolls, so code blocks need no keyboard focus (axe: scrollable-region-focusable).
       expressiveCode: { defaultProps: { wrap: true } },
@@ -40,6 +43,7 @@ export default defineConfig({
             { label: "Icon", translations: { en: "Icons" }, link: "/foundations/icons/" },
           ],
         },
+        { label: "Component", translations: { en: "Components" }, items: [{ autogenerate: { directory: "components" } }] },
         { label: "Cho AI", translations: { en: "For AI" }, link: "/ai/" },
       ],
     }),

@@ -8,8 +8,10 @@ const input = loadInputs(repo);
 const files = generateAi(input);
 
 describe("generateAi", () => {
-  it("produces the M1 file set", () => {
-    expect(Object.keys(files).sort()).toEqual(["llms-full.txt", "llms.txt", "rules.md", "tokens.json", "tokens.md"]);
+  it("produces the core file set", () => {
+    for (const f of ["llms-full.txt", "llms.txt", "rules.md", "tokens.json", "tokens.md", "components.json", "decision-tree.md"]) {
+      expect(Object.keys(files)).toContain(f);
+    }
   });
 
   it("llms.txt follows spec shape", () => {

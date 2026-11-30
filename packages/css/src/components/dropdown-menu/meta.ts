@@ -1,0 +1,116 @@
+import { defineComponent } from "../../registry/define";
+
+export default defineComponent({
+  "name": "dropdown-menu",
+  "group": "navigation",
+  "title": {
+    "vi": "Menu thả xuống",
+    "en": "Dropdown menu"
+  },
+  "summary": {
+    "vi": "Danh sách thao tác mở từ một nút; dùng <details> nên chạy cả khi không có JS.",
+    "en": "A list of actions opened from a button; built on <details> so it works without JS."
+  },
+  "use": {
+    "vi": [
+      "Nhiều thao tác phụ cho một đối tượng"
+    ],
+    "en": [
+      "Several secondary actions for one item"
+    ]
+  },
+  "avoid": {
+    "vi": [
+      "Chọn giá trị trong form (dùng select / combobox)"
+    ],
+    "en": [
+      "Choosing a form value (use select / combobox)"
+    ]
+  },
+  "root": "at-menu",
+  "a11y": [
+    "Arrow Up/Down, Home/End and type-ahead move between items; Esc closes and returns focus to the trigger."
+  ],
+  "modifiers": [
+    "end"
+  ],
+  "elements": [
+    "trigger",
+    "content",
+    "item",
+    "label",
+    "separator"
+  ],
+  "extraClasses": [
+    "at-menu__item--danger"
+  ],
+  "states": [
+    {
+      "attr": "open",
+      "meaning": "Menu is open (details)"
+    },
+    {
+      "attr": "aria-expanded",
+      "values": [
+        "true",
+        "false"
+      ],
+      "meaning": "Set on the trigger by JS"
+    }
+  ],
+  "aria": [
+    {
+      "selector": ".at-menu__trigger",
+      "requires": [
+        "aria-haspopup"
+      ],
+      "message": "trigger needs aria-haspopup=menu"
+    },
+    {
+      "selector": ".at-menu__content",
+      "requires": [
+        "role",
+        "aria-label|aria-labelledby"
+      ],
+      "message": "menu needs role=menu and a name"
+    },
+    {
+      "selector": ".at-menu__item",
+      "requires": [
+        "role"
+      ],
+      "message": "menu items need role=menuitem"
+    }
+  ],
+  "behavior": "menu",
+  "noJs": "<details>/<summary> opens and closes the menu; items are normal links and buttons.",
+  "parents": [],
+  "mistakes": [],
+  "examples": [
+    {
+      "id": "basic",
+      "title": {
+        "vi": "Cơ bản",
+        "en": "Basic"
+      },
+      "file": "basic.html"
+    },
+    {
+      "id": "states",
+      "title": {
+        "vi": "Trạng thái",
+        "en": "States"
+      },
+      "file": "states.html"
+    },
+    {
+      "id": "longtext",
+      "title": {
+        "vi": "Chữ dài",
+        "en": "Long text"
+      },
+      "file": "longtext.html",
+      "longText": true
+    }
+  ]
+});

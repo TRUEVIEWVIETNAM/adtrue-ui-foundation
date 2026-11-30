@@ -12,3 +12,9 @@ apps/docs/public/rules.md
 apps/docs/public/tokens.md
 apps/docs/public/tokens.json
 apps/docs/dist-*/
+packages/css/.serve/
+apps/docs/public/components/
+apps/docs/public/components.json
+apps/docs/public/decision-tree.md
+apps/docs/src/content/docs/components/
+apps/docs/src/content/docs/en/components/

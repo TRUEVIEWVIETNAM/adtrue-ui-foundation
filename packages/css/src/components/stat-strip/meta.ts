@@ -1,0 +1,78 @@
+import { defineComponent } from "../../registry/define";
+
+export default defineComponent({
+  "name": "stat-strip",
+  "group": "data",
+  "title": {
+    "vi": "Dải số liệu",
+    "en": "Stat strip"
+  },
+  "summary": {
+    "vi": "Các chỉ số chính trong một khung, ngăn bằng đường kẻ mảnh (mockup E).",
+    "en": "Key figures in one frame separated by thin lines (mockup E)."
+  },
+  "use": {
+    "vi": [
+      "Chỉ số tổng quan đầu dashboard"
+    ],
+    "en": [
+      "Headline metrics at the top of a dashboard"
+    ]
+  },
+  "avoid": {
+    "vi": [
+      "Thẻ số liệu tô màu riêng từng ô"
+    ],
+    "en": [
+      "Separately colored stat tiles"
+    ]
+  },
+  "root": "at-stats",
+  "noJs": "Fully static.",
+  "a11y": [
+    "A <dl>: label in <dt>, value and change in <dd>."
+  ],
+  "elements": [
+    "item",
+    "label",
+    "value",
+    "total",
+    "delta"
+  ],
+  "modifiers": [],
+  "extraClasses": [
+    "at-stats__delta--up",
+    "at-stats__delta--down"
+  ],
+  "states": [],
+  "aria": [],
+  "parents": [],
+  "mistakes": [],
+  "examples": [
+    {
+      "id": "basic",
+      "title": {
+        "vi": "Cơ bản",
+        "en": "Basic"
+      },
+      "file": "basic.html"
+    },
+    {
+      "id": "states",
+      "title": {
+        "vi": "Trạng thái",
+        "en": "States"
+      },
+      "file": "states.html"
+    },
+    {
+      "id": "longtext",
+      "title": {
+        "vi": "Chữ dài",
+        "en": "Long text"
+      },
+      "file": "longtext.html",
+      "longText": true
+    }
+  ]
+});

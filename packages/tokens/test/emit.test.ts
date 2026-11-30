@@ -13,11 +13,13 @@ describe("emitters", () => {
 
   it("css has light and dark blocks", () => {
     expect(css).toContain("@layer at.tokens");
-    const root = css.slice(css.indexOf(":root {"), css.indexOf("}", css.indexOf(":root {")));
+    const start = css.indexOf('[data-theme="light"] {');
+    const root = css.slice(start, css.indexOf("}", start));
     expect(root).toContain("--at-color-primary: #5b3cc4;");
     expect(css).toContain("@media (prefers-color-scheme: dark)");
     expect(css).toContain(':root:not([data-theme="light"])');
-    expect(css).toContain(':root[data-theme="dark"]');
+    expect(css).toMatch(/^\s+\[data-theme="dark"\] \{/m);
+    expect(css).toMatch(/:root,\s*\[data-theme="light"\] \{/);
   });
 
   it("css excludes primitives", () => {

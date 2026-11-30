@@ -1,0 +1,54 @@
+.at-icon-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--at-radius-sm);
+  background-color: transparent;
+  color: var(--at-color-text-muted);
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+  vertical-align: middle;
+  transition: background-color var(--at-duration-fast) var(--at-easing-standard);
+}
+.at-icon-btn:hover {
+  background-color: var(--at-color-surface-hover);
+  color: var(--at-color-text);
+}
+.at-icon-btn:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+.at-icon-btn--secondary {
+  border-color: var(--at-color-border-input);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text);
+}
+.at-icon-btn--sm {
+  width: 28px;
+  height: 28px;
+}
+.at-icon-btn--lg {
+  width: 40px;
+  height: 40px;
+}
+.at-icon-btn:disabled {
+  color: var(--at-color-text-subtle);
+  cursor: not-allowed;
+  background-color: transparent;
+}
+@media (pointer: coarse) {
+  .at-icon-btn,
+  .at-icon-btn--sm,
+  .at-icon-btn--lg {
+    width: 44px;
+    height: 44px;
+  }
+}

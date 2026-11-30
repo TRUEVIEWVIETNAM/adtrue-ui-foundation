@@ -1,0 +1,15 @@
+.at-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--at-space-4);
+}
+.at-container--narrow {
+  max-width: 720px;
+}
+@media (min-width: 768px) {
+  .at-container {
+    padding: 0 var(--at-space-6);
+  }
+}

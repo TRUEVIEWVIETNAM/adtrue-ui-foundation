@@ -1,0 +1,75 @@
+.at-select {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  width: 100%;
+  color: var(--at-color-text-muted);
+}
+.at-select::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--at-space-3);
+  width: var(--at-space-4);
+  height: var(--at-space-4);
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 10.6 3.4 6l1.1-1.1L8 8.4l3.5-3.5L12.6 6z'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+.at-select__control {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: var(--at-space-1) var(--at-space-3);
+  border: 1px solid var(--at-color-border-input);
+  border-radius: var(--at-radius-sm);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-regular);
+  line-height: var(--at-line-height-sm);
+  appearance: none;
+  transition: border-color var(--at-duration-fast) var(--at-easing-standard);
+  padding-right: var(--at-space-10);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.at-select__control:hover {
+  border-color: var(--at-color-border-strong);
+}
+.at-select__control:focus {
+  border-color: var(--at-color-primary);
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: -1px;
+}
+.at-select__control[aria-invalid="true"] {
+  border-color: var(--at-color-danger);
+}
+.at-select__control:disabled {
+  background-color: var(--at-color-surface-subtle);
+  border-color: var(--at-color-border);
+  color: var(--at-color-text-muted);
+  cursor: not-allowed;
+}
+.at-select--sm .at-select__control {
+  min-height: 28px;
+  font-size: var(--at-font-size-sm);
+}
+.at-select--lg .at-select__control {
+  min-height: 40px;
+}
+@media (pointer: coarse) {
+  .at-select__control {
+    min-height: 44px;
+  }
+}
+@media (pointer: coarse) {
+  .at-select--sm .at-select__control,
+  .at-select--lg .at-select__control {
+    min-height: 44px;
+  }
+}

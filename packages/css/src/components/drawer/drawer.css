@@ -1,0 +1,78 @@
+.at-drawer {
+  box-sizing: border-box;
+  width: min(400px, 100vw);
+  max-height: calc(100vh - var(--at-space-16));
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-lg);
+  background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-dialog);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+  opacity: 1;
+  transition: opacity var(--at-duration-normal) var(--at-easing-standard), transform var(--at-duration-normal) var(--at-easing-standard), display var(--at-duration-normal) allow-discrete, overlay var(--at-duration-normal) allow-discrete;
+}
+.at-drawer::backdrop {
+  background-color: var(--at-color-backdrop);
+}
+.at-drawer:not([open]) {
+  display: none;
+}
+.at-drawer:not(:modal) {
+  position: static;
+  width: auto;
+  max-width: 100%;
+  max-height: none;
+  margin: 0;
+  box-shadow: none;
+}
+.at-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--at-space-3);
+  padding: var(--at-space-4) var(--at-space-5);
+  border-bottom: 1px solid var(--at-color-border);
+}
+.at-drawer__title {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--at-font-size-lg);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-lg);
+  overflow-wrap: anywhere;
+}
+.at-drawer__body {
+  padding: var(--at-space-5);
+}
+.at-drawer__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--at-space-2);
+  padding: var(--at-space-3) var(--at-space-5);
+  border-top: 1px solid var(--at-color-border);
+}
+.at-drawer:modal {
+  inset: 0 0 0 auto;
+  width: min(400px, 100vw);
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  border-radius: 0;
+  border-width: 0 0 0 1px;
+}
+.at-drawer--start:modal {
+  inset: 0 auto 0 0;
+  border-width: 0 1px 0 0;
+}
+@starting-style {
+  .at-drawer[open] {
+    transform: translateX(var(--at-space-8));
+    opacity: 0;
+  }
+}

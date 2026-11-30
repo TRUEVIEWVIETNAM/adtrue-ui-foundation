@@ -1,5 +1,6 @@
 import postcss, { type Declaration, type Root } from "postcss";
 import postcssScss from "postcss-scss";
+import { checkClasses, checkStructure } from "./components";
 import { ruleById } from "./rules";
 
 export interface Finding {
@@ -100,9 +101,9 @@ export function checkDeclaration(prop: string, value: string): string[] {
   return out;
 }
 
-function finding(file: string, ruleId: string, line: number, column: number): Finding {
+function finding(file: string, ruleId: string, line: number, column: number, message?: string, fix?: string): Finding {
   const rule = ruleById.get(ruleId)!;
-  return { file, line, column, ruleId, level: rule.level, message: rule.statement, fix: rule.fix };
+  return { file, line, column, ruleId, level: rule.level, message: message ?? rule.statement, fix: fix ?? rule.fix };
 }
 
 function scanCss(file: string, css: string, lineOffset = 0, columnOffset = 0, scss = false): Finding[] {
@@ -189,6 +190,16 @@ function scanMarkup(file: string, raw: string): Finding[] {
   }
   for (const m of text.matchAll(/@import\s+(?:url\()?\s*["']?([^"')\s;]+)/g)) {
     if (FONT_URL.test(m[1])) push(["AT-FONT-01"], m.index!);
+  }
+  for (const f of checkClasses(text)) {
+    const { line, column } = position(text, f.offset);
+    out.push(finding(file, f.ruleId, line, column, f.message, f.fix));
+  }
+  if (!isJsx) {
+    for (const f of checkStructure(text, { nesting: /\.html?$/i.test(file) })) {
+      const { line, column } = position(text, f.offset);
+      out.push(finding(file, f.ruleId, line, column, f.message, f.fix));
+    }
   }
   return out;
 }

@@ -32,6 +32,7 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 
 | Token | CSS variable | Light | Dark | Use for | Avoid |
 |---|---|---|---|---|---|
+| color-backdrop | `--at-color-backdrop` | `rgb(0 0 0 / 0.4)` | `rgb(0 0 0 / 0.6)` | modal dialog and drawer backdrop only | any surface, text or border |
 | color-bg | `--at-color-bg` | `#fafafa` | `#09090b` | page background behind surfaces | cards, inputs, dialogs |
 | color-border | `--at-color-border` | `#e4e4e7` | `#27272a` | 1px borders of cards, tables, menus and dividers | input and control outlines (use border-input), text, icons |
 | color-border-input | `--at-color-border-input` | `#8a8a94` | `#71717a` | outline of inputs, selects, checkboxes, radios (3:1 on surface) | cards, tables, dividers |

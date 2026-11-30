@@ -133,3 +133,43 @@ export const rules: Rule[] = [
 ];
 
 export const ruleById = new Map(rules.map((r) => [r.id, r]));
+
+rules.push(
+  {
+    id: "AT-CLASS-01",
+    level: "error",
+    category: "style",
+    title: "Only real AdTRUE UI classes",
+    statement: "Classes starting with `at-` MUST exist in AdTRUE UI (see ai/components.json); the `at-` prefix is reserved.",
+    rationale: "A misspelled class silently renders unstyled markup.",
+    bad: '<button class="at-buton" type="button">Lưu</button>',
+    good: '<button class="at-btn at-btn--primary" type="button">Lưu</button>',
+    fix: "Use a class listed in ai/components.json (root, root--modifier, root__element).",
+    exampleFile: "x.html",
+  },
+  {
+    id: "AT-ARIA-01",
+    level: "error",
+    category: "style",
+    title: "Required ARIA per component",
+    statement: "Components MUST carry the ARIA attributes listed in their component file (ai/components/<name>.md, Accessibility).",
+    rationale: "Keyboard and screen-reader support depends on these attributes.",
+    bad: '<button class="at-icon-btn" type="button"></button>',
+    good: '<button class="at-icon-btn" type="button" aria-label="Sửa"></button>',
+    fix: "Add the attribute named in the message.",
+    exampleFile: "x.html",
+  },
+  {
+    id: "AT-NEST-01",
+    level: "warn",
+    category: "style",
+    title: "Elements live inside their component",
+    statement: "Component elements (`at-x__y`) SHOULD be placed inside their component root (`at-x`).",
+    rationale: "Element styles assume the root's layout and tokens.",
+    bad: '<a class="at-menu__item" role="menuitem" href="#">Sửa</a>',
+    good: '<details class="at-menu"><summary class="at-menu__trigger" aria-haspopup="menu">Thao tác</summary><div class="at-menu__content" role="menu" aria-label="Thao tác"><a class="at-menu__item" role="menuitem" href="#">Sửa</a></div></details>',
+    fix: "Wrap the element in its component root, or use the documented standalone element.",
+    exampleFile: "x.html",
+  },
+);
+for (const r of rules.slice(-3)) ruleById.set(r.id, r);

@@ -1,0 +1,63 @@
+---
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { components } from "@adtrue/css/registry";
+import Demo from "./Demo.astro";
+
+interface Props {
+  name: string;
+  lang: "vi" | "en";
+}
+const { name, lang } = Astro.props;
+const c = components.find((x) => x.name === name)!;
+const require = createRequire(import.meta.url);
+const dir = join(dirname(require.resolve("@adtrue/css/package.json")), "src", "components", c.name, "examples");
+const examples = c.examples.filter((e) => e.file !== "longtext.html").map((e) => ({ ...e, html: readFileSync(join(dir, e.file), "utf8") }));
+const L =
+  lang === "vi"
+    ? { use: "Dùng khi", avoid: "Không dùng khi", examples: "Ví dụ", classes: "Class", kind: "Loại", root: "Gốc", modifier: "Biến thể", element: "Phần tử", extra: "Class kèm", free: "Đặt ngoài gốc được", states: "Trạng thái", attr: "Thuộc tính", meaning: "Ý nghĩa", a11y: "Trợ năng", required: "Bắt buộc", noJs: "Khi không có JavaScript", mistakes: "Lỗi hay gặp", wrong: "Sai", right: "Đúng", none: "Không có trạng thái riêng.", ai: "File cho AI" }
+    : { use: "Use when", avoid: "Do not use when", examples: "Examples", classes: "Classes", kind: "Kind", root: "Root", modifier: "Modifier", element: "Element", extra: "Extra", free: "May sit outside root", states: "States", attr: "Attribute", meaning: "Meaning", a11y: "Accessibility", required: "Required", noJs: "Without JavaScript", mistakes: "Common mistakes", wrong: "Wrong", right: "Right", none: "No special states.", ai: "AI file" };
+const rows = [
+  [L.root, c.root],
+  ...c.modifiers.map((m) => [L.modifier, `${c.root}--${m}`]),
+  ...c.elements.map((e) => [(c.freeElements ?? []).includes(e) ? `${L.element} (${L.free})` : L.element, `${c.root}__${e}`]),
+  ...(c.extraClasses ?? []).map((x) => [L.extra, x]),
+];
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<p>{c.summary[lang]}</p>
+<div class="at-doc-usage">
+  <div><h2>{L.use}</h2><ul>{c.use[lang].map((u) => <li>{u}</li>)}</ul></div>
+  <div><h2>{L.avoid}</h2><ul>{c.avoid[lang].map((u) => <li>{u}</li>)}</ul></div>
+</div>
+<h2>{L.examples}</h2>
+{examples.map((e) => <Demo id={`ex-${c.name}-${e.id}`} title={e.title[lang]} html={e.html} lang={lang} />)}
+<h2>{L.classes}</h2>
+<div class="at-doc-scroll" tabindex="0" role="region" aria-label={L.classes}>
+  <table class="at-doc-table"><thead><tr><th>{L.kind}</th><th>Class</th></tr></thead>
+    <tbody>{rows.map(([k, v]) => <tr><td>{k}</td><td><code>.{v}</code></td></tr>)}</tbody>
+  </table>
+</div>
+<h2>{L.states}</h2>
+{c.states.length ? (
+  <div class="at-doc-scroll" tabindex="0" role="region" aria-label={L.states}>
+    <table class="at-doc-table"><thead><tr><th>{L.attr}</th><th>{L.meaning}</th></tr></thead>
+      <tbody>{c.states.map((s) => <tr><td><code>{s.attr}{s.values ? `="${s.values.join(" | ")}"` : ""}</code></td><td>{s.meaning}</td></tr>)}</tbody>
+    </table>
+  </div>
+) : <p>{L.none}</p>}
+<h2>{L.a11y}</h2>
+<ul>
+  {c.a11y.map((a) => <li>{a}</li>)}
+  {c.aria.map((a) => <li><strong>{L.required}:</strong> <code>{a.selector}</code> — {a.requires.join(", ")}</li>)}
+</ul>
+<h2>{L.noJs}</h2>
+<p>{c.noJs}</p>
+{c.mistakes.length > 0 && (
+  <>
+    <h2>{L.mistakes}</h2>
+    <ul>{c.mistakes.map((m) => <li><strong>{L.wrong}:</strong> <code>{m.bad}</code><br /><strong>{L.right}:</strong> <code>{m.good}</code><br />{m.why}</li>)}</ul>
+  </>
+)}
+<p><a href={`${base}/components/${c.name}.md`}>{L.ai}: components/{c.name}.md</a></p>

@@ -1,0 +1,89 @@
+.at-daterange {
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--at-space-2) var(--at-space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--at-font-sans);
+  color: var(--at-color-text);
+}
+.at-daterange__legend {
+  margin: 0 0 var(--at-space-2);
+  padding: 0;
+  font-size: var(--at-font-size-sm);
+  font-weight: var(--at-font-weight-medium);
+}
+.at-daterange__label {
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+}
+.at-daterange__toggle {
+  grid-column: 2;
+  justify-self: start;
+}
+@media (min-width: 600px) {
+  .at-daterange {
+    grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  }
+  .at-daterange__toggle {
+    grid-column: auto;
+  }
+}
+.at-daterange__popover {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(100% + var(--at-space-1));
+  left: 0;
+  z-index: var(--at-z-dropdown);
+  margin: 0;
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-overlay);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--at-space-2);
+  max-width: calc(100vw - var(--at-space-8));
+  padding: var(--at-space-2);
+}
+.at-daterange__popover[hidden] {
+  display: none;
+}
+.at-daterange__presets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--at-space-1);
+  min-width: 120px;
+  padding: var(--at-space-2);
+  border-right: 1px solid var(--at-color-border);
+}
+.at-daterange__preset {
+  justify-content: flex-start;
+}
+.at-daterange__calendars {
+  display: flex;
+  flex-wrap: wrap;
+}
+@media (max-width: 767px) {
+  .at-daterange__calendars .at-calendar + .at-calendar {
+    display: none;
+  }
+  .at-daterange__presets {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: 0;
+  }
+}
+.at-daterange__from,
+.at-daterange__to {
+  min-width: 0;
+}

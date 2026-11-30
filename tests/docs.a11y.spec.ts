@@ -9,6 +9,10 @@ const PAGES = [
   "/foundations/icons/",
   "/ai/",
   "/en/foundations/colors/",
+  "/components/button/",
+  "/components/table/",
+  "/components/dialog/",
+  "/en/components/button/",
 ];
 
 for (const path of PAGES) {

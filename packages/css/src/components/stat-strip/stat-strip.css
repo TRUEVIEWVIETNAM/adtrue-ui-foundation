@@ -1,0 +1,88 @@
+.at-stats {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+  color: var(--at-color-text);
+}
+.at-stats__item {
+  min-width: 0;
+  margin: 0;
+  padding: var(--at-space-3) var(--at-space-4);
+}
+.at-stats__item + .at-stats__item {
+  border-top: 1px solid var(--at-color-border);
+}
+.at-stats__label {
+  margin: 0;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-xs);
+  overflow-wrap: anywhere;
+}
+.at-stats__value {
+  margin: var(--at-space-1) 0 0;
+  color: var(--at-color-text);
+  font-size: var(--at-font-size-xl);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-xl);
+  letter-spacing: -0.01em;
+  font-feature-settings: "tnum" 1;
+}
+.at-stats__total {
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+  font-weight: var(--at-font-weight-medium);
+}
+.at-stats__delta {
+  margin: var(--at-space-1) 0 0;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  line-height: var(--at-line-height-xs);
+}
+.at-stats__delta--up {
+  color: var(--at-color-success-text);
+}
+.at-stats__delta--down {
+  color: var(--at-color-danger-text);
+}
+@media (min-width: 600px) {
+  .at-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .at-stats__item + .at-stats__item {
+    border-top: 0;
+  }
+  .at-stats__item:nth-child(even) {
+    border-left: 1px solid var(--at-color-border);
+  }
+  .at-stats__item:nth-child(n + 3) {
+    border-top: 1px solid var(--at-color-border);
+  }
+}
+@media (min-width: 768px) {
+  .at-stats {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+  }
+  .at-stats__item:nth-child(n + 3) {
+    border-top: 0;
+  }
+  .at-stats__item + .at-stats__item {
+    border-left: 1px solid var(--at-color-border);
+  }
+}
+@media (min-width: 1024px) {
+  .at-stats__value {
+    font-size: var(--at-font-size-2xl);
+    line-height: var(--at-line-height-2xl);
+  }
+}

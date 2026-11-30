@@ -1,0 +1,121 @@
+import type { ComponentMeta } from "../registry/types";
+import chartMeta from "./chart/meta";
+import fileUploadMeta from "./file-upload/meta";
+import dateRangePickerMeta from "./date-range-picker/meta";
+import timePickerMeta from "./time-picker/meta";
+import datePickerMeta from "./date-picker/meta";
+import multiSelectMeta from "./multi-select/meta";
+import comboboxMeta from "./combobox/meta";
+import commandPaletteMeta from "./command-palette/meta";
+import treeMeta from "./tree/meta";
+import stepperMeta from "./stepper/meta";
+import paginationMeta from "./pagination/meta";
+import segmentedMeta from "./segmented/meta";
+import tabsMeta from "./tabs/meta";
+import toastMeta from "./toast/meta";
+import drawerMeta from "./drawer/meta";
+import confirmMeta from "./confirm/meta";
+import dialogMeta from "./dialog/meta";
+import tooltipMeta from "./tooltip/meta";
+import popoverMeta from "./popover/meta";
+import dropdownMenuMeta from "./dropdown-menu/meta";
+import errorPageMeta from "./error-page/meta";
+import emptyStateMeta from "./empty-state/meta";
+import skeletonMeta from "./skeleton/meta";
+import spinnerMeta from "./spinner/meta";
+import progressMeta from "./progress/meta";
+import alertMeta from "./alert/meta";
+import tableMeta from "./table/meta";
+import mediaThumbMeta from "./media-thumb/meta";
+import timelineMeta from "./timeline/meta";
+import avatarMeta from "./avatar/meta";
+import tagMeta from "./tag/meta";
+import statusDotMeta from "./status-dot/meta";
+import badgeMeta from "./badge/meta";
+import descriptionListMeta from "./description-list/meta";
+import listMeta from "./list/meta";
+import statStripMeta from "./stat-strip/meta";
+import cardMeta from "./card/meta";
+import dividerMeta from "./divider/meta";
+import appShellMeta from "./app-shell/meta";
+import sidebarMeta from "./sidebar/meta";
+import topbarMeta from "./topbar/meta";
+import breadcrumbMeta from "./breadcrumb/meta";
+import pageHeaderMeta from "./page-header/meta";
+import containerMeta from "./container/meta";
+import gridMeta from "./grid/meta";
+import stackMeta from "./stack/meta";
+import buttonMeta from "./button/meta";
+import iconButtonMeta from "./icon-button/meta";
+import buttonGroupMeta from "./button-group/meta";
+import inputMeta from "./input/meta";
+import textareaMeta from "./textarea/meta";
+import selectMeta from "./select/meta";
+import checkboxMeta from "./checkbox/meta";
+import radioMeta from "./radio/meta";
+import switchMeta from "./switch/meta";
+import sliderMeta from "./slider/meta";
+import formFieldMeta from "./form-field/meta";
+import searchMeta from "./search/meta";
+
+/** Order = order in adtrue.css. */
+export const components: ComponentMeta[] = [
+  dividerMeta,
+  appShellMeta,
+  sidebarMeta,
+  topbarMeta,
+  breadcrumbMeta,
+  pageHeaderMeta,
+  containerMeta,
+  gridMeta,
+  stackMeta,
+  buttonMeta,
+  iconButtonMeta,
+  buttonGroupMeta,
+  inputMeta,
+  textareaMeta,
+  selectMeta,
+  checkboxMeta,
+  radioMeta,
+  switchMeta,
+  sliderMeta,
+  formFieldMeta,
+  searchMeta,
+  cardMeta,
+  statStripMeta,
+  listMeta,
+  descriptionListMeta,
+  badgeMeta,
+  statusDotMeta,
+  tagMeta,
+  avatarMeta,
+  timelineMeta,
+  mediaThumbMeta,
+  tableMeta,
+  alertMeta,
+  progressMeta,
+  spinnerMeta,
+  skeletonMeta,
+  emptyStateMeta,
+  errorPageMeta,
+  dropdownMenuMeta,
+  popoverMeta,
+  tooltipMeta,
+  dialogMeta,
+  confirmMeta,
+  drawerMeta,
+  toastMeta,
+  tabsMeta,
+  segmentedMeta,
+  paginationMeta,
+  stepperMeta,
+  treeMeta,
+  commandPaletteMeta,
+  comboboxMeta,
+  multiSelectMeta,
+  datePickerMeta,
+  timePickerMeta,
+  dateRangePickerMeta,
+  fileUploadMeta,
+  chartMeta,
+];

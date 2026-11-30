@@ -187,6 +187,72 @@ Good:
 
 **Fix:** Move styling to a class; pass dynamic values through a custom property.
 
+### AT-CLASS-01: Only real AdTRUE UI classes
+
+**Level:** error
+
+Classes starting with `at-` MUST exist in AdTRUE UI (see ai/components.json); the `at-` prefix is reserved.
+
+*Why:* A misspelled class silently renders unstyled markup.
+
+Bad:
+
+```html
+<button class="at-buton" type="button">Lưu</button>
+```
+
+Good:
+
+```html
+<button class="at-btn at-btn--primary" type="button">Lưu</button>
+```
+
+**Fix:** Use a class listed in ai/components.json (root, root--modifier, root__element).
+
+### AT-ARIA-01: Required ARIA per component
+
+**Level:** error
+
+Components MUST carry the ARIA attributes listed in their component file (ai/components/<name>.md, Accessibility).
+
+*Why:* Keyboard and screen-reader support depends on these attributes.
+
+Bad:
+
+```html
+<button class="at-icon-btn" type="button"></button>
+```
+
+Good:
+
+```html
+<button class="at-icon-btn" type="button" aria-label="Sửa"></button>
+```
+
+**Fix:** Add the attribute named in the message.
+
+### AT-NEST-01: Elements live inside their component
+
+**Level:** warn
+
+Component elements (`at-x__y`) SHOULD be placed inside their component root (`at-x`).
+
+*Why:* Element styles assume the root's layout and tokens.
+
+Bad:
+
+```html
+<a class="at-menu__item" role="menuitem" href="#">Sửa</a>
+```
+
+Good:
+
+```html
+<details class="at-menu"><summary class="at-menu__trigger" aria-haspopup="menu">Thao tác</summary><div class="at-menu__content" role="menu" aria-label="Thao tác"><a class="at-menu__item" role="menuitem" href="#">Sửa</a></div></details>
+```
+
+**Fix:** Wrap the element in its component root, or use the documented standalone element.
+
 ## Font
 
 ### AT-FONT-01: No external fonts or icons
@@ -234,6 +300,31 @@ Good:
 ```
 
 **Fix:** Use radius-sm (controls), radius-md (cards, tables), radius-lg (dialogs), radius-full (pills).
+
+## JavaScript (optional behaviors)
+
+Everything static works without JavaScript. Interactive components (menus, dialogs, tabs, pickers, table sort…) get their full behavior from `adtrue.js`, which ships in the dist next to `adtrue.css`.
+
+```html
+<link rel="stylesheet" href="/adtrue-ui/adtrue.css">
+<script src="/adtrue-ui/adtrue.js" defer></script>
+```
+
+- `adtrue.js` initialises the whole document on DOMContentLoaded. Elements opt in through their `data-at-<behavior>` attribute (listed per component in components.json).
+- Put `data-at-manual` on `<html>` to skip auto-init and call `AdtrueUI.init()` yourself.
+- After inserting markup (AJAX, client rendering) call `AdtrueUI.init(container)`; before removing or replacing markup call `AdtrueUI.destroy(container)`. Both are idempotent.
+- Toasts from code: `AdtrueUI.toast({ message, status: "success" | "warning" | "danger" | "info", action?, duration? })`.
+- In bundlers import the ESM build (`adtrue.esm.js`) instead of the script tag.
+- MUST NOT re-implement these behaviors with custom JavaScript or jQuery plugins.
+
+Drupal 7 (attach on every AJAX insert, detach before Drupal removes markup):
+
+```js
+Drupal.behaviors.adtrueUi = {
+  attach: function (context) { window.AdtrueUI && AdtrueUI.init(context); },
+  detach: function (context, settings, trigger) { if (trigger === 'unload' && window.AdtrueUI) AdtrueUI.destroy(context); }
+};
+```
 
 ## Visual direction (non-lintable, MUST follow)
 

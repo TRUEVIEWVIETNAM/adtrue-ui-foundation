@@ -1,0 +1,82 @@
+.at-search {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 360px;
+  margin: 0;
+  color: var(--at-color-text-muted);
+}
+.at-search > .at-icon {
+  position: absolute;
+  left: var(--at-space-3);
+  pointer-events: none;
+}
+.at-search__input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: var(--at-space-1) var(--at-space-3);
+  border: 1px solid var(--at-color-border-input);
+  border-radius: var(--at-radius-sm);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-regular);
+  line-height: var(--at-line-height-sm);
+  appearance: none;
+  transition: border-color var(--at-duration-fast) var(--at-easing-standard);
+  padding-left: var(--at-space-10);
+  padding-right: var(--at-space-10);
+  text-overflow: ellipsis;
+}
+.at-search__input::placeholder {
+  color: var(--at-color-text-muted);
+  opacity: 1;
+}
+.at-search__input:focus {
+  border-color: var(--at-color-primary);
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: -1px;
+}
+.at-search__input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+.at-search[data-state="ready"] .at-search__input::-webkit-search-cancel-button {
+  display: none;
+}
+.at-search__clear {
+  position: absolute;
+  right: var(--at-space-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--at-space-6);
+  height: var(--at-space-6);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--at-radius-sm);
+  background-color: transparent;
+  color: var(--at-color-text-muted);
+  cursor: pointer;
+}
+.at-search__clear[hidden] {
+  display: none;
+}
+.at-search__clear:hover {
+  background-color: var(--at-color-surface-hover);
+}
+.at-search__clear:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .at-search__input {
+    min-height: 44px;
+  }
+}

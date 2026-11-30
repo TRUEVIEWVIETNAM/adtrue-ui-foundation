@@ -1,0 +1,83 @@
+.at-dialog {
+  box-sizing: border-box;
+  width: min(var(--at-dialog-width, 640px), calc(100vw - var(--at-space-8)));
+  max-height: calc(100vh - var(--at-space-16));
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-lg);
+  background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-dialog);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+  opacity: 1;
+  transition: opacity var(--at-duration-normal) var(--at-easing-standard), transform var(--at-duration-normal) var(--at-easing-standard), display var(--at-duration-normal) allow-discrete, overlay var(--at-duration-normal) allow-discrete;
+}
+.at-dialog::backdrop {
+  background-color: var(--at-color-backdrop);
+}
+.at-dialog:not([open]) {
+  display: none;
+}
+.at-dialog:not(:modal) {
+  position: static;
+  width: auto;
+  max-width: 100%;
+  max-height: none;
+  margin: 0;
+  box-shadow: none;
+}
+.at-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--at-space-3);
+  padding: var(--at-space-4) var(--at-space-5);
+  border-bottom: 1px solid var(--at-color-border);
+}
+.at-dialog__title {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--at-font-size-lg);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-lg);
+  overflow-wrap: anywhere;
+}
+.at-dialog__body {
+  padding: var(--at-space-5);
+}
+.at-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--at-space-2);
+  padding: var(--at-space-3) var(--at-space-5);
+  border-top: 1px solid var(--at-color-border);
+}
+.at-dialog--sm {
+  --at-dialog-width: 480px;
+}
+.at-dialog--md {
+  --at-dialog-width: 640px;
+}
+.at-dialog--lg {
+  --at-dialog-width: 880px;
+}
+@starting-style {
+  .at-dialog[open] {
+    opacity: 0;
+    transform: translateY(var(--at-space-2));
+  }
+}
+@media (max-width: 599px) {
+  .at-dialog:modal {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0;
+  }
+}

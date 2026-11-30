@@ -1,0 +1,119 @@
+.at-datepicker {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  font-family: var(--at-font-sans);
+}
+.at-datepicker__input {
+  padding-right: var(--at-space-10);
+}
+.at-datepicker__toggle {
+  position: absolute;
+  top: 50%;
+  right: var(--at-space-1);
+  transform: translateY(-50%);
+}
+.at-datepicker__popover {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(100% + var(--at-space-1));
+  left: 0;
+  z-index: var(--at-z-dropdown);
+  margin: 0;
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-overlay);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+  min-width: 280px;
+}
+.at-datepicker__popover[hidden] {
+  display: none;
+}
+.at-calendar {
+  box-sizing: border-box;
+  display: block;
+  padding: var(--at-space-3);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-sm);
+  line-height: var(--at-line-height-sm);
+  color: var(--at-color-text);
+}
+.at-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--at-space-2);
+  margin: 0 0 var(--at-space-2);
+}
+.at-calendar__title {
+  margin: 0;
+  font-size: var(--at-font-size-sm);
+  font-weight: var(--at-font-weight-semibold);
+  text-transform: capitalize;
+}
+.at-calendar__nav {
+  display: inline-flex;
+  gap: var(--at-space-1);
+}
+.at-calendar__grid {
+  border-collapse: collapse;
+  margin: 0;
+}
+.at-calendar__weekday {
+  width: 36px;
+  height: 28px;
+  padding: 0;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  font-weight: var(--at-font-weight-medium);
+  text-align: center;
+}
+.at-calendar__grid td {
+  padding: 0;
+  text-align: center;
+}
+.at-calendar__day {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--at-radius-sm);
+  background-color: transparent;
+  color: var(--at-color-text);
+  font: inherit;
+  font-feature-settings: "tnum" 1;
+  cursor: pointer;
+}
+.at-calendar__day:hover {
+  background-color: var(--at-color-surface-hover);
+}
+.at-calendar__day[data-outside] {
+  color: var(--at-color-text-muted);
+}
+.at-calendar__day[data-today] {
+  border-color: var(--at-color-border-strong);
+}
+.at-calendar__day[data-range="middle"] {
+  border-radius: 0;
+  background-color: var(--at-color-primary-subtle);
+}
+.at-calendar__day[data-selected] {
+  border-color: var(--at-color-primary);
+  background-color: var(--at-color-primary);
+  color: var(--at-color-text-on-primary);
+}
+.at-calendar__day:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}

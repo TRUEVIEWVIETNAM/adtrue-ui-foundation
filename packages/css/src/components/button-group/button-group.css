@@ -1,0 +1,27 @@
+.at-btn-group {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  vertical-align: middle;
+}
+.at-btn-group > .at-btn {
+  border-radius: 0;
+}
+.at-btn-group > .at-btn + .at-btn {
+  border-left-width: 0;
+}
+.at-btn-group > .at-btn:first-child {
+  border-start-start-radius: var(--at-radius-sm);
+  border-end-start-radius: var(--at-radius-sm);
+}
+.at-btn-group > .at-btn:last-child {
+  border-start-end-radius: var(--at-radius-sm);
+  border-end-end-radius: var(--at-radius-sm);
+}
+.at-btn-group > .at-btn:focus-visible {
+  position: relative;
+  z-index: 1;
+}

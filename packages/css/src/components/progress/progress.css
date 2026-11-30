@@ -1,0 +1,26 @@
+.at-progress {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--at-radius-full);
+  background-color: var(--at-color-surface-subtle);
+  box-shadow: inset 0 0 0 1px var(--at-color-border);
+}
+.at-progress__bar {
+  display: block;
+  width: var(--at-progress, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--at-color-primary);
+  transition: width var(--at-duration-normal) var(--at-easing-standard);
+}
+.at-progress__label {
+  margin: 0 0 var(--at-space-1);
+  color: var(--at-color-text-muted);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-sm);
+  line-height: var(--at-line-height-sm);
+}

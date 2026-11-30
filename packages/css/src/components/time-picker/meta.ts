@@ -1,0 +1,81 @@
+import { defineComponent } from "../../registry/define";
+
+export default defineComponent({
+  "name": "time-picker",
+  "group": "input",
+  "title": {
+    "vi": "Chọn giờ",
+    "en": "Time picker"
+  },
+  "summary": {
+    "vi": "Ô nhập HH:mm kèm danh sách giờ theo bước (mặc định 15 phút).",
+    "en": "HH:mm input with a stepped list (15 minutes by default)."
+  },
+  "use": {
+    "vi": [
+      "Giờ phát, giờ bắt đầu"
+    ],
+    "en": [
+      "Playback or start times"
+    ]
+  },
+  "avoid": {
+    "vi": [
+      "Thời lượng (dùng input số)"
+    ],
+    "en": [
+      "Durations (use a number input)"
+    ]
+  },
+  "root": "at-timepicker",
+  "a11y": [
+    "With JS: role=combobox with a listbox of times; data-step sets minutes."
+  ],
+  "elements": [
+    "input",
+    "listbox",
+    "option"
+  ],
+  "aria": [
+    {
+      "selector": ".at-timepicker__input",
+      "requires": [
+        "id|aria-label|aria-labelledby"
+      ],
+      "message": "time input needs a label"
+    }
+  ],
+  "behavior": "timepicker",
+  "noJs": "<input type=\"time\">.",
+  "modifiers": [],
+  "states": [],
+  "parents": [],
+  "mistakes": [],
+  "examples": [
+    {
+      "id": "basic",
+      "title": {
+        "vi": "Cơ bản",
+        "en": "Basic"
+      },
+      "file": "basic.html"
+    },
+    {
+      "id": "states",
+      "title": {
+        "vi": "Trạng thái",
+        "en": "States"
+      },
+      "file": "states.html"
+    },
+    {
+      "id": "longtext",
+      "title": {
+        "vi": "Chữ dài",
+        "en": "Long text"
+      },
+      "file": "longtext.html",
+      "longText": true
+    }
+  ]
+});

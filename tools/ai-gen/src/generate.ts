@@ -1,6 +1,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readdirSync } from "node:fs";
+import { components as cssComponents, type ComponentMeta } from "@adtrue/css/registry";
 import { rules as lintRules, type Rule } from "@adtrue/lint";
 import type { TokenJson } from "@adtrue/tokens";
 
@@ -9,6 +11,9 @@ export interface AiInput {
   tokens: Record<string, TokenJson>;
   icons: string[];
   version: string;
+  components: ComponentMeta[];
+  /** component name -> example file -> html */
+  examples: Record<string, Record<string, string>>;
 }
 
 /** Read the real inputs from a built repo (tokens dist, lint rules, icon list). */
@@ -19,6 +24,70 @@ export function loadInputs(repo: string): AiInput {
     tokens: read("packages/tokens/dist/tokens.json"),
     icons: read("packages/icons/icons.json"),
     version: read("packages/tokens/package.json").version,
+    components: cssComponents,
+    examples: Object.fromEntries(
+      cssComponents.map((c) => {
+        const dir = join(repo, "packages", "css", "src", "components", c.name, "examples");
+        return [c.name, Object.fromEntries(readdirSync(dir).map((f) => [f, readFileSync(join(dir, f), "utf8")]))];
+      }),
+    ),
+  };
+}
+
+function componentMd(c: ComponentMeta, examples: Record<string, string>, version: string): string {
+  const fence = (html: string) => ["```html", html.trim(), "```"].join("\n");
+  const out = [header(version), `# ${c.title.en}`, "", `Class root: \`${c.root}\` · group: ${c.group}${c.behavior ? ` · JS behavior: \`data-at-${c.behavior}\`` : ""}`, "",
+    "## Purpose", "", c.summary.en, "",
+    "## Use when", "", ...c.use.en.map((u) => `- ${u}`), "",
+    "## Do not use when", "", ...c.avoid.en.map((u) => `- ${u}`), "",
+    "## HTML", "", fence(examples["basic.html"] ?? "")];
+  for (const ex of c.examples.filter((e) => e.file !== "basic.html" && e.file !== "longtext.html")) {
+    out.push("", `### ${ex.title.en}`, "", fence(examples[ex.file] ?? ""));
+  }
+  out.push("", "## React", "", "Available in M3 (@adtrue/react). Until then render the HTML above.", "",
+    "## Variants", "",
+    `- Modifiers: ${c.modifiers.length ? c.modifiers.map((m) => `\`${c.root}--${m}\``).join(", ") : "none"}`,
+    `- Elements: ${c.elements.length ? c.elements.map((e) => `\`${c.root}__${e}\``).join(", ") : "none"}`,
+    ...(c.extraClasses?.length ? [`- Also: ${c.extraClasses.map((x) => `\`${x}\``).join(", ")}`] : []),
+    ...(c.freeElements?.length ? [`- May sit outside \`${c.root}\`: ${c.freeElements.map((e) => `\`${c.root}__${e}\``).join(", ")}`] : []),
+    "",
+    "## States", "",
+    ...(c.states.length ? c.states.map((st) => `- \`${st.attr}\`${st.values ? ` = ${st.values.map((v) => `\`${v}\``).join(" / ")}` : ""}: ${st.meaning}`) : ["- No special states."]),
+    "",
+    "## Accessibility", "",
+    ...c.a11y.map((a) => `- ${a}`),
+    ...c.aria.map((a) => `- MUST: \`${a.selector}\` has ${a.requires.map((r) => r.split("|").map((x) => `\`${x}\``).join(" or ")).join(", ")} — ${a.message} (AT-ARIA-01)`),
+    "",
+    "## Without JavaScript", "", c.noJs, "",
+    "## Common mistakes", "",
+    ...(c.mistakes.length ? c.mistakes.flatMap((m) => [`- Wrong: \`${m.bad}\``, `  Right: \`${m.good}\``, `  Why: ${m.why}`]) : ["- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01)."]),
+    "");
+  return out.join("\n");
+}
+
+function componentsJson(input: AiInput) {
+  return {
+    $meta: { generated: `tools/ai-gen; do not edit; version ${input.version}`, version: input.version },
+    components: Object.fromEntries(
+      input.components.map((c) => [
+        c.name,
+        {
+          group: c.group,
+          title: c.title.en,
+          root: c.root,
+          modifiers: c.modifiers,
+          elements: c.elements,
+          freeElements: c.freeElements ?? [],
+          extraClasses: c.extraClasses ?? [],
+          states: c.states,
+          aria: c.aria,
+          parents: c.parents,
+          behavior: c.behavior ?? null,
+          noJs: c.noJs,
+          files: { doc: `components/${c.name}.md`, examples: c.examples.map((e) => e.file) },
+        },
+      ]),
+    ),
   };
 }
 
@@ -59,7 +128,24 @@ function rulesMd(input: AiInput): string {
         "Bad:", "", "```" + lang, r.bad, "```", "", "Good:", "", "```" + lang, r.good, "```", "", `**Fix:** ${r.fix}`, "");
     }
   }
-  out.push("## Visual direction (non-lintable, MUST follow)", "",
+  out.push("## JavaScript (optional behaviors)", "",
+    "Everything static works without JavaScript. Interactive components (menus, dialogs, tabs, pickers, table sort…) get their full behavior from `adtrue.js`, which ships in the dist next to `adtrue.css`.", "",
+    "```html", '<link rel="stylesheet" href="/adtrue-ui/adtrue.css">', '<script src="/adtrue-ui/adtrue.js" defer></script>', "```", "",
+    "- `adtrue.js` initialises the whole document on DOMContentLoaded. Elements opt in through their `data-at-<behavior>` attribute (listed per component in components.json).",
+    "- Put `data-at-manual` on `<html>` to skip auto-init and call `AdtrueUI.init()` yourself.",
+    "- After inserting markup (AJAX, client rendering) call `AdtrueUI.init(container)`; before removing or replacing markup call `AdtrueUI.destroy(container)`. Both are idempotent.",
+    "- Toasts from code: `AdtrueUI.toast({ message, status: \"success\" | \"warning\" | \"danger\" | \"info\", action?, duration? })`.",
+    "- In bundlers import the ESM build (`adtrue.esm.js`) instead of the script tag.",
+    "- MUST NOT re-implement these behaviors with custom JavaScript or jQuery plugins.",
+    "",
+    "Drupal 7 (attach on every AJAX insert, detach before Drupal removes markup):", "",
+    "```js",
+    "Drupal.behaviors.adtrueUi = {",
+    "  attach: function (context) { window.AdtrueUI && AdtrueUI.init(context); },",
+    "  detach: function (context, settings, trigger) { if (trigger === 'unload' && window.AdtrueUI) AdtrueUI.destroy(context); }",
+    "};",
+    "```", "",
+    "## Visual direction (non-lintable, MUST follow)", "",
     "The approved direction is enterprise and restrained. These cannot all be linted; follow them anyway.", "",
     ...VISUAL_DIRECTION.map((l) => `- ${l}`), "");
   return out.join("\n");
@@ -109,15 +195,21 @@ function llmsTxt(input: AiInput): string {
     "",
     "1. [Rules](./rules.md): normative MUST / MUST NOT rules with IDs, plus the visual direction.",
     "2. [Tokens](./tokens.md): every semantic token with light/dark values and when to use it; icons.",
-    "3. [Tokens (JSON)](./tokens.json): the same data, machine-readable.",
+    "3. [Decision tree](./decision-tree.md): which component fits the job.",
+    "4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript).",
+    "5. [Components (JSON)](./components.json): every class, modifier, element, state and required ARIA; then open `components/<name>.md` for the component you use.",
+    "6. [Tokens (JSON)](./tokens.json): token data, machine-readable.",
     "",
-    "Components, page patterns, stack recipes and examples are added in later milestones.",
+    "Page patterns, stack recipes and full example screens are added in a later milestone.",
     "",
     "## Files",
     "",
     "- [rules.md](./rules.md)",
     "- [tokens.md](./tokens.md)",
     "- [tokens.json](./tokens.json)",
+    "- [components.json](./components.json)",
+    "- [decision-tree.md](./decision-tree.md)",
+    "- components/<name>.md: one file per component",
     "- [llms-full.txt](./llms-full.txt): everything above in one file",
     "",
     "## Verify",
@@ -152,19 +244,26 @@ export function generateAi(input: AiInput): Record<string, string> {
   const rules = rulesMd(input);
   const tokens = tokensMd(input);
   const strip = (s: string) => s.split("\n").slice(1).join("\n");
+  const comps = Object.fromEntries(
+    input.components.map((c) => [`components/${c.name}.md`, componentMd(c, input.examples[c.name] ?? {}, input.version)]),
+  );
+  const tree = [header(input.version), readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "templates", "decision-tree.md"), "utf8").trim(), ""].join("\n");
   return {
+    ...comps,
+    "components.json": JSON.stringify(componentsJson(input), null, 2) + "\n",
+    "decision-tree.md": tree,
     "llms.txt": llms,
     "rules.md": rules,
     "tokens.md": tokens,
     "tokens.json": JSON.stringify(tokensJson(input), null, 2) + "\n",
-    "llms-full.txt": [header(input.version), strip(llms), strip(rules), strip(tokens)].join("\n"),
+    "llms-full.txt": [header(input.version), strip(llms), strip(rules), strip(tokens), strip(tree), ...Object.values(comps).map(strip)].join("\n"),
   };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
   const files = generateAi(loadInputs(repo));
-  mkdirSync(join(repo, "ai"), { recursive: true });
+  mkdirSync(join(repo, "ai", "components"), { recursive: true });
   for (const [name, body] of Object.entries(files)) writeFileSync(join(repo, "ai", name), body);
   console.log(`ai/: ${Object.keys(files).join(", ")}`);
 }

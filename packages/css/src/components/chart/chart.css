@@ -1,0 +1,102 @@
+.at-chart {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--at-space-3);
+  min-width: 0;
+  font-family: var(--at-font-sans);
+  color: var(--at-color-text);
+}
+.at-chart__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--at-space-2);
+  margin: 0;
+}
+.at-chart__title {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-md);
+  overflow-wrap: anywhere;
+}
+.at-chart__meta {
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+}
+.at-chart__canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--at-chart-ratio, 16 / 9);
+  min-height: 160px;
+}
+.at-chart__canvas svg {
+  display: block;
+}
+.at-chart__canvas [class*="at-chart-series-"] {
+  fill: var(--series-color);
+  stroke: var(--series-color);
+}
+.at-chart__axis {
+  fill: var(--at-color-text-muted);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-xs);
+}
+.at-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--at-space-2) var(--at-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  line-height: var(--at-line-height-xs);
+}
+.at-chart__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--at-space-2);
+}
+.at-chart__swatch {
+  width: var(--at-space-2);
+  height: var(--at-space-2);
+  border-radius: calc(var(--at-radius-sm) - 4px);
+  background-color: var(--series-color);
+}
+.at-chart__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--at-space-1);
+  min-height: 160px;
+  text-align: center;
+}
+.at-chart-series-1 {
+  --series-color: var(--at-color-chart-1);
+}
+.at-chart-series-2 {
+  --series-color: var(--at-color-chart-2);
+}
+.at-chart-series-3 {
+  --series-color: var(--at-color-chart-3);
+}
+.at-chart-series-4 {
+  --series-color: var(--at-color-chart-4);
+}
+.at-chart-series-5 {
+  --series-color: var(--at-color-chart-5);
+}
+.at-chart-series-6 {
+  --series-color: var(--at-color-chart-6);
+}
+.at-chart-series-7 {
+  --series-color: var(--at-color-chart-7);
+}
+.at-chart-series-8 {
+  --series-color: var(--at-color-chart-8);
+}

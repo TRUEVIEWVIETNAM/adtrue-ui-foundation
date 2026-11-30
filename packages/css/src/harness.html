@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdTRUE UI example</title>
+<style>
+  /* Test page only: neutral page box so screenshots compare components, not UA defaults. */
+  body { margin: 0; }
+  main { display: flow-root; }
+</style>
+<script>
+  // Test harness (served from packages/css/.serve only, never shipped in dist): ?c=<component>&f=<file>&js=0|1&theme=light|dark&long=1&host=tabler
+  (function () {
+    var q = new URLSearchParams(location.search);
+    document.documentElement.setAttribute("data-theme", q.get("theme") || "light");
+    var load = function (tag, attrs) {
+      return new Promise(function (resolve, reject) {
+        var el = document.createElement(tag);
+        for (var k in attrs) el.setAttribute(k, attrs[k]);
+        el.onload = resolve;
+        el.onerror = reject;
+        document.head.appendChild(el);
+      });
+    };
+    var ready = Promise.resolve();
+    if (q.get("host") === "tabler") ready = ready.then(function () { return load("link", { rel: "stylesheet", href: "/host/tabler.min.css" }); });
+    ready = ready.then(function () { return load("link", { rel: "stylesheet", href: "/adtrue-ui/adtrue.css" }); });
+    if (q.get("js") === "1") ready = ready.then(function () { return load("script", { src: "/adtrue-ui/adtrue.js" }); });
+    window.addEventListener("DOMContentLoaded", function () {
+      var main = document.querySelector("main");
+      // Only known example files: never fetch arbitrary URLs into the page.
+      var c = q.get("c") || "", f = q.get("f") || "";
+      var ok = /^[a-z0-9-]+$/.test(c) && /^[a-z0-9-]+\.html$/.test(f);
+      var body = ok ? fetch("/adtrue-ui/examples/" + c + "/" + f).then(function (r) { return r.ok ? r.text() : ""; }) : Promise.resolve("");
+      Promise.all([ready, body]).then(function (res) {
+        main.innerHTML = res[1];
+        if (q.get("long") === "1") {
+          main.querySelectorAll("[data-at-longtext]").forEach(function (el) {
+            el.textContent = "Màn hình Vincom Bà Triệu · LED 01 tầng hầm khu B (đang phát)";
+          });
+        }
+        if (window.AdtrueUI) window.AdtrueUI.init(main);
+        main.setAttribute("data-ready", "");
+      });
+    });
+  })();
+</script>
+</head>
+<body class="at-root">
+<main class="harness" id="main"></main>
+</body>
+</html>

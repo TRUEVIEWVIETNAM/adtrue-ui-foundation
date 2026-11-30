@@ -1,7 +1,8 @@
 name: CI
 on:
-  push:
   pull_request:
+  push:
+    branches: [main]
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -13,11 +14,14 @@ jobs:
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - name: ai/ is in sync with its sources
-        run: git diff --exit-code ai/
+      - name: Generated files are in sync with their sources
+        run: |
+          out="$(git status --porcelain ai packages/icons/src)"
+          if [ -n "$out" ]; then echo "$out"; echo "Run pnpm build and commit the result."; exit 1; fi
       - run: pnpm test
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm exec playwright test
+      # Visual baselines are macOS renders; run them locally with `pnpm check`.
+      - run: pnpm exec playwright test --grep-invert @visual
         env:
           CI: "true"
       - run: pnpm lint:ui

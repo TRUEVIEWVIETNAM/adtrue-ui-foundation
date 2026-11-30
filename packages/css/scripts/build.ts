@@ -1,4 +1,4 @@
-import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,7 +22,17 @@ async function bundle(entry: string): Promise<string> {
 const minify = (css: string, filename: string) =>
   transform({ filename, code: Buffer.from(css), minify: true }).code.toString();
 
-const full = await bundle("index.css");
+const { components } = await import("../src/components/index.ts");
+const componentCss: string[] = [];
+mkdirSync(join(dist, "components"), { recursive: true });
+for (const c of components) {
+  const dir = join(root, "src", "components", c.name);
+  const cssText = readFileSync(join(dir, `${c.name}.css`), "utf8");
+  componentCss.push(`/* component: ${c.name} */\n${cssText}`);
+  writeFileSync(join(dist, "components", `${c.name}.css`), cssText);
+  cpSync(join(dir, "examples"), join(dist, "examples", c.name), { recursive: true });
+}
+const full = `${await bundle("index.css")}\n${componentCss.join("\n")}`;
 writeFileSync(join(dist, "adtrue.css"), full);
 writeFileSync(join(dist, "adtrue.min.css"), minify(full, "adtrue.css"));
 writeFileSync(join(dist, "adtrue-reset.css"), await bundle("reset.css"));
@@ -34,6 +44,12 @@ for (const subset of ["vietnamese", "latin-ext", "latin"]) {
 }
 cpSync(join(root, "brand"), join(dist, "brand"), { recursive: true });
 
+// Behaviors from @adtrue/js (optional at runtime).
+const jsDist = join(dirname(require.resolve("@adtrue/js/package.json")), "dist");
+for (const f of ["adtrue.js", "adtrue.esm.js"]) {
+  if (existsSync(join(jsDist, f))) copyFileSync(join(jsDist, f), join(dist, f));
+}
+
 // Icon sprite from @adtrue/icons (Task 5), when present.
 try {
   const sprite = join(dirname(require.resolve("@adtrue/icons/package.json")), "dist", "sprite.svg");
@@ -44,4 +60,9 @@ try {
 } catch {
   /* icons package not installed yet */
 }
+// Serve root for tests and previews: /adtrue-ui/ -> dist (matches the documented install path).
+mkdirSync(join(root, ".serve"), { recursive: true });
+rmSync(join(root, ".serve", "adtrue-ui"), { force: true, recursive: true });
+symlinkSync(dist, join(root, ".serve", "adtrue-ui"), "dir");
+copyFileSync(join(root, "src", "harness.html"), join(root, ".serve", "harness.html"));
 console.log("@adtrue/css: dist ready");

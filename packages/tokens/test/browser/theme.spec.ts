@@ -25,3 +25,11 @@ test("OS dark, data-theme=light -> light", async ({ page }) => {
 test("OS light, data-theme=dark -> dark", async ({ page }) => {
   expect(await bg(page, "light", "dark")).toBe(DARK);
 });
+
+test("a subtree can force dark or light", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.setContent(`<!doctype html><html><head><style>${css}</style></head><body><div id="d" data-theme="dark"><div id="l" data-theme="light"></div></div></body></html>`);
+  const v = (id: string) => page.evaluate((i) => getComputedStyle(document.getElementById(i)!).getPropertyValue("--at-color-bg").trim(), id);
+  expect(await v("d")).toBe(DARK);
+  expect(await v("l")).toBe(LIGHT);
+});

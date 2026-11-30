@@ -1,0 +1,77 @@
+import { defineComponent } from "../../registry/define";
+
+export default defineComponent({
+  "name": "button-group",
+  "title": {
+    "vi": "Nhóm nút",
+    "en": "Button group"
+  },
+  "summary": {
+    "vi": "Các nút liên quan đặt sát nhau.",
+    "en": "Related buttons joined together."
+  },
+  "use": {
+    "vi": [
+      "Vài hành động cùng loại (xuất CSV / Excel / PDF)"
+    ],
+    "en": [
+      "A few actions of one kind (export CSV / Excel / PDF)"
+    ]
+  },
+  "avoid": {
+    "vi": [
+      "Chọn một giá trị (dùng segmented)"
+    ],
+    "en": [
+      "Choosing one value (use segmented)"
+    ]
+  },
+  "root": "at-btn-group",
+  "group": "input",
+  "noJs": "Fully static (native control).",
+  "a11y": [
+    "role=\"group\" with an aria-label."
+  ],
+  "aria": [
+    {
+      "selector": ".at-btn-group",
+      "requires": [
+        "role",
+        "aria-label|aria-labelledby"
+      ],
+      "message": "button group needs role=group and a name"
+    }
+  ],
+  "modifiers": [],
+  "elements": [],
+  "states": [],
+  "parents": [],
+  "mistakes": [],
+  "examples": [
+    {
+      "id": "basic",
+      "title": {
+        "vi": "Cơ bản",
+        "en": "Basic"
+      },
+      "file": "basic.html"
+    },
+    {
+      "id": "states",
+      "title": {
+        "vi": "Trạng thái",
+        "en": "States"
+      },
+      "file": "states.html"
+    },
+    {
+      "id": "longtext",
+      "title": {
+        "vi": "Chữ dài",
+        "en": "Long text"
+      },
+      "file": "longtext.html",
+      "longText": true
+    }
+  ]
+});

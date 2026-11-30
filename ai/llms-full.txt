@@ -7,15 +7,21 @@
 
 1. [Rules](./rules.md): normative MUST / MUST NOT rules with IDs, plus the visual direction.
 2. [Tokens](./tokens.md): every semantic token with light/dark values and when to use it; icons.
-3. [Tokens (JSON)](./tokens.json): the same data, machine-readable.
+3. [Decision tree](./decision-tree.md): which component fits the job.
+4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript).
+5. [Components (JSON)](./components.json): every class, modifier, element, state and required ARIA; then open `components/<name>.md` for the component you use.
+6. [Tokens (JSON)](./tokens.json): token data, machine-readable.
 
-Components, page patterns, stack recipes and examples are added in later milestones.
+Page patterns, stack recipes and full example screens are added in a later milestone.
 
 ## Files
 
 - [rules.md](./rules.md)
 - [tokens.md](./tokens.md)
 - [tokens.json](./tokens.json)
+- [components.json](./components.json)
+- [decision-tree.md](./decision-tree.md)
+- components/<name>.md: one file per component
 - [llms-full.txt](./llms-full.txt): everything above in one file
 
 ## Verify
@@ -219,6 +225,72 @@ Good:
 
 **Fix:** Move styling to a class; pass dynamic values through a custom property.
 
+### AT-CLASS-01: Only real AdTRUE UI classes
+
+**Level:** error
+
+Classes starting with `at-` MUST exist in AdTRUE UI (see ai/components.json); the `at-` prefix is reserved.
+
+*Why:* A misspelled class silently renders unstyled markup.
+
+Bad:
+
+```html
+<button class="at-buton" type="button">Lưu</button>
+```
+
+Good:
+
+```html
+<button class="at-btn at-btn--primary" type="button">Lưu</button>
+```
+
+**Fix:** Use a class listed in ai/components.json (root, root--modifier, root__element).
+
+### AT-ARIA-01: Required ARIA per component
+
+**Level:** error
+
+Components MUST carry the ARIA attributes listed in their component file (ai/components/<name>.md, Accessibility).
+
+*Why:* Keyboard and screen-reader support depends on these attributes.
+
+Bad:
+
+```html
+<button class="at-icon-btn" type="button"></button>
+```
+
+Good:
+
+```html
+<button class="at-icon-btn" type="button" aria-label="Sửa"></button>
+```
+
+**Fix:** Add the attribute named in the message.
+
+### AT-NEST-01: Elements live inside their component
+
+**Level:** warn
+
+Component elements (`at-x__y`) SHOULD be placed inside their component root (`at-x`).
+
+*Why:* Element styles assume the root's layout and tokens.
+
+Bad:
+
+```html
+<a class="at-menu__item" role="menuitem" href="#">Sửa</a>
+```
+
+Good:
+
+```html
+<details class="at-menu"><summary class="at-menu__trigger" aria-haspopup="menu">Thao tác</summary><div class="at-menu__content" role="menu" aria-label="Thao tác"><a class="at-menu__item" role="menuitem" href="#">Sửa</a></div></details>
+```
+
+**Fix:** Wrap the element in its component root, or use the documented standalone element.
+
 ## Font
 
 ### AT-FONT-01: No external fonts or icons
@@ -267,6 +339,31 @@ Good:
 
 **Fix:** Use radius-sm (controls), radius-md (cards, tables), radius-lg (dialogs), radius-full (pills).
 
+## JavaScript (optional behaviors)
+
+Everything static works without JavaScript. Interactive components (menus, dialogs, tabs, pickers, table sort…) get their full behavior from `adtrue.js`, which ships in the dist next to `adtrue.css`.
+
+```html
+<link rel="stylesheet" href="/adtrue-ui/adtrue.css">
+<script src="/adtrue-ui/adtrue.js" defer></script>
+```
+
+- `adtrue.js` initialises the whole document on DOMContentLoaded. Elements opt in through their `data-at-<behavior>` attribute (listed per component in components.json).
+- Put `data-at-manual` on `<html>` to skip auto-init and call `AdtrueUI.init()` yourself.
+- After inserting markup (AJAX, client rendering) call `AdtrueUI.init(container)`; before removing or replacing markup call `AdtrueUI.destroy(container)`. Both are idempotent.
+- Toasts from code: `AdtrueUI.toast({ message, status: "success" | "warning" | "danger" | "info", action?, duration? })`.
+- In bundlers import the ESM build (`adtrue.esm.js`) instead of the script tag.
+- MUST NOT re-implement these behaviors with custom JavaScript or jQuery plugins.
+
+Drupal 7 (attach on every AJAX insert, detach before Drupal removes markup):
+
+```js
+Drupal.behaviors.adtrueUi = {
+  attach: function (context) { window.AdtrueUI && AdtrueUI.init(context); },
+  detach: function (context, settings, trigger) { if (trigger === 'unload' && window.AdtrueUI) AdtrueUI.destroy(context); }
+};
+```
+
 ## Visual direction (non-lintable, MUST follow)
 
 The approved direction is enterprise and restrained. These cannot all be linted; follow them anyway.
@@ -313,6 +410,7 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 
 | Token | CSS variable | Light | Dark | Use for | Avoid |
 |---|---|---|---|---|---|
+| color-backdrop | `--at-color-backdrop` | `rgb(0 0 0 / 0.4)` | `rgb(0 0 0 / 0.6)` | modal dialog and drawer backdrop only | any surface, text or border |
 | color-bg | `--at-color-bg` | `#fafafa` | `#09090b` | page background behind surfaces | cards, inputs, dialogs |
 | color-border | `--at-color-border` | `#e4e4e7` | `#27272a` | 1px borders of cards, tables, menus and dividers | input and control outlines (use border-input), text, icons |
 | color-border-input | `--at-color-border-input` | `#8a8a94` | `#71717a` | outline of inputs, selects, checkboxes, radios (3:1 on surface) | cards, tables, dividers |
@@ -462,3 +560,3669 @@ Available names: `dashboard`, `smart_toy`, `perm_media`, `queue_music`, `calenda
 These exist only to define semantic tokens. They are not emitted as CSS variables; using them is AT-COLOR-03.
 
 `color-amber-100` #fef3c7 · `color-amber-50` #fffbeb · `color-amber-500` #f59e0b · `color-amber-600` #d97706 · `color-amber-700` #b45309 · `color-amber-900` #78350f · `color-blue-100` #dbeafe · `color-blue-50` #eff6ff · `color-blue-500` #3b82f6 · `color-blue-600` #2563eb · `color-blue-700` #1d4ed8 · `color-blue-900` #1e3a8a · `color-green-100` #dcfce7 · `color-green-50` #f0fdf4 · `color-green-500` #22c55e · `color-green-600` #16a34a · `color-green-700` #15803d · `color-green-900` #14532d · `color-navy-100` #c9c4e6 · `color-navy-300` #8a83b8 · `color-navy-700` #2e2468 · `color-navy-800` #241c55 · `color-navy-900` #1b1440 · `color-neutral-100` #f4f4f5 · `color-neutral-200` #e4e4e7 · `color-neutral-25` #fcfcfc · `color-neutral-300` #d4d4d8 · `color-neutral-400` #a1a1aa · `color-neutral-50` #fafafa · `color-neutral-500` #71717a · `color-neutral-600` #52525b · `color-neutral-700` #3f3f46 · `color-neutral-800` #27272a · `color-neutral-900` #18181b · `color-neutral-950` #09090b · `color-red-100` #fee2e2 · `color-red-50` #fef2f2 · `color-red-500` #ef4444 · `color-red-600` #dc2626 · `color-red-700` #b91c1c · `color-red-900` #7f1d1d · `color-violet-100` #e9e9ff · `color-violet-200` #d7d6ff · `color-violet-25` #f9f9ff · `color-violet-300` #bcb8fb · `color-violet-400` #9c95eb · `color-violet-50` #f4f4ff · `color-violet-500` #7b6dd9 · `color-violet-600` #5b3cc4 · `color-violet-700` #492da3 · `color-violet-800` #3a2087 · `color-violet-900` #2b136b · `color-violet-950` #190348 · `color-white` #ffffff
+
+# Choosing a component
+
+Answer the questions top to bottom; each leaf links to the component file.
+
+## Picking a value
+
+- Exactly one of 2–5 options, all visible → [radio](./components/radio.md); as a compact view switch → [segmented](./components/segmented.md)
+- Exactly one of 5–15 options → [select](./components/select.md)
+- Exactly one of many options, or the user needs to type to find it → [combobox](./components/combobox.md)
+- Several independent on/off choices → [checkbox](./components/checkbox.md)
+- Several values from a long list → [multi-select](./components/multi-select.md)
+- An on/off setting that applies immediately → [switch](./components/switch.md)
+- A number in a range (volume, brightness) → [slider](./components/slider.md)
+- A date → [date-picker](./components/date-picker.md); a period → [date-range-picker](./components/date-range-picker.md); a time → [time-picker](./components/time-picker.md)
+- Files → [file-upload](./components/file-upload.md)
+- Free text: one line → [input](./components/input.md); several lines → [textarea](./components/textarea.md); every control gets a [form-field](./components/form-field.md)
+- Filtering a list or page by text → [search](./components/search.md)
+
+## Triggering actions
+
+- The main action of a view → [button](./components/button.md) with `at-btn--primary` (one per view)
+- A familiar secondary action shown as an icon → [icon-button](./components/icon-button.md) (+ [tooltip](./components/tooltip.md) if not obvious)
+- A few related actions → [button-group](./components/button-group.md); many actions on one item → [dropdown-menu](./components/dropdown-menu.md)
+- Jumping anywhere by keyboard → [command-palette](./components/command-palette.md)
+
+## Showing data
+
+- Many items with several attributes → [table](./components/table.md)
+- A short list of items → [list](./components/list.md)
+- Details of one item → [description-list](./components/description-list.md)
+- A titled block of content → [card](./components/card.md)
+- Headline metrics → [stat-strip](./components/stat-strip.md)
+- A chart → [chart](./components/chart.md)
+- Events over time → [timeline](./components/timeline.md)
+- A hierarchy (regions, folders) → [tree](./components/tree.md)
+- Media previews → [media-thumb](./components/media-thumb.md)
+- A person → [avatar](./components/avatar.md)
+- A status next to an item → [status-dot](./components/status-dot.md); a short category or state label → [badge](./components/badge.md); a removable filter or selected value → [tag](./components/tag.md)
+
+## Navigating
+
+- Main app navigation → [app-shell](./components/app-shell.md) with [sidebar](./components/sidebar.md) and [topbar](./components/topbar.md)
+- Where am I → [breadcrumb](./components/breadcrumb.md); page title and actions → [page-header](./components/page-header.md)
+- Sibling sections of one item → [tabs](./components/tabs.md)
+- Steps of a process → [stepper](./components/stepper.md)
+- Server-paged lists → [pagination](./components/pagination.md)
+
+## Telling the user something
+
+- Result of an action, briefly → [toast](./components/toast.md)
+- A message that stays in the page → [alert](./components/alert.md)
+- Ask before an irreversible action → [confirm](./components/confirm.md)
+- A short task without leaving the page → [dialog](./components/dialog.md); details or quick edit beside a list → [drawer](./components/drawer.md)
+- Small floating content (filters, quick details) → [popover](./components/popover.md)
+- Loading: inside a button → busy [button](./components/button.md); a region's first load → [skeleton](./components/skeleton.md); an unknown short wait → [spinner](./components/spinner.md); known progress → [progress](./components/progress.md)
+- Nothing to show yet → [empty-state](./components/empty-state.md); 403 / 404 / 500 → [error-page](./components/error-page.md)
+
+## Laying out a page
+
+- Page width and side padding → [container](./components/container.md)
+- Columns of cards → [grid](./components/grid.md); evenly spaced items → [stack](./components/stack.md); a separating line → [divider](./components/divider.md)
+
+# Divider
+
+Class root: `at-divider` · group: layout
+
+## Purpose
+
+A 1px line that separates groups of content.
+
+## Use when
+
+- Separate two groups of content inside one block
+
+## Do not use when
+
+- Between cards that already have their own border
+
+## HTML
+
+```html
+<p>Lịch phát tuần này</p>
+<hr class="at-divider">
+<p>Lịch phát tuần sau</p>
+```
+
+### Vertical and labelled
+
+```html
+<p>Hà Nội <span class="at-divider at-divider--vertical" role="separator" aria-orientation="vertical"></span> TP.HCM</p>
+<div class="at-divider__label">hoặc</div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-divider--vertical`
+- Elements: `at-divider__label`
+- May sit outside `at-divider`: `at-divider__label`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Use <hr> for a thematic break; a decorative vertical divider uses role=separator with aria-orientation=vertical.
+- MUST: `.at-divider--vertical` has `role` — vertical divider needs role=separator (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Wrong: `<div style="border-top:1px solid #eee"></div>`
+  Right: `<hr class="at-divider">`
+  Why: Inline borders bypass tokens and dark mode.
+
+# App shell
+
+Class root: `at-shell` · group: layout · JS behavior: `data-at-shell`
+
+## Purpose
+
+Page frame with the navy sidebar, a top bar and the content area. Collapses to a rail on tablets and a drawer on phones.
+
+## Use when
+
+- Every signed-in admin page
+
+## Do not use when
+
+- Sign-in and standalone error pages
+
+## HTML
+
+```html
+<div class="at-shell" data-at-shell>
+<div class="at-shell__sidebar">
+<aside class="at-sidebar" id="at-nav" aria-label="Điều hướng chính">
+  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"></div>
+  <nav class="at-sidebar__nav" aria-label="Menu">
+    <a class="at-sidebar__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dashboard"/></svg><span class="at-sidebar__label" data-at-longtext>Tổng quan</span></a>
+    <p class="at-sidebar__section">Nội dung</p>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-perm_media"/></svg><span class="at-sidebar__label">Thư viện media</span></a>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-queue_music"/></svg><span class="at-sidebar__label">Playlists</span><span class="at-sidebar__count">12</span></a>
+    <p class="at-sidebar__section">Thiết bị</p>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-monitor"/></svg><span class="at-sidebar__label">Màn hình</span></a>
+  </nav>
+  <div class="at-sidebar__footer">
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-settings"/></svg><span class="at-sidebar__label">Cài đặt</span></a>
+  </div>
+  <a class="at-sidebar__close" href="#">Đóng menu</a>
+</aside>
+</div>
+<div class="at-shell__topbar">
+<header class="at-topbar">
+  <a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu"/></svg></a>
+  <span class="at-topbar__title" data-at-longtext>Công ty ATT Việt Nam</span>
+  <span class="at-topbar__spacer"></span>
+  <a class="at-topbar__action" href="#" aria-label="Tài khoản"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-person"/></svg></a>
+</header>
+</div>
+<div class="at-shell__main" id="content">
+
+<div class="at-page-header">
+  <div class="at-page-header__main">
+    <h1 class="at-page-header__title" data-at-longtext>Màn hình</h1>
+    <p class="at-page-header__description">43 màn hình · 2 đang online</p>
+  </div>
+  <div class="at-page-header__actions">
+    <a class="at-page-header__link" href="#">Xuất báo cáo</a>
+  </div>
+</div>
+</div>
+</div>
+```
+
+### States
+
+```html
+<div class="at-shell" data-at-shell data-state="open">
+<div class="at-shell__sidebar">
+<aside class="at-sidebar" id="at-nav" aria-label="Điều hướng chính">
+  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"></div>
+  <nav class="at-sidebar__nav" aria-label="Menu">
+    <a class="at-sidebar__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dashboard"/></svg><span class="at-sidebar__label" data-at-longtext>Tổng quan</span></a>
+    <p class="at-sidebar__section">Nội dung</p>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-perm_media"/></svg><span class="at-sidebar__label">Thư viện media</span></a>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-queue_music"/></svg><span class="at-sidebar__label">Playlists</span><span class="at-sidebar__count">12</span></a>
+    <p class="at-sidebar__section">Thiết bị</p>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-monitor"/></svg><span class="at-sidebar__label">Màn hình</span></a>
+  </nav>
+  <div class="at-sidebar__footer">
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-settings"/></svg><span class="at-sidebar__label">Cài đặt</span></a>
+  </div>
+  <a class="at-sidebar__close" href="#">Đóng menu</a>
+</aside>
+</div>
+<div class="at-shell__topbar">
+<header class="at-topbar">
+  <a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu"/></svg></a>
+  <span class="at-topbar__title" data-at-longtext>Công ty ATT Việt Nam</span>
+  <span class="at-topbar__spacer"></span>
+  <a class="at-topbar__action" href="#" aria-label="Tài khoản"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-person"/></svg></a>
+</header>
+</div>
+<div class="at-shell__main" id="content2"><p>Drawer đang mở (trên điện thoại).</p></div>
+</div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-shell__sidebar`, `at-shell__topbar`, `at-shell__main`
+
+## States
+
+- `data-state` = `open` / `closed`: Mobile drawer open (set by JS); without JS the sidebar opens via :target
+
+## Accessibility
+
+- The sidebar is an <aside> with aria-label; the menu link has an aria-label.
+- On tablets labels stay in the accessibility tree while visually hidden in the rail.
+- MUST: `.at-shell__main` has `id` — main content needs an id for skip links (AT-ARIA-01)
+
+## Without JavaScript
+
+Below 768px the menu link (href="#at-nav") opens the sidebar via :target and the close link (href="#") hides it.
+
+## Common mistakes
+
+- Wrong: `<div class="at-shell"><div class="at-sidebar">…</div><div>…</div></div>`
+  Right: `<div class="at-shell"><div class="at-shell__sidebar"><aside class="at-sidebar" id="at-nav" aria-label="…">…</aside></div><div class="at-shell__topbar">…</div><main class="at-shell__main" id="main">…</main></div>`
+  Why: The shell grid places its __sidebar, __topbar and __main areas.
+
+# Sidebar
+
+Class root: `at-sidebar` · group: layout
+
+## Purpose
+
+The navy main navigation that carries the AdTRUE identity.
+
+## Use when
+
+- Main app navigation inside the app shell
+
+## Do not use when
+
+- Secondary in-page menus (use tabs or a list)
+
+## HTML
+
+```html
+<aside class="at-sidebar" id="at-nav" aria-label="Điều hướng chính">
+  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"></div>
+  <nav class="at-sidebar__nav" aria-label="Menu">
+    <a class="at-sidebar__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dashboard"/></svg><span class="at-sidebar__label" data-at-longtext>Tổng quan</span></a>
+    <p class="at-sidebar__section">Nội dung</p>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-perm_media"/></svg><span class="at-sidebar__label">Thư viện media</span></a>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-queue_music"/></svg><span class="at-sidebar__label">Playlists</span><span class="at-sidebar__count">12</span></a>
+    <p class="at-sidebar__section">Thiết bị</p>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-monitor"/></svg><span class="at-sidebar__label">Màn hình</span></a>
+  </nav>
+  <div class="at-sidebar__footer">
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-settings"/></svg><span class="at-sidebar__label">Cài đặt</span></a>
+  </div>
+  <a class="at-sidebar__close" href="#">Đóng menu</a>
+</aside>
+```
+
+### States
+
+```html
+<aside class="at-sidebar" id="at-nav-2" aria-label="Điều hướng chính">
+  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"></div>
+  <nav class="at-sidebar__nav" aria-label="Menu">
+    <a class="at-sidebar__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dashboard"/></svg><span class="at-sidebar__label" data-at-longtext>Tổng quan</span></a>
+    <p class="at-sidebar__section">Nội dung</p>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-perm_media"/></svg><span class="at-sidebar__label">Thư viện media</span></a>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-queue_music"/></svg><span class="at-sidebar__label">Playlists</span><span class="at-sidebar__count">12</span></a>
+    <p class="at-sidebar__section">Thiết bị</p>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-monitor"/></svg><span class="at-sidebar__label">Màn hình</span></a>
+  </nav>
+  <div class="at-sidebar__footer">
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-settings"/></svg><span class="at-sidebar__label">Cài đặt</span></a>
+  </div>
+  <a class="at-sidebar__close" href="#">Đóng menu</a>
+</aside>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-sidebar__brand`, `at-sidebar__logo`, `at-sidebar__nav`, `at-sidebar__section`, `at-sidebar__item`, `at-sidebar__label`, `at-sidebar__count`, `at-sidebar__footer`, `at-sidebar__close`
+
+## States
+
+- `aria-current` = `page`: The active item
+
+## Accessibility
+
+- Mark the active item with aria-current="page".
+- Section titles are plain text, not headings, so the nav stays one list for screen readers.
+- Focus ring uses color-sidebar-focus-ring for contrast on navy.
+- MUST: `.at-sidebar` has `aria-label` or `aria-labelledby` — sidebar needs an accessible name (AT-ARIA-01)
+- MUST: `.at-sidebar__nav` has `aria-label` or `aria-labelledby` — sidebar nav needs an accessible name (AT-ARIA-01)
+- MUST: `.at-sidebar__logo` has `alt` — logo needs alt text (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static; on phones it opens through the app shell's :target link.
+
+## Common mistakes
+
+- Wrong: `<a class="at-sidebar__item at-sidebar__item--active">`
+  Right: `<a class="at-sidebar__item" aria-current="page">`
+  Why: State lives in ARIA, not in classes.
+
+# Top bar
+
+Class root: `at-topbar` · group: layout
+
+## Purpose
+
+56px bar above the content: menu button (phones), company, search, account.
+
+## Use when
+
+- Top of the content area in the app shell
+
+## Do not use when
+
+- Page titles (use the page header)
+
+## HTML
+
+```html
+<header class="at-topbar">
+  <a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu"/></svg></a>
+  <span class="at-topbar__title" data-at-longtext>Công ty ATT Việt Nam</span>
+  <span class="at-topbar__spacer"></span>
+  <a class="at-topbar__action" href="#" aria-label="Tài khoản"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-person"/></svg></a>
+</header>
+```
+
+### States
+
+```html
+<header class="at-topbar">
+  <a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu"/></svg></a>
+  <span class="at-topbar__title" data-at-longtext>Công ty ATT Việt Nam</span>
+  <span class="at-topbar__spacer"></span>
+  <a class="at-topbar__action" href="#" aria-label="Tài khoản"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-person"/></svg></a>
+</header>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-topbar__menu`, `at-topbar__title`, `at-topbar__spacer`, `at-topbar__action`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Icon-only controls need aria-label.
+- MUST: `.at-topbar__menu, .at-topbar__action` has `aria-label` — icon-only topbar controls need aria-label (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static; the menu link targets #at-nav.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Breadcrumb
+
+Class root: `at-breadcrumb` · group: layout
+
+## Purpose
+
+Shows where the current page sits. On phones only the nearest parent remains.
+
+## Use when
+
+- Detail pages and pages two or more levels deep
+
+## Do not use when
+
+- Top-level pages (the sidebar already shows them)
+
+## HTML
+
+```html
+<nav class="at-breadcrumb" aria-label="Đường dẫn">
+  <ol class="at-breadcrumb__list">
+    <li class="at-breadcrumb__item"><a class="at-breadcrumb__link" href="#">Thiết bị</a></li>
+    <li class="at-breadcrumb__item"><a class="at-breadcrumb__link" href="#" data-at-longtext>Màn hình</a></li>
+    <li class="at-breadcrumb__item"><span class="at-breadcrumb__current" aria-current="page">LED 01</span></li>
+  </ol>
+</nav>
+```
+
+### States
+
+```html
+<nav class="at-breadcrumb" aria-label="Đường dẫn">
+  <ol class="at-breadcrumb__list">
+    <li class="at-breadcrumb__item"><a class="at-breadcrumb__link" href="#">Thiết bị</a></li>
+    <li class="at-breadcrumb__item"><a class="at-breadcrumb__link" href="#" data-at-longtext>Màn hình</a></li>
+    <li class="at-breadcrumb__item"><span class="at-breadcrumb__current" aria-current="page">LED 01</span></li>
+  </ol>
+</nav>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-breadcrumb__list`, `at-breadcrumb__item`, `at-breadcrumb__link`, `at-breadcrumb__current`
+
+## States
+
+- `aria-current` = `page`: Current page (last item)
+
+## Accessibility
+
+- Use <nav aria-label> with an <ol>; separators are CSS and not read out.
+- MUST: `.at-breadcrumb` has `aria-label` or `aria-labelledby` — breadcrumb nav needs aria-label (AT-ARIA-01)
+- MUST: `.at-breadcrumb__current` has `aria-current` — current item needs aria-current=page (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Page header
+
+Class root: `at-page-header` · group: layout
+
+## Purpose
+
+The h1 title, a short description and the page's main actions.
+
+## Use when
+
+- Top of every page
+
+## Do not use when
+
+- Block titles inside a page (use the card header)
+
+## HTML
+
+```html
+<div class="at-page-header">
+  <div class="at-page-header__main">
+    <h1 class="at-page-header__title" data-at-longtext>Màn hình</h1>
+    <p class="at-page-header__description">43 màn hình · 2 đang online</p>
+  </div>
+  <div class="at-page-header__actions">
+    <a class="at-page-header__link" href="#">Xuất báo cáo</a>
+  </div>
+</div>
+```
+
+### States
+
+```html
+<div class="at-page-header">
+  <div class="at-page-header__main">
+    <h1 class="at-page-header__title" data-at-longtext>Báo cáo phát</h1>
+    <p class="at-page-header__description">43 màn hình · 2 đang online</p>
+  </div>
+  <div class="at-page-header__actions">
+    <a class="at-page-header__link" href="#">Xuất báo cáo</a>
+  </div>
+</div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-page-header__main`, `at-page-header__title`, `at-page-header__description`, `at-page-header__actions`, `at-page-header__link`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- The title is the page's only h1.
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Container
+
+Class root: `at-container` · group: layout
+
+## Purpose
+
+Limits content width (max 1440px) and sets side padding.
+
+## Use when
+
+- Wrap the page's main content
+
+## Do not use when
+
+- Nesting containers
+
+## HTML
+
+```html
+<div class="at-container"><p>Nội dung trang nằm trong vùng chứa.</p></div>
+```
+
+### States
+
+```html
+<div class="at-container at-container--narrow"><p>Vùng chứa hẹp cho form (tối đa 720px).</p></div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-container--narrow`
+- Elements: none
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Layout only; no semantics.
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Grid
+
+Class root: `at-grid` · group: layout
+
+## Purpose
+
+A 2–4 column grid that becomes one column on phones.
+
+## Use when
+
+- Lay out sibling cards
+
+## Do not use when
+
+- Tabular data (use a table)
+
+## HTML
+
+```html
+<div class="at-grid at-grid--cols-3">
+  <div class="at-grid__cell">Hà Nội · 18 màn hình</div>
+  <div class="at-grid__cell">TP.HCM · 20 màn hình</div>
+  <div class="at-grid__cell" data-at-longtext>Đà Nẵng · 5 màn hình</div>
+</div>
+```
+
+### States
+
+```html
+<div class="at-grid at-grid--cols-2">
+  <div class="at-grid__cell">Hà Nội · 18 màn hình</div>
+  <div class="at-grid__cell">TP.HCM · 20 màn hình</div>
+  <div class="at-grid__cell" data-at-longtext>Đà Nẵng · 5 màn hình</div>
+</div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-grid--cols-2`, `at-grid--cols-3`, `at-grid--cols-4`
+- Elements: `at-grid__cell`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Layout only; keep DOM order equal to visual order.
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Stack
+
+Class root: `at-stack` · group: layout
+
+## Purpose
+
+Lays out items vertically or horizontally with token spacing.
+
+## Use when
+
+- Even spacing between items
+
+## Do not use when
+
+- Hand-written margins between items
+
+## HTML
+
+```html
+<div class="at-stack"><p>Bước 1: Tải video</p><p>Bước 2: Tạo playlist</p><p>Bước 3: Lên lịch phát</p></div>
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--row at-stack--wrap at-stack--between at-stack--gap-2"><span>Trái</span><span>Phải</span></div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-stack--row`, `at-stack--wrap`, `at-stack--between`, `at-stack--center`, `at-stack--gap-1`, `at-stack--gap-2`, `at-stack--gap-3`, `at-stack--gap-4`, `at-stack--gap-6`, `at-stack--gap-8`
+- Elements: none
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Layout only.
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Button
+
+Class root: `at-btn` · group: input
+
+## Purpose
+
+Buttons in primary, secondary, ghost and danger variants, three sizes.
+
+## Use when
+
+- Trigger an action
+
+## Do not use when
+
+- Navigating to another page (use a link)
+
+## HTML
+
+```html
+<div class="at-stack at-stack--row at-stack--wrap at-stack--gap-2">
+  <button class="at-btn at-btn--primary" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-add"/></svg><span class="at-btn__label">Thêm màn hình</span></button>
+  <button class="at-btn at-btn--secondary" type="button">Xuất báo cáo</button>
+  <button class="at-btn at-btn--ghost" type="button">Huỷ</button>
+  <button class="at-btn at-btn--danger" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-delete"/></svg><span class="at-btn__label">Xoá</span></button>
+</div>
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--row at-stack--wrap at-stack--gap-2">
+  <button class="at-btn at-btn--primary at-btn--sm" type="button">Nhỏ</button>
+  <button class="at-btn at-btn--primary" type="button">Vừa</button>
+  <button class="at-btn at-btn--primary at-btn--lg" type="button">Lớn</button>
+  <button class="at-btn at-btn--primary" type="button" disabled>Không khả dụng</button>
+  <button class="at-btn at-btn--primary" type="button" aria-busy="true" aria-live="polite">Đang lưu</button>
+</div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-btn--primary`, `at-btn--secondary`, `at-btn--ghost`, `at-btn--danger`, `at-btn--sm`, `at-btn--lg`, `at-btn--block`
+- Elements: `at-btn__icon`, `at-btn__label`
+
+## States
+
+- `disabled`: Not available
+- `aria-busy` = `true`: Working; clicks are ignored and a spinner shows
+
+## Accessibility
+
+- Use <button type="button"> for actions and <a class="at-btn"> only for navigation.
+- Only one primary button per view.
+- Busy buttons keep their label and set aria-busy="true".
+- MUST: `.at-btn[aria-busy='true']` has `aria-live` or `aria-label` or `aria-describedby` — a busy button should announce its state (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static (native control).
+
+## Common mistakes
+
+- Wrong: `<button class="at-btn" style="background:#6b3ff2">Lưu</button>`
+  Right: `<button class="at-btn at-btn--primary" type="button">Lưu</button>`
+  Why: Variants come from modifiers and tokens.
+
+# Icon button
+
+Class root: `at-icon-btn` · group: input
+
+## Purpose
+
+A square, icon-only button, transparent by default.
+
+## Use when
+
+- Familiar secondary actions (edit, delete, more)
+
+## Do not use when
+
+- The main action of a page
+
+## HTML
+
+```html
+<div class="at-stack at-stack--row at-stack--gap-1"><button class="at-icon-btn" type="button" aria-label="Sửa"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-edit"/></svg></button><button class="at-icon-btn" type="button" aria-label="Thêm thao tác"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-more_vert"/></svg></button></div>
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--row at-stack--gap-1"><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Đóng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button><button class="at-icon-btn at-icon-btn--secondary" type="button" aria-label="Tải xuống"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg></button><button class="at-icon-btn at-icon-btn--lg" type="button" aria-label="Xoá" disabled><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-delete"/></svg></button></div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-icon-btn--secondary`, `at-icon-btn--sm`, `at-icon-btn--lg`
+- Elements: none
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Always give an aria-label; add a tooltip when the icon is not obvious.
+- MUST: `.at-icon-btn` has `aria-label` or `aria-labelledby` — icon-only button needs aria-label (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static (native control).
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Button group
+
+Class root: `at-btn-group` · group: input
+
+## Purpose
+
+Related buttons joined together.
+
+## Use when
+
+- A few actions of one kind (export CSV / Excel / PDF)
+
+## Do not use when
+
+- Choosing one value (use segmented)
+
+## HTML
+
+```html
+<div class="at-btn-group" role="group" aria-label="Xuất báo cáo"><button class="at-btn at-btn--secondary" type="button">CSV</button><button class="at-btn at-btn--secondary" type="button">Excel</button><button class="at-btn at-btn--secondary" type="button">PDF</button></div>
+```
+
+### States
+
+```html
+<div class="at-btn-group" role="group" aria-label="Kích thước"><button class="at-btn at-btn--secondary at-btn--sm" type="button">Nhỏ</button><button class="at-btn at-btn--secondary at-btn--sm" type="button" disabled>Vừa</button></div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: none
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- role="group" with an aria-label.
+- MUST: `.at-btn-group` has `role`, `aria-label` or `aria-labelledby` — button group needs role=group and a name (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static (native control).
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Input
+
+Class root: `at-input` · group: input
+
+## Purpose
+
+Single-line text input, optionally with a prefix or suffix.
+
+## Use when
+
+- Short text, numbers, email
+
+## Do not use when
+
+- Multi-line text (use textarea)
+
+## HTML
+
+```html
+<label for="in-1">Tên màn hình</label>
+<input class="at-input" id="in-1" type="text" placeholder="Ví dụ: LED 01">
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--gap-2">
+<input class="at-input" aria-label="Lỗi" aria-invalid="true" value="LED">
+<input class="at-input" aria-label="Không sửa được" disabled value="Khoá">
+<div class="at-input__wrap"><span class="at-input__prefix"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg></span><input class="at-input at-input--prefix" aria-label="Tìm" placeholder="Tìm"></div>
+<div class="at-input__wrap"><input class="at-input at-input--suffix" aria-label="Thời lượng" value="15"><span class="at-input__suffix">giây</span></div>
+<input class="at-input at-input--sm" aria-label="Nhỏ" placeholder="Nhỏ">
+<input class="at-input at-input--lg" aria-label="Lớn" placeholder="Lớn">
+</div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-input--sm`, `at-input--lg`, `at-input--prefix`, `at-input--suffix`
+- Elements: `at-input__wrap`, `at-input__prefix`, `at-input__suffix`
+- May sit outside `at-input`: `at-input__wrap`, `at-input__prefix`, `at-input__suffix`
+
+## States
+
+- `aria-invalid` = `true`: Value has an error
+- `disabled`: Not editable
+
+## Accessibility
+
+- Pair with <label for> (see form field).
+- MUST: `.at-input, .at-textarea, .at-select__control` has `id` or `aria-label` or `aria-labelledby` — form control needs a <label for> (id) or aria-label (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static (native control).
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Textarea
+
+Class root: `at-textarea` · group: input
+
+## Purpose
+
+Multi-line input, vertically resizable.
+
+## Use when
+
+- Notes, descriptions
+
+## Do not use when
+
+- Single line (use input)
+
+## HTML
+
+```html
+<label for="ta-1">Ghi chú</label>
+<textarea class="at-textarea" id="ta-1" rows="3"></textarea>
+```
+
+### States
+
+```html
+<textarea class="at-textarea" aria-label="Lỗi" aria-invalid="true">Quá ngắn</textarea>
+<textarea class="at-textarea" aria-label="Khoá" disabled>Không sửa được</textarea>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: none
+
+## States
+
+- `aria-invalid` = `true`: Value has an error
+
+## Accessibility
+
+- MUST: `.at-input, .at-textarea, .at-select__control` has `id` or `aria-label` or `aria-labelledby` — form control needs a <label for> (id) or aria-label (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static (native control).
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Select
+
+Class root: `at-select` · group: input
+
+## Purpose
+
+The browser's native select with a theme-colored arrow.
+
+## Use when
+
+- Pick one of 5–15 options
+
+## Do not use when
+
+- More than 15 options or search (use combobox)
+
+## HTML
+
+```html
+<label for="se-1">Khu vực</label>
+<div class="at-select"><select class="at-select__control" id="se-1"><option>Hà Nội</option><option>TP.HCM</option><option>Đà Nẵng</option></select></div>
+```
+
+### States
+
+```html
+<div class="at-select"><select class="at-select__control" aria-label="Lỗi" aria-invalid="true"><option>Chưa chọn</option></select></div>
+<div class="at-select at-select--sm"><select class="at-select__control" aria-label="Khoá" disabled><option>Khoá</option></select></div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-select--sm`, `at-select--lg`
+- Elements: `at-select__control`
+
+## States
+
+- `aria-invalid` = `true`: Value has an error
+
+## Accessibility
+
+- MUST: `.at-input, .at-textarea, .at-select__control` has `id` or `aria-label` or `aria-labelledby` — form control needs a <label for> (id) or aria-label (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static (native control).
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Checkbox
+
+Class root: `at-checkbox` · group: input
+
+## Purpose
+
+Select or clear an item; supports the indeterminate state.
+
+## Use when
+
+- Selecting several independent items
+
+## Do not use when
+
+- On/off that applies immediately (use switch)
+
+## HTML
+
+```html
+<label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label">Phát lặp lại</span></label>
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--gap-2"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Chưa chọn</span></label><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label">Đã chọn</span></label><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" disabled><span class="at-checkbox__box"></span><span class="at-checkbox__label">Không khả dụng</span></label></div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-checkbox__input`, `at-checkbox__box`, `at-checkbox__label`
+
+## States
+
+- `checked`: Selected
+- `indeterminate`: Partly selected (set by JS)
+
+## Accessibility
+
+- The native input stays in the DOM (visually hidden) so keyboard and screen readers work.
+
+## Without JavaScript
+
+Fully static (native control).
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Radio
+
+Class root: `at-radio` · group: input
+
+## Purpose
+
+Pick exactly one of a few options.
+
+## Use when
+
+- 2–5 options that should all be visible
+
+## Do not use when
+
+- Many options (use select)
+
+## HTML
+
+```html
+<fieldset class="at-radio__group"><legend class="at-radio__legend">Hướng màn hình</legend><label class="at-radio"><input class="at-radio__input" type="radio" name="o1" checked><span class="at-radio__box"></span><span class="at-radio__label">Ngang</span></label><label class="at-radio"><input class="at-radio__input" type="radio" name="o1"><span class="at-radio__box"></span><span class="at-radio__label">Dọc</span></label></fieldset>
+```
+
+### States
+
+```html
+<fieldset class="at-radio__group"><legend class="at-radio__legend">Trạng thái</legend><label class="at-radio"><input class="at-radio__input" type="radio" name="o2"><span class="at-radio__box"></span><span class="at-radio__label">Khả dụng</span></label><label class="at-radio"><input class="at-radio__input" type="radio" name="o2" disabled><span class="at-radio__box"></span><span class="at-radio__label">Không khả dụng</span></label></fieldset>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-radio__input`, `at-radio__box`, `at-radio__label`, `at-radio__group`, `at-radio__legend`
+- May sit outside `at-radio`: `at-radio__group`, `at-radio__legend`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Group radios in <fieldset class="at-radio__group"> with a <legend>.
+- MUST: `.at-radio__group:not(fieldset)` has `role` — radio groups use <fieldset> or role=radiogroup (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static (native control).
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Switch
+
+Class root: `at-switch` · group: input
+
+## Purpose
+
+Turns a setting on or off immediately.
+
+## Use when
+
+- Settings that apply immediately
+
+## Do not use when
+
+- Form choices saved with a button (use checkbox)
+
+## HTML
+
+```html
+<label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" checked><span class="at-switch__track"></span><span class="at-switch__label">Tự động phát khi khởi động</span></label>
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--gap-2"><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch"><span class="at-switch__track"></span><span class="at-switch__label">Tắt</span></label><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" checked><span class="at-switch__track"></span><span class="at-switch__label">Bật</span></label><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" disabled><span class="at-switch__track"></span><span class="at-switch__label">Không khả dụng</span></label></div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-switch__input`, `at-switch__track`, `at-switch__label`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- <input type="checkbox" role="switch"> announces on/off.
+- MUST: `.at-switch__input` has `role` — switch input needs role=switch (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static (native control).
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Slider
+
+Class root: `at-slider` · group: input
+
+## Purpose
+
+Pick a value within a range.
+
+## Use when
+
+- Volume, brightness
+
+## Do not use when
+
+- Exact values (use a number input)
+
+## HTML
+
+```html
+<label for="sl-1">Âm lượng</label>
+<input class="at-slider" id="sl-1" type="range" min="0" max="100" value="60">
+```
+
+### States
+
+```html
+<input class="at-slider" aria-label="Khoá" type="range" disabled value="30">
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: none
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- MUST: `.at-slider` has `id` or `aria-label` or `aria-labelledby` — slider needs a label (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static (native control).
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Form field
+
+Class root: `at-field` · group: input
+
+## Purpose
+
+Label, control, hint and error message together.
+
+## Use when
+
+- Every control in a form
+
+## Do not use when
+
+- Toolbar search (use search)
+
+## HTML
+
+```html
+<div class="at-field"><label class="at-field__label" for="ff-1">Tên playlist</label><div class="at-field__control"><input class="at-input" id="ff-1" aria-describedby="ff-1-h"></div><p class="at-field__hint" id="ff-1-h">Tối đa 80 ký tự.</p></div>
+```
+
+### States
+
+```html
+<div class="at-field at-field--required"><label class="at-field__label" for="ff-2">Tên playlist</label><div class="at-field__control"><input class="at-input" id="ff-2" required aria-invalid="true" aria-describedby="ff-2-e"></div><p class="at-field__error" id="ff-2-e"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-error"/></svg>Không được để trống.</p></div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-field--required`
+- Elements: `at-field__label`, `at-field__control`, `at-field__hint`, `at-field__error`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Connect hint and error with aria-describedby; set aria-invalid="true" on error.
+- The required asterisk is decorative; also set the required attribute.
+- MUST: `.at-field [aria-invalid='true']` has `aria-describedby` — invalid control must point to its error with aria-describedby (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static (native control).
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Search
+
+Class root: `at-search` · group: input · JS behavior: `data-at-search`
+
+## Purpose
+
+Search field with an icon and a clear button (with JS).
+
+## Use when
+
+- Filtering a list, searching a page
+
+## Do not use when
+
+- Regular form inputs
+
+## HTML
+
+```html
+<form class="at-search" role="search" aria-label="Tìm màn hình" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm màn hình" placeholder="Tìm màn hình…"><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></form>
+```
+
+### States
+
+```html
+<form class="at-search" role="search" aria-label="Tìm màn hình" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm màn hình" placeholder="Tìm màn hình…" value="Vincom"><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></form>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-search__input`, `at-search__clear`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- role="search" landmark with a name.
+- MUST: `.at-search` has `role`, `aria-label` or `aria-labelledby` — search form needs role=search and a name (AT-ARIA-01)
+
+## Without JavaScript
+
+type="search" keeps the browser's own clear control; the AdTRUE clear button stays hidden.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Card
+
+Class root: `at-card` · group: data
+
+## Purpose
+
+A white block with a 1px border and 8px radius.
+
+## Use when
+
+- Group related content under a title
+
+## Do not use when
+
+- Coloring to emphasise (never fill cards)
+
+## HTML
+
+```html
+<section class="at-card" aria-labelledby="cd-516">
+  <header class="at-card__header"><h2 class="at-card__title" id="cd-516">Màn hình cần chú ý</h2><div class="at-card__actions"><a class="at-card__link" href="#">Xem tất cả</a></div></header>
+  <div class="at-card__body"><p>3 màn hình offline hơn 1 giờ.</p></div>
+  <footer class="at-card__footer">Cập nhật 09:27</footer>
+</section>
+```
+
+### States
+
+```html
+<section class="at-card at-card--flush" aria-labelledby="cd-926">
+  <header class="at-card__header"><h2 class="at-card__title" id="cd-926">Bảng phát</h2><div class="at-card__actions"><a class="at-card__link" href="#">Xem tất cả</a></div></header>
+  <div class="at-card__body"><p>Thẻ flush dùng cho bảng bên trong.</p></div>
+  <footer class="at-card__footer">Cập nhật 09:27</footer>
+</section>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-card--flush`
+- Elements: `at-card__header`, `at-card__title`, `at-card__actions`, `at-card__link`, `at-card__body`, `at-card__footer`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Use <section aria-labelledby> pointing at the card title when the card is a region.
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Wrong: `<div class="at-card" style="background:#1f6fb2;color:#fff">`
+  Right: `<div class="at-card">`
+  Why: Cards are never filled with brand or status colors.
+
+# Stat strip
+
+Class root: `at-stats` · group: data
+
+## Purpose
+
+Key figures in one frame separated by thin lines (mockup E).
+
+## Use when
+
+- Headline metrics at the top of a dashboard
+
+## Do not use when
+
+- Separately colored stat tiles
+
+## HTML
+
+```html
+<dl class="at-stats">
+  <div class="at-stats__item"><dt class="at-stats__label">Màn hình online</dt><dd class="at-stats__value">2 <span class="at-stats__total">/ 43</span></dd><dd class="at-stats__delta at-stats__delta--up">+1 so với hôm qua</dd></div>
+  <div class="at-stats__item"><dt class="at-stats__label">Phát thành công</dt><dd class="at-stats__value">100%</dd><dd class="at-stats__delta">64 lượt phát</dd></div>
+  <div class="at-stats__item"><dt class="at-stats__label">Đạt kế hoạch phát</dt><dd class="at-stats__value">1,4%</dd><dd class="at-stats__delta at-stats__delta--down">223 / 15.442 lượt</dd></div>
+  <div class="at-stats__item"><dt class="at-stats__label" data-at-longtext>Lỗi phát</dt><dd class="at-stats__value">0</dd><dd class="at-stats__delta">Không đổi</dd></div>
+</dl>
+```
+
+### States
+
+```html
+<dl class="at-stats">
+  <div class="at-stats__item"><dt class="at-stats__label">Màn hình online</dt><dd class="at-stats__value">2 <span class="at-stats__total">/ 43</span></dd><dd class="at-stats__delta at-stats__delta--up">+1 so với hôm qua</dd></div>
+  <div class="at-stats__item"><dt class="at-stats__label">Phát thành công</dt><dd class="at-stats__value">100%</dd><dd class="at-stats__delta">64 lượt phát</dd></div>
+  <div class="at-stats__item"><dt class="at-stats__label">Đạt kế hoạch phát</dt><dd class="at-stats__value">1,4%</dd><dd class="at-stats__delta at-stats__delta--down">223 / 15.442 lượt</dd></div>
+  <div class="at-stats__item"><dt class="at-stats__label" data-at-longtext>Lỗi phát</dt><dd class="at-stats__value">0</dd><dd class="at-stats__delta">Không đổi</dd></div>
+</dl>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-stats__item`, `at-stats__label`, `at-stats__value`, `at-stats__total`, `at-stats__delta`
+- Also: `at-stats__delta--up`, `at-stats__delta--down`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- A <dl>: label in <dt>, value and change in <dd>.
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# List
+
+Class root: `at-list` · group: data
+
+## Purpose
+
+Rows with a title, meta and actions.
+
+## Use when
+
+- Short lists without columns
+
+## Do not use when
+
+- Multi-column data (use table)
+
+## HTML
+
+```html
+<ul class="at-list" aria-label="Playlist">
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title" data-at-longtext>Khuyến mãi Tết</span><span class="at-list__meta">12 video · 08:30</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Thông báo nội bộ</span><span class="at-list__meta">4 video · 02:10</span></div></li>
+</ul>
+```
+
+### States
+
+```html
+<ul class="at-list" role="listbox" aria-label="Chọn playlist">
+  <li class="at-list__item" role="option" aria-selected="true" tabindex="0"><div class="at-list__body"><span class="at-list__title">Đang chọn</span><span class="at-list__meta">12 video</span></div></li>
+  <li class="at-list__item" role="option" aria-selected="false" tabindex="-1"><div class="at-list__body"><span class="at-list__title">Chưa chọn</span><span class="at-list__meta">4 video</span></div></li>
+</ul>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-list__item`, `at-list__body`, `at-list__title`, `at-list__meta`, `at-list__actions`, `at-list__link`
+
+## States
+
+- `aria-selected` = `true`: Selected row in an interactive list
+
+## Accessibility
+
+- MUST: `.at-list[role='listbox'] .at-list__item` has `role`, `aria-selected` — listbox items need role=option and aria-selected (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Description list
+
+Class root: `at-dl` · group: data
+
+## Purpose
+
+Label–value pairs in two columns (one on phones).
+
+## Use when
+
+- Details of one item
+
+## Do not use when
+
+- Many items (use table)
+
+## HTML
+
+```html
+<dl class="at-dl">
+  <div class="at-dl__row"><dt class="at-dl__term">Mã màn hình</dt><dd class="at-dl__detail">LED-HN-001</dd></div>
+  <div class="at-dl__row"><dt class="at-dl__term">Vị trí</dt><dd class="at-dl__detail" data-at-longtext>Vincom Bà Triệu</dd></div>
+  <div class="at-dl__row"><dt class="at-dl__term">Độ phân giải</dt><dd class="at-dl__detail">1920 × 1080</dd></div>
+</dl>
+```
+
+### States
+
+```html
+<dl class="at-dl">
+  <div class="at-dl__row"><dt class="at-dl__term">Mã màn hình</dt><dd class="at-dl__detail">LED-HN-001</dd></div>
+  <div class="at-dl__row"><dt class="at-dl__term">Vị trí</dt><dd class="at-dl__detail" data-at-longtext>Vincom Bà Triệu</dd></div>
+  <div class="at-dl__row"><dt class="at-dl__term">Độ phân giải</dt><dd class="at-dl__detail">1920 × 1080</dd></div>
+</dl>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-dl__row`, `at-dl__term`, `at-dl__detail`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Use <dl>, <dt>, <dd>.
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Badge
+
+Class root: `at-badge` · group: data
+
+## Purpose
+
+Small pill label for status or category; never solid-filled.
+
+## Use when
+
+- Short status next to an item name
+
+## Do not use when
+
+- Buttons or filters (use tag / segmented)
+
+## HTML
+
+```html
+<p class="at-stack at-stack--row at-stack--wrap at-stack--gap-2"><span class="at-badge">Nháp</span><span class="at-badge at-badge--success">Đang phát</span><span class="at-badge at-badge--warning">Sắp hết hạn</span><span class="at-badge at-badge--danger">Lỗi file</span><span class="at-badge at-badge--info">Mới</span></p>
+```
+
+### States
+
+```html
+<p class="at-stack at-stack--row at-stack--wrap at-stack--gap-2"><span class="at-badge">Nháp</span><span class="at-badge at-badge--success">Đang phát</span><span class="at-badge at-badge--warning">Sắp hết hạn</span><span class="at-badge at-badge--danger">Lỗi file</span><span class="at-badge at-badge--info">Mới</span></p>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-badge--neutral`, `at-badge--success`, `at-badge--warning`, `at-badge--danger`, `at-badge--info`
+- Elements: none
+
+## States
+
+- No special states.
+
+## Accessibility
+
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Status dot
+
+Class root: `at-status` · group: data
+
+## Purpose
+
+An 8px dot with text: the default way to show status.
+
+## Use when
+
+- Status in tables and lists
+
+## Do not use when
+
+- A dot without text
+
+## HTML
+
+```html
+<ul class="at-stack at-stack--gap-1" aria-label="Trạng thái"><li class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Online</span></li><li class="at-status at-status--danger"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Offline 3 giờ</span></li><li class="at-status at-status--warning"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Lỗi file</span></li><li class="at-status at-status--info"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Đang cập nhật</span></li><li class="at-status at-status--neutral"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Chưa kích hoạt</span></li></ul>
+```
+
+### States
+
+```html
+<ul class="at-stack at-stack--gap-1" aria-label="Trạng thái"><li class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Online</span></li><li class="at-status at-status--danger"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Offline 3 giờ</span></li><li class="at-status at-status--warning"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Lỗi file</span></li><li class="at-status at-status--info"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Đang cập nhật</span></li><li class="at-status at-status--neutral"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Chưa kích hoạt</span></li></ul>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-status--success`, `at-status--warning`, `at-status--danger`, `at-status--info`, `at-status--neutral`
+- Elements: `at-status__dot`, `at-status__text`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- The dot is aria-hidden; the text is the status.
+- MUST: `.at-status__dot` has `aria-hidden` — the dot is decorative; the text carries meaning (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Tag
+
+Class root: `at-tag` · group: data
+
+## Purpose
+
+Removable label for active filters and selected values.
+
+## Use when
+
+- Active filters, selected values
+
+## Do not use when
+
+- Status (use badge or status dot)
+
+## HTML
+
+```html
+<p class="at-stack at-stack--row at-stack--wrap at-stack--gap-2"><span class="at-tag"><span class="at-tag__label">Hà Nội</span><button class="at-tag__remove" type="button" aria-label="Bỏ Hà Nội"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></span><span class="at-tag"><span class="at-tag__label">LED</span><button class="at-tag__remove" type="button" aria-label="Bỏ LED"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></span></p>
+```
+
+### States
+
+```html
+<span class="at-tag"><span class="at-tag__label">Chỉ đọc</span></span>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-tag__label`, `at-tag__remove`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- MUST: `.at-tag__remove` has `aria-label` — remove button needs aria-label with the tag name (AT-ARIA-01)
+
+## Without JavaScript
+
+The remove control is a real <button>; inside a form it can submit to remove the filter server-side.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Avatar
+
+Class root: `at-avatar` · group: data
+
+## Purpose
+
+A user's photo or initials, three sizes.
+
+## Use when
+
+- Creator, editor, members
+
+## Do not use when
+
+- Company logos (use a plain image)
+
+## HTML
+
+```html
+<span class="at-avatar-group">
+  <span class="at-avatar" role="img" aria-label="Khánh Bùi">KB</span>
+  <span class="at-avatar at-avatar--sm" role="img" aria-label="Lan Anh">LA</span>
+  <span class="at-avatar at-avatar--lg" role="img" aria-label="Minh">M</span>
+</span>
+```
+
+### States
+
+```html
+<span class="at-avatar"><img class="at-avatar__image" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"></span>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-avatar--sm`, `at-avatar--lg`
+- Elements: `at-avatar__image`
+- Also: `at-avatar-group`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- MUST: `.at-avatar:not(:has(img))` has `aria-label` or `title` — initials avatar needs aria-label (AT-ARIA-01)
+- MUST: `.at-avatar__image` has `alt` — avatar image needs alt (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Timeline
+
+Class root: `at-timeline` · group: data
+
+## Purpose
+
+Events in time order with status dots.
+
+## Use when
+
+- Activity log of one screen
+
+## Do not use when
+
+- Long filterable logs (use table)
+
+## HTML
+
+```html
+<ol class="at-timeline">
+  <li class="at-timeline__item at-timeline__item--success"><span class="at-timeline__dot" aria-hidden="true"></span><div class="at-timeline__body"><p class="at-timeline__title" data-at-longtext>Bắt đầu phát playlist</p><time class="at-timeline__time" datetime="2026-11-30T08:30">08:30</time></div></li>
+  <li class="at-timeline__item at-timeline__item--danger"><span class="at-timeline__dot" aria-hidden="true"></span><div class="at-timeline__body"><p class="at-timeline__title">Mất kết nối</p><time class="at-timeline__time" datetime="2026-11-30T09:10">09:10</time></div></li>
+  <li class="at-timeline__item"><span class="at-timeline__dot" aria-hidden="true"></span><div class="at-timeline__body"><p class="at-timeline__title">Kết nối lại</p><time class="at-timeline__time" datetime="2026-11-30T09:15">09:15</time></div></li>
+</ol>
+```
+
+### States
+
+```html
+<ol class="at-timeline">
+  <li class="at-timeline__item at-timeline__item--success"><span class="at-timeline__dot" aria-hidden="true"></span><div class="at-timeline__body"><p class="at-timeline__title" data-at-longtext>Bắt đầu phát playlist</p><time class="at-timeline__time" datetime="2026-11-30T08:30">08:30</time></div></li>
+  <li class="at-timeline__item at-timeline__item--danger"><span class="at-timeline__dot" aria-hidden="true"></span><div class="at-timeline__body"><p class="at-timeline__title">Mất kết nối</p><time class="at-timeline__time" datetime="2026-11-30T09:10">09:10</time></div></li>
+  <li class="at-timeline__item"><span class="at-timeline__dot" aria-hidden="true"></span><div class="at-timeline__body"><p class="at-timeline__title">Kết nối lại</p><time class="at-timeline__time" datetime="2026-11-30T09:15">09:15</time></div></li>
+</ol>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-timeline__item`, `at-timeline__dot`, `at-timeline__body`, `at-timeline__title`, `at-timeline__time`
+- Also: `at-timeline__item--success`, `at-timeline__item--warning`, `at-timeline__item--danger`, `at-timeline__item--info`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- An ordered list; times use <time datetime>.
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Media thumbnail
+
+Class root: `at-media` · group: data
+
+## Purpose
+
+Video or image preview in 16:9, square or portrait.
+
+## Use when
+
+- Media library grid
+
+## Do not use when
+
+- Illustrations in content
+
+## HTML
+
+```html
+<div class="at-grid at-grid--cols-3"><figure class="at-media"><div class="at-media__frame"><img class="at-media__image" src="/adtrue-ui/brand/logo.png" alt="Ảnh xem trước"><span class="at-media__badge">00:15</span></div><figcaption class="at-media__title" data-at-longtext>Khuyến mãi Tết 2027.mp4</figcaption></figure></div>
+```
+
+### States
+
+```html
+<div class="at-grid at-grid--cols-3"><figure class="at-media at-media--square"><div class="at-media__frame"><img class="at-media__image" src="/adtrue-ui/brand/logo.png" alt="Ảnh xem trước"><span class="at-media__badge">00:15</span></div><figcaption class="at-media__title" data-at-longtext>Khuyến mãi Tết 2027.mp4</figcaption></figure><figure class="at-media at-media--portrait"><div class="at-media__frame"><img class="at-media__image" src="/adtrue-ui/brand/logo.png" alt="Ảnh xem trước"><span class="at-media__badge">00:15</span></div><figcaption class="at-media__title" data-at-longtext>Khuyến mãi Tết 2027.mp4</figcaption></figure></div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-media--square`, `at-media--portrait`
+- Elements: `at-media__frame`, `at-media__image`, `at-media__badge`, `at-media__title`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- MUST: `.at-media__image` has `alt` — thumbnail needs alt (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Data table
+
+Class root: `at-table` · group: data · JS behavior: `data-at-table`
+
+## Purpose
+
+13px table with sorting, row selection and column toggles; becomes cards on phones.
+
+## Use when
+
+- Lists of many items with several attributes
+
+## Do not use when
+
+- A single item (use a description list)
+
+## HTML
+
+```html
+<div class="at-table-wrap" data-at-table>
+<div class="at-table__toolbar">
+  <fieldset class="at-table__columns"><legend class="at-sr-only">Hiện cột</legend>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked data-at-col-toggle="plays"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Lượt phát</span></label>
+  </fieldset>
+</div>
+<div class="at-table__bulk" hidden data-at-js-only><span>Đã chọn <span class="at-table__bulk-count">0</span></span><button class="at-btn at-btn--sm at-btn--danger" type="button">Xoá</button></div>
+<table class="at-table">
+<caption class="at-sr-only">Màn hình cần chú ý</caption>
+<thead><tr>
+<th scope="col" class="at-table__select"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn tất cả" data-at-select-all><span class="at-checkbox__box"></span></label></th>
+<th scope="col" data-col="name" aria-sort="none"><a class="at-table__sort" href="?sort=name">Màn hình<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter_list"/></svg></a></th>
+<th scope="col" data-col="group">Nhóm</th>
+<th scope="col" data-col="status">Trạng thái</th>
+<th scope="col" class="at-table__num" data-col="plays" aria-sort="none"><a class="at-table__sort" href="?sort=plays">Lượt phát<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter_list"/></svg></a></th>
+<th scope="col" class="at-table__actions"><span class="at-sr-only">Thao tác</span></th>
+</tr></thead>
+<tbody>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Vincom Bà Triệu · LED 01" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Màn hình" data-col="name" data-sort-value="Vincom Bà Triệu · LED 01"><span>Vincom Bà Triệu · LED 01</span></td><td data-label="Nhóm" data-col="group">Hà Nội</td><td data-label="Trạng thái" data-col="status"><span class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Online</span></span></td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="1204">1.204</td><td class="at-table__actions" data-label="Thao tác"><a href="#">Xem</a></td></tr><tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Aeon Tân Phú · Kiosk 03" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Màn hình" data-col="name" data-sort-value="Aeon Tân Phú · Kiosk 03"><span>Aeon Tân Phú · Kiosk 03</span></td><td data-label="Nhóm" data-col="group">TP.HCM</td><td data-label="Trạng thái" data-col="status"><span class="at-status at-status--danger"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Offline 3 giờ</span></span></td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="0">0</td><td class="at-table__actions" data-label="Thao tác"><a href="#">Xem</a></td></tr><tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Big C Đà Nẵng · LCD 12" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Màn hình" data-col="name" data-sort-value="Big C Đà Nẵng · LCD 12"><span>Big C Đà Nẵng · LCD 12</span></td><td data-label="Nhóm" data-col="group">Miền Trung</td><td data-label="Trạng thái" data-col="status"><span class="at-status at-status--warning"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Lỗi file</span></span></td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="87">87</td><td class="at-table__actions" data-label="Thao tác"><a href="#">Xem</a></td></tr>
+</tbody>
+</table>
+</div>
+```
+
+### States
+
+```html
+<div class="at-table-wrap" data-at-table>
+<div class="at-table__toolbar">
+  <fieldset class="at-table__columns"><legend class="at-sr-only">Hiện cột</legend>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked data-at-col-toggle="plays"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Lượt phát</span></label>
+  </fieldset>
+</div>
+<div class="at-table__bulk" hidden data-at-js-only><span>Đã chọn <span class="at-table__bulk-count">0</span></span><button class="at-btn at-btn--sm at-btn--danger" type="button">Xoá</button></div>
+<table class="at-table at-table--compact">
+<caption class="at-sr-only">Màn hình cần chú ý</caption>
+<thead><tr>
+<th scope="col" class="at-table__select"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn tất cả" data-at-select-all><span class="at-checkbox__box"></span></label></th>
+<th scope="col" data-col="name" aria-sort="none"><a class="at-table__sort" href="?sort=name">Màn hình<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter_list"/></svg></a></th>
+<th scope="col" data-col="group">Nhóm</th>
+<th scope="col" data-col="status">Trạng thái</th>
+<th scope="col" class="at-table__num" data-col="plays" aria-sort="none"><a class="at-table__sort" href="?sort=plays">Lượt phát<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter_list"/></svg></a></th>
+<th scope="col" class="at-table__actions"><span class="at-sr-only">Thao tác</span></th>
+</tr></thead>
+<tbody>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Vincom Bà Triệu · LED 01" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Màn hình" data-col="name" data-sort-value="Vincom Bà Triệu · LED 01"><span>Vincom Bà Triệu · LED 01</span></td><td data-label="Nhóm" data-col="group">Hà Nội</td><td data-label="Trạng thái" data-col="status"><span class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Online</span></span></td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="1204">1.204</td><td class="at-table__actions" data-label="Thao tác"><a href="#">Xem</a></td></tr><tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Aeon Tân Phú · Kiosk 03" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Màn hình" data-col="name" data-sort-value="Aeon Tân Phú · Kiosk 03"><span>Aeon Tân Phú · Kiosk 03</span></td><td data-label="Nhóm" data-col="group">TP.HCM</td><td data-label="Trạng thái" data-col="status"><span class="at-status at-status--danger"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Offline 3 giờ</span></span></td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="0">0</td><td class="at-table__actions" data-label="Thao tác"><a href="#">Xem</a></td></tr><tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Big C Đà Nẵng · LCD 12" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Màn hình" data-col="name" data-sort-value="Big C Đà Nẵng · LCD 12"><span>Big C Đà Nẵng · LCD 12</span></td><td data-label="Nhóm" data-col="group">Miền Trung</td><td data-label="Trạng thái" data-col="status"><span class="at-status at-status--warning"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Lỗi file</span></span></td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="87">87</td><td class="at-table__actions" data-label="Thao tác"><a href="#">Xem</a></td></tr>
+</tbody>
+</table>
+</div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-table--compact`, `at-table--no-stack`
+- Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`
+- Also: `at-table-wrap`
+
+## States
+
+- `aria-sort` = `none` / `ascending` / `descending`: Sort state of a column
+- `aria-selected` = `true`: Selected row (set by JS)
+
+## Accessibility
+
+- Give the table a <caption> (visually hidden with at-sr-only if needed).
+- Sortable headers carry aria-sort.
+- Row checkboxes have aria-label naming the row.
+- MUST: `.at-table th` has `scope` — every th needs scope (AT-ARIA-01)
+- MUST: `.at-table:not(.at-table--no-stack) tbody td` has `data-label` — cells need data-label so the phone card layout can label them (AT-ARIA-01)
+
+## Without JavaScript
+
+Sort headers are links (?sort=…) the server handles; selection checkboxes submit with the form; the bulk bar and column toggles need JS.
+
+## Common mistakes
+
+- Wrong: `<td>Online</td> without data-label`
+  Right: `<td data-label="Trạng thái">Online</td>`
+  Why: On phones each cell shows its label from data-label.
+
+# Alert
+
+Class root: `at-alert` · group: feedback
+
+## Purpose
+
+In-page message: subtle background, status text color, 3px left border.
+
+## Use when
+
+- Results of an action, warnings within a page
+
+## Do not use when
+
+- Transient notices (use toast)
+
+## HTML
+
+```html
+<div class="at-alert at-alert--success" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check_circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Đã lưu playlist</p><p class="at-alert__text">Playlist sẽ phát từ 08:00 ngày mai.</p></div></div>
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--gap-2"><div class="at-alert at-alert--info" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-info"/></svg><div class="at-alert__body"><p class="at-alert__title">Bảo trì hệ thống</p><p class="at-alert__text">Từ 22:00 đến 23:00.</p></div><form class="at-alert__dismiss" method="post" action="#"><button class="at-icon-btn at-icon-btn--sm" type="submit" aria-label="Đóng thông báo"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></form></div><div class="at-alert at-alert--warning" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-warning"/></svg><div class="at-alert__body"><p class="at-alert__title">Sắp hết dung lượng</p><p class="at-alert__text">Đã dùng 92% dung lượng lưu trữ.</p></div></div><div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-error"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được video</p><p class="at-alert__text">Định dạng file không được hỗ trợ.</p></div></div><div class="at-alert at-alert--info at-alert--banner" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-info"/></svg><div class="at-alert__body"><p class="at-alert__title">Banner</p><p class="at-alert__text">Banner rộng hết vùng.</p></div></div></div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-alert--success`, `at-alert--warning`, `at-alert--danger`, `at-alert--info`, `at-alert--banner`
+- Elements: `at-alert__body`, `at-alert__title`, `at-alert__text`, `at-alert__dismiss`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- role="status" for info and success, role="alert" for warning and danger.
+- MUST: `.at-alert` has `role` — alert needs role=status (info/success) or role=alert (warning/danger) (AT-ARIA-01)
+
+## Without JavaScript
+
+The close control is a form/link handled by the server.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Progress
+
+Class root: `at-progress` · group: feedback
+
+## Purpose
+
+A 6px bar showing percentage complete.
+
+## Use when
+
+- Uploads, sync, storage used
+
+## Do not use when
+
+- Unknown waits (use spinner)
+
+## HTML
+
+```html
+<div class="at-progress" role="progressbar" aria-label="Đang tải video" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 40%"><span class="at-progress__bar"></span></div>
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--gap-3"><div class="at-progress" role="progressbar" aria-label="Xong" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 100%"><span class="at-progress__bar"></span></div><div class="at-progress" role="progressbar" aria-label="Mới bắt đầu" aria-valuenow="5" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 5%"><span class="at-progress__bar"></span></div></div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-progress__bar`, `at-progress__label`
+- May sit outside `at-progress`: `at-progress__label`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- role="progressbar" with aria-valuenow/min/max; set the width with style="--at-progress: 40%".
+- MUST: `.at-progress` has `role`, `aria-valuenow`, `aria-valuemin`, `aria-valuemax`, `aria-label` or `aria-labelledby` — progress needs role=progressbar, values and a name (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Spinner
+
+Class root: `at-spinner` · group: feedback
+
+## Purpose
+
+A rotating ring while loading; slow fade under reduced motion.
+
+## Use when
+
+- Short waits of unknown length
+
+## Do not use when
+
+- Whole-page loading (use skeleton)
+
+## HTML
+
+```html
+<span class="at-spinner" role="status"><span class="at-sr-only">Đang tải</span></span>
+```
+
+### States
+
+```html
+<p class="at-stack at-stack--row at-stack--gap-3"><span class="at-spinner at-spinner--sm" role="status"><span class="at-sr-only">Đang tải</span></span><span class="at-spinner" role="status"><span class="at-sr-only">Đang tải</span></span><span class="at-spinner at-spinner--lg" role="status"><span class="at-sr-only">Đang tải</span></span></p>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-spinner--sm`, `at-spinner--lg`
+- Elements: none
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- MUST: `.at-spinner` has `role` — spinner needs role=status and hidden text (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Skeleton
+
+Class root: `at-skeleton` · group: feedback
+
+## Purpose
+
+Grey placeholders while content loads.
+
+## Use when
+
+- First load of cards, tables, lists
+
+## Do not use when
+
+- Waiting after an action (use a busy button)
+
+## HTML
+
+```html
+<div class="at-skeleton-group" role="region" aria-busy="true" aria-label="Đang tải danh sách"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--block" aria-hidden="true"></span></div>
+```
+
+### States
+
+```html
+<div class="at-skeleton-group" role="region" aria-busy="true" aria-label="Đang tải hồ sơ"><span class="at-skeleton at-skeleton--circle" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-skeleton--text`, `at-skeleton--circle`, `at-skeleton--block`
+- Elements: none
+- Also: `at-skeleton-group`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Mark the container role="region" aria-busy="true" with a name; skeleton blocks are aria-hidden.
+- MUST: `.at-skeleton-group` has `role`, `aria-busy`, `aria-label` or `aria-labelledby` — the loading region needs aria-busy and a name (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Empty state
+
+Class root: `at-empty` · group: feedback
+
+## Purpose
+
+Shown when there is no data yet, with the next action.
+
+## Use when
+
+- Empty lists, tables, search results
+
+## Do not use when
+
+- Load errors (use alert)
+
+## HTML
+
+```html
+<div class="at-empty"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-queue_music"/></svg><p class="at-empty__title">Chưa có playlist</p><p class="at-empty__text">Tạo playlist đầu tiên để bắt đầu lên lịch phát.</p><div class="at-empty__actions"><a class="at-btn at-btn--primary" href="#">Tạo playlist</a></div></div>
+```
+
+### States
+
+```html
+<div class="at-empty"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-queue_music"/></svg><p class="at-empty__title">Không tìm thấy màn hình</p><p class="at-empty__text">Thử bỏ bớt bộ lọc.</p><div class="at-empty__actions"><a class="at-btn at-btn--primary" href="#">Tạo playlist</a></div></div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-empty__title`, `at-empty__text`, `at-empty__actions`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Error page
+
+Class root: `at-error-page` · group: feedback
+
+## Purpose
+
+403, 404 and 500 pages with a clear way out.
+
+## Use when
+
+- Forbidden, not found, server error
+
+## Do not use when
+
+- Errors inside a block (use alert)
+
+## HTML
+
+```html
+<section class="at-error-page" aria-labelledby="err-404"><p class="at-error-page__code">404</p><h1 class="at-error-page__title" id="err-404">Không tìm thấy trang</h1><p class="at-error-page__text">Đường dẫn có thể đã thay đổi.</p><div class="at-error-page__actions"><a class="at-btn at-btn--primary" href="#">Về trang tổng quan</a></div></section>
+```
+
+### States
+
+```html
+<section class="at-error-page" aria-labelledby="err-403"><p class="at-error-page__code">403</p><h1 class="at-error-page__title" id="err-403">Bạn không có quyền xem trang này</h1><p class="at-error-page__text">Liên hệ quản trị viên công ty.</p><div class="at-error-page__actions"><a class="at-btn at-btn--primary" href="#">Về trang tổng quan</a></div></section><section class="at-error-page" aria-labelledby="err-500"><p class="at-error-page__code">500</p><h1 class="at-error-page__title" id="err-500">Hệ thống đang gặp sự cố</h1><p class="at-error-page__text">Vui lòng thử lại sau ít phút.</p><div class="at-error-page__actions"><a class="at-btn at-btn--primary" href="#">Về trang tổng quan</a></div></section>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-error-page__code`, `at-error-page__title`, `at-error-page__text`, `at-error-page__actions`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- The title is the page's h1.
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Dropdown menu
+
+Class root: `at-menu` · group: navigation · JS behavior: `data-at-menu`
+
+## Purpose
+
+A list of actions opened from a button; built on <details> so it works without JS.
+
+## Use when
+
+- Several secondary actions for one item
+
+## Do not use when
+
+- Choosing a form value (use select / combobox)
+
+## HTML
+
+```html
+<details class="at-menu" data-at-menu>
+  <summary class="at-menu__trigger at-btn at-btn--secondary" aria-haspopup="menu">Thao tác<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-keyboard_arrow_down"/></svg></summary>
+  <div class="at-menu__content" role="menu" aria-label="Thao tác">
+    <p class="at-menu__label">Màn hình</p>
+    <a class="at-menu__item" role="menuitem" href="#"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-edit"/></svg>Sửa</a>
+    <a class="at-menu__item" role="menuitem" href="#"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg>Tải nhật ký</a>
+    <hr class="at-menu__separator">
+    <button class="at-menu__item at-menu__item--danger" role="menuitem" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-delete"/></svg>Xoá màn hình</button>
+  </div>
+</details>
+```
+
+### States
+
+```html
+<details class="at-menu" data-at-menu open>
+  <summary class="at-menu__trigger at-btn at-btn--secondary" aria-haspopup="menu">Mở sẵn<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-keyboard_arrow_down"/></svg></summary>
+  <div class="at-menu__content" role="menu" aria-label="Mở sẵn">
+    <p class="at-menu__label">Màn hình</p>
+    <a class="at-menu__item" role="menuitem" href="#"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-edit"/></svg>Sửa</a>
+    <a class="at-menu__item" role="menuitem" href="#"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg>Tải nhật ký</a>
+    <hr class="at-menu__separator">
+    <button class="at-menu__item at-menu__item--danger" role="menuitem" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-delete"/></svg>Xoá màn hình</button>
+  </div>
+</details>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-menu--end`
+- Elements: `at-menu__trigger`, `at-menu__content`, `at-menu__item`, `at-menu__label`, `at-menu__separator`
+- Also: `at-menu__item--danger`
+
+## States
+
+- `open`: Menu is open (details)
+- `aria-expanded` = `true` / `false`: Set on the trigger by JS
+
+## Accessibility
+
+- Arrow Up/Down, Home/End and type-ahead move between items; Esc closes and returns focus to the trigger.
+- MUST: `.at-menu__trigger` has `aria-haspopup` — trigger needs aria-haspopup=menu (AT-ARIA-01)
+- MUST: `.at-menu__content` has `role`, `aria-label` or `aria-labelledby` — menu needs role=menu and a name (AT-ARIA-01)
+- MUST: `.at-menu__item` has `role` — menu items need role=menuitem (AT-ARIA-01)
+
+## Without JavaScript
+
+<details>/<summary> opens and closes the menu; items are normal links and buttons.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Popover
+
+Class root: `at-popover` · group: feedback · JS behavior: `data-at-popover`
+
+## Purpose
+
+A floating box with free content (filters, quick details).
+
+## Use when
+
+- Small filters, quick details
+
+## Do not use when
+
+- Long content or main forms (use dialog / drawer)
+
+## HTML
+
+```html
+<details class="at-popover" data-at-popover>
+  <summary class="at-popover__trigger at-btn at-btn--secondary" aria-haspopup="dialog"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter_list"/></svg>Bộ lọc</summary>
+  <div class="at-popover__content" role="dialog" aria-label="Bộ lọc">
+    <p class="at-popover__title">Lọc màn hình</p>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label" data-at-longtext>Chỉ màn hình online</span></label>
+  </div>
+</details>
+```
+
+### States
+
+```html
+<details class="at-popover" data-at-popover open>
+  <summary class="at-popover__trigger at-btn at-btn--secondary" aria-haspopup="dialog"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter_list"/></svg>Bộ lọc</summary>
+  <div class="at-popover__content" role="dialog" aria-label="Bộ lọc">
+    <p class="at-popover__title">Lọc màn hình</p>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label" data-at-longtext>Chỉ màn hình online</span></label>
+  </div>
+</details>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-popover--end`
+- Elements: `at-popover__trigger`, `at-popover__content`, `at-popover__title`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Esc closes and returns focus to the trigger.
+- MUST: `.at-popover__content` has `role`, `aria-label` or `aria-labelledby` — popover content needs role=dialog and a name (AT-ARIA-01)
+
+## Without JavaScript
+
+<details>/<summary> opens and closes it.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Tooltip
+
+Class root: `at-tooltip` · group: data · JS behavior: `data-at-tooltip`
+
+## Purpose
+
+A short hint on hover or focus; CSS-only, JS adds delay and Esc.
+
+## Use when
+
+- Explain an icon button
+
+## Do not use when
+
+- Information needed to complete a task (put it in the page)
+
+## HTML
+
+```html
+<span class="at-tooltip" data-at-tooltip><button class="at-icon-btn" type="button" aria-label="Xuất" aria-describedby="tt-1"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg></button><span class="at-tooltip__content" role="tooltip" id="tt-1">Xuất danh sách ra Excel</span></span>
+```
+
+### States
+
+```html
+<span class="at-tooltip" data-at-tooltip><button class="at-icon-btn" type="button" aria-label="Xoá" aria-describedby="tt-2"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg></button><span class="at-tooltip__content" role="tooltip" id="tt-2">Không có quyền xoá</span></span>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-tooltip__content`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- The trigger references the tooltip with aria-describedby.
+- MUST: `.at-tooltip__content` has `role`, `id` — tooltip needs role=tooltip and an id referenced by aria-describedby (AT-ARIA-01)
+
+## Without JavaScript
+
+Shows on :hover and :focus-within with CSS.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Dialog
+
+Class root: `at-dialog` · group: feedback · JS behavior: `data-at-dialog`
+
+## Purpose
+
+Modal built on native <dialog>: traps focus, closes on Esc, returns focus.
+
+## Use when
+
+- Short tasks completed without leaving the page
+
+## Do not use when
+
+- Long scrolling content (use a page or drawer)
+
+## HTML
+
+```html
+<button class="at-btn at-btn--primary" type="button" data-at-dialog-open="dlg-1" aria-haspopup="dialog">Mở</button>
+<dialog class="at-dialog" id="dlg-1" aria-labelledby="dlg-1-t">
+  <header class="at-dialog__header"><h2 class="at-dialog__title" id="dlg-1-t">Lên lịch phát</h2><button class="at-icon-btn" type="button" aria-label="Đóng" data-at-dialog-close><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></header>
+  <div class="at-dialog__body"><p>Playlist sẽ phát trên 12 màn hình đã chọn.</p></div>
+  <footer class="at-dialog__footer"><button class="at-btn at-btn--secondary" type="button" data-at-dialog-close>Huỷ</button><button class="at-btn at-btn--primary" type="button">Lưu</button></footer>
+</dialog>
+```
+
+### States
+
+```html
+<dialog class="at-dialog" open aria-labelledby="dlg-inline-t">
+  <header class="at-dialog__header"><h2 class="at-dialog__title" id="dlg-inline-t">Không có JS</h2></header>
+  <div class="at-dialog__body"><p>Trang riêng của hộp thoại hiện nó trong luồng trang.</p></div>
+  <footer class="at-dialog__footer"><a class="at-btn at-btn--secondary" href="#">Quay lại</a></footer>
+</dialog>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-dialog--sm`, `at-dialog--md`, `at-dialog--lg`
+- Elements: `at-dialog__header`, `at-dialog__title`, `at-dialog__body`, `at-dialog__footer`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Name it with aria-labelledby; closing returns focus to the trigger (or to <main> if the trigger is gone).
+- MUST: `.at-dialog` has `aria-labelledby` or `aria-label` — dialog needs a name (AT-ARIA-01)
+- MUST: `[data-at-dialog-open]` has `aria-haspopup` — dialog trigger needs aria-haspopup=dialog (AT-ARIA-01)
+
+## Without JavaScript
+
+The trigger links to a route that renders <dialog open> in the page flow.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Confirm
+
+Class root: `at-confirm` · group: feedback · JS behavior: `data-at-dialog`
+
+## Purpose
+
+Asks before a hard-to-undo action; focus starts on Cancel.
+
+## Use when
+
+- Delete, remove, irreversible actions
+
+## Do not use when
+
+- Plain notices (use alert / toast)
+
+## HTML
+
+```html
+<button class="at-btn at-btn--danger" type="button" data-at-dialog-open="cf-1" aria-haspopup="dialog">Xoá playlist</button>
+<dialog class="at-dialog at-dialog--sm at-confirm" id="cf-1" role="alertdialog" aria-labelledby="cf-1-t" aria-describedby="cf-1-d">
+  <div class="at-confirm__icon"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-warning"/></svg></div>
+  <h2 class="at-confirm__title" id="cf-1-t" data-at-longtext>Xoá playlist “Khuyến mãi Tết”?</h2>
+  <p class="at-confirm__text" id="cf-1-d">Playlist sẽ bị gỡ khỏi 12 màn hình. Không thể hoàn tác.</p>
+  <div class="at-confirm__actions"><button class="at-btn at-btn--secondary" type="button" data-at-dialog-close autofocus>Huỷ</button><button class="at-btn at-btn--danger" type="button">Xoá</button></div>
+</dialog>
+```
+
+### States
+
+```html
+<button class="at-btn at-btn--danger" type="button" data-at-dialog-open="cf-2" aria-haspopup="dialog">Xoá playlist</button>
+<dialog class="at-dialog at-dialog--sm at-confirm" id="cf-2" open role="alertdialog" aria-labelledby="cf-2-t" aria-describedby="cf-2-d">
+  <div class="at-confirm__icon"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-warning"/></svg></div>
+  <h2 class="at-confirm__title" id="cf-2-t" data-at-longtext>Xoá playlist “Khuyến mãi Tết”?</h2>
+  <p class="at-confirm__text" id="cf-2-d">Playlist sẽ bị gỡ khỏi 12 màn hình. Không thể hoàn tác.</p>
+  <div class="at-confirm__actions"><button class="at-btn at-btn--secondary" type="button" data-at-dialog-close autofocus>Huỷ</button><button class="at-btn at-btn--danger" type="button">Xoá</button></div>
+</dialog>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-confirm__icon`, `at-confirm__title`, `at-confirm__text`, `at-confirm__actions`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- role="alertdialog"; put autofocus on the Cancel button.
+- MUST: `.at-confirm` has `role`, `aria-labelledby`, `aria-describedby` — confirm needs role=alertdialog, a title and a description (AT-ARIA-01)
+
+## Without JavaScript
+
+Rendered as its own page with the two actions as a form.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Drawer
+
+Class root: `at-drawer` · group: feedback · JS behavior: `data-at-dialog`
+
+## Purpose
+
+Panel sliding from the right, 400px wide (full screen on phones).
+
+## Use when
+
+- Quick edit or details while keeping the list in view
+
+## Do not use when
+
+- One-question tasks (use confirm)
+
+## HTML
+
+```html
+<button class="at-btn at-btn--primary" type="button" data-at-dialog-open="dlg-1" aria-haspopup="dialog">Mở</button>
+<dialog class="at-drawer" id="dlg-1" aria-labelledby="dlg-1-t">
+  <header class="at-drawer__header"><h2 class="at-drawer__title" id="dlg-1-t">Màn hình LED 01</h2><button class="at-icon-btn" type="button" aria-label="Đóng" data-at-dialog-close><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></header>
+  <div class="at-drawer__body"><p>Chi tiết màn hình LED 01.</p></div>
+  <footer class="at-drawer__footer"><button class="at-btn at-btn--secondary" type="button" data-at-dialog-close>Huỷ</button><button class="at-btn at-btn--primary" type="button">Lưu</button></footer>
+</dialog>
+```
+
+### States
+
+```html
+<dialog class="at-drawer" open aria-labelledby="dlg-inline-t">
+  <header class="at-drawer__header"><h2 class="at-drawer__title" id="dlg-inline-t">Không có JS</h2></header>
+  <div class="at-drawer__body"><p>Trang riêng của hộp thoại hiện nó trong luồng trang.</p></div>
+  <footer class="at-drawer__footer"><a class="at-btn at-btn--secondary" href="#">Quay lại</a></footer>
+</dialog>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-drawer--start`
+- Elements: `at-drawer__header`, `at-drawer__title`, `at-drawer__body`, `at-drawer__footer`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Same as dialog.
+- MUST: `.at-drawer` has `aria-labelledby` or `aria-label` — dialog needs a name (AT-ARIA-01)
+- MUST: `[data-at-dialog-open]` has `aria-haspopup` — dialog trigger needs aria-haspopup=dialog (AT-ARIA-01)
+
+## Without JavaScript
+
+Same as dialog: a route renders <dialog open> in the flow.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Toast
+
+Class root: `at-toast` · group: feedback · JS behavior: `data-at-toast`
+
+## Purpose
+
+A brief notice in a corner, auto-hides after 5s (paused on hover or focus).
+
+## Use when
+
+- Confirm an action just completed
+
+## Do not use when
+
+- Errors that need action (use an in-page alert)
+
+## HTML
+
+```html
+<section class="at-toaster" role="region" aria-label="Thông báo" data-at-toaster><div class="at-toast at-toast--success" role="status"><span class="at-toast__dot" aria-hidden="true"></span><p class="at-toast__text">Đã lưu playlist</p><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Đóng" data-at-toast-close><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></div></section>
+```
+
+### States
+
+```html
+<section class="at-toaster" role="region" aria-label="Thông báo" data-at-toaster><div class="at-toast at-toast--info" role="status"><span class="at-toast__dot" aria-hidden="true"></span><p class="at-toast__text">Đang đồng bộ</p><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Đóng" data-at-toast-close><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></div><div class="at-toast at-toast--danger" role="alert"><span class="at-toast__dot" aria-hidden="true"></span><p class="at-toast__text">Không tải được video</p><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Đóng" data-at-toast-close><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></div></section>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: `at-toast--success`, `at-toast--warning`, `at-toast--danger`, `at-toast--info`
+- Elements: `at-toast__dot`, `at-toast__text`, `at-toast__action`
+- Also: `at-toaster`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Call AdtrueUI.toast({ message, status, action? }); errors use role="alert".
+- MUST: `.at-toaster` has `role`, `aria-label` — toaster needs role=region and a name (AT-ARIA-01)
+- MUST: `.at-toast` has `role` — toast needs role=status (role=alert for errors) (AT-ARIA-01)
+
+## Without JavaScript
+
+Render the message server-side as an at-alert (flash message).
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Tabs
+
+Class root: `at-tabs` · group: navigation · JS behavior: `data-at-tabs`
+
+## Purpose
+
+Switch between sections of one page; without JS each tab is a link.
+
+## Use when
+
+- Sibling sections of one item (Info, Schedule, Log)
+
+## Do not use when
+
+- Sequential steps (use stepper)
+
+## HTML
+
+```html
+<div class="at-tabs" data-at-tabs><nav class="at-tabs__list" aria-label="Chi tiết màn hình"><a class="at-tabs__tab" href="?tab=0" data-at-tab="tb1-0" aria-current="page">Thông tin</a><a class="at-tabs__tab" href="?tab=1" data-at-tab="tb1-1">Lịch phát</a><a class="at-tabs__tab" href="?tab=2" data-at-tab="tb1-2">Nhật ký</a></nav><section class="at-tabs__panel" id="tb1-0" aria-label="Thông tin"><p>Nội dung tab Thông tin.</p></section><section class="at-tabs__panel" id="tb1-1" aria-label="Lịch phát" hidden><p>Nội dung tab Lịch phát.</p></section><section class="at-tabs__panel" id="tb1-2" aria-label="Nhật ký" hidden><p>Nội dung tab Nhật ký.</p></section></div>
+```
+
+### States
+
+```html
+<div class="at-tabs" data-at-tabs><nav class="at-tabs__list" aria-label="Chi tiết màn hình"><a class="at-tabs__tab" href="?tab=0" data-at-tab="tb2-0" aria-current="page">Một</a><a class="at-tabs__tab" href="?tab=1" data-at-tab="tb2-1">Hai</a></nav><section class="at-tabs__panel" id="tb2-0" aria-label="Một"><p>Nội dung tab Một.</p></section><section class="at-tabs__panel" id="tb2-1" aria-label="Hai" hidden><p>Nội dung tab Hai.</p></section></div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-tabs__list`, `at-tabs__tab`, `at-tabs__panel`
+
+## States
+
+- `aria-current` = `page`: Active tab without JS
+- `aria-selected` = `true` / `false`: Active tab with JS
+
+## Accessibility
+
+- With JS: role=tablist/tab/tabpanel, aria-selected, roving tabindex, Arrow Left/Right, Home/End.
+- MUST: `.at-tabs__list` has `aria-label` or `aria-labelledby` — tab list needs a name (AT-ARIA-01)
+
+## Without JavaScript
+
+Tabs are links (?tab=…); the server renders the active panel and marks the tab aria-current="page".
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Segmented control
+
+Class root: `at-segmented` · group: navigation
+
+## Purpose
+
+2–5 mutually exclusive options built on native radios.
+
+## Use when
+
+- Switch views (Day / Week / Month)
+
+## Do not use when
+
+- Navigating between pages (use tabs)
+
+## HTML
+
+```html
+<div class="at-segmented" role="radiogroup" aria-label="Khoảng thời gian"><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s1" checked><span class="at-segmented__label">Ngày</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s1"><span class="at-segmented__label">Tuần</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s1"><span class="at-segmented__label">Tháng</span></label></div>
+```
+
+### States
+
+```html
+<div class="at-segmented" role="radiogroup" aria-label="Khoảng thời gian"><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2"><span class="at-segmented__label">Bật</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2" checked><span class="at-segmented__label">Tắt</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2" disabled><span class="at-segmented__label">Khoá</span></label></div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-segmented__item`, `at-segmented__input`, `at-segmented__label`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Native radios: arrow keys move the selection.
+- MUST: `.at-segmented` has `role`, `aria-label` or `aria-labelledby` — segmented needs role=radiogroup and a name (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Pagination
+
+Class root: `at-pagination` · group: navigation
+
+## Purpose
+
+Page through a list; on phones only “Page 3 / 12” and two buttons.
+
+## Use when
+
+- Long server-paged lists
+
+## Do not use when
+
+- A few items (show them all)
+
+## HTML
+
+```html
+<nav class="at-pagination" aria-label="Phân trang">
+  <a class="at-pagination__prev" href="?page=2" aria-label="Trang trước"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron_left"/></svg></a>
+  <ol class="at-pagination__list">
+    <li><a class="at-pagination__page" href="?page=1">1</a></li>
+    <li><span class="at-pagination__ellipsis" aria-hidden="true">…</span></li>
+    <li><a class="at-pagination__page" href="?page=3" aria-current="page">3</a></li>
+    <li><a class="at-pagination__page" href="?page=4">4</a></li>
+    <li><span class="at-pagination__ellipsis" aria-hidden="true">…</span></li>
+    <li><a class="at-pagination__page" href="?page=12">12</a></li>
+  </ol>
+  <span class="at-pagination__summary" data-at-longtext>Trang 3 / 12</span>
+  <a class="at-pagination__next" href="?page=4" aria-label="Trang sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron_right"/></svg></a>
+</nav>
+```
+
+### States
+
+```html
+<nav class="at-pagination" aria-label="Phân trang">
+  <a class="at-pagination__prev" href="?page=1" aria-label="Trang trước"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron_left"/></svg></a>
+  <ol class="at-pagination__list">
+    <li><a class="at-pagination__page" href="?page=1">1</a></li>
+    <li><span class="at-pagination__ellipsis" aria-hidden="true">…</span></li>
+    <li><a class="at-pagination__page" href="?page=2" aria-current="page">2</a></li>
+    <li><a class="at-pagination__page" href="?page=3">3</a></li>
+    <li><span class="at-pagination__ellipsis" aria-hidden="true">…</span></li>
+    <li><a class="at-pagination__page" href="?page=12">12</a></li>
+  </ol>
+  <span class="at-pagination__summary" data-at-longtext>Trang 2 / 12</span>
+  <a class="at-pagination__next" href="?page=3" aria-label="Trang sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron_right"/></svg></a>
+</nav>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-pagination__prev`, `at-pagination__next`, `at-pagination__list`, `at-pagination__page`, `at-pagination__ellipsis`, `at-pagination__summary`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Mark the current page with aria-current="page".
+- MUST: `.at-pagination` has `aria-label` or `aria-labelledby` — pagination nav needs aria-label (AT-ARIA-01)
+- MUST: `.at-pagination__prev, .at-pagination__next` has `aria-label` — prev/next need aria-label (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Stepper
+
+Class root: `at-stepper` · group: navigation
+
+## Purpose
+
+Steps of a process; horizontal on desktop, vertical on phones.
+
+## Use when
+
+- Multi-step flows (create a campaign)
+
+## Do not use when
+
+- Peer sections (use tabs)
+
+## HTML
+
+```html
+<ol class="at-stepper" aria-label="Tạo chiến dịch"><li class="at-stepper__step" data-state="complete"><span class="at-stepper__marker" aria-hidden="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></span><span class="at-stepper__label">Tải video</span></li><li class="at-stepper__step" data-state="current" aria-current="step"><span class="at-stepper__marker" aria-hidden="true">2</span><span class="at-stepper__label">Tạo playlist</span></li><li class="at-stepper__step" data-state="upcoming"><span class="at-stepper__marker" aria-hidden="true">3</span><span class="at-stepper__label">Chọn màn hình</span></li><li class="at-stepper__step" data-state="upcoming"><span class="at-stepper__marker" aria-hidden="true">4</span><span class="at-stepper__label">Lên lịch</span></li></ol>
+```
+
+### States
+
+```html
+<ol class="at-stepper" aria-label="Tạo chiến dịch"><li class="at-stepper__step" data-state="complete"><span class="at-stepper__marker" aria-hidden="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></span><span class="at-stepper__label">Tải video</span></li><li class="at-stepper__step" data-state="complete"><span class="at-stepper__marker" aria-hidden="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></span><span class="at-stepper__label">Tạo playlist</span></li><li class="at-stepper__step" data-state="complete"><span class="at-stepper__marker" aria-hidden="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></span><span class="at-stepper__label">Chọn màn hình</span></li><li class="at-stepper__step" data-state="current" aria-current="step"><span class="at-stepper__marker" aria-hidden="true">4</span><span class="at-stepper__label">Lên lịch</span></li></ol>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-stepper__step`, `at-stepper__marker`, `at-stepper__label`
+
+## States
+
+- `data-state` = `complete` / `current` / `upcoming`: Step status
+- `aria-current` = `step`: Current step
+
+## Accessibility
+
+- MUST: `.at-stepper` has `aria-label` or `aria-labelledby` — stepper needs a name (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Tree
+
+Class root: `at-tree` · group: data · JS behavior: `data-at-tree`
+
+## Purpose
+
+Expandable hierarchy built on <details>.
+
+## Use when
+
+- Screen groups by region, media folders
+
+## Do not use when
+
+- Flat lists (use list)
+
+## HTML
+
+```html
+<ul class="at-tree" aria-label="Nhóm màn hình" data-at-tree>
+  <li class="at-tree__item"><details class="at-tree__group" open><summary class="at-tree__label">Hà Nội</summary>
+    <ul class="at-tree__children">
+      <li class="at-tree__item"><a class="at-tree__leaf" href="#" data-at-longtext>Vincom Bà Triệu · LED 01</a></li>
+      <li class="at-tree__item"><a class="at-tree__leaf" href="#">Royal City · LCD 04</a></li>
+    </ul></details></li>
+  <li class="at-tree__item"><details class="at-tree__group"><summary class="at-tree__label">TP.HCM</summary>
+    <ul class="at-tree__children">
+      <li class="at-tree__item"><a class="at-tree__leaf" href="#">Aeon Tân Phú · Kiosk 03</a></li>
+    </ul></details></li>
+</ul>
+```
+
+### States
+
+```html
+<ul class="at-tree" aria-label="Nhóm màn hình" data-at-tree>
+  <li class="at-tree__item"><details class="at-tree__group" open><summary class="at-tree__label">Hà Nội</summary>
+    <ul class="at-tree__children">
+      <li class="at-tree__item"><a class="at-tree__leaf" href="#" data-at-longtext>Vincom Bà Triệu · LED 01</a></li>
+      <li class="at-tree__item"><a class="at-tree__leaf" href="#">Royal City · LCD 04</a></li>
+    </ul></details></li>
+  <li class="at-tree__item"><details class="at-tree__group"><summary class="at-tree__label">TP.HCM</summary>
+    <ul class="at-tree__children">
+      <li class="at-tree__item"><a class="at-tree__leaf" href="#">Aeon Tân Phú · Kiosk 03</a></li>
+    </ul></details></li>
+</ul>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-tree__item`, `at-tree__group`, `at-tree__label`, `at-tree__children`, `at-tree__leaf`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- With JS: role=tree/treeitem/group, aria-expanded, aria-level; Arrow keys move, Right/Left expand/collapse.
+- MUST: `.at-tree` has `aria-label` or `aria-labelledby` — tree needs a name (AT-ARIA-01)
+
+## Without JavaScript
+
+<details>/<summary> expand and collapse; leaves are links.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Command palette
+
+Class root: `at-command` · group: navigation · JS behavior: `data-at-command`
+
+## Purpose
+
+Quick search for pages and actions, Ctrl/⌘+K. Needs JS; without it the trigger links to the search page.
+
+## Use when
+
+- Power users jumping around
+
+## Do not use when
+
+- Searching within one list (use search)
+
+## HTML
+
+```html
+<a class="at-command__trigger at-btn at-btn--secondary" href="search" data-at-command-open="cmd-1"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span data-at-longtext>Tìm nhanh</span><kbd class="at-command__kbd">Ctrl K</kbd></a>
+<dialog class="at-command" id="cmd-1" aria-label="Tìm nhanh" data-at-command data-at-js-only>
+  <div class="at-command__search"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-command__input" type="text" role="combobox" aria-expanded="true" aria-controls="cmd-1-list" aria-autocomplete="list" aria-label="Tìm trang, màn hình, thao tác" placeholder="Tìm trang, màn hình, thao tác…"></div>
+  <ul class="at-command__list" id="cmd-1-list" role="listbox" aria-label="Kết quả"></ul>
+  <p class="at-command__empty" hidden>Không có kết quả.</p>
+  <script type="application/json" data-at-command-items>[{"group":"Trang","label":"Tổng quan","href":"#tong-quan"},{"group":"Trang","label":"Thư viện media","href":"#media"},{"group":"Màn hình","label":"Vincom Bà Triệu · LED 01","href":"#led-01"},{"group":"Thao tác","label":"Tạo playlist","href":"#playlist-moi"}]</script>
+</dialog>
+```
+
+### States
+
+```html
+<a class="at-command__trigger at-btn at-btn--secondary" href="search" data-at-command-open="cmd-2"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span data-at-longtext>Tìm nhanh</span><kbd class="at-command__kbd">Ctrl K</kbd></a>
+<dialog class="at-command" id="cmd-2" aria-label="Tìm nhanh" data-at-command data-at-js-only>
+  <div class="at-command__search"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-command__input" type="text" role="combobox" aria-expanded="true" aria-controls="cmd-2-list" aria-autocomplete="list" aria-label="Tìm trang, màn hình, thao tác" placeholder="Tìm trang, màn hình, thao tác…"></div>
+  <ul class="at-command__list" id="cmd-2-list" role="listbox" aria-label="Kết quả"></ul>
+  <p class="at-command__empty" hidden>Không có kết quả.</p>
+  <script type="application/json" data-at-command-items>[{"group":"Trang","label":"Tổng quan","href":"#tong-quan"},{"group":"Trang","label":"Thư viện media","href":"#media"},{"group":"Màn hình","label":"Vincom Bà Triệu · LED 01","href":"#led-01"},{"group":"Thao tác","label":"Tạo playlist","href":"#playlist-moi"}]</script>
+</dialog>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-command__trigger`, `at-command__kbd`, `at-command__search`, `at-command__input`, `at-command__list`, `at-command__group`, `at-command__option`, `at-command__empty`
+- May sit outside `at-command`: `at-command__trigger`, `at-command__kbd`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Arrow keys move aria-activedescendant; Enter opens; Esc closes and returns focus.
+- MUST: `.at-command__input` has `role`, `aria-controls`, `aria-label` or `aria-labelledby` — palette input needs role=combobox, aria-controls and a name (AT-ARIA-01)
+- MUST: `.at-command__list` has `role` — results need role=listbox (AT-ARIA-01)
+
+## Without JavaScript
+
+The trigger is a link to the search page; the palette (data-at-js-only) is never shown.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Combobox
+
+Class root: `at-combobox` · group: input · JS behavior: `data-at-combobox`
+
+## Purpose
+
+Type to filter suggestions; diacritic-insensitive.
+
+## Use when
+
+- Pick one of many options (15+)
+
+## Do not use when
+
+- Few options (use select / radio)
+
+## HTML
+
+```html
+<div class="at-field">
+<label class="at-field__label" for="cb-1">Màn hình</label>
+<div class="at-combobox" data-at-combobox>
+  <input class="at-input at-combobox__input" id="cb-1" list="cb-1-list" autocomplete="off" placeholder="Gõ để tìm…">
+  <datalist id="cb-1-list"><option value="Vincôm Bà Triệu · LED 01"></option><option value="Aeon Tân Phú · Kiosk 03"></option><option value="Big C Đà Nẵng · LCD 12"></option><option value="Royal City · LCD 04"></option></datalist>
+</div>
+</div>
+```
+
+### States
+
+```html
+<div class="at-field">
+<label class="at-field__label" for="cb-2">Màn hình</label>
+<div class="at-combobox" data-at-combobox>
+  <input class="at-input at-combobox__input" id="cb-2" list="cb-2-list" autocomplete="off" placeholder="Gõ để tìm…" value="Aeon Tân Phú · Kiosk 03">
+  <datalist id="cb-2-list"><option value="Vincôm Bà Triệu · LED 01"></option><option value="Aeon Tân Phú · Kiosk 03"></option><option value="Big C Đà Nẵng · LCD 12"></option><option value="Royal City · LCD 04"></option></datalist>
+</div>
+</div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-combobox__input`, `at-combobox__listbox`, `at-combobox__option`, `at-combobox__match`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- With JS: role=combobox, aria-expanded, aria-controls, aria-activedescendant; options role=option.
+- MUST: `.at-combobox__input` has `id` or `aria-label` or `aria-labelledby` — combobox input needs a label (AT-ARIA-01)
+
+## Without JavaScript
+
+<input list> with a <datalist> gives native suggestions.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Multi-select
+
+Class root: `at-multiselect` · group: input · JS behavior: `data-at-multiselect`
+
+## Purpose
+
+Pick several values shown as tags; Backspace removes the last one.
+
+## Use when
+
+- Pick several regions or screen groups
+
+## Do not use when
+
+- 2–5 options (use checkboxes)
+
+## HTML
+
+```html
+<div class="at-field">
+<label class="at-field__label" for="ms-1">Khu vực</label>
+<div class="at-multiselect" data-at-multiselect>
+  <select class="at-multiselect__native" id="ms-1" name="regions" multiple><option>Hà Nội</option><option>TP.HCM</option><option>Đà Nẵng</option><option>Cần Thơ</option><option>Hải Phòng</option></select>
+</div>
+</div>
+```
+
+### States
+
+```html
+<div class="at-field">
+<label class="at-field__label" for="ms-2">Khu vực</label>
+<div class="at-multiselect" data-at-multiselect>
+  <select class="at-multiselect__native" id="ms-2" name="regions" multiple><option selected>Hà Nội</option><option>TP.HCM</option><option selected>Đà Nẵng</option><option>Cần Thơ</option><option>Hải Phòng</option></select>
+</div>
+</div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-multiselect__native`, `at-multiselect__control`, `at-multiselect__input`, `at-multiselect__listbox`, `at-multiselect__option`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- With JS: input role=combobox; listbox aria-multiselectable=true; tags have remove buttons.
+- MUST: `.at-multiselect__native` has `id` or `aria-label` or `aria-labelledby` — multi-select needs a label (AT-ARIA-01)
+
+## Without JavaScript
+
+A native <select multiple> (Ctrl/⌘-click to pick several).
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Date picker
+
+Class root: `at-datepicker` · group: input · JS behavior: `data-at-datepicker`
+
+## Purpose
+
+dd/mm/yyyy date input with a calendar popup; weeks start on Monday.
+
+## Use when
+
+- A single date
+
+## Do not use when
+
+- A date range (use date-range-picker)
+
+## HTML
+
+```html
+<div class="at-field">
+<label class="at-field__label" for="dp-1">Ngày bắt đầu</label>
+<div class="at-datepicker" data-at-datepicker>
+  <input class="at-input at-datepicker__input" id="dp-1" type="date" name="start" value="2026-11-30">
+</div>
+</div>
+```
+
+### States
+
+```html
+<div class="at-field">
+<label class="at-field__label" for="dp-2">Ngày bắt đầu</label>
+<div class="at-datepicker" data-at-datepicker>
+  <input class="at-input at-datepicker__input" id="dp-2" type="date" name="start">
+</div>
+</div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-datepicker__input`, `at-datepicker__toggle`, `at-datepicker__popover`
+- Also: `at-calendar`, `at-calendar__header`, `at-calendar__title`, `at-calendar__nav`, `at-calendar__grid`, `at-calendar__weekday`, `at-calendar__day`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- With JS: calendar grid role=grid; Arrow keys move days, PageUp/PageDown months, Enter selects, Esc closes.
+- The form still submits ISO yyyy-mm-dd through a hidden input.
+- MUST: `.at-datepicker__input` has `id` or `aria-label` or `aria-labelledby` — date input needs a label (AT-ARIA-01)
+
+## Without JavaScript
+
+<input type="date"> with the browser's own picker; the value is ISO yyyy-mm-dd.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Time picker
+
+Class root: `at-timepicker` · group: input · JS behavior: `data-at-timepicker`
+
+## Purpose
+
+HH:mm input with a stepped list (15 minutes by default).
+
+## Use when
+
+- Playback or start times
+
+## Do not use when
+
+- Durations (use a number input)
+
+## HTML
+
+```html
+<div class="at-field">
+<label class="at-field__label" for="tp-1">Giờ phát</label>
+<div class="at-timepicker" data-at-timepicker data-step="15">
+  <input class="at-input at-timepicker__input" id="tp-1" type="time" name="time" value="08:00">
+</div>
+</div>
+```
+
+### States
+
+```html
+<div class="at-field">
+<label class="at-field__label" for="tp-2">Giờ phát</label>
+<div class="at-timepicker" data-at-timepicker data-step="15">
+  <input class="at-input at-timepicker__input" id="tp-2" type="time" name="time" value="08:00">
+</div>
+</div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-timepicker__input`, `at-timepicker__listbox`, `at-timepicker__option`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- With JS: role=combobox with a listbox of times; data-step sets minutes.
+- MUST: `.at-timepicker__input` has `id` or `aria-label` or `aria-labelledby` — time input needs a label (AT-ARIA-01)
+
+## Without JavaScript
+
+<input type="time">.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Date range picker
+
+Class root: `at-daterange` · group: input · JS behavior: `data-at-daterange`
+
+## Purpose
+
+Pick start and end dates with presets (Today, 7 days, 30 days, This month).
+
+## Use when
+
+- Filter reports by period
+
+## Do not use when
+
+- A single date (use date-picker)
+
+## HTML
+
+```html
+<fieldset class="at-daterange" data-at-daterange>
+  <legend class="at-daterange__legend">Khoảng ngày</legend>
+  <label class="at-daterange__label" for="dr-1-from">Từ</label>
+  <input class="at-input at-daterange__from" id="dr-1-from" type="date" name="from">
+  <label class="at-daterange__label" for="dr-1-to">Đến</label>
+  <input class="at-input at-daterange__to" id="dr-1-to" type="date" name="to">
+</fieldset>
+```
+
+### States
+
+```html
+<fieldset class="at-daterange" data-at-daterange>
+  <legend class="at-daterange__legend">Khoảng ngày</legend>
+  <label class="at-daterange__label" for="dr-2-from">Từ</label>
+  <input class="at-input at-daterange__from" id="dr-2-from" type="date" name="from">
+  <label class="at-daterange__label" for="dr-2-to">Đến</label>
+  <input class="at-input at-daterange__to" id="dr-2-to" type="date" name="to">
+</fieldset>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-daterange__legend`, `at-daterange__label`, `at-daterange__from`, `at-daterange__to`, `at-daterange__toggle`, `at-daterange__popover`, `at-daterange__presets`, `at-daterange__preset`, `at-daterange__calendars`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Two calendars on desktop, one under 768px; presets are buttons.
+
+## Without JavaScript
+
+Two <input type="date"> fields (from, to).
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# File upload
+
+Class root: `at-upload` · group: input · JS behavior: `data-at-upload`
+
+## Purpose
+
+Drop zone with type and size checks and a file list with progress.
+
+## Use when
+
+- Upload videos and images to the media library
+
+## Do not use when
+
+- A single small file in a long form (use a plain file input)
+
+## HTML
+
+```html
+<div class="at-upload" data-at-upload data-max-size="5242880">
+  <label class="at-upload__zone" for="up-1"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-upload"/></svg><span class="at-upload__text">Kéo thả file vào đây hoặc <span class="at-upload__browse">chọn file</span></span><span class="at-upload__hint" id="up-1-hint">MP4 hoặc PNG, tối đa 5 MB</span></label>
+  <input class="at-upload__input" id="up-1" type="file" name="files" accept="video/mp4,image/png" multiple aria-describedby="up-1-hint up-1-err">
+  <p class="at-upload__error" id="up-1-err" role="alert" hidden></p>
+  <ul class="at-upload__list" aria-label="File đã chọn"></ul>
+</div>
+```
+
+### States
+
+```html
+<div class="at-upload" data-at-upload data-max-size="5242880">
+  <label class="at-upload__zone" for="up-2"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-upload"/></svg><span class="at-upload__text">Kéo thả file vào đây hoặc <span class="at-upload__browse">chọn file</span></span><span class="at-upload__hint" id="up-2-hint">MP4 hoặc PNG, tối đa 5 MB</span></label>
+  <input class="at-upload__input" id="up-2" type="file" name="files" accept="video/mp4,image/png" multiple aria-describedby="up-2-hint up-2-err">
+  <p class="at-upload__error" id="up-2-err" role="alert" hidden></p>
+  <ul class="at-upload__list" aria-label="File đã chọn"></ul>
+</div>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-upload__zone`, `at-upload__text`, `at-upload__browse`, `at-upload__hint`, `at-upload__input`, `at-upload__error`, `at-upload__list`, `at-upload__file`, `at-upload__name`, `at-upload__size`, `at-upload__remove`
+
+## States
+
+- `data-state` = `dragover`: A file is being dragged over the zone
+
+## Accessibility
+
+- The zone is the input's <label>; errors are announced with role=alert.
+- MUST: `.at-upload__input` has `id`, `aria-describedby` — file input needs an id (for the zone label) and aria-describedby for hint and error (AT-ARIA-01)
+
+## Without JavaScript
+
+The native file input inside the zone label still opens the picker and submits with the form.
+
+## Common mistakes
+
+- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Chart frame
+
+Class root: `at-chart` · group: data
+
+## Purpose
+
+Frame for charts: title, canvas, legend, empty state and the series palette 1–8 from tokens.
+
+## Use when
+
+- Wrap every chart in dashboards and reports
+
+## Do not use when
+
+- Picking series colors by hand (use at-chart-series-n)
+
+## HTML
+
+```html
+<section class="at-chart at-card" aria-labelledby="ch-00">
+  <header class="at-chart__header"><h2 class="at-chart__title" id="ch-00">Lượt phát theo ngày</h2><span class="at-chart__meta">7 ngày qua</span></header>
+  <div class="at-chart__canvas" role="img" aria-label="Biểu đồ cột: Lượt phát theo ngày, cao nhất thứ Năm 90 lượt"><svg viewBox="0 0 210 120" width="100%" height="100%" aria-hidden="true" focusable="false"><rect class="at-chart-series-1" x="10" y="40" width="24" height="60" rx="3"></rect><rect class="at-chart-series-1" x="50" y="18" width="24" height="82" rx="3"></rect><rect class="at-chart-series-1" x="90" y="55" width="24" height="45" rx="3"></rect><rect class="at-chart-series-1" x="130" y="10" width="24" height="90" rx="3"></rect><rect class="at-chart-series-1" x="170" y="30" width="24" height="70" rx="3"></rect><text class="at-chart__axis" x="22" y="116" text-anchor="middle">T2</text><text class="at-chart__axis" x="62" y="116" text-anchor="middle">T3</text><text class="at-chart__axis" x="102" y="116" text-anchor="middle">T4</text><text class="at-chart__axis" x="142" y="116" text-anchor="middle">T5</text><text class="at-chart__axis" x="182" y="116" text-anchor="middle">T6</text></svg></div>
+  <ul class="at-chart__legend" aria-label="Chú thích"><li class="at-chart__legend-item at-chart-series-1"><span class="at-chart__swatch" aria-hidden="true"></span>Lượt phát</li><li class="at-chart__legend-item at-chart-series-2"><span class="at-chart__swatch" aria-hidden="true"></span>Kế hoạch</li></ul>
+</section>
+```
+
+### States
+
+```html
+<section class="at-chart at-card" aria-labelledby="ch-01">
+  <header class="at-chart__header"><h2 class="at-chart__title" id="ch-01">Lượt phát hôm nay</h2><span class="at-chart__meta">7 ngày qua</span></header>
+  <div class="at-chart__empty at-empty"><p class="at-empty__title">Chưa có dữ liệu</p><p class="at-empty__text">Dữ liệu sẽ hiện sau lượt phát đầu tiên.</p></div>
+  <ul class="at-chart__legend" aria-label="Chú thích"><li class="at-chart__legend-item at-chart-series-1"><span class="at-chart__swatch" aria-hidden="true"></span>Lượt phát</li><li class="at-chart__legend-item at-chart-series-2"><span class="at-chart__swatch" aria-hidden="true"></span>Kế hoạch</li></ul>
+</section>
+```
+
+## React
+
+Available in M3 (@adtrue/react). Until then render the HTML above.
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-chart__header`, `at-chart__title`, `at-chart__meta`, `at-chart__canvas`, `at-chart__axis`, `at-chart__legend`, `at-chart__legend-item`, `at-chart__swatch`, `at-chart__empty`
+- Also: `at-chart-series-1`, `at-chart-series-2`, `at-chart-series-3`, `at-chart-series-4`, `at-chart-series-5`, `at-chart-series-6`, `at-chart-series-7`, `at-chart-series-8`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Give the canvas role="img" and an aria-label that states the key takeaway, or add a visually hidden data table.
+- MUST: `.at-chart__canvas` has `role`, `aria-label` or `aria-labelledby` — chart canvas needs role=img and a text summary (or a hidden data table) (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static; a chart library (M4) draws into __canvas and reads --series-color from at-chart-series-n.
+
+## Common mistakes
+
+- Wrong: `fill="#5b3cc4"`
+  Right: `class="at-chart-series-1" (fill: var(--series-color))`
+  Why: Series colors must follow light/dark tokens.
