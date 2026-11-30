@@ -9,6 +9,9 @@ const pub = join(app, "public", "adtrue-ui");
 rmSync(pub, { recursive: true, force: true });
 mkdirSync(join(app, "public"), { recursive: true });
 cpSync(join(app, "..", "..", "packages", "css", "dist"), pub, { recursive: true });
+// Demo screen images (the static screens reference them as "assets/…", relative to /screens/).
+rmSync(join(app, "public", "screens"), { recursive: true, force: true });
+cpSync(join(app, "..", "demo-html", "screens", "assets"), join(app, "public", "screens", "assets"), { recursive: true });
 
 const ident = (name: string) => name.replace(/-(\w)/g, (_, c: string) => c.toUpperCase()).replace(/^\w/, (c) => c.toUpperCase());
 function write(file: string, list: typeof components) {

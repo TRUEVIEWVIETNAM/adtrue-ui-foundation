@@ -1,0 +1,71 @@
+import type { ReactNode } from "react";
+import { Icon, ADTRUE_UI_BASE, type IconName } from "@adtrue/icons";
+import {
+  AppShell, AppShellMain, AppShellSidebar, AppShellTopbar,
+  PageHeader, PageHeaderActions, PageHeaderDescription, PageHeaderMain, PageHeaderTitle,
+  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLogo, SidebarNav, SidebarSection,
+  Topbar, TopbarAction, TopbarMenu, TopbarSpacer, TopbarTitle,
+} from "@adtrue/react";
+
+/** Pages of the demo (relative links, like the static screens). */
+type Route = "dashboard" | "list" | "detail" | "media" | "form" | "report" | "assistant" | "settings" | "";
+
+const NAV: { href: Route; icon: IconName; label: string; section?: string; count?: number }[] = [
+  { href: "dashboard", icon: "dashboard", label: "Tổng quan" },
+  { href: "list", icon: "monitor", label: "Màn hình", section: "Thiết bị" },
+  { href: "detail", icon: "devices", label: "Nhóm màn hình" },
+  { href: "media", icon: "perm_media", label: "Thư viện media", section: "Nội dung" },
+  { href: "form", icon: "queue_music", label: "Playlists", count: 12 },
+  { href: "report", icon: "bar_chart", label: "Báo cáo", section: "Phân tích" },
+  { href: "assistant", icon: "smart_toy", label: "Trợ lý AI" },
+];
+
+/** App shell shared by every demo screen: navy sidebar, topbar, the page's <main>. */
+export function DemoShell({ current, children, after }: { current: Route; children: ReactNode; after?: ReactNode }) {
+  return (
+    <>
+      <AppShell>
+        <AppShellSidebar>
+          <Sidebar id="at-nav" aria-label="Điều hướng chính">
+            <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /></SidebarBrand>
+            <SidebarNav aria-label="Menu">
+              {NAV.flatMap((n) => [
+                n.section ? <SidebarSection key={`s-${n.href}`}>{n.section}</SidebarSection> : null,
+                <SidebarItem key={n.href} href={n.href} icon={n.icon} current={n.href === current} count={n.count}>{n.label}</SidebarItem>,
+              ])}
+            </SidebarNav>
+            <SidebarFooter>
+              <SidebarItem href="settings" icon="settings" current={current === "settings"}>Cài đặt</SidebarItem>
+            </SidebarFooter>
+            <SidebarClose href="#">Đóng menu</SidebarClose>
+          </Sidebar>
+        </AppShellSidebar>
+        <AppShellTopbar>
+          <Topbar>
+            <TopbarMenu label="Mở menu" />
+            <TopbarTitle>Công ty ATT Việt Nam</TopbarTitle>
+            <TopbarSpacer />
+            <TopbarAction href="assistant" label="Trợ lý AI" icon="smart_toy" />
+            <TopbarAction href="login" label="Tài khoản" icon="person" />
+          </Topbar>
+        </AppShellTopbar>
+        <AppShellMain as="main" id="content">{children}</AppShellMain>
+      </AppShell>
+      {after}
+    </>
+  );
+}
+
+export function Header({ title, description, actions }: { title: ReactNode; description?: ReactNode; actions?: ReactNode }) {
+  return (
+    <PageHeader>
+      <PageHeaderMain>
+        <PageHeaderTitle>{title}</PageHeaderTitle>
+        {description != null && <PageHeaderDescription>{description}</PageHeaderDescription>}
+      </PageHeaderMain>
+      {actions != null && <PageHeaderActions>{actions}</PageHeaderActions>}
+    </PageHeader>
+  );
+}
+
+export { Icon };

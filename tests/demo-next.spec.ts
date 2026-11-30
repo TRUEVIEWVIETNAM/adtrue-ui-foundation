@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { screenPages } from "../apps/demo-html/screens";
 
 const BASE = "http://localhost:4500";
 const BASE_UI = "http://localhost:4501/ui";
@@ -62,3 +63,12 @@ test("demo-next: icons load under basePath /ui", async ({ page }) => {
   expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain("Inter");
   expect(failed).toEqual([]);
 });
+
+for (const p of screenPages) {
+  test(`axe: demo-next screen ${p.id}`, async ({ page }) => {
+    await page.goto(`${BASE}/screens/${p.id}`);
+    await page.waitForLoadState("networkidle");
+    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+  });
+}

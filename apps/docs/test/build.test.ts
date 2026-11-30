@@ -25,14 +25,15 @@ function build(base: string, out: string) {
   });
 }
 
-/** Site pages only: the vendored AdTRUE UI dist under adtrue-ui/ is copied as static assets. */
+/** Site pages only: the vendored AdTRUE UI dist (adtrue-ui/) and the static demo screens (screens/*.html) are copied as assets. */
 const files = (dir: string, ext: string) =>
   readdirSync(dir, { recursive: true })
     .map(String)
-    .filter((f) => f.endsWith(ext) && !f.startsWith("adtrue-ui/"))
+    .filter((f) => f.endsWith(ext) && !f.startsWith("adtrue-ui/") && !/^screens\/[^/]+\.html$/.test(f))
     .map((f) => join(dir, f));
 
 import { components } from "@adtrue/css/registry";
+import { screens } from "../../demo-html/screens";
 
 const decode = (s: string) => s.replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d: string) => String.fromCodePoint(Number(d))).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -118,6 +119,27 @@ describe("docs site build", () => {
     const page = readFileSync(join(outRoot, "components", "button", "index.html"), "utf8");
     expect(page).toMatch(/<table class="at-doc-table"[^]*?<code>variant<\/code>[^]*?&quot;primary&quot;/);
     expect(readFileSync(join(outRoot, "en", "components", "button", "index.html"), "utf8")).toContain('id="props"');
+  });
+
+  it("every screen has vi and en pages", () => {
+    for (const sc of screens) {
+      expect(existsSync(join(outRoot, "screens", sc.id, "index.html")), sc.id).toBe(true);
+      expect(existsSync(join(outRoot, "en", "screens", sc.id, "index.html")), sc.id).toBe(true);
+    }
+  });
+
+  it("screen page iframe src respects base", () => {
+    const html = readFileSync(join(outSub, "screens", "dashboard", "index.html"), "utf8");
+    const srcs = [...html.matchAll(/<iframe[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]);
+    expect(srcs.length).toBeGreaterThan(0);
+    for (const s of srcs) expect(s.startsWith("/ui/screens/"), s).toBe(true);
+    expect(existsSync(join(outSub, "screens", "dashboard.html"))).toBe(true);
+  });
+
+  it("screen page shows HTML and Next.js code", () => {
+    const text = decode(readFileSync(join(outRoot, "screens", "dashboard", "index.html"), "utf8").replace(/<[^>]+>/g, ""));
+    expect(text).toContain('class="at-shell"');
+    expect(text).toContain("DashboardContent");
   });
 
   it("sidebar lists all components", () => {

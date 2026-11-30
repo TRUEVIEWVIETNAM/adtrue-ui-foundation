@@ -63,3 +63,36 @@ test("sidebar groups components by purpose", async ({ page }) => {
     for (const n of names) await expect(group.locator(`a[href$="/components/${n}/"]`), `${label}: ${n}`).toHaveCount(1);
   }
 });
+
+test("screen preview switches to phone width and dark theme", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/screens/dashboard/");
+  const frame = page.locator(".at-doc-screen iframe").first();
+  await expect(frame).toBeVisible();
+  const bar = page.locator(".at-doc-screen").first();
+  // Desktop: the page renders at 1280px (scaled down to the column), so the app sidebar is visible.
+  const desktopNav = await frame.evaluate((f: HTMLIFrameElement) => f.contentWindow!.innerWidth);
+  expect(desktopNav).toBe(1280);
+  await bar.getByRole("button", { name: "Điện thoại" }).click();
+  expect(Math.round((await frame.boundingBox())!.width)).toBe(375);
+  await bar.getByRole("button", { name: "Tối" }).click();
+  const theme = await frame.evaluate((f: HTMLIFrameElement) => f.contentDocument!.documentElement.getAttribute("data-theme"));
+  expect(theme).toBe("dark");
+});
+
+test("sidebar lists the screens group", async ({ page }) => {
+  await page.goto("/screens/dashboard/");
+  for (const id of ["login", "dashboard", "list", "assistant"]) await expect(page.locator(`nav a[href$="/screens/${id}/"]`).first()).toBeAttached();
+});
+
+
+for (const width of [1280, 1440, 1920]) {
+  test(`content column is centred between the sidebar and the table of contents at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/en/components/app-shell/");
+    const [main, content] = await Promise.all([page.locator(".main-pane").boundingBox(), page.locator(".sl-markdown-content").first().boundingBox()]);
+    const left = content!.x - main!.x;
+    const right = main!.x + main!.width - (content!.x + content!.width);
+    expect(Math.abs(left - right), `left gap ${left}, right gap ${right}`).toBeLessThanOrEqual(2);
+  });
+}

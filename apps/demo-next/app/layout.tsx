@@ -9,7 +9,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href={`${process.env.ADTRUE_UI_BASE}/adtrue-reset.css`} />
         <link rel="stylesheet" href={`${process.env.ADTRUE_UI_BASE}/adtrue.css`} />
       </head>
-      <body>{children}</body>
+      <body className="at-root">{children}</body>
     </html>
   );
 }

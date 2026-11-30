@@ -13,6 +13,9 @@ const PAGES = [
   "/components/table/",
   "/components/dialog/",
   "/en/components/button/",
+  "/screens/dashboard/",
+  "/screens/assistant/",
+  "/en/screens/list/",
 ];
 
 for (const path of PAGES) {

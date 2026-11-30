@@ -21,3 +21,7 @@ apps/docs/src/content/docs/en/components/
 apps/docs/src/component-sidebar.json
 packages/react/dist/
 packages/react/test/browser/examples.gen.ts
+apps/docs/public/screens/
+apps/docs/src/content/docs/screens/
+apps/docs/src/content/docs/en/screens/
+apps/docs/src/screen-sidebar.json

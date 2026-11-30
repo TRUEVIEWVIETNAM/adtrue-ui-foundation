@@ -61,6 +61,8 @@ body { font-feature-settings: "tnum" 1; }
     border-inline-start: 0;
   }
   [data-has-sidebar][data-has-toc] .main-pane {
+    /* Starlight pushes the content right (margin-inline: auto 0); centre it in the pane instead. */
+    --sl-content-margin-inline: auto;
     width: calc(100% - 14rem);
   }
   .right-sidebar-panel .sl-container {
@@ -93,4 +95,34 @@ body { font-feature-settings: "tnum" 1; }
 /* The chat launcher floats bottom-right in an app; inside an example frame it stays in the flow. */
 .at-doc-demo .at-chat__launcher {
   position: static;
+}
+
+/* Demo screens: toolbar + framed live preview (an iframe of the static page). */
+.at-doc-screen__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--at-space-3);
+  margin-bottom: var(--at-space-2);
+}
+.at-doc-screen__open {
+  margin-left: auto;
+  font-size: var(--at-font-size-sm);
+}
+.at-doc-screen__frame {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-lg);
+  background-color: var(--at-color-bg);
+}
+.at-doc-screen__frame iframe {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 720px;
+  border: 0;
+  transform-origin: top center;
 }

@@ -1,0 +1,86 @@
+---
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { Code, TabItem, Tabs } from "@astrojs/starlight/components";
+import { screens } from "../../../demo-html/screens";
+
+interface Props {
+  screen: string;
+  /** One page of the screen; without it, the screen intro (pattern link). */
+  page?: string;
+  lang: "vi" | "en";
+}
+const { screen, page, lang } = Astro.props;
+const s = screens.find((x) => x.id === screen)!;
+const p = page ? s.pages.find((x) => x.id === page)! : undefined;
+const require = createRequire(import.meta.url);
+const repo = join(dirname(require.resolve("@adtrue/css/package.json")), "..", "..");
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const html = p ? readFileSync(join(repo, "apps", "demo-html", "screens", p.file), "utf8") : "";
+const next = p ? readFileSync(join(repo, "apps", "demo-next", "app", "screens", p.id, "page.tsx"), "utf8") : "";
+const t =
+  lang === "vi"
+    ? { light: "Sáng", dark: "Tối", desktop: "Desktop", phone: "Điện thoại", view: "Chế độ xem", open: "Mở riêng", pattern: "Công thức dựng trang", intro: "Mỗi trang dưới đây có bản xem trực tiếp, bản HTML và bản Next.js (cùng DOM, đã kiểm tự động)." }
+    : { light: "Light", dark: "Dark", desktop: "Desktop", phone: "Phone", view: "View", open: "Open alone", pattern: "Page pattern", intro: "Each page below has a live preview, the HTML version and the Next.js version (same DOM, checked automatically)." };
+---
+{!p && (
+  <p>{t.intro} {t.pattern}: <a href={`${base}/${s.pattern === "empty-error" ? "patterns/empty-error" : `patterns/${s.pattern}`}.md`}><code>ai/patterns/{s.pattern}.md</code></a></p>
+)}
+{p && (
+  <section class="at-doc-screen" aria-label={p.title[lang]}>
+    <div class="at-doc-screen__bar not-content">
+      <div class="at-doc-example__theme" role="group" aria-label={t.view}>
+        <button type="button" data-screen-width="desktop" aria-pressed="true">{t.desktop}</button>
+        <button type="button" data-screen-width="phone" aria-pressed="false">{t.phone}</button>
+      </div>
+      <div class="at-doc-example__theme" role="group" aria-label={t.view}>
+        <button type="button" data-screen-theme="light" aria-pressed="true">{t.light}</button>
+        <button type="button" data-screen-theme="dark" aria-pressed="false">{t.dark}</button>
+      </div>
+      <a class="at-doc-screen__open" href={`${base}/screens/${p.file}`}>{t.open}</a>
+    </div>
+    <div class="at-doc-screen__frame not-content">
+      <iframe src={`${base}/screens/${p.file}`} title={p.title[lang]} loading="lazy"></iframe>
+    </div>
+    <Tabs>
+      <TabItem label="HTML"><Code code={html.trim()} lang="html" /></TabItem>
+      <TabItem label="Next.js"><Code code={next.trim()} lang="tsx" /></TabItem>
+    </Tabs>
+  </section>
+)}
+<script>
+  // Desktop: render the page at 1280px and scale it to the column; Phone: a real 375px frame.
+  const DESKTOP = 1280;
+  const HEIGHT = 900;
+  document.querySelectorAll<HTMLElement>(".at-doc-screen").forEach((sec) => {
+    const box = sec.querySelector<HTMLElement>(".at-doc-screen__frame")!;
+    const frame = box.querySelector<HTMLIFrameElement>("iframe")!;
+    let mode: "desktop" | "phone" = "desktop";
+    const fit = () => {
+      if (mode === "phone") {
+        Object.assign(frame.style, { width: "375px", height: "720px", transform: "" });
+        box.style.height = "";
+        return;
+      }
+      const scale = Math.min(1, box.clientWidth / DESKTOP);
+      Object.assign(frame.style, { width: `${DESKTOP}px`, height: `${HEIGHT}px`, transform: `scale(${scale})` });
+      box.style.height = `${Math.round(HEIGHT * scale)}px`;
+    };
+    new ResizeObserver(fit).observe(box);
+    const press = (sel: string, b: HTMLButtonElement) => sec.querySelectorAll(sel).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    sec.querySelectorAll<HTMLButtonElement>("[data-screen-width]").forEach((b) =>
+      b.addEventListener("click", () => {
+        mode = b.dataset.screenWidth === "phone" ? "phone" : "desktop";
+        fit();
+        press("[data-screen-width]", b);
+      }),
+    );
+    sec.querySelectorAll<HTMLButtonElement>("[data-screen-theme]").forEach((b) =>
+      b.addEventListener("click", () => {
+        frame.contentDocument?.documentElement.setAttribute("data-theme", b.dataset.screenTheme!);
+        press("[data-screen-theme]", b);
+      }),
+    );
+  });
+</script>

@@ -5,7 +5,7 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
-    "assets": "tsx scripts/copy-assets.ts && tsx scripts/gen-component-pages.ts",
+    "assets": "tsx scripts/copy-assets.ts && tsx scripts/gen-component-pages.ts && tsx scripts/gen-screen-pages.ts",
     "dev": "pnpm assets && astro dev",
     "build": "pnpm assets && astro build",
     "preview": "astro preview"
