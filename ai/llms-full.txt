@@ -807,7 +807,7 @@ Below 768px the menu link (href="#at-nav") opens the sidebar via :target and the
 
 # Sidebar
 
-Class root: `at-sidebar` · group: layout
+Class root: `at-sidebar` · group: navigation
 
 ## Purpose
 
@@ -895,7 +895,7 @@ Fully static; on phones it opens through the app shell's :target link.
 
 # Top bar
 
-Class root: `at-topbar` · group: layout
+Class root: `at-topbar` · group: navigation
 
 ## Purpose
 
@@ -959,7 +959,7 @@ Fully static; the menu link targets #at-nav.
 
 # Breadcrumb
 
-Class root: `at-breadcrumb` · group: layout
+Class root: `at-breadcrumb` · group: navigation
 
 ## Purpose
 
@@ -1262,7 +1262,7 @@ Fully static.
 
 # Button
 
-Class root: `at-btn` · group: input
+Class root: `at-btn` · group: action
 
 ## Purpose
 
@@ -1332,7 +1332,7 @@ Fully static (native control).
 
 # Icon button
 
-Class root: `at-icon-btn` · group: input
+Class root: `at-icon-btn` · group: action
 
 ## Purpose
 
@@ -1386,7 +1386,7 @@ Fully static (native control).
 
 # Button group
 
-Class root: `at-btn-group` · group: input
+Class root: `at-btn-group` · group: action
 
 ## Purpose
 
@@ -3021,7 +3021,7 @@ Available in M3 (@adtrue/react). Until then render the HTML above.
 
 # Popover
 
-Class root: `at-popover` · group: feedback · JS behavior: `data-at-popover`
+Class root: `at-popover` · group: overlay · JS behavior: `data-at-popover`
 
 ## Purpose
 
@@ -3087,7 +3087,7 @@ Available in M3 (@adtrue/react). Until then render the HTML above.
 
 # Tooltip
 
-Class root: `at-tooltip` · group: data · JS behavior: `data-at-tooltip`
+Class root: `at-tooltip` · group: overlay · JS behavior: `data-at-tooltip`
 
 ## Purpose
 
@@ -3141,7 +3141,7 @@ Shows on :hover and :focus-within with CSS.
 
 # Dialog
 
-Class root: `at-dialog` · group: feedback · JS behavior: `data-at-dialog`
+Class root: `at-dialog` · group: overlay · JS behavior: `data-at-dialog`
 
 ## Purpose
 
@@ -3205,7 +3205,7 @@ The trigger links to a route that renders <dialog open> in the page flow.
 
 # Confirm
 
-Class root: `at-confirm` · group: feedback · JS behavior: `data-at-dialog`
+Class root: `at-confirm` · group: overlay · JS behavior: `data-at-dialog`
 
 ## Purpose
 
@@ -3271,7 +3271,7 @@ Rendered as its own page with the two actions as a form.
 
 # Drawer
 
-Class root: `at-drawer` · group: feedback · JS behavior: `data-at-dialog`
+Class root: `at-drawer` · group: overlay · JS behavior: `data-at-dialog`
 
 ## Purpose
 
@@ -3446,7 +3446,7 @@ Tabs are links (?tab=…); the server renders the active panel and marks the tab
 
 # Segmented control
 
-Class root: `at-segmented` · group: navigation
+Class root: `at-segmented` · group: input
 
 ## Purpose
 

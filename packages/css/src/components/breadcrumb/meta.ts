@@ -2,7 +2,7 @@ import { defineComponent } from "../../registry/define";
 
 export default defineComponent({
   "name": "breadcrumb",
-  "group": "layout",
+  "group": "navigation",
   "title": {
     "vi": "Đường dẫn",
     "en": "Breadcrumb"

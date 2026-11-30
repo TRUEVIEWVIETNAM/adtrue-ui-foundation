@@ -2,7 +2,7 @@ import { defineComponent } from "../../registry/define";
 
 export default defineComponent({
   "name": "drawer",
-  "group": "feedback",
+  "group": "overlay",
   "title": {
     "vi": "Ngăn kéo",
     "en": "Drawer"

@@ -1,6 +1,16 @@
 export type Lang = "vi" | "en";
 export type Bilingual = Record<Lang, string>;
-export type ComponentGroup = "layout" | "input" | "data" | "navigation" | "feedback";
+/** Purpose-based grouping used by docs navigation and ai/components.json. */
+export type ComponentGroup = "layout" | "action" | "input" | "data" | "navigation" | "feedback" | "overlay";
+export const COMPONENT_GROUPS: { id: ComponentGroup; vi: string; en: string }[] = [
+  { id: "layout", vi: "Bố cục", en: "Layout" },
+  { id: "action", vi: "Nút & thao tác", en: "Buttons & actions" },
+  { id: "input", vi: "Nhập dữ liệu", en: "Data input" },
+  { id: "data", vi: "Hiển thị dữ liệu", en: "Data display" },
+  { id: "navigation", vi: "Điều hướng", en: "Navigation" },
+  { id: "feedback", vi: "Phản hồi", en: "Feedback" },
+  { id: "overlay", vi: "Lớp nổi", en: "Overlays" },
+];
 
 export interface ComponentExample {
   id: string;

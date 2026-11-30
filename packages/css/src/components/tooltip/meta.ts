@@ -2,7 +2,7 @@ import { defineComponent } from "../../registry/define";
 
 export default defineComponent({
   "name": "tooltip",
-  "group": "data",
+  "group": "overlay",
   "title": {
     "vi": "Chú thích nổi",
     "en": "Tooltip"

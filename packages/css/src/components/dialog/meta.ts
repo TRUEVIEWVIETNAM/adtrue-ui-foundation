@@ -2,7 +2,7 @@ import { defineComponent } from "../../registry/define";
 
 export default defineComponent({
   "name": "dialog",
-  "group": "feedback",
+  "group": "overlay",
   "title": {
     "vi": "Hộp thoại",
     "en": "Dialog"

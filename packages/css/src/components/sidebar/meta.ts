@@ -2,7 +2,7 @@ import { defineComponent } from "../../registry/define";
 
 export default defineComponent({
   "name": "sidebar",
-  "group": "layout",
+  "group": "navigation",
   "title": {
     "vi": "Thanh bên",
     "en": "Sidebar"

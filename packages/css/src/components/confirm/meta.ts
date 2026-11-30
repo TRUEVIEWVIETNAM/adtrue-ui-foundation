@@ -2,7 +2,7 @@ import { defineComponent } from "../../registry/define";
 
 export default defineComponent({
   "name": "confirm",
-  "group": "feedback",
+  "group": "overlay",
   "title": {
     "vi": "Xác nhận",
     "en": "Confirm"

@@ -27,7 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-icon-btn",
-  "group": "input",
+  "group": "action",
   "noJs": "Fully static (native control).",
   "a11y": [
     "Always give an aria-label; add a tooltip when the icon is not obvious."

@@ -84,7 +84,7 @@
       }
     },
     "sidebar": {
-      "group": "layout",
+      "group": "navigation",
       "title": "Sidebar",
       "root": "at-sidebar",
       "modifiers": [],
@@ -146,7 +146,7 @@
       }
     },
     "topbar": {
-      "group": "layout",
+      "group": "navigation",
       "title": "Top bar",
       "root": "at-topbar",
       "modifiers": [],
@@ -181,7 +181,7 @@
       }
     },
     "breadcrumb": {
-      "group": "layout",
+      "group": "navigation",
       "title": "Breadcrumb",
       "root": "at-breadcrumb",
       "modifiers": [],
@@ -344,7 +344,7 @@
       }
     },
     "button": {
-      "group": "input",
+      "group": "action",
       "title": "Button",
       "root": "at-btn",
       "modifiers": [
@@ -397,7 +397,7 @@
       }
     },
     "icon-button": {
-      "group": "input",
+      "group": "action",
       "title": "Icon button",
       "root": "at-icon-btn",
       "modifiers": [
@@ -431,7 +431,7 @@
       }
     },
     "button-group": {
-      "group": "input",
+      "group": "action",
       "title": "Button group",
       "root": "at-btn-group",
       "modifiers": [],
@@ -1496,7 +1496,7 @@
       }
     },
     "popover": {
-      "group": "feedback",
+      "group": "overlay",
       "title": "Popover",
       "root": "at-popover",
       "modifiers": [
@@ -1533,7 +1533,7 @@
       }
     },
     "tooltip": {
-      "group": "data",
+      "group": "overlay",
       "title": "Tooltip",
       "root": "at-tooltip",
       "modifiers": [],
@@ -1566,7 +1566,7 @@
       }
     },
     "dialog": {
-      "group": "feedback",
+      "group": "overlay",
       "title": "Dialog",
       "root": "at-dialog",
       "modifiers": [
@@ -1612,7 +1612,7 @@
       }
     },
     "confirm": {
-      "group": "feedback",
+      "group": "overlay",
       "title": "Confirm",
       "root": "at-confirm",
       "modifiers": [],
@@ -1649,7 +1649,7 @@
       }
     },
     "drawer": {
-      "group": "feedback",
+      "group": "overlay",
       "title": "Drawer",
       "root": "at-drawer",
       "modifiers": [
@@ -1792,7 +1792,7 @@
       }
     },
     "segmented": {
-      "group": "navigation",
+      "group": "input",
       "title": "Segmented control",
       "root": "at-segmented",
       "modifiers": [],

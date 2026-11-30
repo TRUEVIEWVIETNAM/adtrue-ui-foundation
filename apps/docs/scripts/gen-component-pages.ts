@@ -2,7 +2,7 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { components } from "@adtrue/css/registry";
+import { COMPONENT_GROUPS, components } from "@adtrue/css/registry";
 
 const docs = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "content", "docs");
 const esc = (s: string) => s.replace(/"/g, '\\"');
@@ -39,4 +39,12 @@ for (const [lang, dir, depth] of [["vi", "components", 3], ["en", "en/components
     );
   }
 }
+// Sidebar groups (read by astro.config.mjs): purpose-based, registry order inside each group.
+const sidebar = COMPONENT_GROUPS.map((g) => ({
+  label: g.vi,
+  translations: { en: g.en },
+  collapsed: false,
+  items: components.filter((c) => c.group === g.id).map((c) => ({ label: c.title.vi, translations: { en: c.title.en }, link: `/components/${c.name}/` })),
+}));
+writeFileSync(join(docs, "..", "..", "component-sidebar.json"), JSON.stringify(sidebar, null, 2));
 console.log(`docs: ${components.length} component pages × 2 locales`);

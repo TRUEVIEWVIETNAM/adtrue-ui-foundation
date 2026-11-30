@@ -2,7 +2,7 @@ import { defineComponent } from "../../registry/define";
 
 export default defineComponent({
   "name": "segmented",
-  "group": "navigation",
+  "group": "input",
   "title": {
     "vi": "Chọn đoạn",
     "en": "Segmented control"

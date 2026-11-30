@@ -2,7 +2,7 @@ import { defineComponent } from "../../registry/define";
 
 export default defineComponent({
   "name": "popover",
-  "group": "feedback",
+  "group": "overlay",
   "title": {
     "vi": "Hộp nổi",
     "en": "Popover"

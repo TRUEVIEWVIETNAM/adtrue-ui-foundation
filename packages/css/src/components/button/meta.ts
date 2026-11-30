@@ -27,7 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-btn",
-  "group": "input",
+  "group": "action",
   "noJs": "Fully static (native control).",
   "a11y": [
     "Use <button type=\"button\"> for actions and <a class=\"at-btn\"> only for navigation.",

@@ -27,7 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-btn-group",
-  "group": "input",
+  "group": "action",
   "noJs": "Fully static (native control).",
   "a11y": [
     "role=\"group\" with an aria-label."
