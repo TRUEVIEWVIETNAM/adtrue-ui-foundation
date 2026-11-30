@@ -64,7 +64,7 @@ export default function Example() {
 |---|---|---|---|
 | `content` | `ReactNode` | yes | The hint text. |
 | `id` | `string` | yes | Id of the tooltip; the trigger gets aria-describedby pointing to it. |
-| `children` | `ReactElement<unknown, string \| import("/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index").JSXElementConstructor<any>>` | yes | The trigger element (usually an IconButton). |
+| `children` | `ReactElement<unknown, string \| React.JSXElementConstructor<any>>` | yes | The trigger element (usually an IconButton). |
 
 Also accepts: `Omit<HTMLAttributes<HTMLSpanElement>, "content">` (passed to the underlying element).
 

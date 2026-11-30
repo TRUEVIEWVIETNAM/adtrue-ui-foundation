@@ -1071,7 +1071,7 @@
           },
           {
             "name": "labelProps",
-            "type": "import(\"/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index\").HTMLAttributes<HTMLSpanElement>",
+            "type": "React.HTMLAttributes<HTMLSpanElement>",
             "required": false,
             "description": "Extra attributes for the label span."
           }
@@ -2690,7 +2690,7 @@
           },
           {
             "name": "children",
-            "type": "ReactElement<unknown, string | import(\"/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index\").JSXElementConstructor<any>>",
+            "type": "ReactElement<unknown, string | React.JSXElementConstructor<any>>",
             "required": true,
             "description": "The trigger element (usually an IconButton)."
           }
@@ -2919,7 +2919,7 @@
           },
           {
             "name": "titleProps",
-            "type": "import(\"/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index\").HTMLAttributes<HTMLHeadingElement>",
+            "type": "React.HTMLAttributes<HTMLHeadingElement>",
             "required": false,
             "description": "Extra attributes for the title (h2)."
           }

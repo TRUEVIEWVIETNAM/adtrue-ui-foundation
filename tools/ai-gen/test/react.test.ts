@@ -36,6 +36,13 @@ describe("React in the AI files", () => {
     for (const c of input.components) expect(json.components[c.name].react.components.length, c.name).toBeGreaterThan(0);
   });
 
+  it("generated files never contain machine paths (type names are portable)", () => {
+    for (const [name, body] of Object.entries(files)) {
+      expect(body, name).not.toContain('import("');
+      expect(body, name).not.toMatch(/\/Users\/|\/home\/|node_modules/);
+    }
+  });
+
   it("rules.md has React section with sprite/basePath note", () => {
     const rules = files["rules.md"];
     expect(rules).toContain("## React / Next.js");

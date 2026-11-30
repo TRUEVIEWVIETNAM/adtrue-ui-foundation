@@ -64,7 +64,7 @@ export default function Example() {
 |---|---|---|---|
 | `label` | `ReactNode` | no | Visible label; omit and set aria-label for label-less checkboxes (e.g. table rows). |
 | `indeterminate` | `boolean` | no | Partly selected (DOM property, set on the input). |
-| `labelProps` | `import("/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index").HTMLAttributes<HTMLSpanElement>` | no | Extra attributes for the label span. |
+| `labelProps` | `React.HTMLAttributes<HTMLSpanElement>` | no | Extra attributes for the label span. |
 
 Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type">` (passed to the underlying element).
 

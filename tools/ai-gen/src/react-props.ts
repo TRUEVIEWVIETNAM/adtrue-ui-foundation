@@ -21,12 +21,20 @@ export interface ReactComponentApi {
   extends: string[];
 }
 
+/** Type text without machine paths: `import("…/@types/react/index").X` → `React.X`, other imports → bare name. */
+const portable = (type: string) =>
+  type
+    .replace(/import\("[^"]*@types\/react\/index"\)\./g, "React.")
+    .replace(/import\("[^"]*"\)\./g, "")
+    .replace(/'/g, '"');
+
 const pascal = (name: string) => name.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase());
 
 /** Map of component file name (registry name) → API. */
 export function readReactApi(reactDir: string): Record<string, ReactComponentApi> {
   const dir = join(reactDir, "src", "components");
-  const files = readdirSync(dir).filter((f) => f.endsWith(".tsx")).map((f) => join(dir, f));
+  // Sorted: file order affects how TypeScript prints unions, and readdir order differs between OSes.
+  const files = readdirSync(dir).filter((f) => f.endsWith(".tsx")).sort().map((f) => join(dir, f));
   const program = ts.createProgram(files, {
     jsx: ts.JsxEmit.ReactJSX,
     module: ts.ModuleKind.ESNext,
@@ -58,7 +66,7 @@ export function readReactApi(reactDir: string): Record<string, ReactComponentApi
       const type = m.type ? checker.typeToString(checker.getTypeFromTypeNode(m.type), m, ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseSingleQuotesForStringLiteralType) : "unknown";
       props.push({
         name: m.name.getText(sf),
-        type: type.replace(/'/g, '"'),
+        type: portable(type),
         required: !m.questionToken,
         description: sym ? ts.displayPartsToString(sym.getDocumentationComment(checker)).replace(/\s+/g, " ").trim() : "",
       });

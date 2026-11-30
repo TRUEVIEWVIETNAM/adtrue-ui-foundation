@@ -2263,7 +2263,7 @@ export default function Example() {
 |---|---|---|---|
 | `label` | `ReactNode` | no | Visible label; omit and set aria-label for label-less checkboxes (e.g. table rows). |
 | `indeterminate` | `boolean` | no | Partly selected (DOM property, set on the input). |
-| `labelProps` | `import("/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index").HTMLAttributes<HTMLSpanElement>` | no | Extra attributes for the label span. |
+| `labelProps` | `React.HTMLAttributes<HTMLSpanElement>` | no | Extra attributes for the label span. |
 
 Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type">` (passed to the underlying element).
 
@@ -4798,7 +4798,7 @@ export default function Example() {
 |---|---|---|---|
 | `content` | `ReactNode` | yes | The hint text. |
 | `id` | `string` | yes | Id of the tooltip; the trigger gets aria-describedby pointing to it. |
-| `children` | `ReactElement<unknown, string \| import("/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index").JSXElementConstructor<any>>` | yes | The trigger element (usually an IconButton). |
+| `children` | `ReactElement<unknown, string \| React.JSXElementConstructor<any>>` | yes | The trigger element (usually an IconButton). |
 
 Also accepts: `Omit<HTMLAttributes<HTMLSpanElement>, "content">` (passed to the underlying element).
 
@@ -5044,7 +5044,7 @@ export default function Example() {
 | `open` | `boolean` | no |  |
 | `onOpenChange` | `(open: boolean) => void` | no |  |
 | `inline` | `boolean` | no | Render open in the page flow (no-JS route view). |
-| `titleProps` | `import("/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index").HTMLAttributes<HTMLHeadingElement>` | no | Extra attributes for the title (h2). |
+| `titleProps` | `React.HTMLAttributes<HTMLHeadingElement>` | no | Extra attributes for the title (h2). |
 
 Also accepts: `Omit<DialogHTMLAttributes<HTMLDialogElement>, "title" | "open">` (passed to the underlying element).
 

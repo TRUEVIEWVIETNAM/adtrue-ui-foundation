@@ -99,7 +99,7 @@ export default function Example() {
 | `open` | `boolean` | no |  |
 | `onOpenChange` | `(open: boolean) => void` | no |  |
 | `inline` | `boolean` | no | Render open in the page flow (no-JS route view). |
-| `titleProps` | `import("/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index").HTMLAttributes<HTMLHeadingElement>` | no | Extra attributes for the title (h2). |
+| `titleProps` | `React.HTMLAttributes<HTMLHeadingElement>` | no | Extra attributes for the title (h2). |
 
 Also accepts: `Omit<DialogHTMLAttributes<HTMLDialogElement>, "title" | "open">` (passed to the underlying element).
 

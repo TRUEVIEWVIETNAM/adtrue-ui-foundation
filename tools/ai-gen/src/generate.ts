@@ -31,7 +31,7 @@ export function loadInputs(repo: string): AiInput {
     examples: Object.fromEntries(
       cssComponents.map((c) => {
         const dir = join(repo, "packages", "css", "src", "components", c.name, "examples");
-        return [c.name, Object.fromEntries(readdirSync(dir).map((f) => [f, readFileSync(join(dir, f), "utf8")]))];
+        return [c.name, Object.fromEntries(readdirSync(dir).sort().map((f) => [f, readFileSync(join(dir, f), "utf8")]))];
       }),
     ),
     react: loadReact(join(repo, "packages", "react")),
@@ -43,7 +43,7 @@ function loadReact(reactDir: string): AiInput["react"] {
   return Object.fromEntries(
     Object.entries(api).map(([name, a]) => {
       const dir = join(reactDir, "examples", name);
-      const examples = existsSync(dir) ? Object.fromEntries(readdirSync(dir).map((f) => [f, readFileSync(join(dir, f), "utf8")])) : {};
+      const examples = existsSync(dir) ? Object.fromEntries(readdirSync(dir).sort().map((f) => [f, readFileSync(join(dir, f), "utf8")])) : {};
       return [name, { ...a, examples }];
     }),
   );
