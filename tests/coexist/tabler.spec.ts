@@ -63,6 +63,7 @@ test("Tabler page outside .at-* is untouched", async ({ page }) => {
       `<!doctype html><html><head><link rel="stylesheet" href="http://localhost:4400/host/tabler.min.css">${withAdtrue ? '<link rel="stylesheet" href="http://localhost:4400/adtrue-ui/adtrue.css">' : ""}</head><body>${markup}</body></html>`,
       { waitUntil: "load" },
     );
+    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
     return page.evaluate((ps) => ["card", "btn", "tbl"].map((id) => ps.map((p) => getComputedStyle(document.getElementById(id)!).getPropertyValue(p))), props);
   };
   expect(await read(true)).toEqual(await read(false));
