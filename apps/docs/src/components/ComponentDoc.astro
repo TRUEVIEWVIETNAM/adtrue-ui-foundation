@@ -8,8 +8,10 @@ import Demo from "./Demo.astro";
 interface Props {
   name: string;
   lang: "vi" | "en";
+  /** Which part to render; section headings live in the generated MDX so Starlight's table of contents lists them. */
+  section: "intro" | "examples" | "classes" | "states" | "a11y" | "nojs" | "mistakes" | "ai";
 }
-const { name, lang } = Astro.props;
+const { name, lang, section } = Astro.props;
 const c = components.find((x) => x.name === name)!;
 const require = createRequire(import.meta.url);
 const dir = join(dirname(require.resolve("@adtrue/css/package.json")), "src", "components", c.name, "examples");
@@ -26,38 +28,36 @@ const rows = [
 ];
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
-<p>{c.summary[lang]}</p>
-<div class="at-doc-usage">
-  <div><h2>{L.use}</h2><ul>{c.use[lang].map((u) => <li>{u}</li>)}</ul></div>
-  <div><h2>{L.avoid}</h2><ul>{c.avoid[lang].map((u) => <li>{u}</li>)}</ul></div>
-</div>
-<h2>{L.examples}</h2>
-{examples.map((e) => <Demo id={`ex-${c.name}-${e.id}`} title={e.title[lang]} html={e.html} lang={lang} />)}
-<h2>{L.classes}</h2>
-<div class="at-doc-scroll" tabindex="0" role="region" aria-label={L.classes}>
-  <table class="at-doc-table"><thead><tr><th>{L.kind}</th><th>Class</th></tr></thead>
-    <tbody>{rows.map(([k, v]) => <tr><td>{k}</td><td><code>.{v}</code></td></tr>)}</tbody>
-  </table>
-</div>
-<h2>{L.states}</h2>
-{c.states.length ? (
+{section === "intro" && (
+  <>
+    <p>{c.summary[lang]}</p>
+    <div class="at-doc-usage not-content">
+      <div><p class="at-doc-usage__title">{L.use}</p><ul>{c.use[lang].map((u) => <li>{u}</li>)}</ul></div>
+      <div><p class="at-doc-usage__title">{L.avoid}</p><ul>{c.avoid[lang].map((u) => <li>{u}</li>)}</ul></div>
+    </div>
+  </>
+)}
+{section === "examples" && examples.map((e) => <Demo id={`ex-${c.name}-${e.id}`} title={e.title[lang]} html={e.html} lang={lang} />)}
+{section === "classes" && (
+  <div class="at-doc-scroll" tabindex="0" role="region" aria-label={L.classes}>
+    <table class="at-doc-table"><thead><tr><th>{L.kind}</th><th>Class</th></tr></thead>
+      <tbody>{rows.map(([k, v]) => <tr><td>{k}</td><td><code>.{v}</code></td></tr>)}</tbody>
+    </table>
+  </div>
+)}
+{section === "states" && (c.states.length ? (
   <div class="at-doc-scroll" tabindex="0" role="region" aria-label={L.states}>
     <table class="at-doc-table"><thead><tr><th>{L.attr}</th><th>{L.meaning}</th></tr></thead>
       <tbody>{c.states.map((s) => <tr><td><code>{s.attr}{s.values ? `="${s.values.join(" | ")}"` : ""}</code></td><td>{s.meaning}</td></tr>)}</tbody>
     </table>
   </div>
-) : <p>{L.none}</p>}
-<h2>{L.a11y}</h2>
-<ul>
-  {c.a11y.map((a) => <li>{a}</li>)}
-  {c.aria.map((a) => <li><strong>{L.required}:</strong> <code>{a.selector}</code> — {a.requires.join(", ")}</li>)}
-</ul>
-<h2>{L.noJs}</h2>
-<p>{c.noJs}</p>
-{c.mistakes.length > 0 && (
-  <>
-    <h2>{L.mistakes}</h2>
-    <ul>{c.mistakes.map((m) => <li><strong>{L.wrong}:</strong> <code>{m.bad}</code><br /><strong>{L.right}:</strong> <code>{m.good}</code><br />{m.why}</li>)}</ul>
-  </>
+) : <p>{L.none}</p>)}
+{section === "a11y" && (
+  <ul>
+    {c.a11y.map((a) => <li>{a}</li>)}
+    {c.aria.map((a) => <li><strong>{L.required}:</strong> <code>{a.selector}</code> — {a.requires.join(", ")}</li>)}
+  </ul>
 )}
-<p><a href={`${base}/components/${c.name}.md`}>{L.ai}: components/{c.name}.md</a></p>
+{section === "nojs" && <p>{c.noJs}</p>}
+{section === "mistakes" && <ul>{c.mistakes.map((m) => <li><strong>{L.wrong}:</strong> <code>{m.bad}</code><br /><strong>{L.right}:</strong> <code>{m.good}</code><br />{m.why}</li>)}</ul>}
+{section === "ai" && <p><a href={`${base}/components/${c.name}.md`}>{L.ai}: components/{c.name}.md</a></p>}

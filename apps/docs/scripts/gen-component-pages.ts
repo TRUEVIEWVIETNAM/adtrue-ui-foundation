@@ -6,6 +6,28 @@ import { components } from "@adtrue/css/registry";
 
 const docs = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "content", "docs");
 const esc = (s: string) => s.replace(/"/g, '\\"');
+const HEADINGS = {
+  vi: { examples: "Ví dụ", classes: "Class", states: "Trạng thái", a11y: "Trợ năng", nojs: "Khi không có JavaScript", mistakes: "Lỗi hay gặp", ai: "Cho AI" },
+  en: { examples: "Examples", classes: "Classes", states: "States", a11y: "Accessibility", nojs: "Without JavaScript", mistakes: "Common mistakes", ai: "For AI" },
+} as const;
+
+/** Section headings are plain Markdown so Starlight lists them in "On this page". */
+function page(c: (typeof components)[number], lang: "vi" | "en", depth: number): string {
+  const h = HEADINGS[lang];
+  const part = (section: string) => `<ComponentDoc name="${c.name}" lang="${lang}" section="${section}" />`;
+  const sections = (["examples", "classes", "states", "a11y", "nojs", "mistakes", "ai"] as const).filter((k) => k !== "mistakes" || c.mistakes.length);
+  return [
+    "---",
+    `title: "${esc(c.title[lang])}"`,
+    `description: "${esc(c.summary[lang])}"`,
+    "---",
+    `import ComponentDoc from "${"../".repeat(depth)}components/ComponentDoc.astro";`,
+    "",
+    part("intro"),
+    "",
+    ...sections.flatMap((k) => [`## ${h[k]}`, "", part(k), ""]),
+  ].join("\n");
+}
 for (const [lang, dir, depth] of [["vi", "components", 3], ["en", "en/components", 4]] as const) {
   const out = join(docs, dir);
   rmSync(out, { recursive: true, force: true });
@@ -13,7 +35,7 @@ for (const [lang, dir, depth] of [["vi", "components", 3], ["en", "en/components
   for (const c of components) {
     writeFileSync(
       join(out, `${c.name}.mdx`),
-      `---\ntitle: "${esc(c.title[lang])}"\ndescription: "${esc(c.summary[lang])}"\n---\nimport ComponentDoc from "${"../".repeat(depth)}components/ComponentDoc.astro";\n\n<ComponentDoc name="${c.name}" lang="${lang}" />\n`,
+      page(c, lang, depth),
     );
   }
 }

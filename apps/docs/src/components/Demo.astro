@@ -13,7 +13,7 @@ const live = html.replaceAll("/adtrue-ui/", `${base}/adtrue-ui/`);
 const t = lang === "vi" ? { light: "Sáng", dark: "Tối", theme: "Chế độ màu của ví dụ", react: "Bản React có ở M3 (@adtrue/react)." } : { light: "Light", dark: "Dark", theme: "Example color mode", react: "The React version arrives in M3 (@adtrue/react)." };
 ---
 <section class="at-doc-example" aria-labelledby={`${id}-title`}>
-  <div class="at-doc-example__bar">
+  <div class="at-doc-example__bar not-content">
     <h3 class="at-doc-example__title" id={`${id}-title`}>{title}</h3>
     <div class="at-doc-example__theme" role="group" aria-label={t.theme}>
       <button type="button" data-doc-theme="light" aria-pressed="true">{t.light}</button>

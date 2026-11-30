@@ -37,10 +37,14 @@ body { font-feature-settings: "tnum" 1; }
 /* Starlight makes markdown tables scroll themselves; ours scroll in the focusable .at-doc-scroll wrapper instead. */
 .sl-markdown-content .at-doc-table { display: table; overflow: visible; }
 .at-doc-usage { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--at-space-4); }
-.at-doc-usage h2 { font-size: var(--at-font-size-md); }
+.at-doc-usage { margin-top: var(--at-space-4); }
+.at-doc-usage ul { margin: var(--at-space-2) 0 0; padding-left: var(--at-space-5); }
+.at-doc-usage li + li { margin-top: var(--at-space-1); }
+.at-doc-usage__title { margin: 0; font-weight: var(--at-font-weight-semibold); }
 .at-doc-example { margin-top: var(--at-space-6); }
 .at-doc-example__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--at-space-2); }
-.at-doc-example__title { margin: 0; font-size: var(--at-font-size-md); }
+.at-doc-example__title { margin: 0; font-size: var(--at-font-size-md); font-weight: var(--at-font-weight-semibold); }
+.at-doc-example__theme button { margin: 0; }
 .at-doc-example__theme { display: inline-flex; gap: var(--at-space-1); }
 .at-doc-example__theme button { font: inherit; font-size: var(--at-font-size-xs); padding: var(--at-space-1) var(--at-space-2); border: 1px solid var(--at-color-border); border-radius: var(--at-radius-sm); background: var(--at-color-surface); color: var(--at-color-text); cursor: pointer; }
 .at-doc-example__theme button[aria-pressed="true"] { border-color: var(--at-color-primary); color: var(--at-color-link); }
