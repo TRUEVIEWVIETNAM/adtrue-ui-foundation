@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { Button, Checkbox, CommandPalette, DataTable, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow } from "../src";
+import { Button, Checkbox, CommandPalette, Confirm, DataTable, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -88,5 +88,17 @@ describe("component behaviour", () => {
     const html = renderToStaticMarkup(<CommandPalette id="c" items={items} searchHref="search" triggerLabel="Tìm" />);
     expect(html).toContain(`<script type="application/json" data-at-command-items="">${JSON.stringify(items)}</script>`);
     expect(html).toContain('href="search"');
+  });
+});
+
+describe("Confirm cancelHref", () => {
+  it("Confirm cancelHref renders Cancel as a link", () => {
+    const html = renderToStaticMarkup(<Confirm id="c" inline cancelHref="#" title="T" description="D" confirmLabel="Xoá" />);
+    expect(html).toContain('<a class="at-btn at-btn--secondary" href="#">Huỷ</a>');
+    expect(html).not.toContain("data-at-dialog-close");
+  });
+  it("without cancelHref, Cancel still closes the dialog", () => {
+    const html = renderToStaticMarkup(<Confirm id="c" title="T" description="D" confirmLabel="Xoá" />);
+    expect(html).toContain("data-at-dialog-close");
   });
 });

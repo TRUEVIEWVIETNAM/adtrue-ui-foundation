@@ -31,6 +31,10 @@ const t = lang === "vi" ? { light: "Sáng", dark: "Tối", theme: "Chế độ m
 <script>
   document.querySelectorAll<HTMLElement>(".at-doc-example").forEach((ex) => {
     const demo = ex.querySelector<HTMLElement>(".at-doc-demo")!;
+    // Placeholder links in examples ("Quay lại", "Huỷ") must not jump the docs page to the top.
+    demo.addEventListener("click", (e) => {
+      if ((e.target as Element).closest('a[href="#"]')) e.preventDefault();
+    });
     ex.querySelectorAll<HTMLButtonElement>("[data-doc-theme]").forEach((b) =>
       b.addEventListener("click", () => {
         demo.dataset.theme = b.dataset.docTheme!;

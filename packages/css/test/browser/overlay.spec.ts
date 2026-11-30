@@ -102,3 +102,58 @@ test("toast auto-dismisses after 5s and pauses on hover", async ({ page }) => {
   await page.clock.fastForward(6000);
   await expect(toast).toHaveCount(0);
 });
+
+/** Open `sel` as a modal, let the open transition finish, close it, and measure it two frames into the exit. */
+async function closingBox(page: Page, sel: string) {
+  return page.evaluate(async (s) => {
+    const d = document.querySelector<HTMLDialogElement>(s)!;
+    const box = () => { const r = d.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; };
+    if (d.open) d.close();
+    d.showModal();
+    await Promise.all(d.getAnimations().map((a) => a.finished));
+    const before = box();
+    d.close();
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const cs = getComputedStyle(d);
+    return { before, after: box(), display: cs.display, opacity: cs.opacity };
+  }, sel);
+}
+
+for (const [c, sel, vw] of [
+  ["dialog", "dialog.at-dialog", 1280],
+  ["dialog", "dialog.at-dialog", 375],
+  ["drawer", "dialog.at-drawer", 1280],
+  ["confirm", "dialog.at-confirm", 1280],
+] as const) {
+  test(`${c} @${vw}: closing fades out in place, not as a bar at the top`, async ({ page }) => {
+    await page.setViewportSize({ width: vw, height: 800 });
+    await load(page, c);
+    const r = await closingBox(page, sel);
+    expect(r.display).not.toBe("none");
+    expect(Number(r.opacity)).toBeLessThan(1);
+    // Same size; position moves at most by the exit slide (--at-space-8 = 32px), never to the top of the page.
+    for (const k of ["width", "height"] as const) expect(Math.abs(r.after[k] - r.before[k]), k).toBeLessThanOrEqual(1);
+    for (const k of ["x", "y"] as const) expect(Math.abs(r.after[k] - r.before[k]), k).toBeLessThanOrEqual(32);
+  });
+}
+
+test("drawer--start: closing stays on the left edge", async ({ page }) => {
+  await load(page, "drawer");
+  await page.evaluate(() => document.querySelector("dialog.at-drawer")!.classList.add("at-drawer--start"));
+  const r = await closingBox(page, "dialog.at-drawer");
+  expect(r.before.x).toBeLessThanOrEqual(1);
+  expect(r.after.x).toBeLessThanOrEqual(1);
+  expect(Math.abs(r.after.height - r.before.height)).toBeLessThanOrEqual(1);
+});
+
+test("reduced motion: closing hides at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await load(page, "drawer");
+  const r = await closingBox(page, "dialog.at-drawer");
+  expect(r.display).toBe("none");
+});
+
+test("inline (no-JS) dialog stays in the page flow", async ({ page }) => {
+  await load(page, "dialog", "states.html", false);
+  expect(await page.locator("dialog.at-dialog[open]").evaluate((d) => getComputedStyle(d).position)).toBe("static");
+});

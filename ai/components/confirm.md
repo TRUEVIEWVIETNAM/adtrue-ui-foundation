@@ -30,12 +30,11 @@ Asks before a hard-to-undo action; focus starts on Cancel.
 ### States
 
 ```html
-<button class="at-btn at-btn--danger" type="button" data-at-dialog-open="cf-2" aria-haspopup="dialog">Xoá playlist</button>
 <dialog class="at-dialog at-dialog--sm at-confirm" id="cf-2" open role="alertdialog" aria-labelledby="cf-2-t" aria-describedby="cf-2-d">
   <div class="at-confirm__icon"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-warning"/></svg></div>
   <h2 class="at-confirm__title" id="cf-2-t" data-at-longtext>Xoá playlist “Khuyến mãi Tết”?</h2>
   <p class="at-confirm__text" id="cf-2-d">Playlist sẽ bị gỡ khỏi 12 màn hình. Không thể hoàn tác.</p>
-  <div class="at-confirm__actions"><button class="at-btn at-btn--secondary" type="button" data-at-dialog-close autofocus>Huỷ</button><button class="at-btn at-btn--danger" type="button">Xoá</button></div>
+  <div class="at-confirm__actions"><a class="at-btn at-btn--secondary" href="#">Huỷ</a><button class="at-btn at-btn--danger" type="button">Xoá</button></div>
 </dialog>
 ```
 
@@ -66,21 +65,19 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Confirm, DialogTrigger } from "@adtrue/react";
+import { Confirm } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <>
-      <DialogTrigger target="cf-2" variant="danger">Xoá playlist</DialogTrigger>
-      <Confirm
-        id="cf-2"
-        inline
-        title="Xoá playlist “Khuyến mãi Tết”?"
-        titleProps={{ "data-at-longtext": "" } as React.HTMLAttributes<HTMLHeadingElement>}
-        description="Playlist sẽ bị gỡ khỏi 12 màn hình. Không thể hoàn tác."
-        confirmLabel="Xoá"
-      />
-    </>
+    <Confirm
+      id="cf-2"
+      inline
+      cancelHref="#"
+      title="Xoá playlist “Khuyến mãi Tết”?"
+      titleProps={{ "data-at-longtext": "" } as React.HTMLAttributes<HTMLHeadingElement>}
+      description="Playlist sẽ bị gỡ khỏi 12 màn hình. Không thể hoàn tác."
+      confirmLabel="Xoá"
+    />
   );
 }
 ```
@@ -99,6 +96,7 @@ export default function Example() {
 | `open` | `boolean` | no |  |
 | `onOpenChange` | `(open: boolean) => void` | no |  |
 | `inline` | `boolean` | no | Render open in the page flow (no-JS route view). |
+| `cancelHref` | `string` | no | Cancel becomes a link to this URL instead of closing the dialog (no-JS route view: back to the previous page). |
 | `titleProps` | `React.HTMLAttributes<HTMLHeadingElement>` | no | Extra attributes for the title (h2). |
 
 Also accepts: `Omit<DialogHTMLAttributes<HTMLDialogElement>, "title" | "open">` (passed to the underlying element).

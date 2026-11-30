@@ -17,11 +17,13 @@ export interface ConfirmProps extends Omit<DialogHTMLAttributes<HTMLDialogElemen
   onOpenChange?: (open: boolean) => void;
   /** Render open in the page flow (no-JS route view). */
   inline?: boolean;
+  /** Cancel becomes a link to this URL instead of closing the dialog (no-JS route view: back to the previous page). */
+  cancelHref?: string;
   /** Extra attributes for the title (h2). */
   titleProps?: React.HTMLAttributes<HTMLHeadingElement>;
 }
 /** Asks before a hard-to-undo action (role="alertdialog"); focus starts on Cancel. Open it with DialogTrigger. */
-export function Confirm({ id, title, description, confirmLabel, cancelLabel = "Huỷ", tone = "danger", onConfirm, open, onOpenChange, inline, titleProps, className, ...rest }: ConfirmProps) {
+export function Confirm({ id, title, description, confirmLabel, cancelLabel = "Huỷ", tone = "danger", onConfirm, open, onOpenChange, inline, cancelHref, titleProps, className, ...rest }: ConfirmProps) {
   const { ref, node, rev } = useBehaviorNode<HTMLDialogElement>({ onOpenChange });
   useControlledOpen(node, inline ? undefined : open, rev);
   // Native autofocus puts focus on Cancel when the modal opens (React does not emit the attribute itself).
@@ -41,7 +43,11 @@ export function Confirm({ id, title, description, confirmLabel, cancelLabel = "H
       <h2 className="at-confirm__title" id={`${id}-t`} {...titleProps}>{title}</h2>
       <p className="at-confirm__text" id={`${id}-d`}>{description}</p>
       <div className="at-confirm__actions">
-        <button ref={cancelRef} className="at-btn at-btn--secondary" type="button" data-at-dialog-close="">{cancelLabel}</button>
+        {cancelHref !== undefined ? (
+          <a className="at-btn at-btn--secondary" href={cancelHref}>{cancelLabel}</a>
+        ) : (
+          <button ref={cancelRef} className="at-btn at-btn--secondary" type="button" data-at-dialog-close="">{cancelLabel}</button>
+        )}
         <button className={`at-btn at-btn--${tone}`} type="button" onClick={confirm}>{confirmLabel}</button>
       </div>
     </dialog>

@@ -96,3 +96,23 @@ for (const width of [1280, 1440, 1920]) {
     expect(Math.abs(left - right), `left gap ${left}, right gap ${right}`).toBeLessThanOrEqual(2);
   });
 }
+
+const statesDemo = (page: import("@playwright/test").Page) =>
+  page.locator(".at-doc-example").filter({ has: page.locator(".at-doc-example__title", { hasText: /^Trạng thái$/ }) }).locator(".at-doc-demo");
+
+for (const [slug, label] of [["confirm", "Huỷ"], ["dialog", "Quay lại"], ["drawer", "Quay lại"]] as const) {
+  test(`${slug}: the States example cannot be closed and does not jump`, async ({ page }) => {
+    await page.goto(`/components/${slug}/`);
+    const demo = statesDemo(page);
+    const url = page.url();
+    await demo.getByText(label, { exact: true }).click();
+    await expect(demo.locator("dialog[open]")).toBeVisible();
+    expect(page.url()).toBe(url);
+  });
+}
+
+test("confirm States example has no trigger button", async ({ page }) => {
+  await page.goto("/components/confirm/");
+  await expect(statesDemo(page).locator("dialog[open]")).toBeVisible();
+  await expect(statesDemo(page).locator("[data-at-dialog-open]")).toHaveCount(0);
+});

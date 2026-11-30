@@ -14,15 +14,29 @@
   font-size: var(--at-font-size-md);
   line-height: var(--at-line-height-md);
   opacity: 1;
-  transition: opacity var(--at-duration-normal) var(--at-easing-standard), transform var(--at-duration-normal) var(--at-easing-standard), display var(--at-duration-normal) allow-discrete, overlay var(--at-duration-normal) allow-discrete;
+  transition: opacity var(--at-duration-normal) var(--at-easing-standard), transform var(--at-duration-normal) var(--at-easing-standard);
 }
 .at-dialog::backdrop {
   background-color: var(--at-color-backdrop);
+  opacity: 1;
+  transition: opacity var(--at-duration-normal) var(--at-easing-standard);
 }
+/* Closing: fade out in place (only where the overlay transition exists, see @supports below). */
 .at-dialog:not([open]) {
   display: none;
+  opacity: 0;
+  transform: translateY(var(--at-space-2));
 }
-.at-dialog:not(:modal) {
+.at-dialog:not([open])::backdrop {
+  opacity: 0;
+}
+/* Modal geometry does not depend on :modal, which is gone as soon as close() runs. */
+.at-dialog:not([open]:not(:modal)) {
+  position: fixed;
+  inset: 0;
+}
+/* Shown in the page flow (no-JS route view). */
+.at-dialog[open]:not(:modal) {
   position: static;
   width: auto;
   max-width: 100%;
@@ -71,13 +85,28 @@
     opacity: 0;
     transform: translateY(var(--at-space-2));
   }
+  .at-dialog[open]::backdrop {
+    opacity: 0;
+  }
 }
 @media (max-width: 599px) {
-  .at-dialog:modal {
+  .at-dialog:not([open]:not(:modal)) {
     width: 100vw;
     max-width: 100vw;
     height: 100%;
     max-height: 100%;
     border-radius: 0;
+  }
+}
+/*
+ * Exit animation: keep the closing element shown and in the top layer for the transition.
+ * Without `overlay`, close() leaves the top layer at once, so the element would show out of place: hide it immediately there.
+ */
+@supports (overlay: auto) {
+  .at-dialog {
+    transition: opacity var(--at-duration-normal) var(--at-easing-standard), transform var(--at-duration-normal) var(--at-easing-standard), display var(--at-duration-normal) allow-discrete, overlay var(--at-duration-normal) allow-discrete;
+  }
+  .at-dialog::backdrop {
+    transition: opacity var(--at-duration-normal) var(--at-easing-standard), display var(--at-duration-normal) allow-discrete, overlay var(--at-duration-normal) allow-discrete;
   }
 }
