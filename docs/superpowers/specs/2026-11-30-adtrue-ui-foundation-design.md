@@ -6,7 +6,7 @@
 | Trạng thái | **Đã duyệt** (Product Owner, 30/11/2026) |
 | Repo | `~/Projects.nosync/adtrue-ui-foundation` |
 | Mockup hướng nhìn đã chọn | `.superpowers/brainstorm/*/content/visual-direction-v2.html`, phương án **E** |
-| Giấy phép | **Đóng**, mã nguồn thuộc công ty. Docs công khai để xem, không cấp quyền dùng lại (PO, 30/11/2026) |
+| Giấy phép | **Đóng** (bảo lưu mọi quyền, `UNLICENSED`), mã nguồn thuộc công ty. Repo GitHub `TRUEVIEWVIETNAM/adtrue-ui-foundation` để **Public** (PO, 30/11/2026): ai cũng xem được mã nguồn và docs, nhưng không được cấp quyền dùng lại |
 | Hạn chót | Không có; làm lần lượt M1 → M5 (PO) |
 | Trình duyệt | Chỉ trình duyệt hiện đại cho trang quản trị: Chrome, Edge, Firefox, Safari (hai bản mới nhất). Không cần hỗ trợ webview của TV hay player DOOH (PO) |
 
@@ -159,10 +159,13 @@ adtrue-ui-foundation/
 
 ### 5.4 React (`@adtrue/react`)
 
-- **Mỗi component render ra đúng markup và class** của bản HTML trong docs. Không tự thêm style. Không dùng CSS-in-JS.
-- **Component phức tạp** (dialog, popover, dropdown, combobox, tooltip, tabs, select) dựng trên **Radix UI primitives** để có sẵn bàn phím và trợ năng.
-- **Next.js App Router:** component tĩnh là Server Component; chỉ những component có tương tác mới đánh dấu `"use client"`. Có hỗ trợ `className` và `asChild` cho trường hợp cần đổi thẻ (vd dùng `next/link`).
-- **Data table:** dùng TanStack Table cho logic sắp xếp, chọn dòng, chọn cột. Phần giao diện vẫn là class của `@adtrue/css`.
+> **Đổi so với bản duyệt đầu** (PO chọn ngày 30/11/2026, phương án A): không dựng trên Radix. React render **đúng markup** của bản HTML và dùng lại hành vi của `@adtrue/js`, để hai bản trùng nhau mà hành vi chỉ có một nguồn.
+
+- **Mỗi component render ra đúng markup, class và thuộc tính ARIA** của ví dụ HTML tương ứng. Không tự thêm style. Không dùng CSS-in-JS.
+- **Component tĩnh** (không có `data-at-*`) là Server Component thuần: không hook, không `"use client"`.
+- **Component có tương tác** là `"use client"`: gắn behavior của `@adtrue/js` vào phần tử gốc khi mount (`init`) và gỡ khi unmount (`destroy`). Trạng thái mở/đóng hay giá trị được đưa ra React qua sự kiện chuẩn của `@adtrue/js` (`at:change`, `at:openchange`), nên vẫn có kiểu controlled (`open` + `onOpenChange`, `value` + `onValueChange`) và uncontrolled (`defaultOpen`, `defaultValue`).
+- Có `className`, các thuộc tính HTML còn lại, và `asChild` cho trường hợp cần đổi thẻ (vd `next/link`).
+- **Data table:** logic sắp xếp, chọn dòng, ẩn/hiện cột lấy từ behavior `table` của `@adtrue/js`. Dự án cần dữ liệu lớn vẫn có thể dùng TanStack Table để tính dữ liệu, rồi render ra các component bảng.
 - **Biểu đồ:** thư viện không vẽ biểu đồ. Chỉ cung cấp bảng màu biểu đồ (lấy từ token), component khung biểu đồ (tiêu đề, chú thích, trạng thái trống), và hướng dẫn cấu hình cho một thư viện biểu đồ. Builder chọn thư viện nào, ghi lý do.
 
 ### 5.5 Icon (`@adtrue/icons`)
@@ -176,7 +179,7 @@ AI là "người dùng" chính của thư viện, ngang với dev. Vì vậy ph�
 
 **Nguyên tắc chung**
 - **Một nguồn.** Mọi file cho AI được **sinh tự động** từ cùng một nguồn với docs cho người: metadata của component, token JSON, và file ví dụ được test. Không viết tay hai lần, nên không bao giờ lệch nhau.
-- **Có sẵn ngay trong máy.** Bộ file cho AI nằm trong thư mục `ai/` của mỗi bản phát hành (cả tarball lẫn zip dist). AI trong repo dự án đọc được ngay mà không cần mạng, cũng không cần quyền vào repo private.
+- **Có sẵn ngay trong máy.** Bộ file cho AI nằm trong thư mục `ai/` của mỗi bản phát hành (cả tarball lẫn zip dist). AI trong repo dự án đọc được ngay mà không cần mạng.
 - **Quy tắc viết theo kiểu chuẩn kỹ thuật:** mỗi quy tắc có mã (`AT-COLOR-01`…), dùng chữ BẮT BUỘC / KHÔNG ĐƯỢC / NÊN, kèm ví dụ đúng và ví dụ sai. Linter báo lỗi bằng đúng mã đó để AI tra ngược lại quy tắc.
 - **Viết bằng tiếng Anh trước** cho các file máy đọc (`ai/`). AI làm theo tiếng Anh ổn định hơn và tên class, token vốn đã là tiếng Anh. Bản tiếng Việt là bản dịch để người đọc. *(Quyết định của người viết spec; docs cho người vẫn tiếng Việt trước.)*
 
@@ -281,13 +284,13 @@ Mỗi màn có đủ bốn tổ hợp: sáng và tối, desktop và điện tho�
   - Màn demo
   - Cho AI (`llms.txt`, công thức tích hợp, file quy tắc mẫu)
   - Nhật ký thay đổi
-- **Host:** trang tĩnh, công khai. **Chưa có tên miền** (PO, 30/11/2026). Trước mắt chỉ cần build và chạy được ở máy local. Tên miền và nơi host sẽ chốt trước M5; cấu hình base URL phải đổi được để không phải sửa code khi chuyển host.
-- **Repo private, docs công khai:** bản phát hành (GitHub Release) chỉ người có quyền vào repo tải được. Người ngoài chỉ xem docs. Trang "Tải về" ghi rõ điều này. Mọi trang docs có chân trang ghi bản quyền thuộc công ty.
+- **Host:** trang tĩnh trên **GitHub Pages** của repo (`https://trueviewvietnam.github.io/adtrue-ui-foundation/`), build và deploy tự động khi push `main` (PO, 30/11/2026). Tên miền riêng chốt sau; base URL đổi được qua `DOCS_SITE` / `DOCS_BASE` nên chuyển host không phải sửa code.
+- **Repo public, giấy phép đóng:** mã nguồn, docs và bản phát hành (GitHub Release) đều xem và tải được công khai, nhưng không cấp quyền dùng lại. Trang "Tải về" và README ghi rõ điều này. Mọi trang docs có chân trang ghi bản quyền thuộc công ty.
 
 ## 9. Chất lượng và phát hành
 
 - **Kiểm tra trùng khớp HTML và React** *(quyết định của người viết spec)*:
-  - Bản HTML có nạp `@adtrue/js` dùng **cùng cấu trúc markup và thuộc tính ARIA/`data-state`** như bản React (Radix). Playwright chụp ở cả trạng thái đóng lẫn mở (menu mở, hộp thoại mở, tab khác…), rồi so pixel. Lệch là CI đỏ.
+  - Bản React render **cùng markup** như bản HTML và dùng cùng `@adtrue/js` (§5.4). Kiểm bằng hai lớp: so cấu trúc DOM (thẻ, class, thuộc tính) của từng ví dụ, và Playwright chụp ở cả trạng thái đóng lẫn mở (menu mở, hộp thoại mở, tab khác…) rồi so pixel. Lệch là CI đỏ.
   - Đường chạy không JS (`<select>` gốc, `<details>`, tab bằng link) là phương án dự phòng: phải dùng được và đúng màu, chữ, khoảng cách, nhưng không bắt buộc trùng pixel khi mở (popup gốc của trình duyệt trông khác).
   - Màn demo được so giữa bản HTML và app Next.js thật.
 - **Kiểm tra hồi quy giao diện:** chụp ảnh ở 360 / 768 / 1280, sáng và tối.
@@ -309,7 +312,7 @@ Mỗi màn có đủ bốn tổ hợp: sáng và tối, desktop và điện tho�
 |---|---|---|
 | M1 | Dựng monorepo, token (sáng / tối), font, icon, `AGENTS.md`, khung trang docs song ngữ; khung sinh file `ai/` (`llms.txt`, `rules.md`, `tokens.md/json`) và khung `adtrue-ui check` (quy tắc màu, chữ, khoảng cách) | Trang docs hiện đủ trang token; `tokens.css` và theme Tailwind dùng được; `ai/` sinh tự động |
 | M2 | `@adtrue/css` + `@adtrue/js`: toàn bộ §6, có trang docs bản HTML; `components.json` + `components/<tên>.md`; linter kiểm class và ARIA | Mọi component chạy không JS; trang thử nhúng cạnh Tabler không vỡ; mọi component có file AI |
-| M3 | `@adtrue/react` khớp từng component | Kiểm trùng khớp HTML/React xanh |
+| M3 | `@adtrue/react` khớp từng component (render đúng markup HTML, dùng lại `@adtrue/js`) | Kiểm trùng khớp HTML/React xanh |
 | M4 | Màn demo §7 (HTML + Next.js); `patterns/`, `examples/`, `recipes/`, gồm cả `migrate-from-tabler-bootstrap.md` + `migrate-map.json` + mẫu FAPI + `check --migrate` | Đủ 9 màn × sáng/tối × desktop/điện thoại; demo sạch `adtrue-ui check`; đề eval chuyển trang Drupal mẫu qua |
 | M5 | Bộ khởi động cho dự án (`AGENTS.md` mẫu, skill `adtrue-ui`, cursor rules), eval AI, bản dịch tiếng Anh docs, host công khai (sau khi PO chốt tên miền), phát hành 1.0 | Mọi đề eval qua; `llms.txt` hoạt động; docs công khai có link; GitHub Release 1.0 có tarball và file zip dist |
 
