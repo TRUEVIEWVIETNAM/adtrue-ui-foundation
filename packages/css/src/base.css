@@ -1,0 +1,16 @@
+/*
+ * Opt-in base styles for an AdTRUE region (often <body class="at-root">).
+ * Unlayered single-class rule: beats host element rules such as Bootstrap reboot `body {…}`,
+ * while host classes can still override it. Host pages without .at-root are untouched.
+ */
+.at-root {
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+  font-weight: var(--at-font-weight-regular);
+  font-feature-settings: "tnum" 1;
+  color: var(--at-color-text);
+  background-color: var(--at-color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

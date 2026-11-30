@@ -1,0 +1,3 @@
+// generated from icons.json by scripts/build.ts; do not edit
+export const iconNames = ["dashboard","smart_toy","perm_media","queue_music","calendar_month","inbox","monitor","hub","devices","lan","bar_chart","settings","person","group","apartment","apps","mail","history","logout","search","add","edit","delete","download","upload","filter_list","more_vert","chevron_left","chevron_right","keyboard_arrow_down","close","check","info","warning","error","check_circle","menu","dark_mode","light_mode","language","visibility","visibility_off"] as const;
+export type IconName = (typeof iconNames)[number];

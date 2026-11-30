@@ -1,0 +1,112 @@
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { contrastRatio } from "../src/contrast";
+import { loadTokens } from "../src/load";
+
+const tokens = loadTokens(join(__dirname, "..", "tokens"));
+const byName = new Map(tokens.map((t) => [t.name, t]));
+const get = (name: string) => {
+  const t = byName.get(name);
+  if (!t) throw new Error(`missing token ${name}`);
+  return t;
+};
+
+const STATUSES = ["success", "warning", "danger", "info"] as const;
+const SIZES = ["xs", "sm", "md", "lg", "xl", "2xl", "3xl"] as const;
+
+export const SEMANTIC_NAMES = [
+  "color-bg", "color-surface", "color-surface-subtle", "color-surface-hover", "color-surface-selected",
+  "color-border", "color-border-strong", "color-border-input", "color-focus-ring",
+  "color-text", "color-text-muted", "color-text-subtle", "color-text-on-primary", "color-link",
+  "color-primary", "color-primary-hover", "color-primary-active", "color-primary-subtle",
+  "color-sidebar-bg", "color-sidebar-text", "color-sidebar-text-muted", "color-sidebar-active-bg", "color-sidebar-active-text", "color-sidebar-focus-ring",
+  ...STATUSES.flatMap((s) => [`color-${s}`, `color-${s}-subtle`, `color-${s}-text`]),
+  ...Array.from({ length: 8 }, (_, i) => `color-chart-${i + 1}`),
+  "font-sans", "font-mono",
+  ...SIZES.map((s) => `font-size-${s}`),
+  ...SIZES.map((s) => `line-height-${s}`),
+  "font-weight-regular", "font-weight-medium", "font-weight-semibold", "font-weight-bold",
+  "space-0", "space-1", "space-2", "space-3", "space-4", "space-5", "space-6", "space-8", "space-10", "space-12", "space-16",
+  "radius-sm", "radius-md", "radius-lg", "radius-full",
+  "shadow-overlay", "shadow-dialog",
+  "duration-fast", "duration-normal", "easing-standard",
+  "breakpoint-sm", "breakpoint-md", "breakpoint-lg", "breakpoint-xl", "breakpoint-2xl",
+  "z-dropdown", "z-sticky", "z-overlay", "z-toast",
+];
+
+const MODES = ["light", "dark"] as const;
+const c = (name: string) => `color-${name}`;
+
+describe("AdTRUE token values", () => {
+  it("pinned values", () => {
+    expect(get("color-primary").light).toBe("#5b3cc4");
+    expect(get("color-sidebar-bg").light).toBe("#1b1440");
+    expect(get("color-surface").light).toBe("#ffffff");
+    expect(get("radius-sm").light).toBe("6px");
+    expect(get("radius-md").light).toBe("8px");
+    expect(get("radius-lg").light).toBe("12px");
+    expect(get("font-size-md").light).toBe("14px");
+    expect(get("font-size-sm").light).toBe("13px");
+  });
+
+  it("all semantic names exist", () => {
+    const semantic = tokens.filter((t) => t.tier === "semantic").map((t) => t.name).sort();
+    expect(semantic).toEqual([...SEMANTIC_NAMES].sort());
+  });
+
+  const textPairs: [string, string][] = [
+    ["text", "bg"], ["text", "surface"], ["text-muted", "surface"], ["link", "surface"],
+    ["text-muted", "bg"], ["text-muted", "surface-subtle"], ["text-muted", "surface-hover"], ["text-muted", "surface-selected"],
+    ["text", "surface-hover"], ["text", "surface-selected"],
+    ["text-on-primary", "primary"], ["text-on-primary", "primary-hover"],
+    ...STATUSES.map((s): [string, string] => [`${s}-text`, `${s}-subtle`]),
+    ["sidebar-text", "sidebar-bg"], ["sidebar-active-text", "sidebar-active-bg"],
+  ];
+  for (const mode of MODES) {
+    for (const [fg, bg] of textPairs) {
+      it(`AA text contrast ${mode}: ${fg} on ${bg}`, () => {
+        expect(contrastRatio(get(c(fg))[mode], get(c(bg))[mode])).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+  }
+
+  const graphicPairs: [string, string][] = [
+    ["focus-ring", "surface"], ["border-strong", "surface"], ["border-input", "surface"],
+    ["sidebar-focus-ring", "sidebar-bg"],
+    ...Array.from({ length: 8 }, (_, i): [string, string] => [`chart-${i + 1}`, "surface"]),
+  ];
+  for (const mode of MODES) {
+    for (const [fg, bg] of graphicPairs) {
+      it(`AA non-text contrast ${mode}: ${fg} on ${bg}`, () => {
+        expect(contrastRatio(get(c(fg))[mode], get(c(bg))[mode])).toBeGreaterThanOrEqual(3);
+      });
+    }
+  }
+
+  it("spacing is multiple of 4", () => {
+    for (const t of tokens.filter((t) => t.name.startsWith("space-"))) {
+      expect(parseFloat(t.light) % 4, t.name).toBe(0);
+    }
+  });
+
+  it("vietnamese line height", () => {
+    expect(parseFloat(get("line-height-sm").light)).toBeGreaterThanOrEqual(1.4);
+    expect(parseFloat(get("line-height-md").light)).toBeGreaterThanOrEqual(1.4);
+  });
+
+  it("font stack includes Japanese fallback", () => {
+    const sans = get("font-sans").light;
+    for (const f of ["Inter", '"Hiragino Sans"', '"Yu Gothic"', '"Noto Sans JP"']) expect(sans).toContain(f);
+  });
+
+  it("placeholder text is not text-subtle", () => {
+    expect(get("color-text-subtle").usage).not.toMatch(/placeholder/i);
+    expect(get("color-border").usage).not.toMatch(/input/i);
+  });
+
+  it("every semantic color has usage", () => {
+    for (const t of tokens.filter((t) => t.tier === "semantic" && t.type === "color")) {
+      expect(t.usage?.trim(), t.name).toBeTruthy();
+    }
+  });
+});

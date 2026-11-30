@@ -1,0 +1,36 @@
+---
+title: Getting started
+description: Add AdTRUE UI to a project.
+---
+
+## Server-rendered projects (Drupal, Go, CodeIgniter, static HTML)
+
+Copy the dist folder (`adtrue.css`, `fonts/`, `icons/`, `brand/`) into your repo and load the stylesheet. Nothing loads from outside, so it works under CSP `'self'`.
+
+```html
+<link rel="stylesheet" href="/adtrue-ui/adtrue.css">
+<body class="at-root">…</body>
+```
+
+The `at-root` class turns on the standard font, text color and background for that region. Existing pages (e.g. Tabler) are untouched. For a page-wide reset, also load `adtrue-reset.css`.
+
+## Tailwind v4 projects
+
+The Tailwind theme points at the same `--at-*` variables, so `bg-primary`, `text-text-muted`, `rounded-md`… follow dark mode automatically.
+
+```css
+@import "tailwindcss";
+@import "@adtrue/tokens/tailwind.css";
+```
+
+`tailwind.css` loads `tokens.css` itself and removes Tailwind's default palette (`bg-red-500`, `text-white`…), so only AdTRUE utilities exist.
+
+## Dark mode
+
+Follows the OS by default. Force light or dark with an attribute on `<html>`:
+
+```html
+<html data-theme="dark">  <!-- or "light"; omit to follow the OS -->
+```
+
+Step-by-step recipes per stack (Next.js, Drupal 7, Go, Laravel) arrive in milestone M4.

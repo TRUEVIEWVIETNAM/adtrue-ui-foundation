@@ -1,0 +1,11 @@
+---
+import Default from "@astrojs/starlight/components/Footer.astro";
+const lang = Astro.currentLocale === "en" ? "en" : "vi";
+const year = new Date().getFullYear();
+const text = lang === "en" ? `© ${year} ATT Vietnam. All rights reserved.` : `© ${year} ATT Việt Nam. Bảo lưu mọi quyền.`;
+---
+<Default />
+<p class="at-doc-copyright">{text}</p>
+<style>
+  .at-doc-copyright { margin-top: var(--at-space-6); color: var(--at-color-text-muted); font-size: var(--at-font-size-xs); }
+</style>

@@ -1,0 +1,21 @@
+{
+  "name": "docs",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "assets": "tsx scripts/copy-assets.ts",
+    "dev": "pnpm assets && astro dev",
+    "build": "pnpm assets && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@adtrue/css": "workspace:*",
+    "@adtrue/icons": "workspace:*",
+    "@adtrue/tokens": "workspace:*",
+    "@astrojs/markdown-remark": "^7.3.0",
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.13"
+  }
+}

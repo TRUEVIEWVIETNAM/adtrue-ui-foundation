@@ -1,0 +1,23 @@
+---
+import { labels, semantic, type Lang } from "./tokens";
+interface Props { lang?: Lang; group?: string }
+const { lang = "vi", group = "color-" } = Astro.props;
+const L = labels[lang];
+const rows = semantic(group);
+---
+<div class="at-doc-scroll" tabindex="0" role="region" aria-label={L.token}>
+  <table class="at-doc-table">
+    <thead><tr><th>{L.light}</th><th>{L.dark}</th><th>{L.token}</th><th>{L.use}</th><th>{L.avoid}</th></tr></thead>
+    <tbody>
+      {rows.map((t) => (
+        <tr>
+          <td><span class="at-swatch" style={`--swatch: ${t.light}`} title={t.light}></span><code>{t.light}</code></td>
+          <td><span class="at-swatch" style={`--swatch: ${t.dark}`} title={t.dark}></span><code>{t.dark}</code></td>
+          <td><code>{t.cssVar}</code></td>
+          <td>{t.usage}</td>
+          <td>{t.avoid}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

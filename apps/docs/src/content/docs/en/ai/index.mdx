@@ -1,0 +1,27 @@
+---
+title: For AI
+description: The files AI agents read to follow the design system exactly.
+---
+
+AI agents are first-class users of this library. The `ai/` files are **generated** from the same source as these docs, so they never drift. They are written in English because models follow English instructions most reliably.
+
+- [llms.txt](../../llms.txt): the index; read it first.
+- [llms-full.txt](../../llms-full.txt): everything in one file.
+- [rules.md](../../rules.md): rules with IDs (`AT-COLOR-01`…), written as MUST / MUST NOT.
+- [tokens.md](../../tokens.md) and [tokens.json](../../tokens.json): every token with usage.
+
+The same files ship in every release, so an agent working in a product repo can read them offline.
+
+## Self-check with `adtrue-ui check`
+
+"Following the design system" means the checker reports zero errors:
+
+```sh
+pnpm exec adtrue-ui check src/ --format json
+```
+
+Each finding has a rule ID, a location and a fix. Iterate until there are no errors.
+
+## Suggested prompt
+
+> Use AdTRUE UI for this screen. Read `ai/llms.txt` first, follow `rules.md` and `tokens.md`, then run `adtrue-ui check` on the files you changed until it reports no errors.

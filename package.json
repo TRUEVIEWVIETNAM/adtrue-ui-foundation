@@ -1,0 +1,30 @@
+{
+  "name": "adtrue-ui-foundation",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter \"!docs\" build && pnpm ai && pnpm --filter docs build",
+    "test": "vitest run",
+    "check": "pnpm build && pnpm test && playwright test && pnpm lint:ui",
+    "ai": "tsx tools/ai-gen/src/generate.ts",
+    "lint:ui": "node packages/lint/dist/cli.js check packages/css/src"
+  },
+  "devDependencies": {
+    "@adtrue/tokens": "workspace:^0.1.0",
+    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "^1.49.0",
+    "@tailwindcss/cli": "^4.1.17",
+    "@types/culori": "^4.0.1",
+    "@types/node": "^22.10.0",
+    "culori": "^4.0.2",
+    "tailwindcss": "^4.1.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

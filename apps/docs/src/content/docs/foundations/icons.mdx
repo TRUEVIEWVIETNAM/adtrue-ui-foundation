@@ -1,0 +1,19 @@
+---
+title: Icon
+---
+import IconGrid from '../../../components/IconGrid.astro';
+
+Material Symbols **Outlined**, nằm trong file sprite tự host. Icon trang trí phải có `aria-hidden="true"`; icon mang nghĩa phải có `role="img"` và `aria-label`.
+
+```html
+<svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false">
+  <use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/>
+</svg>
+```
+
+```tsx
+import { Icon } from "@adtrue/icons";
+<Icon name="search" label="Tìm" />
+```
+
+<IconGrid />

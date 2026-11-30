@@ -1,0 +1,12 @@
+---
+import icons from "@adtrue/icons/icons.json";
+const sprite = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/adtrue-ui/icons/sprite.svg`;
+---
+<ul class="at-doc-icons">
+  {(icons as string[]).map((name) => (
+    <li>
+      <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href={`${sprite}#at-icon-${name}`} /></svg>
+      <code>{name}</code>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,38 @@
+/* Starlight chrome mapped onto AdTRUE tokens (tokens come from /adtrue-ui/adtrue.css). */
+:root {
+  --sl-font: var(--at-font-sans);
+  --sl-font-mono: var(--at-font-mono);
+  --sl-color-accent-low: var(--at-color-primary-subtle);
+  --sl-color-accent: var(--at-color-primary);
+  --sl-color-accent-high: var(--at-color-primary-active);
+  --sl-color-white: var(--at-color-text);
+  --sl-color-black: var(--at-color-surface);
+  --sl-color-bg: var(--at-color-surface);
+  --sl-color-bg-nav: var(--at-color-surface);
+  --sl-color-bg-sidebar: var(--at-color-bg);
+  --sl-color-hairline: var(--at-color-border);
+  --sl-color-hairline-light: var(--at-color-border);
+  --sl-color-hairline-shade: var(--at-color-border);
+  --sl-color-gray-2: var(--at-color-text);
+  --sl-color-gray-3: var(--at-color-text-muted);
+  --sl-color-text-accent: var(--at-color-link);
+}
+:root[data-theme="dark"] {
+  --sl-color-accent-high: var(--at-color-primary-hover);
+}
+body { font-feature-settings: "tnum" 1; }
+
+.at-doc-table { width: 100%; border-collapse: collapse; font-size: var(--at-font-size-sm); }
+.at-doc-table th, .at-doc-table td { text-align: left; vertical-align: top; padding: var(--at-space-2) var(--at-space-3); border-bottom: 1px solid var(--at-color-border); }
+.at-doc-table th { color: var(--at-color-text-muted); font-weight: var(--at-font-weight-medium); }
+.at-doc-table code { font-size: var(--at-font-size-xs); word-break: break-all; }
+.at-doc-scroll { overflow-x: auto; }
+.at-swatch { display: block; width: var(--at-space-12); height: var(--at-space-8); border-radius: var(--at-radius-sm); border: 1px solid var(--at-color-border); background: var(--swatch); }
+.at-doc-bar { height: var(--at-space-3); background: var(--at-color-primary); border-radius: var(--at-radius-sm); width: var(--bar); }
+.at-doc-box { width: var(--at-space-16); height: var(--at-space-12); background: var(--at-color-surface); border: 1px solid var(--at-color-border); border-radius: var(--box-radius, 0); box-shadow: var(--box-shadow, none); }
+.at-doc-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--at-space-2); list-style: none; padding: 0; }
+.at-doc-icons li { display: flex; align-items: center; gap: var(--at-space-2); padding: var(--at-space-2); border: 1px solid var(--at-color-border); border-radius: var(--at-radius-sm); font-size: var(--at-font-size-xs); margin: 0; }
+
+.at-doc-sample { font-size: var(--fs); line-height: var(--lh); }
+/* Starlight makes markdown tables scroll themselves; ours scroll in the focusable .at-doc-scroll wrapper instead. */
+.sl-markdown-content .at-doc-table { display: table; overflow: visible; }

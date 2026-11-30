@@ -1,0 +1,10 @@
+/* colors: #fff is not used here */
+.app-panel {
+  color: var(--at-color-text);
+  background: var(--at-color-surface);
+  padding: var(--at-space-4);
+  margin: 0;
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  border-radius: var(--at-radius-md);
+}

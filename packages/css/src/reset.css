@@ -1,0 +1,16 @@
+/* Optional page-wide reset. Use only on pages fully built with AdTRUE UI. */
+@layer at.reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--at-font-sans);
+    font-size: var(--at-font-size-md);
+    line-height: var(--at-line-height-md);
+    font-feature-settings: "tnum" 1;
+    color: var(--at-color-text);
+    background-color: var(--at-color-bg);
+  }
+  img, svg:not(.at-icon), video { display: block; max-width: 100%; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+}

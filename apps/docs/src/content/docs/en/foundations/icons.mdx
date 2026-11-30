@@ -1,0 +1,19 @@
+---
+title: Icons
+---
+import IconGrid from '../../../../components/IconGrid.astro';
+
+Material Symbols **Outlined**, in a self-hosted sprite. Decorative icons get `aria-hidden="true"`; meaningful ones get `role="img"` and `aria-label`.
+
+```html
+<svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false">
+  <use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/>
+</svg>
+```
+
+```tsx
+import { Icon } from "@adtrue/icons";
+<Icon name="search" label="Search" />
+```
+
+<IconGrid />

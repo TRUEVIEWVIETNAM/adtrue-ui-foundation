@@ -1,0 +1,7 @@
+/* Sprite icons (<svg class="at-icon"><use href=".../sprite.svg#at-icon-name"/></svg>): inherit text color, sit inline. */
+.at-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  fill: currentColor;
+}

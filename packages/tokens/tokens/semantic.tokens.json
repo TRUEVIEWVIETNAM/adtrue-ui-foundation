@@ -1,0 +1,723 @@
+{
+  "semantic": {
+    "color": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.neutral.50}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.950}",
+            "usage": "page background behind surfaces",
+            "avoid": "cards, inputs, dialogs"
+          }
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{color.white}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.900}",
+            "usage": "cards, tables, inputs, dialogs, menus",
+            "avoid": "page background"
+          }
+        }
+      },
+      "surface-subtle": {
+        "$type": "color",
+        "$value": "{color.neutral.50}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.950}",
+            "usage": "table header, secondary panel, code block",
+            "avoid": "primary content areas"
+          }
+        }
+      },
+      "surface-hover": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.800}",
+            "usage": "hover state of rows, menu items, ghost buttons",
+            "avoid": "static backgrounds"
+          }
+        }
+      },
+      "surface-selected": {
+        "$type": "color",
+        "$value": "{color.violet.50}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.violet.950}",
+            "usage": "selected row or item background",
+            "avoid": "decoration, hover"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.800}",
+            "usage": "1px borders of cards, tables, menus and dividers",
+            "avoid": "input and control outlines (use border-input), text, icons"
+          }
+        }
+      },
+      "border-input": {
+        "$type": "color",
+        "$value": "#8a8a94",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.500}",
+            "usage": "outline of inputs, selects, checkboxes, radios (3:1 on surface)",
+            "avoid": "cards, tables, dividers"
+          }
+        }
+      },
+      "border-strong": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.500}",
+            "usage": "input border on hover, checkbox/radio outline, meaningful separators",
+            "avoid": "decorative dividers"
+          }
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{color.violet.600}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.violet.400}",
+            "usage": "2px focus outline of every interactive element",
+            "avoid": "decoration"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.neutral.900}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.50}",
+            "usage": "body text, headings, table cells",
+            "avoid": "text on primary or sidebar"
+          }
+        }
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "#6a6a73",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.400}",
+            "usage": "secondary text: labels, captions, column headers, meta, placeholders",
+            "avoid": "primary content, disabled state"
+          }
+        }
+      },
+      "text-subtle": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.500}",
+            "usage": "disabled text and decorative glyphs only",
+            "avoid": "placeholders and any text that must be read (fails AA)"
+          }
+        }
+      },
+      "text-on-primary": {
+        "$type": "color",
+        "$value": "{color.white}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.950}",
+            "usage": "text and icons on primary backgrounds",
+            "avoid": "text on surface"
+          }
+        }
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{color.violet.600}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.violet.300}",
+            "usage": "inline links",
+            "avoid": "buttons, headings"
+          }
+        }
+      },
+      "primary": {
+        "$type": "color",
+        "$value": "{color.violet.600}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.violet.400}",
+            "usage": "primary button, selected nav item, links, focus",
+            "avoid": "large backgrounds, cards, headings, more than ~5% of the screen"
+          }
+        }
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{color.violet.700}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.violet.300}",
+            "usage": "hover state of primary button",
+            "avoid": "static elements"
+          }
+        }
+      },
+      "primary-active": {
+        "$type": "color",
+        "$value": "{color.violet.800}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.violet.200}",
+            "usage": "pressed state of primary button",
+            "avoid": "static elements"
+          }
+        }
+      },
+      "primary-subtle": {
+        "$type": "color",
+        "$value": "{color.violet.50}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.violet.950}",
+            "usage": "selected chip or segment background, light highlight",
+            "avoid": "page sections, cards"
+          }
+        }
+      },
+      "sidebar-bg": {
+        "$type": "color",
+        "$value": "{color.navy.900}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.navy.900}",
+            "usage": "app sidebar and brand panel of sign-in page only",
+            "avoid": "content areas, cards, buttons"
+          }
+        }
+      },
+      "sidebar-text": {
+        "$type": "color",
+        "$value": "{color.navy.100}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.navy.100}",
+            "usage": "nav item text and icons in the sidebar",
+            "avoid": "outside the sidebar"
+          }
+        }
+      },
+      "sidebar-text-muted": {
+        "$type": "color",
+        "$value": "{color.navy.300}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.navy.300}",
+            "usage": "sidebar section titles",
+            "avoid": "nav item labels"
+          }
+        }
+      },
+      "sidebar-active-bg": {
+        "$type": "color",
+        "$value": "{color.navy.700}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.navy.700}",
+            "usage": "active nav item background in the sidebar",
+            "avoid": "outside the sidebar"
+          }
+        }
+      },
+      "sidebar-active-text": {
+        "$type": "color",
+        "$value": "{color.white}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.white}",
+            "usage": "active nav item text in the sidebar",
+            "avoid": "outside the sidebar"
+          }
+        }
+      },
+      "sidebar-focus-ring": {
+        "$type": "color",
+        "$value": "{color.violet.300}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.violet.300}",
+            "usage": "focus outline of nav items inside the sidebar",
+            "avoid": "outside the sidebar"
+          }
+        }
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{color.green.600}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.green.500}",
+            "usage": "success / online status dot, icon, small indicator",
+            "avoid": "filled cards, large blocks, body text"
+          }
+        }
+      },
+      "success-subtle": {
+        "$type": "color",
+        "$value": "{color.green.50}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.green.900}",
+            "usage": "background of a success / online badge or inline alert",
+            "avoid": "page or card backgrounds"
+          }
+        }
+      },
+      "success-text": {
+        "$type": "color",
+        "$value": "{color.green.700}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.green.100}",
+            "usage": "text on success-subtle; success / online message text",
+            "avoid": "headings, links"
+          }
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.amber.600}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.amber.500}",
+            "usage": "warning status dot, icon, small indicator",
+            "avoid": "filled cards, large blocks, body text"
+          }
+        }
+      },
+      "warning-subtle": {
+        "$type": "color",
+        "$value": "{color.amber.50}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.amber.900}",
+            "usage": "background of a warning badge or inline alert",
+            "avoid": "page or card backgrounds"
+          }
+        }
+      },
+      "warning-text": {
+        "$type": "color",
+        "$value": "{color.amber.700}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.amber.100}",
+            "usage": "text on warning-subtle; warning message text",
+            "avoid": "headings, links"
+          }
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.red.500}",
+            "usage": "error / destructive status dot, icon, small indicator",
+            "avoid": "filled cards, large blocks, body text"
+          }
+        }
+      },
+      "danger-subtle": {
+        "$type": "color",
+        "$value": "{color.red.50}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.red.900}",
+            "usage": "background of a error / destructive badge or inline alert",
+            "avoid": "page or card backgrounds"
+          }
+        }
+      },
+      "danger-text": {
+        "$type": "color",
+        "$value": "{color.red.700}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.red.100}",
+            "usage": "text on danger-subtle; error / destructive message text",
+            "avoid": "headings, links"
+          }
+        }
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{color.blue.600}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.blue.500}",
+            "usage": "informational status dot, icon, small indicator",
+            "avoid": "filled cards, large blocks, body text"
+          }
+        }
+      },
+      "info-subtle": {
+        "$type": "color",
+        "$value": "{color.blue.50}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.blue.900}",
+            "usage": "background of a informational badge or inline alert",
+            "avoid": "page or card backgrounds"
+          }
+        }
+      },
+      "info-text": {
+        "$type": "color",
+        "$value": "{color.blue.700}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.blue.100}",
+            "usage": "text on info-subtle; informational message text",
+            "avoid": "headings, links"
+          }
+        }
+      },
+      "chart": {
+        "1": {
+          "$type": "color",
+          "$value": "#5b3cc4",
+          "$extensions": {
+            "at": {
+              "dark": "#a48bff",
+              "usage": "data series 1 in charts, in order",
+              "avoid": "UI chrome, text, status"
+            }
+          }
+        },
+        "2": {
+          "$type": "color",
+          "$value": "#2563eb",
+          "$extensions": {
+            "at": {
+              "dark": "#60a5fa",
+              "usage": "data series 2 in charts, in order",
+              "avoid": "UI chrome, text, status"
+            }
+          }
+        },
+        "3": {
+          "$type": "color",
+          "$value": "#0d9488",
+          "$extensions": {
+            "at": {
+              "dark": "#2dd4bf",
+              "usage": "data series 3 in charts, in order",
+              "avoid": "UI chrome, text, status"
+            }
+          }
+        },
+        "4": {
+          "$type": "color",
+          "$value": "#b45309",
+          "$extensions": {
+            "at": {
+              "dark": "#fbbf24",
+              "usage": "data series 4 in charts, in order",
+              "avoid": "UI chrome, text, status"
+            }
+          }
+        },
+        "5": {
+          "$type": "color",
+          "$value": "#db2777",
+          "$extensions": {
+            "at": {
+              "dark": "#f472b6",
+              "usage": "data series 5 in charts, in order",
+              "avoid": "UI chrome, text, status"
+            }
+          }
+        },
+        "6": {
+          "$type": "color",
+          "$value": "#15803d",
+          "$extensions": {
+            "at": {
+              "dark": "#4ade80",
+              "usage": "data series 6 in charts, in order",
+              "avoid": "UI chrome, text, status"
+            }
+          }
+        },
+        "7": {
+          "$type": "color",
+          "$value": "#0e7490",
+          "$extensions": {
+            "at": {
+              "dark": "#22d3ee",
+              "usage": "data series 7 in charts, in order",
+              "avoid": "UI chrome, text, status"
+            }
+          }
+        },
+        "8": {
+          "$type": "color",
+          "$value": "#475569",
+          "$extensions": {
+            "at": {
+              "dark": "#94a3b8",
+              "usage": "data series 8 in charts, in order",
+              "avoid": "UI chrome, text, status"
+            }
+          }
+        }
+      }
+    },
+    "font": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": "Inter, \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans JP\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "$description": "All UI text. Japanese falls back to system fonts."
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace",
+        "$description": "Code, IDs, keys."
+      },
+      "size": {
+        "xs": {
+          "$type": "dimension",
+          "$value": "12px"
+        },
+        "sm": {
+          "$type": "dimension",
+          "$value": "13px",
+          "$description": "Tables, dense lists"
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": "14px",
+          "$description": "Body text"
+        },
+        "lg": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "xl": {
+          "$type": "dimension",
+          "$value": "20px",
+          "$description": "Page title"
+        },
+        "2xl": {
+          "$type": "dimension",
+          "$value": "24px",
+          "$description": "Page title (large)"
+        },
+        "3xl": {
+          "$type": "dimension",
+          "$value": "30px",
+          "$description": "Display numbers"
+        }
+      },
+      "weight": {
+        "regular": {
+          "$type": "fontWeight",
+          "$value": 400
+        },
+        "medium": {
+          "$type": "fontWeight",
+          "$value": 500
+        },
+        "semibold": {
+          "$type": "fontWeight",
+          "$value": 600
+        },
+        "bold": {
+          "$type": "fontWeight",
+          "$value": 700
+        }
+      }
+    },
+    "line-height": {
+      "xs": {
+        "$type": "number",
+        "$value": 1.5
+      },
+      "sm": {
+        "$type": "number",
+        "$value": 1.5
+      },
+      "md": {
+        "$type": "number",
+        "$value": 1.5
+      },
+      "lg": {
+        "$type": "number",
+        "$value": 1.5
+      },
+      "xl": {
+        "$type": "number",
+        "$value": 1.4
+      },
+      "2xl": {
+        "$type": "number",
+        "$value": 1.35
+      },
+      "3xl": {
+        "$type": "number",
+        "$value": 1.3
+      }
+    },
+    "space": {
+      "0": {
+        "$type": "dimension",
+        "$value": "0px"
+      },
+      "1": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "3": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "5": {
+        "$type": "dimension",
+        "$value": "20px"
+      },
+      "6": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": "32px"
+      },
+      "10": {
+        "$type": "dimension",
+        "$value": "40px"
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": "48px"
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": "64px"
+      }
+    },
+    "radius": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "6px",
+        "$description": "Buttons, inputs, chips"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$description": "Cards, tables, menus"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "Dialogs, drawers"
+      },
+      "full": {
+        "$type": "dimension",
+        "$value": "9999px",
+        "$description": "Pills, avatars, dots"
+      }
+    },
+    "shadow": {
+      "overlay": {
+        "$type": "shadow",
+        "$value": "0 4px 16px rgb(0 0 0 / 0.12), 0 0 0 1px rgb(0 0 0 / 0.04)",
+        "$description": "Menus, popovers, tooltips only"
+      },
+      "dialog": {
+        "$type": "shadow",
+        "$value": "0 16px 48px rgb(0 0 0 / 0.2)",
+        "$description": "Dialogs and drawers only"
+      }
+    },
+    "duration": {
+      "fast": {
+        "$type": "duration",
+        "$value": "120ms"
+      },
+      "normal": {
+        "$type": "duration",
+        "$value": "200ms"
+      }
+    },
+    "easing": {
+      "standard": {
+        "$type": "cubicBezier",
+        "$value": "cubic-bezier(0.2, 0, 0, 1)"
+      }
+    },
+    "breakpoint": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "600px"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "768px"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "1024px"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "1280px"
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "1440px"
+      }
+    },
+    "z": {
+      "dropdown": {
+        "$type": "number",
+        "$value": 1000
+      },
+      "sticky": {
+        "$type": "number",
+        "$value": 1100
+      },
+      "overlay": {
+        "$type": "number",
+        "$value": 1300
+      },
+      "toast": {
+        "$type": "number",
+        "$value": 1400
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+---
+title: Cho AI
+description: Bộ file để AI đọc và làm theo đúng design system.
+---
+
+AI là người dùng chính của thư viện, ngang với dev. Bộ file trong thư mục `ai/` được **sinh tự động** từ cùng nguồn với trang docs này, nên hai bên không bao giờ lệch nhau. Các file viết bằng tiếng Anh vì AI làm theo tiếng Anh ổn định hơn.
+
+- [llms.txt](../llms.txt): mục lục, đọc file này trước.
+- [llms-full.txt](../llms-full.txt): toàn bộ nội dung gộp thành một file.
+- [rules.md](../rules.md): các quy tắc có mã (`AT-COLOR-01`…), ghi rõ BẮT BUỘC / KHÔNG ĐƯỢC.
+- [tokens.md](../tokens.md) và [tokens.json](../tokens.json): mọi token kèm cách dùng.
+
+Các file này cũng nằm trong mỗi bản phát hành, nên AI trong repo dự án đọc được mà không cần mạng.
+
+## Tự kiểm bằng `adtrue-ui check`
+
+"Đúng design system" nghĩa là bộ kiểm tra không báo lỗi nào:
+
+```sh
+pnpm exec adtrue-ui check src/ --format json
+```
+
+Mỗi lỗi có mã quy tắc, vị trí và cách sửa. AI sửa cho tới khi kết quả có 0 lỗi.
+
+## Gợi ý câu lệnh cho AI
+
+> Dùng AdTRUE UI cho giao diện này. Đọc `ai/llms.txt` trước, làm theo `rules.md` và `tokens.md`, rồi chạy `adtrue-ui check` trên các file đã sửa cho tới khi không còn lỗi.

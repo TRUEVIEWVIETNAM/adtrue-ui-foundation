@@ -1,0 +1,29 @@
+{
+  "name": "@adtrue/css",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    "./adtrue.css": "./dist/adtrue.css",
+    "./adtrue.min.css": "./dist/adtrue.min.css",
+    "./adtrue-reset.css": "./dist/adtrue-reset.css",
+    "./dist/*": "./dist/*"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsx scripts/build.ts"
+  },
+  "dependencies": {
+    "@adtrue/tokens": "workspace:*",
+    "@fontsource-variable/inter": "^5.1.0",
+    "@adtrue/icons": "workspace:*"
+  },
+  "devDependencies": {
+    "lightningcss": "^1.28.2",
+    "postcss": "^8.4.49",
+    "postcss-import": "^16.1.0"
+  }
+}

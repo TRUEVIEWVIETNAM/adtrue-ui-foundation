@@ -1,0 +1,14 @@
+.superpowers/
+.DS_Store
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+apps/docs/public/adtrue-ui/
+apps/docs/public/llms.txt
+apps/docs/public/llms-full.txt
+apps/docs/public/rules.md
+apps/docs/public/tokens.md
+apps/docs/public/tokens.json
+apps/docs/dist-*/

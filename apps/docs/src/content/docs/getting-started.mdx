@@ -1,0 +1,36 @@
+---
+title: Bắt đầu
+description: Nhúng AdTRUE UI vào dự án.
+---
+
+## Dự án render phía server (Drupal, Go, CodeIgniter, HTML tĩnh)
+
+Chép thư mục dist (`adtrue.css`, `fonts/`, `icons/`, `brand/`) vào repo của bạn, rồi nạp file CSS. Không tải gì từ bên ngoài, nên chạy được với CSP `'self'`.
+
+```html
+<link rel="stylesheet" href="/adtrue-ui/adtrue.css">
+<body class="at-root">…</body>
+```
+
+Class `at-root` bật font, màu chữ và nền chuẩn cho vùng đó. Trang cũ (vd Tabler) không bị ảnh hưởng. Muốn reset toàn trang thì nạp thêm `adtrue-reset.css`.
+
+## Dự án dùng Tailwind v4
+
+Theme Tailwind trỏ vào cùng các biến `--at-*`, nên `bg-primary`, `text-text-muted`, `rounded-md`… tự đổi theo chế độ tối.
+
+```css
+@import "tailwindcss";
+@import "@adtrue/tokens/tailwind.css";
+```
+
+File `tailwind.css` tự nạp `tokens.css` và bỏ bảng màu mặc định của Tailwind (`bg-red-500`, `text-white`…), nên chỉ còn các utility đúng chuẩn AdTRUE.
+
+## Chế độ tối
+
+Mặc định theo cài đặt của máy. Ép sáng hoặc tối bằng thuộc tính trên `<html>`:
+
+```html
+<html data-theme="dark">  <!-- or "light"; omit to follow the OS -->
+```
+
+Hướng dẫn chi tiết cho từng stack (Next.js, Drupal 7, Go, Laravel) sẽ có ở chặng M4.

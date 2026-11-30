@@ -1,0 +1,66 @@
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+
+const pkg = join(__dirname, "..");
+const cli = join(pkg, "dist", "cli.js");
+const run = (...args: string[]) => spawnSync("node", [cli, ...args], { encoding: "utf8" });
+
+describe("adtrue-ui check", () => {
+  beforeAll(() => {
+    execFileSync("pnpm", ["build"], { cwd: pkg, stdio: "ignore" });
+  });
+
+  it("good fixtures exit 0 (vendor skipped)", () => {
+    const r = run("check", join(__dirname, "fixtures", "good"));
+    expect(r.stderr + r.stdout).not.toContain("legacy.css");
+    expect(r.status).toBe(0);
+  });
+
+  it("bad fixtures exit 1 with json findings", () => {
+    const r = run("check", join(__dirname, "fixtures", "bad"), "--format", "json");
+    expect(r.status).toBe(1);
+    const findings = JSON.parse(r.stdout);
+    expect(findings.length).toBeGreaterThan(0);
+    for (const f of findings) {
+      for (const k of ["file", "line", "column", "ruleId", "level", "message", "fix"]) expect(f).toHaveProperty(k);
+    }
+    expect(findings.map((f: { ruleId: string }) => f.ruleId)).toEqual(
+      expect.arrayContaining(["AT-COLOR-01", "AT-STYLE-01", "AT-FONT-01", "AT-SPACE-01"]),
+    );
+  });
+
+  it("a theme folder that also holds adtrue.css is still scanned", () => {
+    const dir = mkdtempSync(join(tmpdir(), "at-theme-"));
+    writeFileSync(join(dir, "adtrue.css"), "/* vendored */");
+    mkdirSync(join(dir, "templates"));
+    writeFileSync(join(dir, "templates", "page.tpl.php"), '<div style="color:#f00"></div>');
+    const r = run("check", dir, "--format", "json");
+    expect(r.status).toBe(1);
+    expect(JSON.parse(r.stdout).map((f: { ruleId: string }) => f.ruleId)).toContain("AT-COLOR-01");
+  });
+
+  it("a vendored dist folder is skipped", () => {
+    const dir = mkdtempSync(join(tmpdir(), "at-proj-"));
+    const dist = join(dir, "libraries", "adtrue-ui");
+    mkdirSync(join(dist, "fonts"), { recursive: true });
+    mkdirSync(join(dist, "icons"));
+    writeFileSync(join(dist, "adtrue.css"), ".x{color:#fff}");
+    writeFileSync(join(dist, "icons", "sprite.svg"), "<svg/>");
+    const r = run("check", dir);
+    expect(r.status).toBe(0);
+  });
+
+  it("missing path prints usage and exits 2", () => {
+    const r = run("check", join(tmpdir(), "does-not-exist-at"));
+    expect(r.status).toBe(2);
+    expect(r.stderr).toContain("not found");
+  });
+
+  it("text output names the rule", () => {
+    const r = run("check", join(__dirname, "fixtures", "bad"));
+    expect(r.stdout).toMatch(/app\.css:1:\d+ +error +AT-COLOR-01/);
+  });
+});

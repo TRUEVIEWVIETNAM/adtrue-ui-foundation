@@ -1,0 +1,13 @@
+{
+  "name": "@adtrue/ai-gen",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {},
+  "dependencies": {
+    "@adtrue/icons": "workspace:*",
+    "@adtrue/lint": "workspace:*",
+    "@adtrue/tokens": "workspace:*"
+  }
+}
