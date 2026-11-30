@@ -1,12 +1,16 @@
-import { autoUpdate, computePosition, flip, offset, shift, type Placement } from "@floating-ui/dom";
+import { autoUpdate, computePosition, flip, offset, shift, size, type Placement } from "@floating-ui/dom";
 
-/** Keep `floating` next to `reference`; returns a stop function. */
-export function float(reference: HTMLElement, floating: HTMLElement, placement: Placement = "bottom-start"): () => void {
+/**
+ * Keep `floating` next to `reference`; returns a stop function.
+ * `matchWidth` sizes it to the reference (listboxes): with position fixed, a CSS width of 100% would mean the viewport.
+ */
+export function float(reference: HTMLElement, floating: HTMLElement, placement: Placement = "bottom-start", matchWidth = false): () => void {
   return autoUpdate(reference, floating, () => {
+    const fit = size({ apply: ({ rects }) => void (floating.style.width = `${rects.reference.width}px`) });
     computePosition(reference, floating, {
       placement,
       strategy: "fixed",
-      middleware: [offset(4), flip(), shift({ padding: 8 })],
+      middleware: [offset(4), ...(matchWidth ? [fit] : []), flip(), shift({ padding: 8 })],
     }).then(({ x, y }) => {
       Object.assign(floating.style, { position: "fixed", left: `${x}px`, top: `${y}px`, right: "auto", bottom: "auto" });
     });

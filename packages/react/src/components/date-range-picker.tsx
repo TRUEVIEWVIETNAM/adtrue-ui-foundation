@@ -1,5 +1,5 @@
 "use client";
-import type { FieldsetHTMLAttributes, HTMLAttributes, ReactNode } from "react";
+import { useState, type FieldsetHTMLAttributes, type HTMLAttributes, type ReactNode } from "react";
 import { Icon } from "@adtrue/icons";
 import { cx } from "../utils/cx";
 import { useBehaviorNode, useControlledValue } from "../utils/use-behavior";
@@ -26,9 +26,16 @@ export interface DateRangePickerProps extends Omit<FieldsetHTMLAttributes<HTMLFi
 }
 /** Pick start and end dates, with presets (Today, 7 days, 30 days, This month). */
 export function DateRangePicker({ id, legend, nameFrom = "from", nameTo = "to", fromLabel = "Từ", toLabel = "Đến", value, defaultValue, onValueChange, lang, pickLabel = "Chọn khoảng ngày", legendProps, className, ...rest }: DateRangePickerProps) {
-  const { ref, node, rev } = useBehaviorNode<HTMLFieldSetElement>({ onChange: (v) => onValueChange?.(v as DateRange) });
+  // Last picked range: a re-render must not reset the hidden inputs (for type=hidden, defaultValue IS the value).
+  const [picked, setPicked] = useState<DateRange>(defaultValue ?? { from: "", to: "" });
+  const { ref, node, rev } = useBehaviorNode<HTMLFieldSetElement>({
+    onChange: (v) => {
+      setPicked(v as DateRange);
+      onValueChange?.(v as DateRange);
+    },
+  });
   useControlledValue(node, value, rev);
-  const r = value ?? defaultValue ?? { from: "", to: "" };
+  const r = value ?? picked;
   const fmt = lang ?? "vi";
   const ph = fmt.startsWith("vi") ? "dd/mm/yyyy" : "yyyy-mm-dd";
   const field = (suffix: "from" | "to", label: ReactNode, name: string, iso: string) => (

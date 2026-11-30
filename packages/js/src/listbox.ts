@@ -82,7 +82,7 @@ export function listbox(o: ListboxOptions) {
     if (!opts().length) return close();
     list.hidden = false;
     o.input.setAttribute("aria-expanded", "true");
-    stopFloat ??= float(o.input.closest(`.${o.root}__control`) as HTMLElement ?? o.input, list);
+    stopFloat ??= float(o.input.closest(`.${o.root}__control`) as HTMLElement ?? o.input, list, "bottom-start", true);
   };
   const close = () => {
     list.hidden = true;

@@ -13,7 +13,8 @@ test("Dialog controlled: Esc calls onOpenChange(false) and stays open when paren
   await page.keyboard.press("Escape");
   await expect.poll(() => page.evaluate(() => window.__calls)).toEqual([false]);
   await expect(dialog).toBeVisible();
-  expect(await dialog.evaluate((d: HTMLDialogElement) => d.matches(":modal"))).toBe(true);
+  // The parent re-opens it in an effect after the close event: wait for it to be modal again.
+  await expect.poll(() => dialog.evaluate((d: HTMLDialogElement) => d.matches(":modal"))).toBe(true);
 });
 
 test("DropdownMenu onSelect fires and closes", async ({ page }) => {
@@ -176,4 +177,25 @@ test("DataTable onSortChange: the parent orders rows, the DOM is not reordered b
   await expect(page.locator("tbody tr")).toHaveText(["Alpha", "Bravo", "Charlie"].map((n) => new RegExp(n)));
   await page.locator(".at-table__sort").click();
   await expect(page.locator("tbody tr")).toHaveText(["Charlie", "Bravo", "Alpha"].map((n) => new RegExp(n)));
+});
+
+test("DatePicker uncontrolled: the hidden ISO input keeps the picked date after re-render", async ({ page }) => {
+  await page.goto(reactHarnessUrl("date-picker", "basic.html", { theme: "light" }));
+  await ready(page);
+  await page.locator(".at-datepicker__toggle").click();
+  await page.locator('[data-date="2026-11-12"]').click();
+  await expect(page.locator("#dp-1")).toHaveValue("12/11/2026");
+  await page.waitForTimeout(100);
+  await expect(page.locator('input[data-at-iso="dp-1"]')).toHaveValue("2026-11-12");
+});
+
+test("DateRangePicker uncontrolled: hidden inputs keep the picked range", async ({ page }) => {
+  await page.goto(reactHarnessUrl("date-range-picker", "basic.html", { theme: "light" }));
+  await ready(page);
+  await page.locator(".at-daterange__toggle").click();
+  await page.locator('.at-daterange__popover [data-date="2026-11-10"]').first().click();
+  await page.locator('.at-daterange__popover [data-date="2026-11-12"]').first().click();
+  await page.waitForTimeout(100);
+  await expect(page.locator('input[data-at-iso="dr-1-from"]')).toHaveValue("2026-11-10");
+  await expect(page.locator('input[data-at-iso="dr-1-to"]')).toHaveValue("2026-11-12");
 });

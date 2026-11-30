@@ -27,3 +27,13 @@ test("stat strip matches mockup E at 1280", async ({ page }) => {
   expect(s.leftBorder).toBe("1px");
   expect(s.leftStyle).toBe("solid");
 });
+
+test("list: a hovered selected item keeps the selected background", async ({ page }) => {
+  await page.goto(harnessUrl("list", "states.html", { js: true, theme: "dark" }));
+  await page.waitForSelector("main[data-ready]", { state: "attached" });
+  const selected = page.locator('.at-list__item[aria-selected="true"]');
+  const bg = () => selected.evaluate((el) => getComputedStyle(el).backgroundColor);
+  const before = await bg();
+  await selected.hover();
+  expect(await bg()).toBe(before);
+});

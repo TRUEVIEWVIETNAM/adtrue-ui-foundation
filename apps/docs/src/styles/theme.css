@@ -51,3 +51,41 @@ body { font-feature-settings: "tnum" 1; }
 .at-doc-demo { margin-top: var(--at-space-2); padding: var(--at-space-6); border: 1px solid var(--at-color-border); border-radius: var(--at-radius-md); background-color: var(--at-color-bg); overflow-x: auto; }
 /* Demos show the toaster inside its frame instead of fixed to the viewport. */
 .at-doc-demo .at-toaster { position: static; width: auto; max-width: 360px; }
+
+/* "On this page": a narrow, borderless column of plain links (current section in bold). */
+@media (min-width: 72rem) {
+  .right-sidebar-container {
+    width: 14rem;
+  }
+  .right-sidebar {
+    border-inline-start: 0;
+  }
+  [data-has-sidebar][data-has-toc] .main-pane {
+    width: calc(100% - 14rem);
+  }
+  .right-sidebar-panel .sl-container {
+    width: auto;
+    max-width: none;
+  }
+}
+.right-sidebar-panel {
+  padding-inline: var(--at-space-4) var(--at-space-6);
+}
+.right-sidebar-panel h2 {
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-md);
+  font-weight: 500;
+  margin-bottom: var(--at-space-3);
+}
+.right-sidebar-panel a {
+  padding-block: var(--at-space-1);
+  font-size: var(--at-font-size-md);
+  color: var(--at-color-text-muted);
+}
+.right-sidebar-panel a:hover {
+  color: var(--at-color-text);
+}
+.right-sidebar-panel a[aria-current="true"] {
+  color: var(--at-color-text);
+  font-weight: 600;
+}

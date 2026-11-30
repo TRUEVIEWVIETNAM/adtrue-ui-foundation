@@ -1,3 +1,4 @@
+import { writeFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -30,6 +31,8 @@ async function capture(page: Page, url: string, open?: (p: Page) => Promise<void
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(url);
   await page.waitForSelector("main[data-ready]", { state: "attached" });
+  // The pointer would otherwise sit at (0,0), over the first element, and hover it on some platforms.
+  await page.mouse.move(1279, 899);
   if (open) await open(page);
   // Settle before comparing pixels: fonts loaded and two frames painted, so theme transitions have started.
   await page.evaluate(async () => {
@@ -54,6 +57,13 @@ for (const c of withReact) {
           expect(normalizeHtml(react.html), "DOM").toBe(normalizeHtml(html.html));
           expect(`${react.png.width}x${react.png.height}`).toBe(`${html.png.width}x${html.png.height}`);
           const diff = pixelmatch(html.png.data, react.png.data, null, html.png.width, html.png.height, { threshold: 0.1 });
+          if (diff / (html.png.width * html.png.height) > 0.005) {
+            // Keep both captures on failure: pixel diffs that only happen on CI are otherwise invisible.
+            for (const [name, png] of [["html.png", html.png], ["react.png", react.png]] as const) {
+              writeFileSync(info.outputPath(name), PNG.sync.write(png));
+              await info.attach(name, { path: info.outputPath(name), contentType: "image/png" });
+            }
+          }
           expect(diff / (html.png.width * html.png.height), `${diff} px differ`).toBeLessThanOrEqual(0.005);
         });
       }

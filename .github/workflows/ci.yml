@@ -26,4 +26,11 @@ jobs:
       - run: pnpm exec playwright test --grep-invert @visual
         env:
           CI: "true"
+      # Failed pixel parity tests write html.png / react.png into test-results.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-test-results
+          path: test-results
+          retention-days: 7
       - run: pnpm lint:ui

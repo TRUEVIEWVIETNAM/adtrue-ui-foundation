@@ -8,6 +8,19 @@ test("component page table of contents lists its sections", async ({ page }) => 
   await expect(toc.filter({ hasText: "Ví dụ" })).toHaveCount(1);
 });
 
+test("table of contents is a narrow, borderless column", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/components/dialog/");
+  const side = page.locator(".right-sidebar");
+  await expect(side).toBeVisible();
+  const box = (await page.locator(".right-sidebar-container").boundingBox())!;
+  expect(box.width).toBeLessThanOrEqual(240);
+  expect(await side.evaluate((el) => getComputedStyle(el).borderInlineStartWidth)).toBe("0px");
+  // The content gets the room back.
+  const main = (await page.locator(".main-pane").boundingBox())!;
+  expect(main.width).toBeGreaterThanOrEqual(1440 - 300 - 240 - 2);
+});
+
 test("light/dark buttons of an example sit on one line", async ({ page }) => {
   await page.goto("/components/dialog/");
   const tops = await page.locator(".at-doc-example").first().locator("[data-doc-theme]").evaluateAll((bs) => bs.map((b) => Math.round(b.getBoundingClientRect().top)));

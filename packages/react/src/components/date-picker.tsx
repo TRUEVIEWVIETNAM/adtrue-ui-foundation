@@ -1,5 +1,5 @@
 "use client";
-import type { InputHTMLAttributes } from "react";
+import { useState, type InputHTMLAttributes } from "react";
 import { Icon } from "@adtrue/icons";
 import { cx } from "../utils/cx";
 import { useBehaviorNode, useControlledValue } from "../utils/use-behavior";
@@ -26,9 +26,16 @@ export interface DatePickerProps extends Omit<InputHTMLAttributes<HTMLInputEleme
 }
 /** dd/mm/yyyy date input with a calendar popup; submits ISO through a hidden input. */
 export function DatePicker({ id, name, value, defaultValue, onValueChange, lang, pickLabel = "Chọn ngày", calendarLabel = "Lịch", className, ...rest }: DatePickerProps) {
-  const { ref, node, rev } = useBehaviorNode<HTMLDivElement>({ onChange: (v) => onValueChange?.(v as string) });
+  // Last picked date: a re-render must not reset the hidden input (for type=hidden, defaultValue IS the value).
+  const [picked, setPicked] = useState(defaultValue ?? "");
+  const { ref, node, rev } = useBehaviorNode<HTMLDivElement>({
+    onChange: (v) => {
+      setPicked(v as string);
+      onValueChange?.(v as string);
+    },
+  });
   useControlledValue(node, value, rev);
-  const iso = value ?? defaultValue ?? "";
+  const iso = value ?? picked;
   const fmt = lang ?? "vi";
   return (
     <div ref={ref} className="at-datepicker" data-at-datepicker="" lang={lang}>
