@@ -29,7 +29,52 @@ An 8px dot with text: the default way to show status.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `StatusDot`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Stack, StatusDot } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack as="ul" gap={1} aria-label="Trạng thái">
+      <StatusDot as="li" status="success">Online</StatusDot>
+      <StatusDot as="li" status="danger">Offline 3 giờ</StatusDot>
+      <StatusDot as="li" status="warning">Lỗi file</StatusDot>
+      <StatusDot as="li" status="info">Đang cập nhật</StatusDot>
+      <StatusDot as="li" status="neutral">Chưa kích hoạt</StatusDot>
+    </Stack>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Stack, StatusDot } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack as="ul" gap={1} aria-label="Trạng thái">
+      <StatusDot as="li" status="success">Online</StatusDot>
+      <StatusDot as="li" status="danger">Offline 3 giờ</StatusDot>
+      <StatusDot as="li" status="warning">Lỗi file</StatusDot>
+      <StatusDot as="li" status="info">Đang cập nhật</StatusDot>
+      <StatusDot as="li" status="neutral">Chưa kích hoạt</StatusDot>
+    </Stack>
+  );
+}
+```
+
+### Props of `StatusDot`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `status` | `"success" \| "warning" \| "danger" \| "info" \| "neutral"` | yes |  |
+| `as` | `"span" \| "li"` | no |  |
+| `textProps` | `HTMLAttributes<HTMLSpanElement>` | no | Extra attributes for the text span. |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 

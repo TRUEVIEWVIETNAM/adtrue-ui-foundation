@@ -30,7 +30,37 @@ Pick a value within a range.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Slider`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Slider } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <label htmlFor="sl-1">Âm lượng</label>
+      <Slider id="sl-1" min={0} max={100} defaultValue={60} />
+    </>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Slider } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Slider aria-label="Khoá" disabled defaultValue={30} />
+  );
+}
+```
+
+### Props of `Slider`
+
+No own props.
 
 ## Variants
 

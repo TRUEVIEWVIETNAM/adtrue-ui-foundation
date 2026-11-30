@@ -326,6 +326,22 @@ Drupal.behaviors.adtrueUi = {
 };
 ```
 
+## React / Next.js
+
+`@adtrue/react` renders exactly the HTML in each component file and reuses `@adtrue/js` for behavior. It is not on npm: install the release tarballs.
+
+```bash
+pnpm add ./vendor/adtrue-react-<version>.tgz ./vendor/adtrue-js-<version>.tgz ./vendor/adtrue-icons-<version>.tgz
+```
+
+- Copy the `@adtrue/css` dist to `public/adtrue-ui/` and load `adtrue-reset.css` then `adtrue.css` with `<link>` tags in the root layout. Do NOT add the `adtrue.js` script tag: React components load @adtrue/js themselves.
+- MUST NOT call `AdtrueUI.init` / `AdtrueUI.destroy` (or `init`/`destroy` from @adtrue/js) in React code; client components attach and detach their behavior on mount and unmount.
+- Static components (no `"use client"`, see `react.client` in components.json) MUST stay usable in Server Components: never add hooks to them in app code wrappers that are not marked `"use client"`.
+- Next.js: set `experimental.optimizePackageImports: ["@adtrue/react"]` in next.config, otherwise every page ships every client component and @adtrue/js.
+- When the dist is not served at `/adtrue-ui` (for example under a Next.js `basePath`), set the build-time env `ADTRUE_UI_BASE` to its URL (Next.js: `env: { ADTRUE_UI_BASE: `${basePath}/adtrue-ui` }` in next.config). Icons (sprite) and `ADTRUE_UI_BASE` from `@adtrue/icons` follow it; a single `<Icon sprite="…">` prop overrides one icon.
+- Controlled props: pickers, tabs, dialogs and menus take `value`/`onValueChange` or `open`/`onOpenChange`; the parent's value wins after every user change.
+- Prefer the component's own props and parts over adding `className`; `className` is merged onto the root and must still use only registry classes (AT-CLASS-01).
+
 ## Visual direction (non-lintable, MUST follow)
 
 The approved direction is enterprise and restrained. These cannot all be linted; follow them anyway.

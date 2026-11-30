@@ -35,7 +35,45 @@ Rows with a title, meta and actions.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `List`, `ListItem`, `ListBody`, `ListTitle`, `ListMeta`, `ListActions`, `ListLink`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { List, ListActions, ListBody, ListItem, ListLink, ListMeta, ListTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <List aria-label="Playlist">
+      <ListItem>
+        <ListBody><ListTitle data-at-longtext="">Khuyến mãi Tết</ListTitle><ListMeta>12 video · 08:30</ListMeta></ListBody>
+        <ListActions><ListLink href="#">Sửa</ListLink></ListActions>
+      </ListItem>
+      <ListItem>
+        <ListBody><ListTitle>Thông báo nội bộ</ListTitle><ListMeta>4 video · 02:10</ListMeta></ListBody>
+      </ListItem>
+    </List>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { List, ListBody, ListItem, ListMeta, ListTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <List role="listbox" aria-label="Chọn playlist">
+      <ListItem role="option" aria-selected="true" tabIndex={0}><ListBody><ListTitle>Đang chọn</ListTitle><ListMeta>12 video</ListMeta></ListBody></ListItem>
+      <ListItem role="option" aria-selected="false" tabIndex={-1}><ListBody><ListTitle>Chưa chọn</ListTitle><ListMeta>4 video</ListMeta></ListBody></ListItem>
+    </List>
+  );
+}
+```
+
+### Props of `List`
+
+No own props.
 
 ## Variants
 

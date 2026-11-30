@@ -1,4 +1,4 @@
-import type { Behavior } from "../core";
+import { controllers, emit, type Behavior } from "../core";
 
 /** Tabs: upgrades link tabs to an ARIA tablist with automatic activation. */
 export const tabs: Behavior = {
@@ -24,7 +24,10 @@ export const tabs: Behavior = {
         p.tabIndex = 0;
       }
     });
-    const select = (i: number, focus: boolean) => {
+    let current = -1;
+    const select = (i: number, focus: boolean, quiet = false) => {
+      const changed = i !== current;
+      current = i;
       tabEls.forEach((t, j) => {
         const on = i === j;
         t.setAttribute("aria-selected", String(on));
@@ -33,6 +36,7 @@ export const tabs: Behavior = {
         if (p) p.hidden = !on;
       });
       if (focus) tabEls[i].focus();
+      if (changed && !quiet) emit(el, "at:change", { value: tabEls[i].getAttribute("data-at-tab") });
     };
     const onClick = (e: Event) => {
       const t = (e.target as Element).closest<HTMLElement>(".at-tabs__tab");
@@ -51,10 +55,19 @@ export const tabs: Behavior = {
     };
     list.addEventListener("click", onClick);
     list.addEventListener("keydown", onKey);
-    select(initial, false);
+    select(initial, false, true);
+    controllers.set(el, {
+      setValue(v) {
+        const i = tabEls.findIndex((t) => t.getAttribute("data-at-tab") === v);
+        if (i >= 0) select(i, false, true);
+      },
+    });
     return () => {
+      controllers.delete(el);
       list.removeEventListener("click", onClick);
       list.removeEventListener("keydown", onKey);
+      // Keep the selection for the next attach (StrictMode, Drupal detach/attach).
+      if (current >= 0) tabEls[current].setAttribute("aria-current", "page");
     };
   },
 };

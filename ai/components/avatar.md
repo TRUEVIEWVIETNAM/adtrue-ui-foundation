@@ -33,7 +33,46 @@ A user's photo or initials, three sizes.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Avatar`, `AvatarGroup`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Avatar, AvatarGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <AvatarGroup>
+      <Avatar name="Khánh Bùi">KB</Avatar>
+      <Avatar name="Lan Anh" size="sm">LA</Avatar>
+      <Avatar name="Minh" size="lg">M</Avatar>
+    </AvatarGroup>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { ADTRUE_UI_BASE } from "@adtrue/icons";
+import { Avatar } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Avatar src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" />
+  );
+}
+```
+
+### Props of `Avatar`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `name` | `string` | no | Person's name: the accessible name of an initials avatar. |
+| `src` | `string` | no |  |
+| `alt` | `string` | no | Alt text of the image (defaults to name). |
+| `size` | `"sm" \| "md" \| "lg"` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLSpanElement>` (passed to the underlying element).
 
 ## Variants
 

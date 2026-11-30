@@ -39,7 +39,47 @@ HH:mm input with a stepped list (15 minutes by default).
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `TimePicker`.
+Client component (`"use client"`): it attaches the `timepicker` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { TimePicker } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tp-1">Giờ phát</label>
+      <TimePicker id="tp-1" name="time" defaultValue="08:00" />
+    </div>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { TimePicker } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tp-2">Giờ phát</label>
+      <TimePicker id="tp-2" name="time" defaultValue="08:00" />
+    </div>
+  );
+}
+```
+
+### Props of `TimePicker`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `step` | `number` | no | Minutes between options (default 15). |
+| `value` | `string` | no |  |
+| `defaultValue` | `string` | no |  |
+| `onValueChange` | `(value: string) => void` | no |  |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "type">` (passed to the underlying element).
 
 ## Variants
 

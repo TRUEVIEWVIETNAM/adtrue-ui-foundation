@@ -1,0 +1,38 @@
+"use client";
+import { useId } from "react";
+import { useBehaviorNode, useControlledValue } from "../utils/use-behavior";
+
+export interface MultiSelectOption {
+  label: string;
+  value?: string;
+}
+export interface MultiSelectProps {
+  id: string;
+  /** Visible label text (also the search input's accessible name). */
+  label: string;
+  name?: string;
+  options: MultiSelectOption[];
+  value?: string[];
+  defaultValue?: string[];
+  onValueChange?: (value: string[]) => void;
+}
+/** Pick several values shown as tags; drives a hidden native <select multiple> for the form. */
+export function MultiSelect({ id, label, name, options, value, defaultValue, onValueChange }: MultiSelectProps) {
+  const listId = useId();
+  const { ref, node, rev } = useBehaviorNode<HTMLDivElement>({ onChange: (v) => onValueChange?.(v as string[]) });
+  useControlledValue(node, value, rev);
+  const selected = new Set(value ?? defaultValue ?? []);
+  return (
+    <div ref={ref} className="at-multiselect" data-at-multiselect="">
+      <select className="at-multiselect__native" id={id} name={name} multiple hidden defaultValue={[...selected]}>
+        {options.map((o) => (
+          <option key={o.value ?? o.label} value={o.value}>{o.label}</option>
+        ))}
+      </select>
+      <div className="at-multiselect__control">
+        <input className="at-multiselect__input" type="text" autoComplete="off" aria-label={label} role="combobox" aria-autocomplete="list" aria-controls={listId} aria-expanded="false" />
+      </div>
+      <ul className="at-multiselect__listbox" id={listId} role="listbox" aria-multiselectable="true" hidden />
+    </div>
+  );
+}

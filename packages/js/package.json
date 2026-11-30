@@ -1,19 +1,36 @@
 {
   "name": "@adtrue/js",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/adtrue.esm.js",
+      "default": "./dist/adtrue.esm.js"
+    },
+    "./lib": {
+      "types": "./dist/types/lib.d.ts",
+      "import": "./dist/lib.js",
+      "default": "./dist/lib.js"
+    },
     "./adtrue.js": "./dist/adtrue.js",
     "./adtrue.esm.js": "./dist/adtrue.esm.js",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "src"],
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
-    "build": "esbuild src/index.ts --bundle --format=iife --global-name=AdtrueUI --target=es2020 --minify --outfile=dist/adtrue.js && esbuild src/index.ts --bundle --format=esm --target=es2020 --outfile=dist/adtrue.esm.js"
+    "build": "esbuild src/index.ts --bundle --format=iife --global-name=AdtrueUI --target=es2020 --minify --outfile=dist/adtrue.js && esbuild src/index.ts --bundle --format=esm --target=es2020 --outfile=dist/adtrue.esm.js && esbuild src/lib.ts --bundle --format=esm --target=es2020 --outfile=dist/lib.js && tsc -p tsconfig.build.json"
   },
-  "dependencies": { "@floating-ui/dom": "^1.6.12" },
-  "devDependencies": { "esbuild": "^0.24.0", "happy-dom": "^15.11.7" }
+  "dependencies": {
+    "@floating-ui/dom": "^1.6.12"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "happy-dom": "^15.11.7"
+  }
 }

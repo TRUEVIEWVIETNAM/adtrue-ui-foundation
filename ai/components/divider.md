@@ -32,7 +32,48 @@ A 1px line that separates groups of content.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Divider`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Divider } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <p>Lịch phát tuần này</p>
+      <Divider />
+      <p>Lịch phát tuần sau</p>
+    </>
+  );
+}
+```
+
+### Vertical and labelled (React)
+
+```tsx
+import { Divider } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <p>
+        Hà Nội <Divider vertical /> TP.HCM
+      </p>
+      <Divider label="hoặc" />
+    </>
+  );
+}
+```
+
+### Props of `Divider`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `vertical` | `boolean` | no | Vertical separator between inline items (role="separator"). |
+| `label` | `ReactNode` | no | Text in the middle of the line, e.g. "hoặc". |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 

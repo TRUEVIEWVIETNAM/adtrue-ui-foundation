@@ -1,10 +1,11 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readdirSync } from "node:fs";
 import { components as cssComponents, type ComponentMeta } from "@adtrue/css/registry";
 import { rules as lintRules, type Rule } from "@adtrue/lint";
 import type { TokenJson } from "@adtrue/tokens";
+import { readReactApi, type ReactComponentApi } from "./react-props";
 
 export interface AiInput {
   rules: Rule[];
@@ -14,6 +15,8 @@ export interface AiInput {
   components: ComponentMeta[];
   /** component name -> example file -> html */
   examples: Record<string, Record<string, string>>;
+  /** @adtrue/react: component name -> API and example file (.tsx) -> code */
+  react: Record<string, ReactComponentApi & { examples: Record<string, string> }>;
 }
 
 /** Read the real inputs from a built repo (tokens dist, lint rules, icon list). */
@@ -31,10 +34,47 @@ export function loadInputs(repo: string): AiInput {
         return [c.name, Object.fromEntries(readdirSync(dir).map((f) => [f, readFileSync(join(dir, f), "utf8")]))];
       }),
     ),
+    react: loadReact(join(repo, "packages", "react")),
   };
 }
 
-function componentMd(c: ComponentMeta, examples: Record<string, string>, version: string): string {
+function loadReact(reactDir: string): AiInput["react"] {
+  const api = readReactApi(reactDir);
+  return Object.fromEntries(
+    Object.entries(api).map(([name, a]) => {
+      const dir = join(reactDir, "examples", name);
+      const examples = existsSync(dir) ? Object.fromEntries(readdirSync(dir).map((f) => [f, readFileSync(join(dir, f), "utf8")])) : {};
+      return [name, { ...a, examples }];
+    }),
+  );
+}
+
+function reactSection(c: ComponentMeta, r: AiInput["react"][string] | undefined): string[] {
+  if (!r) return ["Not available in @adtrue/react; render the HTML above."];
+  const fence = (code: string) => ["```tsx", code.trim(), "```"].join("\n");
+  const out = [
+    `Import from \`@adtrue/react\`: ${r.components.map((x) => `\`${x}\``).join(", ")}.`,
+    r.client
+      ? `Client component (\`"use client"\`): it attaches the \`${c.behavior ?? "?"}\` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.`
+      : "Server-safe: no hooks and no JavaScript; use it in React Server Components.",
+    "",
+    fence(r.examples["basic.tsx"] ?? ""),
+  ];
+  for (const ex of c.examples.filter((e) => e.file !== "basic.html" && e.file !== "longtext.html")) {
+    const code = r.examples[ex.file.replace(/\.html$/, ".tsx")];
+    if (code) out.push("", `### ${ex.title.en} (React)`, "", fence(code));
+  }
+  const main = r.components[0];
+  out.push("", `### Props of \`${main}\``, "");
+  if (r.props.length) {
+    out.push("| Prop | Type | Required | Description |", "|---|---|---|---|",
+      ...r.props.map((p) => `| \`${p.name}\` | \`${cell(p.type)}\` | ${p.required ? "yes" : "no"} | ${cell(p.description)} |`));
+  } else out.push("No own props.");
+  if (r.extends.length) out.push("", `Also accepts: ${r.extends.map((e) => `\`${e}\``).join(", ")} (passed to the underlying element).`);
+  return out;
+}
+
+function componentMd(c: ComponentMeta, examples: Record<string, string>, version: string, react?: AiInput["react"][string]): string {
   const fence = (html: string) => ["```html", html.trim(), "```"].join("\n");
   const out = [header(version), `# ${c.title.en}`, "", `Class root: \`${c.root}\` · group: ${c.group}${c.behavior ? ` · JS behavior: \`data-at-${c.behavior}\`` : ""}`, "",
     "## Purpose", "", c.summary.en, "",
@@ -44,7 +84,7 @@ function componentMd(c: ComponentMeta, examples: Record<string, string>, version
   for (const ex of c.examples.filter((e) => e.file !== "basic.html" && e.file !== "longtext.html")) {
     out.push("", `### ${ex.title.en}`, "", fence(examples[ex.file] ?? ""));
   }
-  out.push("", "## React", "", "Available in M3 (@adtrue/react). Until then render the HTML above.", "",
+  out.push("", "## React", "", ...reactSection(c, react), "",
     "## Variants", "",
     `- Modifiers: ${c.modifiers.length ? c.modifiers.map((m) => `\`${c.root}--${m}\``).join(", ") : "none"}`,
     `- Elements: ${c.elements.length ? c.elements.map((e) => `\`${c.root}__${e}\``).join(", ") : "none"}`,
@@ -85,6 +125,15 @@ function componentsJson(input: AiInput) {
           behavior: c.behavior ?? null,
           noJs: c.noJs,
           files: { doc: `components/${c.name}.md`, examples: c.examples.map((e) => e.file) },
+          react: input.react[c.name]
+            ? {
+                import: "@adtrue/react",
+                components: input.react[c.name].components,
+                client: input.react[c.name].client,
+                props: input.react[c.name].props,
+                extends: input.react[c.name].extends,
+              }
+            : null,
         },
       ]),
     ),
@@ -116,6 +165,21 @@ const VISUAL_DIRECTION = [
   "Transitions and animations MUST NOT use hard-coded durations; use `var(--at-duration-*)`, which drops to 0ms under `prefers-reduced-motion: reduce`.",
 ];
 
+const REACT_RULES = [
+  "## React / Next.js", "",
+  "`@adtrue/react` renders exactly the HTML in each component file and reuses `@adtrue/js` for behavior. It is not on npm: install the release tarballs.", "",
+  "```bash",
+  "pnpm add ./vendor/adtrue-react-<version>.tgz ./vendor/adtrue-js-<version>.tgz ./vendor/adtrue-icons-<version>.tgz",
+  "```", "",
+  "- Copy the `@adtrue/css` dist to `public/adtrue-ui/` and load `adtrue-reset.css` then `adtrue.css` with `<link>` tags in the root layout. Do NOT add the `adtrue.js` script tag: React components load @adtrue/js themselves.",
+  "- MUST NOT call `AdtrueUI.init` / `AdtrueUI.destroy` (or `init`/`destroy` from @adtrue/js) in React code; client components attach and detach their behavior on mount and unmount.",
+  "- Static components (no `\"use client\"`, see `react.client` in components.json) MUST stay usable in Server Components: never add hooks to them in app code wrappers that are not marked `\"use client\"`.",
+  "- Next.js: set `experimental.optimizePackageImports: [\"@adtrue/react\"]` in next.config, otherwise every page ships every client component and @adtrue/js.",
+  "- When the dist is not served at `/adtrue-ui` (for example under a Next.js `basePath`), set the build-time env `ADTRUE_UI_BASE` to its URL (Next.js: `env: { ADTRUE_UI_BASE: `${basePath}/adtrue-ui` }` in next.config). Icons (sprite) and `ADTRUE_UI_BASE` from `@adtrue/icons` follow it; a single `<Icon sprite=\"…\">` prop overrides one icon.",
+  "- Controlled props: pickers, tabs, dialogs and menus take `value`/`onValueChange` or `open`/`onOpenChange`; the parent's value wins after every user change.",
+  "- Prefer the component's own props and parts over adding `className`; `className` is merged onto the root and must still use only registry classes (AT-CLASS-01).",
+];
+
 function rulesMd(input: AiInput): string {
   const out = [header(input.version), "# AdTRUE UI rules", "",
     "Normative rules. MUST / MUST NOT are requirements; SHOULD is a strong default. Rule IDs match the `adtrue-ui check` output.", ""];
@@ -145,6 +209,7 @@ function rulesMd(input: AiInput): string {
     "  detach: function (context, settings, trigger) { if (trigger === 'unload' && window.AdtrueUI) AdtrueUI.destroy(context); }",
     "};",
     "```", "",
+    ...REACT_RULES, "",
     "## Visual direction (non-lintable, MUST follow)", "",
     "The approved direction is enterprise and restrained. These cannot all be linted; follow them anyway.", "",
     ...VISUAL_DIRECTION.map((l) => `- ${l}`), "");
@@ -196,7 +261,7 @@ function llmsTxt(input: AiInput): string {
     "1. [Rules](./rules.md): normative MUST / MUST NOT rules with IDs, plus the visual direction.",
     "2. [Tokens](./tokens.md): every semantic token with light/dark values and when to use it; icons.",
     "3. [Decision tree](./decision-tree.md): which component fits the job.",
-    "4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript).",
+    "4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript). React / Next.js: use `@adtrue/react` instead (section React / Next.js in rules.md); every `components/<name>.md` has its React code and props.",
     "5. [Components (JSON)](./components.json): every class, modifier, element, state and required ARIA; then open `components/<name>.md` for the component you use.",
     "6. [Tokens (JSON)](./tokens.json): token data, machine-readable.",
     "",
@@ -245,7 +310,7 @@ export function generateAi(input: AiInput): Record<string, string> {
   const tokens = tokensMd(input);
   const strip = (s: string) => s.split("\n").slice(1).join("\n");
   const comps = Object.fromEntries(
-    input.components.map((c) => [`components/${c.name}.md`, componentMd(c, input.examples[c.name] ?? {}, input.version)]),
+    input.components.map((c) => [`components/${c.name}.md`, componentMd(c, input.examples[c.name] ?? {}, input.version, input.react[c.name])]),
   );
   const tree = [header(input.version), readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "templates", "decision-tree.md"), "utf8").trim(), ""].join("\n");
   return {

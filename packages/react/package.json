@@ -1,0 +1,44 @@
+{
+  "name": "@adtrue/react",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./examples/*": {
+      "types": "./dist/examples/*.d.ts",
+      "default": "./dist/examples/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.examples.json",
+    "build:harness": "tsx scripts/build-harness.ts"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "dependencies": {
+    "@adtrue/icons": "workspace:*",
+    "@adtrue/js": "workspace:*"
+  },
+  "devDependencies": {
+    "@adtrue/css": "workspace:*",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "linkedom": "^0.18.5",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "esbuild": "^0.24.0"
+  }
+}

@@ -29,7 +29,43 @@ A rotating ring while loading; slow fade under reduced motion.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Spinner`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Spinner } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Spinner />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Spinner, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack as="p" direction="row" gap={3}>
+      <Spinner size="sm" />
+      <Spinner />
+      <Spinner size="lg" />
+    </Stack>
+  );
+}
+```
+
+### Props of `Spinner`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `size` | `"sm" \| "md" \| "lg"` | no |  |
+| `label` | `string` | no | Text for screen readers. |
+
+Also accepts: `HTMLAttributes<HTMLSpanElement>` (passed to the underlying element).
 
 ## Variants
 

@@ -29,7 +29,45 @@ A brief notice in a corner, auto-hides after 5s (paused on hover or focus).
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Toaster`, `Toast`.
+Client component (`"use client"`): it attaches the `toast` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Toast, Toaster } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Toaster>
+      <Toast status="success">Đã lưu playlist</Toast>
+    </Toaster>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Toast, Toaster } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Toaster>
+      <Toast status="info">Đang đồng bộ</Toast>
+      <Toast status="danger">Không tải được video</Toast>
+    </Toaster>
+  );
+}
+```
+
+### Props of `Toaster`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `status` | `"success" \| "warning" \| "danger" \| "info"` | no |  |
+| `closeLabel` | `string` | no |  |
+| `textProps` | `HTMLAttributes<HTMLParagraphElement>` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 

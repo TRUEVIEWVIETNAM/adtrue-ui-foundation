@@ -29,7 +29,42 @@ Turns a setting on or off immediately.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Switch`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Switch } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Switch label="Tự động phát khi khởi động" defaultChecked />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Stack, Switch } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={2}>
+      <Switch label="Tắt" />
+      <Switch label="Bật" defaultChecked />
+      <Switch label="Không khả dụng" disabled />
+    </Stack>
+  );
+}
+```
+
+### Props of `Switch`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | yes |  |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role">` (passed to the underlying element).
 
 ## Variants
 

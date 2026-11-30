@@ -29,7 +29,44 @@ A short hint on hover or focus; CSS-only, JS adds delay and Esc.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Tooltip`.
+Client component (`"use client"`): it attaches the `tooltip` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { IconButton, Tooltip } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tooltip id="tt-1" content="Xuất danh sách ra Excel">
+      <IconButton label="Xuất" icon="download" />
+    </Tooltip>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { IconButton, Tooltip } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tooltip id="tt-2" content="Không có quyền xoá">
+      <IconButton label="Xoá" icon="download" />
+    </Tooltip>
+  );
+}
+```
+
+### Props of `Tooltip`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `content` | `ReactNode` | yes | The hint text. |
+| `id` | `string` | yes | Id of the tooltip; the trigger gets aria-describedby pointing to it. |
+| `children` | `ReactElement<unknown, string \| import("/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index").JSXElementConstructor<any>>` | yes | The trigger element (usually an IconButton). |
+
+Also accepts: `Omit<HTMLAttributes<HTMLSpanElement>, "content">` (passed to the underlying element).
 
 ## Variants
 

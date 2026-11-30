@@ -57,7 +57,34 @@ The navy main navigation that carries the AdTRUE identity.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Sidebar`, `SidebarBrand`, `SidebarLogo`, `SidebarNav`, `SidebarSection`, `SidebarLabel`, `SidebarCount`, `SidebarFooter`, `SidebarClose`, `SidebarItem`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { DemoSidebar } from "../_shared/layout";
+
+export default function Example() {
+  return <DemoSidebar />;
+}
+```
+
+### States (React)
+
+```tsx
+import { DemoSidebar } from "../_shared/layout";
+
+export default function Example() {
+  return <DemoSidebar id="at-nav-2" />;
+}
+```
+
+### Props of `Sidebar`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `"aria-label"` | `string` | yes | Defines a string value that labels the current element. |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 

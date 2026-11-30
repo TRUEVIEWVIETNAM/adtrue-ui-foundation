@@ -29,7 +29,50 @@ Small pill label for status or category; never solid-filled.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Badge`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Badge, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack as="p" direction="row" wrap gap={2}>
+      <Badge>Nháp</Badge>
+      <Badge status="success">Đang phát</Badge>
+      <Badge status="warning">Sắp hết hạn</Badge>
+      <Badge status="danger">Lỗi file</Badge>
+      <Badge status="info">Mới</Badge>
+    </Stack>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Badge, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack as="p" direction="row" wrap gap={2}>
+      <Badge>Nháp</Badge>
+      <Badge status="success">Đang phát</Badge>
+      <Badge status="warning">Sắp hết hạn</Badge>
+      <Badge status="danger">Lỗi file</Badge>
+      <Badge status="info">Mới</Badge>
+    </Stack>
+  );
+}
+```
+
+### Props of `Badge`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `status` | `"success" \| "warning" \| "danger" \| "info" \| "neutral"` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLSpanElement>` (passed to the underlying element).
 
 ## Variants
 

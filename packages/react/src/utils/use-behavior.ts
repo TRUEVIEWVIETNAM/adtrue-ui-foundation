@@ -1,0 +1,91 @@
+"use client";
+import { useCallback, useEffect, useReducer, useRef, type RefCallback } from "react";
+import { destroy, init, setOpen, setValue } from "@adtrue/js/lib";
+
+export interface BehaviorHandlers {
+  /** `at:change` from @adtrue/js (value differs per component). */
+  onChange?: (value: unknown) => void;
+  /** `at:openchange` from @adtrue/js. */
+  onOpenChange?: (open: boolean) => void;
+  /** `at:sort` from the table behavior in external-sort mode. */
+  onSort?: (sort: { column: string; direction: "ascending" | "descending" }) => void;
+}
+
+/**
+ * Attach @adtrue/js behaviors to the element (init on mount, destroy on unmount) and forward
+ * its at:change / at:openchange events. Safe under StrictMode: behaviors adopt React-rendered markup.
+ */
+export function useBehavior<T extends HTMLElement>(handlers: BehaviorHandlers = {}): RefCallback<T> {
+  const latest = useRef(handlers);
+  latest.current = handlers;
+  return useCallback((el: T | null) => {
+    if (!el) return;
+    const onChange = (e: Event) => {
+      // Events bubble: only this component's own root counts, not nested components.
+      if (e.target === el) latest.current.onChange?.((e as CustomEvent<{ value: unknown }>).detail.value);
+    };
+    const onOpen = (e: Event) => {
+      if (e.target === el) latest.current.onOpenChange?.((e as CustomEvent<{ open: boolean }>).detail.open);
+    };
+    const onSort = (e: Event) => {
+      if (e.target === el) latest.current.onSort?.((e as CustomEvent<{ column: string; direction: "ascending" | "descending" }>).detail);
+    };
+    el.addEventListener("at:change", onChange);
+    el.addEventListener("at:openchange", onOpen);
+    el.addEventListener("at:sort", onSort);
+    init(el);
+    return () => {
+      el.removeEventListener("at:change", onChange);
+      el.removeEventListener("at:openchange", onOpen);
+      el.removeEventListener("at:sort", onSort);
+      destroy(el);
+    };
+  }, []);
+}
+
+/**
+ * Like useBehavior, but also returns the element and a revision counter that bumps on every
+ * at:change / at:openchange — used to re-apply controlled props after the user changes the DOM.
+ */
+export function useBehaviorNode<T extends HTMLElement>(handlers: BehaviorHandlers = {}): {
+  ref: (el: T | null) => void | (() => void);
+  node: { current: T | null };
+  rev: number;
+} {
+  const node = useRef<T | null>(null);
+  const [rev, bump] = useReducer((x: number) => x + 1, 0);
+  const behaviorRef = useBehavior<T>({
+    onChange: (v) => {
+      handlers.onChange?.(v);
+      bump();
+    },
+    onOpenChange: (o) => {
+      handlers.onOpenChange?.(o);
+      bump();
+    },
+  });
+  const ref = useCallback(
+    (el: T | null) => {
+      node.current = el;
+      return behaviorRef(el);
+    },
+    [behaviorRef],
+  );
+  return { ref, node, rev };
+}
+
+/** Controlled `open`: push it into the DOM whenever it (or the user-driven revision) changes. */
+export function useControlledOpen(node: { current: HTMLElement | null }, open: boolean | undefined, rev: number): void {
+  useEffect(() => {
+    if (open !== undefined && node.current) setOpen(node.current, open);
+  }, [open, rev, node]);
+}
+
+/** Controlled `value`: push it into the DOM whenever it (or the user-driven revision) changes. */
+export function useControlledValue(node: { current: HTMLElement | null }, value: unknown, rev: number): void {
+  const key = JSON.stringify(value);
+  useEffect(() => {
+    if (value !== undefined && node.current) setValue(node.current, value);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, rev, node]);
+}

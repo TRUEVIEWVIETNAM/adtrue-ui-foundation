@@ -41,7 +41,51 @@ Shows where the current page sits. On phones only the nearest parent remains.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbCurrent`, `Breadcrumb`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Breadcrumb, BreadcrumbCurrent, BreadcrumbItem, BreadcrumbLink, BreadcrumbList } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Breadcrumb aria-label="Đường dẫn">
+      <BreadcrumbList>
+        <BreadcrumbItem><BreadcrumbLink href="#">Thiết bị</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink href="#" data-at-longtext="">Màn hình</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbCurrent>LED 01</BreadcrumbCurrent></BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Breadcrumb, BreadcrumbCurrent, BreadcrumbItem, BreadcrumbLink, BreadcrumbList } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Breadcrumb aria-label="Đường dẫn">
+      <BreadcrumbList>
+        <BreadcrumbItem><BreadcrumbLink href="#">Thiết bị</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink href="#" data-at-longtext="">Màn hình</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbCurrent>LED 01</BreadcrumbCurrent></BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+```
+
+### Props of `BreadcrumbList`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `"aria-label"` | `string` | yes | Accessible name of the nav (required). |
+| `items` | `{ label: ReactNode; href?: string; }[]` | no | Shortcut: items with href become links, the last one is the current page. Or compose children. |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 

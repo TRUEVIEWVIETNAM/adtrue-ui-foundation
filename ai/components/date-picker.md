@@ -39,7 +39,51 @@ dd/mm/yyyy date input with a calendar popup; weeks start on Monday.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `DatePicker`.
+Client component (`"use client"`): it attaches the `datepicker` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { DatePicker } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="dp-1">Ngày bắt đầu</label>
+      <DatePicker id="dp-1" name="start" defaultValue="2026-11-30" />
+    </div>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { DatePicker } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="dp-2">Ngày bắt đầu</label>
+      <DatePicker id="dp-2" name="start" />
+    </div>
+  );
+}
+```
+
+### Props of `DatePicker`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `name` | `string` | no | Form field name; the hidden input submits ISO yyyy-mm-dd. |
+| `value` | `string` | no | ISO date (controlled). |
+| `defaultValue` | `string` | no |  |
+| `onValueChange` | `(iso: string) => void` | no |  |
+| `lang` | `string` | no | Visible format: vi → dd/mm/yyyy, others ISO. Default: the page's nearest [lang] (server render assumes vi). |
+| `pickLabel` | `string` | no |  |
+| `calendarLabel` | `string` | no |  |
+| `id` | `string` | yes | Required for the hidden input pairing. |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "type">` (passed to the underlying element).
 
 ## Variants
 

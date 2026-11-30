@@ -29,7 +29,45 @@ Class root: `at-error-page` · group: feedback
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `ErrorPage`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Button, ErrorPage } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <ErrorPage code={404} title="Không tìm thấy trang" description="Đường dẫn có thể đã thay đổi." actions={<Button asChild variant="primary"><a href="#">Về trang tổng quan</a></Button>} />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Button, ErrorPage } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <ErrorPage code={403} title="Bạn không có quyền xem trang này" description="Liên hệ quản trị viên công ty." actions={<Button asChild variant="primary"><a href="#">Về trang tổng quan</a></Button>} />
+      <ErrorPage code={500} title="Hệ thống đang gặp sự cố" description="Vui lòng thử lại sau ít phút." actions={<Button asChild variant="primary"><a href="#">Về trang tổng quan</a></Button>} />
+    </>
+  );
+}
+```
+
+### Props of `ErrorPage`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `code` | `number` | yes |  |
+| `title` | `ReactNode` | yes |  |
+| `description` | `ReactNode` | no |  |
+| `actions` | `ReactNode` | no |  |
+| `titleId` | `string` | no | Id of the h1 (default `err-<code>`). |
+
+Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underlying element).
 
 ## Variants
 

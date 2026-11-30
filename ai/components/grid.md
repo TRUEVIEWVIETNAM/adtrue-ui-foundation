@@ -37,7 +37,46 @@ A 2–4 column grid that becomes one column on phones.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Grid`, `GridCell`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Grid, GridCell } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Grid cols={3}>
+      <GridCell>Hà Nội · 18 màn hình</GridCell>
+      <GridCell>TP.HCM · 20 màn hình</GridCell>
+      <GridCell data-at-longtext="">Đà Nẵng · 5 màn hình</GridCell>
+    </Grid>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Grid, GridCell } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Grid cols={2}>
+      <GridCell>Hà Nội · 18 màn hình</GridCell>
+      <GridCell>TP.HCM · 20 màn hình</GridCell>
+      <GridCell data-at-longtext="">Đà Nẵng · 5 màn hình</GridCell>
+    </Grid>
+  );
+}
+```
+
+### Props of `Grid`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `cols` | `2 \| 3 \| 4` | no | Columns from 1024px (2 from 768px, 1 on phones). |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 

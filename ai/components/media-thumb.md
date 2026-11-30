@@ -29,7 +29,54 @@ Video or image preview in 16:9, square or portrait.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `MediaThumb`, `MediaFrame`, `MediaImage`, `MediaBadge`, `MediaTitle`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { ADTRUE_UI_BASE } from "@adtrue/icons";
+import { Grid, MediaBadge, MediaFrame, MediaImage, MediaThumb, MediaTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Grid cols={3}>
+      <MediaThumb>
+        <MediaFrame><MediaImage src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="Ảnh xem trước" /><MediaBadge>00:15</MediaBadge></MediaFrame>
+        <MediaTitle data-at-longtext="">Khuyến mãi Tết 2027.mp4</MediaTitle>
+      </MediaThumb>
+    </Grid>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { ADTRUE_UI_BASE } from "@adtrue/icons";
+import { Grid, MediaBadge, MediaFrame, MediaImage, MediaThumb, MediaTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Grid cols={3}>
+      <MediaThumb shape="square">
+        <MediaFrame><MediaImage src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="Ảnh xem trước" /><MediaBadge>00:15</MediaBadge></MediaFrame>
+        <MediaTitle data-at-longtext="">Khuyến mãi Tết 2027.mp4</MediaTitle>
+      </MediaThumb>
+      <MediaThumb shape="portrait">
+        <MediaFrame><MediaImage src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="Ảnh xem trước" /><MediaBadge>00:15</MediaBadge></MediaFrame>
+        <MediaTitle data-at-longtext="">Khuyến mãi Tết 2027.mp4</MediaTitle>
+      </MediaThumb>
+    </Grid>
+  );
+}
+```
+
+### Props of `MediaThumb`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `shape` | `"square" \| "portrait"` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 

@@ -29,7 +29,48 @@ A square, icon-only button, transparent by default.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `IconButton`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { IconButton, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack direction="row" gap={1}>
+      <IconButton label="Sửa" icon="edit" />
+      <IconButton label="Thêm thao tác" icon="more_vert" />
+    </Stack>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { IconButton, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack direction="row" gap={1}>
+      <IconButton label="Đóng" icon="close" size="sm" />
+      <IconButton label="Tải xuống" icon="download" variant="secondary" />
+      <IconButton label="Xoá" icon="delete" size="lg" disabled />
+    </Stack>
+  );
+}
+```
+
+### Props of `IconButton`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | yes | Accessible name (aria-label), required. |
+| `icon` | `"warning" \| "info" \| "dashboard" \| "smart_toy" \| "perm_media" \| "queue_music" \| "calendar_month" \| "inbox" \| "monitor" \| "hub" \| "devices" \| "lan" \| "bar_chart" \| "settings" \| "person" \| "group" \| "apartment" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "add" \| "edit" \| "delete" \| "download" \| "upload" \| "filter_list" \| "more_vert" \| "chevron_left" \| "chevron_right" \| "keyboard_arrow_down" \| "close" \| "check" \| "error" \| "check_circle" \| "menu" \| "dark_mode" \| "light_mode" \| "language" \| "visibility" \| "visibility_off"` | yes |  |
+| `variant` | `"secondary"` | no |  |
+| `size` | `"sm" \| "md" \| "lg"` | no |  |
+
+Also accepts: `ButtonHTMLAttributes<HTMLButtonElement>` (passed to the underlying element).
 
 ## Variants
 

@@ -1,4 +1,4 @@
-import type { Behavior } from "../core";
+import { emit, type Behavior } from "../core";
 
 type SortDir = "ascending" | "descending";
 const collator = new Intl.Collator("vi", { numeric: true, sensitivity: "base" });
@@ -22,6 +22,11 @@ export const table: Behavior = {
       const dir: SortDir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
       tableEl.querySelectorAll("th[aria-sort]").forEach((h) => h.setAttribute("aria-sort", "none"));
       th.setAttribute("aria-sort", dir);
+      // External sort (a framework owns the rows): report the request, let the owner reorder.
+      if (wrap.getAttribute("data-at-sort") === "external") {
+        emit(wrap, "at:sort", { column: col, direction: dir });
+        return;
+      }
       const value = (tr: HTMLTableRowElement) => {
         const td = tr.querySelector<HTMLElement>(`[data-col="${col}"]`);
         return td?.getAttribute("data-sort-value") ?? td?.textContent?.trim() ?? "";
@@ -30,6 +35,7 @@ export const table: Behavior = {
       tbody.append(...rows);
     };
 
+    let initial = true;
     const syncSelection = () => {
       const boxes = rowBoxes();
       const checked = boxes.filter((b) => b.checked).length;
@@ -45,6 +51,10 @@ export const table: Behavior = {
       if (bulk) bulk.hidden = checked === 0;
       if (count) count.textContent = String(checked);
       wrap.dispatchEvent(new CustomEvent("at:selectionchange", { bubbles: true, detail: { count: checked } }));
+      if (!initial) {
+        const ids = boxes.filter((b) => b.checked).map((b) => { const tr = b.closest("tr"); return tr?.id || tr?.dataset.id || ""; });
+        emit(wrap, "at:change", { value: ids });
+      }
     };
 
     const toggleColumn = (input: HTMLInputElement) => {
@@ -69,6 +79,7 @@ export const table: Behavior = {
     wrap.addEventListener("click", onClick);
     wrap.addEventListener("change", onChange);
     syncSelection();
+    initial = false;
     return () => {
       wrap.removeEventListener("click", onClick);
       wrap.removeEventListener("change", onChange);

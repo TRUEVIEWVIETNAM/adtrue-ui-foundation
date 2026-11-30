@@ -37,7 +37,42 @@ Label–value pairs in two columns (one on phones).
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `DescriptionList`, `DescriptionRow`, `DescriptionTerm`, `DescriptionDetail`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { DescriptionDetail, DescriptionList, DescriptionRow, DescriptionTerm } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <DescriptionList>
+      <DescriptionRow><DescriptionTerm>Mã màn hình</DescriptionTerm><DescriptionDetail>LED-HN-001</DescriptionDetail></DescriptionRow>
+      <DescriptionRow><DescriptionTerm>Vị trí</DescriptionTerm><DescriptionDetail data-at-longtext="">Vincom Bà Triệu</DescriptionDetail></DescriptionRow>
+      <DescriptionRow><DescriptionTerm>Độ phân giải</DescriptionTerm><DescriptionDetail>1920 × 1080</DescriptionDetail></DescriptionRow>
+    </DescriptionList>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { DescriptionDetail, DescriptionList, DescriptionRow, DescriptionTerm } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <DescriptionList>
+      <DescriptionRow><DescriptionTerm>Mã màn hình</DescriptionTerm><DescriptionDetail>LED-HN-001</DescriptionDetail></DescriptionRow>
+      <DescriptionRow><DescriptionTerm>Vị trí</DescriptionTerm><DescriptionDetail data-at-longtext="">Vincom Bà Triệu</DescriptionDetail></DescriptionRow>
+      <DescriptionRow><DescriptionTerm>Độ phân giải</DescriptionTerm><DescriptionDetail>1920 × 1080</DescriptionDetail></DescriptionRow>
+    </DescriptionList>
+  );
+}
+```
+
+### Props of `DescriptionList`
+
+No own props.
 
 ## Variants
 

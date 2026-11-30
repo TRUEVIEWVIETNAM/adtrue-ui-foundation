@@ -37,7 +37,52 @@ Single-line text input, optionally with a prefix or suffix.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Input`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Input } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <label htmlFor="in-1">Tên màn hình</label>
+      <Input id="in-1" type="text" placeholder="Ví dụ: LED 01" />
+    </>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Input, Stack } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+
+export default function Example() {
+  return (
+    <Stack gap={2}>
+      <Input aria-label="Lỗi" invalid defaultValue="LED" />
+      <Input aria-label="Không sửa được" disabled defaultValue="Khoá" />
+      <Input prefix={<Icon name="search" size={16} />} aria-label="Tìm" placeholder="Tìm" />
+      <Input suffix="giây" aria-label="Thời lượng" defaultValue="15" />
+      <Input size="sm" aria-label="Nhỏ" placeholder="Nhỏ" />
+      <Input size="lg" aria-label="Lớn" placeholder="Lớn" />
+    </Stack>
+  );
+}
+```
+
+### Props of `Input`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `size` | `"sm" \| "md" \| "lg"` | no |  |
+| `prefix` | `ReactNode` | no | Icon or text before the value; wraps the input in at-input__wrap. |
+| `suffix` | `ReactNode` | no | Unit or icon after the value. |
+| `invalid` | `boolean` | no | Sets aria-invalid="true". Point aria-describedby at the error. |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "prefix">` (passed to the underlying element).
 
 ## Variants
 

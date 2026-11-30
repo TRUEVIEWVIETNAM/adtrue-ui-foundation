@@ -49,7 +49,54 @@ Expandable hierarchy built on <details>.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Tree`, `TreeGroup`, `TreeLeaf`.
+Client component (`"use client"`): it attaches the `tree` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Tree, TreeGroup, TreeLeaf } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tree aria-label="Nhóm màn hình">
+      <TreeGroup label="Hà Nội" defaultOpen>
+        <TreeLeaf href="#" data-at-longtext="">Vincom Bà Triệu · LED 01</TreeLeaf>
+        <TreeLeaf href="#">Royal City · LCD 04</TreeLeaf>
+      </TreeGroup>
+      <TreeGroup label="TP.HCM">
+        <TreeLeaf href="#">Aeon Tân Phú · Kiosk 03</TreeLeaf>
+      </TreeGroup>
+    </Tree>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Tree, TreeGroup, TreeLeaf } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tree aria-label="Nhóm màn hình">
+      <TreeGroup label="Hà Nội" defaultOpen>
+        <TreeLeaf href="#" data-at-longtext="">Vincom Bà Triệu · LED 01</TreeLeaf>
+        <TreeLeaf href="#">Royal City · LCD 04</TreeLeaf>
+      </TreeGroup>
+      <TreeGroup label="TP.HCM">
+        <TreeLeaf href="#">Aeon Tân Phú · Kiosk 03</TreeLeaf>
+      </TreeGroup>
+    </Tree>
+  );
+}
+```
+
+### Props of `Tree`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `"aria-label"` | `string` | yes | Defines a string value that labels the current element. |
+
+Also accepts: `HTMLAttributes<HTMLUListElement>` (passed to the underlying element).
 
 ## Variants
 

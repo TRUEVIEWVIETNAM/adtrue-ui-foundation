@@ -17,6 +17,7 @@
     "@astrojs/markdown-remark": "^7.3.0",
     "@astrojs/starlight": "^0.43.2",
     "astro": "^7.4.13",
-    "@adtrue/js": "workspace:*"
+    "@adtrue/js": "workspace:*",
+    "@adtrue/react": "workspace:*"
   }
 }

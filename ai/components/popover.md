@@ -41,7 +41,50 @@ A floating box with free content (filters, quick details).
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Popover`.
+Client component (`"use client"`): it attaches the `popover` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Checkbox, Popover } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+
+export default function Example() {
+  return (
+    <Popover trigger={<><Icon name="filter_list" size={16} />Bộ lọc</>} label="Bộ lọc" title="Lọc màn hình">
+      <Checkbox label="Chỉ màn hình online" labelProps={{ "data-at-longtext": "" } as React.HTMLAttributes<HTMLSpanElement>} defaultChecked />
+    </Popover>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Checkbox, Popover } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+
+export default function Example() {
+  return (
+    <Popover trigger={<><Icon name="filter_list" size={16} />Bộ lọc</>} label="Bộ lọc" title="Lọc màn hình" defaultOpen>
+      <Checkbox label="Chỉ màn hình online" labelProps={{ "data-at-longtext": "" } as React.HTMLAttributes<HTMLSpanElement>} defaultChecked />
+    </Popover>
+  );
+}
+```
+
+### Props of `Popover`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `trigger` | `ReactNode` | yes | Trigger content (icon + text). |
+| `label` | `string` | yes | Accessible name of the floating box. |
+| `title` | `ReactNode` | no |  |
+| `open` | `boolean` | no |  |
+| `defaultOpen` | `boolean` | no |  |
+| `onOpenChange` | `(open: boolean) => void` | no |  |
+| `align` | `"end" \| "start"` | no |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "title" | "onToggle">` (passed to the underlying element).
 
 ## Variants
 

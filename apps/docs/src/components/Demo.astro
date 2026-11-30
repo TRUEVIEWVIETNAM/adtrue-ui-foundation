@@ -5,12 +5,14 @@ interface Props {
   id: string;
   title: string;
   html: string;
+  /** Matching @adtrue/react example (.tsx source), when there is one. */
+  tsx?: string;
   lang: "vi" | "en";
 }
-const { id, title, html, lang } = Astro.props;
+const { id, title, html, tsx, lang } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const live = html.replaceAll("/adtrue-ui/", `${base}/adtrue-ui/`);
-const t = lang === "vi" ? { light: "Sáng", dark: "Tối", theme: "Chế độ màu của ví dụ", react: "Bản React có ở M3 (@adtrue/react)." } : { light: "Light", dark: "Dark", theme: "Example color mode", react: "The React version arrives in M3 (@adtrue/react)." };
+const t = lang === "vi" ? { light: "Sáng", dark: "Tối", theme: "Chế độ màu của ví dụ", react: "Chưa có bản React cho ví dụ này." } : { light: "Light", dark: "Dark", theme: "Example color mode", react: "No React version of this example yet." };
 ---
 <section class="at-doc-example" aria-labelledby={`${id}-title`}>
   <div class="at-doc-example__bar not-content">
@@ -23,7 +25,7 @@ const t = lang === "vi" ? { light: "Sáng", dark: "Tối", theme: "Chế độ m
   <div class="at-doc-demo at-root not-content" data-theme="light" set:html={live} />
   <Tabs>
     <TabItem label="HTML"><Code code={html.trim()} lang="html" /></TabItem>
-    <TabItem label="React"><p>{t.react}</p></TabItem>
+    <TabItem label="React">{tsx ? <Code code={tsx.trim()} lang="tsx" /> : <p>{t.react}</p>}</TabItem>
   </Tabs>
 </section>
 <script>

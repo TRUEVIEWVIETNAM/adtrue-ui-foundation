@@ -40,7 +40,56 @@ Buttons in primary, secondary, ghost and danger variants, three sizes.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Button`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Button, Stack } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+
+export default function Example() {
+  return (
+    <Stack direction="row" wrap gap={2}>
+      <Button variant="primary" icon={<Icon name="add" size={16} />}>Thêm màn hình</Button>
+      <Button variant="secondary">Xuất báo cáo</Button>
+      <Button variant="ghost">Huỷ</Button>
+      <Button variant="danger" icon={<Icon name="delete" size={16} />}>Xoá</Button>
+    </Stack>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Button, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack direction="row" wrap gap={2}>
+      <Button variant="primary" size="sm">Nhỏ</Button>
+      <Button variant="primary">Vừa</Button>
+      <Button variant="primary" size="lg">Lớn</Button>
+      <Button variant="primary" disabled>Không khả dụng</Button>
+      <Button variant="primary" loading>Đang lưu</Button>
+    </Stack>
+  );
+}
+```
+
+### Props of `Button`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `variant` | `"danger" \| "primary" \| "secondary" \| "ghost"` | no |  |
+| `size` | `"sm" \| "md" \| "lg"` | no |  |
+| `block` | `boolean` | no | Full width. |
+| `loading` | `boolean` | no | Working: aria-busy + spinner, clicks ignored; the label stays and is announced politely. |
+| `icon` | `ReactNode` | no | Leading icon (e.g. <Icon name="add" size={16} />); the label is wrapped in at-btn__label. |
+| `asChild` | `boolean` | no | Render on your own element (e.g. a link) instead of <button>. |
+| `ref` | `Ref<HTMLButtonElement>` | no |  |
+
+Also accepts: `ButtonHTMLAttributes<HTMLButtonElement>` (passed to the underlying element).
 
 ## Variants
 

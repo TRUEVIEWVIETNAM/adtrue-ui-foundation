@@ -38,7 +38,63 @@ Modal built on native <dialog>: traps focus, closes on Esc, returns focus.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Dialog`, `DialogTrigger`, `DialogClose`.
+Client component (`"use client"`): it attaches the `dialog` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Button, Dialog, DialogClose, DialogTrigger } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <DialogTrigger target="dlg-1" variant="primary">Mở</DialogTrigger>
+      <Dialog
+        id="dlg-1"
+        title="Lên lịch phát"
+        closeLabel="Đóng"
+        footer={<><DialogClose variant="secondary">Huỷ</DialogClose><Button variant="primary">Lưu</Button></>}
+      >
+        <p>Playlist sẽ phát trên 12 màn hình đã chọn.</p>
+      </Dialog>
+    </>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Button, Dialog } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Dialog
+      inline
+      titleId="dlg-inline-t"
+      title="Không có JS"
+      footer={<Button asChild variant="secondary"><a href="#">Quay lại</a></Button>}
+    >
+      <p>Trang riêng của hộp thoại hiện nó trong luồng trang.</p>
+    </Dialog>
+  );
+}
+```
+
+### Props of `Dialog`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `title` | `ReactNode` | yes |  |
+| `titleId` | `string` | no | Id of the title (default `<id>-t`). |
+| `closeLabel` | `string` | no | Accessible name of the header close button; omit to hide it. |
+| `footer` | `ReactNode` | no |  |
+| `size` | `"sm" \| "md" \| "lg"` | no |  |
+| `open` | `boolean` | no | Controlled modal state. |
+| `onOpenChange` | `(open: boolean) => void` | no |  |
+| `inline` | `boolean` | no | Render as an open, non-modal dialog in the page flow (the no-JS route view). |
+| `side` | `"end" \| "start"` | no | Drawer only: slide from the left. |
+
+Also accepts: `Omit<DialogHTMLAttributes<HTMLDialogElement>, "title" | "open">` (passed to the underlying element).
 
 ## Variants
 

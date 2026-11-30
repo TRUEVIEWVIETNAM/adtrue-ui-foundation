@@ -1,5 +1,5 @@
-import type { Behavior } from "../core";
-import { addDays, addMonths, Calendar, strings } from "../calendar";
+import { controllers, emit, generated, type Behavior } from "../core";
+import { addDays, addMonths, Calendar, fromISO, strings, toISO } from "../calendar";
 import { restoreFocus } from "../focus";
 import { float, onOutside } from "../overlay";
 import { iconButton, langOf, splitDateInput } from "./datepicker";
@@ -14,20 +14,25 @@ export const daterange: Behavior = {
     if (!fromIn || !toIn) return;
     const lang = langOf(el);
     const s = strings(lang);
-    const from = splitDateInput(fromIn, lang);
-    const to = splitDateInput(toIn, lang);
-    const toggle = iconButton("at-daterange__toggle", s.pickRange, "calendar_month");
-    const pop = document.createElement("div");
-    pop.className = "at-daterange__popover";
-    pop.setAttribute("role", "dialog");
-    pop.setAttribute("aria-label", s.pickRange);
-    pop.hidden = true;
-    const presets = document.createElement("div");
+    const emitRange = () => emit(el, "at:change", { value: { from: from.get() ? toISO(from.get()!) : "", to: to.get() ? toISO(to.get()!) : "" } });
+    const from = splitDateInput(fromIn, lang, () => emitRange());
+    const to = splitDateInput(toIn, lang, () => emitRange());
+    // Adopt toggle/popover rendered by a framework, or create them; presets and calendars are always generated inside.
+    const toggle = el.querySelector<HTMLButtonElement>(":scope > .at-daterange__toggle") ?? iconButton("at-daterange__toggle", s.pickRange, "calendar_month");
+    const pop = el.querySelector<HTMLElement>(":scope > .at-daterange__popover") ?? generated(document.createElement("div"));
+    if (!pop.isConnected) {
+      pop.className = "at-daterange__popover";
+      pop.setAttribute("role", "dialog");
+      pop.setAttribute("aria-label", s.pickRange);
+      pop.hidden = true;
+    }
+    const presets = generated(document.createElement("div"));
     presets.className = "at-daterange__presets";
-    const cals = document.createElement("div");
+    const cals = generated(document.createElement("div"));
     cals.className = "at-daterange__calendars";
     pop.append(presets, cals);
-    el.append(toggle, pop);
+    if (!toggle.isConnected) el.append(toggle);
+    if (!pop.isConnected) el.append(pop);
 
     const today = () => new Date(new Date().setHours(0, 0, 0, 0));
     let a: Date | null = from.get();
@@ -41,9 +46,10 @@ export const daterange: Behavior = {
       pop.removeAttribute("style");
       if (focus) restoreFocus(toggle);
     };
-    const commit = () => {
+    const commit = (quiet = false) => {
       from.set(a);
       to.set(b);
+      if (!quiet) emitRange();
     };
     const pick = (d: Date) => {
       if (!a || b) {
@@ -108,13 +114,26 @@ export const daterange: Behavior = {
       stopFloat = float(toggle, pop, "bottom-end");
       first.focusDay();
     };
-    toggle.addEventListener("click", () => (pop.hidden ? open() : close(true)));
+    const onToggle = () => (pop.hidden ? open() : close(true));
+    toggle.addEventListener("click", onToggle);
     const stopOutside = onOutside([el], () => !pop.hidden && close(false));
+    controllers.set(el, {
+      setValue(v) {
+        const r = (v ?? {}) as { from?: string; to?: string };
+        a = fromISO(r.from);
+        b = fromISO(r.to);
+        commit(true);
+      },
+    });
     return () => {
+      controllers.delete(el);
       stopOutside();
       close(false);
-      toggle.remove();
-      pop.remove();
+      toggle.removeEventListener("click", onToggle);
+      presets.remove();
+      cals.remove();
+      if (toggle.hasAttribute("data-at-generated")) toggle.remove();
+      if (pop.hasAttribute("data-at-generated")) pop.remove();
       from.restore();
       to.restore();
     };

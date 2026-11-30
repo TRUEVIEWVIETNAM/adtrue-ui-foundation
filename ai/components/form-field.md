@@ -29,7 +29,46 @@ Label, control, hint and error message together.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `FormField`, `FormFieldLabel`, `FormFieldControl`, `FormFieldHint`, `FormFieldError`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { FormField, FormFieldControl, FormFieldHint, FormFieldLabel, Input } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <FormField>
+      <FormFieldLabel htmlFor="ff-1">Tên playlist</FormFieldLabel>
+      <FormFieldControl><Input id="ff-1" aria-describedby="ff-1-h" /></FormFieldControl>
+      <FormFieldHint id="ff-1-h">Tối đa 80 ký tự.</FormFieldHint>
+    </FormField>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { FormField, FormFieldControl, FormFieldError, FormFieldLabel, Input } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <FormField required>
+      <FormFieldLabel htmlFor="ff-2">Tên playlist</FormFieldLabel>
+      <FormFieldControl><Input id="ff-2" required invalid aria-describedby="ff-2-e" /></FormFieldControl>
+      <FormFieldError id="ff-2-e">Không được để trống.</FormFieldError>
+    </FormField>
+  );
+}
+```
+
+### Props of `FormField`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `required` | `boolean` | no | Shows a decorative asterisk; also set `required` on the control. |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 

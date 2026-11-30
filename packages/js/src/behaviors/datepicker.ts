@@ -1,4 +1,4 @@
-import type { Behavior } from "../core";
+import { controllers, emit, generated, type Behavior } from "../core";
 import { Calendar, formatDate, fromISO, parseDate, strings, toISO } from "../calendar";
 import { restoreFocus } from "../focus";
 import { float, onOutside, spriteUrl } from "../overlay";
@@ -6,19 +6,36 @@ import { float, onOutside, spriteUrl } from "../overlay";
 /** Lang for date formatting: nearest [lang], defaulting to vi. */
 export const langOf = (el: Element) => el.closest("[lang]")?.getAttribute("lang") || "vi";
 
-/** Replace a native date input with a text input (display format) plus a hidden ISO input carrying the name. */
-export function splitDateInput(input: HTMLInputElement, lang: string) {
+/**
+ * Replace a native date input with a text input (display format) plus a hidden ISO input carrying the name.
+ * Adopt mode: when the input is already text and a sibling `input[data-at-iso]` exists (framework-rendered), reuse them.
+ * `onUserChange` fires when the user types a valid date or clears it.
+ */
+export function splitDateInput(input: HTMLInputElement, lang: string, onUserChange?: (d: Date | null) => void) {
+  const next = input.nextElementSibling;
+  const existing =
+    input.type === "date"
+      ? null
+      : (input.id && input.parentElement?.querySelector<HTMLInputElement>(`input[type="hidden"][data-at-iso="${CSS.escape(input.id)}"]`)) ||
+        (next instanceof HTMLInputElement && next.type === "hidden" && next.hasAttribute("data-at-iso") ? next : null);
+  const adopted = !!existing;
   const name = input.getAttribute("name");
   const placeholder = input.getAttribute("placeholder");
-  const hidden = document.createElement("input");
-  hidden.type = "hidden";
-  if (name) hidden.name = name;
-  hidden.value = input.value;
-  input.removeAttribute("name");
-  input.type = "text";
-  input.placeholder = lang.startsWith("vi") ? "dd/mm/yyyy" : "yyyy-mm-dd";
-  input.value = formatDate(fromISO(hidden.value), lang);
-  input.after(hidden);
+  const hidden = existing ?? generated(document.createElement("input"));
+  if (!adopted) {
+    hidden.type = "hidden";
+    hidden.setAttribute("data-at-iso", input.id || "");
+    if (name) hidden.name = name;
+    hidden.value = input.value;
+    input.removeAttribute("name");
+    input.type = "text";
+    input.placeholder = lang.startsWith("vi") ? "dd/mm/yyyy" : "yyyy-mm-dd";
+    input.value = formatDate(fromISO(hidden.value), lang);
+    // Keep the attribute in sync too, so form reset and server-rendered twins show the display format.
+    if (input.value) input.setAttribute("value", input.value);
+    else input.removeAttribute("value");
+    input.after(hidden);
+  }
   const set = (d: Date | null) => {
     hidden.value = d ? toISO(d) : "";
     input.value = formatDate(d, lang);
@@ -26,15 +43,22 @@ export function splitDateInput(input: HTMLInputElement, lang: string) {
     hidden.dispatchEvent(new Event("change", { bubbles: true }));
   };
   const onChange = () => {
-    if (!input.value.trim()) return set(null);
+    if (!input.value.trim()) {
+      set(null);
+      onUserChange?.(null);
+      return;
+    }
     const d = parseDate(input.value, lang);
-    if (d) set(d);
-    else input.setAttribute("aria-invalid", "true");
+    if (d) {
+      set(d);
+      onUserChange?.(d);
+    } else input.setAttribute("aria-invalid", "true");
   };
   input.addEventListener("change", onChange);
-  /** Put the native date input back (for destroy / Drupal detach). */
+  /** Put the native date input back (for destroy / Drupal detach); adopted markup is left as rendered. */
   const restore = () => {
     input.removeEventListener("change", onChange);
+    if (adopted) return;
     input.type = "date";
     input.value = hidden.value;
     if (name) input.setAttribute("name", name);
@@ -46,7 +70,7 @@ export function splitDateInput(input: HTMLInputElement, lang: string) {
 }
 
 export function iconButton(cls: string, label: string, icon: string): HTMLButtonElement {
-  const b = document.createElement("button");
+  const b = generated(document.createElement("button"));
   b.type = "button";
   b.className = `at-icon-btn at-icon-btn--sm ${cls}`;
   b.setAttribute("aria-label", label);
@@ -65,14 +89,19 @@ export const datepicker: Behavior = {
     if (!input) return;
     const lang = langOf(el);
     const s = strings(lang);
-    const value = splitDateInput(input, lang);
-    const toggle = iconButton("at-datepicker__toggle", s.pick, "calendar_month");
-    const pop = document.createElement("div");
-    pop.className = "at-datepicker__popover";
-    pop.setAttribute("role", "dialog");
-    pop.setAttribute("aria-label", s.calendar);
-    pop.hidden = true;
-    el.append(toggle, pop);
+    const changed = (d: Date | null) => emit(el, "at:change", { value: d ? toISO(d) : "" });
+    const value = splitDateInput(input, lang, changed);
+    // Adopt toggle/popover rendered by a framework, or create them.
+    const toggle = el.querySelector<HTMLButtonElement>(":scope > .at-datepicker__toggle") ?? iconButton("at-datepicker__toggle", s.pick, "calendar_month");
+    const pop = el.querySelector<HTMLElement>(":scope > .at-datepicker__popover") ?? generated(document.createElement("div"));
+    if (!pop.isConnected) {
+      pop.className = "at-datepicker__popover";
+      pop.setAttribute("role", "dialog");
+      pop.setAttribute("aria-label", s.calendar);
+      pop.hidden = true;
+    }
+    if (!toggle.isConnected) el.append(toggle);
+    if (!pop.isConnected) el.append(pop);
     let stopFloat: (() => void) | undefined;
     const close = (focus: boolean) => {
       pop.hidden = true;
@@ -85,6 +114,7 @@ export const datepicker: Behavior = {
     const start = () => value.get() ?? new Date(new Date().setHours(0, 0, 0, 0));
     const cal = new Calendar(lang, { month: start(), focus: start() }, (d) => {
       value.set(d);
+      changed(d);
       close(true);
     }, undefined, () => close(true));
     pop.append(cal.el);
@@ -97,13 +127,18 @@ export const datepicker: Behavior = {
       stopFloat = float(input, pop);
       cal.focusDay();
     };
-    toggle.addEventListener("click", () => (pop.hidden ? open() : close(true)));
+    const onToggle = () => (pop.hidden ? open() : close(true));
+    toggle.addEventListener("click", onToggle);
     const stopOutside = onOutside([el], () => !pop.hidden && close(false));
+    controllers.set(el, { setValue: (v) => value.set(fromISO(String(v ?? ""))) });
     return () => {
+      controllers.delete(el);
       stopOutside();
       close(false);
-      toggle.remove();
-      pop.remove();
+      toggle.removeEventListener("click", onToggle);
+      cal.el.remove();
+      if (toggle.hasAttribute("data-at-generated")) toggle.remove();
+      if (pop.hasAttribute("data-at-generated")) pop.remove();
       value.restore();
     };
   },

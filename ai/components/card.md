@@ -37,7 +37,53 @@ A white block with a 1px border and 8px radius.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Card`, `CardHeader`, `CardTitle`, `CardActions`, `CardLink`, `CardBody`, `CardFooter`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Card, CardActions, CardBody, CardFooter, CardHeader, CardLink, CardTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Card aria-labelledby="cd-516">
+      <CardHeader>
+        <CardTitle id="cd-516">Màn hình cần chú ý</CardTitle>
+        <CardActions><CardLink href="#">Xem tất cả</CardLink></CardActions>
+      </CardHeader>
+      <CardBody><p>3 màn hình offline hơn 1 giờ.</p></CardBody>
+      <CardFooter>Cập nhật 09:27</CardFooter>
+    </Card>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Card, CardActions, CardBody, CardFooter, CardHeader, CardLink, CardTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Card flush aria-labelledby="cd-926">
+      <CardHeader>
+        <CardTitle id="cd-926">Bảng phát</CardTitle>
+        <CardActions><CardLink href="#">Xem tất cả</CardLink></CardActions>
+      </CardHeader>
+      <CardBody><p>Thẻ flush dùng cho bảng bên trong.</p></CardBody>
+      <CardFooter>Cập nhật 09:27</CardFooter>
+    </Card>
+  );
+}
+```
+
+### Props of `Card`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `flush` | `boolean` | no | No padding (for a table inside). |
+| `as` | `"section" \| "div" \| "article"` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 

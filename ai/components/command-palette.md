@@ -41,7 +41,58 @@ Quick search for pages and actions, Ctrl/⌘+K. Needs JS; without it the trigger
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `CommandPalette`.
+Client component (`"use client"`): it attaches the `command` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { CommandPalette } from "@adtrue/react";
+
+const items = [
+  { group: "Trang", label: "Tổng quan", href: "#tong-quan" },
+  { group: "Trang", label: "Thư viện media", href: "#media" },
+  { group: "Màn hình", label: "Vincom Bà Triệu · LED 01", href: "#led-01" },
+  { group: "Thao tác", label: "Tạo playlist", href: "#playlist-moi" },
+];
+
+export default function Example() {
+  return (
+    <CommandPalette id="cmd-1" items={items} searchHref="search" triggerLabel={<span data-at-longtext="">Tìm nhanh</span>} />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { CommandPalette } from "@adtrue/react";
+
+const items = [
+  { group: "Trang", label: "Tổng quan", href: "#tong-quan" },
+  { group: "Trang", label: "Thư viện media", href: "#media" },
+  { group: "Màn hình", label: "Vincom Bà Triệu · LED 01", href: "#led-01" },
+  { group: "Thao tác", label: "Tạo playlist", href: "#playlist-moi" },
+];
+
+export default function Example() {
+  return (
+    <CommandPalette id="cmd-2" items={items} searchHref="search" triggerLabel={<span data-at-longtext="">Tìm nhanh</span>} />
+  );
+}
+```
+
+### Props of `CommandPalette`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `items` | `CommandItem[]` | yes |  |
+| `searchHref` | `string` | yes | Search page the trigger links to without JS. |
+| `triggerLabel` | `ReactNode` | yes | Trigger content (after the search icon). |
+| `label` | `string` | no | Dialog name. |
+| `inputLabel` | `string` | no |  |
+| `placeholder` | `string` | no |  |
+| `emptyText` | `string` | no |  |
+| `shortcut` | `string` | no |  |
 
 ## Variants
 

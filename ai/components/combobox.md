@@ -41,7 +41,51 @@ Type to filter suggestions; diacritic-insensitive.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Combobox`.
+Client component (`"use client"`): it attaches the `combobox` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Combobox } from "@adtrue/react";
+
+const options = ["Vincôm Bà Triệu · LED 01", "Aeon Tân Phú · Kiosk 03", "Big C Đà Nẵng · LCD 12", "Royal City · LCD 04"];
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="cb-1">Màn hình</label>
+      <Combobox id="cb-1" options={options} placeholder="Gõ để tìm…" />
+    </div>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Combobox } from "@adtrue/react";
+
+const options = ["Vincôm Bà Triệu · LED 01", "Aeon Tân Phú · Kiosk 03", "Big C Đà Nẵng · LCD 12", "Royal City · LCD 04"];
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="cb-2">Màn hình</label>
+      <Combobox id="cb-2" options={options} placeholder="Gõ để tìm…" defaultValue="Aeon Tân Phú · Kiosk 03" />
+    </div>
+  );
+}
+```
+
+### Props of `Combobox`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `options` | `string[]` | yes |  |
+| `value` | `string` | no |  |
+| `defaultValue` | `string` | no |  |
+| `onValueChange` | `(value: string) => void` | no |  |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue">` (passed to the underlying element).
 
 ## Variants
 

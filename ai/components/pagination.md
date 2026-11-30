@@ -53,7 +53,66 @@ Page through a list; on phones only “Page 3 / 12” and two buttons.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `PaginationList`, `PaginationSummary`, `PaginationPage`, `PaginationEllipsis`, `PaginationPrev`, `PaginationNext`, `Pagination`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Pagination, PaginationEllipsis, PaginationList, PaginationNext, PaginationPage, PaginationPrev, PaginationSummary } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Pagination aria-label="Phân trang">
+      <PaginationPrev href="?page=2" label="Trang trước" />
+      <PaginationList>
+        <PaginationPage href="?page=1">1</PaginationPage>
+        <PaginationEllipsis />
+        <PaginationPage href="?page=3" current>3</PaginationPage>
+        <PaginationPage href="?page=4">4</PaginationPage>
+        <PaginationEllipsis />
+        <PaginationPage href="?page=12">12</PaginationPage>
+      </PaginationList>
+      <PaginationSummary data-at-longtext="">Trang 3 / 12</PaginationSummary>
+      <PaginationNext href="?page=4" label="Trang sau" />
+    </Pagination>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Pagination, PaginationEllipsis, PaginationList, PaginationNext, PaginationPage, PaginationPrev, PaginationSummary } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Pagination aria-label="Phân trang">
+      <PaginationPrev href="?page=1" label="Trang trước" />
+      <PaginationList>
+        <PaginationPage href="?page=1">1</PaginationPage>
+        <PaginationEllipsis />
+        <PaginationPage href="?page=2" current>2</PaginationPage>
+        <PaginationPage href="?page=3">3</PaginationPage>
+        <PaginationEllipsis />
+        <PaginationPage href="?page=12">12</PaginationPage>
+      </PaginationList>
+      <PaginationSummary data-at-longtext="">Trang 2 / 12</PaginationSummary>
+      <PaginationNext href="?page=3" label="Trang sau" />
+    </Pagination>
+  );
+}
+```
+
+### Props of `PaginationList`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `"aria-label"` | `string` | yes | Defines a string value that labels the current element. |
+| `page` | `number` | no | Auto mode: current page and page count (or compose the parts yourself). |
+| `count` | `number` | no |  |
+| `hrefFor` | `(page: number) => string` | no |  |
+| `labels` | `{ prev: string; next: string; summary: (page: number, count: number) => string; }` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 

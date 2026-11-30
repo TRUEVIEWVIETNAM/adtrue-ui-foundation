@@ -29,7 +29,48 @@ Steps of a process; horizontal on desktop, vertical on phones.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Stepper`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Stepper } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stepper
+      aria-label="Tạo chiến dịch"
+      current={1}
+      steps={["Tải video", "Tạo playlist", "Chọn màn hình", "Lên lịch"]}
+    />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Stepper } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stepper
+      aria-label="Tạo chiến dịch"
+      current={3}
+      steps={["Tải video", "Tạo playlist", "Chọn màn hình", "Lên lịch"]}
+    />
+  );
+}
+```
+
+### Props of `Stepper`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `"aria-label"` | `string` | yes | Defines a string value that labels the current element. |
+| `steps` | `ReactNode[]` | yes |  |
+| `current` | `number` | yes | Index of the current step; earlier steps are complete. |
+
+Also accepts: `HTMLAttributes<HTMLOListElement>` (passed to the underlying element).
 
 ## Variants
 

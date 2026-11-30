@@ -45,7 +45,30 @@ The h1 title, a short description and the page's main actions.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `PageHeader`, `PageHeaderMain`, `PageHeaderTitle`, `PageHeaderDescription`, `PageHeaderActions`, `PageHeaderLink`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { DemoPageHeader } from "../_shared/layout";
+
+export default function Example() {
+  return <DemoPageHeader />;
+}
+```
+
+### States (React)
+
+```tsx
+import { DemoPageHeader } from "../_shared/layout";
+
+export default function Example() {
+  return <DemoPageHeader title="Báo cáo phát" />;
+}
+```
+
+### Props of `PageHeader`
+
+No own props.
 
 ## Variants
 

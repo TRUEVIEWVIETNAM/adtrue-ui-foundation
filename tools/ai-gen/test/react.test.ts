@@ -1,0 +1,47 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { generateAi, loadInputs } from "../src/generate";
+
+const repo = join(__dirname, "..", "..", "..");
+const input = loadInputs(repo);
+const files = generateAi(input);
+const json = JSON.parse(files["components.json"]);
+
+describe("React in the AI files", () => {
+  it("every component md has React code from basic.tsx", () => {
+    for (const c of input.components) {
+      const tsx = readFileSync(join(repo, "packages", "react", "examples", c.name, "basic.tsx"), "utf8").trim();
+      const md = files[`components/${c.name}.md`];
+      expect(md, c.name).toContain("## React");
+      expect(md, c.name).toContain("```tsx\n" + tsx + "\n```");
+      expect(md, c.name).not.toContain("Available in M3");
+    }
+  });
+
+  it("components.json react props include Button.variant with its union type", () => {
+    const button = json.components.button.react;
+    expect(button.import).toBe("@adtrue/react");
+    expect(button.components).toContain("Button");
+    expect(button.client).toBe(false);
+    const variant = button.props.find((p: { name: string }) => p.name === "variant");
+    expect(variant.required).toBe(false);
+    expect(variant.type).toMatch(/"primary"/);
+    expect(variant.type).toMatch(/"secondary"/);
+    expect(json.components["date-picker"].react.client).toBe(true);
+    expect(json.components["date-picker"].react.props.find((p: { name: string }) => p.name === "id").required).toBe(true);
+  });
+
+  it("every component lists its exported React components", () => {
+    for (const c of input.components) expect(json.components[c.name].react.components.length, c.name).toBeGreaterThan(0);
+  });
+
+  it("rules.md has React section with sprite/basePath note", () => {
+    const rules = files["rules.md"];
+    expect(rules).toContain("## React / Next.js");
+    expect(rules).toContain("ADTRUE_UI_BASE");
+    expect(rules).toContain("basePath");
+    expect(rules).toContain("optimizePackageImports");
+    expect(rules).toMatch(/MUST NOT call `AdtrueUI\.init`/);
+  });
+});

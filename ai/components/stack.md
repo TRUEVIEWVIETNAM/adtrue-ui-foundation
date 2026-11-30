@@ -29,7 +29,50 @@ Lays out items vertically or horizontally with token spacing.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Stack`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack>
+      <p>Bước 1: Tải video</p>
+      <p>Bước 2: Tạo playlist</p>
+      <p>Bước 3: Lên lịch phát</p>
+    </Stack>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack direction="row" wrap justify="between" gap={2}>
+      <span>Trái</span>
+      <span>Phải</span>
+    </Stack>
+  );
+}
+```
+
+### Props of `Stack`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `direction` | `"column" \| "row"` | no |  |
+| `wrap` | `boolean` | no |  |
+| `justify` | `"between"` | no |  |
+| `align` | `"center"` | no |  |
+| `gap` | `1 \| 2 \| 3 \| 4 \| 6 \| 8` | no |  |
+| `as` | `"section" \| "div" \| "p" \| "ul"` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 

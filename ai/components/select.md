@@ -31,7 +31,53 @@ The browser's native select with a theme-colored arrow.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Select`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Select } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <label htmlFor="se-1">Khu vực</label>
+      <Select id="se-1">
+        <option>Hà Nội</option>
+        <option>TP.HCM</option>
+        <option>Đà Nẵng</option>
+      </Select>
+    </>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Select } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <Select aria-label="Lỗi" invalid>
+        <option>Chưa chọn</option>
+      </Select>
+      <Select size="sm" aria-label="Khoá" disabled>
+        <option>Khoá</option>
+      </Select>
+    </>
+  );
+}
+```
+
+### Props of `Select`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `size` | `"sm" \| "md" \| "lg"` | no |  |
+| `invalid` | `boolean` | no |  |
+
+Also accepts: `Omit<SelectHTMLAttributes<HTMLSelectElement>, "size">` (passed to the underlying element).
 
 ## Variants
 

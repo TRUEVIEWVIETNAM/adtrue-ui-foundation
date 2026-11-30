@@ -29,7 +29,34 @@ Limits content width (max 1440px) and sets side padding.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Container`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Container } from "@adtrue/react";
+
+export default function Example() {
+  return <Container><p>Nội dung trang nằm trong vùng chứa.</p></Container>;
+}
+```
+
+### States (React)
+
+```tsx
+import { Container } from "@adtrue/react";
+
+export default function Example() {
+  return <Container narrow><p>Vùng chứa hẹp cho form (tối đa 720px).</p></Container>;
+}
+```
+
+### Props of `Container`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `narrow` | `boolean` | no | Max 720px, for forms. |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 

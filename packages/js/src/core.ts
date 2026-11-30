@@ -6,8 +6,8 @@ export interface Behavior {
 
 const behaviors: Behavior[] = [];
 /** element -> behavior name -> cleanup */
-const attached = new WeakMap<Element, Map<string, (() => void) | undefined>>();
-const tracked = new Set<Element>();
+const attached = shared("attached", () => new WeakMap<Element, Map<string, (() => void) | undefined>>());
+const tracked = shared("tracked", () => new Set<Element>());
 
 /** Register a behavior; it attaches on the next init() (and immediately to the current document if already initialised). */
 export function define(b: Behavior): void {
@@ -54,4 +54,49 @@ export function destroy(root: ParentNode = document): void {
     attached.delete(el);
     tracked.delete(el);
   }
+}
+
+/** Imperative hooks a behavior exposes for frameworks (React) — see setOpen / setValue. */
+export interface Controller {
+  setOpen?(open: boolean): void;
+  setValue?(value: unknown): void;
+}
+export const controllers = shared("controllers", () => new WeakMap<Element, Controller>());
+
+/**
+ * Registries shared by every copy of @adtrue/js on the page (the adtrue.js script tag, the ESM build,
+ * the /lib entry used by @adtrue/react), so one element is never attached twice.
+ */
+function shared<T>(key: string, make: () => T): T {
+  const g = globalThis as Record<symbol, unknown>;
+  const k = Symbol.for(`adtrue.ui.${key}`);
+  return (g[k] ??= make()) as T;
+}
+
+/** Set an input's value the way a user would, so framework value trackers (React onChange) see the change. */
+export function setInputValue(input: HTMLInputElement, value: string): void {
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+  if (setter) setter.call(input, value);
+  else input.value = value;
+}
+
+/** Dispatch a bubbling AdTRUE event (`at:change` / `at:openchange`) from a component root. */
+export function emit(el: Element, type: "at:change" | "at:openchange" | "at:sort", detail: unknown): void {
+  el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail }));
+}
+
+/** Mark a node as created by a behavior (removed on destroy; ignored by framework parity checks). */
+export function generated<T extends Element>(node: T): T {
+  node.setAttribute("data-at-generated", "");
+  return node;
+}
+
+/** Open or close a component (menu, popover, dialog, drawer, shell) without emitting at:openchange. */
+export function setOpen(root: Element, open: boolean): void {
+  controllers.get(root)?.setOpen?.(open);
+}
+
+/** Set a component's value (tabs, combobox, time/date/range picker, multi-select) without emitting at:change. */
+export function setValue(root: Element, value: unknown): void {
+  controllers.get(root)?.setValue?.(value);
 }

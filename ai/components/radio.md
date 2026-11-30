@@ -29,7 +29,44 @@ Pick exactly one of a few options.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Radio`, `RadioGroup`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Radio, RadioGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <RadioGroup legend="Hướng màn hình">
+      <Radio label="Ngang" name="o1" defaultChecked />
+      <Radio label="Dọc" name="o1" />
+    </RadioGroup>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Radio, RadioGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <RadioGroup legend="Trạng thái">
+      <Radio label="Khả dụng" name="o2" />
+      <Radio label="Không khả dụng" name="o2" disabled />
+    </RadioGroup>
+  );
+}
+```
+
+### Props of `Radio`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | yes |  |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type">` (passed to the underlying element).
 
 ## Variants
 

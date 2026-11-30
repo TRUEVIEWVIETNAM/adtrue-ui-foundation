@@ -31,7 +31,44 @@ Multi-line input, vertically resizable.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Textarea`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Textarea } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <label htmlFor="ta-1">Ghi chú</label>
+      <Textarea id="ta-1" rows={3} />
+    </>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Textarea } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <Textarea aria-label="Lỗi" invalid defaultValue="Quá ngắn" />
+      <Textarea aria-label="Khoá" disabled defaultValue="Không sửa được" />
+    </>
+  );
+}
+```
+
+### Props of `Textarea`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `invalid` | `boolean` | no |  |
+
+Also accepts: `TextareaHTMLAttributes<HTMLTextAreaElement>` (passed to the underlying element).
 
 ## Variants
 

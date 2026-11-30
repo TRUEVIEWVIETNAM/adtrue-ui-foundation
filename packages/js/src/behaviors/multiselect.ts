@@ -1,4 +1,4 @@
-import type { Behavior } from "../core";
+import { controllers, emit, generated, type Behavior } from "../core";
 import { listbox } from "../listbox";
 import { spriteUrl } from "../overlay";
 import { fold } from "../text";
@@ -11,15 +11,19 @@ export const multiselect: Behavior = {
     const native = el.querySelector<HTMLSelectElement>(".at-multiselect__native");
     if (!native) return;
     const label = native.id ? document.querySelector(`label[for="${native.id}"]`)?.textContent?.trim() : native.getAttribute("aria-label");
-    const control = document.createElement("div");
+    // Adopt a control rendered by a framework (React) or build one.
+    const adopted = el.querySelector<HTMLElement>(":scope > .at-multiselect__control");
+    const control = adopted ?? generated(document.createElement("div"));
     control.className = "at-multiselect__control";
-    const input = document.createElement("input");
-    input.className = "at-multiselect__input";
-    input.type = "text";
-    input.autocomplete = "off";
-    if (label) input.setAttribute("aria-label", label);
-    control.append(input);
-    el.append(control);
+    const input = control.querySelector<HTMLInputElement>(".at-multiselect__input") ?? document.createElement("input");
+    if (!adopted) {
+      input.className = "at-multiselect__input";
+      input.type = "text";
+      input.autocomplete = "off";
+      if (label) input.setAttribute("aria-label", label);
+      control.append(input);
+      el.append(control);
+    }
     native.hidden = true;
     const removeLabel = document.documentElement.lang.startsWith("vi") ? "Bỏ" : "Remove";
     const options = () => [...native.options];
@@ -42,6 +46,7 @@ export const multiselect: Behavior = {
       o.selected = !o.selected;
       native.dispatchEvent(new Event("change", { bubbles: true }));
       renderTags();
+      emit(el, "at:change", { value: options().filter((x) => x.selected).map((x) => x.value) });
     };
     const lb = listbox({
       root: "at-multiselect",
@@ -66,10 +71,23 @@ export const multiselect: Behavior = {
     input.addEventListener("keydown", onKey);
     control.addEventListener("click", onClick);
     renderTags();
+    controllers.set(el, {
+      setValue(v) {
+        const want = new Set(Array.isArray(v) ? v.map(String) : []);
+        options().forEach((o) => (o.selected = want.has(o.value)));
+        renderTags();
+      },
+    });
     return () => {
+      controllers.delete(el);
       lb.destroy();
-      control.remove();
-      native.hidden = false;
+      input.removeEventListener("keydown", onKey);
+      control.removeEventListener("click", onClick);
+      control.querySelectorAll(".at-tag").forEach((t) => t.remove());
+      if (!adopted) {
+        control.remove();
+        native.hidden = false;
+      }
     };
   },
 };

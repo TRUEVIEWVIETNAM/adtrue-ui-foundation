@@ -3,6 +3,8 @@ on:
   pull_request:
   push:
     branches: [main]
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
 jobs:
   check:
     runs-on: ubuntu-latest

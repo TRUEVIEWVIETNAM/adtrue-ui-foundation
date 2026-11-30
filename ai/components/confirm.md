@@ -41,7 +41,67 @@ Asks before a hard-to-undo action; focus starts on Cancel.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Confirm`.
+Client component (`"use client"`): it attaches the `dialog` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Confirm, DialogTrigger } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <DialogTrigger target="cf-1" variant="danger">Xoá playlist</DialogTrigger>
+      <Confirm
+        id="cf-1"
+        title="Xoá playlist “Khuyến mãi Tết”?"
+        titleProps={{ "data-at-longtext": "" } as React.HTMLAttributes<HTMLHeadingElement>}
+        description="Playlist sẽ bị gỡ khỏi 12 màn hình. Không thể hoàn tác."
+        confirmLabel="Xoá"
+      />
+    </>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Confirm, DialogTrigger } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <DialogTrigger target="cf-2" variant="danger">Xoá playlist</DialogTrigger>
+      <Confirm
+        id="cf-2"
+        inline
+        title="Xoá playlist “Khuyến mãi Tết”?"
+        titleProps={{ "data-at-longtext": "" } as React.HTMLAttributes<HTMLHeadingElement>}
+        description="Playlist sẽ bị gỡ khỏi 12 màn hình. Không thể hoàn tác."
+        confirmLabel="Xoá"
+      />
+    </>
+  );
+}
+```
+
+### Props of `Confirm`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `title` | `ReactNode` | yes |  |
+| `description` | `ReactNode` | yes |  |
+| `confirmLabel` | `ReactNode` | yes |  |
+| `cancelLabel` | `ReactNode` | no |  |
+| `tone` | `"danger" \| "primary"` | no |  |
+| `onConfirm` | `() => void \| boolean \| Promise<void \| boolean>` | no | Runs on the confirm button; the dialog then closes. Return false (or a Promise of false) to keep it open. |
+| `open` | `boolean` | no |  |
+| `onOpenChange` | `(open: boolean) => void` | no |  |
+| `inline` | `boolean` | no | Render open in the page flow (no-JS route view). |
+| `titleProps` | `import("/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index").HTMLAttributes<HTMLHeadingElement>` | no | Extra attributes for the title (h2). |
+
+Also accepts: `Omit<DialogHTMLAttributes<HTMLDialogElement>, "title" | "open">` (passed to the underlying element).
 
 ## Variants
 

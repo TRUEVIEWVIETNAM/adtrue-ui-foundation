@@ -1,4 +1,4 @@
-import type { Behavior } from "../core";
+import { emit, type Behavior } from "../core";
 import { spriteUrl } from "../overlay";
 
 const fmtSize = (n: number, lang: string) => {
@@ -68,10 +68,12 @@ export const upload: Behavior = {
           accepted = accepted.filter((a) => a !== f);
           syncInput();
           li.remove();
+          emit(el, "at:change", { value: [...accepted] });
         });
         list.append(li);
       }
       if (ok.length) el.dispatchEvent(new CustomEvent("at:files", { bubbles: true, detail: { files: ok } }));
+      if (fresh.length) emit(el, "at:change", { value: [...accepted] });
     };
     // The native input replaces its files on each pick: take the new ones, then restore the accepted set.
     const onChange = () => handle([...(input.files ?? [])].filter((f) => !accepted.includes(f)));

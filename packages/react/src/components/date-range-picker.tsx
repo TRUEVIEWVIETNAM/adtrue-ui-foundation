@@ -1,0 +1,52 @@
+"use client";
+import type { FieldsetHTMLAttributes, HTMLAttributes, ReactNode } from "react";
+import { Icon } from "@adtrue/icons";
+import { cx } from "../utils/cx";
+import { useBehaviorNode, useControlledValue } from "../utils/use-behavior";
+import { formatIsoDate } from "./date-picker";
+
+export interface DateRange {
+  from: string;
+  to: string;
+}
+export interface DateRangePickerProps extends Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue"> {
+  /** Id prefix: inputs are `<id>-from` and `<id>-to`. */
+  id: string;
+  legend: ReactNode;
+  nameFrom?: string;
+  nameTo?: string;
+  fromLabel?: ReactNode;
+  toLabel?: ReactNode;
+  value?: DateRange;
+  defaultValue?: DateRange;
+  onValueChange?: (range: DateRange) => void;
+  lang?: string;
+  pickLabel?: string;
+  legendProps?: HTMLAttributes<HTMLLegendElement>;
+}
+/** Pick start and end dates, with presets (Today, 7 days, 30 days, This month). */
+export function DateRangePicker({ id, legend, nameFrom = "from", nameTo = "to", fromLabel = "Từ", toLabel = "Đến", value, defaultValue, onValueChange, lang, pickLabel = "Chọn khoảng ngày", legendProps, className, ...rest }: DateRangePickerProps) {
+  const { ref, node, rev } = useBehaviorNode<HTMLFieldSetElement>({ onChange: (v) => onValueChange?.(v as DateRange) });
+  useControlledValue(node, value, rev);
+  const r = value ?? defaultValue ?? { from: "", to: "" };
+  const fmt = lang ?? "vi";
+  const ph = fmt.startsWith("vi") ? "dd/mm/yyyy" : "yyyy-mm-dd";
+  const field = (suffix: "from" | "to", label: ReactNode, name: string, iso: string) => (
+    <>
+      <label className="at-daterange__label" htmlFor={`${id}-${suffix}`}>{label}</label>
+      <input className={`at-input at-daterange__${suffix}`} id={`${id}-${suffix}`} type="text" placeholder={ph} defaultValue={formatIsoDate(iso, fmt) || undefined} />
+      <input type="hidden" data-at-iso={`${id}-${suffix}`} name={name} defaultValue={iso} />
+    </>
+  );
+  return (
+    <fieldset ref={ref} className={cx("at-daterange", className)} data-at-daterange="" lang={lang} {...rest}>
+      <legend className="at-daterange__legend" {...legendProps}>{legend}</legend>
+      {field("from", fromLabel, nameFrom, r.from)}
+      {field("to", toLabel, nameTo, r.to)}
+      <button type="button" className="at-icon-btn at-icon-btn--sm at-daterange__toggle" aria-label={pickLabel} aria-haspopup="dialog" aria-expanded="false">
+        <Icon name="calendar_month" size={16} />
+      </button>
+      <div className="at-daterange__popover" role="dialog" aria-label={pickLabel} hidden />
+    </fieldset>
+  );
+}

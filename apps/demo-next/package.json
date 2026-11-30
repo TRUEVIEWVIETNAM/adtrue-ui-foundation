@@ -1,0 +1,27 @@
+{
+  "name": "demo-next",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "assets": "tsx scripts/prepare.ts",
+    "dev": "pnpm assets && next dev -p 4500",
+    "build": "pnpm assets && next build && NEXT_BASE_PATH=/ui NEXT_DIST_DIR=.next-ui next build",
+    "start": "next start -p 4500",
+    "start:ui": "NEXT_BASE_PATH=/ui NEXT_DIST_DIR=.next-ui next start -p 4501"
+  },
+  "dependencies": {
+    "@adtrue/css": "workspace:*",
+    "@adtrue/icons": "workspace:*",
+    "@adtrue/react": "workspace:*",
+    "next": "15.5.29",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}

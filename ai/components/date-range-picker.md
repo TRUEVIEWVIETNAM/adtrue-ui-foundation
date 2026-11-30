@@ -41,7 +41,45 @@ Pick start and end dates with presets (Today, 7 days, 30 days, This month).
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `DateRangePicker`.
+Client component (`"use client"`): it attaches the `daterange` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { DateRangePicker } from "@adtrue/react";
+
+export default function Example() {
+  return <DateRangePicker id="dr-1" legend="Khoảng ngày" />;
+}
+```
+
+### States (React)
+
+```tsx
+import { DateRangePicker } from "@adtrue/react";
+
+export default function Example() {
+  return <DateRangePicker id="dr-2" legend="Khoảng ngày" />;
+}
+```
+
+### Props of `DateRangePicker`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `id` | `string` | yes | Id prefix: inputs are `<id>-from` and `<id>-to`. |
+| `legend` | `ReactNode` | yes |  |
+| `nameFrom` | `string` | no |  |
+| `nameTo` | `string` | no |  |
+| `fromLabel` | `ReactNode` | no |  |
+| `toLabel` | `ReactNode` | no |  |
+| `value` | `DateRange` | no |  |
+| `defaultValue` | `DateRange` | no |  |
+| `onValueChange` | `(range: DateRange) => void` | no |  |
+| `lang` | `string` | no |  |
+| `pickLabel` | `string` | no |  |
+| `legendProps` | `HTMLAttributes<HTMLLegendElement>` | no |  |
+
+Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue">` (passed to the underlying element).
 
 ## Variants
 

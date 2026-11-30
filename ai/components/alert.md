@@ -29,7 +29,47 @@ In-page message: subtle background, status text color, 3px left border.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Alert`, `AlertBody`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Alert } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Alert status="success" title="Đã lưu playlist">Playlist sẽ phát từ 08:00 ngày mai.</Alert>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Alert, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={2}>
+      <Alert status="info" title="Bảo trì hệ thống" dismissAction="#">Từ 22:00 đến 23:00.</Alert>
+      <Alert status="warning" title="Sắp hết dung lượng">Đã dùng 92% dung lượng lưu trữ.</Alert>
+      <Alert status="danger" title="Không tải được video">Định dạng file không được hỗ trợ.</Alert>
+      <Alert status="info" title="Banner" banner>Banner rộng hết vùng.</Alert>
+    </Stack>
+  );
+}
+```
+
+### Props of `Alert`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `status` | `Status` | yes |  |
+| `title` | `ReactNode` | no |  |
+| `banner` | `boolean` | no | Full-width banner under the top bar. |
+| `dismissAction` | `string` | no | Close works without JS: a POST form to this URL. |
+| `dismissLabel` | `string` | no |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "title">` (passed to the underlying element).
 
 ## Variants
 

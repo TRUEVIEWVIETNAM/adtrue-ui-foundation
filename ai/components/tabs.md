@@ -29,7 +29,56 @@ Switch between sections of one page; without JS each tab is a link.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Tabs`, `TabList`, `Tab`, `TabPanel`.
+Client component (`"use client"`): it attaches the `tabs` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Tab, TabList, TabPanel, Tabs } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tabs defaultValue="tb1-0">
+      <TabList aria-label="Chi tiết màn hình">
+        <Tab value="tb1-0" href="?tab=0">Thông tin</Tab>
+        <Tab value="tb1-1" href="?tab=1">Lịch phát</Tab>
+        <Tab value="tb1-2" href="?tab=2">Nhật ký</Tab>
+      </TabList>
+      <TabPanel value="tb1-0" aria-label="Thông tin"><p>Nội dung tab Thông tin.</p></TabPanel>
+      <TabPanel value="tb1-1" aria-label="Lịch phát"><p>Nội dung tab Lịch phát.</p></TabPanel>
+      <TabPanel value="tb1-2" aria-label="Nhật ký"><p>Nội dung tab Nhật ký.</p></TabPanel>
+    </Tabs>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Tab, TabList, TabPanel, Tabs } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tabs defaultValue="tb2-0">
+      <TabList aria-label="Chi tiết màn hình">
+        <Tab value="tb2-0" href="?tab=0">Một</Tab>
+        <Tab value="tb2-1" href="?tab=1">Hai</Tab>
+      </TabList>
+      <TabPanel value="tb2-0" aria-label="Một"><p>Nội dung tab Một.</p></TabPanel>
+      <TabPanel value="tb2-1" aria-label="Hai"><p>Nội dung tab Hai.</p></TabPanel>
+    </Tabs>
+  );
+}
+```
+
+### Props of `Tabs`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `value` | `string` | no | Id of the selected panel (controlled). |
+| `defaultValue` | `string` | no |  |
+| `onValueChange` | `(value: string) => void` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 

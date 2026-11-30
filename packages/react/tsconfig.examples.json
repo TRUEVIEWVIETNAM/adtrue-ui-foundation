@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "rootDir": "examples",
+    "outDir": "dist/examples",
+    "declaration": true,
+    "paths": {}
+  },
+  "include": ["examples"]
+}

@@ -1,4 +1,4 @@
-import type { Behavior } from "../core";
+import { generated, type Behavior } from "../core";
 import { spriteUrl } from "../overlay";
 
 export interface ToastOptions {
@@ -11,11 +11,17 @@ export interface ToastOptions {
 
 const DEFAULT_DURATION = 5000;
 
-function autoDismiss(toastEl: HTMLElement, duration: number): void {
-  if (duration <= 0) return;
+/** Remove toasts this library created; hide framework-owned ones (React keeps its node). */
+function dismiss(toastEl: HTMLElement): void {
+  if (toastEl.hasAttribute("data-at-generated")) toastEl.remove();
+  else toastEl.hidden = true;
+}
+
+function autoDismiss(toastEl: HTMLElement, duration: number): () => void {
+  if (duration <= 0) return () => undefined;
   let remaining = duration;
   let started = Date.now();
-  let timer = window.setTimeout(() => toastEl.remove(), remaining);
+  let timer = window.setTimeout(() => dismiss(toastEl), remaining);
   const pause = () => {
     window.clearTimeout(timer);
     remaining -= Date.now() - started;
@@ -24,18 +30,25 @@ function autoDismiss(toastEl: HTMLElement, duration: number): void {
     if (toastEl.matches(":hover") || toastEl.contains(document.activeElement)) return;
     started = Date.now();
     window.clearTimeout(timer);
-    timer = window.setTimeout(() => toastEl.remove(), Math.max(remaining, 0));
+    timer = window.setTimeout(() => dismiss(toastEl), Math.max(remaining, 0));
   };
   toastEl.addEventListener("mouseenter", pause);
   toastEl.addEventListener("focusin", pause);
   toastEl.addEventListener("mouseleave", resume);
   toastEl.addEventListener("focusout", resume);
+  return () => {
+    window.clearTimeout(timer);
+    toastEl.removeEventListener("mouseenter", pause);
+    toastEl.removeEventListener("focusin", pause);
+    toastEl.removeEventListener("mouseleave", resume);
+    toastEl.removeEventListener("focusout", resume);
+  };
 }
 
 function toaster(): HTMLElement {
   let el = document.querySelector<HTMLElement>("[data-at-toaster]");
   if (!el) {
-    el = document.createElement("section");
+    el = generated(document.createElement("section"));
     el.className = "at-toaster";
     el.setAttribute("role", "region");
     el.setAttribute("aria-label", document.documentElement.lang.startsWith("vi") ? "Thông báo" : "Notifications");
@@ -48,7 +61,7 @@ function toaster(): HTMLElement {
 /** Show a toast. Errors (status "danger") use role="alert". */
 export function toast(opts: ToastOptions): HTMLElement {
   const status = opts.status ?? "info";
-  const el = document.createElement("div");
+  const el = generated(document.createElement("div"));
   el.className = `at-toast at-toast--${status}`;
   el.setAttribute("role", status === "danger" ? "alert" : "status");
   const dot = document.createElement("span");
@@ -89,10 +102,14 @@ export const toastBehavior: Behavior = {
     const onClick = (e: Event) => {
       const btn = (e.target as Element).closest("[data-at-toast-close]");
       // toast() wires its own close buttons; this handles server-rendered ones.
-      if (btn && !btn.hasAttribute("data-at-wired")) btn.closest(".at-toast")?.remove();
+      const t = btn && !btn.hasAttribute("data-at-wired") ? btn.closest<HTMLElement>(".at-toast") : null;
+      if (t) dismiss(t);
     };
     el.addEventListener("click", onClick);
-    el.querySelectorAll<HTMLElement>(".at-toast").forEach((t) => autoDismiss(t, DEFAULT_DURATION));
-    return () => el.removeEventListener("click", onClick);
+    const stops = [...el.querySelectorAll<HTMLElement>(".at-toast:not([data-at-generated])")].map((t) => autoDismiss(t, DEFAULT_DURATION));
+    return () => {
+      el.removeEventListener("click", onClick);
+      stops.forEach((s) => s());
+    };
   },
 };

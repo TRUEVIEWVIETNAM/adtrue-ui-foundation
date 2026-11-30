@@ -29,7 +29,44 @@ Select or clear an item; supports the indeterminate state.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Checkbox`.
+Client component (`"use client"`): it attaches the `?` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Checkbox } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Checkbox label="Phát lặp lại" defaultChecked />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Checkbox, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={2}>
+      <Checkbox label="Chưa chọn" />
+      <Checkbox label="Đã chọn" defaultChecked />
+      <Checkbox label="Không khả dụng" disabled />
+    </Stack>
+  );
+}
+```
+
+### Props of `Checkbox`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | no | Visible label; omit and set aria-label for label-less checkboxes (e.g. table rows). |
+| `indeterminate` | `boolean` | no | Partly selected (DOM property, set on the input). |
+| `labelProps` | `import("/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index").HTMLAttributes<HTMLSpanElement>` | no | Extra attributes for the label span. |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type">` (passed to the underlying element).
 
 ## Variants
 

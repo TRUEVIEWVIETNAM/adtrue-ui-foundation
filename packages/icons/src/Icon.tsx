@@ -3,12 +3,28 @@ import type { IconName } from "./names";
 export type { IconName } from "./names";
 export { iconNames } from "./names";
 
-/** Default location of the sprite when @adtrue/css dist is served at /adtrue-ui/. */
-export const DEFAULT_SPRITE_URL = "/adtrue-ui/icons/sprite.svg";
+/**
+ * Where @adtrue/css dist is served. Defaults to /adtrue-ui; set the build-time env ADTRUE_UI_BASE
+ * (e.g. Next.js `env` in next.config, Vite `define`) when it lives elsewhere, such as under a basePath.
+ */
+export const ADTRUE_UI_BASE: string = readBase() || "/adtrue-ui";
+
+function readBase(): string | undefined {
+  // A bare `process.env.ADTRUE_UI_BASE` is what bundlers replace; without a define and without `process` it throws.
+  try {
+    return process.env.ADTRUE_UI_BASE;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Default location of the sprite. */
+export const DEFAULT_SPRITE_URL = `${ADTRUE_UI_BASE}/icons/sprite.svg`;
 
 export interface IconProps {
   name: IconName;
-  size?: 16 | 20 | 24;
+  /** 16–24 inline; 40 for empty states. */
+  size?: 16 | 20 | 24 | 40;
   /** Accessible name. Omit for decorative icons (they are hidden from assistive tech). */
   label?: string;
   className?: string;

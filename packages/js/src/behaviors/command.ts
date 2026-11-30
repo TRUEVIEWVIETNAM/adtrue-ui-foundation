@@ -19,7 +19,8 @@ export const command: Behavior = {
     const empty = dlg.querySelector<HTMLElement>(".at-command__empty");
     const data = dlg.querySelector<HTMLScriptElement>("script[data-at-command-items]");
     if (!input || !list) return;
-    const items: CommandItem[] = data ? JSON.parse(data.textContent || "[]") : [];
+    // Read on every render so items updated after attach (e.g. by React) are used.
+    const items = (): CommandItem[] => (data ? JSON.parse(data.textContent || "[]") : []);
     const triggers = [...document.querySelectorAll<HTMLElement>(`[data-at-command-open="${dlg.id}"]`)];
     let active = -1;
     let opener: HTMLElement | null = null;
@@ -40,7 +41,7 @@ export const command: Behavior = {
     };
     const render = () => {
       const q = fold(input.value.trim());
-      const matches = items.filter((it) => !q || fold(it.label).includes(q));
+      const matches = items().filter((it) => !q || fold(it.label).includes(q));
       list.innerHTML = "";
       let group: string | undefined;
       matches.forEach((it, i) => {

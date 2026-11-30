@@ -38,7 +38,51 @@ Panel sliding from the right, 400px wide (full screen on phones).
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Drawer`.
+Client component (`"use client"`): it attaches the `dialog` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Button, DialogClose, DialogTrigger, Drawer } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <DialogTrigger target="dlg-1" variant="primary">Mở</DialogTrigger>
+      <Drawer
+        id="dlg-1"
+        title="Màn hình LED 01"
+        closeLabel="Đóng"
+        footer={<><DialogClose variant="secondary">Huỷ</DialogClose><Button variant="primary">Lưu</Button></>}
+      >
+        <p>Chi tiết màn hình LED 01.</p>
+      </Drawer>
+    </>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Button, Drawer } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Drawer
+      inline
+      titleId="dlg-inline-t"
+      title="Không có JS"
+      footer={<Button asChild variant="secondary"><a href="#">Quay lại</a></Button>}
+    >
+      <p>Trang riêng của hộp thoại hiện nó trong luồng trang.</p>
+    </Drawer>
+  );
+}
+```
+
+### Props of `Drawer`
+
+No own props.
 
 ## Variants
 

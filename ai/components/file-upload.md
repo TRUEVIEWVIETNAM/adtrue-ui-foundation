@@ -39,7 +39,41 @@ Drop zone with type and size checks and a file list with progress.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `FileUpload`.
+Client component (`"use client"`): it attaches the `upload` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { FileUpload } from "@adtrue/react";
+
+export default function Example() {
+  return <FileUpload id="up-1" name="files" accept="video/mp4,image/png" maxSize={5242880} multiple hint="MP4 hoặc PNG, tối đa 5 MB" />;
+}
+```
+
+### States (React)
+
+```tsx
+import { FileUpload } from "@adtrue/react";
+
+export default function Example() {
+  return <FileUpload id="up-2" name="files" accept="video/mp4,image/png" maxSize={5242880} multiple hint="MP4 hoặc PNG, tối đa 5 MB" />;
+}
+```
+
+### Props of `FileUpload`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `name` | `string` | no |  |
+| `accept` | `string` | no |  |
+| `maxSize` | `number` | no | Bytes. |
+| `multiple` | `boolean` | no |  |
+| `text` | `ReactNode` | no | Zone text; the default includes a "chọn file" link-style span. |
+| `hint` | `ReactNode` | no |  |
+| `listLabel` | `string` | no |  |
+| `onFilesChange` | `(files: File[]) => void` | no | All accepted files after each add or remove (rejected files never appear). |
+| `textProps` | `HTMLAttributes<HTMLSpanElement>` | no |  |
 
 ## Variants
 

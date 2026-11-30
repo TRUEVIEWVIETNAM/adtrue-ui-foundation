@@ -1,3 +1,4 @@
+import { generated } from "./core";
 import { float, onOutside } from "./overlay";
 import { fold } from "./text";
 
@@ -5,6 +6,8 @@ let uid = 0;
 export const nextId = (p: string) => `${p}-${++uid}`;
 
 export interface ListboxOptions {
+  /** Called after the user picks an option (already applied). */
+  onChange?: (value: string) => void;
   root: string;
   input: HTMLInputElement;
   container: HTMLElement;
@@ -21,13 +24,15 @@ export interface ListboxOptions {
 
 /** A combobox popup listbox: filtering, aria-activedescendant, keyboard, outside click. */
 export function listbox(o: ListboxOptions) {
-  const list = document.createElement("ul");
+  // Adopt a listbox rendered by a framework (React) or create one.
+  const existing = o.container.querySelector<HTMLUListElement>(`:scope > .${o.root}__listbox`);
+  const list = existing ?? generated(document.createElement("ul"));
   list.className = `${o.root}__listbox`;
-  list.id = nextId(o.root);
+  if (!list.id) list.id = nextId(o.root);
   list.setAttribute("role", "listbox");
   if (o.multiselectable) list.setAttribute("aria-multiselectable", "true");
   list.hidden = true;
-  o.container.append(list);
+  if (!existing) o.container.append(list);
   o.input.setAttribute("role", "combobox");
   o.input.setAttribute("aria-autocomplete", "list");
   o.input.setAttribute("aria-controls", list.id);
@@ -73,6 +78,8 @@ export function listbox(o: ListboxOptions) {
   };
   const open = (query = "") => {
     render(query);
+    // Nothing matches (free text): an empty popup would only cover the page.
+    if (!opts().length) return close();
     list.hidden = false;
     o.input.setAttribute("aria-expanded", "true");
     stopFloat ??= float(o.input.closest(`.${o.root}__control`) as HTMLElement ?? o.input, list);
@@ -107,7 +114,8 @@ export function listbox(o: ListboxOptions) {
   const onClick = (e: Event) => pick((e.target as Element).closest<HTMLElement>(`.${o.root}__option`) ?? undefined);
   o.input.addEventListener("keydown", onKey);
   o.input.addEventListener("input", onInput);
-  list.addEventListener("mousedown", (e) => e.preventDefault());
+  const onDown = (e: Event) => e.preventDefault();
+  list.addEventListener("mousedown", onDown);
   list.addEventListener("click", onClick);
   const stopOutside = onOutside([o.container], close);
   return {
@@ -118,7 +126,10 @@ export function listbox(o: ListboxOptions) {
       stopOutside();
       o.input.removeEventListener("keydown", onKey);
       o.input.removeEventListener("input", onInput);
-      list.remove();
+      list.removeEventListener("mousedown", onDown);
+      list.removeEventListener("click", onClick);
+      if (existing) list.innerHTML = "";
+      else list.remove();
     },
   };
 }

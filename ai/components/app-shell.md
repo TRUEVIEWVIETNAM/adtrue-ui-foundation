@@ -94,7 +94,49 @@ Page frame with the navy sidebar, a top bar and the content area. Collapses to a
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `AppShell`, `AppShellSidebar`, `AppShellTopbar`, `AppShellMain`.
+Client component (`"use client"`): it attaches the `shell` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { AppShell, AppShellMain, AppShellSidebar, AppShellTopbar } from "@adtrue/react";
+import { DemoPageHeader, DemoSidebar, DemoTopbar } from "../_shared/layout";
+
+export default function Example() {
+  return (
+    <AppShell>
+      <AppShellSidebar><DemoSidebar /></AppShellSidebar>
+      <AppShellTopbar><DemoTopbar /></AppShellTopbar>
+      <AppShellMain id="content"><DemoPageHeader /></AppShellMain>
+    </AppShell>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { AppShell, AppShellMain, AppShellSidebar, AppShellTopbar } from "@adtrue/react";
+import { DemoPageHeader, DemoSidebar, DemoTopbar } from "../_shared/layout";
+
+export default function Example() {
+  return (
+    <AppShell defaultOpen>
+      <AppShellSidebar><DemoSidebar /></AppShellSidebar>
+      <AppShellTopbar><DemoTopbar /></AppShellTopbar>
+      <AppShellMain id="content2"><p>Drawer đang mở (trên điện thoại).</p></AppShellMain>
+    </AppShell>
+  );
+}
+```
+
+### Props of `AppShell`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `defaultOpen` | `boolean` | no | Phone drawer open at first render. |
+| `onOpenChange` | `(open: boolean) => void` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 

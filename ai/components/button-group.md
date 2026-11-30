@@ -29,7 +29,45 @@ Related buttons joined together.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `ButtonGroup`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Button, ButtonGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <ButtonGroup label="Xuất báo cáo">
+      <Button variant="secondary">CSV</Button>
+      <Button variant="secondary">Excel</Button>
+      <Button variant="secondary">PDF</Button>
+    </ButtonGroup>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Button, ButtonGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <ButtonGroup label="Kích thước">
+      <Button variant="secondary" size="sm">Nhỏ</Button>
+      <Button variant="secondary" size="sm" disabled>Vừa</Button>
+    </ButtonGroup>
+  );
+}
+```
+
+### Props of `ButtonGroup`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | yes | Accessible name of the group (aria-label), required. |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 

@@ -39,7 +39,35 @@ Class root: `at-topbar` · group: navigation
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Topbar`, `TopbarTitle`, `TopbarSpacer`, `TopbarMenu`, `TopbarAction`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { DemoTopbar } from "../_shared/layout";
+
+export default function Example() {
+  return <DemoTopbar />;
+}
+```
+
+### States (React)
+
+```tsx
+import { DemoTopbar } from "../_shared/layout";
+
+export default function Example() {
+  return <DemoTopbar />;
+}
+```
+
+### Props of `Topbar`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | yes | aria-label, e.g. "Mở menu". |
+| `target` | `string` | no | Id of the sidebar it opens (no-JS :target). Default "at-nav". |
+
+Also accepts: `AnchorHTMLAttributes<HTMLAnchorElement>` (passed to the underlying element).
 
 ## Variants
 

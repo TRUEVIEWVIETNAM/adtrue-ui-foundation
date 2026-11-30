@@ -39,7 +39,52 @@ Pick several values shown as tags; Backspace removes the last one.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `MultiSelect`.
+Client component (`"use client"`): it attaches the `multiselect` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { MultiSelect } from "@adtrue/react";
+
+const options = ["Hà Nội", "TP.HCM", "Đà Nẵng", "Cần Thơ", "Hải Phòng"].map((label) => ({ label }));
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="ms-1">Khu vực</label>
+      <MultiSelect id="ms-1" label="Khu vực" name="regions" options={options} />
+    </div>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { MultiSelect } from "@adtrue/react";
+
+const options = ["Hà Nội", "TP.HCM", "Đà Nẵng", "Cần Thơ", "Hải Phòng"].map((label) => ({ label }));
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="ms-2">Khu vực</label>
+      <MultiSelect id="ms-2" label="Khu vực" name="regions" options={options} defaultValue={["Hà Nội", "Đà Nẵng"]} />
+    </div>
+  );
+}
+```
+
+### Props of `MultiSelect`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `label` | `string` | yes | Visible label text (also the search input's accessible name). |
+| `name` | `string` | no |  |
+| `options` | `MultiSelectOption[]` | yes |  |
+| `value` | `string[]` | no |  |
+| `defaultValue` | `string[]` | no |  |
+| `onValueChange` | `(value: string[]) => void` | no |  |
 
 ## Variants
 

@@ -20,5 +20,16 @@ export default defineConfig({
       url: "http://localhost:4400/adtrue-ui/adtrue.css",
       reuseExistingServer: !process.env.CI,
     },
+    // Next.js kitchen sink (built by `pnpm build`): without and with basePath /ui.
+    {
+      command: "pnpm --filter demo-next start",
+      url: "http://localhost:4500/",
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command: "pnpm --filter demo-next start:ui",
+      url: "http://localhost:4501/ui",
+      reuseExistingServer: !process.env.CI,
+    },
   ],
 });

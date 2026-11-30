@@ -47,7 +47,54 @@ A list of actions opened from a button; built on <details> so it works without J
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `DropdownMenu`, `MenuLabel`, `MenuSeparator`, `MenuItem`.
+Client component (`"use client"`): it attaches the `menu` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { DropdownMenu, MenuItem, MenuLabel, MenuSeparator } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <DropdownMenu label="Thao tác">
+      <MenuLabel>Màn hình</MenuLabel>
+      <MenuItem href="#" icon="edit">Sửa</MenuItem>
+      <MenuItem href="#" icon="download">Tải nhật ký</MenuItem>
+      <MenuSeparator />
+      <MenuItem danger icon="delete">Xoá màn hình</MenuItem>
+    </DropdownMenu>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { DropdownMenu, MenuItem, MenuLabel, MenuSeparator } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <DropdownMenu label="Mở sẵn" defaultOpen>
+      <MenuLabel>Màn hình</MenuLabel>
+      <MenuItem href="#" icon="edit">Sửa</MenuItem>
+      <MenuItem href="#" icon="download">Tải nhật ký</MenuItem>
+      <MenuSeparator />
+      <MenuItem danger icon="delete">Xoá màn hình</MenuItem>
+    </DropdownMenu>
+  );
+}
+```
+
+### Props of `DropdownMenu`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | yes | Trigger text and the menu's accessible name. |
+| `open` | `boolean` | no |  |
+| `defaultOpen` | `boolean` | no |  |
+| `onOpenChange` | `(open: boolean) => void` | no |  |
+| `align` | `"end" \| "start"` | no | Align the menu to the trigger's right edge. |
+
+Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onToggle">` (passed to the underlying element).
 
 ## Variants
 

@@ -29,7 +29,41 @@ A 6px bar showing percentage complete.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Progress`, `ProgressLabel`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Progress } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Progress value={40} aria-label="Đang tải video" />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Progress, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={3}>
+      <Progress value={100} aria-label="Xong" />
+      <Progress value={5} aria-label="Mới bắt đầu" />
+    </Stack>
+  );
+}
+```
+
+### Props of `Progress`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `value` | `number` | yes | 0–100. |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 

@@ -29,7 +29,45 @@ Grey placeholders while content loads.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `SkeletonGroup`, `Skeleton`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Skeleton, SkeletonGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <SkeletonGroup label="Đang tải danh sách">
+      <Skeleton variant="text" />
+      <Skeleton variant="text" />
+      <Skeleton variant="block" />
+    </SkeletonGroup>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Skeleton, SkeletonGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <SkeletonGroup label="Đang tải hồ sơ">
+      <Skeleton variant="circle" />
+      <Skeleton variant="text" />
+    </SkeletonGroup>
+  );
+}
+```
+
+### Props of `SkeletonGroup`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `variant` | `"text" \| "circle" \| "block"` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLSpanElement>` (passed to the underlying element).
 
 ## Variants
 

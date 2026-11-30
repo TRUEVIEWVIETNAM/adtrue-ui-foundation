@@ -1,4 +1,4 @@
-import type { Behavior } from "../core";
+import { controllers, emit, type Behavior } from "../core";
 import { restoreFocus } from "../focus";
 import { float, onOutside } from "../overlay";
 
@@ -11,9 +11,17 @@ function attachDetails(el: HTMLElement, opts: { root: string; roving: boolean })
   const items = () => [...content.querySelectorAll<HTMLElement>(`.${opts.root}__item:not([disabled])`)];
   let stopFloat: (() => void) | undefined;
   let stopOutside: (() => void) | undefined;
+  /** Set by setOpen(): the next toggle event is programmatic and emits nothing. */
+  let quiet = false;
+  let last = details.open;
 
   const sync = () => {
     trigger.setAttribute("aria-expanded", String(details.open));
+    if (details.open !== last) {
+      last = details.open;
+      if (quiet) quiet = false;
+      else emit(el, "at:openchange", { open: details.open });
+    }
     if (details.open) {
       stopFloat?.();
       stopFloat = float(trigger, content, el.classList.contains(`${opts.root}--end`) ? "bottom-end" : "bottom-start");
@@ -69,11 +77,20 @@ function attachDetails(el: HTMLElement, opts: { root: string; roving: boolean })
   stopOutside = onOutside([el], () => {
     if (details.open) close(false);
   });
+  controllers.set(el, {
+    setOpen(open) {
+      if (open === details.open) return;
+      quiet = true;
+      details.open = open;
+      sync();
+    },
+  });
   details.addEventListener("toggle", sync);
   el.addEventListener("keydown", onKey);
   content.addEventListener("click", onItemClick);
   sync();
   return () => {
+    controllers.delete(el);
     details.removeEventListener("toggle", sync);
     el.removeEventListener("keydown", onKey);
     content.removeEventListener("click", onItemClick);

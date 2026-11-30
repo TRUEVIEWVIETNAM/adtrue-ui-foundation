@@ -8,7 +8,7 @@
 1. [Rules](./rules.md): normative MUST / MUST NOT rules with IDs, plus the visual direction.
 2. [Tokens](./tokens.md): every semantic token with light/dark values and when to use it; icons.
 3. [Decision tree](./decision-tree.md): which component fits the job.
-4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript).
+4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript). React / Next.js: use `@adtrue/react` instead (section React / Next.js in rules.md); every `components/<name>.md` has its React code and props.
 5. [Components (JSON)](./components.json): every class, modifier, element, state and required ARIA; then open `components/<name>.md` for the component you use.
 6. [Tokens (JSON)](./tokens.json): token data, machine-readable.
 

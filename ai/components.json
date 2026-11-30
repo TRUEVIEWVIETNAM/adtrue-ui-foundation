@@ -38,6 +38,30 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Divider"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "vertical",
+            "type": "boolean",
+            "required": false,
+            "description": "Vertical separator between inline items (role=\"separator\")."
+          },
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Text in the middle of the line, e.g. \"hoặc\"."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLElement>"
+        ]
       }
     },
     "app-shell": {
@@ -80,6 +104,33 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "AppShell",
+          "AppShellSidebar",
+          "AppShellTopbar",
+          "AppShellMain"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "defaultOpen",
+            "type": "boolean",
+            "required": false,
+            "description": "Phone drawer open at first render."
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
         ]
       }
     },
@@ -143,6 +194,33 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Sidebar",
+          "SidebarBrand",
+          "SidebarLogo",
+          "SidebarNav",
+          "SidebarSection",
+          "SidebarLabel",
+          "SidebarCount",
+          "SidebarFooter",
+          "SidebarClose",
+          "SidebarItem"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "\"aria-label\"",
+            "type": "string",
+            "required": true,
+            "description": "Defines a string value that labels the current element."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLElement>"
+        ]
       }
     },
     "topbar": {
@@ -177,6 +255,34 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Topbar",
+          "TopbarTitle",
+          "TopbarSpacer",
+          "TopbarMenu",
+          "TopbarAction"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "aria-label, e.g. \"Mở menu\"."
+          },
+          {
+            "name": "target",
+            "type": "string",
+            "required": false,
+            "description": "Id of the sidebar it opens (no-JS :target). Default \"at-nav\"."
+          }
+        ],
+        "extends": [
+          "AnchorHTMLAttributes<HTMLAnchorElement>"
         ]
       }
     },
@@ -228,6 +334,34 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "BreadcrumbList",
+          "BreadcrumbItem",
+          "BreadcrumbLink",
+          "BreadcrumbCurrent",
+          "Breadcrumb"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "\"aria-label\"",
+            "type": "string",
+            "required": true,
+            "description": "Accessible name of the nav (required)."
+          },
+          {
+            "name": "items",
+            "type": "{ label: ReactNode; href?: string; }[]",
+            "required": false,
+            "description": "Shortcut: items with href become links, the last one is the current page. Or compose children."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLElement>"
+        ]
       }
     },
     "page-header": {
@@ -256,6 +390,20 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "PageHeader",
+          "PageHeaderMain",
+          "PageHeaderTitle",
+          "PageHeaderDescription",
+          "PageHeaderActions",
+          "PageHeaderLink"
+        ],
+        "client": false,
+        "props": [],
+        "extends": []
       }
     },
     "container": {
@@ -279,6 +427,24 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Container"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "narrow",
+            "type": "boolean",
+            "required": false,
+            "description": "Max 720px, for forms."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
         ]
       }
     },
@@ -307,6 +473,25 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Grid",
+          "GridCell"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "cols",
+            "type": "2 | 3 | 4",
+            "required": false,
+            "description": "Columns from 1024px (2 from 768px, 1 on phones)."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
         ]
       }
     },
@@ -340,6 +525,54 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Stack"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "direction",
+            "type": "\"column\" | \"row\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "wrap",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "justify",
+            "type": "\"between\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "align",
+            "type": "\"center\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "gap",
+            "type": "1 | 2 | 3 | 4 | 6 | 8",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "as",
+            "type": "\"section\" | \"div\" | \"p\" | \"ul\"",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
         ]
       }
     },
@@ -394,6 +627,60 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Button"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "variant",
+            "type": "\"danger\" | \"primary\" | \"secondary\" | \"ghost\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "block",
+            "type": "boolean",
+            "required": false,
+            "description": "Full width."
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "Working: aria-busy + spinner, clicks ignored; the label stays and is announced politely."
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Leading icon (e.g. <Icon name=\"add\" size={16} />); the label is wrapped in at-btn__label."
+          },
+          {
+            "name": "asChild",
+            "type": "boolean",
+            "required": false,
+            "description": "Render on your own element (e.g. a link) instead of <button>."
+          },
+          {
+            "name": "ref",
+            "type": "Ref<HTMLButtonElement>",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "ButtonHTMLAttributes<HTMLButtonElement>"
+        ]
       }
     },
     "icon-button": {
@@ -428,6 +715,42 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "IconButton"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Accessible name (aria-label), required."
+          },
+          {
+            "name": "icon",
+            "type": "\"warning\" | \"info\" | \"dashboard\" | \"smart_toy\" | \"perm_media\" | \"queue_music\" | \"calendar_month\" | \"inbox\" | \"monitor\" | \"hub\" | \"devices\" | \"lan\" | \"bar_chart\" | \"settings\" | \"person\" | \"group\" | \"apartment\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"add\" | \"edit\" | \"delete\" | \"download\" | \"upload\" | \"filter_list\" | \"more_vert\" | \"chevron_left\" | \"chevron_right\" | \"keyboard_arrow_down\" | \"close\" | \"check\" | \"error\" | \"check_circle\" | \"menu\" | \"dark_mode\" | \"light_mode\" | \"language\" | \"visibility\" | \"visibility_off\"",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "variant",
+            "type": "\"secondary\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "ButtonHTMLAttributes<HTMLButtonElement>"
+        ]
       }
     },
     "button-group": {
@@ -458,6 +781,24 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "ButtonGroup"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Accessible name of the group (aria-label), required."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
         ]
       }
     },
@@ -514,6 +855,42 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Input"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "prefix",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Icon or text before the value; wraps the input in at-input__wrap."
+          },
+          {
+            "name": "suffix",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Unit or icon after the value."
+          },
+          {
+            "name": "invalid",
+            "type": "boolean",
+            "required": false,
+            "description": "Sets aria-invalid=\"true\". Point aria-describedby at the error."
+          }
+        ],
+        "extends": [
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"size\" | \"prefix\">"
+        ]
       }
     },
     "textarea": {
@@ -551,6 +928,24 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Textarea"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "invalid",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "TextareaHTMLAttributes<HTMLTextAreaElement>"
         ]
       }
     },
@@ -595,6 +990,30 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Select"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "invalid",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<SelectHTMLAttributes<HTMLSelectElement>, \"size\">"
+        ]
       }
     },
     "checkbox": {
@@ -629,6 +1048,36 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Checkbox"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Visible label; omit and set aria-label for label-less checkboxes (e.g. table rows)."
+          },
+          {
+            "name": "indeterminate",
+            "type": "boolean",
+            "required": false,
+            "description": "Partly selected (DOM property, set on the input)."
+          },
+          {
+            "name": "labelProps",
+            "type": "import(\"/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index\").HTMLAttributes<HTMLSpanElement>",
+            "required": false,
+            "description": "Extra attributes for the label span."
+          }
+        ],
+        "extends": [
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\">"
         ]
       }
     },
@@ -669,6 +1118,25 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Radio",
+          "RadioGroup"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\">"
+        ]
       }
     },
     "switch": {
@@ -703,6 +1171,24 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Switch"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"role\">"
+        ]
       }
     },
     "slider": {
@@ -733,6 +1219,15 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Slider"
+        ],
+        "client": false,
+        "props": [],
+        "extends": []
       }
     },
     "form-field": {
@@ -770,6 +1265,28 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "FormField",
+          "FormFieldLabel",
+          "FormFieldControl",
+          "FormFieldHint",
+          "FormFieldError"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "required",
+            "type": "boolean",
+            "required": false,
+            "description": "Shows a decorative asterisk; also set `required` on the control."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
+        ]
       }
     },
     "search": {
@@ -804,6 +1321,36 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Search"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Name of the search landmark and the input."
+          },
+          {
+            "name": "clearLabel",
+            "type": "string",
+            "required": false,
+            "description": "Accessible name of the clear button."
+          },
+          {
+            "name": "inputProps",
+            "type": "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\">",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<FormHTMLAttributes<HTMLFormElement>, \"role\">"
+        ]
       }
     },
     "card": {
@@ -835,6 +1382,36 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Card",
+          "CardHeader",
+          "CardTitle",
+          "CardActions",
+          "CardLink",
+          "CardBody",
+          "CardFooter"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "flush",
+            "type": "boolean",
+            "required": false,
+            "description": "No padding (for a table inside)."
+          },
+          {
+            "name": "as",
+            "type": "\"section\" | \"div\" | \"article\"",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLElement>"
+        ]
       }
     },
     "stat-strip": {
@@ -865,6 +1442,29 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "StatStrip",
+          "Stat",
+          "StatLabel",
+          "StatValue",
+          "StatTotal",
+          "StatDelta"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "trend",
+            "type": "\"up\" | \"down\"",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLElement>"
         ]
       }
     },
@@ -912,6 +1512,21 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "List",
+          "ListItem",
+          "ListBody",
+          "ListTitle",
+          "ListMeta",
+          "ListActions",
+          "ListLink"
+        ],
+        "client": false,
+        "props": [],
+        "extends": []
       }
     },
     "description-list": {
@@ -938,6 +1553,18 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "DescriptionList",
+          "DescriptionRow",
+          "DescriptionTerm",
+          "DescriptionDetail"
+        ],
+        "client": false,
+        "props": [],
+        "extends": []
       }
     },
     "badge": {
@@ -965,6 +1592,24 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Badge"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "status",
+            "type": "\"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLSpanElement>"
         ]
       }
     },
@@ -1005,6 +1650,36 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "StatusDot"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "status",
+            "type": "\"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "as",
+            "type": "\"span\" | \"li\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "textProps",
+            "type": "HTMLAttributes<HTMLSpanElement>",
+            "required": false,
+            "description": "Extra attributes for the text span."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLElement>"
+        ]
       }
     },
     "tag": {
@@ -1037,6 +1712,36 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Tag"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "removeLabel",
+            "type": "string",
+            "required": false,
+            "description": "aria-label of the remove button (e.g. \"Bỏ Hà Nội\"); omit for a read-only tag."
+          },
+          {
+            "name": "onRemove",
+            "type": "MouseEventHandler<HTMLButtonElement>",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "labelProps",
+            "type": "HTMLAttributes<HTMLSpanElement>",
+            "required": false,
+            "description": "Extra attributes for the label span."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLSpanElement>"
         ]
       }
     },
@@ -1082,6 +1787,43 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Avatar",
+          "AvatarGroup"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": "Person's name: the accessible name of an initials avatar."
+          },
+          {
+            "name": "src",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "alt",
+            "type": "string",
+            "required": false,
+            "description": "Alt text of the image (defaults to name)."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLSpanElement>"
+        ]
       }
     },
     "timeline": {
@@ -1114,6 +1856,27 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Timeline",
+          "TimelineTitle",
+          "TimelineTime",
+          "TimelineItem"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "status",
+            "type": "\"success\" | \"warning\" | \"danger\" | \"info\"",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "LiHTMLAttributes<HTMLLIElement>"
         ]
       }
     },
@@ -1152,6 +1915,28 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "MediaThumb",
+          "MediaFrame",
+          "MediaImage",
+          "MediaBadge",
+          "MediaTitle"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "shape",
+            "type": "\"square\" | \"portrait\"",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLElement>"
         ]
       }
     },
@@ -1221,6 +2006,44 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "DataTable",
+          "Table",
+          "TableCaption",
+          "TableHead",
+          "TableBody",
+          "TableRow",
+          "TableToolbar",
+          "TableBulkCount",
+          "TableBulk",
+          "TableColumns",
+          "TableColumnToggle",
+          "TableHeaderCell",
+          "TableCell",
+          "TableSelectAll",
+          "TableSelectRow"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "compact",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "noStack",
+            "type": "boolean",
+            "required": false,
+            "description": "Keep the table layout on phones (scrolls) instead of stacking rows into cards."
+          }
+        ],
+        "extends": [
+          "TableHTMLAttributes<HTMLTableElement>"
+        ]
       }
     },
     "alert": {
@@ -1262,6 +2085,49 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Alert",
+          "AlertBody"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "status",
+            "type": "Status",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "banner",
+            "type": "boolean",
+            "required": false,
+            "description": "Full-width banner under the top bar."
+          },
+          {
+            "name": "dismissAction",
+            "type": "string",
+            "required": false,
+            "description": "Close works without JS: a POST form to this URL."
+          },
+          {
+            "name": "dismissLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDivElement>, \"title\">"
+        ]
       }
     },
     "progress": {
@@ -1301,6 +2167,25 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Progress",
+          "ProgressLabel"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "value",
+            "type": "number",
+            "required": true,
+            "description": "0–100."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
+        ]
       }
     },
     "spinner": {
@@ -1333,6 +2218,30 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Spinner"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": false,
+            "description": "Text for screen readers."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLSpanElement>"
         ]
       }
     },
@@ -1372,6 +2281,25 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "SkeletonGroup",
+          "Skeleton"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "variant",
+            "type": "\"text\" | \"circle\" | \"block\"",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLSpanElement>"
+        ]
       }
     },
     "empty-state": {
@@ -1397,6 +2325,42 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "EmptyState"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "icon",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "description",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "actions",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDivElement>, \"title\">"
         ]
       }
     },
@@ -1424,6 +2388,48 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "ErrorPage"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "code",
+            "type": "number",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "description",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "actions",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "titleId",
+            "type": "string",
+            "required": false,
+            "description": "Id of the h1 (default `err-<code>`)."
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLElement>, \"title\">"
         ]
       }
     },
@@ -1493,6 +2499,51 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "DropdownMenu",
+          "MenuLabel",
+          "MenuSeparator",
+          "MenuItem"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Trigger text and the menu's accessible name."
+          },
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultOpen",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "align",
+            "type": "\"end\" | \"start\"",
+            "required": false,
+            "description": "Align the menu to the trigger's right edge."
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDetailsElement>, \"onToggle\">"
+        ]
       }
     },
     "popover": {
@@ -1530,6 +2581,60 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Popover"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "trigger",
+            "type": "ReactNode",
+            "required": true,
+            "description": "Trigger content (icon + text)."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Accessible name of the floating box."
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultOpen",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "align",
+            "type": "\"end\" | \"start\"",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDetailsElement>, \"title\" | \"onToggle\">"
+        ]
       }
     },
     "tooltip": {
@@ -1562,6 +2667,36 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Tooltip"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "content",
+            "type": "ReactNode",
+            "required": true,
+            "description": "The hint text."
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "Id of the tooltip; the trigger gets aria-describedby pointing to it."
+          },
+          {
+            "name": "children",
+            "type": "ReactElement<unknown, string | import(\"/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index\").JSXElementConstructor<any>>",
+            "required": true,
+            "description": "The trigger element (usually an IconButton)."
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLSpanElement>, \"content\">"
         ]
       }
     },
@@ -1609,6 +2744,74 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Dialog",
+          "DialogTrigger",
+          "DialogClose"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "titleId",
+            "type": "string",
+            "required": false,
+            "description": "Id of the title (default `<id>-t`)."
+          },
+          {
+            "name": "closeLabel",
+            "type": "string",
+            "required": false,
+            "description": "Accessible name of the header close button; omit to hide it."
+          },
+          {
+            "name": "footer",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": false,
+            "description": "Controlled modal state."
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "inline",
+            "type": "boolean",
+            "required": false,
+            "description": "Render as an open, non-modal dialog in the page flow (the no-JS route view)."
+          },
+          {
+            "name": "side",
+            "type": "\"end\" | \"start\"",
+            "required": false,
+            "description": "Drawer only: slide from the left."
+          }
+        ],
+        "extends": [
+          "Omit<DialogHTMLAttributes<HTMLDialogElement>, \"title\" | \"open\">"
+        ]
       }
     },
     "confirm": {
@@ -1645,6 +2848,84 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Confirm"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "description",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "confirmLabel",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "cancelLabel",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "tone",
+            "type": "\"danger\" | \"primary\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onConfirm",
+            "type": "() => void | boolean | Promise<void | boolean>",
+            "required": false,
+            "description": "Runs on the confirm button; the dialog then closes. Return false (or a Promise of false) to keep it open."
+          },
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "inline",
+            "type": "boolean",
+            "required": false,
+            "description": "Render open in the page flow (no-JS route view)."
+          },
+          {
+            "name": "titleProps",
+            "type": "import(\"/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index\").HTMLAttributes<HTMLHeadingElement>",
+            "required": false,
+            "description": "Extra attributes for the title (h2)."
+          }
+        ],
+        "extends": [
+          "Omit<DialogHTMLAttributes<HTMLDialogElement>, \"title\" | \"open\">"
         ]
       }
     },
@@ -1690,6 +2971,15 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Drawer"
+        ],
+        "client": true,
+        "props": [],
+        "extends": []
       }
     },
     "toast": {
@@ -1738,6 +3028,37 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Toaster",
+          "Toast"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "status",
+            "type": "\"success\" | \"warning\" | \"danger\" | \"info\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "closeLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "textProps",
+            "type": "HTMLAttributes<HTMLParagraphElement>",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
         ]
       }
     },
@@ -1789,6 +3110,39 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Tabs",
+          "TabList",
+          "Tab",
+          "TabPanel"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "description": "Id of the selected panel (controlled)."
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: string) => void",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
+        ]
       }
     },
     "segmented": {
@@ -1823,6 +3177,42 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "SegmentedControl"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Accessible name of the radio group."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "description": "Radio name."
+          },
+          {
+            "name": "options",
+            "type": "SegmentedOption[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "defaultIndex",
+            "type": "number",
+            "required": false,
+            "description": "Index of the option checked at first render."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
         ]
       }
     },
@@ -1867,6 +3257,54 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "PaginationList",
+          "PaginationSummary",
+          "PaginationPage",
+          "PaginationEllipsis",
+          "PaginationPrev",
+          "PaginationNext",
+          "Pagination"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "\"aria-label\"",
+            "type": "string",
+            "required": true,
+            "description": "Defines a string value that labels the current element."
+          },
+          {
+            "name": "page",
+            "type": "number",
+            "required": false,
+            "description": "Auto mode: current page and page count (or compose the parts yourself)."
+          },
+          {
+            "name": "count",
+            "type": "number",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "hrefFor",
+            "type": "(page: number) => string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "labels",
+            "type": "{ prev: string; next: string; summary: (page: number, count: number) => string; }",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLElement>"
         ]
       }
     },
@@ -1919,6 +3357,36 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Stepper"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "\"aria-label\"",
+            "type": "string",
+            "required": true,
+            "description": "Defines a string value that labels the current element."
+          },
+          {
+            "name": "steps",
+            "type": "ReactNode[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "current",
+            "type": "number",
+            "required": true,
+            "description": "Index of the current step; earlier steps are complete."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLOListElement>"
+        ]
       }
     },
     "tree": {
@@ -1954,6 +3422,26 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Tree",
+          "TreeGroup",
+          "TreeLeaf"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "\"aria-label\"",
+            "type": "string",
+            "required": true,
+            "description": "Defines a string value that labels the current element."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLUListElement>"
         ]
       }
     },
@@ -2006,6 +3494,70 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "CommandPalette"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "items",
+            "type": "CommandItem[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "searchHref",
+            "type": "string",
+            "required": true,
+            "description": "Search page the trigger links to without JS."
+          },
+          {
+            "name": "triggerLabel",
+            "type": "ReactNode",
+            "required": true,
+            "description": "Trigger content (after the search icon)."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": false,
+            "description": "Dialog name."
+          },
+          {
+            "name": "inputLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "emptyText",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "shortcut",
+            "type": "string",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": []
       }
     },
     "combobox": {
@@ -2040,6 +3592,42 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Combobox"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "options",
+            "type": "string[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: string) => void",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\">"
         ]
       }
     },
@@ -2077,6 +3665,58 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "MultiSelect"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Visible label text (also the search input's accessible name)."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "options",
+            "type": "MultiSelectOption[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "value",
+            "type": "string[]",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: string[]) => void",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": []
       }
     },
     "date-picker": {
@@ -2119,6 +3759,66 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "DatePicker"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": "Form field name; the hidden input submits ISO yyyy-mm-dd."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "description": "ISO date (controlled)."
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(iso: string) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "lang",
+            "type": "string",
+            "required": false,
+            "description": "Visible format: vi → dd/mm/yyyy, others ISO. Default: the page's nearest [lang] (server render assumes vi)."
+          },
+          {
+            "name": "pickLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "calendarLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "Required for the hidden input pairing."
+          }
+        ],
+        "extends": [
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"type\">"
+        ]
       }
     },
     "time-picker": {
@@ -2153,6 +3853,42 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "TimePicker"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "step",
+            "type": "number",
+            "required": false,
+            "description": "Minutes between options (default 15)."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: string) => void",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"type\">"
+        ]
       }
     },
     "date-range-picker": {
@@ -2184,6 +3920,90 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "DateRangePicker"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "Id prefix: inputs are `<id>-from` and `<id>-to`."
+          },
+          {
+            "name": "legend",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "nameFrom",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "nameTo",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "fromLabel",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "toLabel",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "value",
+            "type": "DateRange",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultValue",
+            "type": "DateRange",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(range: DateRange) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "lang",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "pickLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "legendProps",
+            "type": "HTMLAttributes<HTMLLegendElement>",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, \"defaultValue\">"
         ]
       }
     },
@@ -2236,6 +4056,76 @@
           "states.html",
           "longtext.html"
         ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "FileUpload"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "accept",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "maxSize",
+            "type": "number",
+            "required": false,
+            "description": "Bytes."
+          },
+          {
+            "name": "multiple",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "text",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Zone text; the default includes a \"chọn file\" link-style span."
+          },
+          {
+            "name": "hint",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "listLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onFilesChange",
+            "type": "(files: File[]) => void",
+            "required": false,
+            "description": "All accepted files after each add or remove (rejected files never appear)."
+          },
+          {
+            "name": "textProps",
+            "type": "HTMLAttributes<HTMLSpanElement>",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": []
       }
     },
     "chart": {
@@ -2285,6 +4175,66 @@
           "basic.html",
           "states.html",
           "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Chart"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "titleId",
+            "type": "string",
+            "required": true,
+            "description": "Id of the title (aria-labelledby)."
+          },
+          {
+            "name": "meta",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "summary",
+            "type": "string",
+            "required": false,
+            "description": "Text summary of what the chart shows (aria-label of the canvas)."
+          },
+          {
+            "name": "legend",
+            "type": "{ label: ReactNode; series: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8; }[]",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "legendLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "empty",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Shown instead of the canvas when there is no data."
+          },
+          {
+            "name": "titleProps",
+            "type": "HTMLAttributes<HTMLHeadingElement>",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLElement>, \"title\">"
         ]
       }
     }

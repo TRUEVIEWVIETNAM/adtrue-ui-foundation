@@ -37,7 +37,60 @@ Frame for charts: title, canvas, legend, empty state and the series palette 1–
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Chart`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Chart } from "@adtrue/react";
+import { chartLegend, DemoBars } from "../_shared/chart";
+
+export default function Example() {
+  return (
+    <Chart title="Lượt phát theo ngày" titleId="ch-00" meta="7 ngày qua" summary="Biểu đồ cột: Lượt phát theo ngày, cao nhất thứ Năm 90 lượt" legend={chartLegend}>
+      <DemoBars />
+    </Chart>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Chart } from "@adtrue/react";
+import { chartLegend } from "../_shared/chart";
+
+export default function Example() {
+  return (
+    <Chart
+      title="Lượt phát hôm nay"
+      titleId="ch-01"
+      meta="7 ngày qua"
+      legend={chartLegend}
+      empty={
+        <>
+          <p className="at-empty__title">Chưa có dữ liệu</p>
+          <p className="at-empty__text">Dữ liệu sẽ hiện sau lượt phát đầu tiên.</p>
+        </>
+      }
+    />
+  );
+}
+```
+
+### Props of `Chart`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `title` | `ReactNode` | yes |  |
+| `titleId` | `string` | yes | Id of the title (aria-labelledby). |
+| `meta` | `ReactNode` | no |  |
+| `summary` | `string` | no | Text summary of what the chart shows (aria-label of the canvas). |
+| `legend` | `{ label: ReactNode; series: 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8; }[]` | no |  |
+| `legendLabel` | `string` | no |  |
+| `empty` | `ReactNode` | no | Shown instead of the canvas when there is no data. |
+| `titleProps` | `HTMLAttributes<HTMLHeadingElement>` | no |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underlying element).
 
 ## Variants
 

@@ -5,19 +5,32 @@
   "license": "UNLICENSED",
   "type": "module",
   "exports": {
-    ".": { "types": "./src/Icon.tsx", "default": "./src/Icon.tsx" },
+    ".": {
+      "types": "./dist/types/Icon.d.ts",
+      "import": "./dist/Icon.js",
+      "default": "./dist/Icon.js"
+    },
     "./sprite.svg": "./dist/sprite.svg",
     "./icons.json": "./icons.json",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "src", "icons.json"],
-  "scripts": { "build": "tsx scripts/build.ts" },
-  "peerDependencies": { "react": ">=18" },
+  "files": [
+    "dist",
+    "src",
+    "icons.json"
+  ],
+  "scripts": {
+    "build": "tsx scripts/build.ts && tsc -p tsconfig.build.json"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
   "devDependencies": {
     "@material-symbols/svg-400": "^0.27.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.2"
   }
 }

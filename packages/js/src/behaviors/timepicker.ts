@@ -1,4 +1,4 @@
-import type { Behavior } from "../core";
+import { controllers, emit, setInputValue, type Behavior } from "../core";
 import { listbox } from "../listbox";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -13,6 +13,7 @@ export const timepicker: Behavior = {
     const step = Number(el.getAttribute("data-step") || 15);
     const times: string[] = [];
     for (let m = 0; m < 24 * 60; m += step) times.push(`${pad(Math.floor(m / 60))}:${pad(m % 60)}`);
+    const wasTime = input.type === "time";
     input.type = "text";
     input.inputMode = "numeric";
     input.placeholder ||= "HH:mm";
@@ -23,16 +24,20 @@ export const timepicker: Behavior = {
       items: (q) => (q && !times.includes(q) ? times.filter((t) => t.startsWith(q)) : times),
       isSelected: (v) => v === input.value,
       onPick: (v) => {
-        input.value = v;
+        setInputValue(input, v);
+        // "change" (not "input", which would reopen the list); React's onChange also listens to it.
         input.dispatchEvent(new Event("change", { bubbles: true }));
+        emit(el, "at:change", { value: v });
       },
     });
     const onClick = () => lb.open(input.value);
     input.addEventListener("click", onClick);
+    controllers.set(el, { setValue: (v) => (input.value = String(v ?? "")) });
     return () => {
+      controllers.delete(el);
       lb.destroy();
       input.removeEventListener("click", onClick);
-      input.type = "time";
+      if (wasTime) input.type = "time";
     };
   },
 };

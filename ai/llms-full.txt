@@ -8,7 +8,7 @@
 1. [Rules](./rules.md): normative MUST / MUST NOT rules with IDs, plus the visual direction.
 2. [Tokens](./tokens.md): every semantic token with light/dark values and when to use it; icons.
 3. [Decision tree](./decision-tree.md): which component fits the job.
-4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript).
+4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript). React / Next.js: use `@adtrue/react` instead (section React / Next.js in rules.md); every `components/<name>.md` has its React code and props.
 5. [Components (JSON)](./components.json): every class, modifier, element, state and required ARIA; then open `components/<name>.md` for the component you use.
 6. [Tokens (JSON)](./tokens.json): token data, machine-readable.
 
@@ -364,6 +364,22 @@ Drupal.behaviors.adtrueUi = {
 };
 ```
 
+## React / Next.js
+
+`@adtrue/react` renders exactly the HTML in each component file and reuses `@adtrue/js` for behavior. It is not on npm: install the release tarballs.
+
+```bash
+pnpm add ./vendor/adtrue-react-<version>.tgz ./vendor/adtrue-js-<version>.tgz ./vendor/adtrue-icons-<version>.tgz
+```
+
+- Copy the `@adtrue/css` dist to `public/adtrue-ui/` and load `adtrue-reset.css` then `adtrue.css` with `<link>` tags in the root layout. Do NOT add the `adtrue.js` script tag: React components load @adtrue/js themselves.
+- MUST NOT call `AdtrueUI.init` / `AdtrueUI.destroy` (or `init`/`destroy` from @adtrue/js) in React code; client components attach and detach their behavior on mount and unmount.
+- Static components (no `"use client"`, see `react.client` in components.json) MUST stay usable in Server Components: never add hooks to them in app code wrappers that are not marked `"use client"`.
+- Next.js: set `experimental.optimizePackageImports: ["@adtrue/react"]` in next.config, otherwise every page ships every client component and @adtrue/js.
+- When the dist is not served at `/adtrue-ui` (for example under a Next.js `basePath`), set the build-time env `ADTRUE_UI_BASE` to its URL (Next.js: `env: { ADTRUE_UI_BASE: `${basePath}/adtrue-ui` }` in next.config). Icons (sprite) and `ADTRUE_UI_BASE` from `@adtrue/icons` follow it; a single `<Icon sprite="…">` prop overrides one icon.
+- Controlled props: pickers, tabs, dialogs and menus take `value`/`onValueChange` or `open`/`onOpenChange`; the parent's value wins after every user change.
+- Prefer the component's own props and parts over adding `className`; `className` is merged onto the root and must still use only registry classes (AT-CLASS-01).
+
 ## Visual direction (non-lintable, MUST follow)
 
 The approved direction is enterprise and restrained. These cannot all be linted; follow them anyway.
@@ -656,7 +672,48 @@ A 1px line that separates groups of content.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Divider`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Divider } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <p>Lịch phát tuần này</p>
+      <Divider />
+      <p>Lịch phát tuần sau</p>
+    </>
+  );
+}
+```
+
+### Vertical and labelled (React)
+
+```tsx
+import { Divider } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <p>
+        Hà Nội <Divider vertical /> TP.HCM
+      </p>
+      <Divider label="hoặc" />
+    </>
+  );
+}
+```
+
+### Props of `Divider`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `vertical` | `boolean` | no | Vertical separator between inline items (role="separator"). |
+| `label` | `ReactNode` | no | Text in the middle of the line, e.g. "hoặc". |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -778,7 +835,49 @@ Page frame with the navy sidebar, a top bar and the content area. Collapses to a
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `AppShell`, `AppShellSidebar`, `AppShellTopbar`, `AppShellMain`.
+Client component (`"use client"`): it attaches the `shell` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { AppShell, AppShellMain, AppShellSidebar, AppShellTopbar } from "@adtrue/react";
+import { DemoPageHeader, DemoSidebar, DemoTopbar } from "../_shared/layout";
+
+export default function Example() {
+  return (
+    <AppShell>
+      <AppShellSidebar><DemoSidebar /></AppShellSidebar>
+      <AppShellTopbar><DemoTopbar /></AppShellTopbar>
+      <AppShellMain id="content"><DemoPageHeader /></AppShellMain>
+    </AppShell>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { AppShell, AppShellMain, AppShellSidebar, AppShellTopbar } from "@adtrue/react";
+import { DemoPageHeader, DemoSidebar, DemoTopbar } from "../_shared/layout";
+
+export default function Example() {
+  return (
+    <AppShell defaultOpen>
+      <AppShellSidebar><DemoSidebar /></AppShellSidebar>
+      <AppShellTopbar><DemoTopbar /></AppShellTopbar>
+      <AppShellMain id="content2"><p>Drawer đang mở (trên điện thoại).</p></AppShellMain>
+    </AppShell>
+  );
+}
+```
+
+### Props of `AppShell`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `defaultOpen` | `boolean` | no | Phone drawer open at first render. |
+| `onOpenChange` | `(open: boolean) => void` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -863,7 +962,34 @@ The navy main navigation that carries the AdTRUE identity.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Sidebar`, `SidebarBrand`, `SidebarLogo`, `SidebarNav`, `SidebarSection`, `SidebarLabel`, `SidebarCount`, `SidebarFooter`, `SidebarClose`, `SidebarItem`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { DemoSidebar } from "../_shared/layout";
+
+export default function Example() {
+  return <DemoSidebar />;
+}
+```
+
+### States (React)
+
+```tsx
+import { DemoSidebar } from "../_shared/layout";
+
+export default function Example() {
+  return <DemoSidebar id="at-nav-2" />;
+}
+```
+
+### Props of `Sidebar`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `"aria-label"` | `string` | yes | Defines a string value that labels the current element. |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -933,7 +1059,35 @@ Class root: `at-topbar` · group: navigation
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Topbar`, `TopbarTitle`, `TopbarSpacer`, `TopbarMenu`, `TopbarAction`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { DemoTopbar } from "../_shared/layout";
+
+export default function Example() {
+  return <DemoTopbar />;
+}
+```
+
+### States (React)
+
+```tsx
+import { DemoTopbar } from "../_shared/layout";
+
+export default function Example() {
+  return <DemoTopbar />;
+}
+```
+
+### Props of `Topbar`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | yes | aria-label, e.g. "Mở menu". |
+| `target` | `string` | no | Id of the sidebar it opens (no-JS :target). Default "at-nav". |
+
+Also accepts: `AnchorHTMLAttributes<HTMLAnchorElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -999,7 +1153,51 @@ Shows where the current page sits. On phones only the nearest parent remains.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbCurrent`, `Breadcrumb`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Breadcrumb, BreadcrumbCurrent, BreadcrumbItem, BreadcrumbLink, BreadcrumbList } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Breadcrumb aria-label="Đường dẫn">
+      <BreadcrumbList>
+        <BreadcrumbItem><BreadcrumbLink href="#">Thiết bị</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink href="#" data-at-longtext="">Màn hình</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbCurrent>LED 01</BreadcrumbCurrent></BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Breadcrumb, BreadcrumbCurrent, BreadcrumbItem, BreadcrumbLink, BreadcrumbList } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Breadcrumb aria-label="Đường dẫn">
+      <BreadcrumbList>
+        <BreadcrumbItem><BreadcrumbLink href="#">Thiết bị</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink href="#" data-at-longtext="">Màn hình</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbCurrent>LED 01</BreadcrumbCurrent></BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+```
+
+### Props of `BreadcrumbList`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `"aria-label"` | `string` | yes | Accessible name of the nav (required). |
+| `items` | `{ label: ReactNode; href?: string; }[]` | no | Shortcut: items with href become links, the last one is the current page. Or compose children. |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -1070,7 +1268,30 @@ The h1 title, a short description and the page's main actions.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `PageHeader`, `PageHeaderMain`, `PageHeaderTitle`, `PageHeaderDescription`, `PageHeaderActions`, `PageHeaderLink`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { DemoPageHeader } from "../_shared/layout";
+
+export default function Example() {
+  return <DemoPageHeader />;
+}
+```
+
+### States (React)
+
+```tsx
+import { DemoPageHeader } from "../_shared/layout";
+
+export default function Example() {
+  return <DemoPageHeader title="Báo cáo phát" />;
+}
+```
+
+### Props of `PageHeader`
+
+No own props.
 
 ## Variants
 
@@ -1123,7 +1344,34 @@ Limits content width (max 1440px) and sets side padding.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Container`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Container } from "@adtrue/react";
+
+export default function Example() {
+  return <Container><p>Nội dung trang nằm trong vùng chứa.</p></Container>;
+}
+```
+
+### States (React)
+
+```tsx
+import { Container } from "@adtrue/react";
+
+export default function Example() {
+  return <Container narrow><p>Vùng chứa hẹp cho form (tối đa 720px).</p></Container>;
+}
+```
+
+### Props of `Container`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `narrow` | `boolean` | no | Max 720px, for forms. |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -1184,7 +1432,46 @@ A 2–4 column grid that becomes one column on phones.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Grid`, `GridCell`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Grid, GridCell } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Grid cols={3}>
+      <GridCell>Hà Nội · 18 màn hình</GridCell>
+      <GridCell>TP.HCM · 20 màn hình</GridCell>
+      <GridCell data-at-longtext="">Đà Nẵng · 5 màn hình</GridCell>
+    </Grid>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Grid, GridCell } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Grid cols={2}>
+      <GridCell>Hà Nội · 18 màn hình</GridCell>
+      <GridCell>TP.HCM · 20 màn hình</GridCell>
+      <GridCell data-at-longtext="">Đà Nẵng · 5 màn hình</GridCell>
+    </Grid>
+  );
+}
+```
+
+### Props of `Grid`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `cols` | `2 \| 3 \| 4` | no | Columns from 1024px (2 from 768px, 1 on phones). |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -1237,7 +1524,50 @@ Lays out items vertically or horizontally with token spacing.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Stack`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack>
+      <p>Bước 1: Tải video</p>
+      <p>Bước 2: Tạo playlist</p>
+      <p>Bước 3: Lên lịch phát</p>
+    </Stack>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack direction="row" wrap justify="between" gap={2}>
+      <span>Trái</span>
+      <span>Phải</span>
+    </Stack>
+  );
+}
+```
+
+### Props of `Stack`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `direction` | `"column" \| "row"` | no |  |
+| `wrap` | `boolean` | no |  |
+| `justify` | `"between"` | no |  |
+| `align` | `"center"` | no |  |
+| `gap` | `1 \| 2 \| 3 \| 4 \| 6 \| 8` | no |  |
+| `as` | `"section" \| "div" \| "p" \| "ul"` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -1301,7 +1631,56 @@ Buttons in primary, secondary, ghost and danger variants, three sizes.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Button`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Button, Stack } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+
+export default function Example() {
+  return (
+    <Stack direction="row" wrap gap={2}>
+      <Button variant="primary" icon={<Icon name="add" size={16} />}>Thêm màn hình</Button>
+      <Button variant="secondary">Xuất báo cáo</Button>
+      <Button variant="ghost">Huỷ</Button>
+      <Button variant="danger" icon={<Icon name="delete" size={16} />}>Xoá</Button>
+    </Stack>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Button, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack direction="row" wrap gap={2}>
+      <Button variant="primary" size="sm">Nhỏ</Button>
+      <Button variant="primary">Vừa</Button>
+      <Button variant="primary" size="lg">Lớn</Button>
+      <Button variant="primary" disabled>Không khả dụng</Button>
+      <Button variant="primary" loading>Đang lưu</Button>
+    </Stack>
+  );
+}
+```
+
+### Props of `Button`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `variant` | `"danger" \| "primary" \| "secondary" \| "ghost"` | no |  |
+| `size` | `"sm" \| "md" \| "lg"` | no |  |
+| `block` | `boolean` | no | Full width. |
+| `loading` | `boolean` | no | Working: aria-busy + spinner, clicks ignored; the label stays and is announced politely. |
+| `icon` | `ReactNode` | no | Leading icon (e.g. <Icon name="add" size={16} />); the label is wrapped in at-btn__label. |
+| `asChild` | `boolean` | no | Render on your own element (e.g. a link) instead of <button>. |
+| `ref` | `Ref<HTMLButtonElement>` | no |  |
+
+Also accepts: `ButtonHTMLAttributes<HTMLButtonElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -1360,7 +1739,48 @@ A square, icon-only button, transparent by default.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `IconButton`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { IconButton, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack direction="row" gap={1}>
+      <IconButton label="Sửa" icon="edit" />
+      <IconButton label="Thêm thao tác" icon="more_vert" />
+    </Stack>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { IconButton, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack direction="row" gap={1}>
+      <IconButton label="Đóng" icon="close" size="sm" />
+      <IconButton label="Tải xuống" icon="download" variant="secondary" />
+      <IconButton label="Xoá" icon="delete" size="lg" disabled />
+    </Stack>
+  );
+}
+```
+
+### Props of `IconButton`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | yes | Accessible name (aria-label), required. |
+| `icon` | `"warning" \| "info" \| "dashboard" \| "smart_toy" \| "perm_media" \| "queue_music" \| "calendar_month" \| "inbox" \| "monitor" \| "hub" \| "devices" \| "lan" \| "bar_chart" \| "settings" \| "person" \| "group" \| "apartment" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "add" \| "edit" \| "delete" \| "download" \| "upload" \| "filter_list" \| "more_vert" \| "chevron_left" \| "chevron_right" \| "keyboard_arrow_down" \| "close" \| "check" \| "error" \| "check_circle" \| "menu" \| "dark_mode" \| "light_mode" \| "language" \| "visibility" \| "visibility_off"` | yes |  |
+| `variant` | `"secondary"` | no |  |
+| `size` | `"sm" \| "md" \| "lg"` | no |  |
+
+Also accepts: `ButtonHTMLAttributes<HTMLButtonElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -1414,7 +1834,45 @@ Related buttons joined together.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `ButtonGroup`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Button, ButtonGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <ButtonGroup label="Xuất báo cáo">
+      <Button variant="secondary">CSV</Button>
+      <Button variant="secondary">Excel</Button>
+      <Button variant="secondary">PDF</Button>
+    </ButtonGroup>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Button, ButtonGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <ButtonGroup label="Kích thước">
+      <Button variant="secondary" size="sm">Nhỏ</Button>
+      <Button variant="secondary" size="sm" disabled>Vừa</Button>
+    </ButtonGroup>
+  );
+}
+```
+
+### Props of `ButtonGroup`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | yes | Accessible name of the group (aria-label), required. |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -1476,7 +1934,52 @@ Single-line text input, optionally with a prefix or suffix.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Input`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Input } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <label htmlFor="in-1">Tên màn hình</label>
+      <Input id="in-1" type="text" placeholder="Ví dụ: LED 01" />
+    </>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Input, Stack } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+
+export default function Example() {
+  return (
+    <Stack gap={2}>
+      <Input aria-label="Lỗi" invalid defaultValue="LED" />
+      <Input aria-label="Không sửa được" disabled defaultValue="Khoá" />
+      <Input prefix={<Icon name="search" size={16} />} aria-label="Tìm" placeholder="Tìm" />
+      <Input suffix="giây" aria-label="Thời lượng" defaultValue="15" />
+      <Input size="sm" aria-label="Nhỏ" placeholder="Nhỏ" />
+      <Input size="lg" aria-label="Lớn" placeholder="Lớn" />
+    </Stack>
+  );
+}
+```
+
+### Props of `Input`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `size` | `"sm" \| "md" \| "lg"` | no |  |
+| `prefix` | `ReactNode` | no | Icon or text before the value; wraps the input in at-input__wrap. |
+| `suffix` | `ReactNode` | no | Unit or icon after the value. |
+| `invalid` | `boolean` | no | Sets aria-invalid="true". Point aria-describedby at the error. |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "prefix">` (passed to the underlying element).
 
 ## Variants
 
@@ -1534,7 +2037,44 @@ Multi-line input, vertically resizable.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Textarea`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Textarea } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <label htmlFor="ta-1">Ghi chú</label>
+      <Textarea id="ta-1" rows={3} />
+    </>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Textarea } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <Textarea aria-label="Lỗi" invalid defaultValue="Quá ngắn" />
+      <Textarea aria-label="Khoá" disabled defaultValue="Không sửa được" />
+    </>
+  );
+}
+```
+
+### Props of `Textarea`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `invalid` | `boolean` | no |  |
+
+Also accepts: `TextareaHTMLAttributes<HTMLTextAreaElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -1589,7 +2129,53 @@ The browser's native select with a theme-colored arrow.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Select`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Select } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <label htmlFor="se-1">Khu vực</label>
+      <Select id="se-1">
+        <option>Hà Nội</option>
+        <option>TP.HCM</option>
+        <option>Đà Nẵng</option>
+      </Select>
+    </>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Select } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <Select aria-label="Lỗi" invalid>
+        <option>Chưa chọn</option>
+      </Select>
+      <Select size="sm" aria-label="Khoá" disabled>
+        <option>Khoá</option>
+      </Select>
+    </>
+  );
+}
+```
+
+### Props of `Select`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `size` | `"sm" \| "md" \| "lg"` | no |  |
+| `invalid` | `boolean` | no |  |
+
+Also accepts: `Omit<SelectHTMLAttributes<HTMLSelectElement>, "size">` (passed to the underlying element).
 
 ## Variants
 
@@ -1642,7 +2228,44 @@ Select or clear an item; supports the indeterminate state.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Checkbox`.
+Client component (`"use client"`): it attaches the `?` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Checkbox } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Checkbox label="Phát lặp lại" defaultChecked />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Checkbox, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={2}>
+      <Checkbox label="Chưa chọn" />
+      <Checkbox label="Đã chọn" defaultChecked />
+      <Checkbox label="Không khả dụng" disabled />
+    </Stack>
+  );
+}
+```
+
+### Props of `Checkbox`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | no | Visible label; omit and set aria-label for label-less checkboxes (e.g. table rows). |
+| `indeterminate` | `boolean` | no | Partly selected (DOM property, set on the input). |
+| `labelProps` | `import("/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index").HTMLAttributes<HTMLSpanElement>` | no | Extra attributes for the label span. |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type">` (passed to the underlying element).
 
 ## Variants
 
@@ -1696,7 +2319,44 @@ Pick exactly one of a few options.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Radio`, `RadioGroup`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Radio, RadioGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <RadioGroup legend="Hướng màn hình">
+      <Radio label="Ngang" name="o1" defaultChecked />
+      <Radio label="Dọc" name="o1" />
+    </RadioGroup>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Radio, RadioGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <RadioGroup legend="Trạng thái">
+      <Radio label="Khả dụng" name="o2" />
+      <Radio label="Không khả dụng" name="o2" disabled />
+    </RadioGroup>
+  );
+}
+```
+
+### Props of `Radio`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | yes |  |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type">` (passed to the underlying element).
 
 ## Variants
 
@@ -1751,7 +2411,42 @@ Turns a setting on or off immediately.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Switch`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Switch } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Switch label="Tự động phát khi khởi động" defaultChecked />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Stack, Switch } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={2}>
+      <Switch label="Tắt" />
+      <Switch label="Bật" defaultChecked />
+      <Switch label="Không khả dụng" disabled />
+    </Stack>
+  );
+}
+```
+
+### Props of `Switch`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | yes |  |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role">` (passed to the underlying element).
 
 ## Variants
 
@@ -1806,7 +2501,37 @@ Pick a value within a range.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Slider`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Slider } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <label htmlFor="sl-1">Âm lượng</label>
+      <Slider id="sl-1" min={0} max={100} defaultValue={60} />
+    </>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Slider } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Slider aria-label="Khoá" disabled defaultValue={30} />
+  );
+}
+```
+
+### Props of `Slider`
+
+No own props.
 
 ## Variants
 
@@ -1859,7 +2584,46 @@ Label, control, hint and error message together.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `FormField`, `FormFieldLabel`, `FormFieldControl`, `FormFieldHint`, `FormFieldError`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { FormField, FormFieldControl, FormFieldHint, FormFieldLabel, Input } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <FormField>
+      <FormFieldLabel htmlFor="ff-1">Tên playlist</FormFieldLabel>
+      <FormFieldControl><Input id="ff-1" aria-describedby="ff-1-h" /></FormFieldControl>
+      <FormFieldHint id="ff-1-h">Tối đa 80 ký tự.</FormFieldHint>
+    </FormField>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { FormField, FormFieldControl, FormFieldError, FormFieldLabel, Input } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <FormField required>
+      <FormFieldLabel htmlFor="ff-2">Tên playlist</FormFieldLabel>
+      <FormFieldControl><Input id="ff-2" required invalid aria-describedby="ff-2-e" /></FormFieldControl>
+      <FormFieldError id="ff-2-e">Không được để trống.</FormFieldError>
+    </FormField>
+  );
+}
+```
+
+### Props of `FormField`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `required` | `boolean` | no | Shows a decorative asterisk; also set `required` on the control. |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -1914,7 +2678,40 @@ Search field with an icon and a clear button (with JS).
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Search`.
+Client component (`"use client"`): it attaches the `search` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Search } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Search label="Tìm màn hình" inputProps={{ placeholder: "Tìm màn hình…" }} />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Search } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Search label="Tìm màn hình" inputProps={{ placeholder: "Tìm màn hình…", defaultValue: "Vincom" }} />
+  );
+}
+```
+
+### Props of `Search`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | yes | Name of the search landmark and the input. |
+| `clearLabel` | `string` | no | Accessible name of the clear button. |
+| `inputProps` | `Omit<InputHTMLAttributes<HTMLInputElement>, "type">` | no |  |
+
+Also accepts: `Omit<FormHTMLAttributes<HTMLFormElement>, "role">` (passed to the underlying element).
 
 ## Variants
 
@@ -1976,7 +2773,53 @@ A white block with a 1px border and 8px radius.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Card`, `CardHeader`, `CardTitle`, `CardActions`, `CardLink`, `CardBody`, `CardFooter`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Card, CardActions, CardBody, CardFooter, CardHeader, CardLink, CardTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Card aria-labelledby="cd-516">
+      <CardHeader>
+        <CardTitle id="cd-516">Màn hình cần chú ý</CardTitle>
+        <CardActions><CardLink href="#">Xem tất cả</CardLink></CardActions>
+      </CardHeader>
+      <CardBody><p>3 màn hình offline hơn 1 giờ.</p></CardBody>
+      <CardFooter>Cập nhật 09:27</CardFooter>
+    </Card>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Card, CardActions, CardBody, CardFooter, CardHeader, CardLink, CardTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Card flush aria-labelledby="cd-926">
+      <CardHeader>
+        <CardTitle id="cd-926">Bảng phát</CardTitle>
+        <CardActions><CardLink href="#">Xem tất cả</CardLink></CardActions>
+      </CardHeader>
+      <CardBody><p>Thẻ flush dùng cho bảng bên trong.</p></CardBody>
+      <CardFooter>Cập nhật 09:27</CardFooter>
+    </Card>
+  );
+}
+```
+
+### Props of `Card`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `flush` | `boolean` | no | No padding (for a table inside). |
+| `as` | `"section" \| "div" \| "article"` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -2041,7 +2884,48 @@ Key figures in one frame separated by thin lines (mockup E).
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `StatStrip`, `Stat`, `StatLabel`, `StatValue`, `StatTotal`, `StatDelta`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Stat, StatDelta, StatLabel, StatStrip, StatTotal, StatValue } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <StatStrip>
+      <Stat><StatLabel>Màn hình online</StatLabel><StatValue>2 <StatTotal>/ 43</StatTotal></StatValue><StatDelta trend="up">+1 so với hôm qua</StatDelta></Stat>
+      <Stat><StatLabel>Phát thành công</StatLabel><StatValue>100%</StatValue><StatDelta>64 lượt phát</StatDelta></Stat>
+      <Stat><StatLabel>Đạt kế hoạch phát</StatLabel><StatValue>1,4%</StatValue><StatDelta trend="down">223 / 15.442 lượt</StatDelta></Stat>
+      <Stat><StatLabel data-at-longtext="">Lỗi phát</StatLabel><StatValue>0</StatValue><StatDelta>Không đổi</StatDelta></Stat>
+    </StatStrip>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Stat, StatDelta, StatLabel, StatStrip, StatTotal, StatValue } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <StatStrip>
+      <Stat><StatLabel>Màn hình online</StatLabel><StatValue>2 <StatTotal>/ 43</StatTotal></StatValue><StatDelta trend="up">+1 so với hôm qua</StatDelta></Stat>
+      <Stat><StatLabel>Phát thành công</StatLabel><StatValue>100%</StatValue><StatDelta>64 lượt phát</StatDelta></Stat>
+      <Stat><StatLabel>Đạt kế hoạch phát</StatLabel><StatValue>1,4%</StatValue><StatDelta trend="down">223 / 15.442 lượt</StatDelta></Stat>
+      <Stat><StatLabel data-at-longtext="">Lỗi phát</StatLabel><StatValue>0</StatValue><StatDelta>Không đổi</StatDelta></Stat>
+    </StatStrip>
+  );
+}
+```
+
+### Props of `StatStrip`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `trend` | `"up" \| "down"` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -2101,7 +2985,45 @@ Rows with a title, meta and actions.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `List`, `ListItem`, `ListBody`, `ListTitle`, `ListMeta`, `ListActions`, `ListLink`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { List, ListActions, ListBody, ListItem, ListLink, ListMeta, ListTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <List aria-label="Playlist">
+      <ListItem>
+        <ListBody><ListTitle data-at-longtext="">Khuyến mãi Tết</ListTitle><ListMeta>12 video · 08:30</ListMeta></ListBody>
+        <ListActions><ListLink href="#">Sửa</ListLink></ListActions>
+      </ListItem>
+      <ListItem>
+        <ListBody><ListTitle>Thông báo nội bộ</ListTitle><ListMeta>4 video · 02:10</ListMeta></ListBody>
+      </ListItem>
+    </List>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { List, ListBody, ListItem, ListMeta, ListTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <List role="listbox" aria-label="Chọn playlist">
+      <ListItem role="option" aria-selected="true" tabIndex={0}><ListBody><ListTitle>Đang chọn</ListTitle><ListMeta>12 video</ListMeta></ListBody></ListItem>
+      <ListItem role="option" aria-selected="false" tabIndex={-1}><ListBody><ListTitle>Chưa chọn</ListTitle><ListMeta>4 video</ListMeta></ListBody></ListItem>
+    </List>
+  );
+}
+```
+
+### Props of `List`
+
+No own props.
 
 ## Variants
 
@@ -2162,7 +3084,42 @@ Label–value pairs in two columns (one on phones).
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `DescriptionList`, `DescriptionRow`, `DescriptionTerm`, `DescriptionDetail`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { DescriptionDetail, DescriptionList, DescriptionRow, DescriptionTerm } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <DescriptionList>
+      <DescriptionRow><DescriptionTerm>Mã màn hình</DescriptionTerm><DescriptionDetail>LED-HN-001</DescriptionDetail></DescriptionRow>
+      <DescriptionRow><DescriptionTerm>Vị trí</DescriptionTerm><DescriptionDetail data-at-longtext="">Vincom Bà Triệu</DescriptionDetail></DescriptionRow>
+      <DescriptionRow><DescriptionTerm>Độ phân giải</DescriptionTerm><DescriptionDetail>1920 × 1080</DescriptionDetail></DescriptionRow>
+    </DescriptionList>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { DescriptionDetail, DescriptionList, DescriptionRow, DescriptionTerm } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <DescriptionList>
+      <DescriptionRow><DescriptionTerm>Mã màn hình</DescriptionTerm><DescriptionDetail>LED-HN-001</DescriptionDetail></DescriptionRow>
+      <DescriptionRow><DescriptionTerm>Vị trí</DescriptionTerm><DescriptionDetail data-at-longtext="">Vincom Bà Triệu</DescriptionDetail></DescriptionRow>
+      <DescriptionRow><DescriptionTerm>Độ phân giải</DescriptionTerm><DescriptionDetail>1920 × 1080</DescriptionDetail></DescriptionRow>
+    </DescriptionList>
+  );
+}
+```
+
+### Props of `DescriptionList`
+
+No own props.
 
 ## Variants
 
@@ -2215,7 +3172,50 @@ Small pill label for status or category; never solid-filled.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Badge`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Badge, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack as="p" direction="row" wrap gap={2}>
+      <Badge>Nháp</Badge>
+      <Badge status="success">Đang phát</Badge>
+      <Badge status="warning">Sắp hết hạn</Badge>
+      <Badge status="danger">Lỗi file</Badge>
+      <Badge status="info">Mới</Badge>
+    </Stack>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Badge, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack as="p" direction="row" wrap gap={2}>
+      <Badge>Nháp</Badge>
+      <Badge status="success">Đang phát</Badge>
+      <Badge status="warning">Sắp hết hạn</Badge>
+      <Badge status="danger">Lỗi file</Badge>
+      <Badge status="info">Mới</Badge>
+    </Stack>
+  );
+}
+```
+
+### Props of `Badge`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `status` | `"success" \| "warning" \| "danger" \| "info" \| "neutral"` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLSpanElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -2267,7 +3267,52 @@ An 8px dot with text: the default way to show status.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `StatusDot`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Stack, StatusDot } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack as="ul" gap={1} aria-label="Trạng thái">
+      <StatusDot as="li" status="success">Online</StatusDot>
+      <StatusDot as="li" status="danger">Offline 3 giờ</StatusDot>
+      <StatusDot as="li" status="warning">Lỗi file</StatusDot>
+      <StatusDot as="li" status="info">Đang cập nhật</StatusDot>
+      <StatusDot as="li" status="neutral">Chưa kích hoạt</StatusDot>
+    </Stack>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Stack, StatusDot } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack as="ul" gap={1} aria-label="Trạng thái">
+      <StatusDot as="li" status="success">Online</StatusDot>
+      <StatusDot as="li" status="danger">Offline 3 giờ</StatusDot>
+      <StatusDot as="li" status="warning">Lỗi file</StatusDot>
+      <StatusDot as="li" status="info">Đang cập nhật</StatusDot>
+      <StatusDot as="li" status="neutral">Chưa kích hoạt</StatusDot>
+    </Stack>
+  );
+}
+```
+
+### Props of `StatusDot`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `status` | `"success" \| "warning" \| "danger" \| "info" \| "neutral"` | yes |  |
+| `as` | `"span" \| "li"` | no |  |
+| `textProps` | `HTMLAttributes<HTMLSpanElement>` | no | Extra attributes for the text span. |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -2321,7 +3366,43 @@ Removable label for active filters and selected values.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Tag`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Stack, Tag } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack as="p" direction="row" wrap gap={2}>
+      <Tag removeLabel="Bỏ Hà Nội">Hà Nội</Tag>
+      <Tag removeLabel="Bỏ LED">LED</Tag>
+    </Stack>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Tag } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tag>Chỉ đọc</Tag>
+  );
+}
+```
+
+### Props of `Tag`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `removeLabel` | `string` | no | aria-label of the remove button (e.g. "Bỏ Hà Nội"); omit for a read-only tag. |
+| `onRemove` | `MouseEventHandler<HTMLButtonElement>` | no |  |
+| `labelProps` | `HTMLAttributes<HTMLSpanElement>` | no | Extra attributes for the label span. |
+
+Also accepts: `HTMLAttributes<HTMLSpanElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -2378,7 +3459,46 @@ A user's photo or initials, three sizes.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Avatar`, `AvatarGroup`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Avatar, AvatarGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <AvatarGroup>
+      <Avatar name="Khánh Bùi">KB</Avatar>
+      <Avatar name="Lan Anh" size="sm">LA</Avatar>
+      <Avatar name="Minh" size="lg">M</Avatar>
+    </AvatarGroup>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { ADTRUE_UI_BASE } from "@adtrue/icons";
+import { Avatar } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Avatar src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" />
+  );
+}
+```
+
+### Props of `Avatar`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `name` | `string` | no | Person's name: the accessible name of an initials avatar. |
+| `src` | `string` | no |  |
+| `alt` | `string` | no | Alt text of the image (defaults to name). |
+| `size` | `"sm" \| "md" \| "lg"` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLSpanElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -2441,7 +3561,46 @@ Events in time order with status dots.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Timeline`, `TimelineTitle`, `TimelineTime`, `TimelineItem`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Timeline, TimelineItem, TimelineTime, TimelineTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Timeline>
+      <TimelineItem status="success"><TimelineTitle data-at-longtext="">Bắt đầu phát playlist</TimelineTitle><TimelineTime dateTime="2026-11-30T08:30">08:30</TimelineTime></TimelineItem>
+      <TimelineItem status="danger"><TimelineTitle>Mất kết nối</TimelineTitle><TimelineTime dateTime="2026-11-30T09:10">09:10</TimelineTime></TimelineItem>
+      <TimelineItem><TimelineTitle>Kết nối lại</TimelineTitle><TimelineTime dateTime="2026-11-30T09:15">09:15</TimelineTime></TimelineItem>
+    </Timeline>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Timeline, TimelineItem, TimelineTime, TimelineTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Timeline>
+      <TimelineItem status="success"><TimelineTitle data-at-longtext="">Bắt đầu phát playlist</TimelineTitle><TimelineTime dateTime="2026-11-30T08:30">08:30</TimelineTime></TimelineItem>
+      <TimelineItem status="danger"><TimelineTitle>Mất kết nối</TimelineTitle><TimelineTime dateTime="2026-11-30T09:10">09:10</TimelineTime></TimelineItem>
+      <TimelineItem><TimelineTitle>Kết nối lại</TimelineTitle><TimelineTime dateTime="2026-11-30T09:15">09:15</TimelineTime></TimelineItem>
+    </Timeline>
+  );
+}
+```
+
+### Props of `Timeline`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `status` | `"success" \| "warning" \| "danger" \| "info"` | no |  |
+
+Also accepts: `LiHTMLAttributes<HTMLLIElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -2495,7 +3654,54 @@ Video or image preview in 16:9, square or portrait.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `MediaThumb`, `MediaFrame`, `MediaImage`, `MediaBadge`, `MediaTitle`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { ADTRUE_UI_BASE } from "@adtrue/icons";
+import { Grid, MediaBadge, MediaFrame, MediaImage, MediaThumb, MediaTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Grid cols={3}>
+      <MediaThumb>
+        <MediaFrame><MediaImage src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="Ảnh xem trước" /><MediaBadge>00:15</MediaBadge></MediaFrame>
+        <MediaTitle data-at-longtext="">Khuyến mãi Tết 2027.mp4</MediaTitle>
+      </MediaThumb>
+    </Grid>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { ADTRUE_UI_BASE } from "@adtrue/icons";
+import { Grid, MediaBadge, MediaFrame, MediaImage, MediaThumb, MediaTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Grid cols={3}>
+      <MediaThumb shape="square">
+        <MediaFrame><MediaImage src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="Ảnh xem trước" /><MediaBadge>00:15</MediaBadge></MediaFrame>
+        <MediaTitle data-at-longtext="">Khuyến mãi Tết 2027.mp4</MediaTitle>
+      </MediaThumb>
+      <MediaThumb shape="portrait">
+        <MediaFrame><MediaImage src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="Ảnh xem trước" /><MediaBadge>00:15</MediaBadge></MediaFrame>
+        <MediaTitle data-at-longtext="">Khuyến mãi Tết 2027.mp4</MediaTitle>
+      </MediaThumb>
+    </Grid>
+  );
+}
+```
+
+### Props of `MediaThumb`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `shape` | `"square" \| "portrait"` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -2590,7 +3796,127 @@ Class root: `at-table` · group: data · JS behavior: `data-at-table`
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `DataTable`, `Table`, `TableCaption`, `TableHead`, `TableBody`, `TableRow`, `TableToolbar`, `TableBulkCount`, `TableBulk`, `TableColumns`, `TableColumnToggle`, `TableHeaderCell`, `TableCell`, `TableSelectAll`, `TableSelectRow`.
+Client component (`"use client"`): it attaches the `table` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Button, DataTable, StatusDot, Table, TableBody, TableBulk, TableBulkCount, TableCaption, TableCell, TableColumnToggle, TableColumns, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableToolbar } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <DataTable>
+      <TableToolbar>
+        <TableColumns legend="Hiện cột"><TableColumnToggle column="plays" label="Lượt phát" /></TableColumns>
+      </TableToolbar>
+      <TableBulk><span>Đã chọn <TableBulkCount>0</TableBulkCount></span><Button size="sm" variant="danger">Xoá</Button></TableBulk>
+      <Table>
+        <TableCaption className="at-sr-only">Màn hình cần chú ý</TableCaption>
+        <TableHead>
+          <TableRow>
+            <TableHeaderCell kind="select"><TableSelectAll label="Chọn tất cả" /></TableHeaderCell>
+            <TableHeaderCell column="name" sort="none" sortHref="?sort=name">Màn hình</TableHeaderCell>
+            <TableHeaderCell column="group">Nhóm</TableHeaderCell>
+            <TableHeaderCell column="status">Trạng thái</TableHeaderCell>
+            <TableHeaderCell kind="num" column="plays" sort="none" sortHref="?sort=plays">Lượt phát</TableHeaderCell>
+            <TableHeaderCell kind="actions"><span className="at-sr-only">Thao tác</span></TableHeaderCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+        <TableRow>
+          <TableCell kind="select" label="Chọn"><TableSelectRow label="Chọn Vincom Bà Triệu · LED 01" /></TableCell>
+          <TableCell label="Màn hình" column="name" sortValue="Vincom Bà Triệu · LED 01"><span>Vincom Bà Triệu · LED 01</span></TableCell>
+          <TableCell label="Nhóm" column="group">Hà Nội</TableCell>
+          <TableCell label="Trạng thái" column="status"><StatusDot status="success">Online</StatusDot></TableCell>
+          <TableCell kind="num" label="Lượt phát" column="plays" sortValue="1204">1.204</TableCell>
+          <TableCell kind="actions" label="Thao tác"><a href="#">Xem</a></TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell kind="select" label="Chọn"><TableSelectRow label="Chọn Aeon Tân Phú · Kiosk 03" /></TableCell>
+          <TableCell label="Màn hình" column="name" sortValue="Aeon Tân Phú · Kiosk 03"><span>Aeon Tân Phú · Kiosk 03</span></TableCell>
+          <TableCell label="Nhóm" column="group">TP.HCM</TableCell>
+          <TableCell label="Trạng thái" column="status"><StatusDot status="danger">Offline 3 giờ</StatusDot></TableCell>
+          <TableCell kind="num" label="Lượt phát" column="plays" sortValue="0">0</TableCell>
+          <TableCell kind="actions" label="Thao tác"><a href="#">Xem</a></TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell kind="select" label="Chọn"><TableSelectRow label="Chọn Big C Đà Nẵng · LCD 12" /></TableCell>
+          <TableCell label="Màn hình" column="name" sortValue="Big C Đà Nẵng · LCD 12"><span>Big C Đà Nẵng · LCD 12</span></TableCell>
+          <TableCell label="Nhóm" column="group">Miền Trung</TableCell>
+          <TableCell label="Trạng thái" column="status"><StatusDot status="warning">Lỗi file</StatusDot></TableCell>
+          <TableCell kind="num" label="Lượt phát" column="plays" sortValue="87">87</TableCell>
+          <TableCell kind="actions" label="Thao tác"><a href="#">Xem</a></TableCell>
+        </TableRow>
+        </TableBody>
+      </Table>
+    </DataTable>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Button, DataTable, StatusDot, Table, TableBody, TableBulk, TableBulkCount, TableCaption, TableCell, TableColumnToggle, TableColumns, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableToolbar } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <DataTable>
+      <TableToolbar>
+        <TableColumns legend="Hiện cột"><TableColumnToggle column="plays" label="Lượt phát" /></TableColumns>
+      </TableToolbar>
+      <TableBulk><span>Đã chọn <TableBulkCount>0</TableBulkCount></span><Button size="sm" variant="danger">Xoá</Button></TableBulk>
+      <Table compact>
+        <TableCaption className="at-sr-only">Màn hình cần chú ý</TableCaption>
+        <TableHead>
+          <TableRow>
+            <TableHeaderCell kind="select"><TableSelectAll label="Chọn tất cả" /></TableHeaderCell>
+            <TableHeaderCell column="name" sort="none" sortHref="?sort=name">Màn hình</TableHeaderCell>
+            <TableHeaderCell column="group">Nhóm</TableHeaderCell>
+            <TableHeaderCell column="status">Trạng thái</TableHeaderCell>
+            <TableHeaderCell kind="num" column="plays" sort="none" sortHref="?sort=plays">Lượt phát</TableHeaderCell>
+            <TableHeaderCell kind="actions"><span className="at-sr-only">Thao tác</span></TableHeaderCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+        <TableRow>
+          <TableCell kind="select" label="Chọn"><TableSelectRow label="Chọn Vincom Bà Triệu · LED 01" /></TableCell>
+          <TableCell label="Màn hình" column="name" sortValue="Vincom Bà Triệu · LED 01"><span>Vincom Bà Triệu · LED 01</span></TableCell>
+          <TableCell label="Nhóm" column="group">Hà Nội</TableCell>
+          <TableCell label="Trạng thái" column="status"><StatusDot status="success">Online</StatusDot></TableCell>
+          <TableCell kind="num" label="Lượt phát" column="plays" sortValue="1204">1.204</TableCell>
+          <TableCell kind="actions" label="Thao tác"><a href="#">Xem</a></TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell kind="select" label="Chọn"><TableSelectRow label="Chọn Aeon Tân Phú · Kiosk 03" /></TableCell>
+          <TableCell label="Màn hình" column="name" sortValue="Aeon Tân Phú · Kiosk 03"><span>Aeon Tân Phú · Kiosk 03</span></TableCell>
+          <TableCell label="Nhóm" column="group">TP.HCM</TableCell>
+          <TableCell label="Trạng thái" column="status"><StatusDot status="danger">Offline 3 giờ</StatusDot></TableCell>
+          <TableCell kind="num" label="Lượt phát" column="plays" sortValue="0">0</TableCell>
+          <TableCell kind="actions" label="Thao tác"><a href="#">Xem</a></TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell kind="select" label="Chọn"><TableSelectRow label="Chọn Big C Đà Nẵng · LCD 12" /></TableCell>
+          <TableCell label="Màn hình" column="name" sortValue="Big C Đà Nẵng · LCD 12"><span>Big C Đà Nẵng · LCD 12</span></TableCell>
+          <TableCell label="Nhóm" column="group">Miền Trung</TableCell>
+          <TableCell label="Trạng thái" column="status"><StatusDot status="warning">Lỗi file</StatusDot></TableCell>
+          <TableCell kind="num" label="Lượt phát" column="plays" sortValue="87">87</TableCell>
+          <TableCell kind="actions" label="Thao tác"><a href="#">Xem</a></TableCell>
+        </TableRow>
+        </TableBody>
+      </Table>
+    </DataTable>
+  );
+}
+```
+
+### Props of `DataTable`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `compact` | `boolean` | no |  |
+| `noStack` | `boolean` | no | Keep the table layout on phones (scrolls) instead of stacking rows into cards. |
+
+Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -2651,7 +3977,47 @@ In-page message: subtle background, status text color, 3px left border.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Alert`, `AlertBody`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Alert } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Alert status="success" title="Đã lưu playlist">Playlist sẽ phát từ 08:00 ngày mai.</Alert>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Alert, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={2}>
+      <Alert status="info" title="Bảo trì hệ thống" dismissAction="#">Từ 22:00 đến 23:00.</Alert>
+      <Alert status="warning" title="Sắp hết dung lượng">Đã dùng 92% dung lượng lưu trữ.</Alert>
+      <Alert status="danger" title="Không tải được video">Định dạng file không được hỗ trợ.</Alert>
+      <Alert status="info" title="Banner" banner>Banner rộng hết vùng.</Alert>
+    </Stack>
+  );
+}
+```
+
+### Props of `Alert`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `status` | `Status` | yes |  |
+| `title` | `ReactNode` | no |  |
+| `banner` | `boolean` | no | Full-width banner under the top bar. |
+| `dismissAction` | `string` | no | Close works without JS: a POST form to this URL. |
+| `dismissLabel` | `string` | no |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "title">` (passed to the underlying element).
 
 ## Variants
 
@@ -2705,7 +4071,41 @@ A 6px bar showing percentage complete.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Progress`, `ProgressLabel`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Progress } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Progress value={40} aria-label="Đang tải video" />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Progress, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={3}>
+      <Progress value={100} aria-label="Xong" />
+      <Progress value={5} aria-label="Mới bắt đầu" />
+    </Stack>
+  );
+}
+```
+
+### Props of `Progress`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `value` | `number` | yes | 0–100. |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -2760,7 +4160,43 @@ A rotating ring while loading; slow fade under reduced motion.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Spinner`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Spinner } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Spinner />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Spinner, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack as="p" direction="row" gap={3}>
+      <Spinner size="sm" />
+      <Spinner />
+      <Spinner size="lg" />
+    </Stack>
+  );
+}
+```
+
+### Props of `Spinner`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `size` | `"sm" \| "md" \| "lg"` | no |  |
+| `label` | `string` | no | Text for screen readers. |
+
+Also accepts: `HTMLAttributes<HTMLSpanElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -2813,7 +4249,45 @@ Grey placeholders while content loads.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `SkeletonGroup`, `Skeleton`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Skeleton, SkeletonGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <SkeletonGroup label="Đang tải danh sách">
+      <Skeleton variant="text" />
+      <Skeleton variant="text" />
+      <Skeleton variant="block" />
+    </SkeletonGroup>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Skeleton, SkeletonGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <SkeletonGroup label="Đang tải hồ sơ">
+      <Skeleton variant="circle" />
+      <Skeleton variant="text" />
+    </SkeletonGroup>
+  );
+}
+```
+
+### Props of `SkeletonGroup`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `variant` | `"text" \| "circle" \| "block"` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLSpanElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -2868,7 +4342,53 @@ Shown when there is no data yet, with the next action.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `EmptyState`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Button, EmptyState } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+
+export default function Example() {
+  return (
+    <EmptyState
+      icon={<Icon name="queue_music" size={40} />}
+      title="Chưa có playlist"
+      description="Tạo playlist đầu tiên để bắt đầu lên lịch phát."
+      actions={<Button asChild variant="primary"><a href="#">Tạo playlist</a></Button>}
+    />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Button, EmptyState } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+
+export default function Example() {
+  return (
+    <EmptyState
+      icon={<Icon name="queue_music" size={40} />}
+      title="Không tìm thấy màn hình"
+      description="Thử bỏ bớt bộ lọc."
+      actions={<Button asChild variant="primary"><a href="#">Tạo playlist</a></Button>}
+    />
+  );
+}
+```
+
+### Props of `EmptyState`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `icon` | `ReactNode` | no |  |
+| `title` | `ReactNode` | yes |  |
+| `description` | `ReactNode` | no |  |
+| `actions` | `ReactNode` | no |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "title">` (passed to the underlying element).
 
 ## Variants
 
@@ -2920,7 +4440,45 @@ Class root: `at-error-page` · group: feedback
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `ErrorPage`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Button, ErrorPage } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <ErrorPage code={404} title="Không tìm thấy trang" description="Đường dẫn có thể đã thay đổi." actions={<Button asChild variant="primary"><a href="#">Về trang tổng quan</a></Button>} />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Button, ErrorPage } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <ErrorPage code={403} title="Bạn không có quyền xem trang này" description="Liên hệ quản trị viên công ty." actions={<Button asChild variant="primary"><a href="#">Về trang tổng quan</a></Button>} />
+      <ErrorPage code={500} title="Hệ thống đang gặp sự cố" description="Vui lòng thử lại sau ít phút." actions={<Button asChild variant="primary"><a href="#">Về trang tổng quan</a></Button>} />
+    </>
+  );
+}
+```
+
+### Props of `ErrorPage`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `code` | `number` | yes |  |
+| `title` | `ReactNode` | yes |  |
+| `description` | `ReactNode` | no |  |
+| `actions` | `ReactNode` | no |  |
+| `titleId` | `string` | no | Id of the h1 (default `err-<code>`). |
+
+Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underlying element).
 
 ## Variants
 
@@ -2991,7 +4549,54 @@ A list of actions opened from a button; built on <details> so it works without J
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `DropdownMenu`, `MenuLabel`, `MenuSeparator`, `MenuItem`.
+Client component (`"use client"`): it attaches the `menu` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { DropdownMenu, MenuItem, MenuLabel, MenuSeparator } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <DropdownMenu label="Thao tác">
+      <MenuLabel>Màn hình</MenuLabel>
+      <MenuItem href="#" icon="edit">Sửa</MenuItem>
+      <MenuItem href="#" icon="download">Tải nhật ký</MenuItem>
+      <MenuSeparator />
+      <MenuItem danger icon="delete">Xoá màn hình</MenuItem>
+    </DropdownMenu>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { DropdownMenu, MenuItem, MenuLabel, MenuSeparator } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <DropdownMenu label="Mở sẵn" defaultOpen>
+      <MenuLabel>Màn hình</MenuLabel>
+      <MenuItem href="#" icon="edit">Sửa</MenuItem>
+      <MenuItem href="#" icon="download">Tải nhật ký</MenuItem>
+      <MenuSeparator />
+      <MenuItem danger icon="delete">Xoá màn hình</MenuItem>
+    </DropdownMenu>
+  );
+}
+```
+
+### Props of `DropdownMenu`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | yes | Trigger text and the menu's accessible name. |
+| `open` | `boolean` | no |  |
+| `defaultOpen` | `boolean` | no |  |
+| `onOpenChange` | `(open: boolean) => void` | no |  |
+| `align` | `"end" \| "start"` | no | Align the menu to the trigger's right edge. |
+
+Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onToggle">` (passed to the underlying element).
 
 ## Variants
 
@@ -3061,7 +4666,50 @@ A floating box with free content (filters, quick details).
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Popover`.
+Client component (`"use client"`): it attaches the `popover` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Checkbox, Popover } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+
+export default function Example() {
+  return (
+    <Popover trigger={<><Icon name="filter_list" size={16} />Bộ lọc</>} label="Bộ lọc" title="Lọc màn hình">
+      <Checkbox label="Chỉ màn hình online" labelProps={{ "data-at-longtext": "" } as React.HTMLAttributes<HTMLSpanElement>} defaultChecked />
+    </Popover>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Checkbox, Popover } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+
+export default function Example() {
+  return (
+    <Popover trigger={<><Icon name="filter_list" size={16} />Bộ lọc</>} label="Bộ lọc" title="Lọc màn hình" defaultOpen>
+      <Checkbox label="Chỉ màn hình online" labelProps={{ "data-at-longtext": "" } as React.HTMLAttributes<HTMLSpanElement>} defaultChecked />
+    </Popover>
+  );
+}
+```
+
+### Props of `Popover`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `trigger` | `ReactNode` | yes | Trigger content (icon + text). |
+| `label` | `string` | yes | Accessible name of the floating box. |
+| `title` | `ReactNode` | no |  |
+| `open` | `boolean` | no |  |
+| `defaultOpen` | `boolean` | no |  |
+| `onOpenChange` | `(open: boolean) => void` | no |  |
+| `align` | `"end" \| "start"` | no |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "title" | "onToggle">` (passed to the underlying element).
 
 ## Variants
 
@@ -3115,7 +4763,44 @@ A short hint on hover or focus; CSS-only, JS adds delay and Esc.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Tooltip`.
+Client component (`"use client"`): it attaches the `tooltip` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { IconButton, Tooltip } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tooltip id="tt-1" content="Xuất danh sách ra Excel">
+      <IconButton label="Xuất" icon="download" />
+    </Tooltip>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { IconButton, Tooltip } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tooltip id="tt-2" content="Không có quyền xoá">
+      <IconButton label="Xoá" icon="download" />
+    </Tooltip>
+  );
+}
+```
+
+### Props of `Tooltip`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `content` | `ReactNode` | yes | The hint text. |
+| `id` | `string` | yes | Id of the tooltip; the trigger gets aria-describedby pointing to it. |
+| `children` | `ReactElement<unknown, string \| import("/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index").JSXElementConstructor<any>>` | yes | The trigger element (usually an IconButton). |
+
+Also accepts: `Omit<HTMLAttributes<HTMLSpanElement>, "content">` (passed to the underlying element).
 
 ## Variants
 
@@ -3178,7 +4863,63 @@ Modal built on native <dialog>: traps focus, closes on Esc, returns focus.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Dialog`, `DialogTrigger`, `DialogClose`.
+Client component (`"use client"`): it attaches the `dialog` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Button, Dialog, DialogClose, DialogTrigger } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <DialogTrigger target="dlg-1" variant="primary">Mở</DialogTrigger>
+      <Dialog
+        id="dlg-1"
+        title="Lên lịch phát"
+        closeLabel="Đóng"
+        footer={<><DialogClose variant="secondary">Huỷ</DialogClose><Button variant="primary">Lưu</Button></>}
+      >
+        <p>Playlist sẽ phát trên 12 màn hình đã chọn.</p>
+      </Dialog>
+    </>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Button, Dialog } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Dialog
+      inline
+      titleId="dlg-inline-t"
+      title="Không có JS"
+      footer={<Button asChild variant="secondary"><a href="#">Quay lại</a></Button>}
+    >
+      <p>Trang riêng của hộp thoại hiện nó trong luồng trang.</p>
+    </Dialog>
+  );
+}
+```
+
+### Props of `Dialog`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `title` | `ReactNode` | yes |  |
+| `titleId` | `string` | no | Id of the title (default `<id>-t`). |
+| `closeLabel` | `string` | no | Accessible name of the header close button; omit to hide it. |
+| `footer` | `ReactNode` | no |  |
+| `size` | `"sm" \| "md" \| "lg"` | no |  |
+| `open` | `boolean` | no | Controlled modal state. |
+| `onOpenChange` | `(open: boolean) => void` | no |  |
+| `inline` | `boolean` | no | Render as an open, non-modal dialog in the page flow (the no-JS route view). |
+| `side` | `"end" \| "start"` | no | Drawer only: slide from the left. |
+
+Also accepts: `Omit<DialogHTMLAttributes<HTMLDialogElement>, "title" | "open">` (passed to the underlying element).
 
 ## Variants
 
@@ -3245,7 +4986,67 @@ Asks before a hard-to-undo action; focus starts on Cancel.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Confirm`.
+Client component (`"use client"`): it attaches the `dialog` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Confirm, DialogTrigger } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <DialogTrigger target="cf-1" variant="danger">Xoá playlist</DialogTrigger>
+      <Confirm
+        id="cf-1"
+        title="Xoá playlist “Khuyến mãi Tết”?"
+        titleProps={{ "data-at-longtext": "" } as React.HTMLAttributes<HTMLHeadingElement>}
+        description="Playlist sẽ bị gỡ khỏi 12 màn hình. Không thể hoàn tác."
+        confirmLabel="Xoá"
+      />
+    </>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Confirm, DialogTrigger } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <DialogTrigger target="cf-2" variant="danger">Xoá playlist</DialogTrigger>
+      <Confirm
+        id="cf-2"
+        inline
+        title="Xoá playlist “Khuyến mãi Tết”?"
+        titleProps={{ "data-at-longtext": "" } as React.HTMLAttributes<HTMLHeadingElement>}
+        description="Playlist sẽ bị gỡ khỏi 12 màn hình. Không thể hoàn tác."
+        confirmLabel="Xoá"
+      />
+    </>
+  );
+}
+```
+
+### Props of `Confirm`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `title` | `ReactNode` | yes |  |
+| `description` | `ReactNode` | yes |  |
+| `confirmLabel` | `ReactNode` | yes |  |
+| `cancelLabel` | `ReactNode` | no |  |
+| `tone` | `"danger" \| "primary"` | no |  |
+| `onConfirm` | `() => void \| boolean \| Promise<void \| boolean>` | no | Runs on the confirm button; the dialog then closes. Return false (or a Promise of false) to keep it open. |
+| `open` | `boolean` | no |  |
+| `onOpenChange` | `(open: boolean) => void` | no |  |
+| `inline` | `boolean` | no | Render open in the page flow (no-JS route view). |
+| `titleProps` | `import("/Users/duykhanh/Projects.nosync/adtrue-ui-foundation/node_modules/.pnpm/@types+react@19.3.3/node_modules/@types/react/index").HTMLAttributes<HTMLHeadingElement>` | no | Extra attributes for the title (h2). |
+
+Also accepts: `Omit<DialogHTMLAttributes<HTMLDialogElement>, "title" | "open">` (passed to the underlying element).
 
 ## Variants
 
@@ -3308,7 +5109,51 @@ Panel sliding from the right, 400px wide (full screen on phones).
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Drawer`.
+Client component (`"use client"`): it attaches the `dialog` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Button, DialogClose, DialogTrigger, Drawer } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <DialogTrigger target="dlg-1" variant="primary">Mở</DialogTrigger>
+      <Drawer
+        id="dlg-1"
+        title="Màn hình LED 01"
+        closeLabel="Đóng"
+        footer={<><DialogClose variant="secondary">Huỷ</DialogClose><Button variant="primary">Lưu</Button></>}
+      >
+        <p>Chi tiết màn hình LED 01.</p>
+      </Drawer>
+    </>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Button, Drawer } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Drawer
+      inline
+      titleId="dlg-inline-t"
+      title="Không có JS"
+      footer={<Button asChild variant="secondary"><a href="#">Quay lại</a></Button>}
+    >
+      <p>Trang riêng của hộp thoại hiện nó trong luồng trang.</p>
+    </Drawer>
+  );
+}
+```
+
+### Props of `Drawer`
+
+No own props.
 
 ## Variants
 
@@ -3363,7 +5208,45 @@ A brief notice in a corner, auto-hides after 5s (paused on hover or focus).
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Toaster`, `Toast`.
+Client component (`"use client"`): it attaches the `toast` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Toast, Toaster } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Toaster>
+      <Toast status="success">Đã lưu playlist</Toast>
+    </Toaster>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Toast, Toaster } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Toaster>
+      <Toast status="info">Đang đồng bộ</Toast>
+      <Toast status="danger">Không tải được video</Toast>
+    </Toaster>
+  );
+}
+```
+
+### Props of `Toaster`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `status` | `"success" \| "warning" \| "danger" \| "info"` | no |  |
+| `closeLabel` | `string` | no |  |
+| `textProps` | `HTMLAttributes<HTMLParagraphElement>` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -3419,7 +5302,56 @@ Switch between sections of one page; without JS each tab is a link.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Tabs`, `TabList`, `Tab`, `TabPanel`.
+Client component (`"use client"`): it attaches the `tabs` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Tab, TabList, TabPanel, Tabs } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tabs defaultValue="tb1-0">
+      <TabList aria-label="Chi tiết màn hình">
+        <Tab value="tb1-0" href="?tab=0">Thông tin</Tab>
+        <Tab value="tb1-1" href="?tab=1">Lịch phát</Tab>
+        <Tab value="tb1-2" href="?tab=2">Nhật ký</Tab>
+      </TabList>
+      <TabPanel value="tb1-0" aria-label="Thông tin"><p>Nội dung tab Thông tin.</p></TabPanel>
+      <TabPanel value="tb1-1" aria-label="Lịch phát"><p>Nội dung tab Lịch phát.</p></TabPanel>
+      <TabPanel value="tb1-2" aria-label="Nhật ký"><p>Nội dung tab Nhật ký.</p></TabPanel>
+    </Tabs>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Tab, TabList, TabPanel, Tabs } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tabs defaultValue="tb2-0">
+      <TabList aria-label="Chi tiết màn hình">
+        <Tab value="tb2-0" href="?tab=0">Một</Tab>
+        <Tab value="tb2-1" href="?tab=1">Hai</Tab>
+      </TabList>
+      <TabPanel value="tb2-0" aria-label="Một"><p>Nội dung tab Một.</p></TabPanel>
+      <TabPanel value="tb2-1" aria-label="Hai"><p>Nội dung tab Hai.</p></TabPanel>
+    </Tabs>
+  );
+}
+```
+
+### Props of `Tabs`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `value` | `string` | no | Id of the selected panel (controlled). |
+| `defaultValue` | `string` | no |  |
+| `onValueChange` | `(value: string) => void` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -3474,7 +5406,51 @@ Class root: `at-segmented` · group: input
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `SegmentedControl`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { SegmentedControl } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <SegmentedControl
+      label="Khoảng thời gian"
+      name="s1"
+      defaultIndex={0}
+      options={[{ label: "Ngày" }, { label: "Tuần" }, { label: "Tháng" }]}
+    />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { SegmentedControl } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <SegmentedControl
+      label="Khoảng thời gian"
+      name="s2"
+      defaultIndex={1}
+      options={[{ label: "Bật" }, { label: "Tắt" }, { label: "Khoá", disabled: true }]}
+    />
+  );
+}
+```
+
+### Props of `SegmentedControl`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | yes | Accessible name of the radio group. |
+| `name` | `string` | yes | Radio name. |
+| `options` | `SegmentedOption[]` | yes |  |
+| `defaultIndex` | `number` | no | Index of the option checked at first render. |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -3552,7 +5528,66 @@ Page through a list; on phones only “Page 3 / 12” and two buttons.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `PaginationList`, `PaginationSummary`, `PaginationPage`, `PaginationEllipsis`, `PaginationPrev`, `PaginationNext`, `Pagination`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Pagination, PaginationEllipsis, PaginationList, PaginationNext, PaginationPage, PaginationPrev, PaginationSummary } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Pagination aria-label="Phân trang">
+      <PaginationPrev href="?page=2" label="Trang trước" />
+      <PaginationList>
+        <PaginationPage href="?page=1">1</PaginationPage>
+        <PaginationEllipsis />
+        <PaginationPage href="?page=3" current>3</PaginationPage>
+        <PaginationPage href="?page=4">4</PaginationPage>
+        <PaginationEllipsis />
+        <PaginationPage href="?page=12">12</PaginationPage>
+      </PaginationList>
+      <PaginationSummary data-at-longtext="">Trang 3 / 12</PaginationSummary>
+      <PaginationNext href="?page=4" label="Trang sau" />
+    </Pagination>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Pagination, PaginationEllipsis, PaginationList, PaginationNext, PaginationPage, PaginationPrev, PaginationSummary } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Pagination aria-label="Phân trang">
+      <PaginationPrev href="?page=1" label="Trang trước" />
+      <PaginationList>
+        <PaginationPage href="?page=1">1</PaginationPage>
+        <PaginationEllipsis />
+        <PaginationPage href="?page=2" current>2</PaginationPage>
+        <PaginationPage href="?page=3">3</PaginationPage>
+        <PaginationEllipsis />
+        <PaginationPage href="?page=12">12</PaginationPage>
+      </PaginationList>
+      <PaginationSummary data-at-longtext="">Trang 2 / 12</PaginationSummary>
+      <PaginationNext href="?page=3" label="Trang sau" />
+    </Pagination>
+  );
+}
+```
+
+### Props of `PaginationList`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `"aria-label"` | `string` | yes | Defines a string value that labels the current element. |
+| `page` | `number` | no | Auto mode: current page and page count (or compose the parts yourself). |
+| `count` | `number` | no |  |
+| `hrefFor` | `(page: number) => string` | no |  |
+| `labels` | `{ prev: string; next: string; summary: (page: number, count: number) => string; }` | no |  |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -3607,7 +5642,48 @@ Steps of a process; horizontal on desktop, vertical on phones.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Stepper`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Stepper } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stepper
+      aria-label="Tạo chiến dịch"
+      current={1}
+      steps={["Tải video", "Tạo playlist", "Chọn màn hình", "Lên lịch"]}
+    />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Stepper } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stepper
+      aria-label="Tạo chiến dịch"
+      current={3}
+      steps={["Tải video", "Tạo playlist", "Chọn màn hình", "Lên lịch"]}
+    />
+  );
+}
+```
+
+### Props of `Stepper`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `"aria-label"` | `string` | yes | Defines a string value that labels the current element. |
+| `steps` | `ReactNode[]` | yes |  |
+| `current` | `number` | yes | Index of the current step; earlier steps are complete. |
+
+Also accepts: `HTMLAttributes<HTMLOListElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -3681,7 +5757,54 @@ Expandable hierarchy built on <details>.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Tree`, `TreeGroup`, `TreeLeaf`.
+Client component (`"use client"`): it attaches the `tree` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Tree, TreeGroup, TreeLeaf } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tree aria-label="Nhóm màn hình">
+      <TreeGroup label="Hà Nội" defaultOpen>
+        <TreeLeaf href="#" data-at-longtext="">Vincom Bà Triệu · LED 01</TreeLeaf>
+        <TreeLeaf href="#">Royal City · LCD 04</TreeLeaf>
+      </TreeGroup>
+      <TreeGroup label="TP.HCM">
+        <TreeLeaf href="#">Aeon Tân Phú · Kiosk 03</TreeLeaf>
+      </TreeGroup>
+    </Tree>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Tree, TreeGroup, TreeLeaf } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tree aria-label="Nhóm màn hình">
+      <TreeGroup label="Hà Nội" defaultOpen>
+        <TreeLeaf href="#" data-at-longtext="">Vincom Bà Triệu · LED 01</TreeLeaf>
+        <TreeLeaf href="#">Royal City · LCD 04</TreeLeaf>
+      </TreeGroup>
+      <TreeGroup label="TP.HCM">
+        <TreeLeaf href="#">Aeon Tân Phú · Kiosk 03</TreeLeaf>
+      </TreeGroup>
+    </Tree>
+  );
+}
+```
+
+### Props of `Tree`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `"aria-label"` | `string` | yes | Defines a string value that labels the current element. |
+
+Also accepts: `HTMLAttributes<HTMLUListElement>` (passed to the underlying element).
 
 ## Variants
 
@@ -3747,7 +5870,58 @@ Quick search for pages and actions, Ctrl/⌘+K. Needs JS; without it the trigger
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `CommandPalette`.
+Client component (`"use client"`): it attaches the `command` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { CommandPalette } from "@adtrue/react";
+
+const items = [
+  { group: "Trang", label: "Tổng quan", href: "#tong-quan" },
+  { group: "Trang", label: "Thư viện media", href: "#media" },
+  { group: "Màn hình", label: "Vincom Bà Triệu · LED 01", href: "#led-01" },
+  { group: "Thao tác", label: "Tạo playlist", href: "#playlist-moi" },
+];
+
+export default function Example() {
+  return (
+    <CommandPalette id="cmd-1" items={items} searchHref="search" triggerLabel={<span data-at-longtext="">Tìm nhanh</span>} />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { CommandPalette } from "@adtrue/react";
+
+const items = [
+  { group: "Trang", label: "Tổng quan", href: "#tong-quan" },
+  { group: "Trang", label: "Thư viện media", href: "#media" },
+  { group: "Màn hình", label: "Vincom Bà Triệu · LED 01", href: "#led-01" },
+  { group: "Thao tác", label: "Tạo playlist", href: "#playlist-moi" },
+];
+
+export default function Example() {
+  return (
+    <CommandPalette id="cmd-2" items={items} searchHref="search" triggerLabel={<span data-at-longtext="">Tìm nhanh</span>} />
+  );
+}
+```
+
+### Props of `CommandPalette`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `items` | `CommandItem[]` | yes |  |
+| `searchHref` | `string` | yes | Search page the trigger links to without JS. |
+| `triggerLabel` | `ReactNode` | yes | Trigger content (after the search icon). |
+| `label` | `string` | no | Dialog name. |
+| `inputLabel` | `string` | no |  |
+| `placeholder` | `string` | no |  |
+| `emptyText` | `string` | no |  |
+| `shortcut` | `string` | no |  |
 
 ## Variants
 
@@ -3815,7 +5989,51 @@ Type to filter suggestions; diacritic-insensitive.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Combobox`.
+Client component (`"use client"`): it attaches the `combobox` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Combobox } from "@adtrue/react";
+
+const options = ["Vincôm Bà Triệu · LED 01", "Aeon Tân Phú · Kiosk 03", "Big C Đà Nẵng · LCD 12", "Royal City · LCD 04"];
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="cb-1">Màn hình</label>
+      <Combobox id="cb-1" options={options} placeholder="Gõ để tìm…" />
+    </div>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Combobox } from "@adtrue/react";
+
+const options = ["Vincôm Bà Triệu · LED 01", "Aeon Tân Phú · Kiosk 03", "Big C Đà Nẵng · LCD 12", "Royal City · LCD 04"];
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="cb-2">Màn hình</label>
+      <Combobox id="cb-2" options={options} placeholder="Gõ để tìm…" defaultValue="Aeon Tân Phú · Kiosk 03" />
+    </div>
+  );
+}
+```
+
+### Props of `Combobox`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `options` | `string[]` | yes |  |
+| `value` | `string` | no |  |
+| `defaultValue` | `string` | no |  |
+| `onValueChange` | `(value: string) => void` | no |  |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue">` (passed to the underlying element).
 
 ## Variants
 
@@ -3879,7 +6097,52 @@ Pick several values shown as tags; Backspace removes the last one.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `MultiSelect`.
+Client component (`"use client"`): it attaches the `multiselect` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { MultiSelect } from "@adtrue/react";
+
+const options = ["Hà Nội", "TP.HCM", "Đà Nẵng", "Cần Thơ", "Hải Phòng"].map((label) => ({ label }));
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="ms-1">Khu vực</label>
+      <MultiSelect id="ms-1" label="Khu vực" name="regions" options={options} />
+    </div>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { MultiSelect } from "@adtrue/react";
+
+const options = ["Hà Nội", "TP.HCM", "Đà Nẵng", "Cần Thơ", "Hải Phòng"].map((label) => ({ label }));
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="ms-2">Khu vực</label>
+      <MultiSelect id="ms-2" label="Khu vực" name="regions" options={options} defaultValue={["Hà Nội", "Đà Nẵng"]} />
+    </div>
+  );
+}
+```
+
+### Props of `MultiSelect`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `label` | `string` | yes | Visible label text (also the search input's accessible name). |
+| `name` | `string` | no |  |
+| `options` | `MultiSelectOption[]` | yes |  |
+| `value` | `string[]` | no |  |
+| `defaultValue` | `string[]` | no |  |
+| `onValueChange` | `(value: string[]) => void` | no |  |
 
 ## Variants
 
@@ -3943,7 +6206,51 @@ dd/mm/yyyy date input with a calendar popup; weeks start on Monday.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `DatePicker`.
+Client component (`"use client"`): it attaches the `datepicker` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { DatePicker } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="dp-1">Ngày bắt đầu</label>
+      <DatePicker id="dp-1" name="start" defaultValue="2026-11-30" />
+    </div>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { DatePicker } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="dp-2">Ngày bắt đầu</label>
+      <DatePicker id="dp-2" name="start" />
+    </div>
+  );
+}
+```
+
+### Props of `DatePicker`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `name` | `string` | no | Form field name; the hidden input submits ISO yyyy-mm-dd. |
+| `value` | `string` | no | ISO date (controlled). |
+| `defaultValue` | `string` | no |  |
+| `onValueChange` | `(iso: string) => void` | no |  |
+| `lang` | `string` | no | Visible format: vi → dd/mm/yyyy, others ISO. Default: the page's nearest [lang] (server render assumes vi). |
+| `pickLabel` | `string` | no |  |
+| `calendarLabel` | `string` | no |  |
+| `id` | `string` | yes | Required for the hidden input pairing. |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "type">` (passed to the underlying element).
 
 ## Variants
 
@@ -4009,7 +6316,47 @@ HH:mm input with a stepped list (15 minutes by default).
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `TimePicker`.
+Client component (`"use client"`): it attaches the `timepicker` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { TimePicker } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tp-1">Giờ phát</label>
+      <TimePicker id="tp-1" name="time" defaultValue="08:00" />
+    </div>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { TimePicker } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tp-2">Giờ phát</label>
+      <TimePicker id="tp-2" name="time" defaultValue="08:00" />
+    </div>
+  );
+}
+```
+
+### Props of `TimePicker`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `step` | `number` | no | Minutes between options (default 15). |
+| `value` | `string` | no |  |
+| `defaultValue` | `string` | no |  |
+| `onValueChange` | `(value: string) => void` | no |  |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "type">` (passed to the underlying element).
 
 ## Variants
 
@@ -4075,7 +6422,45 @@ Pick start and end dates with presets (Today, 7 days, 30 days, This month).
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `DateRangePicker`.
+Client component (`"use client"`): it attaches the `daterange` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { DateRangePicker } from "@adtrue/react";
+
+export default function Example() {
+  return <DateRangePicker id="dr-1" legend="Khoảng ngày" />;
+}
+```
+
+### States (React)
+
+```tsx
+import { DateRangePicker } from "@adtrue/react";
+
+export default function Example() {
+  return <DateRangePicker id="dr-2" legend="Khoảng ngày" />;
+}
+```
+
+### Props of `DateRangePicker`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `id` | `string` | yes | Id prefix: inputs are `<id>-from` and `<id>-to`. |
+| `legend` | `ReactNode` | yes |  |
+| `nameFrom` | `string` | no |  |
+| `nameTo` | `string` | no |  |
+| `fromLabel` | `ReactNode` | no |  |
+| `toLabel` | `ReactNode` | no |  |
+| `value` | `DateRange` | no |  |
+| `defaultValue` | `DateRange` | no |  |
+| `onValueChange` | `(range: DateRange) => void` | no |  |
+| `lang` | `string` | no |  |
+| `pickLabel` | `string` | no |  |
+| `legendProps` | `HTMLAttributes<HTMLLegendElement>` | no |  |
+
+Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue">` (passed to the underlying element).
 
 ## Variants
 
@@ -4138,7 +6523,41 @@ Drop zone with type and size checks and a file list with progress.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `FileUpload`.
+Client component (`"use client"`): it attaches the `upload` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { FileUpload } from "@adtrue/react";
+
+export default function Example() {
+  return <FileUpload id="up-1" name="files" accept="video/mp4,image/png" maxSize={5242880} multiple hint="MP4 hoặc PNG, tối đa 5 MB" />;
+}
+```
+
+### States (React)
+
+```tsx
+import { FileUpload } from "@adtrue/react";
+
+export default function Example() {
+  return <FileUpload id="up-2" name="files" accept="video/mp4,image/png" maxSize={5242880} multiple hint="MP4 hoặc PNG, tối đa 5 MB" />;
+}
+```
+
+### Props of `FileUpload`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `id` | `string` | yes |  |
+| `name` | `string` | no |  |
+| `accept` | `string` | no |  |
+| `maxSize` | `number` | no | Bytes. |
+| `multiple` | `boolean` | no |  |
+| `text` | `ReactNode` | no | Zone text; the default includes a "chọn file" link-style span. |
+| `hint` | `ReactNode` | no |  |
+| `listLabel` | `string` | no |  |
+| `onFilesChange` | `(files: File[]) => void` | no | All accepted files after each add or remove (rejected files never appear). |
+| `textProps` | `HTMLAttributes<HTMLSpanElement>` | no |  |
 
 ## Variants
 
@@ -4200,7 +6619,60 @@ Frame for charts: title, canvas, legend, empty state and the series palette 1–
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Chart`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Chart } from "@adtrue/react";
+import { chartLegend, DemoBars } from "../_shared/chart";
+
+export default function Example() {
+  return (
+    <Chart title="Lượt phát theo ngày" titleId="ch-00" meta="7 ngày qua" summary="Biểu đồ cột: Lượt phát theo ngày, cao nhất thứ Năm 90 lượt" legend={chartLegend}>
+      <DemoBars />
+    </Chart>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Chart } from "@adtrue/react";
+import { chartLegend } from "../_shared/chart";
+
+export default function Example() {
+  return (
+    <Chart
+      title="Lượt phát hôm nay"
+      titleId="ch-01"
+      meta="7 ngày qua"
+      legend={chartLegend}
+      empty={
+        <>
+          <p className="at-empty__title">Chưa có dữ liệu</p>
+          <p className="at-empty__text">Dữ liệu sẽ hiện sau lượt phát đầu tiên.</p>
+        </>
+      }
+    />
+  );
+}
+```
+
+### Props of `Chart`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `title` | `ReactNode` | yes |  |
+| `titleId` | `string` | yes | Id of the title (aria-labelledby). |
+| `meta` | `ReactNode` | no |  |
+| `summary` | `string` | no | Text summary of what the chart shows (aria-label of the canvas). |
+| `legend` | `{ label: ReactNode; series: 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8; }[]` | no |  |
+| `legendLabel` | `string` | no |  |
+| `empty` | `ReactNode` | no | Shown instead of the canvas when there is no data. |
+| `titleProps` | `HTMLAttributes<HTMLHeadingElement>` | no |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underlying element).
 
 ## Variants
 

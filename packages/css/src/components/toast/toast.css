@@ -72,3 +72,8 @@
     width: auto;
   }
 }
+
+/* Dismissed framework-owned toast (the framework removes the node later). */
+.at-toast[hidden] {
+  display: none;
+}

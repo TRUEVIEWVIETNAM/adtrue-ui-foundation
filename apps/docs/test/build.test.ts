@@ -34,7 +34,7 @@ const files = (dir: string, ext: string) =>
 
 import { components } from "@adtrue/css/registry";
 
-const decode = (s: string) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+const decode = (s: string) => s.replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d: string) => String.fromCodePoint(Number(d))).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
 const exampleHtml = (c: string, f: string, base: string) =>
   readFileSync(join(repo, "packages", "css", "src", "components", c, "examples", f), "utf8").replaceAll("/adtrue-ui/", `${base}adtrue-ui/`);
@@ -106,6 +106,18 @@ describe("docs site build", () => {
         expect(text.includes(norm(decode(firstLine.replace(/<[^>]+>/g, "")))) || norm(decode(page)).includes(firstLine), `${c.name}/${ex.file} code`).toBe(true);
       }
     }
+  });
+
+  it("React tab shows tsx code for button", () => {
+    const page = decode(readFileSync(join(outRoot, "components", "button", "index.html"), "utf8").replace(/<[^>]+>/g, ""));
+    const tsx = readFileSync(join(repo, "packages", "react", "examples", "button", "basic.tsx"), "utf8");
+    for (const line of tsx.split("\n").filter((l) => l.trim())) expect(norm(page)).toContain(norm(line));
+  });
+
+  it("props table lists variant", () => {
+    const page = readFileSync(join(outRoot, "components", "button", "index.html"), "utf8");
+    expect(page).toMatch(/<table class="at-doc-table"[^]*?<code>variant<\/code>[^]*?&quot;primary&quot;/);
+    expect(readFileSync(join(outRoot, "en", "components", "button", "index.html"), "utf8")).toContain('id="props"');
   });
 
   it("sidebar lists all components", () => {

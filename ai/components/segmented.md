@@ -29,7 +29,51 @@ Class root: `at-segmented` · group: input
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `SegmentedControl`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { SegmentedControl } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <SegmentedControl
+      label="Khoảng thời gian"
+      name="s1"
+      defaultIndex={0}
+      options={[{ label: "Ngày" }, { label: "Tuần" }, { label: "Tháng" }]}
+    />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { SegmentedControl } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <SegmentedControl
+      label="Khoảng thời gian"
+      name="s2"
+      defaultIndex={1}
+      options={[{ label: "Bật" }, { label: "Tắt" }, { label: "Khoá", disabled: true }]}
+    />
+  );
+}
+```
+
+### Props of `SegmentedControl`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | yes | Accessible name of the radio group. |
+| `name` | `string` | yes | Radio name. |
+| `options` | `SegmentedOption[]` | yes |  |
+| `defaultIndex` | `number` | no | Index of the option checked at first render. |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 

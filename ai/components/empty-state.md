@@ -29,7 +29,53 @@ Shown when there is no data yet, with the next action.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `EmptyState`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Button, EmptyState } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+
+export default function Example() {
+  return (
+    <EmptyState
+      icon={<Icon name="queue_music" size={40} />}
+      title="Chưa có playlist"
+      description="Tạo playlist đầu tiên để bắt đầu lên lịch phát."
+      actions={<Button asChild variant="primary"><a href="#">Tạo playlist</a></Button>}
+    />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Button, EmptyState } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+
+export default function Example() {
+  return (
+    <EmptyState
+      icon={<Icon name="queue_music" size={40} />}
+      title="Không tìm thấy màn hình"
+      description="Thử bỏ bớt bộ lọc."
+      actions={<Button asChild variant="primary"><a href="#">Tạo playlist</a></Button>}
+    />
+  );
+}
+```
+
+### Props of `EmptyState`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `icon` | `ReactNode` | no |  |
+| `title` | `ReactNode` | yes |  |
+| `description` | `ReactNode` | no |  |
+| `actions` | `ReactNode` | no |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "title">` (passed to the underlying element).
 
 ## Variants
 

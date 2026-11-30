@@ -1,0 +1,31 @@
+import type { FieldsetHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
+import { cx } from "../utils/cx";
+
+export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
+  label: ReactNode;
+}
+
+/** One radio option. Group several in a RadioGroup. Props go to the <input>. */
+export function Radio({ label, className, ...rest }: RadioProps) {
+  return (
+    <label className={cx("at-radio", className)}>
+      <input className="at-radio__input" type="radio" {...rest} />
+      <span className="at-radio__box" />
+      <span className="at-radio__label">{label}</span>
+    </label>
+  );
+}
+
+export interface RadioGroupProps extends FieldsetHTMLAttributes<HTMLFieldSetElement> {
+  legend: ReactNode;
+}
+
+/** <fieldset> with a <legend> around radios. */
+export function RadioGroup({ legend, className, children, ...rest }: RadioGroupProps) {
+  return (
+    <fieldset className={cx("at-radio__group", className)} {...rest}>
+      <legend className="at-radio__legend">{legend}</legend>
+      {children}
+    </fieldset>
+  );
+}

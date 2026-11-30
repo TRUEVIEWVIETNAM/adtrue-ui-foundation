@@ -1,0 +1,6 @@
+.next/
+.next-ui/
+next-env.d.ts
+public/adtrue-ui/
+app/static-examples.gen.ts
+app/interactive/examples.gen.ts

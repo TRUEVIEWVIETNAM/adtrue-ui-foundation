@@ -1,13 +1,15 @@
-import type { Behavior } from "../core";
+import { controllers, emit, type Behavior } from "../core";
 import { restoreFocus, trapFocus } from "../focus";
 
 const lastTrigger = new WeakMap<HTMLDialogElement, HTMLElement>();
 const prepared = new WeakSet<HTMLDialogElement>();
+/** Dialogs being opened/closed programmatically (setOpen): no at:openchange for that change. */
+const silent = new WeakSet<HTMLDialogElement>();
+const releases = new WeakMap<HTMLDialogElement, () => void>();
 
 function prepare(dialog: HTMLDialogElement): void {
   if (prepared.has(dialog)) return;
   prepared.add(dialog);
-  let release: (() => void) | undefined;
   dialog.addEventListener("click", (e) => {
     if ((e.target as Element).closest("[data-at-dialog-close]")) {
       dialog.close();
@@ -19,13 +21,24 @@ function prepare(dialog: HTMLDialogElement): void {
       if (!inside) dialog.close();
     }
   });
-  dialog.addEventListener("at:open", () => {
-    release = trapFocus(dialog);
-  });
   dialog.addEventListener("close", () => {
-    release?.();
+    releases.get(dialog)?.();
+    releases.delete(dialog);
     restoreFocus(lastTrigger.get(dialog) ?? null);
+    if (silent.has(dialog)) silent.delete(dialog);
+    else emit(dialog, "at:openchange", { open: false });
   });
+}
+
+/** Open a dialog as a modal with focus trap; `quiet` skips at:openchange (programmatic control). */
+export function openDialog(dialog: HTMLDialogElement, trigger?: HTMLElement | null, quiet = false): void {
+  prepare(dialog);
+  if (trigger) lastTrigger.set(dialog, trigger);
+  else if (!lastTrigger.has(dialog) && document.activeElement instanceof HTMLElement) lastTrigger.set(dialog, document.activeElement);
+  if (dialog.open) return;
+  dialog.showModal();
+  releases.set(dialog, trapFocus(dialog));
+  if (!quiet) emit(dialog, "at:openchange", { open: true });
 }
 
 /** Opens the <dialog id> named by data-at-dialog-open as a modal (dialog, confirm, drawer). */
@@ -37,13 +50,35 @@ export const dialog: Behavior = {
       const target = document.getElementById(trigger.getAttribute("data-at-dialog-open") ?? "");
       if (!(target instanceof HTMLDialogElement)) return;
       e.preventDefault();
-      prepare(target);
-      lastTrigger.set(target, trigger);
-      if (target.open) target.close();
-      target.showModal();
-      target.dispatchEvent(new Event("at:open"));
+      if (target.open) {
+        silent.add(target);
+        target.close();
+      }
+      openDialog(target, trigger);
     };
     trigger.addEventListener("click", onClick);
     return () => trigger.removeEventListener("click", onClick);
+  },
+};
+
+/** Every AdTRUE dialog element: events and setOpen() even when it has no trigger (e.g. React-controlled). */
+export const dialogElement: Behavior = {
+  name: "dialog-element",
+  selector: "dialog.at-dialog, dialog.at-drawer, dialog.at-command",
+  attach(el) {
+    const d = el as HTMLDialogElement;
+    if (d.classList.contains("at-command")) return;
+    prepare(d);
+    controllers.set(d, {
+      setOpen(open) {
+        if (open === d.open) return;
+        if (open) openDialog(d, null, true);
+        else {
+          silent.add(d);
+          d.close();
+        }
+      },
+    });
+    return () => controllers.delete(d);
   },
 };

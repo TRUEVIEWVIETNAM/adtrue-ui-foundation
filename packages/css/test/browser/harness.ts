@@ -21,3 +21,9 @@ export function harnessUrl(component: string, file: string, opts: HarnessOptions
 }
 
 export const LONG_TEXT = "Màn hình Vincom Bà Triệu · LED 01 tầng hầm khu B (đang phát)";
+
+/** URL of the React harness (packages/css/.serve/react.html) showing the React twin of an example. */
+export function reactHarnessUrl(component: string, file: string, opts: { theme: "light" | "dark"; longText?: boolean }): string {
+  const q = new URLSearchParams({ c: component, f: file, theme: opts.theme, ...(opts.longText ? { long: "1" } : {}) });
+  return `${HARNESS_ORIGIN}/react.html?${q}`;
+}

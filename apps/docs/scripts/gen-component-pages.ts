@@ -7,15 +7,15 @@ import { COMPONENT_GROUPS, components } from "@adtrue/css/registry";
 const docs = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "content", "docs");
 const esc = (s: string) => s.replace(/"/g, '\\"');
 const HEADINGS = {
-  vi: { examples: "Ví dụ", classes: "Class", states: "Trạng thái", a11y: "Trợ năng", nojs: "Khi không có JavaScript", mistakes: "Lỗi hay gặp", ai: "Cho AI" },
-  en: { examples: "Examples", classes: "Classes", states: "States", a11y: "Accessibility", nojs: "Without JavaScript", mistakes: "Common mistakes", ai: "For AI" },
+  vi: { examples: "Ví dụ", props: "Props", classes: "Class", states: "Trạng thái", a11y: "Trợ năng", nojs: "Khi không có JavaScript", mistakes: "Lỗi hay gặp", ai: "Cho AI" },
+  en: { examples: "Examples", props: "Props", classes: "Classes", states: "States", a11y: "Accessibility", nojs: "Without JavaScript", mistakes: "Common mistakes", ai: "For AI" },
 } as const;
 
 /** Section headings are plain Markdown so Starlight lists them in "On this page". */
 function page(c: (typeof components)[number], lang: "vi" | "en", depth: number): string {
   const h = HEADINGS[lang];
   const part = (section: string) => `<ComponentDoc name="${c.name}" lang="${lang}" section="${section}" />`;
-  const sections = (["examples", "classes", "states", "a11y", "nojs", "mistakes", "ai"] as const).filter((k) => k !== "mistakes" || c.mistakes.length);
+  const sections = (["examples", "props", "classes", "states", "a11y", "nojs", "mistakes", "ai"] as const).filter((k) => k !== "mistakes" || c.mistakes.length);
   return [
     "---",
     `title: "${esc(c.title[lang])}"`,

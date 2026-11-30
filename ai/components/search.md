@@ -29,7 +29,40 @@ Search field with an icon and a clear button (with JS).
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Search`.
+Client component (`"use client"`): it attaches the `search` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Search } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Search label="Tìm màn hình" inputProps={{ placeholder: "Tìm màn hình…" }} />
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Search } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Search label="Tìm màn hình" inputProps={{ placeholder: "Tìm màn hình…", defaultValue: "Vincom" }} />
+  );
+}
+```
+
+### Props of `Search`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | yes | Name of the search landmark and the input. |
+| `clearLabel` | `string` | no | Accessible name of the clear button. |
+| `inputProps` | `Omit<InputHTMLAttributes<HTMLInputElement>, "type">` | no |  |
+
+Also accepts: `Omit<FormHTMLAttributes<HTMLFormElement>, "role">` (passed to the underlying element).
 
 ## Variants
 

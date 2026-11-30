@@ -29,7 +29,43 @@ Removable label for active filters and selected values.
 
 ## React
 
-Available in M3 (@adtrue/react). Until then render the HTML above.
+Import from `@adtrue/react`: `Tag`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Stack, Tag } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack as="p" direction="row" wrap gap={2}>
+      <Tag removeLabel="Bỏ Hà Nội">Hà Nội</Tag>
+      <Tag removeLabel="Bỏ LED">LED</Tag>
+    </Stack>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Tag } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tag>Chỉ đọc</Tag>
+  );
+}
+```
+
+### Props of `Tag`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `removeLabel` | `string` | no | aria-label of the remove button (e.g. "Bỏ Hà Nội"); omit for a read-only tag. |
+| `onRemove` | `MouseEventHandler<HTMLButtonElement>` | no |  |
+| `labelProps` | `HTMLAttributes<HTMLSpanElement>` | no | Extra attributes for the label span. |
+
+Also accepts: `HTMLAttributes<HTMLSpanElement>` (passed to the underlying element).
 
 ## Variants
 
