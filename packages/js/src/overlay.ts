@@ -46,8 +46,30 @@ export function onOutside(inside: Element[], cb: () => void): () => void {
   return () => outside.delete(entry);
 }
 
-/** Sprite URL used by icons already on the page (falls back to the documented default). */
+/** URL of this script when loaded by a classic <script> (the IIFE build); read once, since currentScript is null afterwards. */
+const scriptSrc = typeof document !== "undefined" ? (document.currentScript as HTMLScriptElement | null)?.src : undefined;
+
+/**
+ * Sprite next to an `adtrue*.js` dist file (`…/adtrue-ui/adtrue.js` → `…/adtrue-ui/icons/sprite.svg`), else null.
+ * A script on `origin` (the page's) gives an origin-relative path, the same form icons rendered by @adtrue/react use.
+ */
+export function spriteFromScript(src: string | null | undefined, origin?: string): string | null {
+  let path = src?.split(/[?#]/)[0] ?? "";
+  if (origin && path.startsWith(`${origin}/`)) path = path.slice(origin.length);
+  const slash = path.lastIndexOf("/");
+  return /^adtrue[\w.-]*\.js$/.test(path.slice(slash + 1)) ? `${path.slice(0, slash + 1)}icons/sprite.svg` : null;
+}
+
+/**
+ * Sprite URL for icons drawn by behaviors, first found of: `<html data-at-sprite>`, an icon already on the page,
+ * the folder of the loaded adtrue.js, the documented default.
+ */
 export function spriteUrl(): string {
   const use = document.querySelector<SVGUseElement>('use[href*="sprite.svg#"]');
-  return use?.getAttribute("href")?.split("#")[0] ?? "/adtrue-ui/icons/sprite.svg";
+  return (
+    document.documentElement.getAttribute("data-at-sprite") ||
+    use?.getAttribute("href")?.split("#")[0] ||
+    spriteFromScript(scriptSrc, location.origin) ||
+    "/adtrue-ui/icons/sprite.svg"
+  );
 }

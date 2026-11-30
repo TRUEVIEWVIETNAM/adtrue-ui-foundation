@@ -11,6 +11,12 @@ Material Symbols **Outlined**, in a self-hosted sprite. Decorative icons get `ar
 </svg>
 ```
 
+Icons drawn by JavaScript (tag remove, calendar toggle, toast) find the sprite from an icon already on the page, else from the `adtrue.js` script URL. With a bundler serving the dist under a sub path, set `data-at-sprite` on `<html>`:
+
+```html
+<html lang="en" data-at-sprite="/your-path/adtrue-ui/icons/sprite.svg">
+```
+
 ```tsx
 import { Icon } from "@adtrue/icons";
 <Icon name="search" label="Search" />

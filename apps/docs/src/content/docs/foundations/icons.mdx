@@ -11,6 +11,12 @@ Material Symbols **Outlined**, nằm trong file sprite tự host. Icon trang tr�
 </svg>
 ```
 
+Icon do JavaScript tự vẽ (nút xoá tag, nút lịch, toast) tìm sprite theo icon có sẵn trên trang, không có thì theo đường dẫn file `adtrue.js`. Nếu dùng bundler và phục vụ dist dưới đường dẫn con, đặt `data-at-sprite` trên `<html>`:
+
+```html
+<html lang="vi" data-at-sprite="/duong-dan/adtrue-ui/icons/sprite.svg">
+```
+
 ```tsx
 import { Icon } from "@adtrue/icons";
 <Icon name="search" label="Tìm" />
