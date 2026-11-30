@@ -31,6 +31,11 @@ async function capture(page: Page, url: string, open?: (p: Page) => Promise<void
   await page.goto(url);
   await page.waitForSelector("main[data-ready]", { state: "attached" });
   if (open) await open(page);
+  // Settle before comparing pixels: fonts loaded and two frames painted, so theme transitions have started.
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  });
   await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished.catch(() => undefined))));
   const html = await page.locator("main").innerHTML();
   const png = PNG.sync.read(await page.screenshot({ fullPage: true, animations: "disabled", caret: "hide" }));
