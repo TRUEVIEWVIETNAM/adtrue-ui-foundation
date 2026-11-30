@@ -53,6 +53,8 @@
 .at-composer__send,
 .at-composer__stop {
   flex: none;
+  /* Stays at the right edge when the hint is hidden (narrow screens) and there is no attach button. */
+  margin-inline-start: auto;
 }
 .at-composer__stop {
   display: none;

@@ -60,9 +60,9 @@ export function AssistantChat({ n, panel }: { n: string; panel?: boolean }) {
         </Suggestions>
         {turns.map((t) =>
           t.role === "user" ? (
-            <Message key={t.id} role="user"><p>{t.text}</p></Message>
+            <Message key={t.id} role="user" author="Bạn"><p>{t.text}</p></Message>
           ) : (
-            <Message key={t.id} role="assistant" avatar={<></>} streaming={t.streaming}>{t.streaming ? <p>{t.text}</p> : <Prose><p>{t.text}</p></Prose>}</Message>
+            <Message key={t.id} role="assistant" author="Trợ lý" avatar={<></>} streaming={t.streaming}>{t.streaming ? <p>{t.text}</p> : <Prose><p>{t.text}</p></Prose>}</Message>
           ),
         )}
       </ChatLog>

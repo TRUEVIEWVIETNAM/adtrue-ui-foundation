@@ -1,0 +1,14 @@
+{
+  "name": "evals",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "grade": "tsx grade.ts"
+  },
+  "devDependencies": {
+    "@adtrue/lint": "workspace:*",
+    "linkedom": "^0.18.5"
+  }
+}

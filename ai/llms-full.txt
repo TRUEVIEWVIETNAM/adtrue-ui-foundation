@@ -12,7 +12,33 @@
 5. [Components (JSON)](./components.json): every class, modifier, element, state and required ARIA; then open `components/<name>.md` for the component you use.
 6. [Tokens (JSON)](./tokens.json): token data, machine-readable.
 
-Page patterns, stack recipes and full example screens are added in a later milestone.
+## Build a page
+
+Pick the pattern for the page you are building and follow its structure; each links a complete example screen.
+
+- [patterns/assistant.md](./patterns/assistant.md)
+- [patterns/auth.md](./patterns/auth.md)
+- [patterns/dashboard.md](./patterns/dashboard.md)
+- [patterns/detail.md](./patterns/detail.md)
+- [patterns/empty-error.md](./patterns/empty-error.md)
+- [patterns/form.md](./patterns/form.md)
+- [patterns/list.md](./patterns/list.md)
+- [patterns/report.md](./patterns/report.md)
+- [patterns/settings.md](./patterns/settings.md)
+- [examples/README.md](./examples/README.md): full source of every demo screen (HTML and Next.js)
+
+## Recipes (set up your stack)
+
+- [recipes/codeigniter-laravel.md](./recipes/codeigniter-laravel.md)
+- [recipes/drupal7-tabler.md](./recipes/drupal7-tabler.md)
+- [recipes/go-html-template.md](./recipes/go-html-template.md)
+- [recipes/migrate-from-tabler-bootstrap.md](./recipes/migrate-from-tabler-bootstrap.md)
+- [recipes/nextjs-app-router.md](./recipes/nextjs-app-router.md)
+- [recipes/nextjs-tailwind-v4.md](./recipes/nextjs-tailwind-v4.md)
+- [recipes/static-html.md](./recipes/static-html.md)
+- [recipes/drupal7/adtrue_ui.js](./recipes/drupal7/adtrue_ui.js): Drupal 7 sample to copy into the theme
+- [recipes/drupal7/page.tpl.php](./recipes/drupal7/page.tpl.php): Drupal 7 sample to copy into the theme
+- [recipes/drupal7/template.php](./recipes/drupal7/template.php): Drupal 7 sample to copy into the theme
 
 ## Files
 
@@ -339,6 +365,30 @@ Good:
 
 **Fix:** Use radius-sm (controls), radius-md (cards, tables), radius-lg (dialogs), radius-full (pills).
 
+## Migrate
+
+### AT-MIGRATE-01: No legacy Tabler / Bootstrap / Font Awesome / theme classes in migrated pages
+
+**Level:** error
+
+Pages being moved to AdTRUE UI MUST NOT keep classes, CSS variables or icons from Tabler, Bootstrap 5, AdminLTE, Font Awesome 4 or the old adtrue_tabler theme; replace each with the target in `recipes/migrate-map.json` (or rebuild the block with the component its note names).
+
+*Why:* Mixed markup renders two design systems on one page and keeps the old CSS alive.
+
+Bad:
+
+```css
+<a class="btn btn-primary" href="new">Thêm</a>
+```
+
+Good:
+
+```css
+<a class="at-btn at-btn--primary" href="new">Thêm</a>
+```
+
+**Fix:** Run `adtrue-ui check <path> --migrate`; each finding names the replacement.
+
 ## JavaScript (optional behaviors)
 
 Everything static works without JavaScript. Interactive components (menus, dialogs, tabs, pickers, table sort…) get their full behavior from `adtrue.js`, which ships in the dist next to `adtrue.css`.
@@ -366,17 +416,14 @@ Drupal.behaviors.adtrueUi = {
 
 ## React / Next.js
 
-`@adtrue/react` renders exactly the HTML in each component file and reuses `@adtrue/js` for behavior. It is not on npm: install the release tarballs.
+`@adtrue/react` renders exactly the HTML in each component file and reuses `@adtrue/js` for behavior. Setup, config and a page shell: [recipes/nextjs-app-router.md](./recipes/nextjs-app-router.md) (with Tailwind: [recipes/nextjs-tailwind-v4.md](./recipes/nextjs-tailwind-v4.md)).
 
-```bash
-pnpm add ./vendor/adtrue-react-<version>.tgz ./vendor/adtrue-js-<version>.tgz ./vendor/adtrue-icons-<version>.tgz
-```
-
-- Copy the `@adtrue/css` dist to `public/adtrue-ui/` and load `adtrue-reset.css` then `adtrue.css` with `<link>` tags in the root layout. Do NOT add the `adtrue.js` script tag: React components load @adtrue/js themselves.
+- Load `adtrue-reset.css` then `adtrue.css` with `<link>` tags in the root layout. MUST NOT add the `adtrue.js` script tag: React components load @adtrue/js themselves.
 - MUST NOT call `AdtrueUI.init` / `AdtrueUI.destroy` (or `init`/`destroy` from @adtrue/js) in React code; client components attach and detach their behavior on mount and unmount.
-- Static components (no `"use client"`, see `react.client` in components.json) MUST stay usable in Server Components: never add hooks to them in app code wrappers that are not marked `"use client"`.
-- Next.js: set `experimental.optimizePackageImports: ["@adtrue/react"]` in next.config, otherwise every page ships every client component and @adtrue/js.
-- When the dist is not served at `/adtrue-ui` (for example under a Next.js `basePath`), set the build-time env `ADTRUE_UI_BASE` to its URL (Next.js: `env: { ADTRUE_UI_BASE: `${basePath}/adtrue-ui` }` in next.config). Icons (sprite) and `ADTRUE_UI_BASE` from `@adtrue/icons` follow it; a single `<Icon sprite="…">` prop overrides one icon.
+- Static components (no `"use client"`, see `react.client` in components.json) MUST stay usable in Server Components.
+- Next.js MUST set `experimental.optimizePackageImports` to include `@adtrue/react`, otherwise every page ships every client component and @adtrue/js.
+- When the dist is not served at `/adtrue-ui` (for example under a Next.js `basePath`), set the build-time env `ADTRUE_UI_BASE` to its URL; the recipe shows the next.config line. Icons follow it; an `<Icon sprite>` prop overrides one icon.
+- Icons drawn by `@adtrue/js` (tag remove, calendar toggle, toast, upload) find the sprite from an icon already on the page, else from the `adtrue.js` script URL. With a bundler under a sub path and no icon on the page, set `<html data-at-sprite="{base}/icons/sprite.svg">`.
 - Controlled props: pickers, tabs, dialogs and menus take `value`/`onValueChange` or `open`/`onOpenChange`; the parent's value wins after every user change.
 - Prefer the component's own props and parts over adding `className`; `className` is merged onto the root and must still use only registry classes (AT-CLASS-01).
 
@@ -634,10 +681,1149 @@ Answer the questions top to bottom; each leaf links to the component file.
 - Loading: inside a button → busy [button](./components/button.md); a region's first load → [skeleton](./components/skeleton.md); an unknown short wait → [spinner](./components/spinner.md); known progress → [progress](./components/progress.md)
 - Nothing to show yet → [empty-state](./components/empty-state.md); 403 / 404 / 500 → [error-page](./components/error-page.md)
 
+## Building an AI assistant UI
+
+- The conversation itself (page, or a panel opened from any page) → [chat](./components/chat.md); for the panel put it in a [drawer](./components/drawer.md) opened by `.at-chat__launcher`
+- One turn of the conversation → [message](./components/message.md) (`--user`, `--assistant`, `--system`; `data-state="streaming"` while the answer arrives)
+- Markdown the model wrote → [prose](./components/prose.md); code in an answer → [code-block](./components/code-block.md)
+- Showing what the assistant did (queries, exports, commands) → [tool-call](./components/tool-call.md)
+- A file the user attaches → [attachment](./components/attachment.md); a file the assistant produced → [file-card](./components/file-card.md)
+- A change the assistant wants to make (needs a human yes) → [proposal](./components/proposal.md)
+- Where the user types (Enter sends, Stop, "/" commands) → [composer](./components/composer.md)
+- Quick prompts → [suggestions](./components/suggestions.md); thumbs up / down → [feedback](./components/feedback.md); past conversations → [conversation-list](./components/conversation-list.md)
+
+## Signing in
+
+- Sign-in, password reset, company choice before the app → [auth-layout](./components/auth-layout.md) (navy brand panel + form), never the app shell
+
 ## Laying out a page
 
 - Page width and side padding → [container](./components/container.md)
-- Columns of cards → [grid](./components/grid.md); evenly spaced items → [stack](./components/stack.md); a separating line → [divider](./components/divider.md)
+- Columns of cards → [grid](./components/grid.md) (`at-grid--dense` for thumbnails); evenly spaced items → [stack](./components/stack.md); a separating line → [divider](./components/divider.md)
+
+---
+components: [chat, message, prose, code-block, tool-call, attachment, file-card, proposal, suggestions, feedback, composer, conversation-list, drawer]
+---
+# Pattern: AI assistant
+
+## Use when
+
+- A conversation with an AI assistant that answers about the company's data and can propose changes. Either a full page (`assistant`) or a panel docked on the right of any page (`assistant-panel`).
+
+## Structure
+
+- Page: `at-page-header`, then one `at-chat`. History (past conversations, `at-conversations`) opens in a `at-drawer` from the chat header.
+- Panel: an `.at-chat__launcher` button (`data-at-dialog-open`) opens an `at-drawer` whose body holds `at-chat at-chat--panel`; the chat header has the close button (`data-at-dialog-close`).
+- Inside `at-chat`: `at-chat__head` (h2 + icon tools), `at-chat__log` (`role="log"`, `aria-live="polite"`), `at-chat__foot` with the `at-composer` and a one-line note ("Trợ lý có thể sai…"). Messages are `--at-space-4` apart (from the log).
+- An assistant answer (`at-message--assistant`) contains, in order, `--at-space-3` apart: the tool steps (`at-tool-call__group`), the text (`at-prose`), produced files (`at-file-card`), and any `at-proposal`. Under it, `at-feedback` in `at-message__actions`.
+
+Behavior rules:
+
+- While the answer streams, set `data-state="streaming"` on the message and `data-state="running"` on the composer (Send becomes Stop). Remove both when done.
+- While any message streams, the log is `aria-busy="true"` so screen readers read the finished answer once, not every chunk. The chat behavior sets and removes it from `data-state="streaming"`; in React pass `streaming` to `Message` (and optionally to `ChatLog`). MUST NOT leave `aria-busy` on after the answer ends.
+- Every user and assistant message names who speaks in its meta line: `<p class="at-message__meta"><span class="at-message__author">Bạn</span></p>` ("Trợ lý" for answers), also for messages you append at runtime. In React pass `author`.
+- The log follows new text only while the reader is at the bottom; the chat behavior does this and shows a "Tin mới" button otherwise. MUST NOT force `scrollTop` yourself.
+- Writes and commands the assistant wants to run MUST go through an `at-proposal` and run only after the user approves.
+- Handle the composer's `at:submit` event (`detail.value`) to send the text, and call `event.preventDefault()` to say you handled it: the composer then cancels the native form submit and clears the box. If no listener cancels it, the form posts natively to its `action` with the text (the no-JS/server path) and the box is kept. In React, `Composer onSubmit` does this for you. Never read keystrokes yourself (Enter during IME composition must not send; Enter goes through `form.requestSubmit()`).
+- Build new messages with full class names (`"at-message at-message--user"`), never by concatenating strings; `adtrue-ui check` can only verify full names.
+
+## Skeleton
+
+```html
+<section class="at-chat" aria-labelledby="as-t" data-at-chat>
+  <header class="at-chat__head"><h2 class="at-chat__title" id="as-t">Trợ lý AI</h2></header>
+  <div class="at-chat__log" role="log" aria-live="polite" aria-label="Hội thoại" tabindex="0" aria-busy="true">
+    <div class="at-message at-message--user"><div class="at-message__body"><p>Màn hình nào đang offline?</p></div><p class="at-message__meta"><span class="at-message__author">Bạn</span></p></div>
+    <div class="at-message at-message--assistant" data-state="streaming"><div class="at-message__body"><p>Đang tìm</p></div><p class="at-message__meta"><span class="at-message__author">Trợ lý</span></p></div>
+  </div>
+  <div class="at-chat__foot">
+    <form class="at-composer" method="post" action="ask" data-at-composer data-state="running">
+      <label class="at-sr-only" for="as-q">Câu hỏi cho trợ lý</label>
+      <textarea class="at-composer__input" id="as-q" name="message" rows="1"></textarea>
+      <div class="at-composer__bar"><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit">Gửi</button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button">Dừng</button></div>
+    </form>
+  </div>
+</section>
+```
+
+## Mistakes
+
+- MUST NOT fill the user's bubble with brand purple; it uses the selected surface.
+- MUST NOT add a spinner for streaming; the message state shows it.
+- MUST NOT run an assistant-proposed change without the proposal's approval.
+
+## Example
+
+- Assistant page: [HTML](../examples/html/assistant.html) · [Next.js](../examples/next/assistant/page.tsx)
+- Assistant panel on the dashboard: [HTML](../examples/html/assistant-panel.html) · [Next.js](../examples/next/assistant-panel/page.tsx)
+
+---
+components: [auth-layout, form-field, input, checkbox, button, alert]
+---
+# Pattern: sign-in
+
+## Use when
+
+- Sign in, password reset, company choice before entering the app. Never inside the app shell.
+
+## Structure
+
+- `at-auth` is the whole body: `at-auth__brand` (navy panel with the logo and a one-line pitch, a top strip on phones) and `<main class="at-auth__main">` with `at-auth__card`.
+- In the card: the h1 (`at-auth__title`), an error `at-alert at-alert--danger` when sign-in failed, the `at-auth__form` (fields `--at-space-4` apart), a full-width primary button, and `at-auth__foot` for the password link.
+- Inputs use `autocomplete="username"` and `"current-password"`.
+
+## Skeleton
+
+```html
+<div class="at-auth">
+  <div class="at-auth__brand"><img class="at-auth__brand-logo" src="../adtrue-ui/brand/logo.png" alt="AdTRUE"></div>
+  <main class="at-auth__main">
+    <div class="at-auth__card">
+      <h1 class="at-auth__title">Đăng nhập</h1>
+      <form class="at-auth__form" method="post" action="login">
+        <div class="at-field"><label class="at-field__label" for="login-email">Email</label><div class="at-field__control"><input class="at-input" id="login-email" type="email" name="email" autocomplete="username" required></div></div>
+        <button class="at-btn at-btn--primary at-btn--block" type="submit">Đăng nhập</button>
+      </form>
+    </div>
+  </main>
+</div>
+```
+
+## Mistakes
+
+- MUST NOT use a gradient or photo in the brand panel; it is flat navy (`--at-color-sidebar-bg`).
+- MUST NOT put the sign-in form inside `at-shell`.
+
+## Example
+
+- Sign in: [HTML](../examples/html/login.html) · [Next.js](../examples/next/login/page.tsx)
+
+---
+components: [app-shell, page-header, stat-strip, chart, card, table, status-dot, button, stack]
+---
+# Pattern: dashboard (overview)
+
+## Use when
+
+- The landing page after sign-in: the few numbers that matter, one trend, and what needs attention now.
+
+## Structure
+
+The order follows the approved mockup E. Inside `<main>`:
+
+1. `at-page-header`: "Tổng quan", the data timestamp as description, one secondary action (e.g. "Xem báo cáo").
+2. `at-stack at-stack--gap-6` (blocks `--at-space-6` apart):
+   1. `at-stats` with 3–4 items. A delta is text (`at-stats__delta--up` / `--down`), never a colored tile.
+   2. One `at-chart at-card` with the main trend. Set the canvas ratio with `style="--at-chart-ratio: 3 / 1"` on wide layouts.
+   3. An `at-card` titled "… cần chú ý" holding an `at-table` of the records that need action, with `at-status` dots.
+
+Charts: if you draw SVG yourself, do not use a scaled `viewBox` for text; it grows with the card. Draw bars and labels in percent units (`x="12.5%"`, `height="40%"`), with no viewBox, so axis text keeps its real size. Chart libraries that render at pixel size are fine; take series colors from `at-chart-series-1…8`.
+
+## Skeleton
+
+```html
+<div class="at-stack at-stack--gap-6">
+  <dl class="at-stats">
+    <div class="at-stats__item"><dt class="at-stats__label">Màn hình online</dt><dd class="at-stats__value">39 <span class="at-stats__total">/ 43</span></dd><dd class="at-stats__delta at-stats__delta--down">−2 so với hôm qua</dd></div>
+  </dl>
+  <section class="at-chart at-card" aria-labelledby="dash-chart">
+    <header class="at-chart__header"><h2 class="at-chart__title" id="dash-chart">Lượt phát theo ngày</h2><span class="at-chart__meta">7 ngày qua</span></header>
+    <div class="at-chart__canvas" style="--at-chart-ratio: 3 / 1" role="img" aria-label="Biểu đồ cột lượt phát 7 ngày qua"><!-- svg in percent units --></div>
+  </section>
+  <section class="at-card" aria-labelledby="dash-attention">
+    <header class="at-card__header"><h2 class="at-card__title" id="dash-attention">Màn hình cần chú ý</h2></header>
+    <!-- at-table -->
+  </section>
+</div>
+```
+
+## Mistakes
+
+- MUST NOT fill stat tiles or cards with brand or status colors.
+- MUST NOT add more than one chart above the attention table; extra analysis belongs on the report page.
+
+## Example
+
+- Dashboard: [HTML](../examples/html/dashboard.html) · [Next.js](../examples/next/dashboard/page.tsx)
+
+---
+components: [app-shell, page-header, status-dot, dropdown-menu, tabs, grid, card, description-list, timeline]
+---
+# Pattern: detail page
+
+## Use when
+
+- Showing one record (a screen, a playlist) with its attributes, related schedules and history.
+
+## Structure
+
+1. `at-page-header`: the record name as h1, its status (`at-status`) as the description, record actions in a `at-menu` (dropdown) aligned to the end. Destructive actions are `at-menu__item--danger`, after an `at-menu__separator`.
+2. `at-tabs` for sibling sections (Thông tin, Lịch phát, Nhật ký). Tabs are links (`href="?tab=…"`) so they work without JavaScript.
+3. In the first tab: `at-grid at-grid--cols-2` of `at-card`s (gap `--at-space-4` from the grid), each with an `at-dl` description list.
+4. History: `at-timeline` in its own tab.
+
+## Skeleton
+
+```html
+<div class="at-tabs" data-at-tabs>
+  <nav class="at-tabs__list" aria-label="Chi tiết màn hình"><a class="at-tabs__tab" href="?tab=info" data-at-tab="tab-info" aria-current="page">Thông tin</a><a class="at-tabs__tab" href="?tab=log" data-at-tab="tab-log">Nhật ký</a></nav>
+  <section class="at-tabs__panel" id="tab-info" aria-label="Thông tin">
+    <dl class="at-dl"><div class="at-dl__row"><dt class="at-dl__term">Mã màn hình</dt><dd class="at-dl__detail">LED-HN-001</dd></div></dl>
+  </section>
+  <section class="at-tabs__panel" id="tab-log" aria-label="Nhật ký" hidden><!-- at-timeline --></section>
+</div>
+```
+
+## Mistakes
+
+- MUST NOT put record actions as a row of many buttons; one menu ("Thao tác") keeps the header calm.
+- MUST NOT use tabs for steps of a process (use `stepper`).
+
+## Example
+
+- Screen detail: [HTML](../examples/html/detail.html) · [Next.js](../examples/next/detail/page.tsx)
+
+---
+components: [app-shell, page-header, empty-state, error-page, button]
+---
+# Pattern: empty and error pages
+
+## Use when
+
+- A list has no records yet (empty state), or the page cannot be shown (403, 404, 500).
+
+## Structure
+
+- Empty: keep the page header (title of the list), then one `at-empty` with a large icon (`width="40"`), a title, one sentence, and actions: the primary action that creates the first record, optionally a ghost link to help.
+- Errors: inside the app shell when the user is signed in, `at-error-page` in `<main>`: the code (`at-error-page__code`), the h1 title, one sentence of what to do, and a primary link back to the dashboard. Margins come from the component (`--at-space-12` top and bottom).
+
+## Skeleton
+
+```html
+<div class="at-empty"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-queue_music"/></svg><p class="at-empty__title">Chưa có playlist</p><p class="at-empty__text">Tạo playlist đầu tiên để bắt đầu lên lịch phát.</p><div class="at-empty__actions"><a class="at-btn at-btn--primary" href="new">Tạo playlist</a></div></div>
+<section class="at-error-page" aria-labelledby="err-404"><p class="at-error-page__code">404</p><h1 class="at-error-page__title" id="err-404">Không tìm thấy trang</h1><p class="at-error-page__text">Đường dẫn có thể đã thay đổi.</p><div class="at-error-page__actions"><a class="at-btn at-btn--primary" href="dashboard">Về trang tổng quan</a></div></section>
+```
+
+## Mistakes
+
+- MUST NOT show a bare table with no rows; use the empty state.
+- MUST NOT show stack traces or technical codes beyond the HTTP status.
+
+## Example
+
+- Empty page: [HTML](../examples/html/empty.html) · [Next.js](../examples/next/empty/page.tsx)
+- 403 · Forbidden: [HTML](../examples/html/error-403.html) · [Next.js](../examples/next/error-403/page.tsx)
+- 404 · Not found: [HTML](../examples/html/error-404.html) · [Next.js](../examples/next/error-404/page.tsx)
+- 500 · Server error: [HTML](../examples/html/error-500.html) · [Next.js](../examples/next/error-500/page.tsx)
+
+---
+components: [app-shell, page-header, card, form-field, input, textarea, multi-select, date-range-picker, time-picker, file-upload, grid, button, stack]
+---
+# Pattern: create / edit form
+
+## Use when
+
+- Creating or editing one record with several groups of fields (playlist, schedule, screen settings).
+- For one or two fields, use a `dialog` instead of a page.
+
+## Structure
+
+1. `at-page-header` with the title ("Tạo playlist") and a one-line explanation. No primary action in the header: the form's own Save button is the primary action.
+2. `<form class="at-stack at-stack--gap-6">`: one `at-card` per group of fields, `--at-space-6` apart. Each card: `at-card__header` with an h2, `at-card__body at-stack at-stack--gap-4` (fields `--at-space-4` apart).
+3. Two short related fields side by side: `at-grid at-grid--cols-2` (they stack on phones).
+4. Last: a row `at-stack at-stack--row at-stack--gap-2` (`--at-space-2`) with the primary submit button and a ghost Cancel link.
+
+Every control sits in `at-field` with a `<label for>`. Errors: the control gets `aria-invalid="true"` and `aria-describedby` pointing at `at-field__error`; hints use `at-field__hint`. Required fields: `at-field--required`.
+
+## Skeleton
+
+```html
+<form class="at-stack at-stack--gap-6" method="post" action="save" novalidate>
+  <section class="at-card" aria-labelledby="fm-basic">
+    <header class="at-card__header"><h2 class="at-card__title" id="fm-basic">Thông tin chung</h2></header>
+    <div class="at-card__body at-stack at-stack--gap-4">
+      <div class="at-field at-field--required"><label class="at-field__label" for="pl-name">Tên playlist</label><div class="at-field__control"><input class="at-input" id="pl-name" name="name" required aria-invalid="true" aria-describedby="pl-name-e"></div><p class="at-field__error" id="pl-name-e">Không được để trống.</p></div>
+    </div>
+  </section>
+  <div class="at-stack at-stack--row at-stack--gap-2">
+    <button class="at-btn at-btn--primary" type="submit">Lưu playlist</button>
+    <a class="at-btn at-btn--ghost" href="list">Huỷ</a>
+  </div>
+</form>
+```
+
+## Mistakes
+
+- MUST NOT use placeholders instead of labels.
+- MUST NOT show errors only in color; the error text is required.
+- MUST NOT disable the submit button to signal errors; validate and point at the field.
+
+## Example
+
+- New playlist: [HTML](../examples/html/form.html) · [Next.js](../examples/next/form/page.tsx)
+
+---
+components: [app-shell, page-header, search, select, multi-select, form-field, table, status-dot, checkbox, pagination, button, stack]
+---
+# Pattern: list page
+
+## Use when
+
+- The page shows many records of one kind (screens, playlists, media) that people filter, sort, select and open.
+- Use the media variant (`at-grid--dense` of `at-media` tiles) when the records are visual (images, videos).
+
+## Structure
+
+Inside `<main class="at-shell__main">`, top to bottom:
+
+1. `at-page-header`: title (h1), a one-line count ("43 màn hình · 39 đang online"), and the primary action ("Thêm …", `at-btn--primary`, at most one).
+2. A `at-stack at-stack--gap-4` holding the rest, so blocks are `--at-space-4` apart:
+   1. Filter row: `at-stack at-stack--row at-stack--wrap at-stack--gap-3` (gap `--at-space-3`) with `at-search` first, then labelled `at-select` / `at-multiselect` in `at-field`.
+   2. `at-table-wrap` with `data-at-table`: toolbar (column toggles), bulk bar (`at-table__bulk`, `hidden data-at-js-only`), then the `at-table` with a visually hidden `<caption>`.
+   3. `at-pagination` under the table.
+
+When the table sits inside a card (a block on a dashboard or detail page), use `at-card at-card--flush` and put the `at-table-wrap` directly inside it.
+
+Rows MUST carry an `id` (or `data-id`) so selection events report which rows are selected. Every `<td>` MUST have `data-label`: tables become labelled cards on phones.
+
+## Skeleton
+
+```html
+<div class="at-page-header">
+  <div class="at-page-header__main"><h1 class="at-page-header__title">Màn hình</h1><p class="at-page-header__description">43 màn hình</p></div>
+  <div class="at-page-header__actions"><a class="at-btn at-btn--primary" href="new">Thêm màn hình</a></div>
+</div>
+<div class="at-stack at-stack--gap-4">
+  <div class="at-stack at-stack--row at-stack--wrap at-stack--gap-3">
+    <!-- at-search, then filters in at-field -->
+  </div>
+  <div class="at-table-wrap" data-at-table>
+    <table class="at-table">
+      <caption class="at-sr-only">Danh sách màn hình</caption>
+      <thead><tr><th scope="col">Màn hình</th><th scope="col">Trạng thái</th></tr></thead>
+      <tbody><tr id="scr-1"><td data-label="Màn hình"><a href="detail">LED 01</a></td><td data-label="Trạng thái"><span class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Online</span></span></td></tr></tbody>
+    </table>
+  </div>
+  <nav class="at-pagination" aria-label="Phân trang"><!-- prev, pages, summary, next --></nav>
+</div>
+```
+
+## Mistakes
+
+- MUST NOT color whole rows or cells by status; use `at-status` (dot + text).
+- MUST NOT build a custom filter bar or card list for phones; the table stacks itself.
+- MUST NOT put more than one primary button on the page.
+
+## Example
+
+- Screen list: [HTML](../examples/html/list.html) · [Next.js](../examples/next/list/page.tsx)
+- Media library: [HTML](../examples/html/media.html) · [Next.js](../examples/next/media/page.tsx)
+
+---
+components: [app-shell, page-header, dropdown-menu, date-range-picker, stat-strip, chart, card, table]
+---
+# Pattern: report
+
+## Use when
+
+- Numbers over a chosen period with breakdowns and export.
+
+## Structure
+
+1. `at-page-header` with an "Xuất file" `at-menu` (CSV, Excel) aligned to the end.
+2. `at-stack at-stack--gap-6` (`--at-space-6` between blocks):
+   1. `at-daterange` for the period (the first control on the page).
+   2. `at-stats` for totals of the period.
+   3. `at-chart at-card` for the trend (see the dashboard pattern for drawing charts).
+   4. `at-card` + `at-table` for the breakdown (numbers right-aligned with `at-table__num`).
+
+## Skeleton
+
+```html
+<fieldset class="at-daterange" data-at-daterange>
+  <legend class="at-daterange__legend">Khoảng ngày</legend>
+  <label class="at-daterange__label" for="rp-from">Từ</label>
+  <input class="at-input at-daterange__from" id="rp-from" type="date" name="from" value="2026-11-24">
+  <label class="at-daterange__label" for="rp-to">Đến</label>
+  <input class="at-input at-daterange__to" id="rp-to" type="date" name="to" value="2026-11-30">
+</fieldset>
+```
+
+## Mistakes
+
+- MUST NOT format numbers by hand inconsistently; use vi-VN grouping ("8.420", "48,9%").
+- MUST NOT export through an icon-only button; the menu names each format.
+
+## Example
+
+- Playback report: [HTML](../examples/html/report.html) · [Next.js](../examples/next/report/page.tsx)
+
+---
+components: [app-shell, page-header, tabs, card, form-field, input, select, switch, button]
+---
+# Pattern: settings
+
+## Use when
+
+- Company or user preferences grouped into a few sections.
+
+## Structure
+
+1. `at-page-header`: "Cài đặt" and who the settings apply to.
+2. `at-tabs` as the sub-menu (one tab per group: Chung, Thông báo, Phát nội dung).
+3. Each tab panel holds one `<form class="at-card">`: header (h2), body `at-stack at-stack--gap-4` for fields or `--at-space-3` (`at-stack--gap-3`) for a list of switches, footer with the primary "Lưu thay đổi".
+4. On/off options that apply on save are `at-switch` with a visible label; choices are `at-select` inside `at-field`.
+
+## Skeleton
+
+```html
+<form class="at-card" method="post" action="settings" aria-labelledby="set-notify-t">
+  <header class="at-card__header"><h2 class="at-card__title" id="set-notify-t">Gửi thông báo khi</h2></header>
+  <div class="at-card__body at-stack at-stack--gap-3">
+    <label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" name="notify_offline" checked><span class="at-switch__track"></span><span class="at-switch__label">Màn hình offline quá 15 phút</span></label>
+  </div>
+  <footer class="at-card__footer"><button class="at-btn at-btn--primary" type="submit">Lưu thay đổi</button></footer>
+</form>
+```
+
+## Mistakes
+
+- MUST NOT save a whole page of unrelated settings with one button; one form per card.
+- MUST NOT use a checkbox for a setting that reads as on/off; use `at-switch`.
+
+## Example
+
+- Settings: [HTML](../examples/html/settings.html) · [Next.js](../examples/next/settings/page.tsx)
+
+# Recipe: CodeIgniter / Laravel (Blade)
+
+## Install
+
+Copy the dist folder to `public/adtrue-ui/`.
+
+## Load
+
+In the main layout (`resources/views/layouts/app.blade.php`):
+
+```blade
+<link rel="stylesheet" href="{{ asset('adtrue-ui/adtrue-reset.css') }}">
+<link rel="stylesheet" href="{{ asset('adtrue-ui/adtrue.css') }}">
+<script src="{{ asset('adtrue-ui/adtrue.js') }}" defer></script>
+```
+
+CodeIgniter: the same tags with `base_url('adtrue-ui/…')`.
+
+## Page shell
+
+```blade
+<main class="at-shell__main" id="content">
+  <div class="at-page-header">
+    <div class="at-page-header__main"><h1 class="at-page-header__title">{{ $title }}</h1></div>
+  </div>
+  @yield('content')
+</main>
+```
+
+The full shell (sidebar, topbar) is in `components/app-shell.md`; put it in the layout once.
+
+## Forms
+
+```blade
+<div class="at-field">
+  <label class="at-field__label" for="name">Tên playlist</label>
+  <div class="at-field__control"><input class="at-input" id="name" name="name" value="{{ old('name') }}" @error('name') aria-invalid="true" aria-describedby="name-e" @enderror></div>
+  @error('name')<p class="at-field__error" id="name-e">{{ $message }}</p>@enderror
+</div>
+```
+
+## Behaviors / JavaScript
+
+`adtrue.js` initialises on load. With Livewire or Turbo, call `AdtrueUI.init(el)` after content is swapped in and `AdtrueUI.destroy(el)` before it is removed.
+
+## Check
+
+```bash
+npx --no-install adtrue-ui check resources/views --format json
+```
+
+## Pitfalls
+
+- Blade components may wrap markup; the AdTRUE classes must stay on the same elements as in `components/<name>.md`.
+- Do not pull Bootstrap in through a UI preset; it conflicts on bare elements.
+
+# Recipe: Drupal 7 next to Tabler
+
+## Install
+
+Copy the dist folder of the release zip into the theme, e.g. `sites/all/themes/<theme>/adtrue-ui/` (it holds `adtrue-reset.css`, `adtrue.css`, `adtrue.js`, fonts and the icon sprite). Nothing is loaded from a CDN.
+
+## Load
+
+In `<theme>.info`, after Tabler so AdTRUE wins where both apply:
+
+```text
+stylesheets[all][] = adtrue-ui/adtrue.css
+scripts[] = adtrue-ui/adtrue.js
+```
+
+`adtrue.js` initialises the page on load. For markup Drupal inserts later (AJAX), attach a behavior; see [migrate-from-tabler-bootstrap.md](./migrate-from-tabler-bootstrap.md) for the full `Drupal.behaviors` file.
+
+## Page shell
+
+Converted pages use the app shell in `page.tpl.php`. Full samples: [recipes/drupal7/page.tpl.php](./drupal7/page.tpl.php) with the helpers in [recipes/drupal7/template.php](./drupal7/template.php) (`$adtrue_menu` and `$adtrue_sprite` come from their preprocess functions).
+
+```php
+<div class="at-shell" data-at-shell>
+  <div class="at-shell__sidebar">
+    <aside class="at-sidebar" id="at-nav" aria-label="Điều hướng chính">
+      <nav class="at-sidebar__nav" aria-label="Menu">
+        <?php foreach ($adtrue_menu as $item): ?>
+          <a class="at-sidebar__item" href="<?php print $item['href']; ?>"<?php print $item['current'] ? ' aria-current="page"' : ''; ?>><span class="at-sidebar__label"><?php print $item['title']; ?></span></a>
+        <?php endforeach; ?>
+      </nav>
+    </aside>
+  </div>
+  <div class="at-shell__topbar"><header class="at-topbar"><a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"></a><span class="at-topbar__title"><?php print $site_name; ?></span></header></div>
+  <main class="at-shell__main" id="content"><?php print render($page['content']); ?></main>
+</div>
+```
+
+The sample `page.tpl.php` also prints `$breadcrumb` (as `at-breadcrumb`), `$tabs` (link tabs, `at-tabs`), `$action_links` (in the page-header actions), `$title_prefix` / `$title_suffix`, and the regions `header`, `highlighted`, `help`, `content`, `sidebar_first`, `sidebar_second` and `footer`; the breadcrumb, tab and action markup comes from the `ADTRUE_THEME_breadcrumb()` and `ADTRUE_THEME_menu_local_*()` functions in `template.php`. URLs, icon names and the site name are escaped with `check_plain()`.
+
+## Forms
+
+FAPI forms keep their PHP; the theme functions in [recipes/drupal7/template.php](./drupal7/template.php) make FAPI print AdTRUE markup for forms you switch on (`$form['#adtrue_ui'] = TRUE` or the `adtrue_ui_forms` variable), so forms not yet converted keep Tabler markup.
+
+- The form is marked in an `#after_build` callback, after `#process` has created the options of radios and checkboxes, so every option gets AdTRUE markup too.
+- Forms not switched on are rendered by the base theme's function when it has one (`$GLOBALS['base_theme_info']`), else by core's `theme_*()`.
+- Titles go through `filter_xss_admin()`, like core's labels. Text fields keep `#autocomplete_path`, `#field_prefix` / `#field_suffix` (`at-input__wrap`), the classes in `#attributes` and `#title_display` (`invisible` uses `at-sr-only`). Buttons are always `type="submit"`, like core. Errors on a checkbox, radios or checkboxes show `at-field__error`, linked from every option with `aria-describedby`.
+
+## Behaviors / JavaScript
+
+- Keep jQuery and existing behaviors; `adtrue.js` does not need jQuery.
+- After AJAX inserts markup call `AdtrueUI.init(context)`; before Drupal removes markup call `AdtrueUI.destroy(context)` (the `Drupal.behaviors.adtrueUi` sample does both).
+
+## Check
+
+```bash
+npx --no-install adtrue-ui check sites/all/themes/<theme> --migrate
+```
+
+## Pitfalls
+
+- MUST NOT mix Bootstrap and AdTRUE classes on one element; convert a page fully, then move on.
+- Wrap a converted page in `.at-root` only when the page body is AdTRUE; Tabler pages keep their own body styles.
+
+# Recipe: Go html/template (no JavaScript)
+
+## Install
+
+Copy the dist folder into your static files (e.g. `web/static/adtrue-ui/`) and serve it with `http.FileServer`.
+
+## Load
+
+Everything static works without JavaScript; add `adtrue.js` only if you want the enhanced behaviors.
+
+```gohtml
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} · AdTRUE</title>
+<link rel="stylesheet" href="/static/adtrue-ui/adtrue-reset.css">
+<link rel="stylesheet" href="/static/adtrue-ui/adtrue.css">
+</head>
+<body class="at-root">
+<main class="at-container">
+  <div class="at-page-header">
+    <div class="at-page-header__main"><h1 class="at-page-header__title">{{.Title}}</h1></div>
+  </div>
+  {{range .Screens}}
+  <p><span class="at-status at-status--{{.Tone}}"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">{{.Status}}</span></span> {{.Name}}</p>
+  {{end}}
+</main>
+</body>
+</html>
+```
+
+## Page shell
+
+For admin pages use the app shell markup from `components/app-shell.md`; without JavaScript the phone drawer opens through `:target` (`href="#at-nav"`).
+
+## Forms
+
+Plain `<form method="post">` with `at-field` wrappers; render server-side errors with `aria-invalid="true"` and an `at-field__error` linked by `aria-describedby`. Native `<details>` menus and link tabs work without JavaScript.
+
+## Behaviors / JavaScript
+
+None required. If you add `adtrue.js`, it enhances the same markup in place.
+
+## Check
+
+```bash
+npx --no-install adtrue-ui check web/templates --format json
+```
+
+## Pitfalls
+
+- Build modifier classes from a fixed set (`success`, `warning`, `danger`, `info`); never from user input.
+- `html/template` escapes attribute values; do not use `template.HTML` for class lists.
+
+# Recipe: migrate from Tabler / Bootstrap 5 / AdminLTE
+
+Move an app that runs Tabler, Bootstrap 5 or AdminLTE (such as AdTRUE Cloud on Drupal 7) to AdTRUE UI one page at a time, without breaking the pages that are not converted yet.
+
+## 1. Load AdTRUE UI next to the old theme
+
+- Copy the dist folder into the theme (`sites/all/themes/<theme>/adtrue-ui/`) and add `adtrue-ui/adtrue.css` and `adtrue-ui/adtrue.js` after Tabler in the theme `.info` (see [drupal7-tabler.md](./drupal7-tabler.md)).
+- Every AdTRUE rule is a single `at-` class, so Tabler pages are not affected; a test loads both stylesheets to prove it.
+- Put `.at-root` on `<body>` (in `html.tpl.php`) once the pages using that template are AdTRUE; while a page is mixed, put it on the converted region instead (for example the `.at-shell`). It sets the font, text color, background and link color for that region.
+- Your theme may keep its own classes (no `at-` prefix) for page-specific layout; style them with tokens only (`var(--at-*)`) and never restyle `at-` classes.
+
+## 2. Convert each page in this fixed order
+
+1. The page shell: replace the Tabler layout in `page.tpl.php` with the AdTRUE app shell ([drupal7/page.tpl.php](./drupal7/page.tpl.php)) and its `template.php` helpers (menu items with `aria-current`, status messages as `at-alert`, `$adtrue_sprite` in every template). Menu links whose icons are Font Awesome names (`data-fa`) are mapped to sprite icons by `ADTRUE_THEME_at_menu_icon()`; prefer setting `data-icon` on the links.
+2. The tables and lists: Tabler `table` / `card` blocks become `at-table` in `at-table-wrap` (every `<td>` gets `data-label`) or `at-list`; status badges become `at-status` dots. A Tabler card holding a table becomes `at-card at-card--flush` with the `at-table-wrap` directly inside (no `at-card__body`).
+3. The forms: switch the form on for AdTRUE markup instead of editing FAPI arrays. Copy the theme functions from [drupal7/template.php](./drupal7/template.php), then opt the form in with `$form['#adtrue_ui'] = TRUE` or by adding its `form_id` to `variable_set('adtrue_ui_forms', …)`. Forms not switched on keep their Tabler markup.
+4. The dialogs and menus: Bootstrap modals become `<dialog class="at-dialog">` (or `at-confirm` for destructive confirmations), dropdowns become `<details class="at-menu">`.
+
+## 3. JavaScript
+
+- Keep jQuery and the existing behaviors. Add [drupal7/adtrue_ui.js](./drupal7/adtrue_ui.js): its `Drupal.behaviors.adtrueUi` calls `AdtrueUI.init(context)` after every AJAX insert and `AdtrueUI.destroy(context)` before Drupal removes markup.
+- Remove Bootstrap's JavaScript from a page once its last modal and dropdown are converted.
+
+## 4. Check each page
+
+Run the checker in migrate mode on the theme and module templates. It lists every legacy class, CSS variable and icon with its replacement, and counts converted files:
+
+```bash
+npx --no-install adtrue-ui check sites/all/themes/<theme> sites/all/modules/custom --migrate
+```
+
+A page is done when its files are clean (0 errors) in that output.
+
+It reads: `class="…"` attributes (also around inline PHP and escaped in PHP strings, `"<div class=\"card\">"`), FAPI and preprocess arrays (`'class' => array(…)`, `['class'][] = '…'`, `$variables['classes_array'][] = '…'`), jQuery `addClass` / `removeClass` / `toggleClass` / `hasClass` and `classList` calls, selectors in CSS files and in `<style>` blocks of templates, `var(--adtrue-…)`, and names built from a variable in a legacy family (`bg-<?php print $tone; ?>`, `'btn-' . $variant`, also `text-`, `badge-`, `alert-`).
+
+### What --migrate does not catch
+
+Check these by hand on each page:
+
+- SCSS parent selectors: `.btn { &-primary { … } }` builds `btn-primary`, but only `.btn` is reported.
+- Class names put together in other ways (`implode()`, `sprintf()`, a variable holding the whole name) and jQuery selectors (`$('.btn-primary')`).
+- `.js` files: the CLI walks templates, PHP and CSS only. jQuery calls are found in `<script>` blocks and PHP strings; run a search (`grep -rn "addClass\|classList" js/`) on the theme's scripts.
+- Generic names such as `active`, `row`, `container` or `title` are reported because Bootstrap uses them, but they may be your theme's own class. If it is your own class styled with tokens, rename it (no `at-` prefix) so the report stays clean; state comes from attributes (`aria-current`, `aria-selected`) in AdTRUE.
+
+## Checklist after each page
+
+- [ ] `adtrue-ui check --migrate` reports 0 errors for the page's templates and its form's module file.
+- [ ] No class from the table below remains (Tabler, Bootstrap, AdminLTE, Font Awesome, old `adtrue-*` theme classes, `--adtrue-*` variables).
+- [ ] Forms on the page are switched on (`#adtrue_ui` or `adtrue_ui_forms`); errors show `at-field__error` linked with `aria-describedby`.
+- [ ] Icons are `<svg class="at-icon">` from the sprite; no `fa fa-*`.
+- [ ] The page works at 360px (sidebar becomes a drawer, tables become cards) and in dark mode.
+- [ ] Keyboard: Tab reaches every control with a visible focus ring; menus and dialogs close with Esc.
+
+## Class map
+
+Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty means no 1:1 class: follow the note.
+
+| from | kind | source | to | note |
+|---|---|---|---|---|
+| `btn` | class | bootstrap5 | `at-btn` | Every button: at-btn plus one variant. |
+| `btn-primary` | class | bootstrap5 | `at-btn at-btn--primary` | One primary per view. |
+| `btn-danger` | class | bootstrap5 | `at-btn at-btn--danger` | Destructive actions only; confirm first. |
+| `btn-secondary` | class | bootstrap5 | `at-btn at-btn--secondary` |  |
+| `btn-sm` | class | bootstrap5 | `at-btn--sm` |  |
+| `btn-link` | class | bootstrap5 | `at-btn at-btn--ghost` | A low-emphasis action; a real link stays a plain <a>. |
+| `btn-icon` | class | tabler | `at-icon-btn` | Icon-only buttons need aria-label. |
+| `btn-group` | class | bootstrap5 | `at-btn-group` |  |
+| `card` | class | bootstrap5 | `at-card` |  |
+| `card-body` | class | bootstrap5 | `at-card__body` |  |
+| `card-header` | class | bootstrap5 | `at-card__header` |  |
+| `card-title` | class | bootstrap5 | `at-card__title` |  |
+| `card-footer` | class | bootstrap5 | `at-card__footer` |  |
+| `card-sm` | class | tabler | `at-card` | Cards have one size; padding comes from the component. |
+| `box` | class | adminlte | `at-card` |  |
+| `box-body` | class | adminlte | `at-card__body` |  |
+| `box-primary` | class | adminlte |  | Colored box borders are not allowed (no filled colors); use a plain at-card. |
+| `box-success` | class | adminlte |  | Colored box borders are not allowed (no filled colors); use a plain at-card. |
+| `box-profile` | class | adminlte |  | Colored box borders are not allowed (no filled colors); use a plain at-card. |
+| `row-cards` | class | tabler |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `table` | class | bootstrap5 | `at-table` | Every <td> needs data-label (rows stack into cards on phones). |
+| `table-responsive` | class | bootstrap5 | `at-table-wrap` | The wrapper; add data-at-table for sort, selection and column toggles. |
+| `table-vcenter` | class | tabler |  | at-table cells are vertically centred already; remove it. |
+| `form-control` | class | bootstrap5 | `at-input` | For <textarea> use at-textarea instead. |
+| `form-select` | class | bootstrap5 | `at-select__control` | Wrap the <select> in <div class="at-select">. |
+| `form-label` | class | bootstrap5 | `at-field__label` | Inside an at-field, with for= pointing at the control. |
+| `form-group` | class | bootstrap5 | `at-field` |  |
+| `form-check` | class | bootstrap5 | `at-checkbox` | Markup: label.at-checkbox > input.at-checkbox__input + span.at-checkbox__box + span.at-checkbox__label. |
+| `form-check-input` | class | bootstrap5 | `at-checkbox__input` |  |
+| `form-check-label` | class | bootstrap5 | `at-checkbox__label` |  |
+| `form-switch` | class | bootstrap5 | `at-switch` | Use input role="switch" inside label.at-switch. |
+| `form-hint` | class | tabler | `at-field__hint` | Link it with aria-describedby. |
+| `form-custom-input` | class | adtrue_tabler |  | Theme-specific input wrapper: use at-input (or at-input__wrap with prefix/suffix). |
+| `form-item` | class | drupal7 | `at-field` | Comes from Drupal FAPI: switch the form on in template.php (see recipes/migrate-from-tabler-bootstrap.md) instead of editing markup. |
+| `form-text` | class | drupal7 | `at-input` | Drupal textfield class (FAPI). |
+| `form-textarea` | class | drupal7 | `at-textarea` | Drupal textarea class (FAPI). |
+| `form-select` | class | drupal7 | `at-select__control` | Drupal select class (FAPI); wrap in at-select. |
+| `form-checkbox` | class | drupal7 | `at-checkbox__input` | Drupal checkbox class (FAPI). |
+| `form-radio` | class | drupal7 | `at-radio__input` | Drupal radio class (FAPI). |
+| `form-file` | class | drupal7 | `at-upload__input` | Use the file-upload component around it. |
+| `form-autocomplete` | class | drupal7 | `at-combobox__input` | Drupal autocomplete: use the combobox component. |
+| `form-required` | class | drupal7 | `at-field--required` | On the field wrapper, not on the label text. |
+| `description` | class | drupal7 | `at-field__hint` | Drupal field description; link with aria-describedby. |
+| `field-prefix` | class | drupal7 | `at-input__prefix` | Inside at-input__wrap. |
+| `field-suffix` | class | drupal7 | `at-input__suffix` | Inside at-input__wrap. |
+| `form-wrapper` | class | drupal7 |  | Drupal wrapper: the FAPI theme functions in the migration recipe drop it. |
+| `form-textarea-wrapper` | class | drupal7 |  | Drupal wrapper: the FAPI theme functions in the migration recipe drop it. |
+| `form-disabled` | class | drupal7 |  | Use the disabled attribute; the components style :disabled. |
+| `form-button-disabled` | class | drupal7 |  | Use the disabled attribute; the components style :disabled. |
+| `action-links` | class | drupal7 |  | Drupal action links: render them as buttons in at-page-header__actions. |
+| `alert` | class | bootstrap5 | `at-alert` | Add one status modifier (at-alert--info / --success / --warning / --danger). |
+| `badge` | class | bootstrap5 | `at-badge` |  |
+| `avatar` | class | tabler | `at-avatar` |  |
+| `avatar-sm` | class | tabler | `at-avatar at-avatar--sm` |  |
+| `bg-blue-lt` | class | tabler |  | Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge. |
+| `bg-purple-lt` | class | tabler |  | Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge. |
+| `bg-red-lt` | class | tabler |  | Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge. |
+| `spinner-border` | class | bootstrap5 | `at-spinner` |  |
+| `spinner-border-sm` | class | bootstrap5 | `at-spinner at-spinner--sm` |  |
+| `list-group` | class | bootstrap5 | `at-list` |  |
+| `list-group-item` | class | bootstrap5 | `at-list__item` |  |
+| `list-group-unbordered` | class | adminlte |  | at-list has one look; remove it. |
+| `list-inline` | class | bootstrap5 | `at-stack at-stack--row` | Horizontal list of items. |
+| `breadcrumb` | class | bootstrap5 | `at-breadcrumb` |  |
+| `breadcrumb-item` | class | bootstrap5 | `at-breadcrumb__item` |  |
+| `pagination` | class | bootstrap5 | `at-pagination` |  |
+| `page-item` | class | bootstrap5 |  | Use <li> inside at-pagination__list (no class). |
+| `page-link` | class | bootstrap5 | `at-pagination__page` | Prev/next use at-pagination__prev / __next. |
+| `dropdown` | class | bootstrap5 | `at-menu` | <details class="at-menu" data-at-menu> works without JavaScript. |
+| `dropdown-menu` | class | bootstrap5 | `at-menu__content` |  |
+| `dropdown-item` | class | bootstrap5 | `at-menu__item` |  |
+| `dropdown-divider` | class | bootstrap5 | `at-menu__separator` |  |
+| `dropdown-header` | class | bootstrap5 | `at-menu__label` |  |
+| `dropdown-toggle` | class | bootstrap5 | `at-menu__trigger` | A <summary> inside the at-menu <details>. |
+| `dropdown-menu-end` | class | bootstrap5 | `at-menu--end` | On the at-menu root. |
+| `dropdown-toggle-split` | class | bootstrap5 |  | Split buttons are not part of AdTRUE UI; use a button plus an at-menu. |
+| `page` | class | tabler | `at-shell` | The page frame; add data-at-shell. |
+| `page-wrapper` | class | tabler | `at-shell__main` | Make it the page's <main>. |
+| `page-body` | class | tabler |  | Content goes straight into at-shell__main. |
+| `page-header` | class | tabler | `at-page-header` |  |
+| `page-title` | class | tabler | `at-page-header__title` | The page's h1. |
+| `navbar-vertical` | class | tabler | `at-sidebar` | Navy sidebar inside at-shell__sidebar. |
+| `navbar-brand` | class | tabler | `at-sidebar__brand` |  |
+| `navbar-brand-image` | class | tabler | `at-sidebar__logo` |  |
+| `navbar-nav` | class | tabler | `at-sidebar__nav` |  |
+| `nav-link` | class | tabler | `at-sidebar__item` | aria-current="page" on the current item. |
+| `nav-link-title` | class | tabler | `at-sidebar__label` |  |
+| `nav-link-icon` | class | tabler |  | The icon is an <svg class="at-icon"> directly inside at-sidebar__item. |
+| `nav-section-title` | class | tabler | `at-sidebar__section` |  |
+| `navbar-toggler` | class | tabler | `at-topbar__menu` | Link it to the sidebar id (href="#at-nav"). |
+| `navbar` | class | tabler |  | Not needed: at-shell, at-sidebar and at-topbar handle layout and collapsing. |
+| `navbar-collapse` | class | tabler |  | Not needed: at-shell, at-sidebar and at-topbar handle layout and collapsing. |
+| `navbar-expand-lg` | class | tabler |  | Not needed: at-shell, at-sidebar and at-topbar handle layout and collapsing. |
+| `navbar-toggler-icon` | class | tabler |  | Not needed: at-shell, at-sidebar and at-topbar handle layout and collapsing. |
+| `nav-item` | class | tabler |  | Not needed: at-shell, at-sidebar and at-topbar handle layout and collapsing. |
+| `tabler-sidebar` | class | tabler |  | Not needed: at-shell, at-sidebar and at-topbar handle layout and collapsing. |
+| `nav-tabs-custom` | class | adminlte | `at-tabs` | Tabs are links (href="?tab=…") with data-at-tab. |
+| `tab-content` | class | bootstrap5 |  | Panels are at-tabs__panel inside at-tabs. |
+| `container-xl` | class | bootstrap5 | `at-container` |  |
+| `container-fluid` | class | bootstrap5 | `at-container` | at-container is the only page width. |
+| `visually-hidden` | class | bootstrap5 | `at-sr-only` |  |
+| `collapse` | class | bootstrap5 |  | Use <details> or the component's own open state. |
+| `active` | class | bootstrap5 |  | State is an attribute: aria-current="page" (navigation) or aria-selected="true" (lists, tabs). |
+| `disabled` | class | bootstrap5 |  | Use the disabled attribute (or aria-disabled="true" on links). |
+| `footer` | class | tabler |  | The app shell has no footer; put legal text in the sign-in page foot (at-auth__foot). |
+| `footer-transparent` | class | tabler |  | The app shell has no footer; put legal text in the sign-in page foot (at-auth__foot). |
+| `is-dark` | class | tabler |  | Dark mode follows prefers-color-scheme or data-theme on <html>; never per element. |
+| `row` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col-6` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col-auto` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col-lg-3` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col-lg-4` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col-lg-5` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col-lg-7` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col-lg-8` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col-md-2` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col-md-3` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col-md-5` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col-md-8` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col-md-9` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col-md-10` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col-md-12` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col-md-offset-2` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `col-sm-6` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `g-2` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `flex-row` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `align-items-center` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `d-none` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `d-lg-flex` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `d-lg-inline-block` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `d-lg-none` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `d-md-none` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `d-print-none` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `mb-0` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `mb-3` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `me-1` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `ms-auto` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `mt-1` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `pt-lg-3` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `pull-right` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `stretched-link` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `text-secondary` | class | bootstrap5 |  | Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted). |
+| `text-white` | class | bootstrap5 |  | Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted). |
+| `text-reset` | class | bootstrap5 |  | Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted). |
+| `text-body` | class | bootstrap5 |  | Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted). |
+| `text-nowrap` | class | bootstrap5 |  | Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted). |
+| `text-wrap` | class | bootstrap5 |  | Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted). |
+| `small` | class | bootstrap5 |  | Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted). |
+| `rounded` | class | bootstrap5 |  | Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted). |
+| `border` | class | bootstrap5 |  | Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted). |
+| `h2` | class | bootstrap5 |  | Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted). |
+| `fw-medium` | class | bootstrap5 |  | Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted). |
+| `adtrue-stats` | class | adtrue_tabler | `at-stats` |  |
+| `adtrue-stat` | class | adtrue_tabler | `at-stats__item` |  |
+| `adtrue-stat-label` | class | adtrue_tabler | `at-stats__label` |  |
+| `adtrue-stat-value` | class | adtrue_tabler | `at-stats__value` |  |
+| `adtrue-stat-foot` | class | adtrue_tabler | `at-stats__delta` |  |
+| `adtrue-stat-note` | class | adtrue_tabler | `at-stats__delta` |  |
+| `adtrue-page-head` | class | adtrue_tabler | `at-page-header` |  |
+| `adtrue-page-head-main` | class | adtrue_tabler | `at-page-header__main` |  |
+| `adtrue-page-head-tools` | class | adtrue_tabler | `at-page-header__actions` |  |
+| `adtrue-breadcrumb` | class | adtrue_tabler | `at-breadcrumb` |  |
+| `adtrue-pager` | class | adtrue_tabler | `at-pagination` |  |
+| `adtrue-pager-num` | class | adtrue_tabler | `at-pagination__page` |  |
+| `adtrue-pager-prev` | class | adtrue_tabler | `at-pagination__prev` |  |
+| `adtrue-pager-next` | class | adtrue_tabler | `at-pagination__next` |  |
+| `adtrue-pager-summary` | class | adtrue_tabler | `at-pagination__summary` |  |
+| `adtrue-timeline` | class | adtrue_tabler | `at-timeline` |  |
+| `adtrue-timeline-title` | class | adtrue_tabler | `at-timeline__title` |  |
+| `adtrue-dot` | class | adtrue_tabler | `at-status__dot` |  |
+| `adtrue-empty` | class | adtrue_tabler | `at-empty` |  |
+| `adtrue-toast` | class | adtrue_tabler | `at-toast` |  |
+| `adtrue-tabs` | class | adtrue_tabler | `at-tabs` |  |
+| `adtrue-tip` | class | adtrue_tabler | `at-tooltip` |  |
+| `adtrue-tip-body` | class | adtrue_tabler | `at-tooltip__content` |  |
+| `adtrue-chart` | class | adtrue_tabler | `at-chart` |  |
+| `adtrue-legend` | class | adtrue_tabler | `at-chart__legend` |  |
+| `adtrue-ms` | class | adtrue_tabler | `at-multiselect` |  |
+| `adtrue-btn-danger` | class | adtrue_tabler | `at-btn at-btn--danger` |  |
+| `adtrue-filter-pop` | class | adtrue_tabler | `at-popover` |  |
+| `adtrue-form-dialog` | class | adtrue_tabler | `at-dialog` |  |
+| `adtrue-action-dialog` | class | adtrue_tabler | `at-dialog` |  |
+| `adtrue-confirm-form` | class | adtrue_tabler | `at-confirm` |  |
+| `adtrue-drawer-head` | class | adtrue_tabler | `at-drawer__header` |  |
+| `adtrue-sidebar-toggle` | class | adtrue_tabler | `at-topbar__menu` |  |
+| `adtrue-logo` | class | adtrue_tabler | `at-sidebar__logo` |  |
+| `adtrue-brand` | class | adtrue_tabler | `at-sidebar__brand` |  |
+| `adtrue-auth` | class | adtrue_tabler | `at-auth` |  |
+| `adtrue-auth-shell` | class | adtrue_tabler | `at-auth` |  |
+| `adtrue-auth-brand` | class | adtrue_tabler | `at-auth__brand` |  |
+| `adtrue-auth-main` | class | adtrue_tabler | `at-auth__main` |  |
+| `adtrue-auth-card` | class | adtrue_tabler | `at-auth__card` |  |
+| `adtrue-auth-title` | class | adtrue_tabler | `at-auth__title` |  |
+| `adtrue-auth-form` | class | adtrue_tabler | `at-auth__form` |  |
+| `adtrue-auth-foot` | class | adtrue_tabler | `at-auth__foot` |  |
+| `adtrue-auth-logo` | class | adtrue_tabler | `at-auth__brand-logo` |  |
+| `adtrue-auth-pitch` | class | adtrue_tabler | `at-auth__pitch` |  |
+| `adtrue-ai-chat` | class | adtrue_ai | `at-chat` |  |
+| `adtrue-ai-panel` | class | adtrue_ai | `at-chat at-chat--panel` |  |
+| `adtrue-ai-head` | class | adtrue_ai | `at-chat__head` |  |
+| `adtrue-ai-head-tools` | class | adtrue_ai | `at-chat__tools` |  |
+| `adtrue-ai-log` | class | adtrue_ai | `at-chat__log` |  |
+| `adtrue-ai-msg` | class | adtrue_ai | `at-message` |  |
+| `adtrue-ai-bubble` | class | adtrue_ai | `at-message__body` |  |
+| `adtrue-ai-foot` | class | adtrue_ai | `at-chat__foot` |  |
+| `adtrue-ai-fab` | class | adtrue_ai | `at-chat__launcher` |  |
+| `adtrue-ai-form` | class | adtrue_ai | `at-composer` |  |
+| `adtrue-ai-sugg` | class | adtrue_ai | `at-suggestions__item` |  |
+| `adtrue-ai-suggs` | class | adtrue_ai | `at-suggestions` |  |
+| `adtrue-ai-trace` | class | adtrue_ai | `at-tool-call__group` |  |
+| `adtrue-ai-tr` | class | adtrue_ai | `at-tool-call` |  |
+| `adtrue-ai-act` | class | adtrue_ai | `at-proposal` |  |
+| `adtrue-ai-act-h` | class | adtrue_ai | `at-proposal__title` |  |
+| `adtrue-ai-act-why` | class | adtrue_ai | `at-proposal__reason` |  |
+| `adtrue-ai-act-btns` | class | adtrue_ai | `at-proposal__actions` |  |
+| `adtrue-ai-act-note` | class | adtrue_ai | `at-proposal__result` |  |
+| `adtrue-ai-export` | class | adtrue_ai | `at-file-card` |  |
+| `adtrue-ai-rate` | class | adtrue_ai | `at-feedback` |  |
+| `adtrue-ai-hist` | class | adtrue_ai | `at-conversations` |  |
+| `adtrue-ai-hist-list` | class | adtrue_ai | `at-conversations__list` |  |
+| `adtrue-ai-text` | class | adtrue_ai | `at-prose` |  |
+| `adtrue-ai-wait` | class | adtrue_ai |  | Waiting/streaming is a state: data-state="streaming" on the at-message. |
+| `adtrue-ai-error` | class | adtrue_ai |  | An error is a state: data-state="error" on the at-message, with the reason in text. |
+| `--adtrue-c-online` | var | adtrue_tabler | `--at-color-success` |  |
+| `--adtrue-c-offline` | var | adtrue_tabler | `--at-color-danger` |  |
+| `--adtrue-c-warn` | var | adtrue_tabler | `--at-color-warning` |  |
+| `--adtrue-c-idle` | var | adtrue_tabler | `--at-color-text-muted` |  |
+| `--adtrue-c-muted` | var | adtrue_tabler | `--at-color-text-muted` |  |
+| `--adtrue-c-text` | var | adtrue_tabler | `--at-color-text` |  |
+| `--adtrue-c-navy` | var | adtrue_tabler | `--at-color-sidebar-bg` |  |
+| `--adtrue-sidebar` | var | adtrue_tabler | `--at-color-sidebar-bg` |  |
+| `--adtrue-primary` | var | adtrue_tabler | `--at-color-primary` |  |
+| `--adtrue-primary-hover` | var | adtrue_tabler | `--at-color-primary-hover` |  |
+| `--adtrue-c-online-soft` | var | adtrue_tabler | `--at-color-success-subtle` |  |
+| `--adtrue-c-offline-soft` | var | adtrue_tabler | `--at-color-danger-subtle` |  |
+| `--adtrue-c-warn-soft` | var | adtrue_tabler | `--at-color-warning-subtle` |  |
+| `--adtrue-c-soft` | var | adtrue_tabler | `--at-color-surface-subtle` |  |
+| `--adtrue-c-track` | var | adtrue_tabler | `--at-color-border` |  |
+| `--adtrue-c-play` | var | adtrue_tabler | `--at-color-primary` |  |
+| `--adtrue-flat-line` | var | adtrue_tabler | `--at-color-border` |  |
+| `--adtrue-cat-1` | var | adtrue_tabler | `--at-color-chart-1` | Or the at-chart-series-N classes. |
+| `--adtrue-cat-2` | var | adtrue_tabler | `--at-color-chart-2` | Or the at-chart-series-N classes. |
+| `--adtrue-cat-3` | var | adtrue_tabler | `--at-color-chart-3` | Or the at-chart-series-N classes. |
+| `--adtrue-cat-4` | var | adtrue_tabler | `--at-color-chart-4` | Or the at-chart-series-N classes. |
+| `--adtrue-cat-5` | var | adtrue_tabler | `--at-color-chart-5` | Or the at-chart-series-N classes. |
+| `--adtrue-cat-6` | var | adtrue_tabler | `--at-color-chart-6` | Or the at-chart-series-N classes. |
+| `--adtrue-cat-7` | var | adtrue_tabler | `--at-color-chart-7` | Or the at-chart-series-N classes. |
+| `--adtrue-cat-8` | var | adtrue_tabler | `--at-color-chart-8` | Or the at-chart-series-N classes. |
+| `--adtrue-gradient` | var | adtrue_tabler |  | Gradients are only allowed inside the logo image; remove it. |
+| `--adtrue-cyan` | var | adtrue_tabler |  | Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N. |
+| `--adtrue-orange` | var | adtrue_tabler |  | Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N. |
+| `--adtrue-pink` | var | adtrue_tabler |  | Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N. |
+| `--adtrue-flat-fill` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; static elements have no shadow. |
+| `--adtrue-flat-fill-hover` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; static elements have no shadow. |
+| `--adtrue-flat-shadow` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; static elements have no shadow. |
+| `fa` | icon | fa4 |  | Font Awesome is replaced by the Material Symbols sprite: <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href=".../sprite.svg#at-icon-NAME"/></svg>. |
+| `fa-chevron-left` | icon | fa4 | `chevron_left` |  |
+| `fa-chevron-right` | icon | fa4 | `chevron_right` |  |
+| `fa-close` | icon | fa4 | `close` |  |
+| `fa-times` | icon | fa4 | `close` |  |
+| `fa-globe` | icon | fa4 | `language` |  |
+| `fa-wrench` | icon | fa4 | `build` |  |
+| `fa-search` | icon | fa4 | `search` |  |
+| `fa-plus` | icon | fa4 | `add` |  |
+| `fa-pencil` | icon | fa4 | `edit` |  |
+| `fa-trash` | icon | fa4 | `delete` |  |
+| `fa-download` | icon | fa4 | `download` |  |
+| `fa-upload` | icon | fa4 | `upload` |  |
+| `fa-cog` | icon | fa4 | `settings` |  |
+| `fa-user` | icon | fa4 | `person` |  |
+| `fa-check` | icon | fa4 | `check` |  |
+| `fa-warning` | icon | fa4 | `warning` |  |
+| `fa-info-circle` | icon | fa4 | `info` |  |
+| `fa-bars` | icon | fa4 | `menu` |  |
+| `fa-calendar` | icon | fa4 | `calendar_month` |  |
+| `fa-filter` | icon | fa4 | `filter_list` |  |
+| `fa-tags` | icon | fa4 |  | No tag icon in the sprite: use the closest icon from ai/tokens.md (Icons), or ask the AdTRUE UI maintainers to add the Material Symbol "sell". |
+| `bg-green-lt` | class | tabler |  | Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge. |
+| `bg-yellow-lt` | class | tabler |  | Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge. |
+| `card-table` | class | tabler | `at-card--flush` | On the at-card that holds the table; put the at-table-wrap directly inside (no at-card__body). |
+| `text-end` | class | bootstrap5 |  | Numbers align right with at-table__num on the cell; elsewhere let the layout component align. |
+| `m-0` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `d-flex` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `justify-content-between` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
+| `text-muted` | class | bootstrap5 |  | Use the component's muted element or --at-color-text-muted. |
+
+Prefix rules for names not listed: `fa-*` → Replace with an at-icon from the Material Symbols sprite (ai/tokens.md, Icons); if none fits, ask the AdTRUE UI maintainers to add one. `adtrue-ai-*` → AI assistant UI: rebuild with the Agent kit (chat, message, prose, tool-call, file-card, proposal, composer…); see patterns/assistant.md. `adtrue-auth-*` → Sign-in page: rebuild with auth-layout; see patterns/auth.md. `adtrue-*` → Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. `--adtrue-*` → Theme variable: use the matching semantic --at-* token (ai/tokens.md).
+
+# Recipe: Next.js (App Router)
+
+## Install
+
+AdTRUE UI is not on npm. Put the release tarballs in `vendor/` and install them:
+
+```bash
+pnpm add ./vendor/adtrue-react-<version>.tgz ./vendor/adtrue-js-<version>.tgz ./vendor/adtrue-icons-<version>.tgz
+```
+
+Copy the CSS dist (from `adtrue-ui-dist-<version>.zip`) to `public/adtrue-ui/` (commit it, or copy it in a `predev` / `prebuild` script).
+
+## Load
+
+Load the reset and the components CSS in the root layout with `<link>` tags. Do not add the `adtrue.js` script: client components load `@adtrue/js` themselves. Put `at-root` on `<body>` so plain text and links use the tokens.
+
+```tsx
+import type { ReactNode } from "react";
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="vi">
+      <head>
+        <link rel="stylesheet" href={`${process.env.ADTRUE_UI_BASE}/adtrue-reset.css`} />
+        <link rel="stylesheet" href={`${process.env.ADTRUE_UI_BASE}/adtrue.css`} />
+      </head>
+      <body className="at-root">{children}</body>
+    </html>
+  );
+}
+```
+
+`next.config.ts` (`optimizePackageImports` keeps each page to the components it uses; `ADTRUE_UI_BASE` tells icons and examples where the dist is served, which matters under a `basePath`):
+
+```ts
+import type { NextConfig } from "next";
+
+const basePath = process.env.NEXT_BASE_PATH || "";
+
+const config: NextConfig = {
+  basePath,
+  // @adtrue/css dist is copied to public/adtrue-ui; tell the components (icon sprite) where it is served.
+  // Import only the components a page uses (the barrel would otherwise pull every client component,
+  // and with them @adtrue/js, into each page).
+  experimental: { optimizePackageImports: ["@adtrue/react"] },
+  env: { ADTRUE_UI_BASE: `${basePath}/adtrue-ui` },
+};
+
+export default config;
+```
+
+## Page shell
+
+Pages stay Server Components; interactive library components (AppShell, menus, pickers…) are client components already. Follow `patterns/<page>.md` and copy the shell from `examples/next/_ui/shell.tsx`.
+
+```tsx
+import { AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Sidebar, SidebarItem, SidebarNav, Topbar, TopbarMenu, TopbarTitle } from "@adtrue/react";
+
+export default function Page() {
+  return (
+    <AppShell>
+      <AppShellSidebar>
+        <Sidebar id="at-nav" aria-label="Điều hướng chính">
+          <SidebarNav aria-label="Menu">
+            <SidebarItem href="/dashboard" icon="dashboard" current>Tổng quan</SidebarItem>
+          </SidebarNav>
+        </Sidebar>
+      </AppShellSidebar>
+      <AppShellTopbar><Topbar><TopbarMenu label="Mở menu" /><TopbarTitle>Công ty ATT Việt Nam</TopbarTitle></Topbar></AppShellTopbar>
+      <AppShellMain as="main" id="content">{/* page content */}</AppShellMain>
+    </AppShell>
+  );
+}
+```
+
+## Forms
+
+Use the components (`FormField`, `Input`, `Select`, `DatePicker`…); they render the same markup as `components/<name>.md`. Server Actions work as usual: give fields a `name`.
+
+```tsx
+import { Button, FormField, FormFieldControl, FormFieldLabel, Input } from "@adtrue/react";
+
+export function NameForm({ action }: { action: (data: FormData) => Promise<void> }) {
+  return (
+    <form action={action}>
+      <FormField><FormFieldLabel htmlFor="name">Tên playlist</FormFieldLabel><FormFieldControl><Input id="name" name="name" required /></FormFieldControl></FormField>
+      <Button type="submit" variant="primary">Lưu</Button>
+    </form>
+  );
+}
+```
+
+## Behaviors / JavaScript
+
+- MUST NOT call `init` / `destroy` from `@adtrue/js` yourself: client components attach on mount and detach on unmount.
+- Controlled props: `value` + `onValueChange`, `open` + `onOpenChange`; the parent's value wins after each user change.
+- Event handlers can only be passed from client components; wrap the page part that handles events in a `"use client"` file.
+
+## Check
+
+```bash
+pnpm exec adtrue-ui check app components --format json
+```
+
+## Pitfalls
+
+- Without `optimizePackageImports`, every page ships every client component.
+- Under a `basePath`, set `ADTRUE_UI_BASE` or icons point at `/adtrue-ui` and 404.
+- Do not import `@adtrue/js` (the auto-init build) in app code; it would attach a second time.
+
+# Recipe: Next.js + Tailwind CSS v4
+
+## Install
+
+Do everything in [nextjs-app-router.md](./nextjs-app-router.md) first, then add `@adtrue/tokens` (tarball) for the Tailwind theme.
+
+```bash
+pnpm add ./vendor/adtrue-tokens-<version>.tgz
+```
+
+## Load
+
+The Tailwind theme replaces Tailwind's default palette, radius, shadow and type scale with AdTRUE tokens, so `bg-primary`, `text-text-muted`, `rounded-md` resolve to `--at-*` variables and `bg-red-500` does not exist:
+
+```css
+@import "tailwindcss";
+@import "@adtrue/tokens/tailwind.css";
+@source "./index.html";
+```
+
+Point `@source` at your own files (`./app`, `./components`).
+
+## Page shell
+
+Use the components for every documented pattern (shell, tables, forms…). Tailwind is for page-specific layout around them, using token utilities only.
+
+```tsx
+export function Toolbar({ children }: { children: React.ReactNode }) {
+  return <div className="flex flex-wrap items-center gap-3">{children}</div>;
+}
+```
+
+## Forms
+
+Same as the Next.js recipe: `FormField` + controls. Do not restyle controls with utilities.
+
+## Behaviors / JavaScript
+
+Same as the Next.js recipe.
+
+## Check
+
+```bash
+pnpm exec adtrue-ui check app components --format json
+```
+
+The checker flags arbitrary colors (`bg-[#5b3cc4]`, `text-[rgb(…)]`) as AT-COLOR-02.
+
+## Pitfalls
+
+- MUST NOT use arbitrary values for colors, spacing or radius (`p-[13px]`); use the token scale.
+- MUST NOT rebuild a component (button, card, table) out of utilities.
+
+# Recipe: static HTML
+
+## Install
+
+Copy the dist folder next to your pages as `adtrue-ui/`.
+
+## Load
+
+```html
+<link rel="stylesheet" href="adtrue-ui/adtrue-reset.css">
+<link rel="stylesheet" href="adtrue-ui/adtrue.css">
+<script src="adtrue-ui/adtrue.js" defer></script>
+```
+
+## Page shell
+
+Start from a screen in `examples/html/` (they load `../adtrue-ui/`; adjust the prefix to where the dist is).
+
+```html
+<main class="at-container">
+  <div class="at-page-header">
+    <div class="at-page-header__main"><h1 class="at-page-header__title">Màn hình</h1></div>
+  </div>
+</main>
+```
+
+## Forms
+
+Markup from `components/form-field.md`; one `at-field` per control, label `for` the control id.
+
+## Behaviors / JavaScript
+
+`adtrue.js` initialises on DOMContentLoaded. Put `data-at-manual` on `<html>` to call `AdtrueUI.init()` yourself.
+
+## Check
+
+```bash
+npx --no-install adtrue-ui check . --format json
+```
+
+## Pitfalls
+
+- MUST NOT load fonts, icons or CSS from a CDN; everything comes from the dist folder.
 
 # Divider
 
@@ -4990,12 +6176,11 @@ Asks before a hard-to-undo action; focus starts on Cancel.
 ### States
 
 ```html
-<button class="at-btn at-btn--danger" type="button" data-at-dialog-open="cf-2" aria-haspopup="dialog">Xoá playlist</button>
 <dialog class="at-dialog at-dialog--sm at-confirm" id="cf-2" open role="alertdialog" aria-labelledby="cf-2-t" aria-describedby="cf-2-d">
   <div class="at-confirm__icon"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-warning"/></svg></div>
   <h2 class="at-confirm__title" id="cf-2-t" data-at-longtext>Xoá playlist “Khuyến mãi Tết”?</h2>
   <p class="at-confirm__text" id="cf-2-d">Playlist sẽ bị gỡ khỏi 12 màn hình. Không thể hoàn tác.</p>
-  <div class="at-confirm__actions"><button class="at-btn at-btn--secondary" type="button" data-at-dialog-close autofocus>Huỷ</button><button class="at-btn at-btn--danger" type="button">Xoá</button></div>
+  <div class="at-confirm__actions"><a class="at-btn at-btn--secondary" href="#">Huỷ</a><button class="at-btn at-btn--danger" type="button">Xoá</button></div>
 </dialog>
 ```
 
@@ -5026,21 +6211,19 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Confirm, DialogTrigger } from "@adtrue/react";
+import { Confirm } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <>
-      <DialogTrigger target="cf-2" variant="danger">Xoá playlist</DialogTrigger>
-      <Confirm
-        id="cf-2"
-        inline
-        title="Xoá playlist “Khuyến mãi Tết”?"
-        titleProps={{ "data-at-longtext": "" } as React.HTMLAttributes<HTMLHeadingElement>}
-        description="Playlist sẽ bị gỡ khỏi 12 màn hình. Không thể hoàn tác."
-        confirmLabel="Xoá"
-      />
-    </>
+    <Confirm
+      id="cf-2"
+      inline
+      cancelHref="#"
+      title="Xoá playlist “Khuyến mãi Tết”?"
+      titleProps={{ "data-at-longtext": "" } as React.HTMLAttributes<HTMLHeadingElement>}
+      description="Playlist sẽ bị gỡ khỏi 12 màn hình. Không thể hoàn tác."
+      confirmLabel="Xoá"
+    />
   );
 }
 ```
@@ -5059,6 +6242,7 @@ export default function Example() {
 | `open` | `boolean` | no |  |
 | `onOpenChange` | `(open: boolean) => void` | no |  |
 | `inline` | `boolean` | no | Render open in the page flow (no-JS route view). |
+| `cancelHref` | `string` | no | Cancel becomes a link to this URL instead of closing the dialog (no-JS route view: back to the previous page). |
 | `titleProps` | `React.HTMLAttributes<HTMLHeadingElement>` | no | Extra attributes for the title (h2). |
 
 Also accepts: `Omit<DialogHTMLAttributes<HTMLDialogElement>, "title" | "open">` (passed to the underlying element).
@@ -7889,13 +9073,13 @@ Where the user writes to the assistant: auto-growing, Enter sends, Shift+Enter a
 ## HTML
 
 ```html
-<form class="at-composer" method="post" action="#" data-at-composer><label class="at-sr-only" for="cp-1">Câu hỏi cho trợ lý</label><textarea class="at-composer__input" id="cp-1" name="message" rows="1" placeholder="Hỏi trợ lý… (gõ / để xem lệnh)" aria-describedby="cp-1-h"></textarea><div class="at-composer__bar"><button class="at-icon-btn at-composer__attach" type="button" aria-label="Đính kèm file"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-attach_file"/></svg></button><p class="at-composer__hint" id="cp-1-h">Enter để gửi, Shift+Enter để xuống dòng.</p><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-send"/></svg><span class="at-btn__label">Gửi</span></button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-stop"/></svg><span class="at-btn__label">Dừng</span></button></div><script type="application/json" data-at-composer-commands data-at-js-only>[{"label":"/baocao","value":"/baocao ","hint":"Xuất báo cáo lượt phát"},{"label":"/lichphat","value":"/lichphat ","hint":"Tạo lịch phát"},{"label":"/manhinh","value":"/manhinh ","hint":"Tìm màn hình"}]</script></form>
+<form class="at-composer" method="post" action="#" data-at-composer><label class="at-sr-only" for="cp-1">Câu hỏi cho trợ lý</label><textarea class="at-composer__input" id="cp-1" name="message" rows="1" placeholder="Hỏi trợ lý… (gõ / để xem lệnh)" aria-describedby="cp-1-h"></textarea><div class="at-composer__bar"><p class="at-composer__hint" id="cp-1-h">Enter để gửi, Shift+Enter để xuống dòng.</p><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-send"/></svg><span class="at-btn__label">Gửi</span></button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-stop"/></svg><span class="at-btn__label">Dừng</span></button></div><script type="application/json" data-at-composer-commands data-at-js-only>[{"label":"/baocao","value":"/baocao ","hint":"Xuất báo cáo lượt phát"},{"label":"/lichphat","value":"/lichphat ","hint":"Tạo lịch phát"},{"label":"/manhinh","value":"/manhinh ","hint":"Tìm màn hình"}]</script></form>
 ```
 
 ### States
 
 ```html
-<div class="at-stack at-stack--gap-4"><form class="at-composer" method="post" action="#" data-at-composer data-state="running"><label class="at-sr-only" for="cp-2">Câu hỏi cho trợ lý</label><textarea class="at-composer__input" id="cp-2" name="message" rows="1" placeholder="Hỏi trợ lý… (gõ / để xem lệnh)" aria-describedby="cp-2-h"></textarea><div class="at-composer__bar"><button class="at-icon-btn at-composer__attach" type="button" aria-label="Đính kèm file"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-attach_file"/></svg></button><p class="at-composer__hint" id="cp-2-h">Enter để gửi, Shift+Enter để xuống dòng.</p><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-send"/></svg><span class="at-btn__label">Gửi</span></button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-stop"/></svg><span class="at-btn__label">Dừng</span></button></div><script type="application/json" data-at-composer-commands data-at-js-only>[{"label":"/baocao","value":"/baocao ","hint":"Xuất báo cáo lượt phát"},{"label":"/lichphat","value":"/lichphat ","hint":"Tạo lịch phát"},{"label":"/manhinh","value":"/manhinh ","hint":"Tìm màn hình"}]</script></form><form class="at-composer" method="post" action="#" data-at-composer><label class="at-sr-only" for="cp-3">Câu hỏi cho trợ lý</label><ul class="at-attachment__list" aria-label="File đính kèm"><li class="at-attachment"><span class="at-attachment__icon" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-table_chart"/></svg></span><span class="at-attachment__name">lich-phat-thang-12.xlsx</span><span class="at-attachment__size">24 KB</span><button class="at-icon-btn at-icon-btn--sm at-attachment__remove" type="button" aria-label="Bỏ lich-phat-thang-12.xlsx"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></li></ul><textarea class="at-composer__input" id="cp-3" name="message" rows="1" placeholder="Hỏi trợ lý… (gõ / để xem lệnh)" aria-describedby="cp-3-h">Gửi báo cáo này cho chị Lan</textarea><div class="at-composer__bar"><button class="at-icon-btn at-composer__attach" type="button" aria-label="Đính kèm file"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-attach_file"/></svg></button><p class="at-composer__hint" id="cp-3-h">Enter để gửi, Shift+Enter để xuống dòng.</p><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-send"/></svg><span class="at-btn__label">Gửi</span></button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-stop"/></svg><span class="at-btn__label">Dừng</span></button></div><script type="application/json" data-at-composer-commands data-at-js-only>[{"label":"/baocao","value":"/baocao ","hint":"Xuất báo cáo lượt phát"},{"label":"/lichphat","value":"/lichphat ","hint":"Tạo lịch phát"},{"label":"/manhinh","value":"/manhinh ","hint":"Tìm màn hình"}]</script></form></div>
+<div class="at-stack at-stack--gap-4"><form class="at-composer" method="post" action="#" data-at-composer data-state="running"><label class="at-sr-only" for="cp-2">Câu hỏi cho trợ lý</label><textarea class="at-composer__input" id="cp-2" name="message" rows="1" placeholder="Hỏi trợ lý… (gõ / để xem lệnh)" aria-describedby="cp-2-h"></textarea><div class="at-composer__bar"><p class="at-composer__hint" id="cp-2-h">Enter để gửi, Shift+Enter để xuống dòng.</p><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-send"/></svg><span class="at-btn__label">Gửi</span></button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-stop"/></svg><span class="at-btn__label">Dừng</span></button></div><script type="application/json" data-at-composer-commands data-at-js-only>[{"label":"/baocao","value":"/baocao ","hint":"Xuất báo cáo lượt phát"},{"label":"/lichphat","value":"/lichphat ","hint":"Tạo lịch phát"},{"label":"/manhinh","value":"/manhinh ","hint":"Tìm màn hình"}]</script></form><form class="at-composer" method="post" action="#" data-at-composer><label class="at-sr-only" for="cp-3">Câu hỏi cho trợ lý</label><ul class="at-attachment__list" aria-label="File đính kèm"><li class="at-attachment"><span class="at-attachment__icon" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-table_chart"/></svg></span><span class="at-attachment__name">lich-phat-thang-12.xlsx</span><span class="at-attachment__size">24 KB</span><button class="at-icon-btn at-icon-btn--sm at-attachment__remove" type="button" aria-label="Bỏ lich-phat-thang-12.xlsx"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></li></ul><textarea class="at-composer__input" id="cp-3" name="message" rows="1" placeholder="Hỏi trợ lý… (gõ / để xem lệnh)" aria-describedby="cp-3-h">Gửi báo cáo này cho chị Lan</textarea><div class="at-composer__bar"><button class="at-icon-btn at-composer__attach" type="button" aria-label="Đính kèm file"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-attach_file"/></svg></button><p class="at-composer__hint" id="cp-3-h">Enter để gửi, Shift+Enter để xuống dòng.</p><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-send"/></svg><span class="at-btn__label">Gửi</span></button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-stop"/></svg><span class="at-btn__label">Dừng</span></button></div><script type="application/json" data-at-composer-commands data-at-js-only>[{"label":"/baocao","value":"/baocao ","hint":"Xuất báo cáo lượt phát"},{"label":"/lichphat","value":"/lichphat ","hint":"Tạo lịch phát"},{"label":"/manhinh","value":"/manhinh ","hint":"Tìm màn hình"}]</script></form></div>
 ```
 
 ## React
@@ -7939,6 +9123,7 @@ export default function Example() {
         label="Câu hỏi cho trợ lý"
         commands={commands}
         defaultValue="Gửi báo cáo này cho chị Lan"
+        onAttach={() => {}}
         attachments={
           <AttachmentList aria-label="File đính kèm">
             <Attachment name="lich-phat-thang-12.xlsx" size="24 KB" kind="table_chart" />
@@ -7960,10 +9145,11 @@ export default function Example() {
 | `placeholder` | `string` | no |  |
 | `hint` | `ReactNode` | no |  |
 | `running` | `boolean` | no | The assistant is answering: Send becomes Stop and Enter does not send. |
-| `onSubmit` | `(value: string) => void` | no | Trimmed text; the box is cleared after it fires. |
+| `onSubmit` | `(value: string) => void` | no | Trimmed text; the box is cleared after it fires. Without it the form posts natively (`method`/`action`) and keeps the text. |
 | `onStop` | `() => void` | no |  |
 | `commands` | `ComposerCommand[]` | no | "/" command menu. |
 | `attachments` | `ReactNode` | no | AttachmentList shown above the textarea. |
+| `onAttach` | `() => void` | no | Opens your file picker; the attach button is rendered only when given. |
 | `attachLabel` | `string` | no |  |
 | `sendLabel` | `ReactNode` | no |  |
 | `stopLabel` | `ReactNode` | no |  |
@@ -7990,13 +9176,19 @@ Also accepts: `Omit<FormHTMLAttributes<HTMLFormElement>, "onSubmit">` (passed to
 
 ## Without JavaScript
 
-A plain form: the textarea posts with the Send button; Stop and the command menu need JavaScript.
+A plain form: the textarea posts with the Send button; Stop and the command menu need JavaScript. With JavaScript the same native post still happens unless an at:submit listener calls preventDefault() (then the box is cleared).
 
 ## Common mistakes
 
 - Wrong: `Sending on keydown Enter without checking isComposing`
   Right: `Use the composer behavior (it ignores Enter during IME composition)`
   Why: Vietnamese and Japanese input methods use Enter to confirm a word.
+- Wrong: `Handling at:submit (fetch, append the message) without calling event.preventDefault()`
+  Right: `Call event.preventDefault() in the at:submit listener; React Composer onSubmit does it for you`
+  Why: An uncancelled at:submit means nobody handled the text: the form also posts natively and the box keeps the text.
+- Wrong: `An attach button without a handler`
+  Right: `Render .at-composer__attach only when it opens a file picker (React: pass onAttach)`
+  Why: A button that does nothing is a dead control for keyboard and screen reader users.
 
 # Chat
 
@@ -8018,13 +9210,13 @@ The assistant conversation: header, message log, composer, note. As a page, or a
 ## HTML
 
 ```html
-<section class="at-chat" aria-labelledby="ch-1-t" data-at-chat><header class="at-chat__head"><h2 class="at-chat__title" id="ch-1-t">Trợ lý AI</h2><div class="at-chat__tools"><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Hội thoại mới"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-add"/></svg></button><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Lịch sử"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-history"/></svg></button></div></header><div class="at-chat__log" role="log" aria-live="polite" aria-label="Hội thoại" tabindex="0"><div class="at-message at-message--user"><div class="at-message__body"><p>Màn hình nào ở Hà Nội đang offline? Xuất giúp tôi danh sách.</p></div><p class="at-message__meta"><span class="at-message__author">Bạn</span> · <time datetime="2026-11-30T09:12">09:12</time></p></div><div class="at-message at-message--assistant"><span class="at-message__avatar" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg></span><div class="at-message__body"><ul class="at-tool-call__group" aria-label="Các bước"><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">list_screens</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">0,4 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"region": "Hà Nội", "status": "offline"}</pre></div></details></li><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">export_report</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">1,1 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"format": "xlsx", "rows": 2}</pre></div></details></li></ul><div class="at-prose"><p>Có <strong>2 màn hình offline</strong> ở Hà Nội:</p><ul><li>Vincom Bà Triệu · LED 01 (3 giờ)</li><li>Royal City · LCD 04 (25 phút)</li></ul></div><div class="at-file-card"><span class="at-file-card__icon" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-table_chart"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="ch-fc-1">man-hinh-offline-ha-noi.xlsx</p><p class="at-file-card__meta">Excel · 9 KB</p></div><a class="at-btn at-btn--secondary at-btn--sm at-file-card__action" href="#" download aria-describedby="ch-fc-1"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div></div><p class="at-message__meta"><span class="at-message__author">Trợ lý</span> · <time datetime="2026-11-30T09:13">09:13</time></p><div class="at-message__actions"><div class="at-feedback" role="group" aria-label="Đánh giá câu trả lời" data-at-feedback><button class="at-icon-btn at-icon-btn--sm at-feedback__up" type="button" aria-pressed="false" aria-label="Hữu ích"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_up"/></svg></button><button class="at-icon-btn at-icon-btn--sm at-feedback__down" type="button" aria-pressed="false" aria-label="Chưa đúng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_down"/></svg></button></div></div></div><ul class="at-suggestions" aria-label="Gợi ý câu hỏi"><li><button class="at-suggestions__item" type="button">Khởi động lại LED 01</button></li><li><button class="at-suggestions__item" type="button">Lượt phát hôm nay</button></li></ul></div><div class="at-chat__foot"><form class="at-composer" method="post" action="#" data-at-composer><label class="at-sr-only" for="cp-ch1">Câu hỏi cho trợ lý</label><textarea class="at-composer__input" id="cp-ch1" name="message" rows="1" placeholder="Hỏi trợ lý… (gõ / để xem lệnh)" aria-describedby="cp-ch1-h"></textarea><div class="at-composer__bar"><button class="at-icon-btn at-composer__attach" type="button" aria-label="Đính kèm file"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-attach_file"/></svg></button><p class="at-composer__hint" id="cp-ch1-h">Enter để gửi, Shift+Enter để xuống dòng.</p><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-send"/></svg><span class="at-btn__label">Gửi</span></button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-stop"/></svg><span class="at-btn__label">Dừng</span></button></div><script type="application/json" data-at-composer-commands data-at-js-only>[{"label":"/baocao","value":"/baocao ","hint":"Xuất báo cáo lượt phát"},{"label":"/lichphat","value":"/lichphat ","hint":"Tạo lịch phát"},{"label":"/manhinh","value":"/manhinh ","hint":"Tìm màn hình"}]</script></form><p class="at-chat__note">Trợ lý có thể sai. Kiểm tra trước khi duyệt thay đổi.</p></div></section>
+<section class="at-chat" aria-labelledby="ch-1-t" data-at-chat><header class="at-chat__head"><h2 class="at-chat__title" id="ch-1-t">Trợ lý AI</h2><div class="at-chat__tools"><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Hội thoại mới"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-add"/></svg></button><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Lịch sử"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-history"/></svg></button></div></header><div class="at-chat__log" role="log" aria-live="polite" aria-label="Hội thoại" tabindex="0"><div class="at-message at-message--user"><div class="at-message__body"><p>Màn hình nào ở Hà Nội đang offline? Xuất giúp tôi danh sách.</p></div><p class="at-message__meta"><span class="at-message__author">Bạn</span> · <time datetime="2026-11-30T09:12">09:12</time></p></div><div class="at-message at-message--assistant"><span class="at-message__avatar" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg></span><div class="at-message__body"><ul class="at-tool-call__group" aria-label="Các bước"><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">list_screens</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">0,4 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"region": "Hà Nội", "status": "offline"}</pre></div></details></li><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">export_report</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">1,1 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"format": "xlsx", "rows": 2}</pre></div></details></li></ul><div class="at-prose"><p>Có <strong>2 màn hình offline</strong> ở Hà Nội:</p><ul><li>Vincom Bà Triệu · LED 01 (3 giờ)</li><li>Royal City · LCD 04 (25 phút)</li></ul></div><div class="at-file-card"><span class="at-file-card__icon" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-table_chart"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="ch-fc-1">man-hinh-offline-ha-noi.xlsx</p><p class="at-file-card__meta">Excel · 9 KB</p></div><a class="at-btn at-btn--secondary at-btn--sm at-file-card__action" href="#" download aria-describedby="ch-fc-1"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div></div><p class="at-message__meta"><span class="at-message__author">Trợ lý</span> · <time datetime="2026-11-30T09:13">09:13</time></p><div class="at-message__actions"><div class="at-feedback" role="group" aria-label="Đánh giá câu trả lời" data-at-feedback><button class="at-icon-btn at-icon-btn--sm at-feedback__up" type="button" aria-pressed="false" aria-label="Hữu ích"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_up"/></svg></button><button class="at-icon-btn at-icon-btn--sm at-feedback__down" type="button" aria-pressed="false" aria-label="Chưa đúng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_down"/></svg></button></div></div></div><ul class="at-suggestions" aria-label="Gợi ý câu hỏi"><li><button class="at-suggestions__item" type="button">Khởi động lại LED 01</button></li><li><button class="at-suggestions__item" type="button">Lượt phát hôm nay</button></li></ul></div><div class="at-chat__foot"><form class="at-composer" method="post" action="#" data-at-composer><label class="at-sr-only" for="cp-ch1">Câu hỏi cho trợ lý</label><textarea class="at-composer__input" id="cp-ch1" name="message" rows="1" placeholder="Hỏi trợ lý… (gõ / để xem lệnh)" aria-describedby="cp-ch1-h"></textarea><div class="at-composer__bar"><p class="at-composer__hint" id="cp-ch1-h">Enter để gửi, Shift+Enter để xuống dòng.</p><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-send"/></svg><span class="at-btn__label">Gửi</span></button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-stop"/></svg><span class="at-btn__label">Dừng</span></button></div><script type="application/json" data-at-composer-commands data-at-js-only>[{"label":"/baocao","value":"/baocao ","hint":"Xuất báo cáo lượt phát"},{"label":"/lichphat","value":"/lichphat ","hint":"Tạo lịch phát"},{"label":"/manhinh","value":"/manhinh ","hint":"Tìm màn hình"}]</script></form><p class="at-chat__note">Trợ lý có thể sai. Kiểm tra trước khi duyệt thay đổi.</p></div></section>
 ```
 
 ### States
 
 ```html
-<div class="at-stack at-stack--gap-4"><section class="at-chat" aria-labelledby="ch-2-t" data-at-chat><header class="at-chat__head"><h2 class="at-chat__title" id="ch-2-t">Trợ lý AI (đang trả lời)</h2><div class="at-chat__tools"><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Hội thoại mới"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-add"/></svg></button><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Lịch sử"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-history"/></svg></button></div></header><div class="at-chat__log" role="log" aria-live="polite" aria-label="Hội thoại" tabindex="0"><div class="at-message at-message--user"><div class="at-message__body"><p>Màn hình nào ở Hà Nội đang offline? Xuất giúp tôi danh sách.</p></div><p class="at-message__meta"><span class="at-message__author">Bạn</span> · <time datetime="2026-11-30T09:12">09:12</time></p></div><div class="at-message at-message--assistant"><span class="at-message__avatar" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg></span><div class="at-message__body"><ul class="at-tool-call__group" aria-label="Các bước"><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">list_screens</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">0,4 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"region": "Hà Nội", "status": "offline"}</pre></div></details></li><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">export_report</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">1,1 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"format": "xlsx", "rows": 2}</pre></div></details></li></ul><div class="at-prose"><p>Có <strong>2 màn hình offline</strong> ở Hà Nội:</p><ul><li>Vincom Bà Triệu · LED 01 (3 giờ)</li><li>Royal City · LCD 04 (25 phút)</li></ul></div><section class="at-proposal" aria-labelledby="ch-pr-2"><h3 class="at-proposal__title" id="ch-pr-2">Khởi động lại Vincom Bà Triệu · LED 01</h3><p class="at-proposal__reason">Màn hình offline 3 giờ; lần khởi động lại gần nhất đã khắc phục lỗi tương tự.</p><p class="at-proposal__scope">Ảnh hưởng: 1 màn hình</p><div class="at-proposal__actions"><button class="at-btn at-btn--primary at-btn--sm" type="button">Duyệt</button><button class="at-btn at-btn--ghost at-btn--sm" type="button">Bỏ qua</button></div></section></div><p class="at-message__meta"><span class="at-message__author">Trợ lý</span> · <time datetime="2026-11-30T09:13">09:13</time></p><div class="at-message__actions"><div class="at-feedback" role="group" aria-label="Đánh giá câu trả lời" data-at-feedback><button class="at-icon-btn at-icon-btn--sm at-feedback__up" type="button" aria-pressed="false" aria-label="Hữu ích"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_up"/></svg></button><button class="at-icon-btn at-icon-btn--sm at-feedback__down" type="button" aria-pressed="false" aria-label="Chưa đúng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_down"/></svg></button></div></div></div><div class="at-message at-message--assistant" data-state="streaming"><span class="at-message__avatar" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg></span><div class="at-message__body"><p>Đang kiểm tra lịch sử kết nối của LED 01</p></div><p class="at-message__meta"><span class="at-message__author">Trợ lý</span> · <time datetime="2026-11-30T09:13">09:13</time></p></div></div><div class="at-chat__foot"><form class="at-composer" method="post" action="#" data-at-composer data-state="running"><label class="at-sr-only" for="cp-ch2">Câu hỏi cho trợ lý</label><textarea class="at-composer__input" id="cp-ch2" name="message" rows="1" placeholder="Hỏi trợ lý… (gõ / để xem lệnh)" aria-describedby="cp-ch2-h"></textarea><div class="at-composer__bar"><button class="at-icon-btn at-composer__attach" type="button" aria-label="Đính kèm file"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-attach_file"/></svg></button><p class="at-composer__hint" id="cp-ch2-h">Enter để gửi, Shift+Enter để xuống dòng.</p><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-send"/></svg><span class="at-btn__label">Gửi</span></button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-stop"/></svg><span class="at-btn__label">Dừng</span></button></div><script type="application/json" data-at-composer-commands data-at-js-only>[{"label":"/baocao","value":"/baocao ","hint":"Xuất báo cáo lượt phát"},{"label":"/lichphat","value":"/lichphat ","hint":"Tạo lịch phát"},{"label":"/manhinh","value":"/manhinh ","hint":"Tìm màn hình"}]</script></form><p class="at-chat__note">Trợ lý có thể sai. Kiểm tra trước khi duyệt thay đổi.</p></div></section><button class="at-btn at-btn--primary at-chat__launcher" type="button" aria-label="Mở trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg><span class="at-btn__label">Trợ lý</span></button></div>
+<div class="at-stack at-stack--gap-4"><section class="at-chat" aria-labelledby="ch-2-t" data-at-chat><header class="at-chat__head"><h2 class="at-chat__title" id="ch-2-t">Trợ lý AI (đang trả lời)</h2><div class="at-chat__tools"><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Hội thoại mới"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-add"/></svg></button><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Lịch sử"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-history"/></svg></button></div></header><div class="at-chat__log" role="log" aria-live="polite" aria-label="Hội thoại" tabindex="0"><div class="at-message at-message--user"><div class="at-message__body"><p>Màn hình nào ở Hà Nội đang offline? Xuất giúp tôi danh sách.</p></div><p class="at-message__meta"><span class="at-message__author">Bạn</span> · <time datetime="2026-11-30T09:12">09:12</time></p></div><div class="at-message at-message--assistant"><span class="at-message__avatar" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg></span><div class="at-message__body"><ul class="at-tool-call__group" aria-label="Các bước"><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">list_screens</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">0,4 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"region": "Hà Nội", "status": "offline"}</pre></div></details></li><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-build"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">export_report</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">1,1 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"format": "xlsx", "rows": 2}</pre></div></details></li></ul><div class="at-prose"><p>Có <strong>2 màn hình offline</strong> ở Hà Nội:</p><ul><li>Vincom Bà Triệu · LED 01 (3 giờ)</li><li>Royal City · LCD 04 (25 phút)</li></ul></div><section class="at-proposal" aria-labelledby="ch-pr-2"><h3 class="at-proposal__title" id="ch-pr-2">Khởi động lại Vincom Bà Triệu · LED 01</h3><p class="at-proposal__reason">Màn hình offline 3 giờ; lần khởi động lại gần nhất đã khắc phục lỗi tương tự.</p><p class="at-proposal__scope">Ảnh hưởng: 1 màn hình</p><div class="at-proposal__actions"><button class="at-btn at-btn--primary at-btn--sm" type="button">Duyệt</button><button class="at-btn at-btn--ghost at-btn--sm" type="button">Bỏ qua</button></div></section></div><p class="at-message__meta"><span class="at-message__author">Trợ lý</span> · <time datetime="2026-11-30T09:13">09:13</time></p><div class="at-message__actions"><div class="at-feedback" role="group" aria-label="Đánh giá câu trả lời" data-at-feedback><button class="at-icon-btn at-icon-btn--sm at-feedback__up" type="button" aria-pressed="false" aria-label="Hữu ích"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_up"/></svg></button><button class="at-icon-btn at-icon-btn--sm at-feedback__down" type="button" aria-pressed="false" aria-label="Chưa đúng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-thumb_down"/></svg></button></div></div></div><div class="at-message at-message--assistant" data-state="streaming"><span class="at-message__avatar" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg></span><div class="at-message__body"><p>Đang kiểm tra lịch sử kết nối của LED 01</p></div><p class="at-message__meta"><span class="at-message__author">Trợ lý</span> · <time datetime="2026-11-30T09:13">09:13</time></p></div></div><div class="at-chat__foot"><form class="at-composer" method="post" action="#" data-at-composer data-state="running"><label class="at-sr-only" for="cp-ch2">Câu hỏi cho trợ lý</label><textarea class="at-composer__input" id="cp-ch2" name="message" rows="1" placeholder="Hỏi trợ lý… (gõ / để xem lệnh)" aria-describedby="cp-ch2-h"></textarea><div class="at-composer__bar"><p class="at-composer__hint" id="cp-ch2-h">Enter để gửi, Shift+Enter để xuống dòng.</p><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-send"/></svg><span class="at-btn__label">Gửi</span></button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-stop"/></svg><span class="at-btn__label">Dừng</span></button></div><script type="application/json" data-at-composer-commands data-at-js-only>[{"label":"/baocao","value":"/baocao ","hint":"Xuất báo cáo lượt phát"},{"label":"/lichphat","value":"/lichphat ","hint":"Tạo lịch phát"},{"label":"/manhinh","value":"/manhinh ","hint":"Tìm màn hình"}]</script></form><p class="at-chat__note">Trợ lý có thể sai. Kiểm tra trước khi duyệt thay đổi.</p></div></section><button class="at-btn at-btn--primary at-chat__launcher" type="button" aria-label="Mở trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg><span class="at-btn__label">Trợ lý</span></button></div>
 ```
 
 ## React
@@ -8168,6 +9360,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underl
 
 - The log is role="log" with aria-live="polite": new messages are announced without stealing focus.
 - The log follows new messages only while the reader is at the bottom; otherwise a "Tin mới" button appears.
+- While a message has data-state="streaming" the log is aria-busy="true" (set by the chat behavior), so the answer is announced once it is complete, not chunk by chunk.
 - The panel form lives in an at-drawer (focus trap, Esc closes, focus returns to the launcher).
 - MUST: `.at-chat__log` has `role`, `aria-label` — The log needs role="log" and a name. (AT-ARIA-01)
 

@@ -9,7 +9,7 @@ export interface BehaviorHandlers {
   onOpenChange?: (open: boolean) => void;
   /** `at:sort` from the table behavior in external-sort mode. */
   onSort?: (sort: { column: string; direction: "ascending" | "descending" }) => void;
-  /** `at:submit` from the composer behavior. */
+  /** `at:submit` from the composer behavior. Given: the event is cancelled (handled), so the form does not post natively. */
   onSubmit?: (value: string) => void;
   /** `at:stop` from the composer behavior. */
   onStop?: () => void;
@@ -37,7 +37,9 @@ export function useBehavior<T extends HTMLElement>(handlers: BehaviorHandlers = 
     el.addEventListener("at:change", onChange);
     el.addEventListener("at:openchange", onOpen);
     const onSubmit = (e: Event) => {
-      if (e.target === el) latest.current.onSubmit?.((e as CustomEvent<{ value: string }>).detail.value);
+      if (e.target !== el || !latest.current.onSubmit) return;
+      e.preventDefault();
+      latest.current.onSubmit((e as CustomEvent<{ value: string }>).detail.value);
     };
     const onStop = (e: Event) => {
       if (e.target === el) latest.current.onStop?.();

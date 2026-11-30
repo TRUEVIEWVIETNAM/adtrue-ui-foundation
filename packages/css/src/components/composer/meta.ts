@@ -48,7 +48,7 @@ export default defineComponent({
     }
   ],
   "behavior": "composer",
-  "noJs": "A plain form: the textarea posts with the Send button; Stop and the command menu need JavaScript.",
+  "noJs": "A plain form: the textarea posts with the Send button; Stop and the command menu need JavaScript. With JavaScript the same native post still happens unless an at:submit listener calls preventDefault() (then the box is cleared).",
   "a11y": [
     "The textarea has a (visually hidden) label and is described by the key hint.",
     "Enter never sends while an IME is composing (Vietnamese Telex, Japanese).",
@@ -68,6 +68,16 @@ export default defineComponent({
       "bad": "Sending on keydown Enter without checking isComposing",
       "good": "Use the composer behavior (it ignores Enter during IME composition)",
       "why": "Vietnamese and Japanese input methods use Enter to confirm a word."
+    },
+    {
+      "bad": "Handling at:submit (fetch, append the message) without calling event.preventDefault()",
+      "good": "Call event.preventDefault() in the at:submit listener; React Composer onSubmit does it for you",
+      "why": "An uncancelled at:submit means nobody handled the text: the form also posts natively and the box keeps the text."
+    },
+    {
+      "bad": "An attach button without a handler",
+      "good": "Render .at-composer__attach only when it opens a file picker (React: pass onAttach)",
+      "why": "A button that does nothing is a dead control for keyboard and screen reader users."
     }
   ],
   "modifiers": [],

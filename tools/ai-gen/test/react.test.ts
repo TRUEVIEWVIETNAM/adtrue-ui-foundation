@@ -47,6 +47,7 @@ describe("React in the AI files", () => {
     const rules = files["rules.md"];
     expect(rules).toContain("## React / Next.js");
     expect(rules).toContain("ADTRUE_UI_BASE");
+    expect(rules).toContain("data-at-sprite");
     expect(rules).toContain("basePath");
     expect(rules).toContain("optimizePackageImports");
     expect(rules).toMatch(/MUST NOT call `AdtrueUI\.init`/);

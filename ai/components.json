@@ -2925,6 +2925,12 @@
             "description": "Render open in the page flow (no-JS route view)."
           },
           {
+            "name": "cancelHref",
+            "type": "string",
+            "required": false,
+            "description": "Cancel becomes a link to this URL instead of closing the dialog (no-JS route view: back to the previous page)."
+          },
+          {
             "name": "titleProps",
             "type": "React.HTMLAttributes<HTMLHeadingElement>",
             "required": false,
@@ -5171,7 +5177,7 @@
       ],
       "parents": [],
       "behavior": "composer",
-      "noJs": "A plain form: the textarea posts with the Send button; Stop and the command menu need JavaScript.",
+      "noJs": "A plain form: the textarea posts with the Send button; Stop and the command menu need JavaScript. With JavaScript the same native post still happens unless an at:submit listener calls preventDefault() (then the box is cleared).",
       "files": {
         "doc": "components/composer.md",
         "examples": [
@@ -5227,7 +5233,7 @@
             "name": "onSubmit",
             "type": "(value: string) => void",
             "required": false,
-            "description": "Trimmed text; the box is cleared after it fires."
+            "description": "Trimmed text; the box is cleared after it fires. Without it the form posts natively (`method`/`action`) and keeps the text."
           },
           {
             "name": "onStop",
@@ -5246,6 +5252,12 @@
             "type": "ReactNode",
             "required": false,
             "description": "AttachmentList shown above the textarea."
+          },
+          {
+            "name": "onAttach",
+            "type": "() => void",
+            "required": false,
+            "description": "Opens your file picker; the attach button is rendered only when given."
           },
           {
             "name": "attachLabel",

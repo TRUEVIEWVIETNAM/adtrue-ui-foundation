@@ -60,6 +60,14 @@ const ACTIONS: Record<string, (p: Page) => Promise<void>> = {
   detail: (p) => p.locator(".at-tabs__tab").nth(1).click(),
   report: (p) => p.locator(".at-menu__trigger").click(),
   "assistant-panel": (p) => p.locator(".at-chat__launcher").click(),
+  // A new question and its (demo) answer render the same markup in both versions.
+  assistant: async (p) => {
+    await p.locator(".at-composer__input[role=combobox]").waitFor();
+    await p.locator(".at-composer__input").fill("Lượt phát hôm nay");
+    await p.locator(".at-composer__input").press("Enter");
+    await p.locator(".at-message").nth(3).waitFor();
+    await p.waitForFunction(() => !document.querySelector(".at-message[data-state=streaming]"));
+  },
 };
 for (const [id, act] of Object.entries(ACTIONS)) {
   test(`interactive parity ${id}`, async ({ page }, info) => {

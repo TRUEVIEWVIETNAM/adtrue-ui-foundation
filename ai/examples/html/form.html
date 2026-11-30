@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tạo playlist · AdTRUE</title>
+<link rel="stylesheet" href="../adtrue-ui/adtrue-reset.css">
+<link rel="stylesheet" href="../adtrue-ui/adtrue.css">
+<script src="../adtrue-ui/adtrue.js" defer></script>
+</head>
+<body class="at-root">
+<div class="at-shell" data-at-shell>
+  <div class="at-shell__sidebar">
+    <aside class="at-sidebar" id="at-nav" aria-label="Điều hướng chính">
+      <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="../adtrue-ui/brand/logo.png" alt="AdTRUE"></div>
+      <nav class="at-sidebar__nav" aria-label="Menu">
+      <a class="at-sidebar__item" href="dashboard.html"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-dashboard"/></svg><span class="at-sidebar__label">Tổng quan</span></a>
+      <p class="at-sidebar__section">Thiết bị</p>
+      <a class="at-sidebar__item" href="list.html"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-monitor"/></svg><span class="at-sidebar__label">Màn hình</span></a>
+      <a class="at-sidebar__item" href="detail.html"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-devices"/></svg><span class="at-sidebar__label">Nhóm màn hình</span></a>
+      <p class="at-sidebar__section">Nội dung</p>
+      <a class="at-sidebar__item" href="media.html"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-perm_media"/></svg><span class="at-sidebar__label">Thư viện media</span></a>
+      <a class="at-sidebar__item" href="form.html" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-queue_music"/></svg><span class="at-sidebar__label">Playlists</span><span class="at-sidebar__count">12</span></a>
+      <p class="at-sidebar__section">Phân tích</p>
+      <a class="at-sidebar__item" href="report.html"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-bar_chart"/></svg><span class="at-sidebar__label">Báo cáo</span></a>
+      <a class="at-sidebar__item" href="assistant.html"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg><span class="at-sidebar__label">Trợ lý AI</span></a>
+      </nav>
+      <div class="at-sidebar__footer">
+        <a class="at-sidebar__item" href="settings.html"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-settings"/></svg><span class="at-sidebar__label">Cài đặt</span></a>
+      </div>
+      <a class="at-sidebar__close" href="#">Đóng menu</a>
+    </aside>
+  </div>
+  <div class="at-shell__topbar">
+    <header class="at-topbar">
+      <a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-menu"/></svg></a>
+      <span class="at-topbar__title">Công ty ATT Việt Nam</span>
+      <span class="at-topbar__spacer"></span>
+      <a class="at-topbar__action" href="assistant.html" aria-label="Trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg></a>
+      <a class="at-topbar__action" href="login.html" aria-label="Tài khoản"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-person"/></svg></a>
+    </header>
+  </div>
+  <main class="at-shell__main" id="content">
+    <div class="at-page-header">
+      <div class="at-page-header__main">
+        <h1 class="at-page-header__title">Tạo playlist</h1>
+        <p class="at-page-header__description">Playlist là danh sách video phát lần lượt trên màn hình.</p>
+      </div>
+    </div>
+    <form class="at-stack at-stack--gap-6" method="post" action="list.html" novalidate>
+      <section class="at-card" aria-labelledby="fm-basic">
+        <header class="at-card__header"><h2 class="at-card__title" id="fm-basic">Thông tin chung</h2></header>
+        <div class="at-card__body at-stack at-stack--gap-4">
+          <div class="at-field at-field--required"><label class="at-field__label" for="pl-name">Tên playlist</label><div class="at-field__control"><input class="at-input" id="pl-name" name="name" required aria-invalid="true" aria-describedby="pl-name-e"></div><p class="at-field__error" id="pl-name-e"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-error"/></svg>Không được để trống.</p></div>
+          <div class="at-field"><label class="at-field__label" for="pl-note">Ghi chú</label><div class="at-field__control"><textarea class="at-textarea" id="pl-note" name="note" rows="3" aria-describedby="pl-note-h"></textarea></div><p class="at-field__hint" id="pl-note-h">Chỉ người trong công ty thấy ghi chú này.</p></div>
+          <div class="at-field"><label class="at-field__label" for="pl-groups">Nhóm màn hình</label><div class="at-multiselect" data-at-multiselect><select class="at-multiselect__native" id="pl-groups" name="groups" multiple><option selected>Hà Nội</option><option>TP.HCM</option><option>Miền Trung</option></select></div></div>
+        </div>
+      </section>
+      <section class="at-card" aria-labelledby="fm-time">
+        <header class="at-card__header"><h2 class="at-card__title" id="fm-time">Thời gian phát</h2></header>
+        <div class="at-card__body at-stack at-stack--gap-4">
+          <fieldset class="at-daterange" data-at-daterange>
+            <legend class="at-daterange__legend">Khoảng ngày</legend>
+            <label class="at-daterange__label" for="pl-from">Từ</label>
+            <input class="at-input at-daterange__from" id="pl-from" type="date" name="from" value="2026-12-01">
+            <label class="at-daterange__label" for="pl-to">Đến</label>
+            <input class="at-input at-daterange__to" id="pl-to" type="date" name="to" value="2026-12-31">
+          </fieldset>
+          <div class="at-grid at-grid--cols-2">
+            <div class="at-field at-grid__cell"><label class="at-field__label" for="pl-start">Giờ bắt đầu</label><div class="at-timepicker" data-at-timepicker data-step="15"><input class="at-input at-timepicker__input" id="pl-start" type="time" name="start" value="08:00"></div></div>
+            <div class="at-field at-grid__cell"><label class="at-field__label" for="pl-end">Giờ kết thúc</label><div class="at-timepicker" data-at-timepicker data-step="15"><input class="at-input at-timepicker__input" id="pl-end" type="time" name="end" value="22:00"></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="at-card" aria-labelledby="fm-media">
+        <header class="at-card__header"><h2 class="at-card__title" id="fm-media">Video</h2></header>
+        <div class="at-card__body">
+          <div class="at-upload" data-at-upload data-max-size="52428800">
+            <label class="at-upload__zone" for="pl-files"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-upload"/></svg><span class="at-upload__text">Kéo thả file vào đây hoặc <span class="at-upload__browse">chọn file</span></span><span class="at-upload__hint" id="pl-files-hint">MP4 hoặc PNG, tối đa 50 MB</span></label>
+            <input class="at-upload__input" id="pl-files" type="file" name="files" accept="video/mp4,image/png" multiple aria-describedby="pl-files-hint pl-files-err">
+            <p class="at-upload__error" id="pl-files-err" role="alert" hidden></p>
+            <ul class="at-upload__list" aria-label="File đã chọn"></ul>
+          </div>
+        </div>
+      </section>
+      <div class="at-stack at-stack--row at-stack--gap-2">
+        <button class="at-btn at-btn--primary" type="submit">Lưu playlist</button>
+        <a class="at-btn at-btn--ghost" href="list.html">Huỷ</a>
+      </div>
+    </form>
+  </main>
+</div>
+</body>
+</html>

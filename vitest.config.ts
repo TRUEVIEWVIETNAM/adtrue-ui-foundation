@@ -8,7 +8,7 @@ export default defineConfig({
     alias: { "@adtrue/react": fileURLToPath(new URL("./packages/react/src/index.ts", import.meta.url)) },
   },
   test: {
-    include: ["packages/*/test/**/*.test.{ts,tsx}", "tools/*/test/**/*.test.ts", "apps/*/test/**/*.test.ts", "tests/**/*.test.ts"],
+    include: ["packages/*/test/**/*.test.{ts,tsx}", "tools/*/test/**/*.test.ts", "apps/*/test/**/*.test.ts", "tests/**/*.test.ts", "evals/test/**/*.test.ts"],
     testTimeout: 120000,
   },
 });

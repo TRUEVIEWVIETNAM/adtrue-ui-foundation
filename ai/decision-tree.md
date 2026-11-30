@@ -56,7 +56,22 @@ Answer the questions top to bottom; each leaf links to the component file.
 - Loading: inside a button → busy [button](./components/button.md); a region's first load → [skeleton](./components/skeleton.md); an unknown short wait → [spinner](./components/spinner.md); known progress → [progress](./components/progress.md)
 - Nothing to show yet → [empty-state](./components/empty-state.md); 403 / 404 / 500 → [error-page](./components/error-page.md)
 
+## Building an AI assistant UI
+
+- The conversation itself (page, or a panel opened from any page) → [chat](./components/chat.md); for the panel put it in a [drawer](./components/drawer.md) opened by `.at-chat__launcher`
+- One turn of the conversation → [message](./components/message.md) (`--user`, `--assistant`, `--system`; `data-state="streaming"` while the answer arrives)
+- Markdown the model wrote → [prose](./components/prose.md); code in an answer → [code-block](./components/code-block.md)
+- Showing what the assistant did (queries, exports, commands) → [tool-call](./components/tool-call.md)
+- A file the user attaches → [attachment](./components/attachment.md); a file the assistant produced → [file-card](./components/file-card.md)
+- A change the assistant wants to make (needs a human yes) → [proposal](./components/proposal.md)
+- Where the user types (Enter sends, Stop, "/" commands) → [composer](./components/composer.md)
+- Quick prompts → [suggestions](./components/suggestions.md); thumbs up / down → [feedback](./components/feedback.md); past conversations → [conversation-list](./components/conversation-list.md)
+
+## Signing in
+
+- Sign-in, password reset, company choice before the app → [auth-layout](./components/auth-layout.md) (navy brand panel + form), never the app shell
+
 ## Laying out a page
 
 - Page width and side padding → [container](./components/container.md)
-- Columns of cards → [grid](./components/grid.md); evenly spaced items → [stack](./components/stack.md); a separating line → [divider](./components/divider.md)
+- Columns of cards → [grid](./components/grid.md) (`at-grid--dense` for thumbnails); evenly spaced items → [stack](./components/stack.md); a separating line → [divider](./components/divider.md)

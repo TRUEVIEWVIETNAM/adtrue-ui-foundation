@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readdirSync } from "node:fs";
@@ -6,6 +6,7 @@ import { components as cssComponents, type ComponentMeta } from "@adtrue/css/reg
 import { rules as lintRules, type Rule } from "@adtrue/lint";
 import type { TokenJson } from "@adtrue/tokens";
 import { readReactApi, type ReactComponentApi } from "./react-props";
+import { screens as demoScreens, type Screen } from "../../../apps/demo-html/screens";
 
 export interface AiInput {
   rules: Rule[];
@@ -17,6 +18,18 @@ export interface AiInput {
   examples: Record<string, Record<string, string>>;
   /** @adtrue/react: component name -> API and example file (.tsx) -> code */
   react: Record<string, ReactComponentApi & { examples: Record<string, string> }>;
+  /** Demo screens (apps/demo-html/screens.ts). */
+  screens: Screen[];
+  /** pattern id -> template markdown (tools/ai-gen/templates/patterns). */
+  patterns: Record<string, string>;
+  /** Copies for ai/examples: relative path under examples/ -> content. */
+  exampleFiles: Record<string, string>;
+  /** stack -> recipe markdown (tools/ai-gen/templates/recipes/*.md). */
+  recipes: Record<string, string>;
+  /** Drupal 7 sample files shipped as ai/recipes/drupal7/* (copied unchanged). */
+  drupal7: Record<string, string>;
+  /** packages/lint/src/migrate-map.json (legacy class -> AdTRUE UI). */
+  migrateMap: Record<string, unknown>;
 }
 
 /** Read the real inputs from a built repo (tokens dist, lint rules, icon list). */
@@ -35,8 +48,55 @@ export function loadInputs(repo: string): AiInput {
       }),
     ),
     react: loadReact(join(repo, "packages", "react")),
+    screens: demoScreens,
+    patterns: Object.fromEntries(
+      readdirSync(join(repo, "tools", "ai-gen", "templates", "patterns"))
+        .sort()
+        .map((f) => [f.replace(/\.md$/, ""), readFileSync(join(repo, "tools", "ai-gen", "templates", "patterns", f), "utf8")]),
+    ),
+    exampleFiles: loadExamples(repo),
+    recipes: Object.fromEntries(
+      readdirSync(join(repo, "tools", "ai-gen", "templates", "recipes"))
+        .filter((f) => f.endsWith(".md"))
+        .sort()
+        .map((f) => [f.replace(/\.md$/, ""), readFileSync(join(repo, "tools", "ai-gen", "templates", "recipes", f), "utf8")]),
+    ),
+    drupal7: Object.fromEntries(
+      readdirSync(join(repo, "tools", "ai-gen", "templates", "recipes", "drupal7"))
+        .sort()
+        .map((f) => [f, readFileSync(join(repo, "tools", "ai-gen", "templates", "recipes", "drupal7", f), "utf8")]),
+    ),
+    migrateMap: JSON.parse(readFileSync(join(repo, "packages", "lint", "src", "migrate-map.json"), "utf8")),
   };
 }
+
+/** Full source of the demo screens: static HTML (+ assets) and the Next.js pages. */
+function loadExamples(repo: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  const add = (dir: string, prefix: string) => {
+    for (const f of readdirSync(dir, { recursive: true }).map(String).sort()) {
+      const p = join(dir, f);
+      if (statSync(p).isFile()) out[`${prefix}/${f}`] = readFileSync(p, "utf8");
+    }
+  };
+  add(join(repo, "apps", "demo-html", "screens"), "html");
+  add(join(repo, "apps", "demo-next", "app", "screens"), "next");
+  return out;
+}
+
+const EXAMPLES_README = [
+  "# Example screens",
+  "",
+  "Complete pages built only from AdTRUE UI. Copy one as the skeleton of a new page, then change the content.",
+  "",
+  "- `html/<page>.html`: static HTML. Assets load from `../adtrue-ui/` (the dist next to the folder), so copy the dist as `adtrue-ui/` beside it, or change that prefix to where your project serves the dist.",
+  "- `html/assets/`: placeholder images used by the media screen.",
+  "- `next/<page>/page.tsx`: the same page in Next.js App Router with `@adtrue/react` (Server Components; interactive parts are the library's client components).",
+  "- `next/_ui/`: the shared app shell and demo data used by every Next.js page.",
+  "",
+  "Both versions render the same DOM; a test compares them pixel by pixel.",
+  "",
+].join("\n");
 
 function loadReact(reactDir: string): AiInput["react"] {
   const api = readReactApi(reactDir);
@@ -167,15 +227,13 @@ const VISUAL_DIRECTION = [
 
 const REACT_RULES = [
   "## React / Next.js", "",
-  "`@adtrue/react` renders exactly the HTML in each component file and reuses `@adtrue/js` for behavior. It is not on npm: install the release tarballs.", "",
-  "```bash",
-  "pnpm add ./vendor/adtrue-react-<version>.tgz ./vendor/adtrue-js-<version>.tgz ./vendor/adtrue-icons-<version>.tgz",
-  "```", "",
-  "- Copy the `@adtrue/css` dist to `public/adtrue-ui/` and load `adtrue-reset.css` then `adtrue.css` with `<link>` tags in the root layout. Do NOT add the `adtrue.js` script tag: React components load @adtrue/js themselves.",
+  "`@adtrue/react` renders exactly the HTML in each component file and reuses `@adtrue/js` for behavior. Setup, config and a page shell: [recipes/nextjs-app-router.md](./recipes/nextjs-app-router.md) (with Tailwind: [recipes/nextjs-tailwind-v4.md](./recipes/nextjs-tailwind-v4.md)).", "",
+  "- Load `adtrue-reset.css` then `adtrue.css` with `<link>` tags in the root layout. MUST NOT add the `adtrue.js` script tag: React components load @adtrue/js themselves.",
   "- MUST NOT call `AdtrueUI.init` / `AdtrueUI.destroy` (or `init`/`destroy` from @adtrue/js) in React code; client components attach and detach their behavior on mount and unmount.",
-  "- Static components (no `\"use client\"`, see `react.client` in components.json) MUST stay usable in Server Components: never add hooks to them in app code wrappers that are not marked `\"use client\"`.",
-  "- Next.js: set `experimental.optimizePackageImports: [\"@adtrue/react\"]` in next.config, otherwise every page ships every client component and @adtrue/js.",
-  "- When the dist is not served at `/adtrue-ui` (for example under a Next.js `basePath`), set the build-time env `ADTRUE_UI_BASE` to its URL (Next.js: `env: { ADTRUE_UI_BASE: `${basePath}/adtrue-ui` }` in next.config). Icons (sprite) and `ADTRUE_UI_BASE` from `@adtrue/icons` follow it; a single `<Icon sprite=\"…\">` prop overrides one icon.",
+  "- Static components (no `\"use client\"`, see `react.client` in components.json) MUST stay usable in Server Components.",
+  "- Next.js MUST set `experimental.optimizePackageImports` to include `@adtrue/react`, otherwise every page ships every client component and @adtrue/js.",
+  "- When the dist is not served at `/adtrue-ui` (for example under a Next.js `basePath`), set the build-time env `ADTRUE_UI_BASE` to its URL; the recipe shows the next.config line. Icons follow it; an `<Icon sprite>` prop overrides one icon.",
+  "- Icons drawn by `@adtrue/js` (tag remove, calendar toggle, toast, upload) find the sprite from an icon already on the page, else from the `adtrue.js` script URL. With a bundler under a sub path and no icon on the page, set `<html data-at-sprite=\"{base}/icons/sprite.svg\">`.",
   "- Controlled props: pickers, tabs, dialogs and menus take `value`/`onValueChange` or `open`/`onOpenChange`; the parent's value wins after every user change.",
   "- Prefer the component's own props and parts over adding `className`; `className` is merged onto the root and must still use only registry classes (AT-CLASS-01).",
 ];
@@ -265,7 +323,17 @@ function llmsTxt(input: AiInput): string {
     "5. [Components (JSON)](./components.json): every class, modifier, element, state and required ARIA; then open `components/<name>.md` for the component you use.",
     "6. [Tokens (JSON)](./tokens.json): token data, machine-readable.",
     "",
-    "Page patterns, stack recipes and full example screens are added in a later milestone.",
+    "## Build a page",
+    "",
+    "Pick the pattern for the page you are building and follow its structure; each links a complete example screen.",
+    "",
+    ...Object.keys(input.patterns).map((id) => `- [patterns/${id}.md](./patterns/${id}.md)`),
+    "- [examples/README.md](./examples/README.md): full source of every demo screen (HTML and Next.js)",
+    "",
+    "## Recipes (set up your stack)",
+    "",
+    ...Object.keys(input.recipes).map((id) => `- [recipes/${id}.md](./recipes/${id}.md)`),
+    ...Object.keys(input.drupal7).map((f) => `- [recipes/drupal7/${f}](./recipes/drupal7/${f}): Drupal 7 sample to copy into the theme`),
     "",
     "## Files",
     "",
@@ -303,6 +371,23 @@ function tokensJson(input: AiInput) {
   };
 }
 
+/** Fill {{MAP_TABLE}} / {{MAP_PREFIXES}} in a recipe from migrate-map.json. */
+function withMap(md: string, map: Record<string, unknown>): string {
+  if (!md.includes("{{MAP_TABLE}}")) return md;
+  const entries = map.entries as { from: string; kind: string; source: string; to: string | null; note: string }[];
+  const prefixes = map.prefixes as { from: string; note: string }[];
+  const rows = entries.map((e) => `| \`${e.from}\` | ${e.kind} | ${e.source} | ${e.to ? `\`${e.to}\`` : ""} | ${cell(e.note)} |`);
+  const table = ["| from | kind | source | to | note |", "|---|---|---|---|---|", ...rows].join("\n");
+  return md.replace("{{MAP_TABLE}}", table).replace("{{MAP_PREFIXES}}", prefixes.map((p) => `\`${p.from}*\` → ${p.note}`).join(" "));
+}
+
+/** A pattern file: the template plus links to the demo screens that follow it. */
+function patternMd(id: string, md: string, input: AiInput): string {
+  const pages = input.screens.filter((s) => s.pattern === id).flatMap((s) => s.pages);
+  const links = pages.map((p) => `- ${p.title.en}: [HTML](../examples/html/${p.file}) · [Next.js](../examples/next/${p.id}/page.tsx)`);
+  return [header(input.version), md.trim(), "", "## Example", "", ...(links.length ? links : ["- (No demo screen yet.)"]), ""].join("\n");
+}
+
 /** Build the ai/ file set (path -> content). Deterministic: no timestamps. */
 export function generateAi(input: AiInput): Record<string, string> {
   const llms = llmsTxt(input);
@@ -312,23 +397,35 @@ export function generateAi(input: AiInput): Record<string, string> {
   const comps = Object.fromEntries(
     input.components.map((c) => [`components/${c.name}.md`, componentMd(c, input.examples[c.name] ?? {}, input.version, input.react[c.name])]),
   );
+  const patterns = Object.fromEntries(Object.entries(input.patterns).map(([id, md]) => [`patterns/${id}.md`, patternMd(id, md, input)]));
+  const recipes = Object.fromEntries(Object.entries(input.recipes).map(([id, md]) => [`recipes/${id}.md`, [header(input.version), withMap(md, input.migrateMap).trim(), ""].join("\n")]));
+  const drupal = Object.fromEntries(Object.entries(input.drupal7).map(([f, body]) => [`recipes/drupal7/${f}`, body]));
+  const examples = Object.fromEntries(Object.entries(input.exampleFiles).map(([p, body]) => [`examples/${p}`, body]));
   const tree = [header(input.version), readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "templates", "decision-tree.md"), "utf8").trim(), ""].join("\n");
   return {
     ...comps,
+    ...patterns,
+    ...recipes,
+    ...drupal,
+    ...examples,
+    "recipes/migrate-map.json": JSON.stringify({ $meta: { generated: `tools/ai-gen; do not edit; version ${input.version}; source packages/lint/src/migrate-map.json`, version: input.version }, ...input.migrateMap }, null, 1) + "\n",
+    "examples/README.md": [header(input.version), EXAMPLES_README].join("\n"),
     "components.json": JSON.stringify(componentsJson(input), null, 2) + "\n",
     "decision-tree.md": tree,
     "llms.txt": llms,
     "rules.md": rules,
     "tokens.md": tokens,
     "tokens.json": JSON.stringify(tokensJson(input), null, 2) + "\n",
-    "llms-full.txt": [header(input.version), strip(llms), strip(rules), strip(tokens), strip(tree), ...Object.values(comps).map(strip)].join("\n"),
+    "llms-full.txt": [header(input.version), strip(llms), strip(rules), strip(tokens), strip(tree), ...Object.values(patterns).map(strip), ...Object.values(recipes).map(strip), ...Object.values(comps).map(strip)].join("\n"),
   };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
   const files = generateAi(loadInputs(repo));
-  mkdirSync(join(repo, "ai", "components"), { recursive: true });
-  for (const [name, body] of Object.entries(files)) writeFileSync(join(repo, "ai", name), body);
+  for (const [name, body] of Object.entries(files)) {
+    mkdirSync(dirname(join(repo, "ai", name)), { recursive: true });
+    writeFileSync(join(repo, "ai", name), body);
+  }
   console.log(`ai/: ${Object.keys(files).join(", ")}`);
 }

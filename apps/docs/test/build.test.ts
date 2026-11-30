@@ -25,11 +25,11 @@ function build(base: string, out: string) {
   });
 }
 
-/** Site pages only: the vendored AdTRUE UI dist (adtrue-ui/) and the static demo screens (screens/*.html) are copied as assets. */
+/** Site pages only: the vendored dist (adtrue-ui/), the static demo screens (screens/*.html) and their ai/examples copies are assets. */
 const files = (dir: string, ext: string) =>
   readdirSync(dir, { recursive: true })
     .map(String)
-    .filter((f) => f.endsWith(ext) && !f.startsWith("adtrue-ui/") && !/^screens\/[^/]+\.html$/.test(f))
+    .filter((f) => f.endsWith(ext) && !f.startsWith("adtrue-ui/") && !f.startsWith("examples/") && !/^screens\/[^/]+\.html$/.test(f))
     .map((f) => join(dir, f));
 
 import { components } from "@adtrue/css/registry";

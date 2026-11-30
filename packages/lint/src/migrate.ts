@@ -1,0 +1,179 @@
+import map from "./migrate-map.json";
+import type { Finding } from "./scan";
+
+export interface MigrateEntry {
+  from: string;
+  kind: "class" | "var" | "icon";
+  source: string;
+  to: string | null;
+  note: string;
+}
+interface Prefix {
+  from: string;
+  kind: "class" | "var" | "icon";
+  source: string;
+  note: string;
+}
+
+const entries = map.entries as MigrateEntry[];
+const prefixes = (map.prefixes as Prefix[]).slice().sort((a, b) => b.from.length - a.from.length);
+const exact = new Map<string, MigrateEntry>();
+for (const e of entries) if (!exact.has(`${e.kind}:${e.from}`)) exact.set(`${e.kind}:${e.from}`, e);
+
+/** The map entry for a legacy class / var / icon, falling back to the longest matching prefix rule. */
+export function lookup(kind: MigrateEntry["kind"], name: string): MigrateEntry | undefined {
+  const hit = exact.get(`${kind}:${name}`);
+  if (hit) return hit;
+  const p = prefixes.find((x) => x.kind === kind && name.startsWith(x.from));
+  return p ? { from: name, kind, source: p.source, to: null, note: p.note } : undefined;
+}
+
+/** Font Awesome names are icons; everything else in a class list is a class. */
+const kindOf = (name: string): MigrateEntry["kind"] => (name === "fa" || name.startsWith("fa-") ? "icon" : "class");
+
+/** Start offset of every line, computed once per file. */
+function lineStarts(text: string): number[] {
+  const starts = [0];
+  for (let i = text.indexOf("\n"); i !== -1; i = text.indexOf("\n", i + 1)) starts.push(i + 1);
+  return starts;
+}
+
+/** 1-based line and column of an offset (binary search in the line starts). */
+function position(starts: number[], offset: number) {
+  let lo = 0;
+  let hi = starts.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (starts[mid] <= offset) lo = mid;
+    else hi = mid - 1;
+  }
+  return { line: lo + 1, column: offset - starts[lo] + 1 };
+}
+
+function finding(file: string, starts: number[], offset: number, e: MigrateEntry): Finding {
+  const what = e.kind === "var" ? "CSS variable" : e.kind === "icon" ? "icon class" : "class";
+  const use = e.to ? (e.kind === "icon" ? `Use the at-icon "${e.to}".` : `Use "${e.to}".`) : "";
+  return {
+    file,
+    ...position(starts, offset),
+    ruleId: "AT-MIGRATE-01",
+    level: "error",
+    message: `Legacy ${what} "${e.from}" (${e.source}).`,
+    fix: [use, e.note].filter(Boolean).join(" "),
+  };
+}
+
+/**
+ * Legacy class families whose names are built from a variable (`bg-<?php print $tone; ?>`, `'btn-' . $variant`):
+ * the full name is unknown, the family is enough to know it must go.
+ */
+const FAMILIES: MigrateEntry[] = [
+  { from: "bg-…", kind: "class", source: "bootstrap5", to: null, note: "Background built from a variable: tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge." },
+  { from: "text-…", kind: "class", source: "bootstrap5", to: null, note: "Text utility built from a variable: color and alignment come from the components and tokens; show state with at-status (dot + text)." },
+  { from: "btn-…", kind: "class", source: "bootstrap5", to: null, note: "Button variant built from a variable: use at-btn with at-btn--<variant> (primary, secondary, ghost, danger)." },
+  { from: "badge-…", kind: "class", source: "bootstrap5", to: null, note: "Badge variant built from a variable: use at-badge and its modifier (see ai/components/badge.md)." },
+  { from: "alert-…", kind: "class", source: "bootstrap5", to: null, note: "Alert tone built from a variable: use at-alert with at-alert--<tone> (info, success, warning, danger)." },
+];
+const family = (name: string) => FAMILIES.find((f) => name.startsWith(f.from.slice(0, -1)));
+
+/** Blank out template expressions (PHP, Blade, Go, JSX) so their contents are never read as classes. */
+const blankExpr = (s: string) => s.replace(/<\?(?:php|=)?[\s\S]*?\?>|\{\{[\s\S]*?\}\}|\{[^{}]*\}/g, (m) => " ".repeat(m.length));
+/** Blank out PHP variables interpolated in a string literal ("btn-$type", "{$x}"). */
+const blankVars = (s: string) => s.replace(/\{\$[^}]*\}|\$\w+(?:->\w+|\[[^\]]*\])*/g, (m) => " ".repeat(m.length));
+
+/** How far a bracket or string is followed (keeps a scan of an unbalanced file linear). */
+const SPAN = 10000;
+
+/** Offset of the bracket closing the one at `open` (string literals skipped); the end of the span when unbalanced. */
+function closing(text: string, open: number): number {
+  const end = Math.min(text.length, open + SPAN);
+  let depth = 0;
+  for (let i = open; i < end; i++) {
+    const c = text[i];
+    if (c === "'" || c === '"') {
+      i = stringEnd(text, i);
+      continue;
+    }
+    if (c === "(" || c === "[") depth++;
+    else if (c === ")" || c === "]") {
+      depth--;
+      if (depth === 0) return i;
+    }
+  }
+  return end;
+}
+
+/** Offset of the quote closing the string literal that opens at `open`; the end of the span when unterminated. */
+function stringEnd(text: string, open: number): number {
+  const end = Math.min(text.length, open + SPAN);
+  for (let i = open + 1; i < end; i++) {
+    if (text[i] === "\\") i++;
+    else if (text[i] === text[open]) return i;
+  }
+  return end;
+}
+
+/** String literals ('…' / "…") in a span of code, with their content offsets. */
+function* literals(text: string, from: number, to: number): Generator<{ value: string; offset: number }> {
+  for (const m of text.slice(from, to).matchAll(/(['"])((?:\\.|(?!\1)[^\\])*)\1/g)) yield { value: m[2], offset: from + m.index! + 1 };
+}
+
+/**
+ * Legacy classes, CSS variables and icons in one file (AT-MIGRATE-01): class attributes (also around inline PHP
+ * and escaped inside PHP strings), FAPI `'class' => array(...)` / `['class'][] = '…'` / `['classes_array'][] = '…'`,
+ * jQuery addClass/removeClass/toggleClass/hasClass and classList calls, `var(--adtrue-…)`, selectors in CSS files
+ * and in `<style>` blocks, and legacy families built from a variable (`bg-<?php print $tone; ?>`).
+ */
+export function legacyFindings(file: string, raw: string): Finding[] {
+  const out: Finding[] = [];
+  const seen = new Set<number>();
+  const starts = lineStarts(raw);
+  const text = raw.replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, (m) => " ".repeat(m.length));
+  const report = (name: string, offset: number, kind: MigrateEntry["kind"] = kindOf(name)) => {
+    if (name.startsWith("at-") || seen.has(offset)) return;
+    const e = kind === "class" && name.endsWith("-") ? family(name) : lookup(kind, name);
+    if (!e) return;
+    seen.add(offset);
+    out.push(finding(file, starts, offset, e));
+  };
+  const tokens = (value: string, offset: number) => {
+    for (const m of blankExpr(value).matchAll(/[A-Za-z][\w-]*/g)) report(m[0], offset + m.index!);
+  };
+  const literalTokens = (from: number, to: number) => {
+    for (const s of literals(text, from, to)) tokens(blankVars(s.value), s.offset);
+  };
+  const cssSelectors = (css: string, base: number) => {
+    // selectors: class names outside declaration blocks
+    for (const block of css.matchAll(/([^{}]+)\{[^{}]*\}/g)) {
+      for (const m of block[1].matchAll(/\.([A-Za-z][\w-]*)/g)) report(m[1], base + block.index! + m.index! + 1);
+    }
+  };
+  const isCss = /\.(css|scss)$/i.test(file);
+
+  if (!isCss) {
+    // class="…" / className="…" (values may hold inline PHP), also escaped in PHP strings: class=\"…\"
+    for (const m of text.matchAll(/\bclass(?:Name)?\s*=\s*(\\?["'])((?:(?!\1)[^<]|<\?[\s\S]*?\?>)*)\1/g)) tokens(m[2], m.index! + m[0].length - m[1].length - m[2].length);
+    // FAPI / preprocess: 'class' => array(…) | […] | 'a b', ['class'] = …, ['classes_array'] = array(…)
+    for (const m of text.matchAll(/(?:['"](?:class|classes_array)['"]\s*=>|\[\s*['"](?:class|classes_array)['"]\s*\]\s*=(?![=>]))\s*(array\s*\(|\[|['"])/g)) {
+      const open = m.index! + m[0].length - 1;
+      literalTokens(open, Math.min((m[1] === "'" || m[1] === '"' ? stringEnd(text, open) : closing(text, open)) + 1, text.length));
+    }
+    // FAPI / preprocess: $el['#attributes']['class'][] = 'a'; $variables['classes_array'][] = 'a';
+    for (const m of text.matchAll(/\[\s*['"](?:class|classes_array)['"]\s*\]\s*\[\s*\]\s*=\s*/g)) {
+      const at = m.index! + m[0].length;
+      const lit = /^(['"])((?:\\.|(?!\1)[^\\])*)\1/.exec(text.slice(at, at + 500));
+      if (lit) tokens(blankVars(lit[2]), at + 1);
+    }
+    // jQuery: .addClass('a b') / .removeClass / .toggleClass / .hasClass; DOM: classList.add('a', 'b') / remove / toggle / contains / replace
+    for (const m of text.matchAll(/\.(?:(?:add|remove|toggle|has)Class|classList\s*\.\s*(?:add|remove|toggle|contains|replace))\s*\(/g)) {
+      const open = m.index! + m[0].length - 1;
+      literalTokens(open, closing(text, open) + 1);
+    }
+    // <style> blocks in templates
+    for (const m of text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)) cssSelectors(m[1], m.index! + m[0].indexOf(">") + 1);
+  } else {
+    cssSelectors(text, 0);
+  }
+  for (const m of text.matchAll(/var\(\s*(--[A-Za-z][\w-]*)/g)) report(m[1], m.index! + m[0].indexOf(m[1]), "var");
+  return out.sort((a, b) => a.line - b.line || a.column - b.column);
+}

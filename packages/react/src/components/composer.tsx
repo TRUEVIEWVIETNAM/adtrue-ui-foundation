@@ -20,13 +20,18 @@ export interface ComposerProps extends Omit<FormHTMLAttributes<HTMLFormElement>,
   hint?: ReactNode;
   /** The assistant is answering: Send becomes Stop and Enter does not send. */
   running?: boolean;
-  /** Trimmed text; the box is cleared after it fires. */
+  /**
+   * Trimmed text; the box is cleared after it fires. Without it the form posts natively
+   * (`method`/`action`) and keeps the text.
+   */
   onSubmit?: (value: string) => void;
   onStop?: () => void;
   /** "/" command menu. */
   commands?: ComposerCommand[];
   /** AttachmentList shown above the textarea. */
   attachments?: ReactNode;
+  /** Opens your file picker; the attach button is rendered only when given. */
+  onAttach?: () => void;
   attachLabel?: string;
   sendLabel?: ReactNode;
   stopLabel?: ReactNode;
@@ -45,6 +50,7 @@ export function Composer({
   onStop,
   commands = [],
   attachments,
+  onAttach,
   attachLabel = "Đính kèm file",
   sendLabel = "Gửi",
   stopLabel = "Dừng",
@@ -62,9 +68,11 @@ export function Composer({
       {attachments}
       <textarea className="at-composer__input" id={id} name={name} rows={1} placeholder={placeholder} aria-describedby={`${id}-h`} defaultValue={defaultValue} {...textareaProps} />
       <div className="at-composer__bar">
-        <button className="at-icon-btn at-composer__attach" type="button" aria-label={attachLabel}>
-          <Icon name="attach_file" size={20} />
-        </button>
+        {onAttach && (
+          <button className="at-icon-btn at-composer__attach" type="button" aria-label={attachLabel} onClick={onAttach}>
+            <Icon name="attach_file" size={20} />
+          </button>
+        )}
         <p className="at-composer__hint" id={`${id}-h`}>{hint}</p>
         <button className="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit">
           <Icon name="send" size={16} />

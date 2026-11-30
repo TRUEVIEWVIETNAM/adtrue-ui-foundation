@@ -1,0 +1,2043 @@
+{
+ "$meta": {
+  "generated": "tools/ai-gen; do not edit; version 0.1.0; source packages/lint/src/migrate-map.json",
+  "version": "0.1.0"
+ },
+ "version": 1,
+ "entries": [
+  {
+   "from": "btn",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-btn",
+   "note": "Every button: at-btn plus one variant."
+  },
+  {
+   "from": "btn-primary",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-btn at-btn--primary",
+   "note": "One primary per view."
+  },
+  {
+   "from": "btn-danger",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-btn at-btn--danger",
+   "note": "Destructive actions only; confirm first."
+  },
+  {
+   "from": "btn-secondary",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-btn at-btn--secondary",
+   "note": ""
+  },
+  {
+   "from": "btn-sm",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-btn--sm",
+   "note": ""
+  },
+  {
+   "from": "btn-link",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-btn at-btn--ghost",
+   "note": "A low-emphasis action; a real link stays a plain <a>."
+  },
+  {
+   "from": "btn-icon",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-icon-btn",
+   "note": "Icon-only buttons need aria-label."
+  },
+  {
+   "from": "btn-group",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-btn-group",
+   "note": ""
+  },
+  {
+   "from": "card",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-card",
+   "note": ""
+  },
+  {
+   "from": "card-body",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-card__body",
+   "note": ""
+  },
+  {
+   "from": "card-header",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-card__header",
+   "note": ""
+  },
+  {
+   "from": "card-title",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-card__title",
+   "note": ""
+  },
+  {
+   "from": "card-footer",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-card__footer",
+   "note": ""
+  },
+  {
+   "from": "card-sm",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-card",
+   "note": "Cards have one size; padding comes from the component."
+  },
+  {
+   "from": "box",
+   "kind": "class",
+   "source": "adminlte",
+   "to": "at-card",
+   "note": ""
+  },
+  {
+   "from": "box-body",
+   "kind": "class",
+   "source": "adminlte",
+   "to": "at-card__body",
+   "note": ""
+  },
+  {
+   "from": "box-primary",
+   "kind": "class",
+   "source": "adminlte",
+   "to": null,
+   "note": "Colored box borders are not allowed (no filled colors); use a plain at-card."
+  },
+  {
+   "from": "box-success",
+   "kind": "class",
+   "source": "adminlte",
+   "to": null,
+   "note": "Colored box borders are not allowed (no filled colors); use a plain at-card."
+  },
+  {
+   "from": "box-profile",
+   "kind": "class",
+   "source": "adminlte",
+   "to": null,
+   "note": "Colored box borders are not allowed (no filled colors); use a plain at-card."
+  },
+  {
+   "from": "row-cards",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "table",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-table",
+   "note": "Every <td> needs data-label (rows stack into cards on phones)."
+  },
+  {
+   "from": "table-responsive",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-table-wrap",
+   "note": "The wrapper; add data-at-table for sort, selection and column toggles."
+  },
+  {
+   "from": "table-vcenter",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "at-table cells are vertically centred already; remove it."
+  },
+  {
+   "from": "form-control",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-input",
+   "note": "For <textarea> use at-textarea instead."
+  },
+  {
+   "from": "form-select",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-select__control",
+   "note": "Wrap the <select> in <div class=\"at-select\">."
+  },
+  {
+   "from": "form-label",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-field__label",
+   "note": "Inside an at-field, with for= pointing at the control."
+  },
+  {
+   "from": "form-group",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-field",
+   "note": ""
+  },
+  {
+   "from": "form-check",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-checkbox",
+   "note": "Markup: label.at-checkbox > input.at-checkbox__input + span.at-checkbox__box + span.at-checkbox__label."
+  },
+  {
+   "from": "form-check-input",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-checkbox__input",
+   "note": ""
+  },
+  {
+   "from": "form-check-label",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-checkbox__label",
+   "note": ""
+  },
+  {
+   "from": "form-switch",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-switch",
+   "note": "Use input role=\"switch\" inside label.at-switch."
+  },
+  {
+   "from": "form-hint",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-field__hint",
+   "note": "Link it with aria-describedby."
+  },
+  {
+   "from": "form-custom-input",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Theme-specific input wrapper: use at-input (or at-input__wrap with prefix/suffix)."
+  },
+  {
+   "from": "form-item",
+   "kind": "class",
+   "source": "drupal7",
+   "to": "at-field",
+   "note": "Comes from Drupal FAPI: switch the form on in template.php (see recipes/migrate-from-tabler-bootstrap.md) instead of editing markup."
+  },
+  {
+   "from": "form-text",
+   "kind": "class",
+   "source": "drupal7",
+   "to": "at-input",
+   "note": "Drupal textfield class (FAPI)."
+  },
+  {
+   "from": "form-textarea",
+   "kind": "class",
+   "source": "drupal7",
+   "to": "at-textarea",
+   "note": "Drupal textarea class (FAPI)."
+  },
+  {
+   "from": "form-select",
+   "kind": "class",
+   "source": "drupal7",
+   "to": "at-select__control",
+   "note": "Drupal select class (FAPI); wrap in at-select."
+  },
+  {
+   "from": "form-checkbox",
+   "kind": "class",
+   "source": "drupal7",
+   "to": "at-checkbox__input",
+   "note": "Drupal checkbox class (FAPI)."
+  },
+  {
+   "from": "form-radio",
+   "kind": "class",
+   "source": "drupal7",
+   "to": "at-radio__input",
+   "note": "Drupal radio class (FAPI)."
+  },
+  {
+   "from": "form-file",
+   "kind": "class",
+   "source": "drupal7",
+   "to": "at-upload__input",
+   "note": "Use the file-upload component around it."
+  },
+  {
+   "from": "form-autocomplete",
+   "kind": "class",
+   "source": "drupal7",
+   "to": "at-combobox__input",
+   "note": "Drupal autocomplete: use the combobox component."
+  },
+  {
+   "from": "form-required",
+   "kind": "class",
+   "source": "drupal7",
+   "to": "at-field--required",
+   "note": "On the field wrapper, not on the label text."
+  },
+  {
+   "from": "description",
+   "kind": "class",
+   "source": "drupal7",
+   "to": "at-field__hint",
+   "note": "Drupal field description; link with aria-describedby."
+  },
+  {
+   "from": "field-prefix",
+   "kind": "class",
+   "source": "drupal7",
+   "to": "at-input__prefix",
+   "note": "Inside at-input__wrap."
+  },
+  {
+   "from": "field-suffix",
+   "kind": "class",
+   "source": "drupal7",
+   "to": "at-input__suffix",
+   "note": "Inside at-input__wrap."
+  },
+  {
+   "from": "form-wrapper",
+   "kind": "class",
+   "source": "drupal7",
+   "to": null,
+   "note": "Drupal wrapper: the FAPI theme functions in the migration recipe drop it."
+  },
+  {
+   "from": "form-textarea-wrapper",
+   "kind": "class",
+   "source": "drupal7",
+   "to": null,
+   "note": "Drupal wrapper: the FAPI theme functions in the migration recipe drop it."
+  },
+  {
+   "from": "form-disabled",
+   "kind": "class",
+   "source": "drupal7",
+   "to": null,
+   "note": "Use the disabled attribute; the components style :disabled."
+  },
+  {
+   "from": "form-button-disabled",
+   "kind": "class",
+   "source": "drupal7",
+   "to": null,
+   "note": "Use the disabled attribute; the components style :disabled."
+  },
+  {
+   "from": "action-links",
+   "kind": "class",
+   "source": "drupal7",
+   "to": null,
+   "note": "Drupal action links: render them as buttons in at-page-header__actions."
+  },
+  {
+   "from": "alert",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-alert",
+   "note": "Add one status modifier (at-alert--info / --success / --warning / --danger)."
+  },
+  {
+   "from": "badge",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-badge",
+   "note": ""
+  },
+  {
+   "from": "avatar",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-avatar",
+   "note": ""
+  },
+  {
+   "from": "avatar-sm",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-avatar at-avatar--sm",
+   "note": ""
+  },
+  {
+   "from": "bg-blue-lt",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge."
+  },
+  {
+   "from": "bg-purple-lt",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge."
+  },
+  {
+   "from": "bg-red-lt",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge."
+  },
+  {
+   "from": "spinner-border",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-spinner",
+   "note": ""
+  },
+  {
+   "from": "spinner-border-sm",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-spinner at-spinner--sm",
+   "note": ""
+  },
+  {
+   "from": "list-group",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-list",
+   "note": ""
+  },
+  {
+   "from": "list-group-item",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-list__item",
+   "note": ""
+  },
+  {
+   "from": "list-group-unbordered",
+   "kind": "class",
+   "source": "adminlte",
+   "to": null,
+   "note": "at-list has one look; remove it."
+  },
+  {
+   "from": "list-inline",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-stack at-stack--row",
+   "note": "Horizontal list of items."
+  },
+  {
+   "from": "breadcrumb",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-breadcrumb",
+   "note": ""
+  },
+  {
+   "from": "breadcrumb-item",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-breadcrumb__item",
+   "note": ""
+  },
+  {
+   "from": "pagination",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-pagination",
+   "note": ""
+  },
+  {
+   "from": "page-item",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Use <li> inside at-pagination__list (no class)."
+  },
+  {
+   "from": "page-link",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-pagination__page",
+   "note": "Prev/next use at-pagination__prev / __next."
+  },
+  {
+   "from": "dropdown",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-menu",
+   "note": "<details class=\"at-menu\" data-at-menu> works without JavaScript."
+  },
+  {
+   "from": "dropdown-menu",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-menu__content",
+   "note": ""
+  },
+  {
+   "from": "dropdown-item",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-menu__item",
+   "note": ""
+  },
+  {
+   "from": "dropdown-divider",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-menu__separator",
+   "note": ""
+  },
+  {
+   "from": "dropdown-header",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-menu__label",
+   "note": ""
+  },
+  {
+   "from": "dropdown-toggle",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-menu__trigger",
+   "note": "A <summary> inside the at-menu <details>."
+  },
+  {
+   "from": "dropdown-menu-end",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-menu--end",
+   "note": "On the at-menu root."
+  },
+  {
+   "from": "dropdown-toggle-split",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Split buttons are not part of AdTRUE UI; use a button plus an at-menu."
+  },
+  {
+   "from": "page",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-shell",
+   "note": "The page frame; add data-at-shell."
+  },
+  {
+   "from": "page-wrapper",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-shell__main",
+   "note": "Make it the page's <main>."
+  },
+  {
+   "from": "page-body",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "Content goes straight into at-shell__main."
+  },
+  {
+   "from": "page-header",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-page-header",
+   "note": ""
+  },
+  {
+   "from": "page-title",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-page-header__title",
+   "note": "The page's h1."
+  },
+  {
+   "from": "navbar-vertical",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-sidebar",
+   "note": "Navy sidebar inside at-shell__sidebar."
+  },
+  {
+   "from": "navbar-brand",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-sidebar__brand",
+   "note": ""
+  },
+  {
+   "from": "navbar-brand-image",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-sidebar__logo",
+   "note": ""
+  },
+  {
+   "from": "navbar-nav",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-sidebar__nav",
+   "note": ""
+  },
+  {
+   "from": "nav-link",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-sidebar__item",
+   "note": "aria-current=\"page\" on the current item."
+  },
+  {
+   "from": "nav-link-title",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-sidebar__label",
+   "note": ""
+  },
+  {
+   "from": "nav-link-icon",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "The icon is an <svg class=\"at-icon\"> directly inside at-sidebar__item."
+  },
+  {
+   "from": "nav-section-title",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-sidebar__section",
+   "note": ""
+  },
+  {
+   "from": "navbar-toggler",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-topbar__menu",
+   "note": "Link it to the sidebar id (href=\"#at-nav\")."
+  },
+  {
+   "from": "navbar",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "Not needed: at-shell, at-sidebar and at-topbar handle layout and collapsing."
+  },
+  {
+   "from": "navbar-collapse",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "Not needed: at-shell, at-sidebar and at-topbar handle layout and collapsing."
+  },
+  {
+   "from": "navbar-expand-lg",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "Not needed: at-shell, at-sidebar and at-topbar handle layout and collapsing."
+  },
+  {
+   "from": "navbar-toggler-icon",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "Not needed: at-shell, at-sidebar and at-topbar handle layout and collapsing."
+  },
+  {
+   "from": "nav-item",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "Not needed: at-shell, at-sidebar and at-topbar handle layout and collapsing."
+  },
+  {
+   "from": "tabler-sidebar",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "Not needed: at-shell, at-sidebar and at-topbar handle layout and collapsing."
+  },
+  {
+   "from": "nav-tabs-custom",
+   "kind": "class",
+   "source": "adminlte",
+   "to": "at-tabs",
+   "note": "Tabs are links (href=\"?tab=…\") with data-at-tab."
+  },
+  {
+   "from": "tab-content",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Panels are at-tabs__panel inside at-tabs."
+  },
+  {
+   "from": "container-xl",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-container",
+   "note": ""
+  },
+  {
+   "from": "container-fluid",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-container",
+   "note": "at-container is the only page width."
+  },
+  {
+   "from": "visually-hidden",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": "at-sr-only",
+   "note": ""
+  },
+  {
+   "from": "collapse",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Use <details> or the component's own open state."
+  },
+  {
+   "from": "active",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "State is an attribute: aria-current=\"page\" (navigation) or aria-selected=\"true\" (lists, tabs)."
+  },
+  {
+   "from": "disabled",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Use the disabled attribute (or aria-disabled=\"true\" on links)."
+  },
+  {
+   "from": "footer",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "The app shell has no footer; put legal text in the sign-in page foot (at-auth__foot)."
+  },
+  {
+   "from": "footer-transparent",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "The app shell has no footer; put legal text in the sign-in page foot (at-auth__foot)."
+  },
+  {
+   "from": "is-dark",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "Dark mode follows prefers-color-scheme or data-theme on <html>; never per element."
+  },
+  {
+   "from": "row",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col-6",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col-auto",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col-lg-3",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col-lg-4",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col-lg-5",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col-lg-7",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col-lg-8",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col-md-2",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col-md-3",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col-md-5",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col-md-8",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col-md-9",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col-md-10",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col-md-12",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col-md-offset-2",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "col-sm-6",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "g-2",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "flex-row",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "align-items-center",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "d-none",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "d-lg-flex",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "d-lg-inline-block",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "d-lg-none",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "d-md-none",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "d-print-none",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "mb-0",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "mb-3",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "me-1",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "ms-auto",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "mt-1",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "pt-lg-3",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "pull-right",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "stretched-link",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "text-secondary",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted)."
+  },
+  {
+   "from": "text-white",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted)."
+  },
+  {
+   "from": "text-reset",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted)."
+  },
+  {
+   "from": "text-body",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted)."
+  },
+  {
+   "from": "text-nowrap",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted)."
+  },
+  {
+   "from": "text-wrap",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted)."
+  },
+  {
+   "from": "small",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted)."
+  },
+  {
+   "from": "rounded",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted)."
+  },
+  {
+   "from": "border",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted)."
+  },
+  {
+   "from": "h2",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted)."
+  },
+  {
+   "from": "fw-medium",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Typography and borders come from the components and tokens; remove it (muted text: the component's muted element or --at-color-text-muted)."
+  },
+  {
+   "from": "adtrue-stats",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-stats",
+   "note": ""
+  },
+  {
+   "from": "adtrue-stat",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-stats__item",
+   "note": ""
+  },
+  {
+   "from": "adtrue-stat-label",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-stats__label",
+   "note": ""
+  },
+  {
+   "from": "adtrue-stat-value",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-stats__value",
+   "note": ""
+  },
+  {
+   "from": "adtrue-stat-foot",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-stats__delta",
+   "note": ""
+  },
+  {
+   "from": "adtrue-stat-note",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-stats__delta",
+   "note": ""
+  },
+  {
+   "from": "adtrue-page-head",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-page-header",
+   "note": ""
+  },
+  {
+   "from": "adtrue-page-head-main",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-page-header__main",
+   "note": ""
+  },
+  {
+   "from": "adtrue-page-head-tools",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-page-header__actions",
+   "note": ""
+  },
+  {
+   "from": "adtrue-breadcrumb",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-breadcrumb",
+   "note": ""
+  },
+  {
+   "from": "adtrue-pager",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-pagination",
+   "note": ""
+  },
+  {
+   "from": "adtrue-pager-num",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-pagination__page",
+   "note": ""
+  },
+  {
+   "from": "adtrue-pager-prev",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-pagination__prev",
+   "note": ""
+  },
+  {
+   "from": "adtrue-pager-next",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-pagination__next",
+   "note": ""
+  },
+  {
+   "from": "adtrue-pager-summary",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-pagination__summary",
+   "note": ""
+  },
+  {
+   "from": "adtrue-timeline",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-timeline",
+   "note": ""
+  },
+  {
+   "from": "adtrue-timeline-title",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-timeline__title",
+   "note": ""
+  },
+  {
+   "from": "adtrue-dot",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-status__dot",
+   "note": ""
+  },
+  {
+   "from": "adtrue-empty",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-empty",
+   "note": ""
+  },
+  {
+   "from": "adtrue-toast",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-toast",
+   "note": ""
+  },
+  {
+   "from": "adtrue-tabs",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-tabs",
+   "note": ""
+  },
+  {
+   "from": "adtrue-tip",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-tooltip",
+   "note": ""
+  },
+  {
+   "from": "adtrue-tip-body",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-tooltip__content",
+   "note": ""
+  },
+  {
+   "from": "adtrue-chart",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-chart",
+   "note": ""
+  },
+  {
+   "from": "adtrue-legend",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-chart__legend",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ms",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-multiselect",
+   "note": ""
+  },
+  {
+   "from": "adtrue-btn-danger",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-btn at-btn--danger",
+   "note": ""
+  },
+  {
+   "from": "adtrue-filter-pop",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-popover",
+   "note": ""
+  },
+  {
+   "from": "adtrue-form-dialog",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-dialog",
+   "note": ""
+  },
+  {
+   "from": "adtrue-action-dialog",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-dialog",
+   "note": ""
+  },
+  {
+   "from": "adtrue-confirm-form",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-confirm",
+   "note": ""
+  },
+  {
+   "from": "adtrue-drawer-head",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-drawer__header",
+   "note": ""
+  },
+  {
+   "from": "adtrue-sidebar-toggle",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-topbar__menu",
+   "note": ""
+  },
+  {
+   "from": "adtrue-logo",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-sidebar__logo",
+   "note": ""
+  },
+  {
+   "from": "adtrue-brand",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-sidebar__brand",
+   "note": ""
+  },
+  {
+   "from": "adtrue-auth",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-auth",
+   "note": ""
+  },
+  {
+   "from": "adtrue-auth-shell",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-auth",
+   "note": ""
+  },
+  {
+   "from": "adtrue-auth-brand",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-auth__brand",
+   "note": ""
+  },
+  {
+   "from": "adtrue-auth-main",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-auth__main",
+   "note": ""
+  },
+  {
+   "from": "adtrue-auth-card",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-auth__card",
+   "note": ""
+  },
+  {
+   "from": "adtrue-auth-title",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-auth__title",
+   "note": ""
+  },
+  {
+   "from": "adtrue-auth-form",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-auth__form",
+   "note": ""
+  },
+  {
+   "from": "adtrue-auth-foot",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-auth__foot",
+   "note": ""
+  },
+  {
+   "from": "adtrue-auth-logo",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-auth__brand-logo",
+   "note": ""
+  },
+  {
+   "from": "adtrue-auth-pitch",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": "at-auth__pitch",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-chat",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-chat",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-panel",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-chat at-chat--panel",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-head",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-chat__head",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-head-tools",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-chat__tools",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-log",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-chat__log",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-msg",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-message",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-bubble",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-message__body",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-foot",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-chat__foot",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-fab",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-chat__launcher",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-form",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-composer",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-sugg",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-suggestions__item",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-suggs",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-suggestions",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-trace",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-tool-call__group",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-tr",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-tool-call",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-act",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-proposal",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-act-h",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-proposal__title",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-act-why",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-proposal__reason",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-act-btns",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-proposal__actions",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-act-note",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-proposal__result",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-export",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-file-card",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-rate",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-feedback",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-hist",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-conversations",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-hist-list",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-conversations__list",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-text",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": "at-prose",
+   "note": ""
+  },
+  {
+   "from": "adtrue-ai-wait",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": null,
+   "note": "Waiting/streaming is a state: data-state=\"streaming\" on the at-message."
+  },
+  {
+   "from": "adtrue-ai-error",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "to": null,
+   "note": "An error is a state: data-state=\"error\" on the at-message, with the reason in text."
+  },
+  {
+   "from": "--adtrue-c-online",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-success",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-c-offline",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-danger",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-c-warn",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-warning",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-c-idle",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-text-muted",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-c-muted",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-text-muted",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-c-text",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-text",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-c-navy",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-sidebar-bg",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-sidebar",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-sidebar-bg",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-primary",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-primary",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-primary-hover",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-primary-hover",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-c-online-soft",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-success-subtle",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-c-offline-soft",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-danger-subtle",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-c-warn-soft",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-warning-subtle",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-c-soft",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-surface-subtle",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-c-track",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-border",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-c-play",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-primary",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-flat-line",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-border",
+   "note": ""
+  },
+  {
+   "from": "--adtrue-cat-1",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-chart-1",
+   "note": "Or the at-chart-series-N classes."
+  },
+  {
+   "from": "--adtrue-cat-2",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-chart-2",
+   "note": "Or the at-chart-series-N classes."
+  },
+  {
+   "from": "--adtrue-cat-3",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-chart-3",
+   "note": "Or the at-chart-series-N classes."
+  },
+  {
+   "from": "--adtrue-cat-4",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-chart-4",
+   "note": "Or the at-chart-series-N classes."
+  },
+  {
+   "from": "--adtrue-cat-5",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-chart-5",
+   "note": "Or the at-chart-series-N classes."
+  },
+  {
+   "from": "--adtrue-cat-6",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-chart-6",
+   "note": "Or the at-chart-series-N classes."
+  },
+  {
+   "from": "--adtrue-cat-7",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-chart-7",
+   "note": "Or the at-chart-series-N classes."
+  },
+  {
+   "from": "--adtrue-cat-8",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": "--at-color-chart-8",
+   "note": "Or the at-chart-series-N classes."
+  },
+  {
+   "from": "--adtrue-gradient",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Gradients are only allowed inside the logo image; remove it."
+  },
+  {
+   "from": "--adtrue-cyan",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N."
+  },
+  {
+   "from": "--adtrue-orange",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N."
+  },
+  {
+   "from": "--adtrue-pink",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N."
+  },
+  {
+   "from": "--adtrue-flat-fill",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; static elements have no shadow."
+  },
+  {
+   "from": "--adtrue-flat-fill-hover",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; static elements have no shadow."
+  },
+  {
+   "from": "--adtrue-flat-shadow",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; static elements have no shadow."
+  },
+  {
+   "from": "fa",
+   "kind": "icon",
+   "source": "fa4",
+   "to": null,
+   "note": "Font Awesome is replaced by the Material Symbols sprite: <svg class=\"at-icon\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\"><use href=\".../sprite.svg#at-icon-NAME\"/></svg>."
+  },
+  {
+   "from": "fa-chevron-left",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "chevron_left",
+   "note": ""
+  },
+  {
+   "from": "fa-chevron-right",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "chevron_right",
+   "note": ""
+  },
+  {
+   "from": "fa-close",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "close",
+   "note": ""
+  },
+  {
+   "from": "fa-times",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "close",
+   "note": ""
+  },
+  {
+   "from": "fa-globe",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "language",
+   "note": ""
+  },
+  {
+   "from": "fa-wrench",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "build",
+   "note": ""
+  },
+  {
+   "from": "fa-search",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "search",
+   "note": ""
+  },
+  {
+   "from": "fa-plus",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "add",
+   "note": ""
+  },
+  {
+   "from": "fa-pencil",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "edit",
+   "note": ""
+  },
+  {
+   "from": "fa-trash",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "delete",
+   "note": ""
+  },
+  {
+   "from": "fa-download",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "download",
+   "note": ""
+  },
+  {
+   "from": "fa-upload",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "upload",
+   "note": ""
+  },
+  {
+   "from": "fa-cog",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "settings",
+   "note": ""
+  },
+  {
+   "from": "fa-user",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "person",
+   "note": ""
+  },
+  {
+   "from": "fa-check",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "check",
+   "note": ""
+  },
+  {
+   "from": "fa-warning",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "warning",
+   "note": ""
+  },
+  {
+   "from": "fa-info-circle",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "info",
+   "note": ""
+  },
+  {
+   "from": "fa-bars",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "menu",
+   "note": ""
+  },
+  {
+   "from": "fa-calendar",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "calendar_month",
+   "note": ""
+  },
+  {
+   "from": "fa-filter",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "filter_list",
+   "note": ""
+  },
+  {
+   "from": "fa-tags",
+   "kind": "icon",
+   "source": "fa4",
+   "to": null,
+   "note": "No tag icon in the sprite: use the closest icon from ai/tokens.md (Icons), or ask the AdTRUE UI maintainers to add the Material Symbol \"sell\"."
+  },
+  {
+   "from": "bg-green-lt",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge."
+  },
+  {
+   "from": "bg-yellow-lt",
+   "kind": "class",
+   "source": "tabler",
+   "to": null,
+   "note": "Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge."
+  },
+  {
+   "from": "card-table",
+   "kind": "class",
+   "source": "tabler",
+   "to": "at-card--flush",
+   "note": "On the at-card that holds the table; put the at-table-wrap directly inside (no at-card__body)."
+  },
+  {
+   "from": "text-end",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Numbers align right with at-table__num on the cell; elsewhere let the layout component align."
+  },
+  {
+   "from": "m-0",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "d-flex",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "justify-content-between",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens)."
+  },
+  {
+   "from": "text-muted",
+   "kind": "class",
+   "source": "bootstrap5",
+   "to": null,
+   "note": "Use the component's muted element or --at-color-text-muted."
+  }
+ ],
+ "prefixes": [
+  {
+   "from": "fa-",
+   "kind": "icon",
+   "source": "fa4",
+   "note": "Replace with an at-icon from the Material Symbols sprite (ai/tokens.md, Icons); if none fits, ask the AdTRUE UI maintainers to add one."
+  },
+  {
+   "from": "adtrue-ai-",
+   "kind": "class",
+   "source": "adtrue_ai",
+   "note": "AI assistant UI: rebuild with the Agent kit (chat, message, prose, tool-call, file-card, proposal, composer…); see patterns/assistant.md."
+  },
+  {
+   "from": "adtrue-auth-",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "note": "Sign-in page: rebuild with auth-layout; see patterns/auth.md."
+  },
+  {
+   "from": "adtrue-",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "--adtrue-",
+   "kind": "var",
+   "source": "adtrue_tabler",
+   "note": "Theme variable: use the matching semantic --at-* token (ai/tokens.md)."
+  }
+ ]
+}

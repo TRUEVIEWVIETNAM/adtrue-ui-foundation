@@ -1,0 +1,43 @@
+# Recipe: static HTML
+
+## Install
+
+Copy the dist folder next to your pages as `adtrue-ui/`.
+
+## Load
+
+```html
+<link rel="stylesheet" href="adtrue-ui/adtrue-reset.css">
+<link rel="stylesheet" href="adtrue-ui/adtrue.css">
+<script src="adtrue-ui/adtrue.js" defer></script>
+```
+
+## Page shell
+
+Start from a screen in `examples/html/` (they load `../adtrue-ui/`; adjust the prefix to where the dist is).
+
+```html
+<main class="at-container">
+  <div class="at-page-header">
+    <div class="at-page-header__main"><h1 class="at-page-header__title">Màn hình</h1></div>
+  </div>
+</main>
+```
+
+## Forms
+
+Markup from `components/form-field.md`; one `at-field` per control, label `for` the control id.
+
+## Behaviors / JavaScript
+
+`adtrue.js` initialises on DOMContentLoaded. Put `data-at-manual` on `<html>` to call `AdtrueUI.init()` yourself.
+
+## Check
+
+```bash
+npx --no-install adtrue-ui check . --format json
+```
+
+## Pitfalls
+
+- MUST NOT load fonts, icons or CSS from a CDN; everything comes from the dist folder.

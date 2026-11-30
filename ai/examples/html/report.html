@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo lượt phát · AdTRUE</title>
+<link rel="stylesheet" href="../adtrue-ui/adtrue-reset.css">
+<link rel="stylesheet" href="../adtrue-ui/adtrue.css">
+<script src="../adtrue-ui/adtrue.js" defer></script>
+</head>
+<body class="at-root">
+<div class="at-shell" data-at-shell>
+  <div class="at-shell__sidebar">
+    <aside class="at-sidebar" id="at-nav" aria-label="Điều hướng chính">
+      <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="../adtrue-ui/brand/logo.png" alt="AdTRUE"></div>
+      <nav class="at-sidebar__nav" aria-label="Menu">
+      <a class="at-sidebar__item" href="dashboard.html"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-dashboard"/></svg><span class="at-sidebar__label">Tổng quan</span></a>
+      <p class="at-sidebar__section">Thiết bị</p>
+      <a class="at-sidebar__item" href="list.html"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-monitor"/></svg><span class="at-sidebar__label">Màn hình</span></a>
+      <a class="at-sidebar__item" href="detail.html"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-devices"/></svg><span class="at-sidebar__label">Nhóm màn hình</span></a>
+      <p class="at-sidebar__section">Nội dung</p>
+      <a class="at-sidebar__item" href="media.html"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-perm_media"/></svg><span class="at-sidebar__label">Thư viện media</span></a>
+      <a class="at-sidebar__item" href="form.html"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-queue_music"/></svg><span class="at-sidebar__label">Playlists</span><span class="at-sidebar__count">12</span></a>
+      <p class="at-sidebar__section">Phân tích</p>
+      <a class="at-sidebar__item" href="report.html" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-bar_chart"/></svg><span class="at-sidebar__label">Báo cáo</span></a>
+      <a class="at-sidebar__item" href="assistant.html"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg><span class="at-sidebar__label">Trợ lý AI</span></a>
+      </nav>
+      <div class="at-sidebar__footer">
+        <a class="at-sidebar__item" href="settings.html"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-settings"/></svg><span class="at-sidebar__label">Cài đặt</span></a>
+      </div>
+      <a class="at-sidebar__close" href="#">Đóng menu</a>
+    </aside>
+  </div>
+  <div class="at-shell__topbar">
+    <header class="at-topbar">
+      <a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-menu"/></svg></a>
+      <span class="at-topbar__title">Công ty ATT Việt Nam</span>
+      <span class="at-topbar__spacer"></span>
+      <a class="at-topbar__action" href="assistant.html" aria-label="Trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-smart_toy"/></svg></a>
+      <a class="at-topbar__action" href="login.html" aria-label="Tài khoản"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-person"/></svg></a>
+    </header>
+  </div>
+  <main class="at-shell__main" id="content">
+    <div class="at-page-header">
+      <div class="at-page-header__main">
+        <h1 class="at-page-header__title">Báo cáo lượt phát</h1>
+        <p class="at-page-header__description">Theo khoảng ngày và khu vực.</p>
+      </div>
+      <div class="at-page-header__actions"><details class="at-menu at-menu--end" data-at-menu>
+          <summary class="at-menu__trigger at-btn at-btn--secondary" aria-haspopup="menu">Xuất file<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-keyboard_arrow_down"/></svg></summary>
+          <div class="at-menu__content" role="menu" aria-label="Xuất file">
+            <a class="at-menu__item" role="menuitem" href="#" download><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-description"/></svg>CSV</a>
+            <a class="at-menu__item" role="menuitem" href="#" download><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-table_chart"/></svg>Excel</a>
+          </div>
+        </details></div>
+    </div>
+    <div class="at-stack at-stack--gap-6">
+      <fieldset class="at-daterange" data-at-daterange>
+        <legend class="at-daterange__legend">Khoảng ngày</legend>
+        <label class="at-daterange__label" for="rp-from">Từ</label>
+        <input class="at-input at-daterange__from" id="rp-from" type="date" name="from" value="2026-11-24">
+        <label class="at-daterange__label" for="rp-to">Đến</label>
+        <input class="at-input at-daterange__to" id="rp-to" type="date" name="to" value="2026-11-30">
+      </fieldset>
+      <dl class="at-stats">
+        <div class="at-stats__item"><dt class="at-stats__label">Tổng lượt phát</dt><dd class="at-stats__value">8.420</dd><dd class="at-stats__delta at-stats__delta--up">+12% so với kỳ trước</dd></div>
+        <div class="at-stats__item"><dt class="at-stats__label">Thời lượng phát</dt><dd class="at-stats__value">702 giờ</dd><dd class="at-stats__delta">Trung bình 100 giờ/ngày</dd></div>
+        <div class="at-stats__item"><dt class="at-stats__label">Màn hình có phát</dt><dd class="at-stats__value">41 <span class="at-stats__total">/ 43</span></dd><dd class="at-stats__delta">2 màn hình không phát</dd></div>
+      </dl>
+      <section class="at-chart at-card" aria-labelledby="rp-chart">
+        <header class="at-chart__header"><h2 class="at-chart__title" id="rp-chart">Lượt phát theo ngày</h2><span class="at-chart__meta">24/11 – 30/11/2026</span></header>
+        <div class="at-chart__canvas" style="--at-chart-ratio: 3 / 1" role="img" aria-label="Biểu đồ cột lượt phát từ 24/11 đến 30/11/2026, cao nhất thứ Năm 1.540 lượt"><svg width="100%" height="100%" aria-hidden="true" focusable="false"><rect class="at-chart-series-1" x="2.86%" y="32.11%" width="8.57%" height="52.89%" rx="3"></rect><rect class="at-chart-series-1" x="17.14%" y="25.50%" width="8.57%" height="59.50%" rx="3"></rect><rect class="at-chart-series-1" x="31.43%" y="38.72%" width="8.57%" height="46.28%" rx="3"></rect><rect class="at-chart-series-1" x="45.71%" y="12.27%" width="8.57%" height="72.73%" rx="3"></rect><rect class="at-chart-series-1" x="60.00%" y="23.13%" width="8.57%" height="61.87%" rx="3"></rect><rect class="at-chart-series-1" x="74.29%" y="21.25%" width="8.57%" height="63.75%" rx="3"></rect><rect class="at-chart-series-1" x="88.57%" y="44.39%" width="8.57%" height="40.61%" rx="3"></rect><text class="at-chart__axis" x="7.14%" y="96%" text-anchor="middle">T2</text><text class="at-chart__axis" x="21.43%" y="96%" text-anchor="middle">T3</text><text class="at-chart__axis" x="35.71%" y="96%" text-anchor="middle">T4</text><text class="at-chart__axis" x="50.00%" y="96%" text-anchor="middle">T5</text><text class="at-chart__axis" x="64.29%" y="96%" text-anchor="middle">T6</text><text class="at-chart__axis" x="78.57%" y="96%" text-anchor="middle">T7</text><text class="at-chart__axis" x="92.86%" y="96%" text-anchor="middle">CN</text></svg></div>
+      </section>
+      <section class="at-card" aria-labelledby="rp-regions">
+        <header class="at-card__header"><h2 class="at-card__title" id="rp-regions">Theo khu vực</h2></header>
+        <table class="at-table">
+          <caption class="at-sr-only">Lượt phát theo khu vực</caption>
+          <thead><tr><th scope="col">Khu vực</th><th scope="col" class="at-table__num">Lượt phát</th><th scope="col" class="at-table__num">Tỷ lệ</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Khu vực">Hà Nội</td><td class="at-table__num" data-label="Lượt phát">4.120</td><td class="at-table__num" data-label="Tỷ lệ">48,9%</td></tr>
+            <tr><td data-label="Khu vực">TP.HCM</td><td class="at-table__num" data-label="Lượt phát">3.300</td><td class="at-table__num" data-label="Tỷ lệ">39,2%</td></tr>
+            <tr><td data-label="Khu vực">Miền Trung</td><td class="at-table__num" data-label="Lượt phát">1.000</td><td class="at-table__num" data-label="Tỷ lệ">11,9%</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

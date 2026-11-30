@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng nhập · AdTRUE</title>
+<link rel="stylesheet" href="../adtrue-ui/adtrue-reset.css">
+<link rel="stylesheet" href="../adtrue-ui/adtrue.css">
+<script src="../adtrue-ui/adtrue.js" defer></script>
+</head>
+<body class="at-root">
+<div class="at-auth">
+  <div class="at-auth__brand">
+    <img class="at-auth__brand-logo" src="../adtrue-ui/brand/logo.png" alt="AdTRUE">
+    <p class="at-auth__pitch">Quản lý màn hình quảng cáo, lịch phát và báo cáo ở một nơi.</p>
+  </div>
+  <main class="at-auth__main">
+    <div class="at-auth__card">
+      <h1 class="at-auth__title">Đăng nhập</h1>
+      <form class="at-auth__form" method="post" action="dashboard.html">
+        <div class="at-field"><label class="at-field__label" for="login-email">Email</label><div class="at-field__control"><input class="at-input" id="login-email" type="email" name="email" autocomplete="username" required></div></div>
+        <div class="at-field"><label class="at-field__label" for="login-pass">Mật khẩu</label><div class="at-field__control"><input class="at-input" id="login-pass" type="password" name="password" autocomplete="current-password" required></div></div>
+        <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="remember"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Ghi nhớ đăng nhập</span></label>
+        <button class="at-btn at-btn--primary at-btn--block" type="submit">Đăng nhập</button>
+      </form>
+      <p class="at-auth__foot"><a href="#">Quên mật khẩu?</a></p>
+    </div>
+  </main>
+</div>
+</body>
+</html>

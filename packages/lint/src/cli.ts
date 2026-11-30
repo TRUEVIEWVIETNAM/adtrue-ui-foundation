@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { legacyFindings } from "./migrate";
 import { scanFile, type Finding } from "./scan";
 
 const EXTENSIONS = [".css", ".scss", ".html", ".htm", ".tpl.php", ".php", ".blade.php", ".tmpl", ".gohtml", ".jsx", ".tsx"];
@@ -28,33 +29,50 @@ function* walk(path: string, isRoot = true): Generator<string> {
 function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
   if (cmd !== "check" || rest.length === 0) {
-    process.stderr.write("usage: adtrue-ui check <path...> [--format text|json]\n");
+    process.stderr.write("usage: adtrue-ui check <path...> [--format text|json] [--migrate]\n");
     return 2;
   }
   let format = "text";
+  let migrate = false;
   const paths: string[] = [];
   for (let i = 0; i < rest.length; i++) {
-    if (rest[i] === "--format") format = rest[++i] ?? "text";
+    if (rest[i] === "--migrate") migrate = true;
+    else if (rest[i] === "--format") format = rest[++i] ?? "text";
     else if (rest[i].startsWith("--format=")) format = rest[i].slice("--format=".length);
     else paths.push(rest[i]);
   }
   const missing = paths.filter((p) => !existsSync(p));
   if (missing.length) {
-    process.stderr.write(`adtrue-ui check: path not found: ${missing.join(", ")}\nusage: adtrue-ui check <path...> [--format text|json]\n`);
+    process.stderr.write(`adtrue-ui check: path not found: ${missing.join(", ")}\nusage: adtrue-ui check <path...> [--format text|json] [--migrate]\n`);
     return 2;
   }
   const findings: Finding[] = [];
+  let files = 0;
+  let clean = 0;
   for (const p of paths) {
-    for (const file of walk(p)) findings.push(...scanFile(relative(process.cwd(), file) || file, readFileSync(file, "utf8")));
+    for (const file of walk(p)) {
+      const name = relative(process.cwd(), file) || file;
+      const text = readFileSync(file, "utf8");
+      findings.push(...scanFile(name, text));
+      if (migrate) {
+        const legacy = legacyFindings(name, text);
+        findings.push(...legacy);
+        files++;
+        if (legacy.length === 0) clean++;
+      }
+    }
   }
   const errors = findings.filter((f) => f.level === "error").length;
+  const progress = () => `adtrue-ui check --migrate: ${clean}/${files} files clean (${files ? Math.round((clean / files) * 100) : 100}%)\n`;
   if (format === "json") {
-    process.stdout.write(JSON.stringify(findings, null, 2) + "\n");
+    process.stdout.write(JSON.stringify(migrate ? { findings, progress: { files, clean } } : findings, null, 2) + "\n");
+    if (migrate) process.stderr.write(progress());
   } else {
     for (const f of findings) {
       process.stdout.write(`${f.file}:${f.line}:${f.column}  ${f.level}  ${f.ruleId}  ${f.message}\n    fix: ${f.fix}\n`);
     }
     process.stderr.write(`adtrue-ui check: ${errors} error(s), ${findings.length - errors} warning(s)\n`);
+    if (migrate) process.stderr.write(progress());
   }
   return errors > 0 ? 1 : 0;
 }

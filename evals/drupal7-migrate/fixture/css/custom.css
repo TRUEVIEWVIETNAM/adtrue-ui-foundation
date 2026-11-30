@@ -1,0 +1,10 @@
+/* Theme additions (Cloud style). */
+.adtrue-stat-value {
+  color: var(--adtrue-c-text);
+}
+.screen-online {
+  color: var(--adtrue-c-online);
+}
+.screen-offline {
+  color: var(--adtrue-c-offline);
+}

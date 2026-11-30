@@ -5,7 +5,9 @@ const NEAR_BOTTOM = 48;
 
 /**
  * Chat log: follows new messages only while the reader is at the bottom; otherwise shows a
- * "new messages" button instead of yanking the scroll position.
+ * "new messages" button instead of yanking the scroll position. While a message streams
+ * (data-state="streaming") the log is aria-busy, so screen readers announce the finished answer
+ * once instead of every chunk.
  */
 export const chat: Behavior = {
   name: "chat",
@@ -32,18 +34,33 @@ export const chat: Behavior = {
       atBottom = gap() <= NEAR_BOTTOM;
       if (atBottom) jump.hidden = true;
     };
-    const observer = new MutationObserver(() => {
+    const busy = () => {
+      if (log.querySelector('[data-state="streaming"]')) log.setAttribute("aria-busy", "true");
+      else log.removeAttribute("aria-busy");
+    };
+    /** A change made by a behavior (copy status, generated controls) is not a new message. */
+    const own = (r: MutationRecord) => {
+      const node = r.target instanceof Element ? r.target : r.target.parentElement;
+      if (node?.closest("[data-at-generated]")) return true;
+      const changed = [...r.addedNodes, ...r.removedNodes];
+      return changed.length > 0 && changed.every((n) => n instanceof Element && n.hasAttribute("data-at-generated"));
+    };
+    const observer = new MutationObserver((records) => {
+      busy();
+      if (!records.some((r) => r.type !== "attributes" && !own(r))) return;
       if (atBottom) toBottom();
       else jump.hidden = false;
     });
     log.addEventListener("scroll", onScroll);
     jump.addEventListener("click", toBottom);
-    observer.observe(log, { childList: true, subtree: true, characterData: true });
+    observer.observe(log, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["data-state"] });
+    busy();
     toBottom();
     return () => {
       observer.disconnect();
       log.removeEventListener("scroll", onScroll);
       jump.remove();
+      log.removeAttribute("aria-busy");
     };
   },
 };

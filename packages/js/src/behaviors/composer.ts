@@ -12,6 +12,10 @@ const MAX_LINES = 8;
 /**
  * Message composer: auto-growing textarea, Enter sends (Shift+Enter new line, never during IME
  * composition), Stop while the assistant runs (data-state="running"), "/" command menu.
+ *
+ * Submitting (Send, or Enter through form.requestSubmit) dispatches a cancelable `at:submit`
+ * ({ value }). A listener that handles the text calls preventDefault(): the native submit is then
+ * cancelled and the box cleared. Nobody cancels it: the form posts natively and keeps the text.
  */
 export const composer: Behavior = {
   name: "composer",
@@ -21,8 +25,22 @@ export const composer: Behavior = {
     if (!input) return;
     const stop = el.querySelector<HTMLButtonElement>(".at-composer__stop");
     const data = el.querySelector<HTMLScriptElement>("script[data-at-composer-commands]");
-    // Read on every query so a framework can update the commands after attach.
-    const commands = (): Command[] => (data ? JSON.parse(data.textContent || "[]") : []);
+    // Parsed again only when the JSON text changes (a framework may update it after attach).
+    let source: string | null = null;
+    let parsed: Command[] = [];
+    const commands = (): Command[] => {
+      const text = data?.textContent || "[]";
+      if (text !== source) {
+        source = text;
+        try {
+          const v: unknown = JSON.parse(text);
+          parsed = Array.isArray(v) ? (v as Command[]) : [];
+        } catch {
+          parsed = [];
+        }
+      }
+      return parsed;
+    };
     const running = () => el.getAttribute("data-state") === "running";
 
     const grow = () => {
@@ -34,13 +52,15 @@ export const composer: Behavior = {
       input.style.height = `${Math.min(input.scrollHeight + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth), max)}px`;
       input.style.overflowY = input.scrollHeight + extra > max ? "auto" : "hidden";
     };
-    const submit = () => {
+    /** Returns true when a listener handled the text (called preventDefault on at:submit). */
+    const submit = (): boolean => {
       const value = input.value.trim();
-      if (!value || running()) return;
-      emit(el, "at:submit", { value });
+      const handled = !el.dispatchEvent(new CustomEvent("at:submit", { bubbles: true, cancelable: true, detail: { value } }));
+      if (!handled) return false;
       setInputValue(input, "");
       input.dispatchEvent(new Event("input", { bubbles: true }));
       grow();
+      return true;
     };
     const lb = listbox({
       root: "at-composer",
@@ -59,11 +79,14 @@ export const composer: Behavior = {
       // The open command menu handles Enter itself (listbox keydown runs first and prevents default).
       if (e.defaultPrevented || input.getAttribute("aria-expanded") === "true") return;
       e.preventDefault();
-      submit();
+      if (!input.value.trim() || running()) return;
+      if (el instanceof HTMLFormElement) el.requestSubmit();
+      else submit();
     };
     const onSubmit = (e: Event) => {
-      e.preventDefault();
-      submit();
+      // Empty or still answering: nothing to send, and no native post either.
+      if (!input.value.trim() || running()) return e.preventDefault();
+      if (submit()) e.preventDefault();
     };
     const onStop = () => emit(el, "at:stop", null);
     input.addEventListener("keydown", onKey);

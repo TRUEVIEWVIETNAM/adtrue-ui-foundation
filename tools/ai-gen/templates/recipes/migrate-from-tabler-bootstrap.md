@@ -1,0 +1,60 @@
+# Recipe: migrate from Tabler / Bootstrap 5 / AdminLTE
+
+Move an app that runs Tabler, Bootstrap 5 or AdminLTE (such as AdTRUE Cloud on Drupal 7) to AdTRUE UI one page at a time, without breaking the pages that are not converted yet.
+
+## 1. Load AdTRUE UI next to the old theme
+
+- Copy the dist folder into the theme (`sites/all/themes/<theme>/adtrue-ui/`) and add `adtrue-ui/adtrue.css` and `adtrue-ui/adtrue.js` after Tabler in the theme `.info` (see [drupal7-tabler.md](./drupal7-tabler.md)).
+- Every AdTRUE rule is a single `at-` class, so Tabler pages are not affected; a test loads both stylesheets to prove it.
+- Put `.at-root` on `<body>` (in `html.tpl.php`) once the pages using that template are AdTRUE; while a page is mixed, put it on the converted region instead (for example the `.at-shell`). It sets the font, text color, background and link color for that region.
+- Your theme may keep its own classes (no `at-` prefix) for page-specific layout; style them with tokens only (`var(--at-*)`) and never restyle `at-` classes.
+
+## 2. Convert each page in this fixed order
+
+1. The page shell: replace the Tabler layout in `page.tpl.php` with the AdTRUE app shell ([drupal7/page.tpl.php](./drupal7/page.tpl.php)) and its `template.php` helpers (menu items with `aria-current`, status messages as `at-alert`, `$adtrue_sprite` in every template). Menu links whose icons are Font Awesome names (`data-fa`) are mapped to sprite icons by `ADTRUE_THEME_at_menu_icon()`; prefer setting `data-icon` on the links.
+2. The tables and lists: Tabler `table` / `card` blocks become `at-table` in `at-table-wrap` (every `<td>` gets `data-label`) or `at-list`; status badges become `at-status` dots. A Tabler card holding a table becomes `at-card at-card--flush` with the `at-table-wrap` directly inside (no `at-card__body`).
+3. The forms: switch the form on for AdTRUE markup instead of editing FAPI arrays. Copy the theme functions from [drupal7/template.php](./drupal7/template.php), then opt the form in with `$form['#adtrue_ui'] = TRUE` or by adding its `form_id` to `variable_set('adtrue_ui_forms', …)`. Forms not switched on keep their Tabler markup.
+4. The dialogs and menus: Bootstrap modals become `<dialog class="at-dialog">` (or `at-confirm` for destructive confirmations), dropdowns become `<details class="at-menu">`.
+
+## 3. JavaScript
+
+- Keep jQuery and the existing behaviors. Add [drupal7/adtrue_ui.js](./drupal7/adtrue_ui.js): its `Drupal.behaviors.adtrueUi` calls `AdtrueUI.init(context)` after every AJAX insert and `AdtrueUI.destroy(context)` before Drupal removes markup.
+- Remove Bootstrap's JavaScript from a page once its last modal and dropdown are converted.
+
+## 4. Check each page
+
+Run the checker in migrate mode on the theme and module templates. It lists every legacy class, CSS variable and icon with its replacement, and counts converted files:
+
+```bash
+npx --no-install adtrue-ui check sites/all/themes/<theme> sites/all/modules/custom --migrate
+```
+
+A page is done when its files are clean (0 errors) in that output.
+
+It reads: `class="…"` attributes (also around inline PHP and escaped in PHP strings, `"<div class=\"card\">"`), FAPI and preprocess arrays (`'class' => array(…)`, `['class'][] = '…'`, `$variables['classes_array'][] = '…'`), jQuery `addClass` / `removeClass` / `toggleClass` / `hasClass` and `classList` calls, selectors in CSS files and in `<style>` blocks of templates, `var(--adtrue-…)`, and names built from a variable in a legacy family (`bg-<?php print $tone; ?>`, `'btn-' . $variant`, also `text-`, `badge-`, `alert-`).
+
+### What --migrate does not catch
+
+Check these by hand on each page:
+
+- SCSS parent selectors: `.btn { &-primary { … } }` builds `btn-primary`, but only `.btn` is reported.
+- Class names put together in other ways (`implode()`, `sprintf()`, a variable holding the whole name) and jQuery selectors (`$('.btn-primary')`).
+- `.js` files: the CLI walks templates, PHP and CSS only. jQuery calls are found in `<script>` blocks and PHP strings; run a search (`grep -rn "addClass\|classList" js/`) on the theme's scripts.
+- Generic names such as `active`, `row`, `container` or `title` are reported because Bootstrap uses them, but they may be your theme's own class. If it is your own class styled with tokens, rename it (no `at-` prefix) so the report stays clean; state comes from attributes (`aria-current`, `aria-selected`) in AdTRUE.
+
+## Checklist after each page
+
+- [ ] `adtrue-ui check --migrate` reports 0 errors for the page's templates and its form's module file.
+- [ ] No class from the table below remains (Tabler, Bootstrap, AdminLTE, Font Awesome, old `adtrue-*` theme classes, `--adtrue-*` variables).
+- [ ] Forms on the page are switched on (`#adtrue_ui` or `adtrue_ui_forms`); errors show `at-field__error` linked with `aria-describedby`.
+- [ ] Icons are `<svg class="at-icon">` from the sprite; no `fa fa-*`.
+- [ ] The page works at 360px (sidebar becomes a drawer, tables become cards) and in dark mode.
+- [ ] Keyboard: Tab reaches every control with a visible focus ring; menus and dialogs close with Esc.
+
+## Class map
+
+Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty means no 1:1 class: follow the note.
+
+{{MAP_TABLE}}
+
+Prefix rules for names not listed: {{MAP_PREFIXES}}

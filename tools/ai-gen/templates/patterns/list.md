@@ -1,0 +1,51 @@
+---
+components: [app-shell, page-header, search, select, multi-select, form-field, table, status-dot, checkbox, pagination, button, stack]
+---
+# Pattern: list page
+
+## Use when
+
+- The page shows many records of one kind (screens, playlists, media) that people filter, sort, select and open.
+- Use the media variant (`at-grid--dense` of `at-media` tiles) when the records are visual (images, videos).
+
+## Structure
+
+Inside `<main class="at-shell__main">`, top to bottom:
+
+1. `at-page-header`: title (h1), a one-line count ("43 màn hình · 39 đang online"), and the primary action ("Thêm …", `at-btn--primary`, at most one).
+2. A `at-stack at-stack--gap-4` holding the rest, so blocks are `--at-space-4` apart:
+   1. Filter row: `at-stack at-stack--row at-stack--wrap at-stack--gap-3` (gap `--at-space-3`) with `at-search` first, then labelled `at-select` / `at-multiselect` in `at-field`.
+   2. `at-table-wrap` with `data-at-table`: toolbar (column toggles), bulk bar (`at-table__bulk`, `hidden data-at-js-only`), then the `at-table` with a visually hidden `<caption>`.
+   3. `at-pagination` under the table.
+
+When the table sits inside a card (a block on a dashboard or detail page), use `at-card at-card--flush` and put the `at-table-wrap` directly inside it.
+
+Rows MUST carry an `id` (or `data-id`) so selection events report which rows are selected. Every `<td>` MUST have `data-label`: tables become labelled cards on phones.
+
+## Skeleton
+
+```html
+<div class="at-page-header">
+  <div class="at-page-header__main"><h1 class="at-page-header__title">Màn hình</h1><p class="at-page-header__description">43 màn hình</p></div>
+  <div class="at-page-header__actions"><a class="at-btn at-btn--primary" href="new">Thêm màn hình</a></div>
+</div>
+<div class="at-stack at-stack--gap-4">
+  <div class="at-stack at-stack--row at-stack--wrap at-stack--gap-3">
+    <!-- at-search, then filters in at-field -->
+  </div>
+  <div class="at-table-wrap" data-at-table>
+    <table class="at-table">
+      <caption class="at-sr-only">Danh sách màn hình</caption>
+      <thead><tr><th scope="col">Màn hình</th><th scope="col">Trạng thái</th></tr></thead>
+      <tbody><tr id="scr-1"><td data-label="Màn hình"><a href="detail">LED 01</a></td><td data-label="Trạng thái"><span class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Online</span></span></td></tr></tbody>
+    </table>
+  </div>
+  <nav class="at-pagination" aria-label="Phân trang"><!-- prev, pages, summary, next --></nav>
+</div>
+```
+
+## Mistakes
+
+- MUST NOT color whole rows or cells by status; use `at-status` (dot + text).
+- MUST NOT build a custom filter bar or card list for phones; the table stacks itself.
+- MUST NOT put more than one primary button on the page.

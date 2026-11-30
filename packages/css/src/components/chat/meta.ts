@@ -51,6 +51,7 @@ export default defineComponent({
   "a11y": [
     "The log is role=\"log\" with aria-live=\"polite\": new messages are announced without stealing focus.",
     "The log follows new messages only while the reader is at the bottom; otherwise a \"Tin mới\" button appears.",
+    "While a message has data-state=\"streaming\" the log is aria-busy=\"true\" (set by the chat behavior), so the answer is announced once it is complete, not chunk by chunk.",
     "The panel form lives in an at-drawer (focus trap, Esc closes, focus returns to the launcher)."
   ],
   "aria": [

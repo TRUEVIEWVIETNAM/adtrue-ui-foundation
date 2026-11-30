@@ -213,6 +213,33 @@ test("Composer onSubmit gets the text; running shows Stop and onStop fires", asy
   await expect(page.locator(".at-composer__send")).toBeVisible();
 });
 
+test("Composer without onSubmit lets the form post natively and keeps the text", async ({ page }) => {
+  await page.goto(fixture("composer-native"));
+  await ready(page);
+  const box = page.locator(".at-composer__input");
+  await box.fill("Gửi bằng POST thường");
+  await box.press("Enter");
+  await expect.poll(() => page.evaluate(() => window.__submits)).toEqual([false]);
+  await expect(box).toHaveValue("Gửi bằng POST thường");
+});
+
+test("Composer with onSubmit cancels the native post and clears the box", async ({ page }) => {
+  await page.goto(fixture("composer-submit"));
+  await ready(page);
+  await page.evaluate(() => {
+    (window as unknown as { __posted: boolean[] }).__posted = [];
+    document.addEventListener("submit", (e) => {
+      (window as unknown as { __posted: boolean[] }).__posted.push(e.defaultPrevented);
+      e.preventDefault();
+    });
+  });
+  const box = page.locator(".at-composer__input");
+  await box.fill("hỏi");
+  await page.locator(".at-composer__send").click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __posted: boolean[] }).__posted)).toEqual([true]);
+  await expect(box).toHaveValue("");
+});
+
 test("Feedback controlled: parent can reject a vote", async ({ page }) => {
   await page.goto(fixture("feedback-controlled"));
   await ready(page);

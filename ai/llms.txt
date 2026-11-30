@@ -12,7 +12,33 @@
 5. [Components (JSON)](./components.json): every class, modifier, element, state and required ARIA; then open `components/<name>.md` for the component you use.
 6. [Tokens (JSON)](./tokens.json): token data, machine-readable.
 
-Page patterns, stack recipes and full example screens are added in a later milestone.
+## Build a page
+
+Pick the pattern for the page you are building and follow its structure; each links a complete example screen.
+
+- [patterns/assistant.md](./patterns/assistant.md)
+- [patterns/auth.md](./patterns/auth.md)
+- [patterns/dashboard.md](./patterns/dashboard.md)
+- [patterns/detail.md](./patterns/detail.md)
+- [patterns/empty-error.md](./patterns/empty-error.md)
+- [patterns/form.md](./patterns/form.md)
+- [patterns/list.md](./patterns/list.md)
+- [patterns/report.md](./patterns/report.md)
+- [patterns/settings.md](./patterns/settings.md)
+- [examples/README.md](./examples/README.md): full source of every demo screen (HTML and Next.js)
+
+## Recipes (set up your stack)
+
+- [recipes/codeigniter-laravel.md](./recipes/codeigniter-laravel.md)
+- [recipes/drupal7-tabler.md](./recipes/drupal7-tabler.md)
+- [recipes/go-html-template.md](./recipes/go-html-template.md)
+- [recipes/migrate-from-tabler-bootstrap.md](./recipes/migrate-from-tabler-bootstrap.md)
+- [recipes/nextjs-app-router.md](./recipes/nextjs-app-router.md)
+- [recipes/nextjs-tailwind-v4.md](./recipes/nextjs-tailwind-v4.md)
+- [recipes/static-html.md](./recipes/static-html.md)
+- [recipes/drupal7/adtrue_ui.js](./recipes/drupal7/adtrue_ui.js): Drupal 7 sample to copy into the theme
+- [recipes/drupal7/page.tpl.php](./recipes/drupal7/page.tpl.php): Drupal 7 sample to copy into the theme
+- [recipes/drupal7/template.php](./recipes/drupal7/template.php): Drupal 7 sample to copy into the theme
 
 ## Files
 

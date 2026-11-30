@@ -1,0 +1,147 @@
+import { spawnSync, execFileSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+import { allClasses, components } from "@adtrue/css/registry";
+import map from "../src/migrate-map.json";
+import { legacyFindings, lookup } from "../src/migrate";
+import { scanFile } from "../src/scan";
+
+const repo = join(__dirname, "..", "..", "..");
+const fixture = readFileSync(join(__dirname, "fixtures", "adtrue-tabler-classes.txt"), "utf8").split("\n").filter((l) => l && !l.startsWith("#"));
+const tokens = JSON.parse(readFileSync(join(repo, "packages", "tokens", "dist", "tokens.json"), "utf8")) as Record<string, { cssVar?: string }>;
+const cssVars = new Set(Object.values(tokens).map((t) => t.cssVar).filter(Boolean));
+const icons = new Set(JSON.parse(readFileSync(join(repo, "packages", "icons", "icons.json"), "utf8")) as string[]);
+const known = allClasses(components);
+
+describe("migrate-map.json", () => {
+  it("map covers every legacy class and var used by adtrue_tabler and adtrue_ai", () => {
+    const missing = fixture.filter((name) => !lookup(name.startsWith("--") ? "var" : name.startsWith("fa-") || name === "fa" ? "icon" : "class", name));
+    expect(missing).toEqual([]);
+  });
+
+  it("every map target is a real registry class or emitted token or icon name", () => {
+    for (const e of map.entries) {
+      if (e.to == null) {
+        expect(e.note.length, e.from).toBeGreaterThan(10);
+        continue;
+      }
+      if (e.kind === "class") for (const c of e.to.split(/\s+/)) expect(known.has(c), `${e.from} -> ${c}`).toBe(true);
+      if (e.kind === "var") expect(cssVars.has(e.to), `${e.from} -> ${e.to}`).toBe(true);
+      if (e.kind === "icon") expect(icons.has(e.to), `${e.from} -> ${e.to}`).toBe(true);
+    }
+  });
+});
+
+describe("check --migrate", () => {
+  it("finds legacy classes in tpl.php with inline PHP and suggests the new class", () => {
+    const f = legacyFindings("page.tpl.php", '<a class="btn btn-primary <?php print $classes; ?>" href="#">Lưu</a>');
+    expect(f.map((x) => x.message)).toEqual([expect.stringContaining('"btn"'), expect.stringContaining('"btn-primary"')]);
+    expect(f.every((x) => x.ruleId === "AT-MIGRATE-01")).toBe(true);
+    expect(f[1].fix).toContain("at-btn at-btn--primary");
+    expect(f.some((x) => x.message.includes("$classes") || x.message.includes("print"))).toBe(false);
+  });
+
+  it("finds classes inside FAPI #attributes arrays (array() and [] syntax)", () => {
+    const php = `$form['save'] = array('#attributes' => array('class' => array('btn', 'btn-danger')));\n$form['x']['#attributes']['class'][] = 'form-control';\n$b = ['#attributes' => ['class' => ['card']]];`;
+    const names = legacyFindings("template.php", php).map((x) => /"([^"]+)"/.exec(x.message)![1]);
+    expect(names).toEqual(["btn", "btn-danger", "form-control", "card"]);
+  });
+
+  it("reports --adtrue-c-* variables and fa icons", () => {
+    const f = legacyFindings("custom.css", ".x { color: var(--adtrue-c-online); }\n.btn-primary:hover { opacity: .9; }");
+    expect(f.map((x) => x.message.match(/"([^"]+)"/)![1])).toEqual(["--adtrue-c-online", "btn-primary"]);
+    expect(f[0].fix).toContain("--at-color-success");
+    const g = legacyFindings("list.tpl.php", '<i class="fa fa-wrench"></i>');
+    expect(g.map((x) => x.message.match(/"([^"]+)"/)![1])).toEqual(["fa", "fa-wrench"]);
+    expect(g[1].fix).toContain("build");
+  });
+
+  const names = (file: string, src: string) => legacyFindings(file, src).map((x) => /"([^"]+)"/.exec(x.message)![1]);
+
+  it("review: Drupal $variables['classes_array'][] = '…' (and = array(…))", () => {
+    expect(names("template.php", "$variables['classes_array'][] = 'card';")).toEqual(["card"]);
+    expect(names("template.php", "$variables['classes_array'] = array('row', 'card');")).toEqual(["row", "card"]);
+  });
+
+  it("review: escaped HTML in PHP strings", () => {
+    expect(names("template.php", '$out = "<div class=\\"card\\"><a class=\\"btn btn-primary\\">x</a></div>";')).toEqual(["card", "btn", "btn-primary"]);
+    expect(names("template.php", "$out = '<div class=\\'card\\'>';")).toEqual(["card"]);
+  });
+
+  it("review: class arrays holding function calls are read to the matching bracket", () => {
+    expect(names("template.php", "$form['x']['#attributes'] = array('class' => array(drupal_html_class($x), 'btn-primary'));")).toEqual(["btn-primary"]);
+    expect(names("template.php", "$b = ['#attributes' => ['class' => [t('x'), 'card', check_plain($y)]]];")).toEqual(["card"]);
+  });
+
+  it("review: jQuery addClass / removeClass / toggleClass / hasClass and classList calls", () => {
+    const js = "$(el).addClass('btn-primary');\n$(el).removeClass(\"active card\");\n$(el).toggleClass('d-none');\nif ($(el).hasClass('row')) {}\nel.classList.add('btn', 'btn-danger');\nel.classList.remove('card');\nel.classList.toggle('d-none', on);";
+    expect(names("adtrue.js", js)).toEqual(["btn-primary", "active", "card", "d-none", "row", "btn", "btn-danger", "card", "d-none"]);
+    expect(names("page.tpl.php", "<script>jQuery('.x').addClass('btn-primary');</script>")).toEqual(["btn-primary"]);
+  });
+
+  it("review: <style> blocks inside templates are read as CSS", () => {
+    const f = legacyFindings("page.tpl.php", "<p>card</p>\n<style>\n.card .btn-primary { color: var(--adtrue-c-online); }\n</style>");
+    expect(f.map((x) => /"([^"]+)"/.exec(x.message)![1])).toEqual(["card", "btn-primary", "--adtrue-c-online"]);
+    expect(f[0].line).toBe(3);
+  });
+
+  it("review: partial class names built from a variable report the legacy family (bg-, text-, btn-, badge-, alert-)", () => {
+    const f = legacyFindings("list.tpl.php", '<span class="badge bg-<?php print $tone; ?>">x</span><div class="alert alert-<?= $t ?>"></div><a class="at-btn at-btn--<?php print $v; ?>"></a>');
+    expect(f.map((x) => /"([^"]+)"/.exec(x.message)![1])).toEqual(["badge", "bg-…", "alert", "alert-…"]);
+    expect(f[1].fix.length).toBeGreaterThan(10);
+    expect(names("template.php", "$form['s']['#attributes']['class'][] = 'btn-' . $variant;")).toEqual(["btn-…"]);
+    expect(names("x.tpl.php", '<p class="text-<?php print $c; ?> my-text-">x</p>')).toEqual(["text-…"]);
+  });
+
+  it("review: a 40k-line file with many findings scans in under 3 s (line numbers precomputed)", () => {
+    const src = Array.from({ length: 40000 }, (_, i) => `<a class="btn btn-primary" href="/${i}">x</a>`).join("\n");
+    const t = performance.now();
+    const f = legacyFindings("big.tpl.php", src);
+    const ms = performance.now() - t;
+    expect(f.length).toBe(80000);
+    expect(f[79999]).toMatchObject({ line: 40000, column: 15 });
+    expect(ms).toBeLessThan(3000);
+  });
+
+  it("normal mode ignores legacy classes", () => {
+    expect(scanFile("page.tpl.php", '<a class="btn btn-primary" href="#">Lưu</a>').some((f) => f.ruleId === "AT-MIGRATE-01")).toBe(false);
+  });
+});
+
+describe("adtrue-ui check --migrate (CLI)", () => {
+  const cli = join(__dirname, "..", "dist", "cli.js");
+  const run = (...args: string[]) => spawnSync("node", [cli, ...args], { encoding: "utf8" });
+  let dirty: string;
+  let clean: string;
+  beforeAll(() => {
+    execFileSync("pnpm", ["build"], { cwd: join(__dirname, ".."), stdio: "ignore" });
+    dirty = mkdtempSync(join(tmpdir(), "at-mig-"));
+    writeFileSync(join(dirty, "a.tpl.php"), '<a class="btn btn-primary" href="#">Lưu</a>');
+    writeFileSync(join(dirty, "b.tpl.php"), '<a class="at-btn at-btn--primary" href="#">Lưu</a>');
+    clean = mkdtempSync(join(tmpdir(), "at-mig-"));
+    mkdirSync(join(clean, "t"));
+    writeFileSync(join(clean, "t", "b.tpl.php"), '<a class="at-btn at-btn--primary" href="#">Lưu</a>');
+  });
+
+  it("--migrate prints progress and exits 1 while legacy classes remain", () => {
+    const r = run("check", dirty, "--migrate");
+    expect(r.status).toBe(1);
+    expect(r.stdout).toContain("AT-MIGRATE-01");
+    expect(r.stderr).toContain("1/2 files clean (50%)");
+  });
+
+  it("--migrate exits 0 and prints 100% on a clean tree", () => {
+    const r = run("check", clean, "--migrate");
+    expect(r.status).toBe(0);
+    expect(r.stderr).toContain("1/1 files clean (100%)");
+  });
+
+  it("--migrate --format json returns {findings, progress}", () => {
+    const r = run("check", dirty, "--migrate", "--format", "json");
+    const out = JSON.parse(r.stdout);
+    expect(out.progress).toEqual({ files: 2, clean: 1 });
+    expect(out.findings.length).toBe(2);
+  });
+});

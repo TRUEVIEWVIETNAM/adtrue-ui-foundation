@@ -1,4 +1,4 @@
-export type RuleCategory = "color" | "type" | "space" | "style" | "font" | "radius";
+export type RuleCategory = "color" | "type" | "space" | "style" | "font" | "radius" | "migrate";
 
 export interface Rule {
   id: string;
@@ -13,6 +13,8 @@ export interface Rule {
   fix: string;
   /** File name used to scan `good` / `bad` (defaults to x.css). */
   exampleFile?: string;
+  /** Only reported by `adtrue-ui check --migrate`. */
+  mode?: "migrate";
 }
 
 /** Single source of truth: the linter enforces these and tools/ai-gen documents them. */
@@ -173,3 +175,18 @@ rules.push(
   },
 );
 for (const r of rules.slice(-3)) ruleById.set(r.id, r);
+
+rules.push({
+  id: "AT-MIGRATE-01",
+  level: "error",
+  category: "migrate",
+  mode: "migrate",
+  title: "No legacy Tabler / Bootstrap / Font Awesome / theme classes in migrated pages",
+  statement: "Pages being moved to AdTRUE UI MUST NOT keep classes, CSS variables or icons from Tabler, Bootstrap 5, AdminLTE, Font Awesome 4 or the old adtrue_tabler theme; replace each with the target in `recipes/migrate-map.json` (or rebuild the block with the component its note names).",
+  rationale: "Mixed markup renders two design systems on one page and keeps the old CSS alive.",
+  bad: '<a class="btn btn-primary" href="new">Thêm</a>',
+  good: '<a class="at-btn at-btn--primary" href="new">Thêm</a>',
+  fix: "Run `adtrue-ui check <path> --migrate`; each finding names the replacement.",
+  exampleFile: "x.tpl.php",
+});
+ruleById.set("AT-MIGRATE-01", rules[rules.length - 1]);

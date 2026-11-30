@@ -15,6 +15,7 @@ export default function Example() {
         label="Câu hỏi cho trợ lý"
         commands={commands}
         defaultValue="Gửi báo cáo này cho chị Lan"
+        onAttach={() => {}}
         attachments={
           <AttachmentList aria-label="File đính kèm">
             <Attachment name="lich-phat-thang-12.xlsx" size="24 KB" kind="table_chart" />

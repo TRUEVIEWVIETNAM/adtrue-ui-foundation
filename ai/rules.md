@@ -301,6 +301,30 @@ Good:
 
 **Fix:** Use radius-sm (controls), radius-md (cards, tables), radius-lg (dialogs), radius-full (pills).
 
+## Migrate
+
+### AT-MIGRATE-01: No legacy Tabler / Bootstrap / Font Awesome / theme classes in migrated pages
+
+**Level:** error
+
+Pages being moved to AdTRUE UI MUST NOT keep classes, CSS variables or icons from Tabler, Bootstrap 5, AdminLTE, Font Awesome 4 or the old adtrue_tabler theme; replace each with the target in `recipes/migrate-map.json` (or rebuild the block with the component its note names).
+
+*Why:* Mixed markup renders two design systems on one page and keeps the old CSS alive.
+
+Bad:
+
+```css
+<a class="btn btn-primary" href="new">Thêm</a>
+```
+
+Good:
+
+```css
+<a class="at-btn at-btn--primary" href="new">Thêm</a>
+```
+
+**Fix:** Run `adtrue-ui check <path> --migrate`; each finding names the replacement.
+
 ## JavaScript (optional behaviors)
 
 Everything static works without JavaScript. Interactive components (menus, dialogs, tabs, pickers, table sort…) get their full behavior from `adtrue.js`, which ships in the dist next to `adtrue.css`.
@@ -328,17 +352,14 @@ Drupal.behaviors.adtrueUi = {
 
 ## React / Next.js
 
-`@adtrue/react` renders exactly the HTML in each component file and reuses `@adtrue/js` for behavior. It is not on npm: install the release tarballs.
+`@adtrue/react` renders exactly the HTML in each component file and reuses `@adtrue/js` for behavior. Setup, config and a page shell: [recipes/nextjs-app-router.md](./recipes/nextjs-app-router.md) (with Tailwind: [recipes/nextjs-tailwind-v4.md](./recipes/nextjs-tailwind-v4.md)).
 
-```bash
-pnpm add ./vendor/adtrue-react-<version>.tgz ./vendor/adtrue-js-<version>.tgz ./vendor/adtrue-icons-<version>.tgz
-```
-
-- Copy the `@adtrue/css` dist to `public/adtrue-ui/` and load `adtrue-reset.css` then `adtrue.css` with `<link>` tags in the root layout. Do NOT add the `adtrue.js` script tag: React components load @adtrue/js themselves.
+- Load `adtrue-reset.css` then `adtrue.css` with `<link>` tags in the root layout. MUST NOT add the `adtrue.js` script tag: React components load @adtrue/js themselves.
 - MUST NOT call `AdtrueUI.init` / `AdtrueUI.destroy` (or `init`/`destroy` from @adtrue/js) in React code; client components attach and detach their behavior on mount and unmount.
-- Static components (no `"use client"`, see `react.client` in components.json) MUST stay usable in Server Components: never add hooks to them in app code wrappers that are not marked `"use client"`.
-- Next.js: set `experimental.optimizePackageImports: ["@adtrue/react"]` in next.config, otherwise every page ships every client component and @adtrue/js.
-- When the dist is not served at `/adtrue-ui` (for example under a Next.js `basePath`), set the build-time env `ADTRUE_UI_BASE` to its URL (Next.js: `env: { ADTRUE_UI_BASE: `${basePath}/adtrue-ui` }` in next.config). Icons (sprite) and `ADTRUE_UI_BASE` from `@adtrue/icons` follow it; a single `<Icon sprite="…">` prop overrides one icon.
+- Static components (no `"use client"`, see `react.client` in components.json) MUST stay usable in Server Components.
+- Next.js MUST set `experimental.optimizePackageImports` to include `@adtrue/react`, otherwise every page ships every client component and @adtrue/js.
+- When the dist is not served at `/adtrue-ui` (for example under a Next.js `basePath`), set the build-time env `ADTRUE_UI_BASE` to its URL; the recipe shows the next.config line. Icons follow it; an `<Icon sprite>` prop overrides one icon.
+- Icons drawn by `@adtrue/js` (tag remove, calendar toggle, toast, upload) find the sprite from an icon already on the page, else from the `adtrue.js` script URL. With a bundler under a sub path and no icon on the page, set `<html data-at-sprite="{base}/icons/sprite.svg">`.
 - Controlled props: pickers, tabs, dialogs and menus take `value`/`onValueChange` or `open`/`onOpenChange`; the parent's value wins after every user change.
 - Prefer the component's own props and parts over adding `className`; `className` is merged onto the root and must still use only registry classes (AT-CLASS-01).
 

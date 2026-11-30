@@ -29,9 +29,16 @@ export function Chat({ title, titleId, tools, variant = "page", titleProps, clas
   );
 }
 
+export interface ChatLogProps extends HTMLAttributes<HTMLDivElement> {
+  /**
+   * An answer is still arriving: the log is aria-busy so screen readers read the finished answer,
+   * not every chunk. Inside Chat the behavior also sets this from any Message with `streaming`.
+   */
+  streaming?: boolean;
+}
 /** Message log: role="log" with polite announcements; follows new messages only while the reader is at the bottom. */
-export function ChatLog({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cx("at-chat__log", className)} role="log" aria-live="polite" aria-label="Hội thoại" tabIndex={0} {...rest} />;
+export function ChatLog({ streaming, className, ...rest }: ChatLogProps) {
+  return <div className={cx("at-chat__log", className)} role="log" aria-live="polite" aria-label="Hội thoại" tabIndex={0} aria-busy={streaming ? true : undefined} {...rest} />;
 }
 export const ChatFoot = part("at-chat__foot", "div", "ChatFoot");
 export const ChatNote = part("at-chat__note", "p", "ChatNote");

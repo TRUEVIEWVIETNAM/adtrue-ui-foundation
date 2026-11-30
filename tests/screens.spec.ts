@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { screenPages } from "../apps/demo-html/screens";
 import { scanFile } from "../packages/lint/src/scan";
-import { openScreen, SCREEN_ORIGIN } from "./screens-helpers";
+import { openScreen, SCREEN_ORIGIN, screenUrl } from "./screens-helpers";
 
 const DIR = join(import.meta.dirname, "..", "apps", "demo-html", "screens");
 const ORIGIN = SCREEN_ORIGIN;
@@ -55,3 +55,27 @@ test("dashboard follows mockup E: stat strip, chart card, 'screens needing atten
   expect(tops[1]).toBeLessThan(tops[2]);
   await expect(page.locator(".at-table caption")).toContainText("cần chú ý");
 });
+
+for (const [name, url] of [["HTML", screenUrl("assistant.html")], ["Next", "http://localhost:4500/screens/assistant"]] as const) {
+  test(`assistant (${name}): asking keeps the page, names who speaks, and the log is busy only while streaming`, async ({ page }, info) => {
+    test.skip(info.project.name !== "light");
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(url);
+    await page.waitForLoadState("load");
+    const log = page.locator(".at-chat__log");
+    const before = await page.locator(".at-message").count();
+    const box = page.locator(".at-composer__input");
+    // The composer behavior is attached (Next hydrated) once the textarea is a combobox.
+    await expect(box).toHaveAttribute("role", "combobox");
+    await box.fill("Lượt phát hôm nay");
+    await box.press("Enter");
+    await expect(log).toHaveAttribute("aria-busy", "true");
+    await expect(page.locator(".at-message")).toHaveCount(before + 2);
+    await expect(page.locator(".at-message[data-state=streaming]")).toHaveCount(0);
+    await expect(log).not.toHaveAttribute("aria-busy", /.*/);
+    expect(page.url()).toBe(url);
+    await expect(box).toHaveValue("");
+    const authors = await page.locator(".at-message").evaluateAll((els) => els.slice(-2).map((m) => m.querySelector(".at-message__author")?.textContent ?? null));
+    expect(authors).toEqual(["Bạn", "Trợ lý"]);
+  });
+}

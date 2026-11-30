@@ -1,0 +1,50 @@
+<?php
+/**
+ * @file
+ * AdTRUE UI app shell for Drupal 7 (navy sidebar, topbar, main content).
+ * Needs ADTRUE_THEME_preprocess_page() from template.php ($adtrue_menu, $adtrue_sprite)
+ * and its breadcrumb / menu_local_task(s) / menu_local_action functions ($breadcrumb, $tabs, $action_links).
+ * Regions: header (topbar), highlighted, help, content, sidebar_first, sidebar_second, footer.
+ */
+$adtrue_site = check_plain(strip_tags($site_name));
+?>
+<div class="at-shell" data-at-shell>
+  <div class="at-shell__sidebar">
+    <aside class="at-sidebar" id="at-nav" aria-label="<?php print t('Main navigation'); ?>">
+      <?php if ($logo): ?><div class="at-sidebar__brand"><img class="at-sidebar__logo" src="<?php print check_plain($logo); ?>" alt="<?php print $adtrue_site; ?>"></div><?php endif; ?>
+      <nav class="at-sidebar__nav" aria-label="<?php print t('Menu'); ?>">
+        <?php foreach ($adtrue_menu as $item): ?>
+          <a class="at-sidebar__item" href="<?php print check_plain($item['href']); ?>"<?php print $item['current'] ? ' aria-current="page"' : ''; ?>><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="<?php print check_plain($adtrue_sprite); ?>#at-icon-<?php print check_plain($item['icon']); ?>"/></svg><span class="at-sidebar__label"><?php print $item['title']; ?></span></a>
+        <?php endforeach; ?>
+      </nav>
+      <a class="at-sidebar__close" href="#"><?php print t('Close menu'); ?></a>
+    </aside>
+  </div>
+  <div class="at-shell__topbar">
+    <header class="at-topbar">
+      <a class="at-topbar__menu" href="#at-nav" aria-label="<?php print t('Open menu'); ?>"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="<?php print check_plain($adtrue_sprite); ?>#at-icon-menu"/></svg></a>
+      <span class="at-topbar__title"><?php print $adtrue_site; ?></span>
+      <span class="at-topbar__spacer"></span>
+      <?php print render($page['header']); ?>
+    </header>
+  </div>
+  <main class="at-shell__main" id="content">
+    <?php print $breadcrumb; ?>
+    <?php print render($page['highlighted']); ?>
+    <?php print $messages; ?>
+    <div class="at-page-header">
+      <div class="at-page-header__main">
+        <?php print render($title_prefix); ?>
+        <?php if ($title): ?><h1 class="at-page-header__title"><?php print $title; ?></h1><?php endif; ?>
+        <?php print render($title_suffix); ?>
+      </div>
+      <?php if ($action_links): ?><div class="at-page-header__actions"><?php print render($action_links); ?></div><?php endif; ?>
+    </div>
+    <?php print render($tabs); ?>
+    <?php print render($page['help']); ?>
+    <?php print render($page['content']); ?>
+    <?php if ($page['sidebar_first']): ?><aside aria-label="<?php print t('First sidebar'); ?>"><?php print render($page['sidebar_first']); ?></aside><?php endif; ?>
+    <?php if ($page['sidebar_second']): ?><aside aria-label="<?php print t('Second sidebar'); ?>"><?php print render($page['sidebar_second']); ?></aside><?php endif; ?>
+    <?php if ($page['footer']): ?><footer><?php print render($page['footer']); ?></footer><?php endif; ?>
+  </main>
+</div>

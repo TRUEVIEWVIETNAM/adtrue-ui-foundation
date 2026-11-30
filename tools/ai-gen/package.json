@@ -6,9 +6,12 @@
   "type": "module",
   "scripts": {},
   "dependencies": {
+    "@adtrue/css": "workspace:*",
     "@adtrue/icons": "workspace:*",
     "@adtrue/lint": "workspace:*",
-    "@adtrue/tokens": "workspace:*",
-    "@adtrue/css": "workspace:*"
+    "@adtrue/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.5"
   }
 }

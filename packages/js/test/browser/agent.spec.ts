@@ -50,6 +50,8 @@ test("chat sticks to the bottom only when the reader is at the bottom", async ({
 test("composer: Enter submits, Shift+Enter adds a line, IME composition never submits", async ({ page }) => {
   await load(page, "composer");
   await listen(page, ".at-composer", ["at:submit"]);
+  // The page handles the text: cancelling at:submit stops the native post and clears the box.
+  await page.locator(".at-composer").evaluate((el) => el.addEventListener("at:submit", (e) => e.preventDefault()));
   const box = page.locator(".at-composer__input");
   await box.fill("Màn hình nào offline?");
   await box.press("Enter");
