@@ -27,7 +27,7 @@ Extra details shown when a link is hovered or focused.
 ### States
 
 ```html
-<div><span class="at-hover-card" data-at-hover-card data-open-delay="0" data-close-delay="300"><a class="at-hover-card__target" href="#user">Nguyễn An</a><div class="at-hover-card__dropdown" role="dialog" aria-label="Thông tin Nguyễn An" hidden><p>Quản trị viên · Hà Nội</p></div></span></div>
+<div>Người tạo: <span class="at-hover-card" data-at-hover-card data-open-delay="0" data-close-delay="300"><a class="at-hover-card__target" href="#user">Nguyễn An</a><div class="at-hover-card__dropdown" role="dialog" aria-label="Thông tin Nguyễn An" hidden><p>Quản trị viên · Hà Nội</p></div></span></div>
 ```
 
 ## React
@@ -60,6 +60,7 @@ import { HoverCard } from "@adtrue/react";
 export default function Example() {
   return (
     <div>
+      Người tạo:{" "}
       <HoverCard target={<a href="#user">Nguyễn An</a>} label="Thông tin Nguyễn An" openDelay={0} closeDelay={300}>
         <p>Quản trị viên · Hà Nội</p>
       </HoverCard>
