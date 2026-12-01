@@ -22,8 +22,9 @@ jobs:
           if [ -n "$out" ]; then echo "$out"; echo "Run pnpm build and commit the result."; exit 1; fi
       # The Drupal 7 recipe is rendered with PHP CLI in tests (ubuntu-latest ships PHP).
       - run: php -v
-      - run: pnpm test
+      # Before the unit tests: the eval grader tests (evals/test) run axe in Chromium.
       - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test
       # Visual baselines are macOS renders; run them locally with `pnpm check`.
       - run: pnpm exec playwright test --grep-invert @visual
         env:

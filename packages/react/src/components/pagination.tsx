@@ -20,14 +20,30 @@ export function PaginationEllipsis() {
     </li>
   );
 }
-export function PaginationPrev({ label, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { label: string }) {
+/** `disabled` (first / last page): an inert, dimmed glyph that screen readers skip, not a link. */
+export function PaginationPrev({ label, disabled, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { label: string; disabled?: boolean }) {
+  if (disabled) {
+    return (
+      <span className="at-pagination__prev" aria-hidden="true">
+        <Icon name="chevron_left" size={16} />
+      </span>
+    );
+  }
   return (
     <a className="at-pagination__prev" aria-label={label} {...rest}>
       <Icon name="chevron_left" size={16} />
     </a>
   );
 }
-export function PaginationNext({ label, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { label: string }) {
+/** `disabled` (first / last page): an inert, dimmed glyph that screen readers skip, not a link. */
+export function PaginationNext({ label, disabled, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { label: string; disabled?: boolean }) {
+  if (disabled) {
+    return (
+      <span className="at-pagination__next" aria-hidden="true">
+        <Icon name="chevron_right" size={16} />
+      </span>
+    );
+  }
   return (
     <a className="at-pagination__next" aria-label={label} {...rest}>
       <Icon name="chevron_right" size={16} />
@@ -51,6 +67,7 @@ export interface PaginationProps extends HTMLAttributes<HTMLElement> {
   /** Auto mode: current page and page count (or compose the parts yourself). */
   page?: number;
   count?: number;
+  /** URL of a page; keep the list's other query parameters (filters, sort), e.g. (p) => `?q=${q}&page=${p}`. Default `?page=N`. */
   hrefFor?: (page: number) => string;
   labels?: { prev: string; next: string; summary: (page: number, count: number) => string };
 }
@@ -62,12 +79,12 @@ export function Pagination({ page, count, hrefFor = (p) => `?page=${p}`, labels,
     <nav className={cx("at-pagination", className)} {...rest}>
       {auto ? (
         <>
-          <PaginationPrev href={hrefFor(Math.max(1, page - 1))} label={l.prev} />
+          <PaginationPrev href={page > 1 ? hrefFor(page - 1) : undefined} label={l.prev} disabled={page <= 1} />
           <PaginationList>
             {paginationItems(page, count).map((p, i) => (p === "…" ? <PaginationEllipsis key={`e${i}`} /> : <PaginationPage key={p} href={hrefFor(p)} current={p === page}>{p}</PaginationPage>))}
           </PaginationList>
           <PaginationSummary>{l.summary(page, count)}</PaginationSummary>
-          <PaginationNext href={hrefFor(Math.min(count, page + 1))} label={l.next} />
+          <PaginationNext href={page < count ? hrefFor(page + 1) : undefined} label={l.next} disabled={page >= count} />
         </>
       ) : (
         children

@@ -22,6 +22,23 @@ pnpm exec adtrue-ui check src/ --format json
 
 Each finding has a rule ID, a location and a fix. Iterate until there are no errors.
 
+## Starter kit for projects
+
+Run once at the root of a project so its AI (Claude Code, Cursor, agents that read `AGENTS.md`) follows AdTRUE UI:
+
+```bash
+pnpm exec adtrue-ui init
+# projects that vendor the dist zip: node vendor/adtrue-ui-<version>/bin/adtrue-ui.mjs init
+```
+
+It writes three files with the path to the `ai/` folder filled in:
+
+- `AGENTS.md`: adds a block between `<!-- adtrue-ui:start -->` and `<!-- adtrue-ui:end -->` and keeps the rest; running it again only replaces that block.
+- `.claude/skills/adtrue-ui/SKILL.md`: a skill that makes the AI read the pattern → build → run `adtrue-ui check` → fix until clean.
+- `.cursor/rules/adtrue-ui.mdc`: the same rule for Cursor.
+
+Use `--only agents,claude,cursor` for a subset and `--ai-dir <path>` when `ai/` lives elsewhere. The source files are in [`ai/consumer/`](../../consumer/AGENTS.md).
+
 ## Suggested prompt
 
 > Use AdTRUE UI for this screen. Read `ai/llms.txt` first, follow `rules.md` and `tokens.md`, then run `adtrue-ui check` on the files you changed until it reports no errors.

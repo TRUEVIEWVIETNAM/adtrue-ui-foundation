@@ -53,10 +53,11 @@ FAPI forms keep their PHP; the theme functions in [recipes/drupal7/template.php]
 ## Check
 
 ```bash
-npx --no-install adtrue-ui check sites/all/themes/<theme> --migrate
+node vendor/adtrue-ui-{{VERSION}}/bin/adtrue-ui.mjs check sites/all/themes/<theme> --migrate
 ```
 
 ## Pitfalls
 
+- MUST NOT name a GET filter `q` (as in `?q=LED`): Drupal 7 routes on `$_GET['q']`, so with clean URLs the filter replaces the page path. Use `search` (or `keys`) and keep it in every paging link.
 - MUST NOT mix Bootstrap and AdTRUE classes on one element; convert a page fully, then move on.
 - Wrap a converted page in `.at-root` only when the page body is AdTRUE; Tabler pages keep their own body styles.

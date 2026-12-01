@@ -22,6 +22,23 @@ pnpm exec adtrue-ui check src/ --format json
 
 Mỗi lỗi có mã quy tắc, vị trí và cách sửa. AI sửa cho tới khi kết quả có 0 lỗi.
 
+## Bộ khởi động cho dự án
+
+Chạy một lần ở gốc repo dự án để AI của dự án (Claude Code, Cursor, các agent đọc `AGENTS.md`) tự làm theo AdTRUE UI:
+
+```bash
+pnpm exec adtrue-ui init
+# dự án chép zip dist vào vendor/: node vendor/adtrue-ui-<phiên bản>/bin/adtrue-ui.mjs init
+```
+
+Lệnh ghi ba file, đường dẫn tới thư mục `ai/` được điền sẵn:
+
+- `AGENTS.md`: thêm một khối nằm giữa `<!-- adtrue-ui:start -->` và `<!-- adtrue-ui:end -->`, giữ nguyên phần còn lại; chạy lại chỉ thay khối đó.
+- `.claude/skills/adtrue-ui/SKILL.md`: skill bắt AI làm theo vòng đọc pattern → dựng → chạy `adtrue-ui check` → sửa đến khi sạch.
+- `.cursor/rules/adtrue-ui.mdc`: quy tắc tương đương cho Cursor.
+
+Chỉ cần một phần thì dùng `--only agents,claude,cursor`; thư mục `ai/` ở chỗ khác thì dùng `--ai-dir <đường dẫn>`. Bản gốc của ba file nằm ở [`ai/consumer/`](../consumer/AGENTS.md).
+
 ## Gợi ý câu lệnh cho AI
 
 > Dùng AdTRUE UI cho giao diện này. Đọc `ai/llms.txt` trước, làm theo `rules.md` và `tokens.md`, rồi chạy `adtrue-ui check` trên các file đã sửa cho tới khi không còn lỗi.

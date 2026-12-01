@@ -39,6 +39,16 @@
 .at-pagination__next:hover {
   background-color: var(--at-color-surface-hover);
 }
+/* First / last page: prev or next is an inert <span aria-hidden="true">, dimmed and not hoverable. */
+.at-pagination__prev[aria-hidden="true"],
+.at-pagination__next[aria-hidden="true"] {
+  color: var(--at-color-text-subtle);
+  cursor: default;
+}
+.at-pagination__prev[aria-hidden="true"]:hover,
+.at-pagination__next[aria-hidden="true"]:hover {
+  background-color: transparent;
+}
 .at-pagination__page[aria-current="page"] {
   border-color: var(--at-color-primary);
   color: var(--at-color-link);

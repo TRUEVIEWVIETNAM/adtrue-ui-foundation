@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, type InputHTMLAttributes, type ReactNode } from "react";
+import { useCallback, type FieldsetHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
 import { cx } from "../utils/cx";
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
@@ -22,5 +22,19 @@ export function Checkbox({ label, indeterminate, labelProps, className, ...rest 
       <span className="at-checkbox__box" />
       {label != null && <span className="at-checkbox__label" {...labelProps}>{label}</span>}
     </label>
+  );
+}
+
+export interface CheckboxGroupProps extends FieldsetHTMLAttributes<HTMLFieldSetElement> {
+  legend: ReactNode;
+}
+
+/** <fieldset> with a <legend> around checkboxes that answer one question (several may be chosen). */
+export function CheckboxGroup({ legend, className, children, ...rest }: CheckboxGroupProps) {
+  return (
+    <fieldset className={cx("at-checkbox__group", className)} {...rest}>
+      <legend className="at-checkbox__legend">{legend}</legend>
+      {children}
+    </fieldset>
   );
 }

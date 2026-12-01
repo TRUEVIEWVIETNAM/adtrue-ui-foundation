@@ -26,7 +26,7 @@ Move an app that runs Tabler, Bootstrap 5 or AdminLTE (such as AdTRUE Cloud on D
 Run the checker in migrate mode on the theme and module templates. It lists every legacy class, CSS variable and icon with its replacement, and counts converted files:
 
 ```bash
-npx --no-install adtrue-ui check sites/all/themes/<theme> sites/all/modules/custom --migrate
+node vendor/adtrue-ui-{{VERSION}}/bin/adtrue-ui.mjs check sites/all/themes/<theme> sites/all/modules/custom --migrate
 ```
 
 A page is done when its files are clean (0 errors) in that output.

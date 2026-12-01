@@ -9,7 +9,7 @@ const repo = join(__dirname, "..", "..", "..");
 const files = generateAi(loadInputs(repo));
 const json = JSON.parse(files["components.json"]);
 const patternIds = [...new Set(screens.map((s) => s.pattern))];
-const frontMatter = (md: string) => /^---\ncomponents: \[([^\]]*)\]\n---/m.exec(md.split("\n").slice(1).join("\n"));
+const frontMatter = (md: string) => /^---\ncomponents: \[([^\]]*)\]\n---/.exec(md);
 const fences = (md: string) => [...md.matchAll(/```(html|tsx)\n([\s\S]*?)```/g)].map((m) => ({ lang: m[1], code: m[2] }));
 const section = (md: string, title: string) => md.split(/\n## /).find((s) => s.startsWith(title)) ?? "";
 

@@ -1,0 +1,9 @@
+---
+description: AdTRUE UI design system for every UI change
+globs: **/*.{tsx,jsx,html,php,tpl.php,blade.php,tmpl,gohtml,css}
+alwaysApply: false
+---
+
+Use AdTRUE UI for all UI. Read `{{AI_DIR}}/llms.txt` and the matching pattern in `{{AI_DIR}}/patterns/` first. Use only classes from `{{AI_DIR}}/components.json` and tokens from `{{AI_DIR}}/tokens.md` (React: `@adtrue/react`). After editing, run `{{CHECK_CMD}} <changed files>` (adtrue-ui check) and fix every finding by rule ID until it reports 0 errors.
+
+{{TOP_RULES}}

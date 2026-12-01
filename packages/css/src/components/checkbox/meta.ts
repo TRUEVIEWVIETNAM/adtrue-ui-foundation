@@ -30,12 +30,16 @@ export default defineComponent({
   "group": "input",
   "noJs": "Fully static (native control).",
   "a11y": [
-    "The native input stays in the DOM (visually hidden) so keyboard and screen readers work."
+    "The native input stays in the DOM (visually hidden) so keyboard and screen readers work.",
+    "Several checkboxes answering one question go in <fieldset class=\"at-checkbox__group\"> with <legend class=\"at-checkbox__legend\"> (React: CheckboxGroup); give them one name and a value each."
   ],
+  "freeElements": ["group", "legend"],
   "elements": [
     "input",
     "box",
-    "label"
+    "label",
+    "group",
+    "legend"
   ],
   "states": [
     {
@@ -76,6 +80,14 @@ export default defineComponent({
       },
       "file": "longtext.html",
       "longText": true
+    },
+    {
+      "id": "group",
+      "title": {
+        "vi": "Nhóm ô chọn",
+        "en": "Checkbox group"
+      },
+      "file": "group.html"
     }
   ]
 });

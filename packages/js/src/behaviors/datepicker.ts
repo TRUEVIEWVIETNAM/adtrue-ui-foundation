@@ -8,20 +8,22 @@ export const langOf = (el: Element) => el.closest("[lang]")?.getAttribute("lang"
 
 /**
  * Replace a native date input with a text input (display format) plus a hidden ISO input carrying the name.
- * Adopt mode: when the input is already text and a sibling `input[data-at-iso]` exists (framework-rendered), reuse them.
+ * Three starting points:
+ * - plain HTML: a native date input alone → the hidden input is created;
+ * - framework server render: a native date input (it submits without JavaScript) plus a nameless `input[data-at-iso]` twin
+ *   → the twin is reused and takes the name;
+ * - adopt mode: the input is already text and the twin already carries the name → both are used as rendered.
  * `onUserChange` fires when the user types a valid date or clears it.
  */
 export function splitDateInput(input: HTMLInputElement, lang: string, onUserChange?: (d: Date | null) => void) {
   const next = input.nextElementSibling;
-  const existing =
-    input.type === "date"
-      ? null
-      : (input.id && input.parentElement?.querySelector<HTMLInputElement>(`input[type="hidden"][data-at-iso="${CSS.escape(input.id)}"]`)) ||
-        (next instanceof HTMLInputElement && next.type === "hidden" && next.hasAttribute("data-at-iso") ? next : null);
-  const adopted = !!existing;
+  const twin =
+    (input.id && input.parentElement?.querySelector<HTMLInputElement>(`input[type="hidden"][data-at-iso="${CSS.escape(input.id)}"]`)) ||
+    (next instanceof HTMLInputElement && next.type === "hidden" && next.hasAttribute("data-at-iso") ? next : null);
+  const adopted = input.type !== "date" && !!twin;
   const name = input.getAttribute("name");
   const placeholder = input.getAttribute("placeholder");
-  const hidden = existing ?? generated(document.createElement("input"));
+  const hidden = twin ?? generated(document.createElement("input"));
   if (!adopted) {
     hidden.type = "hidden";
     hidden.setAttribute("data-at-iso", input.id || "");
@@ -34,7 +36,7 @@ export function splitDateInput(input: HTMLInputElement, lang: string, onUserChan
     // Keep the attribute in sync too, so form reset and server-rendered twins show the display format.
     if (input.value) input.setAttribute("value", input.value);
     else input.removeAttribute("value");
-    input.after(hidden);
+    if (!twin) input.after(hidden);
   }
   const set = (d: Date | null) => {
     hidden.value = d ? toISO(d) : "";
@@ -55,7 +57,7 @@ export function splitDateInput(input: HTMLInputElement, lang: string, onUserChan
     } else input.setAttribute("aria-invalid", "true");
   };
   input.addEventListener("change", onChange);
-  /** Put the native date input back (for destroy / Drupal detach); adopted markup is left as rendered. */
+  /** Put the native date input back (for destroy / Drupal detach); adopted markup is left as rendered, a framework's twin is kept. */
   const restore = () => {
     input.removeEventListener("change", onChange);
     if (adopted) return;
@@ -64,7 +66,8 @@ export function splitDateInput(input: HTMLInputElement, lang: string, onUserChan
     if (name) input.setAttribute("name", name);
     if (placeholder === null) input.removeAttribute("placeholder");
     else input.setAttribute("placeholder", placeholder);
-    hidden.remove();
+    if (twin) hidden.removeAttribute("name");
+    else hidden.remove();
   };
   return { hidden, set, get: () => fromISO(hidden.value), restore };
 }

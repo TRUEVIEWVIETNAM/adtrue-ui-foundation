@@ -46,7 +46,7 @@ None required. If you add `adtrue.js`, it enhances the same markup in place.
 ## Check
 
 ```bash
-npx --no-install adtrue-ui check web/templates --format json
+node vendor/adtrue-ui-{{VERSION}}/bin/adtrue-ui.mjs check web/templates --format json
 ```
 
 ## Pitfalls

@@ -2,11 +2,16 @@
 
 ## Install
 
-AdTRUE UI is not on npm. Put the release tarballs in `vendor/` and install them:
+AdTRUE UI is not on npm. Install the packages from the GitHub Release (the repository is public, no token needed). `@adtrue/lint` gives the `adtrue-ui` command (`check`, `init`) and the Stylelint / ESLint configs:
 
 ```bash
-pnpm add ./vendor/adtrue-react-<version>.tgz ./vendor/adtrue-js-<version>.tgz ./vendor/adtrue-icons-<version>.tgz
+pnpm add {{RELEASE_URL:react}} {{RELEASE_URL:css}} {{RELEASE_URL:js}} {{RELEASE_URL:icons}}
+pnpm add -D {{RELEASE_URL:lint}}
 ```
+
+Each tarball's own `@adtrue/*` dependencies point at the same release, so every package resolves once. To install from files in `vendor/` instead, also map every `@adtrue/*` to its vendored file in `pnpm.overrides`; otherwise the nested URLs install a second copy of `@adtrue/js`.
+
+Then run `pnpm exec adtrue-ui init` once so the project's AI follows AdTRUE UI.
 
 Copy the CSS dist (from `adtrue-ui-dist-<version>.zip`) to `public/adtrue-ui/` (commit it, or copy it in a `predev` / `prebuild` script).
 
@@ -100,6 +105,19 @@ export function NameForm({ action }: { action: (data: FormData) => Promise<void>
 
 ```bash
 pnpm exec adtrue-ui check app components --format json
+```
+
+Editor and CI: the same rules as Stylelint and ESLint configs (`@adtrue/lint` ships both; ESLint needs your TypeScript parser for `.ts/.tsx`).
+
+```js
+// stylelint.config.mjs
+export { default } from "@adtrue/lint/stylelint";
+```
+
+```js
+// eslint.config.mjs
+import adtrue from "@adtrue/lint/eslint";
+export default [...adtrue]; // put your own config (e.g. typescript-eslint) before it
 ```
 
 ## Pitfalls

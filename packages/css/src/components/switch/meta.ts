@@ -12,25 +12,26 @@ export default defineComponent({
   },
   "use": {
     "vi": [
-      "Cài đặt có hiệu lực ngay"
+      "Cài đặt bật / tắt, có hiệu lực ngay hoặc khi bấm Lưu"
     ],
     "en": [
-      "Settings that apply immediately"
+      "On/off settings, applied at once or saved with a button"
     ]
   },
   "avoid": {
     "vi": [
-      "Lựa chọn trong form cần bấm Lưu (dùng checkbox)"
+      "Đồng ý điều khoản hoặc chọn nhiều mục trong danh sách (dùng checkbox)"
     ],
     "en": [
-      "Form choices saved with a button (use checkbox)"
+      "Agreeing to terms or picking several items from a list (use checkbox)"
     ]
   },
   "root": "at-switch",
   "group": "input",
   "noJs": "Fully static (native control).",
   "a11y": [
-    "<input type=\"checkbox\" role=\"switch\"> announces on/off."
+    "<input type=\"checkbox\" role=\"switch\"> announces on/off.",
+    "In a form, give it name and value (value=\"1\"); an unchecked switch submits nothing, so the server reads a missing field as off."
   ],
   "elements": [
     "input",

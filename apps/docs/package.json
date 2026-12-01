@@ -5,7 +5,7 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
-    "assets": "tsx scripts/copy-assets.ts && tsx scripts/gen-component-pages.ts && tsx scripts/gen-screen-pages.ts",
+    "assets": "tsx scripts/copy-assets.ts && tsx scripts/gen-component-pages.ts && tsx scripts/gen-screen-pages.ts && tsx scripts/gen-release-pages.ts",
     "dev": "pnpm assets && astro dev",
     "build": "pnpm assets && astro build",
     "preview": "astro preview"
@@ -13,11 +13,14 @@
   "dependencies": {
     "@adtrue/css": "workspace:*",
     "@adtrue/icons": "workspace:*",
+    "@adtrue/js": "workspace:*",
+    "@adtrue/react": "workspace:*",
     "@adtrue/tokens": "workspace:*",
     "@astrojs/markdown-remark": "^7.3.0",
     "@astrojs/starlight": "^0.43.2",
-    "astro": "^7.4.13",
-    "@adtrue/js": "workspace:*",
-    "@adtrue/react": "workspace:*"
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.5"
   }
 }

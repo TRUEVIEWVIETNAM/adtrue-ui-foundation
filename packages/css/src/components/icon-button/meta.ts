@@ -30,7 +30,8 @@ export default defineComponent({
   "group": "action",
   "noJs": "Fully static (native control).",
   "a11y": [
-    "Always give an aria-label; add a tooltip when the icon is not obvious."
+    "Always give an aria-label; add a tooltip when the icon is not obvious.",
+    "Use <button type=\"button\" class=\"at-icon-btn\"> for actions and <a class=\"at-icon-btn\" href=\"…\"> for navigation (edit pages); in a table row the label names the row: aria-label=\"Sửa Vincom LED 01\"."
   ],
   "modifiers": [
     "secondary",

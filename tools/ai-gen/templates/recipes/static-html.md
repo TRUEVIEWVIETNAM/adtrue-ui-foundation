@@ -35,7 +35,7 @@ Markup from `components/form-field.md`; one `at-field` per control, label `for` 
 ## Check
 
 ```bash
-npx --no-install adtrue-ui check . --format json
+node vendor/adtrue-ui-{{VERSION}}/bin/adtrue-ui.mjs check . --format json
 ```
 
 ## Pitfalls

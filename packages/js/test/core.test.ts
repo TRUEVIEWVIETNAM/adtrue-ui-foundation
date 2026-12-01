@@ -1,7 +1,10 @@
 // @vitest-environment happy-dom
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { define, destroy, init } from "../src/core";
 import { restoreFocus, trapFocus } from "../src/focus";
+import { version } from "../src/lib";
 
 let counter = 0;
 const nextName = () => `test-${++counter}`;
@@ -79,5 +82,9 @@ describe("focus", () => {
     document.getElementById("c")!.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", shiftKey: true, bubbles: true }));
     expect(document.activeElement?.id).toBe("z");
     release();
+  });
+
+  it("exposes version", () => {
+    expect(version).toBe(JSON.parse(readFileSync(join(__dirname, "..", "package.json"), "utf8")).version);
   });
 });

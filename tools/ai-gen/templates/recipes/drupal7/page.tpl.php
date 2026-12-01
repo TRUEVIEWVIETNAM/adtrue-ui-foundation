@@ -8,7 +8,8 @@
  */
 $adtrue_site = check_plain(strip_tags($site_name));
 ?>
-<div class="at-shell" data-at-shell>
+<?php /* at-root (body text and links use AdTRUE tokens) belongs on <body> in html.tpl.php; while other pages still use Tabler, keep it here on the shell. */ ?>
+<div class="at-shell at-root" data-at-shell>
   <div class="at-shell__sidebar">
     <aside class="at-sidebar" id="at-nav" aria-label="<?php print t('Main navigation'); ?>">
       <?php if ($logo): ?><div class="at-sidebar__brand"><img class="at-sidebar__logo" src="<?php print check_plain($logo); ?>" alt="<?php print $adtrue_site; ?>"></div><?php endif; ?>

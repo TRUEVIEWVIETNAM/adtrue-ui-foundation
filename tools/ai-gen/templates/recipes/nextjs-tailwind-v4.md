@@ -5,7 +5,7 @@
 Do everything in [nextjs-app-router.md](./nextjs-app-router.md) first, then add `@adtrue/tokens` (tarball) for the Tailwind theme.
 
 ```bash
-pnpm add ./vendor/adtrue-tokens-<version>.tgz
+pnpm add {{RELEASE_URL:tokens}}
 ```
 
 ## Load
@@ -42,6 +42,19 @@ Same as the Next.js recipe.
 
 ```bash
 pnpm exec adtrue-ui check app components --format json
+```
+
+Editor and CI: the same rules as Stylelint and ESLint configs (`@adtrue/lint` ships both; ESLint needs your TypeScript parser for `.ts/.tsx`).
+
+```js
+// stylelint.config.mjs
+export { default } from "@adtrue/lint/stylelint";
+```
+
+```js
+// eslint.config.mjs
+import adtrue from "@adtrue/lint/eslint";
+export default [...adtrue]; // put your own config (e.g. typescript-eslint) before it
 ```
 
 The checker flags arbitrary colors (`bg-[#5b3cc4]`, `text-[rgb(…)]`) as AT-COLOR-02.

@@ -52,4 +52,20 @@ describe("React in the AI files", () => {
     expect(rules).toContain("optimizePackageImports");
     expect(rules).toMatch(/MUST NOT call `AdtrueUI\.init`/);
   });
+
+  it("client components without a behavior do not mention an unknown behavior", () => {
+    for (const [name, body] of Object.entries(files)) if (name.startsWith("components/")) expect(body, name).not.toContain("attaches the `?` behavior");
+  });
+
+  it("React examples that use a docs helper ship the helper's source", () => {
+    for (const [name, body] of Object.entries(files)) {
+      if (!name.startsWith("components/")) continue;
+      for (const m of body.matchAll(/import \{([^}]+)\} from "\.\.\/_shared\/[\w-]+"/g)) {
+        for (const helper of m[1].split(",").map((x) => x.trim()).filter(Boolean)) {
+          expect(body, `${name}: ${helper}`).toMatch(new RegExp(`export (function|const) ${helper}\\b`));
+        }
+      }
+    }
+  });
 });
+

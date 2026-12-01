@@ -53,6 +53,8 @@ export default defineConfig({
         { label: "Component", translations: { en: "Components" }, items: componentGroups },
         { label: "Màn demo", translations: { en: "Screens" }, items: screenItems },
         { label: "Cho AI", translations: { en: "For AI" }, link: "/ai/" },
+        { label: "Tải về", translations: { en: "Download" }, link: "/download/" },
+        { label: "Nhật ký thay đổi", translations: { en: "Changelog" }, link: "/changelog/" },
       ],
     }),
   ],

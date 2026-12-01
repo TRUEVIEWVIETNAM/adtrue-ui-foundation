@@ -1,7 +1,7 @@
 {
   "$meta": {
-    "generated": "tools/ai-gen; do not edit; version 0.1.0",
-    "version": "0.1.0"
+    "generated": "tools/ai-gen; do not edit; version 1.0.0",
+    "version": "1.0.0"
   },
   "components": {
     "divider": {
@@ -1031,9 +1031,14 @@
       "elements": [
         "input",
         "box",
-        "label"
+        "label",
+        "group",
+        "legend"
       ],
-      "freeElements": [],
+      "freeElements": [
+        "group",
+        "legend"
+      ],
       "extraClasses": [],
       "states": [
         {
@@ -1054,13 +1059,15 @@
         "examples": [
           "basic.html",
           "states.html",
-          "longtext.html"
+          "longtext.html",
+          "group.html"
         ]
       },
       "react": {
         "import": "@adtrue/react",
         "components": [
-          "Checkbox"
+          "Checkbox",
+          "CheckboxGroup"
         ],
         "client": true,
         "props": [
@@ -3254,7 +3261,7 @@
           "message": "pagination nav needs aria-label"
         },
         {
-          "selector": ".at-pagination__prev, .at-pagination__next",
+          "selector": "a.at-pagination__prev, a.at-pagination__next",
           "requires": [
             "aria-label"
           ],
@@ -3269,7 +3276,8 @@
         "examples": [
           "basic.html",
           "states.html",
-          "longtext.html"
+          "longtext.html",
+          "first.html"
         ]
       },
       "react": {
@@ -3307,7 +3315,7 @@
             "name": "hrefFor",
             "type": "(page: number) => string",
             "required": false,
-            "description": ""
+            "description": "URL of a page; keep the list's other query parameters (filters, sort), e.g. (p) => `?q=${q}&page=${p}`. Default `?page=N`."
           },
           {
             "name": "labels",

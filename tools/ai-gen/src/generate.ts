@@ -6,6 +6,7 @@ import { components as cssComponents, type ComponentMeta } from "@adtrue/css/reg
 import { rules as lintRules, type Rule } from "@adtrue/lint";
 import type { TokenJson } from "@adtrue/tokens";
 import { readReactApi, type ReactComponentApi } from "./react-props";
+import { releaseUrl, tarballName, type PackageDir } from "../../release/assets";
 import { screens as demoScreens, type Screen } from "../../../apps/demo-html/screens";
 
 export interface AiInput {
@@ -30,6 +31,8 @@ export interface AiInput {
   drupal7: Record<string, string>;
   /** packages/lint/src/migrate-map.json (legacy class -> AdTRUE UI). */
   migrateMap: Record<string, unknown>;
+  /** Helpers some React examples import ("../_shared/<name>"): name -> source (packages/react/examples/_shared). */
+  reactShared?: Record<string, string>;
 }
 
 /** Read the real inputs from a built repo (tokens dist, lint rules, icon list). */
@@ -48,6 +51,9 @@ export function loadInputs(repo: string): AiInput {
       }),
     ),
     react: loadReact(join(repo, "packages", "react")),
+    reactShared: Object.fromEntries(
+      readdirSync(join(repo, "packages", "react", "examples", "_shared")).sort().map((f) => [f.replace(/\.tsx$/, ""), readFileSync(join(repo, "packages", "react", "examples", "_shared", f), "utf8")]),
+    ),
     screens: demoScreens,
     patterns: Object.fromEntries(
       readdirSync(join(repo, "tools", "ai-gen", "templates", "patterns"))
@@ -109,13 +115,15 @@ function loadReact(reactDir: string): AiInput["react"] {
   );
 }
 
-function reactSection(c: ComponentMeta, r: AiInput["react"][string] | undefined): string[] {
+function reactSection(c: ComponentMeta, r: AiInput["react"][string] | undefined, shared: Record<string, string> = {}): string[] {
   if (!r) return ["Not available in @adtrue/react; render the HTML above."];
   const fence = (code: string) => ["```tsx", code.trim(), "```"].join("\n");
   const out = [
     `Import from \`@adtrue/react\`: ${r.components.map((x) => `\`${x}\``).join(", ")}.`,
     r.client
-      ? `Client component (\`"use client"\`): it attaches the \`${c.behavior ?? "?"}\` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.`
+      ? c.behavior
+        ? `Client component (\`"use client"\`): it attaches the \`${c.behavior}\` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.`
+        : "Client component (`\"use client\"`): it needs the browser (a ref or state), not an @adtrue/js behavior. Use it from Server Components freely; only event-handler props need a client parent."
       : "Server-safe: no hooks and no JavaScript; use it in React Server Components.",
     "",
     fence(r.examples["basic.tsx"] ?? ""),
@@ -124,7 +132,15 @@ function reactSection(c: ComponentMeta, r: AiInput["react"][string] | undefined)
     const code = r.examples[ex.file.replace(/\.html$/, ".tsx")];
     if (code) out.push("", `### ${ex.title.en} (React)`, "", fence(code));
   }
-  const main = r.components[0];
+  // Examples that import a docs helper ("../_shared/layout") get its source, so the code above is complete.
+  const used = [...new Set(Object.values(r.examples).flatMap((code) => [...code.matchAll(/from "\.\.\/_shared\/([\w-]+)"/g)].map((m) => m[1])))];
+  for (const name of used) {
+    if (!shared[name]) continue;
+    out.push("", `### Helper used by the examples above (\`_shared/${name}.tsx\`)`, "", "These are docs helpers, not part of @adtrue/react: copy the parts you need.", "", fence(shared[name]));
+  }
+  // The props table is for the component named after the folder (Pagination, not PaginationList), else the first export.
+  const pascal = c.name.replace(/(^|-)(\w)/g, (_, __, ch: string) => ch.toUpperCase());
+  const main = r.components.includes(pascal) ? pascal : r.components[0];
   out.push("", `### Props of \`${main}\``, "");
   if (r.props.length) {
     out.push("| Prop | Type | Required | Description |", "|---|---|---|---|",
@@ -134,7 +150,7 @@ function reactSection(c: ComponentMeta, r: AiInput["react"][string] | undefined)
   return out;
 }
 
-function componentMd(c: ComponentMeta, examples: Record<string, string>, version: string, react?: AiInput["react"][string]): string {
+function componentMd(c: ComponentMeta, examples: Record<string, string>, version: string, react?: AiInput["react"][string], shared?: Record<string, string>): string {
   const fence = (html: string) => ["```html", html.trim(), "```"].join("\n");
   const out = [header(version), `# ${c.title.en}`, "", `Class root: \`${c.root}\` · group: ${c.group}${c.behavior ? ` · JS behavior: \`data-at-${c.behavior}\`` : ""}`, "",
     "## Purpose", "", c.summary.en, "",
@@ -144,7 +160,7 @@ function componentMd(c: ComponentMeta, examples: Record<string, string>, version
   for (const ex of c.examples.filter((e) => e.file !== "basic.html" && e.file !== "longtext.html")) {
     out.push("", `### ${ex.title.en}`, "", fence(examples[ex.file] ?? ""));
   }
-  out.push("", "## React", "", ...reactSection(c, react), "",
+  out.push("", "## React", "", ...reactSection(c, react, shared), "",
     "## Variants", "",
     `- Modifiers: ${c.modifiers.length ? c.modifiers.map((m) => `\`${c.root}--${m}\``).join(", ") : "none"}`,
     `- Elements: ${c.elements.length ? c.elements.map((e) => `\`${c.root}__${e}\``).join(", ") : "none"}`,
@@ -201,6 +217,30 @@ function componentsJson(input: AiInput) {
 }
 
 const header = (v: string) => `<!-- generated by tools/ai-gen; do not edit; version ${v} -->`;
+/** Adds the generated header; files with YAML front matter keep it first (skills, Cursor rules, patterns). */
+function withHeader(body: string, v: string): string {
+  const m = /^---\n[\s\S]*?\n---\n/.exec(body);
+  return m ? `${m[0]}${header(v)}\n${body.slice(m[0].length)}` : `${header(v)}\n${body}`;
+}
+
+/** The ten rules the starter kit (ai/consumer) repeats: the ones AI breaks most often. */
+export const TOP_RULES = ["AT-COLOR-01", "AT-COLOR-03", "AT-SPACE-01", "AT-TYPE-01", "AT-RADIUS-01", "AT-STYLE-01", "AT-FONT-01", "AT-CLASS-01", "AT-ARIA-01", "AT-NEST-01"] as const;
+
+const CONSUMER = [
+  ["AGENTS.md", "consumer/AGENTS.md"],
+  ["SKILL.md", "consumer/skills/adtrue-ui/SKILL.md"],
+  ["adtrue-ui.mdc", "consumer/cursor/adtrue-ui.mdc"],
+] as const;
+
+function consumerFiles(input: AiInput): Record<string, string> {
+  const top = TOP_RULES.map((id) => {
+    const r = input.rules.find((x) => x.id === id);
+    if (!r) throw new Error(`TOP_RULES: unknown rule ${id}`);
+    return `- **${r.id}** ${r.title}.`;
+  }).join("\n");
+  const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "templates", "consumer");
+  return Object.fromEntries(CONSUMER.map(([src, out]) => [out, withHeader(readFileSync(join(dir, src), "utf8").replace("{{TOP_RULES}}", top).trim() + "\n", input.version)]));
+}
 const cell = (s = "") => s.replace(/\|/g, "\\|").replace(/\n/g, " ");
 
 const GROUPS: [string, (n: string) => boolean][] = [
@@ -312,6 +352,8 @@ function llmsTxt(input: AiInput): string {
     header(input.version),
     "# AdTRUE UI Foundation",
     "",
+    `> Version: ${input.version}`,
+    "",
     "> The single UI standard for AdTRUE products (Next.js and server-rendered: Drupal 7, Go html/template, CodeIgniter/Laravel). Enterprise and restrained: no colorful blocks, no gradients except the logo, brand purple only for primary actions. Done means `adtrue-ui check` reports zero errors.",
     "",
     "## Start here",
@@ -335,6 +377,14 @@ function llmsTxt(input: AiInput): string {
     ...Object.keys(input.recipes).map((id) => `- [recipes/${id}.md](./recipes/${id}.md)`),
     ...Object.keys(input.drupal7).map((f) => `- [recipes/drupal7/${f}](./recipes/drupal7/${f}): Drupal 7 sample to copy into the theme`),
     "",
+    "## Starter kit (copy into your project)",
+    "",
+    "`adtrue-ui init` copies these into a project so its AI follows AdTRUE UI (paths filled in for you):",
+    "",
+    "- [consumer/AGENTS.md](./consumer/AGENTS.md): block for the project's AGENTS.md (the ten rules broken most often)",
+    "- [consumer/skills/adtrue-ui/SKILL.md](./consumer/skills/adtrue-ui/SKILL.md): Claude Code skill (read → build → check → fix until clean)",
+    "- [consumer/cursor/adtrue-ui.mdc](./consumer/cursor/adtrue-ui.mdc): Cursor rule",
+    "",
     "## Files",
     "",
     "- [rules.md](./rules.md)",
@@ -347,7 +397,7 @@ function llmsTxt(input: AiInput): string {
     "",
     "## Verify",
     "",
-    "Run the checker on the files you changed and fix every finding (the rule ID points into rules.md):",
+    "Run the checker on the files you changed and fix every finding (the rule ID points into rules.md). `--format json` prints an array of findings (`[]` when clean; `{ findings, progress }` with `--migrate`), each `{ file, line, column, ruleId, level, message, fix }`; the exit code is 1 when any finding is an error.",
     "",
     "```sh",
     "pnpm exec adtrue-ui check <path> --format json",
@@ -381,11 +431,16 @@ function withMap(md: string, map: Record<string, unknown>): string {
   return md.replace("{{MAP_TABLE}}", table).replace("{{MAP_PREFIXES}}", prefixes.map((p) => `\`${p.from}*\` → ${p.note}`).join(" "));
 }
 
+/** Fills {{VERSION}} and {{RELEASE_URL:<package>}} (the GitHub Release asset of this version). */
+function withRelease(md: string, version: string): string {
+  return md.replaceAll("{{VERSION}}", version).replace(/\{\{RELEASE_URL:(\w+)\}\}/g, (_, p: string) => releaseUrl(version, tarballName(p as PackageDir, version)));
+}
+
 /** A pattern file: the template plus links to the demo screens that follow it. */
 function patternMd(id: string, md: string, input: AiInput): string {
   const pages = input.screens.filter((s) => s.pattern === id).flatMap((s) => s.pages);
   const links = pages.map((p) => `- ${p.title.en}: [HTML](../examples/html/${p.file}) · [Next.js](../examples/next/${p.id}/page.tsx)`);
-  return [header(input.version), md.trim(), "", "## Example", "", ...(links.length ? links : ["- (No demo screen yet.)"]), ""].join("\n");
+  return withHeader([md.trim(), "", "## Example", "", ...(links.length ? links : ["- (No demo screen yet.)"]), ""].join("\n"), input.version);
 }
 
 /** Build the ai/ file set (path -> content). Deterministic: no timestamps. */
@@ -395,16 +450,17 @@ export function generateAi(input: AiInput): Record<string, string> {
   const tokens = tokensMd(input);
   const strip = (s: string) => s.split("\n").slice(1).join("\n");
   const comps = Object.fromEntries(
-    input.components.map((c) => [`components/${c.name}.md`, componentMd(c, input.examples[c.name] ?? {}, input.version, input.react[c.name])]),
+    input.components.map((c) => [`components/${c.name}.md`, componentMd(c, input.examples[c.name] ?? {}, input.version, input.react[c.name], input.reactShared)]),
   );
   const patterns = Object.fromEntries(Object.entries(input.patterns).map(([id, md]) => [`patterns/${id}.md`, patternMd(id, md, input)]));
-  const recipes = Object.fromEntries(Object.entries(input.recipes).map(([id, md]) => [`recipes/${id}.md`, [header(input.version), withMap(md, input.migrateMap).trim(), ""].join("\n")]));
+  const recipes = Object.fromEntries(Object.entries(input.recipes).map(([id, md]) => [`recipes/${id}.md`, [header(input.version), withRelease(withMap(md, input.migrateMap), input.version).trim(), ""].join("\n")]));
   const drupal = Object.fromEntries(Object.entries(input.drupal7).map(([f, body]) => [`recipes/drupal7/${f}`, body]));
   const examples = Object.fromEntries(Object.entries(input.exampleFiles).map(([p, body]) => [`examples/${p}`, body]));
   const tree = [header(input.version), readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "templates", "decision-tree.md"), "utf8").trim(), ""].join("\n");
   return {
     ...comps,
     ...patterns,
+    ...consumerFiles(input),
     ...recipes,
     ...drupal,
     ...examples,

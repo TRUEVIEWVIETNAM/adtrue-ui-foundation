@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scanFile } from "../../../packages/lint/src/scan";
 import { generateAi, loadInputs } from "../src/generate";
+import { releaseUrl, tarballName } from "../../release/assets";
 
 const repo = join(__dirname, "..", "..", "..");
 const files = generateAi(loadInputs(repo));
@@ -20,6 +21,30 @@ describe("ai/recipes", () => {
     for (const s of STACKS) {
       expect(recipe(s), s).toBeTruthy();
       for (const h of SECTIONS) expect(recipe(s), `${s}: ## ${h}`).toContain(`\n## ${h}\n`);
+    }
+  });
+
+  it("Next.js recipes install from the release URLs, with @adtrue/lint as a dev dependency", () => {
+    const v = loadInputs(repo).version;
+    const md = recipe("nextjs-app-router");
+    for (const p of ["react", "css", "js", "icons"] as const) expect(md, p).toContain(releaseUrl(v, tarballName(p, v)));
+    expect(md).toContain(`pnpm add -D ${releaseUrl(v, tarballName("lint", v))}`);
+    expect(md).not.toContain("./vendor/adtrue-react");
+    expect(recipe("nextjs-tailwind-v4")).toContain(releaseUrl(v, tarballName("tokens", v)));
+  });
+
+  it("server-rendered recipes run the checker shipped in the dist zip", () => {
+    const v = loadInputs(repo).version;
+    for (const s of ["drupal7-tabler", "go-html-template", "codeigniter-laravel", "static-html", "migrate-from-tabler-bootstrap"]) {
+      expect(recipe(s), s).not.toContain("npx --no-install adtrue-ui");
+      expect(recipe(s), s).toContain(`node vendor/adtrue-ui-${v}/bin/adtrue-ui.mjs check`);
+    }
+  });
+
+  it("Next.js recipes show the Stylelint and ESLint configs", () => {
+    for (const s of ["nextjs-app-router", "nextjs-tailwind-v4"]) {
+      expect(recipe(s), s).toContain('from "@adtrue/lint/stylelint"');
+      expect(recipe(s), s).toContain('from "@adtrue/lint/eslint"');
     }
   });
 

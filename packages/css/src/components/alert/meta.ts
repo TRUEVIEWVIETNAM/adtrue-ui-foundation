@@ -30,7 +30,9 @@ export default defineComponent({
   "root": "at-alert",
   "noJs": "The close control is a form/link handled by the server.",
   "a11y": [
-    "role=\"status\" for info and success, role=\"alert\" for warning and danger."
+    "role=\"status\" for info and success, role=\"alert\" for warning and danger.",
+    "A one-line message is the title alone (at-alert__title, no at-alert__text).",
+    "After a redirect (POST → GET ?saved=1) the alert is part of the page on load: put it right under the page header, above the content, so it is the first thing read; no focus move is needed."
   ],
   "modifiers": [
     "success",

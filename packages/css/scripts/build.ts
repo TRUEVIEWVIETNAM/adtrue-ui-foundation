@@ -32,10 +32,14 @@ for (const c of components) {
   writeFileSync(join(dist, "components", `${c.name}.css`), cssText);
   cpSync(join(dir, "examples"), join(dist, "examples", c.name), { recursive: true });
 }
-const full = `${await bundle("index.css")}\n${componentCss.join("\n")}`;
-writeFileSync(join(dist, "adtrue.css"), full);
-writeFileSync(join(dist, "adtrue.min.css"), minify(full, "adtrue.css"));
-writeFileSync(join(dist, "adtrue-reset.css"), await bundle("reset.css"));
+const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+// First line of every CSS file (kept in .min); the version is also readable at runtime as --at-version.
+const banner = `/*! AdTRUE UI ${version} */`;
+const versionCss = `@layer at.tokens {\n  :root { --at-version: "${version}"; }\n}`;
+const full = `${await bundle("index.css")}\n${versionCss}\n${componentCss.join("\n")}`;
+writeFileSync(join(dist, "adtrue.css"), `${banner}\n${full}`);
+writeFileSync(join(dist, "adtrue.min.css"), `${banner}\n${minify(full, "adtrue.css")}`);
+writeFileSync(join(dist, "adtrue-reset.css"), `${banner}\n${await bundle("reset.css")}`);
 
 const fontDir = join(dirname(require.resolve("@fontsource-variable/inter/package.json")), "files");
 for (const subset of ["vietnamese", "latin-ext", "latin"]) {

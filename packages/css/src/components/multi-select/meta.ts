@@ -21,10 +21,10 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "2–5 lựa chọn (dùng checkbox)"
+      "Vài lựa chọn ngắn mà form còn chỗ để hiện hết (dùng nhóm checkbox)"
     ],
     "en": [
-      "2–5 options (use checkboxes)"
+      "A few short options with room to show them all (use a checkbox group)"
     ]
   },
   "root": "at-multiselect",

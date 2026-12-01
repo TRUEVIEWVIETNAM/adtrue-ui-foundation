@@ -1,7 +1,12 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { parseHTML } from "linkedom";
 import { beforeAll, describe, expect, it } from "vitest";
+import { assetNames, releaseUrl } from "../../../tools/release/assets";
+import { releaseVersion } from "../../../tools/version";
+import { writeCname } from "../scripts/copy-assets";
 
 const app = join(__dirname, "..");
 const repo = join(app, "..", "..");
@@ -163,4 +168,61 @@ describe("docs site build", () => {
     // the llms.txt link on the AI page resolves inside the base
     expect(existsSync(join(outSub, "llms.txt"))).toBe(true);
   });
+
+  it("download page links every release asset", () => {
+    const v = releaseVersion(repo);
+    for (const page of [join(outRoot, "download", "index.html"), join(outRoot, "en", "download", "index.html")]) {
+      const html = readFileSync(page, "utf8");
+      for (const name of assetNames(v)) expect(html, `${page}: ${name}`).toContain(releaseUrl(v, name));
+      expect(html, page).toContain("adtrue-ui init");
+      // adtrue-ui (init, check) comes from @adtrue/lint: the install command must include it.
+      expect(html, page).toContain(`pnpm add -D ${releaseUrl(v, "adtrue-lint-" + v + ".tgz")}`);
+    }
+  });
+
+  it("changelog page shows the current version", () => {
+    const v = releaseVersion(repo);
+    expect(readFileSync(join(outRoot, "changelog", "index.html"), "utf8")).toContain(v);
+    expect(readFileSync(join(outRoot, "en", "changelog", "index.html"), "utf8")).toContain(v);
+  });
+
+  it("every page has an English twin without Vietnamese prose", () => {
+    const VI = /[ạảãàáâậầấẩẫăắằặẳẵđêềếệểễơờớợởỡưừứựửữộồốổỗịỉĩìíọỏõòóụủũùúỵỷỹỳýẹẻẽèé]/i;
+    const pages = files(outRoot, ".html").map((f) => f.slice(outRoot.length + 1)).filter((f) => f !== "404.html");
+    const vi = pages.filter((f) => !f.startsWith("en/"));
+    const missing = vi.filter((f) => !pages.includes(`en/${f}`));
+    expect(missing).toEqual([]);
+    const leaks: string[] = [];
+    for (const f of pages.filter((p) => p.startsWith("en/") && !p.startsWith("en/changelog/"))) {
+      const { document } = parseHTML(readFileSync(join(outRoot, f), "utf8"));
+      const main = document.querySelector("main");
+      if (!main) continue;
+      // Live demos, code and embedded screens show the product's own (Vietnamese) UI text on purpose.
+      for (const el of main.querySelectorAll(".at-doc-example, pre, code, iframe, script, style, template, .expressive-code")) el.remove();
+      // Quoted UI strings ("Đã chép") are what the component shows, not prose.
+      const text = (main.textContent ?? "").replace(/"[^"]*"|“[^”]*”/g, " ");
+      const line = text.split(/(?<=[.!?])\s+|\n/).find((l) => VI.test(l));
+      if (line) leaks.push(`${f}: ${line.trim().slice(0, 120)}`);
+    }
+    expect(leaks).toEqual([]);
+  });
+
+  it("llms.txt is served and every link resolves", () => {
+    const llms = readFileSync(join(outRoot, "llms.txt"), "utf8");
+    expect(llms).toContain("> Version:");
+    const links = [...llms.matchAll(/\]\(\.\/([^)]+)\)/g)].map((m) => m[1]);
+    expect(links).toContain("consumer/AGENTS.md");
+    for (const l of links) expect(existsSync(join(outRoot, l)), l).toBe(true);
+  });
+
+  it("CNAME only when DOCS_CNAME is set", () => {
+    const dir = mkdtempSync(join(tmpdir(), "at-cname-"));
+    writeCname(dir, {});
+    expect(existsSync(join(dir, "CNAME"))).toBe(false);
+    writeCname(dir, { DOCS_CNAME: "ui.example.com" });
+    expect(readFileSync(join(dir, "CNAME"), "utf8")).toBe("ui.example.com\n");
+    writeCname(dir, {});
+    expect(existsSync(join(dir, "CNAME"))).toBe(false);
+  });
 });
+

@@ -5,10 +5,20 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
-    "grade": "tsx grade.ts"
+    "grade": "tsx grade.ts",
+    "prepare-run": "tsx prepare.ts"
   },
   "devDependencies": {
+    "@adtrue/css": "workspace:*",
+    "@adtrue/icons": "workspace:^",
     "@adtrue/lint": "workspace:*",
-    "linkedom": "^0.18.5"
+    "@adtrue/react": "workspace:^",
+    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "^1.49.0",
+    "linkedom": "^0.18.5",
+    "next": "15.5.29",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsx": "^4.19.2"
   }
 }

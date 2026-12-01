@@ -76,3 +76,23 @@
 .at-checkbox__input:indeterminate + .at-checkbox__box::after {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 7.25h9v1.5h-9z'/%3E%3C/svg%3E");
 }
+/* Several checkboxes answering one question: <fieldset class="at-checkbox__group"> with a <legend>. */
+.at-checkbox__group {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--at-space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.at-checkbox__legend {
+  margin: 0 0 var(--at-space-1);
+  padding: 0;
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-sm);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-sm);
+}

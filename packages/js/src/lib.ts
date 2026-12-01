@@ -27,4 +27,4 @@ export type { Behavior, Controller } from "./core";
 export { focusable, restoreFocus, trapFocus } from "./focus";
 export { toast, type ToastOptions } from "./behaviors/toast";
 export { fold } from "./text";
-export const version = "0.2.0";
+export const version = "1.0.0";

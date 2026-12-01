@@ -30,7 +30,9 @@ export default defineComponent({
   "root": "at-pagination",
   "noJs": "Fully static.",
   "a11y": [
-    "Mark the current page with aria-current=\"page\"."
+    "Mark the current page with aria-current=\"page\".",
+    "On the first page the previous control, and on the last page the next control, is an inert <span class=\"at-pagination__prev\" aria-hidden=\"true\"> (or __next) holding only the icon: no href, no label, not focusable. React's Pagination does this from page / count.",
+    "Page links keep the list's other query parameters (filters, sort): ?q=LED&page=2, not ?page=2. In React pass hrefFor."
   ],
   "elements": [
     "prev",
@@ -49,7 +51,7 @@ export default defineComponent({
       "message": "pagination nav needs aria-label"
     },
     {
-      "selector": ".at-pagination__prev, .at-pagination__next",
+      "selector": "a.at-pagination__prev, a.at-pagination__next",
       "requires": [
         "aria-label"
       ],
@@ -59,7 +61,18 @@ export default defineComponent({
   "modifiers": [],
   "states": [],
   "parents": [],
-  "mistakes": [],
+  "mistakes": [
+    {
+      "bad": "<a class=\"at-pagination__prev\" aria-disabled=\"true\">…</a> on page 1",
+      "good": "<span class=\"at-pagination__prev\" aria-hidden=\"true\"><svg class=\"at-icon\" …></svg></span>",
+      "why": "An <a> without href has no role, so aria-disabled is not allowed on it (axe: aria-prohibited-attr); an inert, hidden glyph keeps the layout and is skipped by screen readers."
+    },
+    {
+      "bad": "<a class=\"at-pagination__page\" href=\"?page=2\"> on a filtered list",
+      "good": "<a class=\"at-pagination__page\" href=\"?q=LED&amp;status=online&amp;page=2\">",
+      "why": "Paging must not drop the filters the user chose."
+    }
+  ],
   "examples": [
     {
       "id": "basic",
@@ -85,6 +98,14 @@ export default defineComponent({
       },
       "file": "longtext.html",
       "longText": true
+    },
+    {
+      "id": "first",
+      "title": {
+        "vi": "Trang đầu, giữ bộ lọc",
+        "en": "First page, filters kept"
+      },
+      "file": "first.html"
     }
   ]
 });

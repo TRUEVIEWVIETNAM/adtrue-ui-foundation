@@ -12,7 +12,9 @@
  * A form renders AdTRUE markup only when it opts in, so forms that are not
  * converted yet keep the old (Tabler/Bootstrap) markup:
  *   - set $form['#adtrue_ui'] = TRUE in your module's form builder or form_alter, or
- *   - list the form_id in the variable: variable_set('adtrue_ui_forms', array('screen_edit_form')).
+ *   - list the form_id in the variable: variable_set('adtrue_ui_forms', array('mymodule_screen_edit_form')).
+ *     The form_id is the name of the form builder function passed to drupal_get_form()
+ *     (for a builder mymodule_screen_edit_form(), the form_id is 'mymodule_screen_edit_form').
  *
  * Forms that do not opt in fall back to the base theme's function, else to core's.
  */
@@ -387,7 +389,8 @@ function ADTRUE_THEME_preprocess(&$variables, $hook) {
  *
  * Menu links set their icon with the 'data-icon' attribute (an icon name from
  * ai/tokens.md, Icons). Links that still carry a Font Awesome name ('data-fa')
- * are mapped with the icon entries of recipes/migrate-map.json; add pairs here.
+ * are mapped by the pairs in ADTRUE_THEME_at_menu_icon() below (fa-* icon names are not
+ * in migrate-map.json); add your menu's Font Awesome names there.
  * 'title' is escaped here; page.tpl.php escapes 'href' and 'icon'.
  */
 function ADTRUE_THEME_preprocess_page(&$variables) {

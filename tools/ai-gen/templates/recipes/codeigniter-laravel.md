@@ -46,7 +46,7 @@ The full shell (sidebar, topbar) is in `components/app-shell.md`; put it in the 
 ## Check
 
 ```bash
-npx --no-install adtrue-ui check resources/views --format json
+node vendor/adtrue-ui-{{VERSION}}/bin/adtrue-ui.mjs check resources/views --format json
 ```
 
 ## Pitfalls

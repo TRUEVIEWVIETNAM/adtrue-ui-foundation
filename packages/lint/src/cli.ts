@@ -1,5 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { init, type InitTarget } from "./init";
 import { legacyFindings } from "./migrate";
 import { scanFile, type Finding } from "./scan";
 
@@ -26,10 +28,48 @@ function* walk(path: string, isRoot = true): Generator<string> {
   }
 }
 
+const USAGE = "usage: adtrue-ui check <path...> [--format text|json] [--migrate]\n       adtrue-ui init [--ai-dir <path>] [--only agents,claude,cursor]\n";
+
+/** ai/ shipped next to this CLI: release zip (bin/../ai), package (dist/../ai), or the repo while developing. */
+function shippedAiDir(): string | undefined {
+  const here = dirname(fileURLToPath(import.meta.url));
+  return [join(here, "..", "ai"), join(here, "..", "..", "..", "ai")].find((d) => existsSync(join(d, "consumer", "AGENTS.md")));
+}
+
+function runInit(rest: string[]): number {
+  let aiDir: string | undefined;
+  let targets: InitTarget[] = ["agents", "claude", "cursor"];
+  for (let i = 0; i < rest.length; i++) {
+    if (rest[i] === "--ai-dir") aiDir = rest[++i];
+    else if (rest[i] === "--only") targets = (rest[++i] ?? "").split(",").filter(Boolean) as InitTarget[];
+    else {
+      process.stderr.write(`adtrue-ui init: unknown argument ${rest[i]}\n${USAGE}`);
+      return 2;
+    }
+  }
+  const bad = targets.filter((t) => !["agents", "claude", "cursor"].includes(t));
+  const shipped = shippedAiDir();
+  if (bad.length || !shipped) {
+    process.stderr.write(bad.length ? `adtrue-ui init: unknown target ${bad.join(", ")}\n${USAGE}` : "adtrue-ui init: the ai/ folder is missing next to this CLI\n");
+    return 2;
+  }
+  const cwd = process.cwd();
+  // Installed as a package: point at the stable node_modules/@adtrue/lint path, not pnpm's versioned real path.
+  const installed = existsSync(join(cwd, "node_modules", "@adtrue", "lint", "ai", "consumer"));
+  const defaultAi = installed ? "node_modules/@adtrue/lint/ai" : relative(cwd, resolve(shipped)) || ".";
+  const cli = relative(cwd, fileURLToPath(import.meta.url)).split("\\").join("/");
+  const checkCmd = installed ? "pnpm exec adtrue-ui check" : `node ${cli} check`;
+  const r = init({ cwd, aiDir: aiDir ?? defaultAi, kitDir: join(shipped, "consumer"), checkCmd, targets });
+  for (const f of r.written) process.stdout.write(`written  ${f}\n`);
+  for (const f of r.updated) process.stdout.write(`updated  ${f}\n`);
+  return 0;
+}
+
 function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
+  if (cmd === "init") return runInit(rest);
   if (cmd !== "check" || rest.length === 0) {
-    process.stderr.write("usage: adtrue-ui check <path...> [--format text|json] [--migrate]\n");
+    process.stderr.write(USAGE);
     return 2;
   }
   let format = "text";

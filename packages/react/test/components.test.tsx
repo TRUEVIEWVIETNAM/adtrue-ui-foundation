@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { Button, Checkbox, CommandPalette, Confirm, DataTable, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow } from "../src";
+import { Button, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -100,5 +100,42 @@ describe("Confirm cancelHref", () => {
   it("without cancelHref, Cancel still closes the dialog", () => {
     const html = renderToStaticMarkup(<Confirm id="c" title="T" description="D" confirmLabel="Xoá" />);
     expect(html).toContain("data-at-dialog-close");
+  });
+});
+
+describe("Pagination on the first and last page", () => {
+  it("page 1 renders an inert previous control, not a link", () => {
+    const html = renderToStaticMarkup(<Pagination aria-label="Phân trang" page={1} count={5} hrefFor={(p) => `/screens?q=LED&page=${p}`} />);
+    expect(html).toContain('<span class="at-pagination__prev" aria-hidden="true">');
+    expect(html).not.toMatch(/<a [^>]*class="at-pagination__prev"/);
+    expect(html).toMatch(/<a [^>]*class="at-pagination__next"[^>]*href="\/screens\?q=LED&amp;page=2"/);
+  });
+
+  it("the last page renders an inert next control", () => {
+    const html = renderToStaticMarkup(<Pagination aria-label="Phân trang" page={5} count={5} />);
+    expect(html).toContain('<span class="at-pagination__next" aria-hidden="true">');
+    expect(html).not.toMatch(/<a [^>]*class="at-pagination__next"/);
+  });
+});
+
+describe("date pickers work before JavaScript runs", () => {
+  it("DatePicker server markup submits ISO from a native date input", () => {
+    const html = renderToStaticMarkup(<DatePicker id="d" name="start" defaultValue="2026-11-30" />);
+    expect(html).toMatch(/<input class="at-input at-datepicker__input" id="d" type="date" name="start" value="2026-11-30"/);
+    expect(html).toMatch(/<input type="hidden" data-at-iso="d" value="2026-11-30"\/>/);
+  });
+
+  it("DateRangePicker server markup submits ISO from two native date inputs", () => {
+    const html = renderToStaticMarkup(<DateRangePicker id="r" legend="Khoảng ngày" defaultValue={{ from: "2026-12-01", to: "2026-12-31" }} />);
+    expect(html).toMatch(/id="r-from" type="date" name="from" value="2026-12-01"/);
+    expect(html).toMatch(/id="r-to" type="date" name="to" value="2026-12-31"/);
+    expect(html).not.toMatch(/type="hidden" data-at-iso="r-from" name=/);
+  });
+});
+
+describe("CheckboxGroup", () => {
+  it("wraps checkboxes in a fieldset with a legend", () => {
+    const html = renderToStaticMarkup(<CheckboxGroup legend="Màn hình"><Checkbox label="LED 01" name="screens" value="1" /></CheckboxGroup>);
+    expect(html).toMatch(/^<fieldset class="at-checkbox__group"><legend class="at-checkbox__legend">Màn hình<\/legend><label class="at-checkbox">/);
   });
 });

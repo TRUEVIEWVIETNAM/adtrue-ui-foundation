@@ -1,0 +1,116 @@
+/**
+ * Builds the release assets into release/ (or --out): one tarball per package and the dist zip.
+ * Usage: pnpm release:pack [--out <dir>]   (run after pnpm build)
+ */
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { zipSync } from "fflate";
+import { PACKAGES, releaseUrl, tarballName, zipName, type PackageDir } from "./assets";
+import { releaseNotes } from "./notes";
+
+export interface PackOptions {
+  repo: string;
+  outDir: string;
+  version: string;
+  commit: string;
+  date: string;
+  /** URL of a release asset (default: the GitHub Release of this version). */
+  baseUrl?: (file: string) => string;
+}
+
+const LICENSE = [
+  "AdTRUE UI",
+  "Bản quyền thuộc ATT Việt Nam. Không cấp quyền dùng lại.",
+  "Copyright ATT Vietnam. All rights reserved; no license to reuse is granted.",
+  "",
+].join("\n");
+
+const DEP_FIELDS = ["dependencies", "peerDependencies", "optionalDependencies"] as const;
+
+/** Files under dir, relative, sorted. */
+function walk(dir: string, base = dir): string[] {
+  return readdirSync(dir)
+    .sort()
+    .flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f), base) : [relative(base, join(dir, f)).split("\\").join("/")]));
+}
+
+function packPackage(repo: string, pkg: PackageDir, opts: PackOptions, url: (file: string) => string): string {
+  const dir = join(repo, "packages", pkg);
+  const tmp = mkdtempSync(join(tmpdir(), `adtrue-pack-${pkg}-`));
+  const aiCopy = join(dir, "ai");
+  try {
+    // @adtrue/lint ships the ai/ folder (llms.txt, rules, starter kit) next to its CLI.
+    if (pkg === "lint") cpSync(join(repo, "ai"), aiCopy, { recursive: true });
+    execFileSync("pnpm", ["pack", "--pack-destination", tmp], { cwd: dir, stdio: ["ignore", "pipe", "pipe"] });
+    const packed = readdirSync(tmp).find((f) => f.endsWith(".tgz"));
+    if (!packed) throw new Error(`pnpm pack wrote no tarball for ${pkg}`);
+    const x = join(tmp, "x");
+    mkdirSync(x);
+    execFileSync("tar", ["-xzf", join(tmp, packed), "-C", x]);
+    const pj = join(x, "package", "package.json");
+    const json = JSON.parse(readFileSync(pj, "utf8"));
+    for (const field of DEP_FIELDS) {
+      for (const dep of Object.keys(json[field] ?? {})) {
+        if (dep.startsWith("@adtrue/")) json[field][dep] = url(tarballName(dep.slice("@adtrue/".length) as PackageDir, opts.version));
+      }
+    }
+    delete json.devDependencies;
+    delete json.scripts;
+    writeFileSync(pj, JSON.stringify(json, null, 2) + "\n");
+    const out = join(opts.outDir, tarballName(pkg, opts.version));
+    execFileSync("tar", ["-czf", out, "-C", x, "package"]);
+    return out;
+  } finally {
+    if (pkg === "lint") rmSync(aiCopy, { recursive: true, force: true });
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+function distZip(repo: string, opts: PackOptions): string {
+  const root = `adtrue-ui-${opts.version}/`;
+  const css = join(repo, "packages", "css", "dist");
+  const files: Record<string, Uint8Array> = {};
+  const add = (name: string, data: Uint8Array | string) => (files[name] = typeof data === "string" ? new TextEncoder().encode(data) : data);
+  for (const f of ["adtrue.css", "adtrue.min.css", "adtrue-reset.css", "adtrue.js", "adtrue.esm.js"]) add(f, readFileSync(join(css, f)));
+  for (const d of ["fonts", "icons", "brand", "components"]) for (const f of walk(join(css, d))) add(`${d}/${f}`, readFileSync(join(css, d, f)));
+  add("tokens.json", readFileSync(join(repo, "packages", "tokens", "dist", "tokens.json")));
+  for (const f of walk(join(repo, "ai"))) add(`ai/${f}`, readFileSync(join(repo, "ai", f)));
+  add("bin/adtrue-ui.mjs", readFileSync(join(repo, "packages", "lint", "dist", "cli.js")));
+  add("VERSION", `${opts.version}\n`);
+  add("LICENSE.txt", LICENSE);
+  const hashes = Object.fromEntries(Object.keys(files).sort().map((f) => [f, `sha256-${createHash("sha256").update(files[f]).digest("hex")}`]));
+  add("manifest.json", JSON.stringify({ name: "adtrue-ui", version: opts.version, date: opts.date, commit: opts.commit, files: hashes }, null, 2) + "\n");
+  const zipped = zipSync(Object.fromEntries(Object.entries(files).map(([k, v]) => [root + k, v])), { level: 9 });
+  const out = join(opts.outDir, zipName(opts.version));
+  writeFileSync(out, zipped);
+  return out;
+}
+
+/** Writes every release asset; returns their paths. */
+export async function pack(opts: PackOptions): Promise<string[]> {
+  releaseNotes(readFileSync(join(opts.repo, "CHANGELOG.md"), "utf8"), opts.version);
+  for (const f of ["packages/css/dist/adtrue.css", "packages/lint/dist/cli.js", "packages/tokens/dist/tokens.json"]) {
+    if (!existsSync(join(opts.repo, f))) throw new Error(`${f} is missing: run pnpm build first`);
+  }
+  mkdirSync(opts.outDir, { recursive: true });
+  const url = opts.baseUrl ?? ((file: string) => releaseUrl(opts.version, file));
+  const out = PACKAGES.map((p) => packPackage(opts.repo, p, opts, url));
+  out.push(distZip(opts.repo, opts));
+  return out;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const repo = join(fileURLToPath(import.meta.url), "..", "..", "..");
+  const { releaseVersion } = await import("../version");
+  const i = process.argv.indexOf("--out");
+  const outDir = resolve(i > 0 ? process.argv[i + 1] : join(repo, "release"));
+  const version = releaseVersion(repo);
+  const commit = execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: repo, encoding: "utf8" }).trim();
+  rmSync(outDir, { recursive: true, force: true });
+  const files = await pack({ repo, outDir, version, commit, date: new Date().toISOString().slice(0, 10) });
+  for (const f of files) process.stdout.write(`${relative(process.cwd(), f)}\n`);
+}

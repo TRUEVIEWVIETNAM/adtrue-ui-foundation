@@ -12,11 +12,15 @@
     "test": "vitest run",
     "check": "pnpm build && pnpm test && playwright test && pnpm lint:ui",
     "ai": "tsx tools/ai-gen/src/generate.ts",
-    "lint:ui": "node packages/lint/dist/cli.js check packages/css/src apps/demo-html/screens apps/demo-next/app/screens"
+    "lint:ui": "node packages/lint/dist/cli.js check packages/css/src apps/demo-html/screens apps/demo-next/app/screens",
+    "changeset": "changeset",
+    "release:pack": "tsx tools/release/pack.ts",
+    "release:version": "changeset version && tsx tools/version.ts --sync && pnpm install --lockfile-only && pnpm ai"
   },
   "devDependencies": {
-    "@adtrue/tokens": "workspace:^0.1.0",
+    "@adtrue/tokens": "workspace:*",
     "@axe-core/playwright": "^4.10.1",
+    "@changesets/cli": "2.29.7",
     "@playwright/test": "^1.49.0",
     "@tabler/core": "1.4.0",
     "@tailwindcss/cli": "^4.1.17",
@@ -24,6 +28,7 @@
     "@types/node": "^22.10.0",
     "@types/pngjs": "^6.0.5",
     "culori": "^4.0.2",
+    "fflate": "0.8.2",
     "http-server": "^14.1.1",
     "pixelmatch": "^6.0.0",
     "pngjs": "^7.0.0",

@@ -23,10 +23,13 @@ jobs:
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - name: Build packages, ai/ and docs for the Pages base path
-        run: pnpm build
+        # A custom domain (repository variable DOCS_CNAME, set together with Settings → Pages → Custom domain)
+        # serves the site at the domain root; otherwise it lives under /adtrue-ui-foundation/ on github.io.
+        run: |
+          if [ -n "$DOCS_CNAME" ]; then export DOCS_SITE="https://$DOCS_CNAME" DOCS_BASE=/; else export DOCS_SITE=https://trueviewvietnam.github.io DOCS_BASE=/adtrue-ui-foundation/; fi
+          pnpm build
         env:
-          DOCS_SITE: https://trueviewvietnam.github.io
-          DOCS_BASE: /adtrue-ui-foundation/
+          DOCS_CNAME: ${{ vars.DOCS_CNAME }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

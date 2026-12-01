@@ -1,6 +1,6 @@
 {
   "name": "@adtrue/lint",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
@@ -8,22 +8,39 @@
     "adtrue-ui": "dist/cli.js"
   },
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./stylelint": "./dist/stylelint.js",
+    "./eslint": "./dist/eslint.js"
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "ai"
   ],
   "scripts": {
-    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --outfile=dist/cli.js \"--banner:js=#!/usr/bin/env node\nimport { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);\""
+    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --outfile=dist/cli.js \"--banner:js=#!/usr/bin/env node\nimport { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);\" && esbuild src/stylelint.ts src/eslint.ts --bundle --platform=node --format=esm --outdir=dist --external:stylelint --external:eslint \"--banner:js=import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);\""
   },
   "dependencies": {
-    "postcss": "^8.4.49",
-    "postcss-scss": "^4.0.9",
     "@adtrue/css": "workspace:*",
-    "linkedom": "^0.18.5"
+    "linkedom": "^0.18.5",
+    "postcss": "^8.4.49",
+    "postcss-scss": "^4.0.9"
   },
   "devDependencies": {
-    "esbuild": "^0.24.0"
+    "esbuild": "^0.24.0",
+    "eslint": "9.15.0",
+    "stylelint": "16.10.0"
+  },
+  "peerDependencies": {
+    "stylelint": ">=16",
+    "eslint": ">=9"
+  },
+  "peerDependenciesMeta": {
+    "stylelint": {
+      "optional": true
+    },
+    "eslint": {
+      "optional": true
+    }
   }
 }

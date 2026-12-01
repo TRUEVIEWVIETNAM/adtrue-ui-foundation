@@ -1,0 +1,40 @@
+name: Release
+# Push a tag v<version> (the version every @adtrue package carries) to publish a GitHub Release
+# with one tarball per package and the dist zip (spec §9). Nothing goes to npm.
+on:
+  push:
+    tags:
+      - "v*"
+permissions:
+  contents: write
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Tag matches the package version
+        run: |
+          v="$(node -p "require('./packages/css/package.json').version")"
+          if [ "v$v" != "$GITHUB_REF_NAME" ]; then echo "tag $GITHUB_REF_NAME does not match version $v"; exit 1; fi
+      - name: CHANGELOG.md has this version (before the long test run)
+        run: pnpm exec tsx tools/release/notes.ts "${GITHUB_REF_NAME#v}" > /dev/null
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test
+      - run: pnpm exec playwright test --grep-invert @visual
+        env:
+          CI: "true"
+      - run: pnpm release:pack
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pnpm exec tsx tools/release/notes.ts "${GITHUB_REF_NAME#v}" > release-notes.md
+          gh release create "$GITHUB_REF_NAME" release/* --title "AdTRUE UI ${GITHUB_REF_NAME#v}" --notes-file release-notes.md

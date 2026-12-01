@@ -1,9 +1,9 @@
 "use client";
-import { useState, type FieldsetHTMLAttributes, type HTMLAttributes, type ReactNode } from "react";
+import { useEffect, useState, type FieldsetHTMLAttributes, type HTMLAttributes, type ReactNode } from "react";
 import { Icon } from "@adtrue/icons";
 import { cx } from "../utils/cx";
-import { useBehaviorNode, useControlledValue } from "../utils/use-behavior";
 import { formatIsoDate } from "./date-picker";
+import { useBehaviorNode, useControlledValue } from "../utils/use-behavior";
 
 export interface DateRange {
   from: string;
@@ -28,6 +28,10 @@ export interface DateRangePickerProps extends Omit<FieldsetHTMLAttributes<HTMLFi
 export function DateRangePicker({ id, legend, nameFrom = "from", nameTo = "to", fromLabel = "Từ", toLabel = "Đến", value, defaultValue, onValueChange, lang, pickLabel = "Chọn khoảng ngày", legendProps, className, ...rest }: DateRangePickerProps) {
   // Last picked range: a re-render must not reset the hidden inputs (for type=hidden, defaultValue IS the value).
   const [picked, setPicked] = useState<DateRange>(defaultValue ?? { from: "", to: "" });
+  // Native date inputs submit ISO before JavaScript runs (see DatePicker); their initial values never change.
+  const [initial] = useState<DateRange>(value ?? defaultValue ?? { from: "", to: "" });
+  const [upgraded, setUpgraded] = useState(false);
+  useEffect(() => setUpgraded(true), []);
   const { ref, node, rev } = useBehaviorNode<HTMLFieldSetElement>({
     onChange: (v) => {
       setPicked(v as DateRange);
@@ -36,13 +40,11 @@ export function DateRangePicker({ id, legend, nameFrom = "from", nameTo = "to", 
   });
   useControlledValue(node, value, rev);
   const r = value ?? picked;
-  const fmt = lang ?? "vi";
-  const ph = fmt.startsWith("vi") ? "dd/mm/yyyy" : "yyyy-mm-dd";
   const field = (suffix: "from" | "to", label: ReactNode, name: string, iso: string) => (
     <>
       <label className="at-daterange__label" htmlFor={`${id}-${suffix}`}>{label}</label>
-      <input className={`at-input at-daterange__${suffix}`} id={`${id}-${suffix}`} type="text" placeholder={ph} defaultValue={formatIsoDate(iso, fmt) || undefined} />
-      <input type="hidden" data-at-iso={`${id}-${suffix}`} name={name} defaultValue={iso} />
+      <input className={`at-input at-daterange__${suffix}`} id={`${id}-${suffix}`} type={upgraded ? "text" : "date"} name={upgraded ? undefined : name} defaultValue={(upgraded ? formatIsoDate(iso, lang ?? "vi") : initial[suffix]) || undefined} />
+      <input type="hidden" data-at-iso={`${id}-${suffix}`} name={upgraded ? name : undefined} defaultValue={iso} />
     </>
   );
   return (

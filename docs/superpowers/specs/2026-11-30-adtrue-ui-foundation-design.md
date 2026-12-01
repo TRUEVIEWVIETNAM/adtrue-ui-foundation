@@ -307,6 +307,12 @@ Mỗi màn có đủ bốn tổ hợp: sáng và tối, desktop và điện tho�
   - Dự án SSR (Drupal, Go, CodeIgniter) **chép thư mục dist vào repo của mình** (vendor), không tải từ CDN lúc chạy.
   - Trang docs có trang "Tải về" dẫn tới từng bản phát hành.
   - Tên `@adtrue/*` chỉ là tên gói nội bộ trong monorepo và trong tarball.
+  - **Đánh dấu phiên bản trong bản phát hành** (làm ở M5), để dự án chép dist vào `vendor/` biết mình đang dùng bản nào:
+    - thư mục trong zip có số phiên bản (`adtrue-ui-1.2.0/`), kèm file `VERSION` và `manifest.json` (phiên bản, ngày build, commit, mã băm từng file);
+    - dòng chú thích `/*! AdTRUE UI <phiên bản> */` ở đầu CSS và JS, giữ lại cả trong bản `.min`;
+    - đọc được lúc chạy: `AdtrueUI.version` (JS) và `--at-version` (CSS); `ai/llms.txt` ghi số phiên bản;
+    - Changesets chế độ "fixed": mọi gói chung một số phiên bản (hiện `@adtrue/js` 0.2.0, các gói khác 0.1.0).
+  - **GitHub Packages:** không dùng *(M5)*. Repo đang công khai, nên URL tarball của GitHub Release cài được mà không cần token. Nếu repo chuyển sang riêng tư thì xét lại: cần token, hoặc dùng GitHub Packages (scope trùng tên tổ chức, các gói phải bỏ `"private": true`).
 
 ## 10. Lộ trình
 
