@@ -33,6 +33,8 @@ export const daterange: Behavior = {
     pop.append(presets, cals);
     if (!toggle.isConnected) el.append(toggle);
     if (!pop.isConnected) el.append(pop);
+    // With JS the two fields and the button look like one field (CSS); without JS they stay two labelled fields.
+    el.setAttribute("data-state", "ready");
 
     const today = () => new Date(new Date().setHours(0, 0, 0, 0));
     let a: Date | null = from.get();
@@ -138,6 +140,7 @@ export const daterange: Behavior = {
       },
     });
     return () => {
+      el.removeAttribute("data-state");
       controllers.delete(el);
       stopOutside();
       close(false);

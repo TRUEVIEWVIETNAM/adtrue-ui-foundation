@@ -12,11 +12,16 @@
   font-family: var(--at-font-sans);
   color: var(--at-color-text);
 }
+/* Same look as a field label (at-field__label). */
 .at-daterange__legend {
-  margin: 0 0 var(--at-space-2);
+  float: none;
+  width: auto;
+  margin: 0 0 var(--at-space-1);
   padding: 0;
-  font-size: var(--at-font-size-sm);
+  color: var(--at-color-text);
+  font-size: var(--at-font-size-md);
   font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-sm);
 }
 .at-daterange__label {
   color: var(--at-color-text-muted);
@@ -86,4 +91,74 @@
 .at-daterange__from,
 .at-daterange__to {
   min-width: 0;
+}
+/*
+ * With JS (data-state="ready"): one field like Mantine's range DatePickerInput — "from – to" and the calendar
+ * button inside a single 36px frame (drawn by ::before as a grid item); the labels stay for screen readers.
+ */
+.at-daterange[data-state="ready"] {
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  gap: 0;
+}
+.at-daterange[data-state="ready"]::before {
+  content: "";
+  grid-row: 1;
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  height: var(--at-size-control-md);
+  border: 1px solid var(--at-color-border-input);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  transition: border-color var(--at-duration-fast) var(--at-easing-standard);
+}
+.at-daterange[data-state="ready"]:focus-within::before {
+  border-color: var(--at-color-primary);
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: -1px;
+}
+.at-daterange[data-state="ready"]::after {
+  content: "–";
+  grid-row: 1;
+  grid-column: 2;
+  padding: 0 var(--at-space-1);
+  color: var(--at-color-text-muted);
+}
+.at-daterange[data-state="ready"] > .at-daterange__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.at-daterange[data-state="ready"] > .at-daterange__from,
+.at-daterange[data-state="ready"] > .at-daterange__to {
+  grid-row: 1;
+  min-height: 0;
+  height: calc(var(--at-size-control-md) - 2px);
+  border-color: transparent;
+  background-color: transparent;
+}
+/* "from" is as wide as one date (dd/mm/yyyy), so "– to" follows it as in one line of text. */
+.at-daterange[data-state="ready"] > .at-daterange__from {
+  grid-column: 1;
+  width: calc(10.5ch + var(--at-space-3) + var(--at-space-1));
+  padding-right: var(--at-space-1);
+  font-variant-numeric: tabular-nums;
+}
+.at-daterange[data-state="ready"] > .at-daterange__to {
+  grid-column: 3;
+  padding-left: var(--at-space-1);
+  font-variant-numeric: tabular-nums;
+}
+.at-daterange[data-state="ready"] > .at-daterange__from:focus,
+.at-daterange[data-state="ready"] > .at-daterange__to:focus {
+  outline: none;
+}
+.at-daterange[data-state="ready"] > .at-daterange__toggle {
+  grid-row: 1;
+  grid-column: 4;
+  margin-right: var(--at-space-1);
 }

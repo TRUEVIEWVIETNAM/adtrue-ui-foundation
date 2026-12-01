@@ -9,7 +9,8 @@
   --sl-color-black: var(--at-color-surface);
   --sl-color-bg: var(--at-color-surface);
   --sl-color-bg-nav: var(--at-color-surface);
-  --sl-color-bg-sidebar: var(--at-color-bg);
+  /* Sidebar on the same surface as the content (no grey panel). */
+  --sl-color-bg-sidebar: var(--at-color-surface);
   --sl-color-hairline: var(--at-color-border);
   --sl-color-hairline-light: var(--at-color-border);
   --sl-color-hairline-shade: var(--at-color-border);
@@ -125,4 +126,9 @@ body { font-feature-settings: "tnum" 1; }
   height: 720px;
   border: 0;
   transform-origin: top center;
+}
+
+/* Starlight Nova: the language select is sized for short names; "Tiếng Việt" needs a little more. */
+starlight-lang-select select {
+  --sl-select-width: 8.5em;
 }

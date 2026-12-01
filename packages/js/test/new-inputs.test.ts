@@ -237,3 +237,10 @@ describe("user feedback: clicking a date-like field opens its picker", () => {
     expect(root.querySelector<HTMLElement>(".at-daterange__popover")!.hidden).toBe(false);
   });
 });
+
+it("date-range marks itself ready (one-field look) and clears it on destroy", () => {
+  const root = mount('<fieldset class="at-daterange" data-at-daterange><legend class="at-daterange__legend">K</legend><label class="at-daterange__label" for="q-f">Từ</label><input class="at-input at-daterange__from" id="q-f" type="date"><label class="at-daterange__label" for="q-t">Đến</label><input class="at-input at-daterange__to" id="q-t" type="date"></fieldset>');
+  expect(root.getAttribute("data-state")).toBe("ready");
+  destroy(document);
+  expect(root.hasAttribute("data-state")).toBe(false);
+});

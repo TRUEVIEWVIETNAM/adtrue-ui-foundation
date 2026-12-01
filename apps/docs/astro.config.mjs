@@ -1,5 +1,6 @@
 // @ts-check
 import starlight from "@astrojs/starlight";
+import starlightThemeNova from "starlight-theme-nova";
 import { existsSync, readFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 
@@ -31,10 +32,18 @@ export default defineConfig({
         { tag: "link", attrs: { rel: "stylesheet", href: withBase("adtrue-ui/adtrue.css") } },
         { tag: "script", attrs: { src: withBase("adtrue-ui/adtrue.js"), defer: true } },
       ],
+      // Look: Starlight Nova (MIT, no external assets), coloured with AdTRUE tokens in theme.css.
+      // Look: Starlight Nova (MIT, no external assets), coloured with AdTRUE tokens in theme.css. Header, theme toggle and
+      // mobile menu button are our accessible copies of Nova's.
+      plugins: [starlightThemeNova()],
       customCss: ["./src/styles/theme.css"],
       // Wrapped code never scrolls, so code blocks need no keyboard focus (axe: scrollable-region-focusable).
       expressiveCode: { defaultProps: { wrap: true } },
-      components: { Footer: "./src/components/Footer.astro" },
+      components: {
+        Footer: "./src/components/Footer.astro",
+        Header: "./src/components/Header.astro",
+        ThemeSelect: "./src/components/ThemeSelect.astro",
+      },
       sidebar: [
         { label: "Bắt đầu", translations: { en: "Getting started" }, link: "/getting-started/" },
         {

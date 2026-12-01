@@ -241,3 +241,19 @@ test("accordion animates its height (and not under reduced motion)", async ({ pa
   const duration = await page.locator(".at-accordion__item").evaluate((el) => getComputedStyle(el, "::details-content").transitionDuration);
   expect(duration.split(",").every((d) => parseFloat(d) === 0)).toBe(true);
 });
+
+test("date-range with JS looks like one 36px field holding from – to and the calendar button", async ({ page }) => {
+  await render(page, '<div style="width:600px"><fieldset class="at-daterange" data-state="ready"><legend class="at-daterange__legend">Khoảng ngày</legend><label class="at-daterange__label" for="f">Từ</label><input class="at-input at-daterange__from" id="f" value="01/12/2026"><label class="at-daterange__label" for="t">Đến</label><input class="at-input at-daterange__to" id="t" value="31/12/2026"><button class="at-icon-btn at-icon-btn--sm at-daterange__toggle" type="button" aria-label="Chọn">x</button></fieldset></div>');
+  const from = (await page.locator(".at-daterange__from").boundingBox())!;
+  const to = (await page.locator(".at-daterange__to").boundingBox())!;
+  const toggle = (await page.locator(".at-daterange__toggle").boundingBox())!;
+  expect(Math.round(from.y)).toBe(Math.round(to.y));
+  expect(toggle.x).toBeGreaterThan(to.x);
+  expect((await box(page, ".at-daterange__label")).width).toBeLessThanOrEqual(1);
+  const frame = await page.locator(".at-daterange").evaluate((el) => {
+    const s = getComputedStyle(el, "::before");
+    return { border: s.borderTopWidth, radius: s.borderTopLeftRadius, height: Math.round(parseFloat(s.height)) };
+  });
+  expect(frame).toEqual({ border: "1px", radius: "8px", height: 36 });
+  expect((await box(page, ".at-daterange__from")).height).toBeLessThanOrEqual(36);
+});
