@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-command",
+  "mantine": "x/spotlight",
   "noJs": "The trigger is a link to the search page; the palette (data-at-js-only) is never shown.",
   "a11y": [
     "Arrow keys move aria-activedescendant; Enter opens; Esc closes and returns focus."

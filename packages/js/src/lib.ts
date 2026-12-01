@@ -19,12 +19,24 @@ import { chat } from "./behaviors/chat";
 import { composer } from "./behaviors/composer";
 import { copy } from "./behaviors/copy";
 import { feedback } from "./behaviors/feedback";
+import { numberInput } from "./behaviors/number-input";
+import { passwordInput } from "./behaviors/password-input";
+import { pinInput } from "./behaviors/pin-input";
+import { tagsInput } from "./behaviors/tags-input";
+import { datetimepicker } from "./behaviors/datetimepicker";
+import { monthpicker } from "./behaviors/monthpicker";
+import { rangeslider } from "./behaviors/rangeslider";
+import { accordion } from "./behaviors/accordion";
+import { spoiler } from "./behaviors/spoiler";
+import { hovercard } from "./behaviors/hovercard";
+import { notification } from "./behaviors/notification";
 
-for (const b of [shell, search, table, menu, popover, tooltip, dialog, dialogElement, toastBehavior, tabs, tree, command, combobox, multiselect, timepicker, datepicker, daterange, upload, chat, composer, feedback, copy]) define(b);
+for (const b of [shell, search, table, menu, popover, tooltip, dialog, dialogElement, toastBehavior, tabs, tree, command, combobox, multiselect, timepicker, datepicker, daterange, upload, chat, composer, feedback, copy, numberInput, passwordInput, pinInput, tagsInput, datetimepicker, monthpicker, rangeslider, accordion, spoiler, hovercard, notification]) define(b);
 
 export { define, destroy, emit, init, setOpen, setValue } from "./core";
 export type { Behavior, Controller } from "./core";
 export { focusable, restoreFocus, trapFocus } from "./focus";
 export { toast, type ToastOptions } from "./behaviors/toast";
 export { fold } from "./text";
+export { ringPath } from "./ring";
 export const version = "1.0.0";

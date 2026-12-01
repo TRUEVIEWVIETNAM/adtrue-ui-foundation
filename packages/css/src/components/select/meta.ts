@@ -27,12 +27,15 @@ export default defineComponent({
     ]
   },
   "root": "at-select",
+  "mantine": "core/native-select",
   "group": "input",
   "noJs": "Fully static (native control).",
   "a11y": [],
   "modifiers": [
     "sm",
-    "lg"
+    "lg",
+    "xs",
+    "xl"
   ],
   "elements": [
     "control"

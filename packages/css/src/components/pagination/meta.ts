@@ -28,11 +28,12 @@ export default defineComponent({
     ]
   },
   "root": "at-pagination",
+  "mantine": "core/pagination",
   "noJs": "Fully static.",
   "a11y": [
     "Mark the current page with aria-current=\"page\".",
     "On the first page the previous control, and on the last page the next control, is an inert <span class=\"at-pagination__prev\" aria-hidden=\"true\"> (or __next) holding only the icon: no href, no label, not focusable. React's Pagination does this from page / count.",
-    "Page links keep the list's other query parameters (filters, sort): ?q=LED&page=2, not ?page=2. In React pass hrefFor."
+    "Page links keep the list's other query parameters (filters, sort): ?search=LED&page=2, not ?page=2. In React pass hrefFor."
   ],
   "elements": [
     "prev",
@@ -58,7 +59,10 @@ export default defineComponent({
       "message": "prev/next need aria-label"
     }
   ],
-  "modifiers": [],
+  "modifiers": [
+    "sm",
+    "lg"
+  ],
   "states": [],
   "parents": [],
   "mistakes": [
@@ -69,7 +73,7 @@ export default defineComponent({
     },
     {
       "bad": "<a class=\"at-pagination__page\" href=\"?page=2\"> on a filtered list",
-      "good": "<a class=\"at-pagination__page\" href=\"?q=LED&amp;status=online&amp;page=2\">",
+      "good": "<a class=\"at-pagination__page\" href=\"?search=LED&amp;status=online&amp;page=2\">",
       "why": "Paging must not drop the filters the user chose."
     }
   ],

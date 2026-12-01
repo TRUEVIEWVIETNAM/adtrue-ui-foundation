@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-toast",
+  "mantine": "x/notifications",
   "a11y": [
     "Call AdtrueUI.toast({ message, status, action? }); errors use role=\"alert\"."
   ],

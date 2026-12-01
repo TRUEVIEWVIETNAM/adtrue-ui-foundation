@@ -1,6 +1,6 @@
 import {
   Button, DataTable, FormField, FormFieldLabel, MultiSelect, Pagination, PaginationList, PaginationNext, PaginationPage, PaginationPrev, PaginationSummary, PaginationEllipsis,
-  Search, Select, Stack, StatusDot, Table, TableBody, TableBulk, TableBulkCount, TableCaption, TableCell, TableColumns, TableColumnToggle, TableHead, TableHeaderCell,
+  Badge, Search, Select, Stack, Table, TableBody, TableBulk, TableBulkCount, TableCaption, TableCell, TableColumns, TableColumnToggle, TableHead, TableHeaderCell,
   TableRow, TableSelectAll, TableSelectRow, TableToolbar,
 } from "@adtrue/react";
 import { ALL_SCREENS, num } from "../_ui/data";
@@ -11,7 +11,7 @@ export const metadata = { title: "Màn hình · AdTRUE" };
 export default function Page() {
   return (
     <DemoShell current="list">
-      <Header title="Màn hình" description="43 màn hình · 39 đang online" actions={<Button asChild variant="primary" icon={<Icon name="add" size={16} />}><a href="form">Thêm màn hình</a></Button>} />
+      <Header title="Màn hình" description="43 màn hình · 39 đang online" actions={<Button asChild variant="filled" icon={<Icon name="plus" size={16} />}><a href="form">Thêm màn hình</a></Button>} />
       <Stack gap={4}>
         <Stack direction="row" wrap gap={3}>
           <Search label="Tìm màn hình" inputProps={{ name: "q", placeholder: "Tìm màn hình…" }} />
@@ -22,7 +22,7 @@ export default function Page() {
           <TableToolbar>
             <TableColumns legend="Hiện cột"><TableColumnToggle column="group" label="Nhóm" /><TableColumnToggle column="plays" label="Lượt phát" /></TableColumns>
           </TableToolbar>
-          <TableBulk><span>Đã chọn <TableBulkCount>0</TableBulkCount></span><Button size="sm" variant="secondary">Gán playlist</Button><Button size="sm" variant="danger">Xoá</Button></TableBulk>
+          <TableBulk><span>Đã chọn <TableBulkCount>0</TableBulkCount></span><Button size="sm">Gán playlist</Button><Button size="sm" variant="filled" color="danger">Xoá</Button></TableBulk>
           <Table>
             <TableCaption className="at-sr-only">Danh sách màn hình</TableCaption>
             <TableHead>
@@ -41,7 +41,7 @@ export default function Page() {
                   <TableCell kind="select" label="Chọn"><TableSelectRow label={`Chọn ${s.name}`} /></TableCell>
                   <TableCell label="Màn hình" column="name" sortValue={s.name}><a href="detail">{s.name}</a></TableCell>
                   <TableCell label="Nhóm" column="group">{s.group}</TableCell>
-                  <TableCell label="Trạng thái" column="status"><StatusDot status={s.tone}>{s.text}</StatusDot></TableCell>
+                  <TableCell label="Trạng thái" column="status"><Badge color={s.tone}>{s.text}</Badge></TableCell>
                   <TableCell kind="num" label="Lượt phát" column="plays" sortValue={String(s.plays)}>{num(s.plays)}</TableCell>
                   <TableCell kind="actions" label="Thao tác"><a href="detail">Xem</a></TableCell>
                 </TableRow>

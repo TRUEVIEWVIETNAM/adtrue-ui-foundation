@@ -3,6 +3,8 @@
 
 Class root: `at-code` · group: agent · JS behavior: `data-at-copy`
 
+Visual reference: Mantine [CodeHighlight](https://mantine.dev/x/code-highlight/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Code in an answer: language label, copy button, horizontal scrolling for long lines.
@@ -18,7 +20,7 @@ Code in an answer: language label, copy button, horizontal scrolling for long li
 ## HTML
 
 ```html
-<div class="at-code"><div class="at-code__head"><span class="at-code__lang">SQL</span><button class="at-icon-btn at-icon-btn--sm at-code__copy" type="button" aria-label="Chép code" data-at-copy="cb-1-src" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-content_copy"/></svg></button></div><pre class="at-code__body" tabindex="0" aria-label="Code SQL"><code id="cb-1-src">SELECT screen, COUNT(*) AS plays
+<div class="at-code"><div class="at-code__head"><span class="at-code__lang">SQL</span><button class="at-icon-btn at-icon-btn--sm at-code__copy" type="button" aria-label="Chép code" data-at-copy="cb-1-src" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-copy"/></svg></button></div><pre class="at-code__body" tabindex="0" aria-label="Code SQL"><code id="cb-1-src">SELECT screen, COUNT(*) AS plays
 FROM playback
 WHERE day = '2026-11-30'
 GROUP BY screen;</code></pre></div>
@@ -27,7 +29,7 @@ GROUP BY screen;</code></pre></div>
 ### States
 
 ```html
-<div class="at-code"><div class="at-code__head"><span class="at-code__lang">JSON</span><button class="at-icon-btn at-icon-btn--sm at-code__copy" type="button" aria-label="Chép code" data-at-copy="cb-2-src" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-content_copy"/></svg></button></div><pre class="at-code__body" tabindex="0" aria-label="Code JSON"><code id="cb-2-src">{
+<div class="at-code"><div class="at-code__head"><span class="at-code__lang">JSON</span><button class="at-icon-btn at-icon-btn--sm at-code__copy" type="button" aria-label="Chép code" data-at-copy="cb-2-src" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-copy"/></svg></button></div><pre class="at-code__body" tabindex="0" aria-label="Code JSON"><code id="cb-2-src">{
   "screen": "LED 01",
   "status": "offline",
   "since": "06:12"

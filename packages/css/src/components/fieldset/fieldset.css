@@ -1,0 +1,37 @@
+/* Fieldset (Mantine-style): groups related fields. Variant: (default) bordered, --filled, --unstyled. */
+.at-fieldset {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: var(--at-space-5);
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+}
+.at-fieldset--filled {
+  background-color: var(--at-color-surface-subtle);
+}
+.at-fieldset--unstyled {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+.at-fieldset__legend {
+  float: none;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 var(--at-space-1);
+  color: var(--at-color-text);
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-sm);
+  overflow-wrap: anywhere;
+}
+.at-fieldset--unstyled > .at-fieldset__legend {
+  margin: 0 0 var(--at-space-2);
+  padding: 0;
+}

@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-timepicker",
+  "mantine": "dates/time-picker",
   "a11y": [
     "With JS: role=combobox with a listbox of times; data-step sets minutes."
   ],

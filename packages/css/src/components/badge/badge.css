@@ -1,45 +1,98 @@
+/*
+ * Badge (Mantine-style pill). Variant: light (default), --filled, --outline, --dot.
+ * Color: gray (default), --primary, --success, --warning, --danger, --info. Size: --sm, (md), --lg.
+ */
 .at-badge {
+  --at-tone-filled: var(--at-color-gray-filled);
+  --at-tone-on-filled: var(--at-color-gray-on-filled);
+  --at-tone-light: var(--at-color-gray-light);
+  --at-tone-light-text: var(--at-color-gray-light-text);
+  --at-badge-bg: var(--at-tone-light);
+  --at-badge-fg: var(--at-tone-light-text);
+  --at-badge-border: transparent;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   gap: var(--at-space-1);
   max-width: 100%;
-  min-height: 20px;
+  min-height: 22px;
   margin: 0;
-  padding: 0 var(--at-space-2);
-  border: 1px solid var(--at-color-border);
+  padding: 0 var(--at-space-3);
+  border: 1px solid var(--at-badge-border);
   border-radius: var(--at-radius-full);
-  background-color: var(--at-color-surface-subtle);
-  color: var(--at-color-text);
+  background-color: var(--at-badge-bg);
+  color: var(--at-badge-fg);
   font-family: var(--at-font-sans);
   font-size: var(--at-font-size-xs);
-  font-weight: var(--at-font-weight-medium);
+  font-weight: var(--at-font-weight-semibold);
   line-height: var(--at-line-height-xs);
   overflow-wrap: anywhere;
   vertical-align: middle;
 }
-.at-badge--neutral {
-  border-color: var(--at-color-border);
-  background-color: var(--at-color-surface-subtle);
-  color: var(--at-color-text);
+.at-badge--primary {
+  --at-tone-filled: var(--at-color-primary-filled);
+  --at-tone-on-filled: var(--at-color-primary-on-filled);
+  --at-tone-light: var(--at-color-primary-light);
+  --at-tone-light-text: var(--at-color-primary-light-text);
 }
 .at-badge--success {
-  border-color: transparent;
-  background-color: var(--at-color-success-subtle);
-  color: var(--at-color-success-text);
+  --at-tone-filled: var(--at-color-success-filled);
+  --at-tone-on-filled: var(--at-color-success-on-filled);
+  --at-tone-light: var(--at-color-success-light);
+  --at-tone-light-text: var(--at-color-success-light-text);
 }
 .at-badge--warning {
-  border-color: transparent;
-  background-color: var(--at-color-warning-subtle);
-  color: var(--at-color-warning-text);
+  --at-tone-filled: var(--at-color-warning-filled);
+  --at-tone-on-filled: var(--at-color-warning-on-filled);
+  --at-tone-light: var(--at-color-warning-light);
+  --at-tone-light-text: var(--at-color-warning-light-text);
 }
 .at-badge--danger {
-  border-color: transparent;
-  background-color: var(--at-color-danger-subtle);
-  color: var(--at-color-danger-text);
+  --at-tone-filled: var(--at-color-danger-filled);
+  --at-tone-on-filled: var(--at-color-danger-on-filled);
+  --at-tone-light: var(--at-color-danger-light);
+  --at-tone-light-text: var(--at-color-danger-light-text);
 }
 .at-badge--info {
-  border-color: transparent;
-  background-color: var(--at-color-info-subtle);
-  color: var(--at-color-info-text);
+  --at-tone-filled: var(--at-color-info-filled);
+  --at-tone-on-filled: var(--at-color-info-on-filled);
+  --at-tone-light: var(--at-color-info-light);
+  --at-tone-light-text: var(--at-color-info-light-text);
+}
+.at-badge--gray {
+  --at-tone-filled: var(--at-color-gray-filled);
+  --at-tone-on-filled: var(--at-color-gray-on-filled);
+  --at-tone-light: var(--at-color-gray-light);
+  --at-tone-light-text: var(--at-color-gray-light-text);
+}
+.at-badge--filled {
+  --at-badge-bg: var(--at-tone-filled);
+  --at-badge-fg: var(--at-tone-on-filled);
+}
+.at-badge--outline {
+  --at-badge-bg: transparent;
+  --at-badge-border: var(--at-tone-light-text);
+}
+.at-badge--dot {
+  --at-badge-bg: var(--at-color-surface);
+  --at-badge-fg: var(--at-color-text);
+  --at-badge-border: var(--at-color-border);
+}
+.at-badge--dot::before {
+  content: "";
+  flex: none;
+  width: var(--at-space-2);
+  height: var(--at-space-2);
+  border-radius: var(--at-radius-full);
+  background-color: var(--at-tone-light-text);
+}
+.at-badge--sm {
+  min-height: 18px;
+  padding: 0 var(--at-space-2);
+  font-size: var(--at-font-size-xs);
+}
+.at-badge--lg {
+  min-height: 28px;
+  padding: 0 var(--at-space-4);
+  font-size: var(--at-font-size-md);
 }

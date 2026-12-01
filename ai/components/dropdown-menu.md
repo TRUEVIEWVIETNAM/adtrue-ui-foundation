@@ -3,6 +3,8 @@
 
 Class root: `at-menu` · group: navigation · JS behavior: `data-at-menu`
 
+Visual reference: Mantine [Menu](https://mantine.dev/core/menu/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 A list of actions opened from a button; built on <details> so it works without JS.
@@ -19,13 +21,13 @@ A list of actions opened from a button; built on <details> so it works without J
 
 ```html
 <details class="at-menu" data-at-menu>
-  <summary class="at-menu__trigger at-btn at-btn--secondary" aria-haspopup="menu">Thao tác<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-keyboard_arrow_down"/></svg></summary>
+  <summary class="at-menu__trigger at-btn" aria-haspopup="menu">Thao tác<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-down"/></svg></summary>
   <div class="at-menu__content" role="menu" aria-label="Thao tác">
     <p class="at-menu__label">Màn hình</p>
-    <a class="at-menu__item" role="menuitem" href="#"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-edit"/></svg>Sửa</a>
+    <a class="at-menu__item" role="menuitem" href="#"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-pencil"/></svg>Sửa</a>
     <a class="at-menu__item" role="menuitem" href="#"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg>Tải nhật ký</a>
     <hr class="at-menu__separator">
-    <button class="at-menu__item at-menu__item--danger" role="menuitem" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-delete"/></svg>Xoá màn hình</button>
+    <button class="at-menu__item at-menu__item--danger" role="menuitem" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-trash"/></svg>Xoá màn hình</button>
   </div>
 </details>
 ```
@@ -34,13 +36,13 @@ A list of actions opened from a button; built on <details> so it works without J
 
 ```html
 <details class="at-menu" data-at-menu open>
-  <summary class="at-menu__trigger at-btn at-btn--secondary" aria-haspopup="menu">Mở sẵn<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-keyboard_arrow_down"/></svg></summary>
+  <summary class="at-menu__trigger at-btn" aria-haspopup="menu">Mở sẵn<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-down"/></svg></summary>
   <div class="at-menu__content" role="menu" aria-label="Mở sẵn">
     <p class="at-menu__label">Màn hình</p>
-    <a class="at-menu__item" role="menuitem" href="#"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-edit"/></svg>Sửa</a>
+    <a class="at-menu__item" role="menuitem" href="#"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-pencil"/></svg>Sửa</a>
     <a class="at-menu__item" role="menuitem" href="#"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg>Tải nhật ký</a>
     <hr class="at-menu__separator">
-    <button class="at-menu__item at-menu__item--danger" role="menuitem" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-delete"/></svg>Xoá màn hình</button>
+    <button class="at-menu__item at-menu__item--danger" role="menuitem" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-trash"/></svg>Xoá màn hình</button>
   </div>
 </details>
 ```
@@ -57,10 +59,10 @@ export default function Example() {
   return (
     <DropdownMenu label="Thao tác">
       <MenuLabel>Màn hình</MenuLabel>
-      <MenuItem href="#" icon="edit">Sửa</MenuItem>
+      <MenuItem href="#" icon="pencil">Sửa</MenuItem>
       <MenuItem href="#" icon="download">Tải nhật ký</MenuItem>
       <MenuSeparator />
-      <MenuItem danger icon="delete">Xoá màn hình</MenuItem>
+      <MenuItem danger icon="trash">Xoá màn hình</MenuItem>
     </DropdownMenu>
   );
 }
@@ -75,10 +77,10 @@ export default function Example() {
   return (
     <DropdownMenu label="Mở sẵn" defaultOpen>
       <MenuLabel>Màn hình</MenuLabel>
-      <MenuItem href="#" icon="edit">Sửa</MenuItem>
+      <MenuItem href="#" icon="pencil">Sửa</MenuItem>
       <MenuItem href="#" icon="download">Tải nhật ký</MenuItem>
       <MenuSeparator />
-      <MenuItem danger icon="delete">Xoá màn hình</MenuItem>
+      <MenuItem danger icon="trash">Xoá màn hình</MenuItem>
     </DropdownMenu>
   );
 }

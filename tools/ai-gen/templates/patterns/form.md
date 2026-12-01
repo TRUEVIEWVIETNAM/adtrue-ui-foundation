@@ -15,6 +15,8 @@ components: [app-shell, page-header, card, form-field, input, textarea, multi-se
 3. Two short related fields side by side: `at-grid at-grid--cols-2` (they stack on phones).
 4. Last: a row `at-stack at-stack--row at-stack--gap-2` (`--at-space-2`) with the primary submit button and a ghost Cancel link.
 
+Pick the control by the data: an exact number → `at-number-input`; free-form keywords → `at-tags-input`; a password → `at-password-input`; a one-time code → `at-pin-input`; a date with a time → `at-datetimepicker`; a month → `at-monthpicker`; a few short options shown as pills → `at-chip` in `at-chip__group`.
+
 Every control sits in `at-field` with a `<label for>`. Errors: the control gets `aria-invalid="true"` and `aria-describedby` pointing at `at-field__error`; hints use `at-field__hint`. Required fields: `at-field--required`.
 
 ## Skeleton
@@ -28,8 +30,8 @@ Every control sits in `at-field` with a `<label for>`. Errors: the control gets 
     </div>
   </section>
   <div class="at-stack at-stack--row at-stack--gap-2">
-    <button class="at-btn at-btn--primary" type="submit">Lưu playlist</button>
-    <a class="at-btn at-btn--ghost" href="list">Huỷ</a>
+    <button class="at-btn at-btn--filled" type="submit">Lưu playlist</button>
+    <a class="at-btn at-btn--subtle at-btn--gray" href="list">Huỷ</a>
   </div>
 </form>
 ```

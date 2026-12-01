@@ -3,6 +3,8 @@
 
 Class root: `at-timepicker` · group: input · JS behavior: `data-at-timepicker`
 
+Visual reference: Mantine [TimePicker](https://mantine.dev/dates/time-picker/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 HH:mm input with a stepped list (15 minutes by default).
@@ -74,12 +76,13 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
+| `size` | `"sm" \| "md" \| "lg" \| "xs" \| "xl"` | no | Input height xs–xl (28–52px). |
 | `step` | `number` | no | Minutes between options (default 15). |
 | `value` | `string` | no |  |
 | `defaultValue` | `string` | no |  |
 | `onValueChange` | `(value: string) => void` | no |  |
 
-Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "type">` (passed to the underlying element).
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "type" | "size">` (passed to the underlying element).
 
 ## Variants
 

@@ -3,6 +3,8 @@
 
 Class root: `at-search` · group: input · JS behavior: `data-at-search`
 
+Visual reference: Mantine [TextInput](https://mantine.dev/core/text-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Search field with an icon and a clear button (with JS).
@@ -18,13 +20,13 @@ Search field with an icon and a clear button (with JS).
 ## HTML
 
 ```html
-<form class="at-search" role="search" aria-label="Tìm màn hình" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm màn hình" placeholder="Tìm màn hình…"><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></form>
+<form class="at-search" role="search" aria-label="Tìm màn hình" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm màn hình" placeholder="Tìm màn hình…"><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
 ```
 
 ### States
 
 ```html
-<form class="at-search" role="search" aria-label="Tìm màn hình" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm màn hình" placeholder="Tìm màn hình…" value="Vincom"><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></form>
+<form class="at-search" role="search" aria-label="Tìm màn hình" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm màn hình" placeholder="Tìm màn hình…" value="Vincom"><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
 ```
 
 ## React

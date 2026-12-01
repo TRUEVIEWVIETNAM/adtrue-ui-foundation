@@ -66,9 +66,10 @@
 }
 .at-message--user .at-message__body {
   max-width: min(80%, 640px);
-  padding: var(--at-space-2) var(--at-space-3);
+  padding: var(--at-space-3) var(--at-space-4);
   border-radius: var(--at-radius-lg);
-  background-color: var(--at-color-surface-selected);
+  background-color: var(--at-color-primary-light);
+  color: var(--at-color-primary-light-text);
 }
 .at-message--system {
   grid-template-columns: minmax(0, 1fr);
@@ -92,7 +93,7 @@
   animation: at-message-caret 1s steps(2, start) infinite;
 }
 .at-message[data-state="error"] .at-message__meta {
-  color: var(--at-color-danger-text);
+  color: var(--at-color-danger-light-text);
 }
 @keyframes at-message-caret {
   to {

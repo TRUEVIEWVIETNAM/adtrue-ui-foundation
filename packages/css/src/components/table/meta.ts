@@ -8,8 +8,8 @@ export default defineComponent({
     "en": "Data table"
   },
   "summary": {
-    "vi": "Bảng chữ 13px, sắp xếp, chọn dòng, ẩn/hiện cột; tự chuyển thành thẻ trên điện thoại.",
-    "en": "13px table with sorting, row selection and column toggles; becomes cards on phones."
+    "vi": "Bảng chữ 14px, sắp xếp, chọn dòng, ẩn/hiện cột; tự chuyển thành thẻ trên điện thoại.",
+    "en": "14px table with sorting, row selection and column toggles; becomes cards on phones."
   },
   "use": {
     "vi": [
@@ -28,9 +28,13 @@ export default defineComponent({
     ]
   },
   "root": "at-table",
+  "mantine": "core/table",
   "modifiers": [
     "compact",
-    "no-stack"
+    "no-stack",
+    "striped",
+    "bordered",
+    "sticky-header"
   ],
   "elements": [
     "toolbar",

@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-timeline",
+  "mantine": "core/timeline",
   "noJs": "Fully static.",
   "a11y": [
     "An ordered list; times use <time datetime>."

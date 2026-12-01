@@ -1,0 +1,95 @@
+import { defineComponent } from "../../registry/define";
+
+export default defineComponent({
+  "name": "date-time-picker",
+  "title": {
+    "vi": "Chọn ngày giờ",
+    "en": "Date time picker"
+  },
+  "summary": {
+    "vi": "Ô ngày giờ dd/mm/yyyy hh:mm có lịch và ô giờ; gửi yyyy-mm-ddTHH:mm.",
+    "en": "dd/mm/yyyy hh:mm field with a calendar and time input; submits yyyy-mm-ddTHH:mm."
+  },
+  "use": {
+    "vi": [
+      "Lịch phát, thời điểm bắt đầu chiến dịch"
+    ],
+    "en": [
+      "Schedules, campaign start time"
+    ]
+  },
+  "avoid": {
+    "vi": [
+      "Chỉ cần ngày (dùng date picker)"
+    ],
+    "en": [
+      "Date only (use date picker)"
+    ]
+  },
+  "root": "at-datetimepicker",
+  "mantine": "dates/date-time-picker",
+  "group": "input",
+  "noJs": "<input type=\"datetime-local\"> with the browser's own picker; the value is ISO yyyy-mm-ddTHH:mm.",
+  "a11y": [
+    "With JS: calendar grid role=grid plus a labelled time input; Esc closes.",
+    "The form still submits ISO through a hidden input."
+  ],
+  "elements": [
+    "input",
+    "toggle",
+    "popover",
+    "footer",
+    "time",
+    "done"
+  ],
+  "extraClasses": [
+    "at-calendar",
+    "at-calendar__header",
+    "at-calendar__title",
+    "at-calendar__nav",
+    "at-calendar__grid",
+    "at-calendar__weekday",
+    "at-calendar__day"
+  ],
+  "behavior": "datetimepicker",
+  "aria": [
+    {
+      "selector": ".at-datetimepicker__input",
+      "requires": [
+        "id|aria-label|aria-labelledby"
+      ],
+      "message": "date-time input needs a label"
+    }
+  ],
+  "modifiers": [],
+  "states": [],
+  "parents": [],
+  "mistakes": [],
+  "examples": [
+    {
+      "id": "basic",
+      "title": {
+        "vi": "Cơ bản",
+        "en": "Basic"
+      },
+      "file": "basic.html"
+    },
+    {
+      "id": "states",
+      "title": {
+        "vi": "Trạng thái",
+        "en": "States"
+      },
+      "file": "states.html"
+    },
+    {
+      "id": "longtext",
+      "title": {
+        "vi": "Chữ dài",
+        "en": "Long text"
+      },
+      "file": "longtext.html",
+      "longText": true
+    }
+  ]
+});

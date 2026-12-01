@@ -1,4 +1,4 @@
-import map from "./migrate-map.json";
+import map from "./migrate-map.json" with { type: "json" };
 import type { Finding } from "./scan";
 
 export interface MigrateEntry {
@@ -68,9 +68,9 @@ function finding(file: string, starts: number[], offset: number, e: MigrateEntry
  * the full name is unknown, the family is enough to know it must go.
  */
 const FAMILIES: MigrateEntry[] = [
-  { from: "bg-…", kind: "class", source: "bootstrap5", to: null, note: "Background built from a variable: tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge." },
+  { from: "bg-…", kind: "class", source: "bootstrap5", to: null, note: "Background built from a variable: page and card backgrounds stay neutral; show state with at-status (dot + text), at-badge or at-alert (light variants)." },
   { from: "text-…", kind: "class", source: "bootstrap5", to: null, note: "Text utility built from a variable: color and alignment come from the components and tokens; show state with at-status (dot + text)." },
-  { from: "btn-…", kind: "class", source: "bootstrap5", to: null, note: "Button variant built from a variable: use at-btn with at-btn--<variant> (primary, secondary, ghost, danger)." },
+  { from: "btn-…", kind: "class", source: "bootstrap5", to: null, note: "Button variant built from a variable: use at-btn with a variant (at-btn--filled, --light, --outline, --subtle) and a color (--danger, --success…)." },
   { from: "badge-…", kind: "class", source: "bootstrap5", to: null, note: "Badge variant built from a variable: use at-badge and its modifier (see ai/components/badge.md)." },
   { from: "alert-…", kind: "class", source: "bootstrap5", to: null, note: "Alert tone built from a variable: use at-alert with at-alert--<tone> (info, success, warning, danger)." },
 ];
@@ -130,7 +130,8 @@ export function legacyFindings(file: string, raw: string): Finding[] {
   const starts = lineStarts(raw);
   const text = raw.replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, (m) => " ".repeat(m.length));
   const report = (name: string, offset: number, kind: MigrateEntry["kind"] = kindOf(name)) => {
-    if (name.startsWith("at-") || seen.has(offset)) return;
+    // AdTRUE classes are current, except the ones renamed in 1.0 (an exact map entry).
+    if ((name.startsWith("at-") && !exact.has(`class:${name}`)) || seen.has(offset)) return;
     const e = kind === "class" && name.endsWith("-") ? family(name) : lookup(kind, name);
     if (!e) return;
     seen.add(offset);
@@ -176,4 +177,23 @@ export function legacyFindings(file: string, raw: string): Finding[] {
   }
   for (const m of text.matchAll(/var\(\s*(--[A-Za-z][\w-]*)/g)) report(m[1], m.index! + m[0].indexOf(m[1]), "var");
   return out.sort((a, b) => a.line - b.line || a.column - b.column);
+}
+
+/** Names renamed by AdTRUE UI 1.0 itself (map source "adtrue_ui_0"): reported by the default check too, with the new name. */
+export function renamedFindings(file: string, raw: string): Finding[] {
+  return legacyFindings(file, raw).filter((f) => f.message.endsWith("(adtrue_ui_0)."));
+}
+
+/**
+ * Class lists built in code that the attribute scan cannot see: string literals inside cn() / clsx() / cx() / classNames()
+ * calls and PHP 'class' => array(…) lists, one group per call or array, with the offset of its first literal.
+ */
+export function* codeClassGroups(raw: string): Generator<{ tokens: string[]; offset: number }> {
+  const text = raw.replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, (m) => " ".repeat(m.length));
+  const group = function* (open: number) {
+    const lits = [...literals(text, open, closing(text, open) + 1)];
+    if (lits.length) yield { tokens: lits.flatMap((l) => blankVars(l.value).split(/\s+/).filter(Boolean)), offset: lits[0].offset };
+  };
+  for (const m of text.matchAll(/\b(?:cn|clsx|cx|classNames|twMerge)\s*\(/g)) yield* group(m.index! + m[0].length - 1);
+  for (const m of text.matchAll(/['"](?:class|classes_array)['"]\s*=>\s*(array\s*\(|\[)/g)) yield* group(m.index! + m[0].length - 1);
 }

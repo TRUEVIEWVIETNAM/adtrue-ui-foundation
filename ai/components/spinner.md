@@ -3,6 +3,8 @@
 
 Class root: `at-spinner` · group: feedback
 
+Visual reference: Mantine [Loader](https://mantine.dev/core/loader/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 A rotating ring while loading; slow fade under reduced motion.

@@ -19,7 +19,7 @@ export interface TopbarMenuProps extends AnchorHTMLAttributes<HTMLAnchorElement>
 export function TopbarMenu({ label, target = "at-nav", ...rest }: TopbarMenuProps) {
   return (
     <Menu href={`#${target}`} aria-label={label} {...rest}>
-      <Icon name="menu" size={20} />
+      <Icon name="menu-2" size={20} />
     </Menu>
   );
 }

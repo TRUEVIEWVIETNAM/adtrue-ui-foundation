@@ -3,6 +3,8 @@
 
 Class root: `at-confirm` · group: overlay · JS behavior: `data-at-dialog`
 
+Visual reference: Mantine [Modals](https://mantine.dev/x/modals/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Asks before a hard-to-undo action; focus starts on Cancel.
@@ -18,12 +20,12 @@ Asks before a hard-to-undo action; focus starts on Cancel.
 ## HTML
 
 ```html
-<button class="at-btn at-btn--danger" type="button" data-at-dialog-open="cf-1" aria-haspopup="dialog">Xoá playlist</button>
+<button class="at-btn at-btn--filled at-btn--danger" type="button" data-at-dialog-open="cf-1" aria-haspopup="dialog">Xoá playlist</button>
 <dialog class="at-dialog at-dialog--sm at-confirm" id="cf-1" role="alertdialog" aria-labelledby="cf-1-t" aria-describedby="cf-1-d">
-  <div class="at-confirm__icon"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-warning"/></svg></div>
+  <div class="at-confirm__icon"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg></div>
   <h2 class="at-confirm__title" id="cf-1-t" data-at-longtext>Xoá playlist “Khuyến mãi Tết”?</h2>
   <p class="at-confirm__text" id="cf-1-d">Playlist sẽ bị gỡ khỏi 12 màn hình. Không thể hoàn tác.</p>
-  <div class="at-confirm__actions"><button class="at-btn at-btn--secondary" type="button" data-at-dialog-close autofocus>Huỷ</button><button class="at-btn at-btn--danger" type="button">Xoá</button></div>
+  <div class="at-confirm__actions"><button class="at-btn" type="button" data-at-dialog-close autofocus>Huỷ</button><button class="at-btn at-btn--filled at-btn--danger" type="button">Xoá</button></div>
 </dialog>
 ```
 
@@ -31,10 +33,10 @@ Asks before a hard-to-undo action; focus starts on Cancel.
 
 ```html
 <dialog class="at-dialog at-dialog--sm at-confirm" id="cf-2" open role="alertdialog" aria-labelledby="cf-2-t" aria-describedby="cf-2-d">
-  <div class="at-confirm__icon"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-warning"/></svg></div>
+  <div class="at-confirm__icon"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg></div>
   <h2 class="at-confirm__title" id="cf-2-t" data-at-longtext>Xoá playlist “Khuyến mãi Tết”?</h2>
   <p class="at-confirm__text" id="cf-2-d">Playlist sẽ bị gỡ khỏi 12 màn hình. Không thể hoàn tác.</p>
-  <div class="at-confirm__actions"><a class="at-btn at-btn--secondary" href="#">Huỷ</a><button class="at-btn at-btn--danger" type="button">Xoá</button></div>
+  <div class="at-confirm__actions"><a class="at-btn" href="#">Huỷ</a><button class="at-btn at-btn--filled at-btn--danger" type="button">Xoá</button></div>
 </dialog>
 ```
 
@@ -49,7 +51,7 @@ import { Confirm, DialogTrigger } from "@adtrue/react";
 export default function Example() {
   return (
     <>
-      <DialogTrigger target="cf-1" variant="danger">Xoá playlist</DialogTrigger>
+      <DialogTrigger target="cf-1" variant="filled" color="danger">Xoá playlist</DialogTrigger>
       <Confirm
         id="cf-1"
         title="Xoá playlist “Khuyến mãi Tết”?"
@@ -91,7 +93,7 @@ export default function Example() {
 | `description` | `ReactNode` | yes |  |
 | `confirmLabel` | `ReactNode` | yes |  |
 | `cancelLabel` | `ReactNode` | no |  |
-| `tone` | `"danger" \| "primary"` | no |  |
+| `tone` | `"primary" \| "danger"` | no |  |
 | `onConfirm` | `() => void \| boolean \| Promise<void \| boolean>` | no | Runs on the confirm button; the dialog then closes. Return false (or a Promise of false) to keep it open. |
 | `open` | `boolean` | no |  |
 | `onOpenChange` | `(open: boolean) => void` | no |  |

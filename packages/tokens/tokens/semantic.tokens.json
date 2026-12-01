@@ -188,17 +188,6 @@
           }
         }
       },
-      "primary-subtle": {
-        "$type": "color",
-        "$value": "{color.violet.50}",
-        "$extensions": {
-          "at": {
-            "dark": "{color.violet.950}",
-            "usage": "selected chip or segment background, light highlight",
-            "avoid": "page sections, cards"
-          }
-        }
-      },
       "sidebar-bg": {
         "$type": "color",
         "$value": "{color.navy.900}",
@@ -276,28 +265,6 @@
           }
         }
       },
-      "success-subtle": {
-        "$type": "color",
-        "$value": "{color.green.50}",
-        "$extensions": {
-          "at": {
-            "dark": "{color.green.900}",
-            "usage": "background of a success / online badge or inline alert",
-            "avoid": "page or card backgrounds"
-          }
-        }
-      },
-      "success-text": {
-        "$type": "color",
-        "$value": "{color.green.700}",
-        "$extensions": {
-          "at": {
-            "dark": "{color.green.100}",
-            "usage": "text on success-subtle; success / online message text",
-            "avoid": "headings, links"
-          }
-        }
-      },
       "warning": {
         "$type": "color",
         "$value": "{color.amber.600}",
@@ -306,28 +273,6 @@
             "dark": "{color.amber.500}",
             "usage": "warning status dot, icon, small indicator",
             "avoid": "filled cards, large blocks, body text"
-          }
-        }
-      },
-      "warning-subtle": {
-        "$type": "color",
-        "$value": "{color.amber.50}",
-        "$extensions": {
-          "at": {
-            "dark": "{color.amber.900}",
-            "usage": "background of a warning badge or inline alert",
-            "avoid": "page or card backgrounds"
-          }
-        }
-      },
-      "warning-text": {
-        "$type": "color",
-        "$value": "{color.amber.700}",
-        "$extensions": {
-          "at": {
-            "dark": "{color.amber.100}",
-            "usage": "text on warning-subtle; warning message text",
-            "avoid": "headings, links"
           }
         }
       },
@@ -342,28 +287,6 @@
           }
         }
       },
-      "danger-subtle": {
-        "$type": "color",
-        "$value": "{color.red.50}",
-        "$extensions": {
-          "at": {
-            "dark": "{color.red.900}",
-            "usage": "background of a error / destructive badge or inline alert",
-            "avoid": "page or card backgrounds"
-          }
-        }
-      },
-      "danger-text": {
-        "$type": "color",
-        "$value": "{color.red.700}",
-        "$extensions": {
-          "at": {
-            "dark": "{color.red.100}",
-            "usage": "text on danger-subtle; error / destructive message text",
-            "avoid": "headings, links"
-          }
-        }
-      },
       "info": {
         "$type": "color",
         "$value": "{color.blue.600}",
@@ -372,28 +295,6 @@
             "dark": "{color.blue.500}",
             "usage": "informational status dot, icon, small indicator",
             "avoid": "filled cards, large blocks, body text"
-          }
-        }
-      },
-      "info-subtle": {
-        "$type": "color",
-        "$value": "{color.blue.50}",
-        "$extensions": {
-          "at": {
-            "dark": "{color.blue.900}",
-            "usage": "background of a informational badge or inline alert",
-            "avoid": "page or card backgrounds"
-          }
-        }
-      },
-      "info-text": {
-        "$type": "color",
-        "$value": "{color.blue.700}",
-        "$extensions": {
-          "at": {
-            "dark": "{color.blue.100}",
-            "usage": "text on info-subtle; informational message text",
-            "avoid": "headings, links"
           }
         }
       },
@@ -497,6 +398,402 @@
             "avoid": "any surface, text or border"
           }
         }
+      },
+      "primary-light": {
+        "$type": "color",
+        "$value": "{color.violet.50}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.violet.950}",
+            "usage": "tinted background of the light variant (primary): badge, alert, notification, chip, secondary button, theme icon",
+            "avoid": "page or card backgrounds, large areas"
+          }
+        }
+      },
+      "primary-light-hover": {
+        "$type": "color",
+        "$value": "{color.violet.100}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.violet.900}",
+            "usage": "hover / pressed background of a light primary control",
+            "avoid": "resting backgrounds"
+          }
+        }
+      },
+      "primary-light-text": {
+        "$type": "color",
+        "$value": "{color.violet.700}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.violet.200}",
+            "usage": "text and icons on primary-light / primary-light-hover; primary message text",
+            "avoid": "text on surface when a muted color is meant"
+          }
+        }
+      },
+      "primary-filled": {
+        "$type": "color",
+        "$value": "{color.violet.600}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.violet.400}",
+            "usage": "solid background of the filled variant (primary): primary action, selected item, badge / indicator / theme icon that must stand out",
+            "avoid": "alerts, notifications, chips, large areas"
+          }
+        }
+      },
+      "primary-filled-hover": {
+        "$type": "color",
+        "$value": "{color.violet.700}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.violet.300}",
+            "usage": "hover background of a filled primary control",
+            "avoid": "resting backgrounds"
+          }
+        }
+      },
+      "primary-on-filled": {
+        "$type": "color",
+        "$value": "{color.white}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.950}",
+            "usage": "text and icons on primary-filled / primary-filled-hover",
+            "avoid": "text on other backgrounds"
+          }
+        }
+      },
+      "success-light": {
+        "$type": "color",
+        "$value": "{color.green.50}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.green.900}",
+            "usage": "tinted background of the light variant (success): badge, alert, notification, chip, secondary button, theme icon",
+            "avoid": "page or card backgrounds, large areas"
+          }
+        }
+      },
+      "success-light-hover": {
+        "$type": "color",
+        "$value": "{color.green.100}",
+        "$extensions": {
+          "at": {
+            "dark": "#1c5b36",
+            "usage": "hover / pressed background of a light success control",
+            "avoid": "resting backgrounds"
+          }
+        }
+      },
+      "success-light-text": {
+        "$type": "color",
+        "$value": "{color.green.700}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.green.100}",
+            "usage": "text and icons on success-light / success-light-hover; success message text",
+            "avoid": "text on surface when a muted color is meant"
+          }
+        }
+      },
+      "success-filled": {
+        "$type": "color",
+        "$value": "{color.green.700}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.green.500}",
+            "usage": "solid background of the filled variant (success): primary action, selected item, badge / indicator / theme icon that must stand out",
+            "avoid": "alerts, notifications, chips, large areas"
+          }
+        }
+      },
+      "success-filled-hover": {
+        "$type": "color",
+        "$value": "#166534",
+        "$extensions": {
+          "at": {
+            "dark": "#4ade80",
+            "usage": "hover background of a filled success control",
+            "avoid": "resting backgrounds"
+          }
+        }
+      },
+      "success-on-filled": {
+        "$type": "color",
+        "$value": "{color.white}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.950}",
+            "usage": "text and icons on success-filled / success-filled-hover",
+            "avoid": "text on other backgrounds"
+          }
+        }
+      },
+      "warning-light": {
+        "$type": "color",
+        "$value": "{color.amber.50}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.amber.900}",
+            "usage": "tinted background of the light variant (warning): badge, alert, notification, chip, secondary button, theme icon",
+            "avoid": "page or card backgrounds, large areas"
+          }
+        }
+      },
+      "warning-light-hover": {
+        "$type": "color",
+        "$value": "{color.amber.100}",
+        "$extensions": {
+          "at": {
+            "dark": "#7c3d0d",
+            "usage": "hover / pressed background of a light warning control",
+            "avoid": "resting backgrounds"
+          }
+        }
+      },
+      "warning-light-text": {
+        "$type": "color",
+        "$value": "{color.amber.700}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.amber.100}",
+            "usage": "text and icons on warning-light / warning-light-hover; warning message text",
+            "avoid": "text on surface when a muted color is meant"
+          }
+        }
+      },
+      "warning-filled": {
+        "$type": "color",
+        "$value": "{color.amber.500}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.amber.500}",
+            "usage": "solid background of the filled variant (warning): primary action, selected item, badge / indicator / theme icon that must stand out",
+            "avoid": "alerts, notifications, chips, large areas"
+          }
+        }
+      },
+      "warning-filled-hover": {
+        "$type": "color",
+        "$value": "{color.amber.600}",
+        "$extensions": {
+          "at": {
+            "dark": "#fbbf24",
+            "usage": "hover background of a filled warning control",
+            "avoid": "resting backgrounds"
+          }
+        }
+      },
+      "warning-on-filled": {
+        "$type": "color",
+        "$value": "{color.neutral.950}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.950}",
+            "usage": "text and icons on warning-filled / warning-filled-hover",
+            "avoid": "text on other backgrounds"
+          }
+        }
+      },
+      "danger-light": {
+        "$type": "color",
+        "$value": "{color.red.50}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.red.900}",
+            "usage": "tinted background of the light variant (danger): badge, alert, notification, chip, secondary button, theme icon",
+            "avoid": "page or card backgrounds, large areas"
+          }
+        }
+      },
+      "danger-light-hover": {
+        "$type": "color",
+        "$value": "{color.red.100}",
+        "$extensions": {
+          "at": {
+            "dark": "#8f1f1f",
+            "usage": "hover / pressed background of a light danger control",
+            "avoid": "resting backgrounds"
+          }
+        }
+      },
+      "danger-light-text": {
+        "$type": "color",
+        "$value": "{color.red.700}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.red.100}",
+            "usage": "text and icons on danger-light / danger-light-hover; danger message text",
+            "avoid": "text on surface when a muted color is meant"
+          }
+        }
+      },
+      "danger-filled": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.red.500}",
+            "usage": "solid background of the filled variant (danger): primary action, selected item, badge / indicator / theme icon that must stand out",
+            "avoid": "alerts, notifications, chips, large areas"
+          }
+        }
+      },
+      "danger-filled-hover": {
+        "$type": "color",
+        "$value": "{color.red.700}",
+        "$extensions": {
+          "at": {
+            "dark": "#f87171",
+            "usage": "hover background of a filled danger control",
+            "avoid": "resting backgrounds"
+          }
+        }
+      },
+      "danger-on-filled": {
+        "$type": "color",
+        "$value": "{color.white}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.950}",
+            "usage": "text and icons on danger-filled / danger-filled-hover",
+            "avoid": "text on other backgrounds"
+          }
+        }
+      },
+      "info-light": {
+        "$type": "color",
+        "$value": "{color.blue.50}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.blue.900}",
+            "usage": "tinted background of the light variant (info): badge, alert, notification, chip, secondary button, theme icon",
+            "avoid": "page or card backgrounds, large areas"
+          }
+        }
+      },
+      "info-light-hover": {
+        "$type": "color",
+        "$value": "{color.blue.100}",
+        "$extensions": {
+          "at": {
+            "dark": "#1e3f8f",
+            "usage": "hover / pressed background of a light info control",
+            "avoid": "resting backgrounds"
+          }
+        }
+      },
+      "info-light-text": {
+        "$type": "color",
+        "$value": "{color.blue.700}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.blue.100}",
+            "usage": "text and icons on info-light / info-light-hover; info message text",
+            "avoid": "text on surface when a muted color is meant"
+          }
+        }
+      },
+      "info-filled": {
+        "$type": "color",
+        "$value": "{color.blue.600}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.blue.500}",
+            "usage": "solid background of the filled variant (info): primary action, selected item, badge / indicator / theme icon that must stand out",
+            "avoid": "alerts, notifications, chips, large areas"
+          }
+        }
+      },
+      "info-filled-hover": {
+        "$type": "color",
+        "$value": "{color.blue.700}",
+        "$extensions": {
+          "at": {
+            "dark": "#60a5fa",
+            "usage": "hover background of a filled info control",
+            "avoid": "resting backgrounds"
+          }
+        }
+      },
+      "info-on-filled": {
+        "$type": "color",
+        "$value": "{color.white}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.950}",
+            "usage": "text and icons on info-filled / info-filled-hover",
+            "avoid": "text on other backgrounds"
+          }
+        }
+      },
+      "gray-light": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.800}",
+            "usage": "tinted background of the light variant (gray): badge, alert, notification, chip, secondary button, theme icon",
+            "avoid": "page or card backgrounds, large areas"
+          }
+        }
+      },
+      "gray-light-hover": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.700}",
+            "usage": "hover / pressed background of a light gray control",
+            "avoid": "resting backgrounds"
+          }
+        }
+      },
+      "gray-light-text": {
+        "$type": "color",
+        "$value": "{color.neutral.800}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.100}",
+            "usage": "text and icons on gray-light / gray-light-hover; gray message text",
+            "avoid": "text on surface when a muted color is meant"
+          }
+        }
+      },
+      "gray-filled": {
+        "$type": "color",
+        "$value": "{color.neutral.700}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.300}",
+            "usage": "solid background of the filled variant (gray): primary action, selected item, badge / indicator / theme icon that must stand out",
+            "avoid": "alerts, notifications, chips, large areas"
+          }
+        }
+      },
+      "gray-filled-hover": {
+        "$type": "color",
+        "$value": "{color.neutral.800}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.200}",
+            "usage": "hover background of a filled gray control",
+            "avoid": "resting backgrounds"
+          }
+        }
+      },
+      "gray-on-filled": {
+        "$type": "color",
+        "$value": "{color.white}",
+        "$extensions": {
+          "at": {
+            "dark": "{color.neutral.950}",
+            "usage": "text and icons on gray-filled / gray-filled-hover",
+            "avoid": "text on other backgrounds"
+          }
+        }
       }
     },
     "font": {
@@ -543,6 +840,11 @@
           "$type": "dimension",
           "$value": "30px",
           "$description": "Display numbers"
+        },
+        "table": {
+          "$type": "dimension",
+          "$value": "14px",
+          "$description": "Table cells and headers (Mantine-style tables)"
         }
       },
       "weight": {
@@ -641,37 +943,87 @@
       }
     },
     "radius": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "4px",
+        "$description": "Kbd, inline code"
+      },
       "sm": {
         "$type": "dimension",
         "$value": "6px",
-        "$description": "Buttons, inputs, chips"
+        "$description": "Small tags, calendar days"
       },
       "md": {
         "$type": "dimension",
         "$value": "8px",
-        "$description": "Cards, tables, menus"
+        "$description": "Default: buttons, inputs, cards, alerts, menus"
       },
       "lg": {
         "$type": "dimension",
         "$value": "12px",
-        "$description": "Dialogs, drawers"
+        "$description": "Dialogs, drawers, large cards, message bubbles"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "Sign-in panel, large floating panels"
       },
       "full": {
         "$type": "dimension",
         "$value": "9999px",
-        "$description": "Pills, avatars, dots"
+        "$description": "Badges, chips, avatars, indicators (pill / circle)"
       }
     },
     "shadow": {
-      "overlay": {
+      "xs": {
         "$type": "shadow",
-        "$value": "0 4px 16px rgb(0 0 0 / 0.12), 0 0 0 1px rgb(0 0 0 / 0.04)",
-        "$description": "Menus, popovers, tooltips only"
+        "$value": "0 1px 3px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.1)",
+        "$description": "Cards and paper at rest",
+        "$extensions": {
+          "at": {
+            "dark": "0 1px 3px rgb(0 0 0 / 0.3), 0 1px 2px rgb(0 0 0 / 0.4)"
+          }
+        }
       },
-      "dialog": {
+      "sm": {
         "$type": "shadow",
-        "$value": "0 16px 48px rgb(0 0 0 / 0.2)",
-        "$description": "Dialogs and drawers only"
+        "$value": "0 1px 3px rgb(0 0 0 / 0.05), 0 10px 15px -5px rgb(0 0 0 / 0.05), 0 7px 7px -5px rgb(0 0 0 / 0.04)",
+        "$description": "Hovered clickable cards, input dropdowns",
+        "$extensions": {
+          "at": {
+            "dark": "0 1px 3px rgb(0 0 0 / 0.3), 0 10px 15px -5px rgb(0 0 0 / 0.35), 0 7px 7px -5px rgb(0 0 0 / 0.3)"
+          }
+        }
+      },
+      "md": {
+        "$type": "shadow",
+        "$value": "0 1px 3px rgb(0 0 0 / 0.05), 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 10px 10px -5px rgb(0 0 0 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.04)",
+        "$description": "Menus, popovers, hover cards, tooltips",
+        "$extensions": {
+          "at": {
+            "dark": "0 1px 3px rgb(0 0 0 / 0.3), 0 20px 25px -5px rgb(0 0 0 / 0.45), 0 10px 10px -5px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.06)"
+          }
+        }
+      },
+      "lg": {
+        "$type": "shadow",
+        "$value": "0 1px 3px rgb(0 0 0 / 0.05), 0 28px 23px -7px rgb(0 0 0 / 0.08), 0 12px 12px -7px rgb(0 0 0 / 0.06)",
+        "$description": "Toasts and floating notifications",
+        "$extensions": {
+          "at": {
+            "dark": "0 1px 3px rgb(0 0 0 / 0.3), 0 28px 23px -7px rgb(0 0 0 / 0.45), 0 12px 12px -7px rgb(0 0 0 / 0.35)"
+          }
+        }
+      },
+      "xl": {
+        "$type": "shadow",
+        "$value": "0 1px 3px rgb(0 0 0 / 0.05), 0 36px 28px -7px rgb(0 0 0 / 0.12), 0 17px 17px -7px rgb(0 0 0 / 0.1)",
+        "$description": "Dialogs and drawers",
+        "$extensions": {
+          "at": {
+            "dark": "0 1px 3px rgb(0 0 0 / 0.3), 0 36px 28px -7px rgb(0 0 0 / 0.55), 0 17px 17px -7px rgb(0 0 0 / 0.45)"
+          }
+        }
       }
     },
     "duration": {
@@ -728,6 +1080,84 @@
       "toast": {
         "$type": "number",
         "$value": 1400
+      }
+    },
+    "size": {
+      "control": {
+        "xs": {
+          "$type": "dimension",
+          "$value": "28px",
+          "$description": "Control height xs (button, input, select…)"
+        },
+        "sm": {
+          "$type": "dimension",
+          "$value": "32px",
+          "$description": "Control height sm"
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": "36px",
+          "$description": "Control height md: the default"
+        },
+        "lg": {
+          "$type": "dimension",
+          "$value": "44px",
+          "$description": "Control height lg"
+        },
+        "xl": {
+          "$type": "dimension",
+          "$value": "52px",
+          "$description": "Control height xl"
+        },
+        "touch": {
+          "$type": "dimension",
+          "$value": "44px",
+          "$description": "Minimum control height under @media (pointer: coarse)"
+        }
+      },
+      "check": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$description": "Checkbox and radio box"
+      },
+      "switch-width": {
+        "$type": "dimension",
+        "$value": "36px",
+        "$description": "Switch track width (height is size-check)"
+      },
+      "avatar": {
+        "sm": {
+          "$type": "dimension",
+          "$value": "24px",
+          "$description": "Avatar sm"
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": "36px",
+          "$description": "Avatar md: the default"
+        },
+        "lg": {
+          "$type": "dimension",
+          "$value": "48px",
+          "$description": "Avatar lg"
+        }
+      },
+      "icon": {
+        "sm": {
+          "$type": "dimension",
+          "$value": "16px",
+          "$description": "Icon sm: inside buttons and inputs"
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": "20px",
+          "$description": "Icon md"
+        },
+        "lg": {
+          "$type": "dimension",
+          "$value": "24px",
+          "$description": "Icon lg"
+        }
       }
     }
   }

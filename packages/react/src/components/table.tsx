@@ -26,7 +26,7 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
   /** Keep the table layout on phones (scrolls) instead of stacking rows into cards. */
   noStack?: boolean;
 }
-/** 13px data table; rows become labelled cards under 768px (cells need `label`). */
+/** 14px data table; rows become labelled cards under 768px (cells need `label`). */
 export function Table({ compact, noStack, className, ...rest }: TableProps) {
   return <table className={cx("at-table", mods("at-table", { compact, "no-stack": noStack }), className)} {...rest} />;
 }
@@ -74,7 +74,7 @@ export function TableHeaderCell({ column, sort, sortHref, kind, scope = "col", c
       {sortHref ? (
         <a className="at-table__sort" href={sortHref}>
           {children}
-          <Icon name="filter_list" size={16} />
+          <Icon name="filter" size={16} />
         </a>
       ) : (
         children

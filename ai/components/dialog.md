@@ -3,6 +3,8 @@
 
 Class root: `at-dialog` · group: overlay · JS behavior: `data-at-dialog`
 
+Visual reference: Mantine [Modal](https://mantine.dev/core/modal/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Modal built on native <dialog>: traps focus, closes on Esc, returns focus.
@@ -18,11 +20,11 @@ Modal built on native <dialog>: traps focus, closes on Esc, returns focus.
 ## HTML
 
 ```html
-<button class="at-btn at-btn--primary" type="button" data-at-dialog-open="dlg-1" aria-haspopup="dialog">Mở</button>
+<button class="at-btn at-btn--filled" type="button" data-at-dialog-open="dlg-1" aria-haspopup="dialog">Mở</button>
 <dialog class="at-dialog" id="dlg-1" aria-labelledby="dlg-1-t">
-  <header class="at-dialog__header"><h2 class="at-dialog__title" id="dlg-1-t">Lên lịch phát</h2><button class="at-icon-btn" type="button" aria-label="Đóng" data-at-dialog-close><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></header>
+  <header class="at-dialog__header"><h2 class="at-dialog__title" id="dlg-1-t">Lên lịch phát</h2><button class="at-icon-btn" type="button" aria-label="Đóng" data-at-dialog-close><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></header>
   <div class="at-dialog__body"><p>Playlist sẽ phát trên 12 màn hình đã chọn.</p></div>
-  <footer class="at-dialog__footer"><button class="at-btn at-btn--secondary" type="button" data-at-dialog-close>Huỷ</button><button class="at-btn at-btn--primary" type="button">Lưu</button></footer>
+  <footer class="at-dialog__footer"><button class="at-btn" type="button" data-at-dialog-close>Huỷ</button><button class="at-btn at-btn--filled" type="button">Lưu</button></footer>
 </dialog>
 ```
 
@@ -32,7 +34,7 @@ Modal built on native <dialog>: traps focus, closes on Esc, returns focus.
 <dialog class="at-dialog" open aria-labelledby="dlg-inline-t">
   <header class="at-dialog__header"><h2 class="at-dialog__title" id="dlg-inline-t">Không có JS</h2></header>
   <div class="at-dialog__body"><p>Trang riêng của hộp thoại hiện nó trong luồng trang.</p></div>
-  <footer class="at-dialog__footer"><a class="at-btn at-btn--secondary" href="#">Quay lại</a></footer>
+  <footer class="at-dialog__footer"><a class="at-btn" href="#">Quay lại</a></footer>
 </dialog>
 ```
 
@@ -47,12 +49,12 @@ import { Button, Dialog, DialogClose, DialogTrigger } from "@adtrue/react";
 export default function Example() {
   return (
     <>
-      <DialogTrigger target="dlg-1" variant="primary">Mở</DialogTrigger>
+      <DialogTrigger target="dlg-1" variant="filled">Mở</DialogTrigger>
       <Dialog
         id="dlg-1"
         title="Lên lịch phát"
         closeLabel="Đóng"
-        footer={<><DialogClose variant="secondary">Huỷ</DialogClose><Button variant="primary">Lưu</Button></>}
+        footer={<><DialogClose>Huỷ</DialogClose><Button variant="filled">Lưu</Button></>}
       >
         <p>Playlist sẽ phát trên 12 màn hình đã chọn.</p>
       </Dialog>
@@ -72,7 +74,7 @@ export default function Example() {
       inline
       titleId="dlg-inline-t"
       title="Không có JS"
-      footer={<Button asChild variant="secondary"><a href="#">Quay lại</a></Button>}
+      footer={<Button asChild><a href="#">Quay lại</a></Button>}
     >
       <p>Trang riêng của hộp thoại hiện nó trong luồng trang.</p>
     </Dialog>

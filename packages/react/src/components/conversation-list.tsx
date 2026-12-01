@@ -31,7 +31,7 @@ export function ConversationItem({ title, time, current, deleteLabel, deleteProp
         <span className="at-conversations__time">{time}</span>
       </a>
       <button className="at-icon-btn at-icon-btn--sm at-conversations__delete" type="button" aria-label={deleteLabel ?? `Xoá hội thoại ${title}`} {...deleteProps}>
-        <Icon name="delete" size={16} />
+        <Icon name="trash" size={16} />
       </button>
     </li>
   );

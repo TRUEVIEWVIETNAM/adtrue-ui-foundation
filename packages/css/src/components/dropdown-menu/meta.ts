@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-menu",
+  "mantine": "core/menu",
   "a11y": [
     "Arrow Up/Down, Home/End and type-ahead move between items; Esc closes and returns focus to the trigger."
   ],

@@ -3,6 +3,8 @@
 
 Class root: `at-input` · group: input
 
+Visual reference: Mantine [TextInput](https://mantine.dev/core/text-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Single-line text input, optionally with a prefix or suffix.
@@ -77,7 +79,7 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `size` | `"sm" \| "md" \| "lg"` | no |  |
+| `size` | `ControlSize` | no | xs–xl: 28 / 32 / 36 / 44 / 52px. |
 | `prefix` | `ReactNode` | no | Icon or text before the value; wraps the input in at-input__wrap. |
 | `suffix` | `ReactNode` | no | Unit or icon after the value. |
 | `invalid` | `boolean` | no | Sets aria-invalid="true". Point aria-describedby at the error. |
@@ -86,7 +88,7 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "prefix">` (
 
 ## Variants
 
-- Modifiers: `at-input--sm`, `at-input--lg`, `at-input--prefix`, `at-input--suffix`
+- Modifiers: `at-input--sm`, `at-input--lg`, `at-input--prefix`, `at-input--suffix`, `at-input--xs`, `at-input--xl`
 - Elements: `at-input__wrap`, `at-input__prefix`, `at-input__suffix`
 - May sit outside `at-input`: `at-input__wrap`, `at-input__prefix`, `at-input__suffix`
 

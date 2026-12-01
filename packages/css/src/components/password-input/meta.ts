@@ -1,0 +1,81 @@
+import { defineComponent } from "../../registry/define";
+
+export default defineComponent({
+  "name": "password-input",
+  "title": {
+    "vi": "Ô nhập mật khẩu",
+    "en": "Password input"
+  },
+  "summary": {
+    "vi": "Ô mật khẩu có nút hiện / ẩn.",
+    "en": "Password field with a show / hide toggle."
+  },
+  "use": {
+    "vi": [
+      "Đăng nhập, đổi mật khẩu"
+    ],
+    "en": [
+      "Sign-in, password change"
+    ]
+  },
+  "avoid": {
+    "vi": [
+      "Khoá API hiển thị một lần (dùng code block có nút sao chép)"
+    ],
+    "en": [
+      "One-time API keys (use a code block with copy)"
+    ]
+  },
+  "root": "at-password-input",
+  "mantine": "core/password-input",
+  "group": "input",
+  "noJs": "Plain <input type=\"password\">; the toggle appears with JS.",
+  "a11y": [
+    "The toggle is a button with aria-pressed and a fixed name (\"Hiện mật khẩu\")."
+  ],
+  "elements": [
+    "control",
+    "toggle"
+  ],
+  "behavior": "password-input",
+  "aria": [
+    {
+      "selector": ".at-password-input__control",
+      "requires": [
+        "id|aria-label|aria-labelledby"
+      ],
+      "message": "password input needs a label"
+    }
+  ],
+  "modifiers": [],
+  "states": [],
+  "parents": [],
+  "mistakes": [],
+  "examples": [
+    {
+      "id": "basic",
+      "title": {
+        "vi": "Cơ bản",
+        "en": "Basic"
+      },
+      "file": "basic.html"
+    },
+    {
+      "id": "states",
+      "title": {
+        "vi": "Trạng thái",
+        "en": "States"
+      },
+      "file": "states.html"
+    },
+    {
+      "id": "longtext",
+      "title": {
+        "vi": "Chữ dài",
+        "en": "Long text"
+      },
+      "file": "longtext.html",
+      "longText": true
+    }
+  ]
+});

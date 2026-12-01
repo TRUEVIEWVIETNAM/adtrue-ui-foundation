@@ -3,6 +3,8 @@
 
 Class root: `at-datepicker` · group: input · JS behavior: `data-at-datepicker`
 
+Visual reference: Mantine [DatePickerInput](https://mantine.dev/dates/date-picker-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 dd/mm/yyyy date input with a calendar popup; weeks start on Monday.
@@ -74,6 +76,7 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
+| `size` | `"sm" \| "md" \| "lg" \| "xs" \| "xl"` | no | Input height xs–xl (28–52px). |
 | `name` | `string` | no | Form field name; the hidden input submits ISO yyyy-mm-dd. |
 | `value` | `string` | no | ISO date (controlled). |
 | `defaultValue` | `string` | no |  |
@@ -83,7 +86,7 @@ export default function Example() {
 | `calendarLabel` | `string` | no |  |
 | `id` | `string` | yes | Required for the hidden input pairing. |
 
-Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "type">` (passed to the underlying element).
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "type" | "size">` (passed to the underlying element).
 
 ## Variants
 

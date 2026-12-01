@@ -32,7 +32,7 @@ export const multiselect: Behavior = {
       for (const o of options().filter((x) => x.selected)) {
         const tag = document.createElement("span");
         tag.className = "at-tag";
-        tag.innerHTML = `<span class="at-tag__label"></span><button class="at-tag__remove" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="${spriteUrl()}#at-icon-close"/></svg></button>`;
+        tag.innerHTML = `<span class="at-tag__label"></span><button class="at-tag__remove" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="${spriteUrl()}#at-icon-x"/></svg></button>`;
         tag.querySelector(".at-tag__label")!.textContent = o.text;
         const btn = tag.querySelector("button")!;
         btn.setAttribute("aria-label", `${removeLabel} ${o.text}`);

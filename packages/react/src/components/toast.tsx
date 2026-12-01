@@ -28,7 +28,7 @@ export function Toast({ status = "info", closeLabel = "Đóng", textProps, class
       <span className="at-toast__dot" aria-hidden="true" />
       <p className="at-toast__text" {...textProps}>{children}</p>
       <button className="at-icon-btn at-icon-btn--sm" type="button" aria-label={closeLabel} data-at-toast-close="">
-        <Icon name="close" size={16} />
+        <Icon name="x" size={16} />
       </button>
     </div>
   );

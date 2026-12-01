@@ -26,8 +26,8 @@
   box-sizing: border-box;
   position: relative;
   flex: none;
-  width: 32px;
-  height: 18px;
+  width: var(--at-switch-w, var(--at-size-switch-width));
+  height: var(--at-switch-h, var(--at-size-check));
   border: 1px solid var(--at-color-border-strong);
   border-radius: var(--at-radius-full);
   background-color: var(--at-color-surface-subtle);
@@ -38,8 +38,8 @@
   position: absolute;
   top: 1px;
   left: 1px;
-  width: 14px;
-  height: 14px;
+  width: calc(var(--at-switch-h, var(--at-size-check)) - 4px);
+  height: calc(var(--at-switch-h, var(--at-size-check)) - 4px);
   border-radius: var(--at-radius-full);
   background-color: var(--at-color-border-strong);
   transition: transform var(--at-duration-fast) var(--at-easing-standard);
@@ -50,7 +50,7 @@
 }
 .at-switch__input:checked + .at-switch__track::after {
   background-color: var(--at-color-text-on-primary);
-  transform: translateX(14px);
+  transform: translateX(calc(var(--at-switch-w, var(--at-size-switch-width)) - var(--at-switch-h, var(--at-size-check))));
 }
 .at-switch__input:focus-visible + .at-switch__track {
   outline: 2px solid var(--at-color-focus-ring);
@@ -69,6 +69,16 @@
 }
 @media (pointer: coarse) {
   .at-switch {
-    min-height: 44px;
+    min-height: var(--at-size-control-touch);
   }
+}
+.at-switch--sm {
+  --at-switch-w: 28px;
+  --at-switch-h: 16px;
+  font-size: var(--at-font-size-sm);
+}
+.at-switch--lg {
+  --at-switch-w: 44px;
+  --at-switch-h: 24px;
+  font-size: var(--at-font-size-lg);
 }

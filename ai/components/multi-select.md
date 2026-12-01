@@ -3,6 +3,8 @@
 
 Class root: `at-multiselect` · group: input · JS behavior: `data-at-multiselect`
 
+Visual reference: Mantine [MultiSelect](https://mantine.dev/core/multi-select/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Pick several values shown as tags; Backspace removes the last one.
@@ -78,6 +80,7 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
+| `size` | `"sm" \| "md" \| "lg" \| "xs" \| "xl"` | no | Control height xs–xl (28–52px). |
 | `id` | `string` | yes |  |
 | `label` | `string` | yes | Visible label text (also the search input's accessible name). |
 | `name` | `string` | no |  |
@@ -88,7 +91,7 @@ export default function Example() {
 
 ## Variants
 
-- Modifiers: none
+- Modifiers: `at-multiselect--xs`, `at-multiselect--sm`, `at-multiselect--lg`, `at-multiselect--xl`
 - Elements: `at-multiselect__native`, `at-multiselect__control`, `at-multiselect__input`, `at-multiselect__listbox`, `at-multiselect__option`
 
 ## States

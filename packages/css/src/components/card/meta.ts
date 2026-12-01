@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-card",
+  "mantine": "core/card",
   "noJs": "Fully static.",
   "a11y": [
     "Use <section aria-labelledby> pointing at the card title when the card is a region."

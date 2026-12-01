@@ -10,7 +10,7 @@ function Block({ id, title, gap, children }: { id: string; title: string; gap: 3
     <form className="at-card" method="post" action="settings" aria-labelledby={id}>
       <CardHeader><CardTitle id={id}>{title}</CardTitle></CardHeader>
       <CardBody className={`at-stack at-stack--gap-${gap}`}>{children}</CardBody>
-      <CardFooter><Button type="submit" variant="primary">Lưu thay đổi</Button></CardFooter>
+      <CardFooter><Button type="submit" variant="filled">Lưu thay đổi</Button></CardFooter>
     </form>
   );
 }

@@ -15,8 +15,8 @@ components: [app-shell, page-header, empty-state, error-page, button]
 ## Skeleton
 
 ```html
-<div class="at-empty"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-queue_music"/></svg><p class="at-empty__title">Chưa có playlist</p><p class="at-empty__text">Tạo playlist đầu tiên để bắt đầu lên lịch phát.</p><div class="at-empty__actions"><a class="at-btn at-btn--primary" href="new">Tạo playlist</a></div></div>
-<section class="at-error-page" aria-labelledby="err-404"><p class="at-error-page__code">404</p><h1 class="at-error-page__title" id="err-404">Không tìm thấy trang</h1><p class="at-error-page__text">Đường dẫn có thể đã thay đổi.</p><div class="at-error-page__actions"><a class="at-btn at-btn--primary" href="dashboard">Về trang tổng quan</a></div></section>
+<div class="at-empty"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-playlist"/></svg><p class="at-empty__title">Chưa có playlist</p><p class="at-empty__text">Tạo playlist đầu tiên để bắt đầu lên lịch phát.</p><div class="at-empty__actions"><a class="at-btn at-btn--filled" href="new">Tạo playlist</a></div></div>
+<section class="at-error-page" aria-labelledby="err-404"><p class="at-error-page__code">404</p><h1 class="at-error-page__title" id="err-404">Không tìm thấy trang</h1><p class="at-error-page__text">Đường dẫn có thể đã thay đổi.</p><div class="at-error-page__actions"><a class="at-btn at-btn--filled" href="dashboard">Về trang tổng quan</a></div></section>
 ```
 
 ## Mistakes

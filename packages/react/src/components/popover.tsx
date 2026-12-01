@@ -20,7 +20,7 @@ export function Popover({ trigger, label, title, open, defaultOpen, onOpenChange
   useControlledOpen(node, open, rev);
   return (
     <details ref={ref} className={cx("at-popover", align === "end" && "at-popover--end", className)} data-at-popover="" open={open ?? defaultOpen} {...rest}>
-      <summary className="at-popover__trigger at-btn at-btn--secondary" aria-haspopup="dialog">{trigger}</summary>
+      <summary className="at-popover__trigger at-btn" aria-haspopup="dialog">{trigger}</summary>
       <div className="at-popover__content" role="dialog" aria-label={label}>
         {title != null && <p className="at-popover__title">{title}</p>}
         {children}

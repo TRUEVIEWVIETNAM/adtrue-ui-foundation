@@ -43,7 +43,7 @@ export function ChatLog({ streaming, className, ...rest }: ChatLogProps) {
 export const ChatFoot = part("at-chat__foot", "div", "ChatFoot");
 export const ChatNote = part("at-chat__note", "p", "ChatNote");
 
-export interface ChatLauncherProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ChatLauncherProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color"> {
   /** Accessible name ("Mở trợ lý AI"). */
   label: string;
   /** Id of the Drawer holding the Chat (variant="panel"); omit to handle the click yourself. */
@@ -53,14 +53,14 @@ export interface ChatLauncherProps extends ButtonHTMLAttributes<HTMLButtonElemen
 export function ChatLauncher({ label, target, className, children = "Trợ lý", type = "button", ...rest }: ChatLauncherProps) {
   if (target) {
     return (
-      <DialogTrigger target={target} variant="primary" className={cx("at-chat__launcher", className)} aria-label={label} icon={<Icon name="smart_toy" size={20} />} {...rest}>
+      <DialogTrigger target={target} variant="filled" className={cx("at-chat__launcher", className)} aria-label={label} icon={<Icon name="robot" size={20} />} {...rest}>
         {children}
       </DialogTrigger>
     );
   }
   return (
-    <button className={cx("at-btn", "at-btn--primary", "at-chat__launcher", className)} type={type} aria-label={label} {...rest}>
-      <Icon name="smart_toy" size={20} />
+    <button className={cx("at-btn", "at-btn--filled", "at-chat__launcher", className)} type={type} aria-label={label} {...rest}>
+      <Icon name="robot" size={20} />
       <span className="at-btn__label">{children}</span>
     </button>
   );

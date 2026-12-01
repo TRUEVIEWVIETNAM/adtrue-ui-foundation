@@ -18,7 +18,7 @@ export const daterange: Behavior = {
     const from = splitDateInput(fromIn, lang, () => emitRange());
     const to = splitDateInput(toIn, lang, () => emitRange());
     // Adopt toggle/popover rendered by a framework, or create them; presets and calendars are always generated inside.
-    const toggle = el.querySelector<HTMLButtonElement>(":scope > .at-daterange__toggle") ?? iconButton("at-daterange__toggle", s.pickRange, "calendar_month");
+    const toggle = el.querySelector<HTMLButtonElement>(":scope > .at-daterange__toggle") ?? iconButton("at-daterange__toggle", s.pickRange, "calendar-month");
     const pop = el.querySelector<HTMLElement>(":scope > .at-daterange__popover") ?? generated(document.createElement("div"));
     if (!pop.isConnected) {
       pop.className = "at-daterange__popover";
@@ -92,7 +92,7 @@ export const daterange: Behavior = {
     s.presets.forEach((label, i) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "at-btn at-btn--ghost at-btn--sm at-daterange__preset";
+      btn.className = "at-btn at-btn--subtle at-btn--gray at-btn--sm at-daterange__preset";
       btn.textContent = label;
       btn.addEventListener("click", () => {
         [a, b] = ranges[i]();

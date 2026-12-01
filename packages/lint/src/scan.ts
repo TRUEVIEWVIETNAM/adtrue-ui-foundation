@@ -1,6 +1,8 @@
 import postcss, { type Declaration, type Root } from "postcss";
 import postcssScss from "postcss-scss";
 import { checkClasses, checkStructure } from "./components";
+import { ICON_NAMES, iconFix } from "./icons";
+import { codeClassGroups, renamedFindings } from "./migrate";
 import { ruleById } from "./rules";
 
 export interface Finding {
@@ -185,6 +187,34 @@ function scanMarkup(file: string, raw: string): Finding[] {
   // Arbitrary Tailwind colors can sit in class strings, cn()/clsx() calls or template literals: scan all code.
   for (const m of text.matchAll(TW_ARBITRARY_COLOR)) push(["AT-COLOR-02"], m.index!);
 
+  // Variant × color: a color modifier on a button needs a variant modifier (AT-VARIANT-01).
+  // Class attributes, plus class lists built in code (cn()/clsx() calls, PHP 'class' => array(…)).
+  const groups = [
+    ...[...text.matchAll(/\bclass(?:Name)?\s*=\s*\{?\s*["'`]([^"'`]*)["'`]/g)].map((m) => ({ tokens: m[1].split(/\s+/), offset: m.index! })),
+    ...codeClassGroups(text),
+  ];
+  const variantAt = new Set<number>();
+  for (const g of groups) {
+    for (const root of ["at-btn", "at-icon-btn"]) {
+      if (!g.tokens.includes(root)) continue;
+      const has = (mods: string[]) => mods.some((x) => g.tokens.includes(`${root}--${x}`));
+      if (has(["primary", "success", "warning", "danger", "info", "gray"]) && !has(["filled", "light", "outline", "subtle", "default"])) {
+        const { line, column } = position(text, g.offset);
+        if (variantAt.has(line * 100000 + column)) continue;
+        variantAt.add(line * 100000 + column);
+        out.push(finding(file, "AT-VARIANT-01", line, column));
+      }
+    }
+  }
+
+  // Icon names must exist in the sprite (#at-icon-<name> in markup, <Icon name="…"> in JSX).
+  const icons = [...text.matchAll(/#at-icon-([\w-]+)/g), ...(isJsx ? text.matchAll(/<Icon\b[^>]*?\bname=["']([\w-]+)["']/g) : [])];
+  for (const m of icons) {
+    if (ICON_NAMES.has(m[1])) continue;
+    const { line, column } = position(text, m.index!);
+    out.push(finding(file, "AT-ICON-01", line, column, `Icon "${m[1]}" is not in the AdTRUE sprite.`, iconFix(m[1])));
+  }
+
   for (const m of text.matchAll(/<link\b[^>]*>/gi)) {
     if (FONT_URL.test(m[0])) push(["AT-FONT-01"], m.index!);
   }
@@ -212,5 +242,9 @@ export function scanFile(path: string, content: string): Finding[] {
     : lower.endsWith(".scss")
       ? scanCss(path, content, 0, 0, true)
       : scanMarkup(path, content);
-  return found.sort((a, b) => a.line - b.line || a.column - b.column);
+  // Names renamed in 1.0: the specific finding (with the new name) replaces the generic unknown-class one.
+  const renamed = renamedFindings(path, content);
+  const names = new Set(renamed.map((f) => /"([^"]+)"/.exec(f.message)?.[1]));
+  const kept = found.filter((f) => !(f.ruleId === "AT-CLASS-01" && [...names].some((n) => n && f.message.includes(`"${n}"`))));
+  return [...kept, ...renamed].sort((a, b) => a.line - b.line || a.column - b.column);
 }

@@ -76,9 +76,9 @@ test("I6 legacy Tabler classes keep AdTRUE states", async ({ page }) => {
   await load(page, "button", "basic.html", false, "tabler");
   const r = await page.evaluate(() => {
     const main = document.querySelector("main")!;
-    main.insertAdjacentHTML("beforeend", '<button id="lb" class="btn btn-primary at-btn at-btn--primary" type="button">Lưu</button><button id="ld" class="btn btn-primary at-btn at-btn--primary" type="button" disabled>Khoá</button><input id="li" class="form-control at-input" aria-label="x">');
+    main.insertAdjacentHTML("beforeend", '<button id="lb" class="btn btn-primary at-btn at-btn--filled" type="button">Lưu</button><button id="ld" class="btn btn-primary at-btn at-btn--filled" type="button" disabled>Khoá</button><input id="li" class="form-control at-input" aria-label="x">');
     const probe = document.createElement("span");
-    probe.style.color = "var(--at-color-primary-active)";
+    probe.style.color = "var(--at-color-primary-filled-hover)";
     probe.style.backgroundColor = "var(--at-color-primary)";
     main.append(probe);
     return { activeWant: getComputedStyle(probe).color, primary: getComputedStyle(probe).backgroundColor, disabledOpacity: getComputedStyle(document.getElementById("ld")!).opacity };

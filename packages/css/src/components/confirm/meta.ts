@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-confirm",
+  "mantine": "x/modals",
   "a11y": [
     "role=\"alertdialog\"; put autofocus on the Cancel button."
   ],

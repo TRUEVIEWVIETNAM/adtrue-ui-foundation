@@ -1,0 +1,54 @@
+/*
+ * Spoiler (Mantine-style) over <details>. Without JS the content hides behind the summary;
+ * with JS (data-state="ready") the first --at-spoiler-max shows and a button expands the rest.
+ */
+.at-spoiler {
+  --at-spoiler-max: 120px;
+  box-sizing: border-box;
+  display: block;
+  margin: 0;
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+}
+.at-spoiler__control,
+.at-spoiler__toggle {
+  display: inline-block;
+  margin: var(--at-space-1) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--at-radius-xs);
+  background: none;
+  color: var(--at-color-link);
+  font: inherit;
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-medium);
+  cursor: pointer;
+  list-style: none;
+}
+.at-spoiler__control::-webkit-details-marker {
+  display: none;
+}
+.at-spoiler__control:hover,
+.at-spoiler__toggle:hover {
+  text-decoration: underline;
+}
+.at-spoiler__control:focus-visible,
+.at-spoiler__toggle:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+.at-spoiler__toggle[hidden] {
+  display: none;
+}
+.at-spoiler__content {
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+  overflow-wrap: anywhere;
+}
+.at-spoiler[data-state="ready"] > .at-spoiler__control {
+  display: none;
+}
+.at-spoiler[data-state="ready"]:not([data-expanded]) > .at-spoiler__content {
+  max-height: var(--at-spoiler-max);
+  overflow: hidden;
+}

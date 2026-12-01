@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-search",
+  "mantine": "core/text-input",
   "group": "input",
   "noJs": "type=\"search\" keeps the browser's own clear control; the AdTRUE clear button stays hidden.",
   "a11y": [

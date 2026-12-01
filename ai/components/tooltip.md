@@ -3,6 +3,8 @@
 
 Class root: `at-tooltip` · group: overlay · JS behavior: `data-at-tooltip`
 
+Visual reference: Mantine [Tooltip](https://mantine.dev/core/tooltip/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 A short hint on hover or focus; CSS-only, JS adds delay and Esc.

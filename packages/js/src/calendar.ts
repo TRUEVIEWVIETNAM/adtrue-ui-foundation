@@ -141,6 +141,6 @@ export class Calendar {
       }
       rows += "</tr>";
     }
-    this.el.innerHTML = `<div class="at-calendar__header"><p class="at-calendar__title" aria-live="polite">${title}</p><div class="at-calendar__nav"><button class="at-icon-btn at-icon-btn--sm" type="button" data-nav="-1" aria-label="${s.prev}">${icon("chevron_left")}</button><button class="at-icon-btn at-icon-btn--sm" type="button" data-nav="1" aria-label="${s.next}">${icon("chevron_right")}</button></div></div><table class="at-calendar__grid" role="grid" aria-label="${title}"><thead><tr>${s.weekdays.map((w) => `<th class="at-calendar__weekday" role="columnheader" scope="col">${w}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`;
+    this.el.innerHTML = `<div class="at-calendar__header"><p class="at-calendar__title" aria-live="polite">${title}</p><div class="at-calendar__nav"><button class="at-icon-btn at-icon-btn--sm" type="button" data-nav="-1" aria-label="${s.prev}">${icon("chevron-left")}</button><button class="at-icon-btn at-icon-btn--sm" type="button" data-nav="1" aria-label="${s.next}">${icon("chevron-right")}</button></div></div><table class="at-calendar__grid" role="grid" aria-label="${title}"><thead><tr>${s.weekdays.map((w) => `<th class="at-calendar__weekday" role="columnheader" scope="col">${w}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`;
   }
 }

@@ -52,7 +52,7 @@ describe("drupal7-list eval", () => {
         .replace('<form class="at-stack at-stack--row at-stack--wrap at-stack--gap-3" method="get"', '<div class="at-stack at-stack--row at-stack--wrap at-stack--gap-3"><form id="flt" method="get"')
         .replace('placeholder="Tên màn hình…"></div>\n    </div>', 'placeholder="Tên màn hình…"></div>\n    </div></form>')
         .replace('<select class="at-select__control" id="f-status" name="status">', '<select class="at-select__control" id="f-status" name="status" form="flt">')
-        .replace('<button class="at-btn at-btn--secondary" type="submit">Lọc</button>\n  </form>', '<button class="at-btn at-btn--secondary" type="submit" form="flt">Lọc</button>\n  </div>'),
+        .replace('<button class="at-btn" type="submit">Lọc</button>\n  </form>', '<button class="at-btn" type="submit" form="flt">Lọc</button>\n  </div>'),
     );
     const html = readFileSync(join(dir, TPL), "utf8");
     expect(html).toContain('form="flt"');

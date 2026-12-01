@@ -44,5 +44,5 @@
   font-size: var(--at-font-size-sm);
 }
 .at-proposal[data-state="approved"] .at-proposal__result {
-  color: var(--at-color-success-text);
+  color: var(--at-color-success-light-text);
 }

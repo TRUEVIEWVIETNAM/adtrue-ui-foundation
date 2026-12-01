@@ -20,7 +20,7 @@ export interface AttachmentProps extends HTMLAttributes<HTMLLIElement> {
   nameProps?: HTMLAttributes<HTMLSpanElement>;
 }
 /** A file attached to a question. Put it in an AttachmentList. */
-export function Attachment({ name, size, kind = "draft", thumb, progress, removable = true, removeLabel, removeProps, nameProps, className, ...rest }: AttachmentProps) {
+export function Attachment({ name, size, kind = "file", thumb, progress, removable = true, removeLabel, removeProps, nameProps, className, ...rest }: AttachmentProps) {
   return (
     <li className={cx("at-attachment", thumb && "at-attachment--image", className)} {...rest}>
       {thumb ? (
@@ -45,7 +45,7 @@ export function Attachment({ name, size, kind = "draft", thumb, progress, remova
       )}
       {removable && (
         <button className="at-icon-btn at-icon-btn--sm at-attachment__remove" type="button" aria-label={removeLabel ?? `Bỏ ${name}`} {...removeProps}>
-          <Icon name="close" size={16} />
+          <Icon name="x" size={16} />
         </button>
       )}
     </li>

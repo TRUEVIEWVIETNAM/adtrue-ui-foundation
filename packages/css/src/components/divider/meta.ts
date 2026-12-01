@@ -8,6 +8,7 @@ export default defineComponent({
   use: { vi: ["Tách hai nhóm nội dung trong cùng một khối"], en: ["Separate two groups of content inside one block"] },
   avoid: { vi: ["Tách các thẻ đã có viền riêng"], en: ["Between cards that already have their own border"] },
   root: "at-divider",
+  mantine: "core/divider",
   modifiers: ["vertical"],
   elements: ["label"],
   freeElements: ["label"],

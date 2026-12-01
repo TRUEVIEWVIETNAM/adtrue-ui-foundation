@@ -20,7 +20,7 @@ export const FormFieldHint = part("at-field__hint", "p", "FormFieldHint");
 export function FormFieldError({ className, children, ...rest }: HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p className={cx("at-field__error", className)} {...rest}>
-      <Icon name="error" size={16} />
+      <Icon name="alert-circle" size={16} />
       {children}
     </p>
   );

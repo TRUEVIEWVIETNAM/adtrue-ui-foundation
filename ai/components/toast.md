@@ -3,6 +3,8 @@
 
 Class root: `at-toast` · group: feedback · JS behavior: `data-at-toast`
 
+Visual reference: Mantine [Notifications](https://mantine.dev/x/notifications/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 A brief notice in a corner, auto-hides after 5s (paused on hover or focus).
@@ -18,13 +20,13 @@ A brief notice in a corner, auto-hides after 5s (paused on hover or focus).
 ## HTML
 
 ```html
-<section class="at-toaster" role="region" aria-label="Thông báo" data-at-toaster><div class="at-toast at-toast--success" role="status"><span class="at-toast__dot" aria-hidden="true"></span><p class="at-toast__text">Đã lưu playlist</p><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Đóng" data-at-toast-close><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></div></section>
+<section class="at-toaster" role="region" aria-label="Thông báo" data-at-toaster><div class="at-toast at-toast--success" role="status"><span class="at-toast__dot" aria-hidden="true"></span><p class="at-toast__text">Đã lưu playlist</p><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Đóng" data-at-toast-close><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></div></section>
 ```
 
 ### States
 
 ```html
-<section class="at-toaster" role="region" aria-label="Thông báo" data-at-toaster><div class="at-toast at-toast--info" role="status"><span class="at-toast__dot" aria-hidden="true"></span><p class="at-toast__text">Đang đồng bộ</p><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Đóng" data-at-toast-close><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></div><div class="at-toast at-toast--danger" role="alert"><span class="at-toast__dot" aria-hidden="true"></span><p class="at-toast__text">Không tải được video</p><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Đóng" data-at-toast-close><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></div></section>
+<section class="at-toaster" role="region" aria-label="Thông báo" data-at-toaster><div class="at-toast at-toast--info" role="status"><span class="at-toast__dot" aria-hidden="true"></span><p class="at-toast__text">Đang đồng bộ</p><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Đóng" data-at-toast-close><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></div><div class="at-toast at-toast--danger" role="alert"><span class="at-toast__dot" aria-hidden="true"></span><p class="at-toast__text">Không tải được video</p><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Đóng" data-at-toast-close><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></div></section>
 ```
 
 ## React
@@ -63,7 +65,7 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `status` | `"success" \| "warning" \| "danger" \| "info"` | no |  |
+| `status` | `"info" \| "success" \| "warning" \| "danger"` | no |  |
 | `closeLabel` | `string` | no |  |
 | `textProps` | `HTMLAttributes<HTMLParagraphElement>` | no |  |
 

@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-empty",
+  "mantine": "core/paper",
   "noJs": "Fully static.",
   "a11y": [],
   "elements": [

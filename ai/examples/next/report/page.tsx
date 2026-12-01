@@ -15,8 +15,8 @@ export default function Page() {
         description="Theo khoảng ngày và khu vực."
         actions={
           <DropdownMenu label="Xuất file" align="end">
-            <MenuItem href="#" icon="description" download="">CSV</MenuItem>
-            <MenuItem href="#" icon="table_chart" download="">Excel</MenuItem>
+            <MenuItem href="#" icon="file-text" download="">CSV</MenuItem>
+            <MenuItem href="#" icon="table" download="">Excel</MenuItem>
           </DropdownMenu>
         }
       />

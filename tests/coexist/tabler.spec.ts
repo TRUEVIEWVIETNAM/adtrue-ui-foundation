@@ -42,7 +42,7 @@ test("mixed legacy and new classes resolve to AdTRUE", async ({ page }) => {
   const r = await page.evaluate(() => {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "btn btn-primary at-btn at-btn--primary";
+    b.className = "btn btn-primary at-btn at-btn--filled";
     b.textContent = "Lưu";
     document.querySelector("main")!.append(b);
     const probe = document.createElement("span");
@@ -51,7 +51,7 @@ test("mixed legacy and new classes resolve to AdTRUE", async ({ page }) => {
     return { bg: getComputedStyle(b).backgroundColor, want: getComputedStyle(probe).backgroundColor, h: b.getBoundingClientRect().height };
   });
   expect(r.bg).toBe(r.want);
-  expect(r.h).toBe(32);
+  expect(r.h).toBe(36);
 });
 
 test("Tabler page outside .at-* is untouched", async ({ page }) => {

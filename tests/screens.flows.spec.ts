@@ -103,7 +103,7 @@ for (const code of ["403", "404", "500"]) {
 
 test("empty: empty state with a primary action", async ({ page }) => {
   await openScreen(page, "empty.html");
-  await expect(page.locator(".at-empty .at-empty__actions .at-btn--primary")).toBeVisible();
+  await expect(page.locator(".at-empty .at-empty__actions .at-btn--filled")).toBeVisible();
 });
 
 test("assistant: composer submits, a new message appears in the log, suggestions fill the composer", async ({ page }) => {

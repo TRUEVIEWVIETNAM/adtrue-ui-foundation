@@ -30,7 +30,7 @@ Sign-in page: navy brand panel on the left, the form centred on the right; on ph
         <div class="at-field"><label class="at-field__label" for="au-1-u">Email</label><div class="at-field__control"><input class="at-input" id="au-1-u" type="email" name="email" autocomplete="username" required></div></div>
         <div class="at-field"><label class="at-field__label" for="au-1-p">Mật khẩu</label><div class="at-field__control"><input class="at-input" id="au-1-p" type="password" name="password" autocomplete="current-password" required></div></div>
         <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="remember"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Ghi nhớ đăng nhập</span></label>
-        <button class="at-btn at-btn--primary at-btn--block" type="submit">Đăng nhập</button>
+        <button class="at-btn at-btn--filled at-btn--block" type="submit">Đăng nhập</button>
       </form>
       <p class="at-auth__foot"><a href="#">Quên mật khẩu?</a></p>
     </div>
@@ -49,12 +49,12 @@ Sign-in page: navy brand panel on the left, the form centred on the right; on ph
   <div class="at-auth__main">
     <div class="at-auth__card">
       <h1 class="at-auth__title">Đăng nhập</h1>
-      <div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-error"/></svg><div class="at-alert__body"><p class="at-alert__title">Sai email hoặc mật khẩu</p><p class="at-alert__text">Kiểm tra lại rồi thử lần nữa.</p></div></div>
+      <div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Sai email hoặc mật khẩu</p><p class="at-alert__text">Kiểm tra lại rồi thử lần nữa.</p></div></div>
       <form class="at-auth__form" method="post" action="#">
         <div class="at-field"><label class="at-field__label" for="au-2-u">Email</label><div class="at-field__control"><input class="at-input" id="au-2-u" type="email" name="email" autocomplete="username" required></div></div>
         <div class="at-field"><label class="at-field__label" for="au-2-p">Mật khẩu</label><div class="at-field__control"><input class="at-input" id="au-2-p" type="password" name="password" autocomplete="current-password" required></div></div>
         <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="remember"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Ghi nhớ đăng nhập</span></label>
-        <button class="at-btn at-btn--primary at-btn--block" type="submit">Đăng nhập</button>
+        <button class="at-btn at-btn--filled at-btn--block" type="submit">Đăng nhập</button>
       </form>
       <p class="at-auth__foot"><a href="#">Quên mật khẩu?</a></p>
     </div>
@@ -92,7 +92,7 @@ export default function Example() {
               <FormFieldControl><Input id="au-1-p" type="password" name="password" autoComplete="current-password" required /></FormFieldControl>
             </FormField>
             <Checkbox name="remember" label="Ghi nhớ đăng nhập" />
-            <Button type="submit" variant="primary" block>Đăng nhập</Button>
+            <Button type="submit" variant="filled" block>Đăng nhập</Button>
           </AuthForm>
           <AuthFoot><a href="#">Quên mật khẩu?</a></AuthFoot>
         </AuthCard>
@@ -118,7 +118,7 @@ export default function Example() {
       <AuthMain>
         <AuthCard>
           <AuthTitle>Đăng nhập</AuthTitle>
-          <Alert status="danger" title="Sai email hoặc mật khẩu">Kiểm tra lại rồi thử lần nữa.</Alert>
+          <Alert color="danger" title="Sai email hoặc mật khẩu">Kiểm tra lại rồi thử lần nữa.</Alert>
           <AuthForm method="post" action="#">
             <FormField>
               <FormFieldLabel htmlFor="au-2-u">Email</FormFieldLabel>
@@ -129,7 +129,7 @@ export default function Example() {
               <FormFieldControl><Input id="au-2-p" type="password" name="password" autoComplete="current-password" required /></FormFieldControl>
             </FormField>
             <Checkbox name="remember" label="Ghi nhớ đăng nhập" />
-            <Button type="submit" variant="primary" block>Đăng nhập</Button>
+            <Button type="submit" variant="filled" block>Đăng nhập</Button>
           </AuthForm>
           <AuthFoot><a href="#">Quên mật khẩu?</a></AuthFoot>
         </AuthCard>

@@ -3,6 +3,8 @@
 
 Class root: `at-breadcrumb` · group: navigation
 
+Visual reference: Mantine [Breadcrumbs](https://mantine.dev/core/breadcrumbs/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Shows where the current page sits. On phones only the nearest parent remains.

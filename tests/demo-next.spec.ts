@@ -58,7 +58,7 @@ test("demo-next: icons load under basePath /ui", async ({ page }) => {
   for (const h of hrefs) {
     const res = await page.request.get(new URL(h, page.url()).href);
     expect(res.status(), h).toBe(200);
-    expect(await res.text()).toContain("at-icon-calendar_month");
+    expect(await res.text()).toContain("at-icon-calendar-month");
   }
   expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain("Inter");
   expect(failed).toEqual([]);

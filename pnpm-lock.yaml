@@ -200,6 +200,9 @@ importers:
       '@material-symbols/svg-400':
         specifier: ^0.27.0
         version: 0.27.2
+      '@tabler/icons':
+        specifier: 3.35.0
+        version: 3.35.0
       '@types/react':
         specifier: ^19.0.0
         version: 19.3.3
@@ -1959,6 +1962,9 @@ packages:
   '@tabler/core@1.4.0':
     resolution: {integrity: sha512-5BigzOlbOH9N0Is4u0rYNRCiwtnUXWO57K9zwuscygcicAa8UV9MGaS4zTgQsZEtZ9tsNANhN/YD8gCBGKYCiw==}
     engines: {node: '>=20'}
+
+  '@tabler/icons@3.35.0':
+    resolution: {integrity: sha512-yYXe+gJ56xlZFiXwV9zVoe3FWCGuZ/D7/G4ZIlDtGxSx5CGQK110wrnT29gUj52kEZoxqF7oURTk97GQxELOFQ==}
 
   '@tailwindcss/cli@4.3.5':
     resolution: {integrity: sha512-+evrrLZEgNPDXgdIxD6Zfc23WhSYZQeGwniO5u9M4zC92kbEtIjKd8l2QWeO7du8kl4gF8z7YArnUGHG4y2Jzg==}
@@ -5873,6 +5879,8 @@ snapshots:
     dependencies:
       '@popperjs/core': 2.11.8
       bootstrap: 5.3.7(@popperjs/core@2.11.8)
+
+  '@tabler/icons@3.35.0': {}
 
   '@tailwindcss/cli@4.3.5':
     dependencies:

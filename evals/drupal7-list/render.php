@@ -15,9 +15,9 @@ for ($i = 1; $i <= 12; $i++) {
   $rows[] = array('id' => 100 + $i, 'name' => $names[$i % 4] . ' #' . $i, 'location' => $i % 2 ? 'Hà Nội' : 'TP. Hồ Chí Minh', 'status' => 'online', 'updated' => '30/11/2026 0' . ($i % 10) . ':12');
 }
 $states = array(
-  'list' => array('screens' => $rows, 'filters' => array('q' => 'LED', 'status' => 'online'), 'pager' => array('page' => 2, 'pages' => 5, 'base' => '/screens')),
-  'empty' => array('screens' => array(), 'filters' => array('q' => 'zzz', 'status' => ''), 'pager' => array('page' => 1, 'pages' => 1, 'base' => '/screens')),
-  'first' => array('screens' => array_slice($rows, 0, 3), 'filters' => array('q' => '', 'status' => ''), 'pager' => array('page' => 1, 'pages' => 1, 'base' => '/screens')),
+  'list' => array('screens' => $rows, 'filters' => array('search' => 'LED', 'status' => 'online'), 'pager' => array('page' => 2, 'pages' => 5, 'base' => '/screens')),
+  'empty' => array('screens' => array(), 'filters' => array('search' => 'zzz', 'status' => ''), 'pager' => array('page' => 1, 'pages' => 1, 'base' => '/screens')),
+  'first' => array('screens' => array_slice($rows, 0, 3), 'filters' => array('search' => '', 'status' => ''), 'pager' => array('page' => 1, 'pages' => 1, 'base' => '/screens')),
 );
 $vars = $states[$what];
 if (isset($vars['screens'][1])) $vars['screens'][1]['status'] = $what === 'list' ? 'online' : 'offline';

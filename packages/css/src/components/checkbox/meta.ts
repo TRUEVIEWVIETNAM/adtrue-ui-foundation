@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-checkbox",
+  "mantine": "core/checkbox",
   "group": "input",
   "noJs": "Fully static (native control).",
   "a11y": [
@@ -51,7 +52,10 @@ export default defineComponent({
       "meaning": "Partly selected (set by JS)"
     }
   ],
-  "modifiers": [],
+  "modifiers": [
+    "sm",
+    "lg"
+  ],
   "aria": [],
   "parents": [],
   "mistakes": [],

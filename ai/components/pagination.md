@@ -3,6 +3,8 @@
 
 Class root: `at-pagination` · group: navigation
 
+Visual reference: Mantine [Pagination](https://mantine.dev/core/pagination/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Page through a list; on phones only “Page 3 / 12” and two buttons.
@@ -19,7 +21,7 @@ Page through a list; on phones only “Page 3 / 12” and two buttons.
 
 ```html
 <nav class="at-pagination" aria-label="Phân trang">
-  <a class="at-pagination__prev" href="?page=2" aria-label="Trang trước"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron_left"/></svg></a>
+  <a class="at-pagination__prev" href="?page=2" aria-label="Trang trước"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg></a>
   <ol class="at-pagination__list">
     <li><a class="at-pagination__page" href="?page=1">1</a></li>
     <li><span class="at-pagination__ellipsis" aria-hidden="true">…</span></li>
@@ -29,7 +31,7 @@ Page through a list; on phones only “Page 3 / 12” and two buttons.
     <li><a class="at-pagination__page" href="?page=12">12</a></li>
   </ol>
   <span class="at-pagination__summary" data-at-longtext>Trang 3 / 12</span>
-  <a class="at-pagination__next" href="?page=4" aria-label="Trang sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron_right"/></svg></a>
+  <a class="at-pagination__next" href="?page=4" aria-label="Trang sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></a>
 </nav>
 ```
 
@@ -37,7 +39,7 @@ Page through a list; on phones only “Page 3 / 12” and two buttons.
 
 ```html
 <nav class="at-pagination" aria-label="Phân trang">
-  <a class="at-pagination__prev" href="?page=1" aria-label="Trang trước"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron_left"/></svg></a>
+  <a class="at-pagination__prev" href="?page=1" aria-label="Trang trước"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg></a>
   <ol class="at-pagination__list">
     <li><a class="at-pagination__page" href="?page=1">1</a></li>
     <li><span class="at-pagination__ellipsis" aria-hidden="true">…</span></li>
@@ -47,7 +49,7 @@ Page through a list; on phones only “Page 3 / 12” and two buttons.
     <li><a class="at-pagination__page" href="?page=12">12</a></li>
   </ol>
   <span class="at-pagination__summary" data-at-longtext>Trang 2 / 12</span>
-  <a class="at-pagination__next" href="?page=3" aria-label="Trang sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron_right"/></svg></a>
+  <a class="at-pagination__next" href="?page=3" aria-label="Trang sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></a>
 </nav>
 ```
 
@@ -55,15 +57,15 @@ Page through a list; on phones only “Page 3 / 12” and two buttons.
 
 ```html
 <nav class="at-pagination" aria-label="Phân trang">
-  <span class="at-pagination__prev" aria-hidden="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron_left"/></svg></span>
+  <span class="at-pagination__prev" aria-hidden="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg></span>
   <ol class="at-pagination__list">
-    <li><a class="at-pagination__page" href="?q=LED&amp;page=1" aria-current="page">1</a></li>
-    <li><a class="at-pagination__page" href="?q=LED&amp;page=2">2</a></li>
+    <li><a class="at-pagination__page" href="?search=LED&amp;page=1" aria-current="page">1</a></li>
+    <li><a class="at-pagination__page" href="?search=LED&amp;page=2">2</a></li>
     <li><span class="at-pagination__ellipsis" aria-hidden="true">…</span></li>
-    <li><a class="at-pagination__page" href="?q=LED&amp;page=5">5</a></li>
+    <li><a class="at-pagination__page" href="?search=LED&amp;page=5">5</a></li>
   </ol>
   <span class="at-pagination__summary">Trang 1 / 5</span>
-  <a class="at-pagination__next" href="?q=LED&amp;page=2" aria-label="Trang sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron_right"/></svg></a>
+  <a class="at-pagination__next" href="?search=LED&amp;page=2" aria-label="Trang sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></a>
 </nav>
 ```
 
@@ -124,8 +126,8 @@ export default function Example() {
 import { Pagination } from "@adtrue/react";
 
 export default function Example() {
-  // Links keep the list's filters (here q=LED); page 1 has no previous link.
-  return <Pagination aria-label="Phân trang" page={1} count={5} hrefFor={(p) => `?q=LED&page=${p}`} />;
+  // Links keep the list's filters (here search=LED); page 1 has no previous link.
+  return <Pagination aria-label="Phân trang" page={1} count={5} hrefFor={(p) => `?search=LED&page=${p}`} />;
 }
 ```
 
@@ -138,12 +140,13 @@ export default function Example() {
 | `count` | `number` | no |  |
 | `hrefFor` | `(page: number) => string` | no | URL of a page; keep the list's other query parameters (filters, sort), e.g. (p) => `?q=${q}&page=${p}`. Default `?page=N`. |
 | `labels` | `{ prev: string; next: string; summary: (page: number, count: number) => string; }` | no |  |
+| `size` | `"sm" \| "md" \| "lg"` | no | Page buttons: sm 28px, md 32px (default), lg 36px. |
 
 Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: none
+- Modifiers: `at-pagination--sm`, `at-pagination--lg`
 - Elements: `at-pagination__prev`, `at-pagination__next`, `at-pagination__list`, `at-pagination__page`, `at-pagination__ellipsis`, `at-pagination__summary`
 
 ## States
@@ -154,7 +157,7 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 - Mark the current page with aria-current="page".
 - On the first page the previous control, and on the last page the next control, is an inert <span class="at-pagination__prev" aria-hidden="true"> (or __next) holding only the icon: no href, no label, not focusable. React's Pagination does this from page / count.
-- Page links keep the list's other query parameters (filters, sort): ?q=LED&page=2, not ?page=2. In React pass hrefFor.
+- Page links keep the list's other query parameters (filters, sort): ?search=LED&page=2, not ?page=2. In React pass hrefFor.
 - MUST: `.at-pagination` has `aria-label` or `aria-labelledby` — pagination nav needs aria-label (AT-ARIA-01)
 - MUST: `a.at-pagination__prev, a.at-pagination__next` has `aria-label` — prev/next need aria-label (AT-ARIA-01)
 
@@ -168,5 +171,5 @@ Fully static.
   Right: `<span class="at-pagination__prev" aria-hidden="true"><svg class="at-icon" …></svg></span>`
   Why: An <a> without href has no role, so aria-disabled is not allowed on it (axe: aria-prohibited-attr); an inert, hidden glyph keeps the layout and is skipped by screen readers.
 - Wrong: `<a class="at-pagination__page" href="?page=2"> on a filtered list`
-  Right: `<a class="at-pagination__page" href="?q=LED&amp;status=online&amp;page=2">`
+  Right: `<a class="at-pagination__page" href="?search=LED&amp;status=online&amp;page=2">`
   Why: Paging must not drop the filters the user chose.

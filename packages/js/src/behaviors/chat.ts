@@ -18,7 +18,7 @@ export const chat: Behavior = {
     const vi = (el.closest("[lang]")?.getAttribute("lang") || "vi").startsWith("vi");
     const jump = generated(document.createElement("button"));
     jump.type = "button";
-    jump.className = "at-btn at-btn--secondary at-btn--sm at-chat__jump";
+    jump.className = "at-btn at-btn--sm at-chat__jump";
     jump.textContent = vi ? "Tin mới" : "New messages";
     jump.hidden = true;
     log.after(jump);

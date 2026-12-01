@@ -6,7 +6,7 @@ export default function Example() {
       inline
       titleId="dlg-inline-t"
       title="Không có JS"
-      footer={<Button asChild variant="secondary"><a href="#">Quay lại</a></Button>}
+      footer={<Button asChild><a href="#">Quay lại</a></Button>}
     >
       <p>Trang riêng của hộp thoại hiện nó trong luồng trang.</p>
     </Dialog>

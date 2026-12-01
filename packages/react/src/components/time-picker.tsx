@@ -3,7 +3,9 @@ import { useId, type InputHTMLAttributes } from "react";
 import { cx } from "../utils/cx";
 import { useBehaviorNode, useControlledValue } from "../utils/use-behavior";
 
-export interface TimePickerProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "type"> {
+export interface TimePickerProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "type" | "size"> {
+  /** Input height xs–xl (28–52px). */
+  size?: "xs" | "sm" | "md" | "lg" | "xl";
   /** Minutes between options (default 15). */
   step?: number;
   value?: string;
@@ -11,14 +13,14 @@ export interface TimePickerProps extends Omit<InputHTMLAttributes<HTMLInputEleme
   onValueChange?: (value: string) => void;
 }
 /** HH:mm input with a stepped list. */
-export function TimePicker({ step = 15, value, defaultValue, onValueChange, className, ...rest }: TimePickerProps) {
+export function TimePicker({ size, step = 15, value, defaultValue, onValueChange, className, ...rest }: TimePickerProps) {
   const listId = useId();
   const { ref, node, rev } = useBehaviorNode<HTMLDivElement>({ onChange: (v) => onValueChange?.(v as string) });
   useControlledValue(node, value, rev);
   return (
     <div ref={ref} className="at-timepicker" data-at-timepicker="" data-step={step}>
       <input
-        className={cx("at-input", "at-timepicker__input", className)}
+        className={cx("at-input", size && size !== "md" && `at-input--${size}`, "at-timepicker__input", className)}
         type="text"
         inputMode="numeric"
         placeholder="HH:mm"

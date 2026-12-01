@@ -33,7 +33,7 @@
   justify-content: center;
   width: var(--at-space-8);
   height: var(--at-space-8);
-  border-radius: var(--at-radius-sm);
+  border-radius: var(--at-radius-md);
   color: var(--at-color-text);
 }
 .at-topbar__menu:hover,
@@ -49,6 +49,6 @@
   .at-topbar__menu,
   .at-topbar__action {
     width: 44px;
-    height: 44px;
+    height: var(--at-size-control-touch);
   }
 }

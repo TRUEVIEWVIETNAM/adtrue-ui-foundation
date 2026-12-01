@@ -3,6 +3,8 @@
 
 Class root: `at-radio` · group: input
 
+Visual reference: Mantine [Radio](https://mantine.dev/core/radio/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Pick exactly one of a few options.
@@ -64,13 +66,14 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
+| `size` | `"sm" \| "md" \| "lg"` | no | Box size: sm 16px, md 20px (default), lg 24px. |
 | `label` | `ReactNode` | yes |  |
 
-Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type">` (passed to the underlying element).
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: none
+- Modifiers: `at-radio--sm`, `at-radio--lg`
 - Elements: `at-radio__input`, `at-radio__box`, `at-radio__label`, `at-radio__group`, `at-radio__legend`
 - May sit outside `at-radio`: `at-radio__group`, `at-radio__legend`
 

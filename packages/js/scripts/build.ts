@@ -12,3 +12,5 @@ const common = { bundle: true, target: "es2020", absWorkingDir: root } as const;
 await build({ ...common, entryPoints: ["src/index.ts"], format: "iife", globalName: "AdtrueUI", minify: true, outfile: "dist/adtrue.js", banner });
 await build({ ...common, entryPoints: ["src/index.ts"], format: "esm", outfile: "dist/adtrue.esm.js", banner });
 await build({ ...common, entryPoints: ["src/lib.ts"], format: "esm", outfile: "dist/lib.js", banner });
+// Pure helpers safe for server rendering (no behaviors registered).
+await build({ ...common, entryPoints: ["src/ring.ts"], format: "esm", outfile: "dist/ring.js", banner });

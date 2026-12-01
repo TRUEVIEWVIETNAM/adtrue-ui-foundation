@@ -120,9 +120,17 @@ describe("docs site build", () => {
     for (const line of tsx.split("\n").filter((l) => l.trim())) expect(norm(page)).toContain(norm(line));
   });
 
+  it("component pages link their Mantine reference", () => {
+    for (const lang of ["", "en/"]) expect(readFileSync(join(outRoot, lang, "components", "button", "index.html"), "utf8")).toContain("https://mantine.dev/core/button/");
+  });
+
+  it("getting started credits Mantine in vi and en", () => {
+    for (const lang of ["", "en/"]) expect(readFileSync(join(outRoot, lang, "getting-started", "index.html"), "utf8")).toContain("https://mantine.dev");
+  });
+
   it("props table lists variant", () => {
     const page = readFileSync(join(outRoot, "components", "button", "index.html"), "utf8");
-    expect(page).toMatch(/<table class="at-doc-table"[^]*?<code>variant<\/code>[^]*?&quot;primary&quot;/);
+    expect(page).toMatch(/<table class="at-doc-table"[^]*?<code>variant<\/code>[^]*?&quot;filled&quot;/);
     expect(readFileSync(join(outRoot, "en", "components", "button", "index.html"), "utf8")).toContain('id="props"');
   });
 

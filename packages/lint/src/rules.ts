@@ -1,4 +1,4 @@
-export type RuleCategory = "color" | "type" | "space" | "style" | "font" | "radius" | "migrate";
+export type RuleCategory = "color" | "type" | "space" | "style" | "font" | "radius" | "icon" | "migrate";
 
 export interface Rule {
   id: string;
@@ -36,7 +36,7 @@ export const rules: Rule[] = [
     category: "color",
     title: "No gradients",
     statement: "Gradients (`linear-gradient`, `radial-gradient`, `conic-gradient`) MUST NOT be used in UI styles; the only gradient is inside the AdTRUE logo image.",
-    rationale: "The approved direction is enterprise and restrained: flat surfaces separated by 1px borders.",
+    rationale: "The approved Mantine-inspired direction keeps surfaces flat: light tints, 1px borders and soft shadows; the only gradient is the logo.",
     bad: ".hero { background: linear-gradient(90deg, var(--at-color-primary), var(--at-color-info)); }",
     good: ".hero { background: var(--at-color-surface); border: 1px solid var(--at-color-border); }",
     fix: "Use a flat surface token; put emphasis in typography or a primary button instead.",
@@ -84,7 +84,7 @@ export const rules: Rule[] = [
     rationale: "The scale (12/13/14/16/20/24/30) keeps density and hierarchy consistent.",
     bad: ".cell { font-size: 13px; }",
     good: ".cell { font-size: var(--at-font-size-sm); }",
-    fix: "Map to xs 12, sm 13 (tables), md 14 (body), lg 16, xl 20 / 2xl 24 (page titles), 3xl 30.",
+    fix: "Map to xs 12, sm 13, md 14 (body and tables), lg 16, xl 20 / 2xl 24 (page titles), 3xl 30.",
   },
   {
     id: "AT-SPACE-01",
@@ -107,6 +107,30 @@ export const rules: Rule[] = [
     bad: '<div style="width: 40%"></div>',
     good: '<div class="at-progress" style="--at-progress: 40%"></div>',
     fix: "Move styling to a class; pass dynamic values through a custom property.",
+    exampleFile: "x.html",
+  },
+  {
+    id: "AT-VARIANT-01",
+    level: "error",
+    category: "style",
+    title: "Button colors need a variant",
+    statement: "A color modifier on `at-btn` / `at-icon-btn` (`--primary`, `--success`, `--warning`, `--danger`, `--info`, `--gray`) MUST come with a variant modifier (`--filled`, `--light`, `--outline`, `--subtle`).",
+    rationale: "Variant and color are two axes since 1.0; a color alone changes nothing, so an old `at-btn--primary` would silently render as a plain button.",
+    bad: '<button class="at-btn at-btn--primary" type="button">Lưu</button>',
+    good: '<button class="at-btn at-btn--filled" type="button">Lưu</button>',
+    fix: "Add a variant: at-btn--filled (was the old primary / danger button), at-btn--light, at-btn--outline or at-btn--subtle.",
+    exampleFile: "x.html",
+  },
+  {
+    id: "AT-ICON-01",
+    level: "error",
+    category: "icon",
+    title: "Use icons from the AdTRUE sprite",
+    statement: "Icons MUST use a name from the AdTRUE sprite (Tabler Icons names, listed in ai/tokens.md, Icons): `#at-icon-<name>` in HTML, `<Icon name>` in React.",
+    rationale: "A name missing from the sprite renders nothing; since 1.0 the sprite uses Tabler Icons names, not Material Symbols.",
+    bad: '<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron_left"/></svg>',
+    good: '<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg>',
+    fix: "Use a name listed in ai/tokens.md (Icons).",
     exampleFile: "x.html",
   },
   {
@@ -145,7 +169,7 @@ rules.push(
     statement: "Classes starting with `at-` MUST exist in AdTRUE UI (see ai/components.json); the `at-` prefix is reserved.",
     rationale: "A misspelled class silently renders unstyled markup.",
     bad: '<button class="at-buton" type="button">Lưu</button>',
-    good: '<button class="at-btn at-btn--primary" type="button">Lưu</button>',
+    good: '<button class="at-btn at-btn--filled" type="button">Lưu</button>',
     fix: "Use a class listed in ai/components.json (root, root--modifier, root__element).",
     exampleFile: "x.html",
   },
@@ -185,7 +209,7 @@ rules.push({
   statement: "Pages being moved to AdTRUE UI MUST NOT keep classes, CSS variables or icons from Tabler, Bootstrap 5, AdminLTE, Font Awesome 4 or the old adtrue_tabler theme; replace each with the target in `recipes/migrate-map.json` (or rebuild the block with the component its note names).",
   rationale: "Mixed markup renders two design systems on one page and keeps the old CSS alive.",
   bad: '<a class="btn btn-primary" href="new">Thêm</a>',
-  good: '<a class="at-btn at-btn--primary" href="new">Thêm</a>',
+  good: '<a class="at-btn at-btn--filled" href="new">Thêm</a>',
   fix: "Run `adtrue-ui check <path> --migrate`; each finding names the replacement.",
   exampleFile: "x.tpl.php",
 });

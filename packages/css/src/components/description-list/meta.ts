@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-dl",
+  "mantine": "core/table",
   "noJs": "Fully static.",
   "a11y": [
     "Use <dl>, <dt>, <dd>."

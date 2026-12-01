@@ -3,6 +3,8 @@
 
 Class root: `at-empty` · group: feedback
 
+Visual reference: Mantine [Paper](https://mantine.dev/core/paper/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Shown when there is no data yet, with the next action.
@@ -18,13 +20,13 @@ Shown when there is no data yet, with the next action.
 ## HTML
 
 ```html
-<div class="at-empty"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-queue_music"/></svg><p class="at-empty__title">Chưa có playlist</p><p class="at-empty__text">Tạo playlist đầu tiên để bắt đầu lên lịch phát.</p><div class="at-empty__actions"><a class="at-btn at-btn--primary" href="#">Tạo playlist</a></div></div>
+<div class="at-empty"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-playlist"/></svg><p class="at-empty__title">Chưa có playlist</p><p class="at-empty__text">Tạo playlist đầu tiên để bắt đầu lên lịch phát.</p><div class="at-empty__actions"><a class="at-btn at-btn--filled" href="#">Tạo playlist</a></div></div>
 ```
 
 ### States
 
 ```html
-<div class="at-empty"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-queue_music"/></svg><p class="at-empty__title">Không tìm thấy màn hình</p><p class="at-empty__text">Thử bỏ bớt bộ lọc.</p><div class="at-empty__actions"><a class="at-btn at-btn--primary" href="#">Tạo playlist</a></div></div>
+<div class="at-empty"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-playlist"/></svg><p class="at-empty__title">Không tìm thấy màn hình</p><p class="at-empty__text">Thử bỏ bớt bộ lọc.</p><div class="at-empty__actions"><a class="at-btn at-btn--filled" href="#">Tạo playlist</a></div></div>
 ```
 
 ## React
@@ -39,10 +41,10 @@ import { Icon } from "@adtrue/icons";
 export default function Example() {
   return (
     <EmptyState
-      icon={<Icon name="queue_music" size={40} />}
+      icon={<Icon name="playlist" size={40} />}
       title="Chưa có playlist"
       description="Tạo playlist đầu tiên để bắt đầu lên lịch phát."
-      actions={<Button asChild variant="primary"><a href="#">Tạo playlist</a></Button>}
+      actions={<Button asChild variant="filled"><a href="#">Tạo playlist</a></Button>}
     />
   );
 }
@@ -57,10 +59,10 @@ import { Icon } from "@adtrue/icons";
 export default function Example() {
   return (
     <EmptyState
-      icon={<Icon name="queue_music" size={40} />}
+      icon={<Icon name="playlist" size={40} />}
       title="Không tìm thấy màn hình"
       description="Thử bỏ bớt bộ lọc."
-      actions={<Button asChild variant="primary"><a href="#">Tạo playlist</a></Button>}
+      actions={<Button asChild variant="filled"><a href="#">Tạo playlist</a></Button>}
     />
   );
 }

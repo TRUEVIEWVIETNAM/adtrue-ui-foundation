@@ -23,7 +23,7 @@ export function ToolCall({ name, status, time, io, label = "Công cụ", statusL
   return (
     <details className={cx("at-tool-call", className)} data-state={status} {...rest}>
       <summary className="at-tool-call__summary">
-        <Icon name="build" size={16} />
+        <Icon name="tool" size={16} />
         <span className="at-sr-only">{label}: </span>
         <span className="at-tool-call__name" {...nameProps}>{name}</span>
         <span className={`at-tool-call__status at-status at-status--${TONE[status]}`}>

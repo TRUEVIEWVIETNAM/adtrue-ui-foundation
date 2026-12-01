@@ -588,12 +588,20 @@
       "title": "Button",
       "root": "at-btn",
       "modifiers": [
+        "filled",
+        "light",
+        "outline",
+        "subtle",
         "primary",
-        "secondary",
-        "ghost",
+        "success",
+        "warning",
         "danger",
+        "info",
+        "gray",
+        "xs",
         "sm",
         "lg",
+        "xl",
         "block"
       ],
       "elements": [
@@ -644,15 +652,21 @@
         "props": [
           {
             "name": "variant",
-            "type": "\"danger\" | \"primary\" | \"secondary\" | \"ghost\"",
+            "type": "\"light\" | \"filled\" | \"outline\" | \"default\" | \"subtle\"",
             "required": false,
-            "description": ""
+            "description": "default (no modifier: surface + input border), filled, light, outline, subtle."
+          },
+          {
+            "name": "color",
+            "type": "\"info\" | \"primary\" | \"success\" | \"warning\" | \"danger\" | \"gray\"",
+            "required": false,
+            "description": "Color of the filled / light / outline / subtle variants (default primary; ignored by \"default\"). A color without a variant renders filled."
           },
           {
             "name": "size",
-            "type": "\"sm\" | \"md\" | \"lg\"",
+            "type": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\"",
             "required": false,
-            "description": ""
+            "description": "xs–xl: 28 / 32 / 36 / 44 / 52px."
           },
           {
             "name": "block",
@@ -670,7 +684,7 @@
             "name": "icon",
             "type": "ReactNode",
             "required": false,
-            "description": "Leading icon (e.g. <Icon name=\"add\" size={16} />); the label is wrapped in at-btn__label."
+            "description": "Leading icon (e.g. <Icon name=\"plus\" size={16} />); the label is wrapped in at-btn__label."
           },
           {
             "name": "asChild",
@@ -686,7 +700,7 @@
           }
         ],
         "extends": [
-          "ButtonHTMLAttributes<HTMLButtonElement>"
+          "Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"color\">"
         ]
       }
     },
@@ -695,9 +709,21 @@
       "title": "Icon button",
       "root": "at-icon-btn",
       "modifiers": [
-        "secondary",
+        "default",
+        "filled",
+        "light",
+        "outline",
+        "subtle",
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "gray",
+        "xs",
         "sm",
-        "lg"
+        "lg",
+        "xl"
       ],
       "elements": [],
       "freeElements": [],
@@ -738,25 +764,31 @@
           },
           {
             "name": "icon",
-            "type": "\"warning\" | \"info\" | \"dashboard\" | \"smart_toy\" | \"perm_media\" | \"queue_music\" | \"calendar_month\" | \"inbox\" | \"monitor\" | \"hub\" | \"devices\" | \"lan\" | \"bar_chart\" | \"settings\" | \"person\" | \"group\" | \"apartment\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"add\" | \"edit\" | \"delete\" | \"download\" | \"upload\" | \"filter_list\" | \"more_vert\" | \"chevron_left\" | \"chevron_right\" | \"keyboard_arrow_down\" | \"close\" | \"check\" | \"error\" | \"check_circle\" | \"menu\" | \"dark_mode\" | \"light_mode\" | \"language\" | \"visibility\" | \"visibility_off\" | \"chat\" | \"send\" | \"stop\" | \"attach_file\" | \"content_copy\" | \"thumb_up\" | \"thumb_down\" | \"build\" | \"description\" | \"table_chart\" | \"picture_as_pdf\" | \"draft\" | \"image\" | \"arrow_downward\" | \"schedule\" | \"more_horiz\"",
+            "type": "\"layout-dashboard\" | \"robot\" | \"photo-video\" | \"playlist\" | \"calendar-month\" | \"inbox\" | \"device-desktop\" | \"affiliate\" | \"devices\" | \"network\" | \"chart-bar\" | \"settings\" | \"user\" | \"users\" | \"building\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"plus\" | \"pencil\" | \"trash\" | \"download\" | \"upload\" | \"filter\" | \"dots-vertical\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"chevron-up\" | \"bell\" | \"x\" | \"check\" | \"info-circle\" | \"alert-triangle\" | \"alert-circle\" | \"circle-check\" | \"menu-2\" | \"moon\" | \"sun\" | \"world\" | \"eye\" | \"eye-off\" | \"message\" | \"send\" | \"player-stop\" | \"paperclip\" | \"copy\" | \"thumb-up\" | \"thumb-down\" | \"tool\" | \"file-text\" | \"table\" | \"file-type-pdf\" | \"file\" | \"photo\" | \"arrow-down\" | \"clock\" | \"dots\" | \"minus\" | \"calendar-time\" | \"calendar-event\" | \"keyboard\" | \"loader-2\" | \"tag\"",
             "required": true,
             "description": ""
           },
           {
             "name": "variant",
-            "type": "\"secondary\"",
+            "type": "\"light\" | \"filled\" | \"outline\" | \"default\" | \"subtle\"",
             "required": false,
-            "description": ""
+            "description": "None: transparent with a muted icon."
+          },
+          {
+            "name": "color",
+            "type": "ToneColor",
+            "required": false,
+            "description": "A color without a variant renders filled."
           },
           {
             "name": "size",
-            "type": "\"sm\" | \"md\" | \"lg\"",
+            "type": "ControlSize",
             "required": false,
             "description": ""
           }
         ],
         "extends": [
-          "ButtonHTMLAttributes<HTMLButtonElement>"
+          "Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"color\">"
         ]
       }
     },
@@ -817,7 +849,9 @@
         "sm",
         "lg",
         "prefix",
-        "suffix"
+        "suffix",
+        "xs",
+        "xl"
       ],
       "elements": [
         "wrap",
@@ -872,9 +906,9 @@
         "props": [
           {
             "name": "size",
-            "type": "\"sm\" | \"md\" | \"lg\"",
+            "type": "ControlSize",
             "required": false,
-            "description": ""
+            "description": "xs–xl: 28 / 32 / 36 / 44 / 52px."
           },
           {
             "name": "prefix",
@@ -962,7 +996,9 @@
       "root": "at-select",
       "modifiers": [
         "sm",
-        "lg"
+        "lg",
+        "xs",
+        "xl"
       ],
       "elements": [
         "control"
@@ -1007,9 +1043,9 @@
         "props": [
           {
             "name": "size",
-            "type": "\"sm\" | \"md\" | \"lg\"",
+            "type": "ControlSize",
             "required": false,
-            "description": ""
+            "description": "xs–xl: 28 / 32 / 36 / 44 / 52px."
           },
           {
             "name": "invalid",
@@ -1027,7 +1063,10 @@
       "group": "input",
       "title": "Checkbox",
       "root": "at-checkbox",
-      "modifiers": [],
+      "modifiers": [
+        "sm",
+        "lg"
+      ],
       "elements": [
         "input",
         "box",
@@ -1072,6 +1111,12 @@
         "client": true,
         "props": [
           {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "description": "Box size: sm 16px, md 20px (default), lg 24px."
+          },
+          {
             "name": "label",
             "type": "ReactNode",
             "required": false,
@@ -1091,7 +1136,7 @@
           }
         ],
         "extends": [
-          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\">"
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\">"
         ]
       }
     },
@@ -1099,7 +1144,10 @@
       "group": "input",
       "title": "Radio",
       "root": "at-radio",
-      "modifiers": [],
+      "modifiers": [
+        "sm",
+        "lg"
+      ],
       "elements": [
         "input",
         "box",
@@ -1142,6 +1190,12 @@
         "client": false,
         "props": [
           {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "description": "Box size: sm 16px, md 20px (default), lg 24px."
+          },
+          {
             "name": "label",
             "type": "ReactNode",
             "required": true,
@@ -1149,7 +1203,7 @@
           }
         ],
         "extends": [
-          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\">"
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\">"
         ]
       }
     },
@@ -1157,7 +1211,10 @@
       "group": "input",
       "title": "Switch",
       "root": "at-switch",
-      "modifiers": [],
+      "modifiers": [
+        "sm",
+        "lg"
+      ],
       "elements": [
         "input",
         "track",
@@ -1194,6 +1251,12 @@
         "client": false,
         "props": [
           {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "description": "Box size: sm 16px, md 20px (default), lg 24px."
+          },
+          {
             "name": "label",
             "type": "ReactNode",
             "required": true,
@@ -1201,7 +1264,7 @@
           }
         ],
         "extends": [
-          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"role\">"
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"role\" | \"size\">"
         ]
       }
     },
@@ -1364,6 +1427,1340 @@
         ],
         "extends": [
           "Omit<FormHTMLAttributes<HTMLFormElement>, \"role\">"
+        ]
+      }
+    },
+    "number-input": {
+      "group": "input",
+      "title": "Number input",
+      "root": "at-number-input",
+      "modifiers": [],
+      "elements": [
+        "control",
+        "steps",
+        "step"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-number-input__control",
+          "requires": [
+            "id|aria-label|aria-labelledby"
+          ],
+          "message": "number input needs a label"
+        }
+      ],
+      "parents": [],
+      "behavior": "number-input",
+      "noJs": "Native <input type=\"number\"> with the browser's own spinner; the AdTRUE step buttons appear with JS.",
+      "files": {
+        "doc": "components/number-input.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "NumberInput"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\"",
+            "required": false,
+            "description": "Height xs–xl: 28 / 32 / 36 / 44 / 52px."
+          },
+          {
+            "name": "invalid",
+            "type": "boolean",
+            "required": false,
+            "description": "Sets aria-invalid=\"true\". Point aria-describedby at the error."
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: number | null) => void",
+            "required": false,
+            "description": "Called with the number after a step button is pressed (null when empty). Typing fires the native onChange."
+          }
+        ],
+        "extends": [
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\">"
+        ]
+      }
+    },
+    "password-input": {
+      "group": "input",
+      "title": "Password input",
+      "root": "at-password-input",
+      "modifiers": [],
+      "elements": [
+        "control",
+        "toggle"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-password-input__control",
+          "requires": [
+            "id|aria-label|aria-labelledby"
+          ],
+          "message": "password input needs a label"
+        }
+      ],
+      "parents": [],
+      "behavior": "password-input",
+      "noJs": "Plain <input type=\"password\">; the toggle appears with JS.",
+      "files": {
+        "doc": "components/password-input.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "PasswordInput"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\"",
+            "required": false,
+            "description": "Height xs–xl: 28 / 32 / 36 / 44 / 52px."
+          },
+          {
+            "name": "invalid",
+            "type": "boolean",
+            "required": false,
+            "description": "Sets aria-invalid=\"true\". Point aria-describedby at the error."
+          }
+        ],
+        "extends": [
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\">"
+        ]
+      }
+    },
+    "pin-input": {
+      "group": "input",
+      "title": "Pin input",
+      "root": "at-pin-input",
+      "modifiers": [
+        "xs",
+        "sm",
+        "lg",
+        "xl"
+      ],
+      "elements": [
+        "single",
+        "cell"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-pin-input__single",
+          "requires": [
+            "id|aria-label|aria-labelledby"
+          ],
+          "message": "pin input needs a label"
+        }
+      ],
+      "parents": [],
+      "behavior": "pin-input",
+      "noJs": "One field (.at-pin-input__single) with maxlength and autocomplete=\"one-time-code\" holds the whole code; with JS it is hidden and still submits the joined value.",
+      "files": {
+        "doc": "components/pin-input.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "PinInput"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\"",
+            "required": false,
+            "description": "Height xs–xl: 28 / 32 / 36 / 44 / 52px."
+          },
+          {
+            "name": "length",
+            "type": "number",
+            "required": false,
+            "description": "Number of cells. Default 6."
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: string) => void",
+            "required": false,
+            "description": "Called with the joined code on every change."
+          }
+        ],
+        "extends": [
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\" | \"maxLength\" | \"value\">"
+        ]
+      }
+    },
+    "tags-input": {
+      "group": "input",
+      "title": "Tags input",
+      "root": "at-tags-input",
+      "modifiers": [
+        "xs",
+        "sm",
+        "lg",
+        "xl"
+      ],
+      "elements": [
+        "source",
+        "control",
+        "entry"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-tags-input__source",
+          "requires": [
+            "id|aria-label|aria-labelledby"
+          ],
+          "message": "tags input needs a label"
+        }
+      ],
+      "parents": [],
+      "behavior": "tags-input",
+      "noJs": "A text input with the comma-separated value; with JS it is hidden and kept in sync.",
+      "files": {
+        "doc": "components/tags-input.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "TagsInput"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\"",
+            "required": false,
+            "description": "Height xs–xl: 28 / 32 / 36 / 44 / 52px."
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]",
+            "required": false,
+            "description": "Initial tags. The form receives them comma-joined (\"Hà Nội, Đà Nẵng\")."
+          },
+          {
+            "name": "onValueChange",
+            "type": "(tags: string[]) => void",
+            "required": false,
+            "description": "Called with the tags after one is added or removed."
+          }
+        ],
+        "extends": [
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\" | \"value\" | \"defaultValue\">"
+        ]
+      }
+    },
+    "chip": {
+      "group": "input",
+      "title": "Chip",
+      "root": "at-chip",
+      "modifiers": [
+        "light",
+        "outline",
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "gray",
+        "sm",
+        "lg"
+      ],
+      "elements": [
+        "input",
+        "label",
+        "group",
+        "legend",
+        "list"
+      ],
+      "freeElements": [
+        "group",
+        "legend",
+        "list"
+      ],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static: a real checkbox or radio inside the label.",
+      "files": {
+        "doc": "components/chip.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Chip",
+          "ChipGroup"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "type",
+            "type": "\"checkbox\" | \"radio\"",
+            "required": false,
+            "description": "checkbox (several may be chosen, default) or radio (one of a group)."
+          },
+          {
+            "name": "variant",
+            "type": "\"light\" | \"filled\" | \"outline\"",
+            "required": false,
+            "description": "Look when checked: filled (default), light, outline."
+          },
+          {
+            "name": "color",
+            "type": "ToneColor",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "description": "sm / md / lg: 28 / 32 / 36px."
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\">"
+        ]
+      }
+    },
+    "fieldset": {
+      "group": "input",
+      "title": "Fieldset",
+      "root": "at-fieldset",
+      "modifiers": [
+        "filled",
+        "unstyled"
+      ],
+      "elements": [
+        "legend"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/fieldset.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Fieldset"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "legend",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "variant",
+            "type": "\"filled\" | \"default\" | \"unstyled\"",
+            "required": false,
+            "description": "default: bordered card; filled: light gray background; unstyled: no frame."
+          }
+        ],
+        "extends": [
+          "FieldsetHTMLAttributes<HTMLFieldSetElement>"
+        ]
+      }
+    },
+    "range-slider": {
+      "group": "input",
+      "title": "Range slider",
+      "root": "at-range-slider",
+      "modifiers": [],
+      "elements": [
+        "legend",
+        "input",
+        "value"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-range-slider__input",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "each range input needs a label"
+        }
+      ],
+      "parents": [],
+      "behavior": "range-slider",
+      "noJs": "Two native range inputs, each with its own name and label; with JS they share one track and never cross.",
+      "files": {
+        "doc": "components/range-slider.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "RangeSlider"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "legend",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "min",
+            "type": "number",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "max",
+            "type": "number",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "step",
+            "type": "number",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultValue",
+            "type": "[number, number]",
+            "required": false,
+            "description": "Initial [from, to]."
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: [number, number]) => void",
+            "required": false,
+            "description": "Called with [from, to] when a thumb is released."
+          },
+          {
+            "name": "nameFrom",
+            "type": "string",
+            "required": false,
+            "description": "Form names of the two bounds."
+          },
+          {
+            "name": "nameTo",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": false,
+            "description": "Unit after each value in the shown range and aria-valuetext (e.g. \" h\")."
+          },
+          {
+            "name": "fromLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "toLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, \"defaultValue\" | \"onChange\">"
+        ]
+      }
+    },
+    "date-time-picker": {
+      "group": "input",
+      "title": "Date time picker",
+      "root": "at-datetimepicker",
+      "modifiers": [],
+      "elements": [
+        "input",
+        "toggle",
+        "popover",
+        "footer",
+        "time",
+        "done"
+      ],
+      "freeElements": [],
+      "extraClasses": [
+        "at-calendar",
+        "at-calendar__header",
+        "at-calendar__title",
+        "at-calendar__nav",
+        "at-calendar__grid",
+        "at-calendar__weekday",
+        "at-calendar__day"
+      ],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-datetimepicker__input",
+          "requires": [
+            "id|aria-label|aria-labelledby"
+          ],
+          "message": "date-time input needs a label"
+        }
+      ],
+      "parents": [],
+      "behavior": "datetimepicker",
+      "noJs": "<input type=\"datetime-local\"> with the browser's own picker; the value is ISO yyyy-mm-ddTHH:mm.",
+      "files": {
+        "doc": "components/date-time-picker.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "DateTimePicker"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\"",
+            "required": false,
+            "description": "Input height xs–xl (28–52px)."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": "Form field name; the hidden input submits ISO yyyy-mm-ddTHH:mm."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "description": "ISO yyyy-mm-ddTHH:mm (controlled)."
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(iso: string) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "lang",
+            "type": "string",
+            "required": false,
+            "description": "Visible format: vi → dd/mm/yyyy, others ISO. Default: the page's nearest [lang] (server render assumes vi)."
+          },
+          {
+            "name": "pickLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "calendarLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "Required for the hidden input pairing."
+          }
+        ],
+        "extends": [
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"type\" | \"size\">"
+        ]
+      }
+    },
+    "month-picker": {
+      "group": "input",
+      "title": "Month picker",
+      "root": "at-monthpicker",
+      "modifiers": [],
+      "elements": [
+        "input",
+        "toggle",
+        "popover",
+        "panel",
+        "head",
+        "year",
+        "months",
+        "month"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-monthpicker__input",
+          "requires": [
+            "id|aria-label|aria-labelledby"
+          ],
+          "message": "month input needs a label"
+        }
+      ],
+      "parents": [],
+      "behavior": "monthpicker",
+      "noJs": "<input type=\"month\"> where supported; the value is yyyy-mm.",
+      "files": {
+        "doc": "components/month-picker.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "MonthPicker"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\"",
+            "required": false,
+            "description": "Input height xs–xl (28–52px)."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": "Form field name; the hidden input submits yyyy-mm."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "description": "yyyy-mm (controlled)."
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(iso: string) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "lang",
+            "type": "string",
+            "required": false,
+            "description": "Visible format: vi → mm/yyyy, others yyyy-mm. Default: the page's nearest [lang] (server render assumes vi)."
+          },
+          {
+            "name": "pickLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "calendarLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "Required for the hidden input pairing."
+          }
+        ],
+        "extends": [
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"type\" | \"size\">"
+        ]
+      }
+    },
+    "accordion": {
+      "group": "data",
+      "title": "Accordion",
+      "root": "at-accordion",
+      "modifiers": [],
+      "elements": [
+        "item",
+        "control",
+        "panel"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": "accordion",
+      "noJs": "Native <details>: every item opens and closes on its own.",
+      "files": {
+        "doc": "components/accordion.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Accordion",
+          "AccordionItem"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "multiple",
+            "type": "boolean",
+            "required": false,
+            "description": "Let several items stay open. Default: one at a time."
+          },
+          {
+            "name": "defaultValue",
+            "type": "string | string[]",
+            "required": false,
+            "description": "Value(s) of the item(s) open at first."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
+        ]
+      }
+    },
+    "indicator": {
+      "group": "data",
+      "title": "Indicator",
+      "root": "at-indicator",
+      "modifiers": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "gray",
+        "top-start",
+        "bottom-end",
+        "bottom-start",
+        "processing"
+      ],
+      "elements": [
+        "dot"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/indicator.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Indicator"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Count or short text in the dot; none = a plain dot."
+          },
+          {
+            "name": "labelText",
+            "type": "string",
+            "required": false,
+            "description": "What the dot means, for screen readers (the dot itself is aria-hidden)."
+          },
+          {
+            "name": "color",
+            "type": "ToneColor",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "position",
+            "type": "\"top-end\" | \"top-start\" | \"bottom-end\" | \"bottom-start\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "processing",
+            "type": "boolean",
+            "required": false,
+            "description": "Pulse (off with reduced motion)."
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLSpanElement>"
+        ]
+      }
+    },
+    "theme-icon": {
+      "group": "data",
+      "title": "Theme icon",
+      "root": "at-theme-icon",
+      "modifiers": [
+        "light",
+        "outline",
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "gray",
+        "sm",
+        "lg",
+        "round"
+      ],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/theme-icon.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "ThemeIcon"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "icon",
+            "type": "\"layout-dashboard\" | \"robot\" | \"photo-video\" | \"playlist\" | \"calendar-month\" | \"inbox\" | \"device-desktop\" | \"affiliate\" | \"devices\" | \"network\" | \"chart-bar\" | \"settings\" | \"user\" | \"users\" | \"building\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"plus\" | \"pencil\" | \"trash\" | \"download\" | \"upload\" | \"filter\" | \"dots-vertical\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"chevron-up\" | \"bell\" | \"x\" | \"check\" | \"info-circle\" | \"alert-triangle\" | \"alert-circle\" | \"circle-check\" | \"menu-2\" | \"moon\" | \"sun\" | \"world\" | \"eye\" | \"eye-off\" | \"message\" | \"send\" | \"player-stop\" | \"paperclip\" | \"copy\" | \"thumb-up\" | \"thumb-down\" | \"tool\" | \"file-text\" | \"table\" | \"file-type-pdf\" | \"file\" | \"photo\" | \"arrow-down\" | \"clock\" | \"dots\" | \"minus\" | \"calendar-time\" | \"calendar-event\" | \"keyboard\" | \"loader-2\" | \"tag\"",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "variant",
+            "type": "\"light\" | \"filled\" | \"outline\"",
+            "required": false,
+            "description": "filled (default), light, outline."
+          },
+          {
+            "name": "color",
+            "type": "ToneColor",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "description": "sm / md / lg: 28 / 36 / 44px."
+          },
+          {
+            "name": "radius",
+            "type": "\"md\" | \"full\"",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLSpanElement>"
+        ]
+      }
+    },
+    "ring-progress": {
+      "group": "feedback",
+      "title": "Ring progress",
+      "root": "at-ring-progress",
+      "modifiers": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "gray"
+      ],
+      "elements": [
+        "track",
+        "value",
+        "label"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-ring-progress",
+          "requires": [
+            "role",
+            "aria-valuenow",
+            "aria-label|aria-labelledby"
+          ],
+          "message": "ring progress needs role=progressbar, aria-valuenow and a name"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static SVG; the geometry comes from ringPath() in @adtrue/js.",
+      "files": {
+        "doc": "components/ring-progress.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "RingProgress"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "value",
+            "type": "number",
+            "required": true,
+            "description": "0–100."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Accessible name."
+          },
+          {
+            "name": "display",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Text in the middle. Default: \"72%\"."
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "required": false,
+            "description": "Diameter in px. Default 120."
+          },
+          {
+            "name": "thickness",
+            "type": "number",
+            "required": false,
+            "description": "Stroke width in px. Default 12."
+          },
+          {
+            "name": "color",
+            "type": "ToneColor",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDivElement>, \"role\">"
+        ]
+      }
+    },
+    "kbd": {
+      "group": "data",
+      "title": "Kbd",
+      "root": "at-kbd",
+      "modifiers": [
+        "sm",
+        "lg"
+      ],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/kbd.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Kbd"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLElement>"
+        ]
+      }
+    },
+    "spoiler": {
+      "group": "data",
+      "title": "Spoiler",
+      "root": "at-spoiler",
+      "modifiers": [],
+      "elements": [
+        "control",
+        "content",
+        "toggle"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": "spoiler",
+      "noJs": "<details>: the content hides behind the summary (\"Xem thêm\").",
+      "files": {
+        "doc": "components/spoiler.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Spoiler"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "maxHeight",
+            "type": "number",
+            "required": false,
+            "description": "Height shown before \"Xem thêm\", px. Default 120."
+          },
+          {
+            "name": "showLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "hideLabel",
+            "type": "string",
+            "required": false,
+            "description": "Default \"Thu gọn\" (vi) / \"Hide\" (en)."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDetailsElement>"
+        ]
+      }
+    },
+    "hover-card": {
+      "group": "feedback",
+      "title": "Hover card",
+      "root": "at-hover-card",
+      "modifiers": [],
+      "elements": [
+        "target",
+        "dropdown"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [
+        {
+          "selector": ".at-hover-card__dropdown",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "hover card dropdown needs a name"
+        }
+      ],
+      "parents": [],
+      "behavior": "hover-card",
+      "noJs": "Only the link remains; the dropdown stays hidden.",
+      "files": {
+        "doc": "components/hover-card.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "HoverCard"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "target",
+            "type": "ReactElement<{ className?: string; }, string | React.JSXElementConstructor<any>>",
+            "required": true,
+            "description": "The link that opens the card (gets the at-hover-card__target class)."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Accessible name of the card."
+          },
+          {
+            "name": "openDelay",
+            "type": "number",
+            "required": false,
+            "description": "ms before opening (default 150)."
+          },
+          {
+            "name": "closeDelay",
+            "type": "number",
+            "required": false,
+            "description": "ms before closing (default 150)."
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLSpanElement>"
+        ]
+      }
+    },
+    "loading-overlay": {
+      "group": "feedback",
+      "title": "Loading overlay",
+      "root": "at-loading-overlay",
+      "modifiers": [],
+      "elements": [
+        "layer"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static: remove aria-busy to hide the layer.",
+      "files": {
+        "doc": "components/loading-overlay.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "LoadingOverlay"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "visible",
+            "type": "boolean",
+            "required": true,
+            "description": "Shows the layer and sets aria-busy=\"true\"."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": false,
+            "description": "Spinner label."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
+        ]
+      }
+    },
+    "notification": {
+      "group": "feedback",
+      "title": "Notification",
+      "root": "at-notification",
+      "modifiers": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "gray"
+      ],
+      "elements": [
+        "body",
+        "title",
+        "text",
+        "close"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": "notification",
+      "noJs": "Fully static; the close button needs JS (leave it out, or use a link that reloads without the notice).",
+      "files": {
+        "doc": "components/notification.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Notification"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "color",
+            "type": "ToneColor",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "icon",
+            "type": "\"layout-dashboard\" | \"robot\" | \"photo-video\" | \"playlist\" | \"calendar-month\" | \"inbox\" | \"device-desktop\" | \"affiliate\" | \"devices\" | \"network\" | \"chart-bar\" | \"settings\" | \"user\" | \"users\" | \"building\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"plus\" | \"pencil\" | \"trash\" | \"download\" | \"upload\" | \"filter\" | \"dots-vertical\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"chevron-up\" | \"bell\" | \"x\" | \"check\" | \"info-circle\" | \"alert-triangle\" | \"alert-circle\" | \"circle-check\" | \"menu-2\" | \"moon\" | \"sun\" | \"world\" | \"eye\" | \"eye-off\" | \"message\" | \"send\" | \"player-stop\" | \"paperclip\" | \"copy\" | \"thumb-up\" | \"thumb-down\" | \"tool\" | \"file-text\" | \"table\" | \"file-type-pdf\" | \"file\" | \"photo\" | \"arrow-down\" | \"clock\" | \"dots\" | \"minus\" | \"calendar-time\" | \"calendar-event\" | \"keyboard\" | \"loader-2\" | \"tag\"",
+            "required": false,
+            "description": "Icon in a light round square; without icon (and not loading) an accent bar shows."
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "Spinner instead of the icon."
+          },
+          {
+            "name": "withCloseButton",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "closeLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onClose",
+            "type": "() => void",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDivElement>, \"title\">"
         ]
       }
     },
@@ -1586,11 +2983,17 @@
       "title": "Badge",
       "root": "at-badge",
       "modifiers": [
-        "neutral",
+        "filled",
+        "outline",
+        "dot",
+        "primary",
         "success",
         "warning",
         "danger",
-        "info"
+        "info",
+        "gray",
+        "sm",
+        "lg"
       ],
       "elements": [],
       "freeElements": [],
@@ -1616,14 +3019,26 @@
         "client": false,
         "props": [
           {
-            "name": "status",
-            "type": "\"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "variant",
+            "type": "\"light\" | \"filled\" | \"outline\" | \"dot\"",
+            "required": false,
+            "description": "light (default, tinted), filled (stands out: errors, counts), outline, dot."
+          },
+          {
+            "name": "color",
+            "type": "ToneColor",
+            "required": false,
+            "description": "Default gray."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
             "required": false,
             "description": ""
           }
         ],
         "extends": [
-          "HTMLAttributes<HTMLSpanElement>"
+          "Omit<HTMLAttributes<HTMLSpanElement>, \"color\">"
         ]
       }
     },
@@ -1674,7 +3089,7 @@
         "props": [
           {
             "name": "status",
-            "type": "\"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "type": "\"info\" | \"success\" | \"warning\" | \"danger\" | \"neutral\"",
             "required": true,
             "description": ""
           },
@@ -1700,7 +3115,16 @@
       "group": "data",
       "title": "Tag",
       "root": "at-tag",
-      "modifiers": [],
+      "modifiers": [
+        "filled",
+        "outline",
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "gray"
+      ],
       "elements": [
         "label",
         "remove"
@@ -1736,6 +3160,18 @@
         "client": false,
         "props": [
           {
+            "name": "variant",
+            "type": "\"light\" | \"filled\" | \"outline\"",
+            "required": false,
+            "description": "light (default), filled, outline."
+          },
+          {
+            "name": "color",
+            "type": "\"info\" | \"primary\" | \"success\" | \"warning\" | \"danger\" | \"gray\"",
+            "required": false,
+            "description": "Default gray."
+          },
+          {
             "name": "removeLabel",
             "type": "string",
             "required": false,
@@ -1755,7 +3191,7 @@
           }
         ],
         "extends": [
-          "HTMLAttributes<HTMLSpanElement>"
+          "Omit<HTMLAttributes<HTMLSpanElement>, \"color\">"
         ]
       }
     },
@@ -1884,7 +3320,7 @@
         "props": [
           {
             "name": "status",
-            "type": "\"success\" | \"warning\" | \"danger\" | \"info\"",
+            "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
             "required": false,
             "description": ""
           }
@@ -1960,7 +3396,10 @@
       "root": "at-table",
       "modifiers": [
         "compact",
-        "no-stack"
+        "no-stack",
+        "striped",
+        "bordered",
+        "sticky-header"
       ],
       "elements": [
         "toolbar",
@@ -2069,7 +3508,11 @@
         "warning",
         "danger",
         "info",
-        "banner"
+        "banner",
+        "filled",
+        "outline",
+        "primary",
+        "gray"
       ],
       "elements": [
         "body",
@@ -2109,10 +3552,16 @@
         "client": false,
         "props": [
           {
-            "name": "status",
-            "type": "Status",
-            "required": true,
-            "description": ""
+            "name": "color",
+            "type": "AlertColor",
+            "required": false,
+            "description": "Default info. warning / danger are announced at once (role=\"alert\")."
+          },
+          {
+            "name": "variant",
+            "type": "\"light\" | \"filled\" | \"outline\"",
+            "required": false,
+            "description": "light (default), filled (rare: must stand out), outline."
           },
           {
             "name": "title",
@@ -2903,7 +4352,7 @@
           },
           {
             "name": "tone",
-            "type": "\"danger\" | \"primary\"",
+            "type": "\"primary\" | \"danger\"",
             "required": false,
             "description": ""
           },
@@ -3060,7 +4509,7 @@
         "props": [
           {
             "name": "status",
-            "type": "\"success\" | \"warning\" | \"danger\" | \"info\"",
+            "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
             "required": false,
             "description": ""
           },
@@ -3086,7 +4535,9 @@
       "group": "navigation",
       "title": "Tabs",
       "root": "at-tabs",
-      "modifiers": [],
+      "modifiers": [
+        "pills"
+      ],
       "elements": [
         "list",
         "tab",
@@ -3128,6 +4579,7 @@
         "examples": [
           "basic.html",
           "states.html",
+          "pills.html",
           "longtext.html"
         ]
       },
@@ -3158,6 +4610,12 @@
             "type": "(value: string) => void",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "variant",
+            "type": "\"default\" | \"pills\"",
+            "required": false,
+            "description": "default: underline; pills: the selected tab gets a light background."
           }
         ],
         "extends": [
@@ -3169,7 +4627,10 @@
       "group": "input",
       "title": "Segmented control",
       "root": "at-segmented",
-      "modifiers": [],
+      "modifiers": [
+        "sm",
+        "lg"
+      ],
       "elements": [
         "item",
         "input",
@@ -3240,7 +4701,10 @@
       "group": "navigation",
       "title": "Pagination",
       "root": "at-pagination",
-      "modifiers": [],
+      "modifiers": [
+        "sm",
+        "lg"
+      ],
       "elements": [
         "prev",
         "next",
@@ -3322,6 +4786,12 @@
             "type": "{ prev: string; next: string; summary: (page: number, count: number) => string; }",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "description": "Page buttons: sm 28px, md 32px (default), lg 36px."
           }
         ],
         "extends": [
@@ -3583,7 +5053,7 @@
     },
     "combobox": {
       "group": "input",
-      "title": "Combobox",
+      "title": "Combobox (Autocomplete)",
       "root": "at-combobox",
       "modifiers": [],
       "elements": [
@@ -3656,7 +5126,12 @@
       "group": "input",
       "title": "Multi-select",
       "root": "at-multiselect",
-      "modifiers": [],
+      "modifiers": [
+        "xs",
+        "sm",
+        "lg",
+        "xl"
+      ],
       "elements": [
         "native",
         "control",
@@ -3694,6 +5169,12 @@
         ],
         "client": true,
         "props": [
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\"",
+            "required": false,
+            "description": "Control height xs–xl (28–52px)."
+          },
           {
             "name": "id",
             "type": "string",
@@ -3789,6 +5270,12 @@
         "client": true,
         "props": [
           {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\"",
+            "required": false,
+            "description": "Input height xs–xl (28–52px)."
+          },
+          {
             "name": "name",
             "type": "string",
             "required": false,
@@ -3838,7 +5325,7 @@
           }
         ],
         "extends": [
-          "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"type\">"
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"type\" | \"size\">"
         ]
       }
     },
@@ -3883,6 +5370,12 @@
         "client": true,
         "props": [
           {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\"",
+            "required": false,
+            "description": "Input height xs–xl (28–52px)."
+          },
+          {
             "name": "step",
             "type": "number",
             "required": false,
@@ -3908,7 +5401,7 @@
           }
         ],
         "extends": [
-          "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"type\">"
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"type\" | \"size\">"
         ]
       }
     },
@@ -4585,7 +6078,7 @@
           },
           {
             "name": "status",
-            "type": "\"error\" | \"running\" | \"done\"",
+            "type": "\"running\" | \"done\" | \"error\"",
             "required": true,
             "description": ""
           },
@@ -4609,7 +6102,7 @@
           },
           {
             "name": "statusLabels",
-            "type": "Partial<Record<\"error\" | \"running\" | \"done\", string>>",
+            "type": "Partial<Record<\"running\" | \"done\" | \"error\", string>>",
             "required": false,
             "description": ""
           },
@@ -4688,7 +6181,7 @@
           },
           {
             "name": "kind",
-            "type": "\"warning\" | \"info\" | \"dashboard\" | \"smart_toy\" | \"perm_media\" | \"queue_music\" | \"calendar_month\" | \"inbox\" | \"monitor\" | \"hub\" | \"devices\" | \"lan\" | \"bar_chart\" | \"settings\" | \"person\" | \"group\" | \"apartment\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"add\" | \"edit\" | \"delete\" | \"download\" | \"upload\" | \"filter_list\" | \"more_vert\" | \"chevron_left\" | \"chevron_right\" | \"keyboard_arrow_down\" | \"close\" | \"check\" | \"error\" | \"check_circle\" | \"menu\" | \"dark_mode\" | \"light_mode\" | \"language\" | \"visibility\" | \"visibility_off\" | \"chat\" | \"send\" | \"stop\" | \"attach_file\" | \"content_copy\" | \"thumb_up\" | \"thumb_down\" | \"build\" | \"description\" | \"table_chart\" | \"picture_as_pdf\" | \"draft\" | \"image\" | \"arrow_downward\" | \"schedule\" | \"more_horiz\"",
+            "type": "\"layout-dashboard\" | \"robot\" | \"photo-video\" | \"playlist\" | \"calendar-month\" | \"inbox\" | \"device-desktop\" | \"affiliate\" | \"devices\" | \"network\" | \"chart-bar\" | \"settings\" | \"user\" | \"users\" | \"building\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"plus\" | \"pencil\" | \"trash\" | \"download\" | \"upload\" | \"filter\" | \"dots-vertical\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"chevron-up\" | \"bell\" | \"x\" | \"check\" | \"info-circle\" | \"alert-triangle\" | \"alert-circle\" | \"circle-check\" | \"menu-2\" | \"moon\" | \"sun\" | \"world\" | \"eye\" | \"eye-off\" | \"message\" | \"send\" | \"player-stop\" | \"paperclip\" | \"copy\" | \"thumb-up\" | \"thumb-down\" | \"tool\" | \"file-text\" | \"table\" | \"file-type-pdf\" | \"file\" | \"photo\" | \"arrow-down\" | \"clock\" | \"dots\" | \"minus\" | \"calendar-time\" | \"calendar-event\" | \"keyboard\" | \"loader-2\" | \"tag\"",
             "required": false,
             "description": "File-type icon (ignored when `thumb` is set)."
           },
@@ -4800,7 +6293,7 @@
           },
           {
             "name": "icon",
-            "type": "\"warning\" | \"info\" | \"dashboard\" | \"smart_toy\" | \"perm_media\" | \"queue_music\" | \"calendar_month\" | \"inbox\" | \"monitor\" | \"hub\" | \"devices\" | \"lan\" | \"bar_chart\" | \"settings\" | \"person\" | \"group\" | \"apartment\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"add\" | \"edit\" | \"delete\" | \"download\" | \"upload\" | \"filter_list\" | \"more_vert\" | \"chevron_left\" | \"chevron_right\" | \"keyboard_arrow_down\" | \"close\" | \"check\" | \"error\" | \"check_circle\" | \"menu\" | \"dark_mode\" | \"light_mode\" | \"language\" | \"visibility\" | \"visibility_off\" | \"chat\" | \"send\" | \"stop\" | \"attach_file\" | \"content_copy\" | \"thumb_up\" | \"thumb_down\" | \"build\" | \"description\" | \"table_chart\" | \"picture_as_pdf\" | \"draft\" | \"image\" | \"arrow_downward\" | \"schedule\" | \"more_horiz\"",
+            "type": "\"layout-dashboard\" | \"robot\" | \"photo-video\" | \"playlist\" | \"calendar-month\" | \"inbox\" | \"device-desktop\" | \"affiliate\" | \"devices\" | \"network\" | \"chart-bar\" | \"settings\" | \"user\" | \"users\" | \"building\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"plus\" | \"pencil\" | \"trash\" | \"download\" | \"upload\" | \"filter\" | \"dots-vertical\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"chevron-up\" | \"bell\" | \"x\" | \"check\" | \"info-circle\" | \"alert-triangle\" | \"alert-circle\" | \"circle-check\" | \"menu-2\" | \"moon\" | \"sun\" | \"world\" | \"eye\" | \"eye-off\" | \"message\" | \"send\" | \"player-stop\" | \"paperclip\" | \"copy\" | \"thumb-up\" | \"thumb-down\" | \"tool\" | \"file-text\" | \"table\" | \"file-type-pdf\" | \"file\" | \"photo\" | \"arrow-down\" | \"clock\" | \"dots\" | \"minus\" | \"calendar-time\" | \"calendar-event\" | \"keyboard\" | \"loader-2\" | \"tag\"",
             "required": false,
             "description": ""
           },

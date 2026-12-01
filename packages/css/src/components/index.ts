@@ -70,6 +70,24 @@ import switchMeta from "./switch/meta";
 import sliderMeta from "./slider/meta";
 import formFieldMeta from "./form-field/meta";
 import searchMeta from "./search/meta";
+import numberInputMeta from "./number-input/meta";
+import passwordInputMeta from "./password-input/meta";
+import pinInputMeta from "./pin-input/meta";
+import tagsInputMeta from "./tags-input/meta";
+import chipMeta from "./chip/meta";
+import fieldsetMeta from "./fieldset/meta";
+import rangeSliderMeta from "./range-slider/meta";
+import dateTimePickerMeta from "./date-time-picker/meta";
+import monthPickerMeta from "./month-picker/meta";
+import accordionMeta from "./accordion/meta";
+import indicatorMeta from "./indicator/meta";
+import themeIconMeta from "./theme-icon/meta";
+import ringProgressMeta from "./ring-progress/meta";
+import kbdMeta from "./kbd/meta";
+import spoilerMeta from "./spoiler/meta";
+import hoverCardMeta from "./hover-card/meta";
+import loadingOverlayMeta from "./loading-overlay/meta";
+import notificationMeta from "./notification/meta";
 
 /** Order = order in adtrue.css. */
 export const components: ComponentMeta[] = [
@@ -94,6 +112,24 @@ export const components: ComponentMeta[] = [
   sliderMeta,
   formFieldMeta,
   searchMeta,
+  numberInputMeta,
+  passwordInputMeta,
+  pinInputMeta,
+  tagsInputMeta,
+  chipMeta,
+  fieldsetMeta,
+  rangeSliderMeta,
+  dateTimePickerMeta,
+  monthPickerMeta,
+  accordionMeta,
+  indicatorMeta,
+  themeIconMeta,
+  ringProgressMeta,
+  kbdMeta,
+  spoilerMeta,
+  hoverCardMeta,
+  loadingOverlayMeta,
+  notificationMeta,
   cardMeta,
   statStripMeta,
   listMeta,

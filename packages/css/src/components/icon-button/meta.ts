@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-icon-btn",
+  "mantine": "core/action-icon",
   "group": "action",
   "noJs": "Fully static (native control).",
   "a11y": [
@@ -34,9 +35,21 @@ export default defineComponent({
     "Use <button type=\"button\" class=\"at-icon-btn\"> for actions and <a class=\"at-icon-btn\" href=\"…\"> for navigation (edit pages); in a table row the label names the row: aria-label=\"Sửa Vincom LED 01\"."
   ],
   "modifiers": [
-    "secondary",
+    "default",
+    "filled",
+    "light",
+    "outline",
+    "subtle",
+    "primary",
+    "success",
+    "warning",
+    "danger",
+    "info",
+    "gray",
+    "xs",
     "sm",
-    "lg"
+    "lg",
+    "xl"
   ],
   "aria": [
     {

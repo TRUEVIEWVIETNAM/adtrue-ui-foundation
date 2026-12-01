@@ -2,7 +2,7 @@
 :root {
   --sl-font: var(--at-font-sans);
   --sl-font-mono: var(--at-font-mono);
-  --sl-color-accent-low: var(--at-color-primary-subtle);
+  --sl-color-accent-low: var(--at-color-primary-light);
   --sl-color-accent: var(--at-color-primary);
   --sl-color-accent-high: var(--at-color-primary-active);
   --sl-color-white: var(--at-color-text);

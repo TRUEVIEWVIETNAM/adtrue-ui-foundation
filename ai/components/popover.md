@@ -3,6 +3,8 @@
 
 Class root: `at-popover` · group: overlay · JS behavior: `data-at-popover`
 
+Visual reference: Mantine [Popover](https://mantine.dev/core/popover/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 A floating box with free content (filters, quick details).
@@ -19,7 +21,7 @@ A floating box with free content (filters, quick details).
 
 ```html
 <details class="at-popover" data-at-popover>
-  <summary class="at-popover__trigger at-btn at-btn--secondary" aria-haspopup="dialog"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter_list"/></svg>Bộ lọc</summary>
+  <summary class="at-popover__trigger at-btn" aria-haspopup="dialog"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter"/></svg>Bộ lọc</summary>
   <div class="at-popover__content" role="dialog" aria-label="Bộ lọc">
     <p class="at-popover__title">Lọc màn hình</p>
     <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label" data-at-longtext>Chỉ màn hình online</span></label>
@@ -31,7 +33,7 @@ A floating box with free content (filters, quick details).
 
 ```html
 <details class="at-popover" data-at-popover open>
-  <summary class="at-popover__trigger at-btn at-btn--secondary" aria-haspopup="dialog"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter_list"/></svg>Bộ lọc</summary>
+  <summary class="at-popover__trigger at-btn" aria-haspopup="dialog"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter"/></svg>Bộ lọc</summary>
   <div class="at-popover__content" role="dialog" aria-label="Bộ lọc">
     <p class="at-popover__title">Lọc màn hình</p>
     <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label" data-at-longtext>Chỉ màn hình online</span></label>
@@ -50,7 +52,7 @@ import { Icon } from "@adtrue/icons";
 
 export default function Example() {
   return (
-    <Popover trigger={<><Icon name="filter_list" size={16} />Bộ lọc</>} label="Bộ lọc" title="Lọc màn hình">
+    <Popover trigger={<><Icon name="filter" size={16} />Bộ lọc</>} label="Bộ lọc" title="Lọc màn hình">
       <Checkbox label="Chỉ màn hình online" labelProps={{ "data-at-longtext": "" } as React.HTMLAttributes<HTMLSpanElement>} defaultChecked />
     </Popover>
   );
@@ -65,7 +67,7 @@ import { Icon } from "@adtrue/icons";
 
 export default function Example() {
   return (
-    <Popover trigger={<><Icon name="filter_list" size={16} />Bộ lọc</>} label="Bộ lọc" title="Lọc màn hình" defaultOpen>
+    <Popover trigger={<><Icon name="filter" size={16} />Bộ lọc</>} label="Bộ lọc" title="Lọc màn hình" defaultOpen>
       <Checkbox label="Chỉ màn hình online" labelProps={{ "data-at-longtext": "" } as React.HTMLAttributes<HTMLSpanElement>} defaultChecked />
     </Popover>
   );

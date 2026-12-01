@@ -3,6 +3,8 @@
 
 Class root: `at-progress` · group: feedback
 
+Visual reference: Mantine [Progress](https://mantine.dev/core/progress/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 A 6px bar showing percentage complete.

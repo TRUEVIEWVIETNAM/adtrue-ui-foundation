@@ -150,9 +150,14 @@ function reactSection(c: ComponentMeta, r: AiInput["react"][string] | undefined,
   return out;
 }
 
+/** "core/action-icon" → Mantine's component name "ActionIcon". */
+export const mantineName = (path: string) => path.split("/").pop()!.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join("");
+export const mantineUrl = (path: string) => `https://mantine.dev/${path}/`;
+
 function componentMd(c: ComponentMeta, examples: Record<string, string>, version: string, react?: AiInput["react"][string], shared?: Record<string, string>): string {
   const fence = (html: string) => ["```html", html.trim(), "```"].join("\n");
   const out = [header(version), `# ${c.title.en}`, "", `Class root: \`${c.root}\` · group: ${c.group}${c.behavior ? ` · JS behavior: \`data-at-${c.behavior}\`` : ""}`, "",
+    ...(c.mantine ? [`Visual reference: Mantine [${mantineName(c.mantine)}](${mantineUrl(c.mantine)}) (look only; build with the AdTRUE classes on this page, never Mantine's).`, ""] : []),
     "## Purpose", "", c.summary.en, "",
     "## Use when", "", ...c.use.en.map((u) => `- ${u}`), "",
     "## Do not use when", "", ...c.avoid.en.map((u) => `- ${u}`), "",
@@ -247,19 +252,21 @@ const GROUPS: [string, (n: string) => boolean][] = [
   ["Color", (n) => n.startsWith("color-")],
   ["Typography", (n) => n.startsWith("font-") || n.startsWith("line-height-")],
   ["Spacing", (n) => n.startsWith("space-")],
+  ["Size (controls, checks, avatars, icons)", (n) => n.startsWith("size-")],
   ["Radius", (n) => n.startsWith("radius-")],
-  ["Shadow (overlays only)", (n) => n.startsWith("shadow-")],
+  ["Shadow", (n) => n.startsWith("shadow-")],
   ["Motion", (n) => n.startsWith("duration-") || n.startsWith("easing-")],
   ["Breakpoints", (n) => n.startsWith("breakpoint-")],
   ["Z-index", (n) => n.startsWith("z-")],
 ];
 
 const VISUAL_DIRECTION = [
-  "Cards, panels, stat tiles and table rows MUST NOT be filled with brand or status colors; surfaces are `color-surface` with a 1px `color-border`.",
+  "The look is inspired by Mantine UI (https://mantine.dev): 36px controls, 8px radius, airy spacing, light tinted variants. Use Mantine only as a visual reference; build with AdTRUE UI classes and components, never Mantine's.",
+  "Light fills are allowed: `color-<c>-light` with `color-<c>-light-text` for badges, alerts, notifications, chips, secondary buttons and theme icons. Page and card backgrounds MUST NOT be tinted; they stay `color-bg` / `color-surface`.",
+  "Filled color (`color-<c>-filled` with `color-<c>-on-filled`) is only for the primary action, the selected item, and badges / indicators / theme icons that must stand out (an error badge, a notification count). Alerts, notifications and chips MUST NOT use the filled variant.",
+  "Brand purple MUST NOT cover large areas; filled primary is for the main action of a view (at most one), the selected nav item, links and focus.",
+  "Shadows: cards and paper rest on `shadow-xs` with a 1px `color-border`; clickable cards hover to `shadow-sm`; menus, popovers, hover cards and tooltips use `shadow-md`; toasts `shadow-lg`; dialogs and drawers `shadow-xl`. Other elements MUST NOT have shadows.",
   "Gradients MUST NOT be used anywhere except the AdTRUE logo.",
-  "Brand purple (`color-primary`) MUST NOT cover more than about 5% of a screen; it is only for the primary button, the selected nav item, links and focus.",
-  "Shadows MUST NOT be used on static elements; only menus, popovers, tooltips (`shadow-overlay`) and dialogs/drawers (`shadow-dialog`).",
-  "Status MUST NOT be shown as large colored blocks; use a status dot or `color-<status>-text` on `color-<status>-subtle`.",
   "The navy sidebar color (`color-sidebar-bg`) MUST NOT be used outside the app sidebar and the sign-in brand panel.",
   "Montserrat or any other font MUST NOT be used for UI text; the logo is an image.",
   "Transitions and animations MUST NOT use hard-coded durations; use `var(--at-duration-*)`, which drops to 0ms under `prefers-reduced-motion: reduce`.",
@@ -309,7 +316,7 @@ function rulesMd(input: AiInput): string {
     "```", "",
     ...REACT_RULES, "",
     "## Visual direction (non-lintable, MUST follow)", "",
-    "The approved direction is enterprise and restrained. These cannot all be linted; follow them anyway.", "",
+    "The approved direction is Mantine-inspired (https://mantine.dev) with AdTRUE colors. These cannot all be linted; follow them anyway.", "",
     ...VISUAL_DIRECTION.map((l) => `- ${l}`), "");
   return out.join("\n");
 }
@@ -336,7 +343,7 @@ function tokensMd(input: AiInput): string {
     out.push("");
   }
   out.push("## Icons", "",
-    "Material Symbols Outlined, served from the vendored sprite. Decorative icons get `aria-hidden=\"true\"`; meaningful ones get `role=\"img\"` and `aria-label`.", "",
+    "Tabler Icons (outline, stroke 1.5, MIT), served from the vendored sprite; names are Tabler's (tabler-icons.io), and only names listed below exist in the sprite (AT-ICON-01). If none fits, ask the AdTRUE UI maintainers to add its Tabler name. Decorative icons get `aria-hidden=\"true\"`; meaningful ones get `role=\"img\"` and `aria-label`.", "",
     "```html", '<svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg>', "```", "",
     "```tsx", 'import { Icon } from "@adtrue/icons";', '<Icon name="search" label="Search" />', "```", "",
     `Available names: ${input.icons.map((i) => `\`${i}\``).join(", ")}.`, "");
@@ -354,7 +361,7 @@ function llmsTxt(input: AiInput): string {
     "",
     `> Version: ${input.version}`,
     "",
-    "> The single UI standard for AdTRUE products (Next.js and server-rendered: Drupal 7, Go html/template, CodeIgniter/Laravel). Enterprise and restrained: no colorful blocks, no gradients except the logo, brand purple only for primary actions. Done means `adtrue-ui check` reports zero errors.",
+    "> The single UI standard for AdTRUE products (Next.js and server-rendered: Drupal 7, Go html/template, CodeIgniter/Laravel). The look is inspired by Mantine UI (https://mantine.dev): soft corners, airy spacing, light tinted variants. Mantine is only the visual reference: build with AdTRUE UI classes and components, never Mantine's. No gradients except the logo; filled brand purple only for the main action and selected items. Done means `adtrue-ui check` reports zero errors.",
     "",
     "## Start here",
     "",

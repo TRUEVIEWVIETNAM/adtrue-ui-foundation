@@ -15,6 +15,11 @@
       "import": "./dist/lib.js",
       "default": "./dist/lib.js"
     },
+    "./ring": {
+      "types": "./dist/types/ring.d.ts",
+      "import": "./dist/ring.js",
+      "default": "./dist/ring.js"
+    },
     "./adtrue.js": "./dist/adtrue.js",
     "./adtrue.esm.js": "./dist/adtrue.esm.js",
     "./package.json": "./package.json"

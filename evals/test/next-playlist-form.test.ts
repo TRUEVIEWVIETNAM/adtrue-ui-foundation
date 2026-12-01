@@ -33,7 +33,7 @@ describe("next-playlist-form eval", () => {
   });
 
   it("two primary buttons fail", async () => {
-    const c = await crit(solutionWith((s) => s.replace('<Button asChild variant="ghost">', '<Button asChild variant="primary">')), "structure");
+    const c = await crit(solutionWith((s) => s.replace('<Button asChild variant="subtle" color="gray">', '<Button asChild variant="filled">')), "structure");
     expect(c.pass).toBe(false);
     expect(c.detail).toContain("exactly one primary");
   });
@@ -52,7 +52,7 @@ describe("next-playlist-form eval", () => {
 
   it("a page that uses next/link renders (next resolves from the work copy)", async () => {
     const dir = solutionWith((s) =>
-      s.replace('import {\n  Button,', 'import Link from "next/link";\nimport {\n  Button,').replace('<Button asChild variant="ghost"><a href="/playlists">Huỷ</a></Button>', '<Button asChild variant="ghost"><Link href="/playlists">Huỷ</Link></Button>'),
+      s.replace('import {\n  Button,', 'import Link from "next/link";\nimport {\n  Button,').replace('<Button asChild variant="subtle" color="gray"><a href="/playlists">Huỷ</a></Button>', '<Button asChild variant="subtle" color="gray"><Link href="/playlists">Huỷ</Link></Button>'),
     );
     const r = await grade(task, dir);
     expect(r.criteria.filter((c) => !c.pass)).toEqual([]);

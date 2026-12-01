@@ -47,7 +47,7 @@ export interface ComponentMeta {
   avoid: Record<Lang, string[]>;
   /** e.g. "at-btn" */
   root: string;
-  /** without root, e.g. ["primary","sm"] => .at-btn--primary */
+  /** without root, e.g. ["primary","sm"] => .at-btn--filled */
   modifiers: string[];
   /** e.g. ["icon"] => .at-btn__icon */
   elements: string[];
@@ -61,6 +61,8 @@ export interface ComponentMeta {
   parents: string[];
   /** Name of the @adtrue/js behavior, if any (data-at-<behavior>). */
   behavior?: string;
+  /** Matching Mantine page after https://mantine.dev/ (e.g. "core/button"): the visual reference, never a dependency. */
+  mantine?: string;
   /** English: what works without JavaScript. */
   noJs: string;
   /** English notes */

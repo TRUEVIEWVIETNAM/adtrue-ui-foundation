@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-tabs",
+  "mantine": "core/tabs",
   "noJs": "Tabs are links (?tab=…); the server renders the active panel and marks the tab aria-current=\"page\".",
   "a11y": [
     "With JS: role=tablist/tab/tabpanel, aria-selected, roving tabindex, Arrow Left/Right, Home/End."
@@ -64,7 +65,9 @@ export default defineComponent({
     }
   ],
   "behavior": "tabs",
-  "modifiers": [],
+  "modifiers": [
+    "pills"
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [
@@ -83,6 +86,14 @@ export default defineComponent({
         "en": "States"
       },
       "file": "states.html"
+    },
+    {
+      "id": "pills",
+      "title": {
+        "vi": "Dạng pill",
+        "en": "Pills"
+      },
+      "file": "pills.html"
     },
     {
       "id": "longtext",

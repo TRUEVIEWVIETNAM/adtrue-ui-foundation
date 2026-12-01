@@ -8,6 +8,8 @@ const SPEC_6 = {
   data: ["card", "stat-strip", "table", "list", "description-list", "badge", "status-dot", "tag", "avatar", "tooltip", "timeline", "tree", "chart", "media-thumb"],
   navigation: ["tabs", "segmented", "pagination", "dropdown-menu", "command-palette", "stepper"],
   feedback: ["alert", "toast", "dialog", "drawer", "popover", "confirm", "progress", "spinner", "skeleton", "empty-state", "error-page"],
+  // Mantine-style 1.0 (spec 2026-12-01-mantine-style-design.md §3), group A. Mantine's Autocomplete is "combobox".
+  mantine: ["number-input", "password-input", "pin-input", "tags-input", "chip", "range-slider", "date-time-picker", "month-picker", "fieldset", "accordion", "indicator", "theme-icon", "ring-progress", "kbd", "spoiler", "hover-card", "loading-overlay", "notification"],
   // Agent kit: PO request 2026-11-30 (spec §6).
   agent: ["message", "prose", "code-block", "tool-call", "attachment", "file-card", "proposal", "suggestions", "feedback", "composer", "conversation-list", "chat"],
 };
@@ -18,5 +20,9 @@ describe("spec §6 coverage", () => {
     const missing = Object.values(SPEC_6).flat().filter((n) => !names.has(n));
     expect(missing).toEqual([]);
     expect(names.size).toBe(Object.values(SPEC_6).flat().length);
+  });
+  it("combobox carries Mantine's Autocomplete name", () => {
+    const combobox = components.find((c) => c.name === "combobox")!;
+    expect(combobox.title.en).toContain("Autocomplete");
   });
 });

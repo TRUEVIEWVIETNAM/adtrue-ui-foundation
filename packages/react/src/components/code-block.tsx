@@ -21,7 +21,7 @@ export function CodeBlock({ id, code, lang, copyLabel = "Chép code", codeProps,
       <div className="at-code__head">
         <span className="at-code__lang">{lang}</span>
         <button className="at-icon-btn at-icon-btn--sm at-code__copy" type="button" aria-label={copyLabel} data-at-copy={`${id}-src`} data-at-js-only="" hidden>
-          <Icon name="content_copy" size={16} />
+          <Icon name="copy" size={16} />
         </button>
       </div>
       <pre className="at-code__body" tabIndex={0} aria-label={`Code ${lang}`}>

@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-multiselect",
+  "mantine": "core/multi-select",
   "a11y": [
     "With JS: input role=combobox; listbox aria-multiselectable=true; tags have remove buttons."
   ],
@@ -49,7 +50,12 @@ export default defineComponent({
   ],
   "behavior": "multiselect",
   "noJs": "A native <select multiple> (Ctrl/⌘-click to pick several).",
-  "modifiers": [],
+  "modifiers": [
+    "xs",
+    "sm",
+    "lg",
+    "xl"
+  ],
   "states": [],
   "parents": [],
   "mistakes": [],

@@ -30,8 +30,8 @@ elseif ($what === 'list') {
 else {
   $variables = array(
     'main_menu' => array(
-      array('title' => 'Tổng quan', 'href' => 'dashboard', 'attributes' => array('data-icon' => 'dashboard', 'data-fa' => 'home')),
-      array('title' => 'Màn hình', 'href' => 'screens', 'attributes' => array('data-icon' => 'monitor', 'data-fa' => 'desktop')),
+      array('title' => 'Tổng quan', 'href' => 'dashboard', 'attributes' => array('data-icon' => 'layout-dashboard', 'data-fa' => 'home')),
+      array('title' => 'Màn hình', 'href' => 'screens', 'attributes' => array('data-icon' => 'device-desktop', 'data-fa' => 'desktop')),
     ),
   );
   if (function_exists('demo_preprocess')) demo_preprocess($variables, 'page');

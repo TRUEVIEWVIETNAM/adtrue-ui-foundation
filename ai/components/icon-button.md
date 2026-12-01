@@ -3,6 +3,8 @@
 
 Class root: `at-icon-btn` · group: action
 
+Visual reference: Mantine [ActionIcon](https://mantine.dev/core/action-icon/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 A square, icon-only button, transparent by default.
@@ -18,13 +20,13 @@ A square, icon-only button, transparent by default.
 ## HTML
 
 ```html
-<div class="at-stack at-stack--row at-stack--gap-1"><button class="at-icon-btn" type="button" aria-label="Sửa"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-edit"/></svg></button><button class="at-icon-btn" type="button" aria-label="Thêm thao tác"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-more_vert"/></svg></button></div>
+<div class="at-stack at-stack--row at-stack--gap-1"><button class="at-icon-btn" type="button" aria-label="Sửa"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-pencil"/></svg></button><button class="at-icon-btn" type="button" aria-label="Thêm thao tác"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dots-vertical"/></svg></button></div>
 ```
 
 ### States
 
 ```html
-<div class="at-stack at-stack--row at-stack--gap-1"><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Đóng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button><button class="at-icon-btn at-icon-btn--secondary" type="button" aria-label="Tải xuống"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg></button><button class="at-icon-btn at-icon-btn--lg" type="button" aria-label="Xoá" disabled><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-delete"/></svg></button></div>
+<div class="at-stack at-stack--row at-stack--gap-1"><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Đóng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button><button class="at-icon-btn at-icon-btn--default" type="button" aria-label="Tải xuống"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg></button><button class="at-icon-btn at-icon-btn--lg" type="button" aria-label="Xoá" disabled><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-trash"/></svg></button></div>
 ```
 
 ## React
@@ -38,8 +40,8 @@ import { IconButton, Stack } from "@adtrue/react";
 export default function Example() {
   return (
     <Stack direction="row" gap={1}>
-      <IconButton label="Sửa" icon="edit" />
-      <IconButton label="Thêm thao tác" icon="more_vert" />
+      <IconButton label="Sửa" icon="pencil" />
+      <IconButton label="Thêm thao tác" icon="dots-vertical" />
     </Stack>
   );
 }
@@ -53,9 +55,9 @@ import { IconButton, Stack } from "@adtrue/react";
 export default function Example() {
   return (
     <Stack direction="row" gap={1}>
-      <IconButton label="Đóng" icon="close" size="sm" />
-      <IconButton label="Tải xuống" icon="download" variant="secondary" />
-      <IconButton label="Xoá" icon="delete" size="lg" disabled />
+      <IconButton label="Đóng" icon="x" size="sm" />
+      <IconButton label="Tải xuống" variant="default" icon="download" />
+      <IconButton label="Xoá" icon="trash" size="lg" disabled />
     </Stack>
   );
 }
@@ -66,15 +68,16 @@ export default function Example() {
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `label` | `string` | yes | Accessible name (aria-label), required. |
-| `icon` | `"warning" \| "info" \| "dashboard" \| "smart_toy" \| "perm_media" \| "queue_music" \| "calendar_month" \| "inbox" \| "monitor" \| "hub" \| "devices" \| "lan" \| "bar_chart" \| "settings" \| "person" \| "group" \| "apartment" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "add" \| "edit" \| "delete" \| "download" \| "upload" \| "filter_list" \| "more_vert" \| "chevron_left" \| "chevron_right" \| "keyboard_arrow_down" \| "close" \| "check" \| "error" \| "check_circle" \| "menu" \| "dark_mode" \| "light_mode" \| "language" \| "visibility" \| "visibility_off" \| "chat" \| "send" \| "stop" \| "attach_file" \| "content_copy" \| "thumb_up" \| "thumb_down" \| "build" \| "description" \| "table_chart" \| "picture_as_pdf" \| "draft" \| "image" \| "arrow_downward" \| "schedule" \| "more_horiz"` | yes |  |
-| `variant` | `"secondary"` | no |  |
-| `size` | `"sm" \| "md" \| "lg"` | no |  |
+| `icon` | `"layout-dashboard" \| "robot" \| "photo-video" \| "playlist" \| "calendar-month" \| "inbox" \| "device-desktop" \| "affiliate" \| "devices" \| "network" \| "chart-bar" \| "settings" \| "user" \| "users" \| "building" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "plus" \| "pencil" \| "trash" \| "download" \| "upload" \| "filter" \| "dots-vertical" \| "chevron-left" \| "chevron-right" \| "chevron-down" \| "chevron-up" \| "bell" \| "x" \| "check" \| "info-circle" \| "alert-triangle" \| "alert-circle" \| "circle-check" \| "menu-2" \| "moon" \| "sun" \| "world" \| "eye" \| "eye-off" \| "message" \| "send" \| "player-stop" \| "paperclip" \| "copy" \| "thumb-up" \| "thumb-down" \| "tool" \| "file-text" \| "table" \| "file-type-pdf" \| "file" \| "photo" \| "arrow-down" \| "clock" \| "dots" \| "minus" \| "calendar-time" \| "calendar-event" \| "keyboard" \| "loader-2" \| "tag"` | yes |  |
+| `variant` | `"light" \| "filled" \| "outline" \| "default" \| "subtle"` | no | None: transparent with a muted icon. |
+| `color` | `ToneColor` | no | A color without a variant renders filled. |
+| `size` | `ControlSize` | no |  |
 
-Also accepts: `ButtonHTMLAttributes<HTMLButtonElement>` (passed to the underlying element).
+Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-icon-btn--secondary`, `at-icon-btn--sm`, `at-icon-btn--lg`
+- Modifiers: `at-icon-btn--default`, `at-icon-btn--filled`, `at-icon-btn--light`, `at-icon-btn--outline`, `at-icon-btn--subtle`, `at-icon-btn--primary`, `at-icon-btn--success`, `at-icon-btn--warning`, `at-icon-btn--danger`, `at-icon-btn--info`, `at-icon-btn--gray`, `at-icon-btn--xs`, `at-icon-btn--sm`, `at-icon-btn--lg`, `at-icon-btn--xl`
 - Elements: none
 
 ## States

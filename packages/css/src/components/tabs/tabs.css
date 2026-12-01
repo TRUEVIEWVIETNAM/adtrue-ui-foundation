@@ -57,6 +57,26 @@
 }
 @media (pointer: coarse) {
   .at-tabs__tab {
-    min-height: 44px;
+    min-height: var(--at-size-control-touch);
   }
+}
+/* Pills (Mantine "pills"): no underline, the selected tab gets a light primary background. */
+.at-tabs--pills .at-tabs__list {
+  gap: var(--at-space-1);
+  border-bottom: 0;
+  box-shadow: none;
+}
+.at-tabs--pills .at-tabs__tab {
+  min-height: var(--at-size-control-md);
+  padding: 0 var(--at-space-4);
+  border-bottom: 0;
+  border-radius: var(--at-radius-md);
+}
+.at-tabs--pills .at-tabs__tab:hover {
+  background-color: var(--at-color-surface-hover);
+}
+.at-tabs--pills .at-tabs__tab[aria-current="page"],
+.at-tabs--pills .at-tabs__tab[aria-selected="true"] {
+  background-color: var(--at-color-primary-light);
+  color: var(--at-color-primary-light-text);
 }

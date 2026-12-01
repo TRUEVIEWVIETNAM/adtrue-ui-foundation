@@ -28,14 +28,21 @@ export default defineComponent({
     ]
   },
   "root": "at-badge",
+  "mantine": "core/badge",
   "noJs": "Fully static.",
   "a11y": [],
   "modifiers": [
-    "neutral",
+    "filled",
+    "outline",
+    "dot",
+    "primary",
     "success",
     "warning",
     "danger",
-    "info"
+    "info",
+    "gray",
+    "sm",
+    "lg"
   ],
   "elements": [],
   "states": [],

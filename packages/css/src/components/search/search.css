@@ -17,11 +17,11 @@
   box-sizing: border-box;
   display: block;
   width: 100%;
-  min-height: 32px;
+  min-height: var(--at-size-control-md);
   margin: 0;
   padding: var(--at-space-1) var(--at-space-3);
   border: 1px solid var(--at-color-border-input);
-  border-radius: var(--at-radius-sm);
+  border-radius: var(--at-radius-md);
   background-color: var(--at-color-surface);
   color: var(--at-color-text);
   font-family: var(--at-font-sans);
@@ -77,6 +77,6 @@
 }
 @media (pointer: coarse) {
   .at-search__input {
-    min-height: 44px;
+    min-height: var(--at-size-control-touch);
   }
 }

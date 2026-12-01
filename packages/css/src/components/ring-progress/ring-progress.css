@@ -1,0 +1,75 @@
+/* Ring progress (Mantine-style): a circular progress with a label in the middle. Color: primary (default) … --gray. */
+.at-ring-progress {
+  --at-tone-filled: var(--at-color-primary-filled);
+  --at-tone-on-filled: var(--at-color-primary-on-filled);
+  --at-tone-light: var(--at-color-primary-light);
+  --at-tone-light-text: var(--at-color-primary-light-text);
+  box-sizing: border-box;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  margin: 0;
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  vertical-align: middle;
+}
+.at-ring-progress--primary {
+  --at-tone-filled: var(--at-color-primary-filled);
+  --at-tone-on-filled: var(--at-color-primary-on-filled);
+  --at-tone-light: var(--at-color-primary-light);
+  --at-tone-light-text: var(--at-color-primary-light-text);
+}
+.at-ring-progress--success {
+  --at-tone-filled: var(--at-color-success-filled);
+  --at-tone-on-filled: var(--at-color-success-on-filled);
+  --at-tone-light: var(--at-color-success-light);
+  --at-tone-light-text: var(--at-color-success-light-text);
+}
+.at-ring-progress--warning {
+  --at-tone-filled: var(--at-color-warning-filled);
+  --at-tone-on-filled: var(--at-color-warning-on-filled);
+  --at-tone-light: var(--at-color-warning-light);
+  --at-tone-light-text: var(--at-color-warning-light-text);
+}
+.at-ring-progress--danger {
+  --at-tone-filled: var(--at-color-danger-filled);
+  --at-tone-on-filled: var(--at-color-danger-on-filled);
+  --at-tone-light: var(--at-color-danger-light);
+  --at-tone-light-text: var(--at-color-danger-light-text);
+}
+.at-ring-progress--info {
+  --at-tone-filled: var(--at-color-info-filled);
+  --at-tone-on-filled: var(--at-color-info-on-filled);
+  --at-tone-light: var(--at-color-info-light);
+  --at-tone-light-text: var(--at-color-info-light-text);
+}
+.at-ring-progress--gray {
+  --at-tone-filled: var(--at-color-gray-filled);
+  --at-tone-on-filled: var(--at-color-gray-on-filled);
+  --at-tone-light: var(--at-color-gray-light);
+  --at-tone-light-text: var(--at-color-gray-light-text);
+}
+.at-ring-progress > svg {
+  display: block;
+  grid-area: 1 / 1;
+  transform: rotate(-90deg);
+}
+.at-ring-progress__track {
+  fill: none;
+  stroke: var(--at-color-gray-light);
+}
+.at-ring-progress__value {
+  fill: none;
+  stroke: var(--at-tone-filled);
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--at-duration-normal) var(--at-easing-standard);
+}
+.at-ring-progress__label {
+  grid-area: 1 / 1;
+  max-width: 70%;
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-semibold);
+  font-feature-settings: "tnum" 1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}

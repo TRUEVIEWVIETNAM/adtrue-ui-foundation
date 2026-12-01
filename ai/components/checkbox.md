@@ -3,6 +3,8 @@
 
 Class root: `at-checkbox` · group: input
 
+Visual reference: Mantine [Checkbox](https://mantine.dev/core/checkbox/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Select or clear an item; supports the indeterminate state.
@@ -84,15 +86,16 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
+| `size` | `"sm" \| "md" \| "lg"` | no | Box size: sm 16px, md 20px (default), lg 24px. |
 | `label` | `ReactNode` | no | Visible label; omit and set aria-label for label-less checkboxes (e.g. table rows). |
 | `indeterminate` | `boolean` | no | Partly selected (DOM property, set on the input). |
 | `labelProps` | `React.HTMLAttributes<HTMLSpanElement>` | no | Extra attributes for the label span. |
 
-Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type">` (passed to the underlying element).
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: none
+- Modifiers: `at-checkbox--sm`, `at-checkbox--lg`
 - Elements: `at-checkbox__input`, `at-checkbox__box`, `at-checkbox__label`, `at-checkbox__group`, `at-checkbox__legend`
 - May sit outside `at-checkbox`: `at-checkbox__group`, `at-checkbox__legend`
 

@@ -12,21 +12,21 @@
    "from": "btn-primary",
    "kind": "class",
    "source": "bootstrap5",
-   "to": "at-btn at-btn--primary",
+   "to": "at-btn at-btn--filled",
    "note": "One primary per view."
   },
   {
    "from": "btn-danger",
    "kind": "class",
    "source": "bootstrap5",
-   "to": "at-btn at-btn--danger",
+   "to": "at-btn at-btn--filled at-btn--danger",
    "note": "Destructive actions only; confirm first."
   },
   {
    "from": "btn-secondary",
    "kind": "class",
    "source": "bootstrap5",
-   "to": "at-btn at-btn--secondary",
+   "to": "at-btn",
    "note": ""
   },
   {
@@ -40,7 +40,7 @@
    "from": "btn-link",
    "kind": "class",
    "source": "bootstrap5",
-   "to": "at-btn at-btn--ghost",
+   "to": "at-btn at-btn--subtle at-btn--gray",
    "note": "A low-emphasis action; a real link stays a plain <a>."
   },
   {
@@ -118,21 +118,21 @@
    "kind": "class",
    "source": "adminlte",
    "to": null,
-   "note": "Colored box borders are not allowed (no filled colors); use a plain at-card."
+   "note": "Colored box borders are not allowed; use a plain at-card (an at-alert with a light color if it carries a message)."
   },
   {
    "from": "box-success",
    "kind": "class",
    "source": "adminlte",
    "to": null,
-   "note": "Colored box borders are not allowed (no filled colors); use a plain at-card."
+   "note": "Colored box borders are not allowed; use a plain at-card (an at-alert with a light color if it carries a message)."
   },
   {
    "from": "box-profile",
    "kind": "class",
    "source": "adminlte",
    "to": null,
-   "note": "Colored box borders are not allowed (no filled colors); use a plain at-card."
+   "note": "Colored box borders are not allowed; use a plain at-card (an at-alert with a light color if it carries a message)."
   },
   {
    "from": "row-cards",
@@ -384,21 +384,21 @@
    "kind": "class",
    "source": "tabler",
    "to": null,
-   "note": "Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge."
+   "note": "Tinted page or card backgrounds are not allowed; show state with a light at-badge (at-badge--success …) or at-status (dot + text)."
   },
   {
    "from": "bg-purple-lt",
    "kind": "class",
    "source": "tabler",
    "to": null,
-   "note": "Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge."
+   "note": "Tinted page or card backgrounds are not allowed; show state with a light at-badge (at-badge--success …) or at-status (dot + text)."
   },
   {
    "from": "bg-red-lt",
    "kind": "class",
    "source": "tabler",
    "to": null,
-   "note": "Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge."
+   "note": "Tinted page or card backgrounds are not allowed; show state with a light at-badge (at-badge--success …) or at-status (dot + text)."
   },
   {
    "from": "spinner-border",
@@ -1258,7 +1258,7 @@
    "from": "adtrue-btn-danger",
    "kind": "class",
    "source": "adtrue_tabler",
-   "to": "at-btn at-btn--danger",
+   "to": "at-btn at-btn--filled at-btn--danger",
    "note": ""
   },
   {
@@ -1643,21 +1643,21 @@
    "from": "--adtrue-c-online-soft",
    "kind": "var",
    "source": "adtrue_tabler",
-   "to": "--at-color-success-subtle",
+   "to": "--at-color-success-light",
    "note": ""
   },
   {
    "from": "--adtrue-c-offline-soft",
    "kind": "var",
    "source": "adtrue_tabler",
-   "to": "--at-color-danger-subtle",
+   "to": "--at-color-danger-light",
    "note": ""
   },
   {
    "from": "--adtrue-c-warn-soft",
    "kind": "var",
    "source": "adtrue_tabler",
-   "to": "--at-color-warning-subtle",
+   "to": "--at-color-warning-light",
    "note": ""
   },
   {
@@ -1777,69 +1777,69 @@
    "kind": "var",
    "source": "adtrue_tabler",
    "to": null,
-   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; static elements have no shadow."
+   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; cards rest on --at-shadow-xs, overlays use --at-shadow-md and up."
   },
   {
    "from": "--adtrue-flat-fill-hover",
    "kind": "var",
    "source": "adtrue_tabler",
    "to": null,
-   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; static elements have no shadow."
+   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; cards rest on --at-shadow-xs, overlays use --at-shadow-md and up."
   },
   {
    "from": "--adtrue-flat-shadow",
    "kind": "var",
    "source": "adtrue_tabler",
    "to": null,
-   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; static elements have no shadow."
+   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; cards rest on --at-shadow-xs, overlays use --at-shadow-md and up."
   },
   {
    "from": "fa",
    "kind": "icon",
    "source": "fa4",
    "to": null,
-   "note": "Font Awesome is replaced by the Material Symbols sprite: <svg class=\"at-icon\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\"><use href=\".../sprite.svg#at-icon-NAME\"/></svg>."
+   "note": "Font Awesome is replaced by the Tabler Icons sprite: <svg class=\"at-icon\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\"><use href=\".../sprite.svg#at-icon-NAME\"/></svg>."
   },
   {
    "from": "fa-chevron-left",
    "kind": "icon",
    "source": "fa4",
-   "to": "chevron_left",
+   "to": "chevron-left",
    "note": ""
   },
   {
    "from": "fa-chevron-right",
    "kind": "icon",
    "source": "fa4",
-   "to": "chevron_right",
+   "to": "chevron-right",
    "note": ""
   },
   {
    "from": "fa-close",
    "kind": "icon",
    "source": "fa4",
-   "to": "close",
+   "to": "x",
    "note": ""
   },
   {
    "from": "fa-times",
    "kind": "icon",
    "source": "fa4",
-   "to": "close",
+   "to": "x",
    "note": ""
   },
   {
    "from": "fa-globe",
    "kind": "icon",
    "source": "fa4",
-   "to": "language",
+   "to": "world",
    "note": ""
   },
   {
    "from": "fa-wrench",
    "kind": "icon",
    "source": "fa4",
-   "to": "build",
+   "to": "tool",
    "note": ""
   },
   {
@@ -1853,21 +1853,21 @@
    "from": "fa-plus",
    "kind": "icon",
    "source": "fa4",
-   "to": "add",
+   "to": "plus",
    "note": ""
   },
   {
    "from": "fa-pencil",
    "kind": "icon",
    "source": "fa4",
-   "to": "edit",
+   "to": "pencil",
    "note": ""
   },
   {
    "from": "fa-trash",
    "kind": "icon",
    "source": "fa4",
-   "to": "delete",
+   "to": "trash",
    "note": ""
   },
   {
@@ -1895,7 +1895,7 @@
    "from": "fa-user",
    "kind": "icon",
    "source": "fa4",
-   "to": "person",
+   "to": "user",
    "note": ""
   },
   {
@@ -1909,57 +1909,57 @@
    "from": "fa-warning",
    "kind": "icon",
    "source": "fa4",
-   "to": "warning",
+   "to": "alert-triangle",
    "note": ""
   },
   {
    "from": "fa-info-circle",
    "kind": "icon",
    "source": "fa4",
-   "to": "info",
+   "to": "info-circle",
    "note": ""
   },
   {
    "from": "fa-bars",
    "kind": "icon",
    "source": "fa4",
-   "to": "menu",
+   "to": "menu-2",
    "note": ""
   },
   {
    "from": "fa-calendar",
    "kind": "icon",
    "source": "fa4",
-   "to": "calendar_month",
+   "to": "calendar-month",
    "note": ""
   },
   {
    "from": "fa-filter",
    "kind": "icon",
    "source": "fa4",
-   "to": "filter_list",
+   "to": "filter",
    "note": ""
   },
   {
    "from": "fa-tags",
    "kind": "icon",
    "source": "fa4",
-   "to": null,
-   "note": "No tag icon in the sprite: use the closest icon from ai/tokens.md (Icons), or ask the AdTRUE UI maintainers to add the Material Symbol \"sell\"."
+   "to": "tag",
+   "note": ""
   },
   {
    "from": "bg-green-lt",
    "kind": "class",
    "source": "tabler",
    "to": null,
-   "note": "Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge."
+   "note": "Tinted page or card backgrounds are not allowed; show state with a light at-badge (at-badge--success …) or at-status (dot + text)."
   },
   {
    "from": "bg-yellow-lt",
    "kind": "class",
    "source": "tabler",
    "to": null,
-   "note": "Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge."
+   "note": "Tinted page or card backgrounds are not allowed; show state with a light at-badge (at-badge--success …) or at-status (dot + text)."
   },
   {
    "from": "card-table",
@@ -2002,6 +2002,111 @@
    "source": "bootstrap5",
    "to": null,
    "note": "Use the component's muted element or --at-color-text-muted."
+  },
+  {
+   "from": "--at-color-primary-subtle",
+   "kind": "var",
+   "source": "adtrue_ui_0",
+   "to": "--at-color-primary-light",
+   "note": "Renamed in 1.0 (Mantine-style light variant)."
+  },
+  {
+   "from": "--at-color-success-subtle",
+   "kind": "var",
+   "source": "adtrue_ui_0",
+   "to": "--at-color-success-light",
+   "note": "Renamed in 1.0 (Mantine-style light variant)."
+  },
+  {
+   "from": "--at-color-warning-subtle",
+   "kind": "var",
+   "source": "adtrue_ui_0",
+   "to": "--at-color-warning-light",
+   "note": "Renamed in 1.0 (Mantine-style light variant)."
+  },
+  {
+   "from": "--at-color-danger-subtle",
+   "kind": "var",
+   "source": "adtrue_ui_0",
+   "to": "--at-color-danger-light",
+   "note": "Renamed in 1.0 (Mantine-style light variant)."
+  },
+  {
+   "from": "--at-color-info-subtle",
+   "kind": "var",
+   "source": "adtrue_ui_0",
+   "to": "--at-color-info-light",
+   "note": "Renamed in 1.0 (Mantine-style light variant)."
+  },
+  {
+   "from": "--at-color-success-text",
+   "kind": "var",
+   "source": "adtrue_ui_0",
+   "to": "--at-color-success-light-text",
+   "note": "Renamed in 1.0."
+  },
+  {
+   "from": "--at-color-warning-text",
+   "kind": "var",
+   "source": "adtrue_ui_0",
+   "to": "--at-color-warning-light-text",
+   "note": "Renamed in 1.0."
+  },
+  {
+   "from": "--at-color-danger-text",
+   "kind": "var",
+   "source": "adtrue_ui_0",
+   "to": "--at-color-danger-light-text",
+   "note": "Renamed in 1.0."
+  },
+  {
+   "from": "--at-color-info-text",
+   "kind": "var",
+   "source": "adtrue_ui_0",
+   "to": "--at-color-info-light-text",
+   "note": "Renamed in 1.0."
+  },
+  {
+   "from": "--at-shadow-overlay",
+   "kind": "var",
+   "source": "adtrue_ui_0",
+   "to": "--at-shadow-md",
+   "note": "Renamed in 1.0."
+  },
+  {
+   "from": "--at-shadow-dialog",
+   "kind": "var",
+   "source": "adtrue_ui_0",
+   "to": "--at-shadow-xl",
+   "note": "Renamed in 1.0."
+  },
+  {
+   "from": "at-btn--secondary",
+   "kind": "class",
+   "source": "adtrue_ui_0",
+   "to": "at-btn",
+   "note": "Removed in 1.0: a button with no variant modifier is the default (surface + input border)."
+  },
+  {
+   "from": "at-btn--ghost",
+   "kind": "class",
+   "source": "adtrue_ui_0",
+   "to": "at-btn--subtle at-btn--gray",
+   "note": "Renamed in 1.0 (Mantine-style variants)."
+  },
+  {
+   "from": "at-icon-btn--secondary",
+   "kind": "class",
+   "source": "adtrue_ui_0",
+   "to": "at-icon-btn--default",
+   "note": "Renamed in 1.0."
+  },
+  {
+   "from": "at-badge--neutral",
+   "kind": "class",
+   "source": "adtrue_ui_0",
+   "to": "at-badge",
+   "note": "Removed in 1.0: a badge with no color modifier is gray."
   }
  ],
  "prefixes": [
@@ -2009,7 +2114,7 @@
    "from": "fa-",
    "kind": "icon",
    "source": "fa4",
-   "note": "Replace with an at-icon from the Material Symbols sprite (ai/tokens.md, Icons); if none fits, ask the AdTRUE UI maintainers to add one."
+   "note": "Replace with an at-icon from the Tabler Icons sprite (ai/tokens.md, Icons); if none fits, ask the AdTRUE UI maintainers to add its Tabler name (tabler-icons.io)."
   },
   {
    "from": "adtrue-ai-",

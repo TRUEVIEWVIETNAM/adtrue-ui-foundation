@@ -18,13 +18,13 @@ A file the assistant produced (Excel report, CSV, PDF): name, format, size, down
 ## HTML
 
 ```html
-<div class="at-file-card"><span class="at-file-card__icon" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-table_chart"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="fc-1">bao-cao-luot-phat-7-ngay.xlsx</p><p class="at-file-card__meta">Excel · 48 KB</p></div><a class="at-btn at-btn--secondary at-btn--sm at-file-card__action" href="#" download aria-describedby="fc-1"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div>
+<div class="at-file-card"><span class="at-file-card__icon" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-table"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="fc-1">bao-cao-luot-phat-7-ngay.xlsx</p><p class="at-file-card__meta">Excel · 48 KB</p></div><a class="at-btn at-btn--sm at-file-card__action" href="#" download aria-describedby="fc-1"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div>
 ```
 
 ### States
 
 ```html
-<div class="at-stack at-stack--gap-2"><div class="at-file-card"><span class="at-file-card__icon" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-description"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="fc-2">danh-sach-man-hinh.csv</p><p class="at-file-card__meta">CSV · 12 KB</p></div><a class="at-btn at-btn--secondary at-btn--sm at-file-card__action" href="#" download aria-describedby="fc-2"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div><div class="at-file-card"><span class="at-file-card__icon" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-picture_as_pdf"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="fc-3">bao-cao-thang-11.pdf</p><p class="at-file-card__meta">PDF · 1,4 MB</p></div><a class="at-btn at-btn--secondary at-btn--sm at-file-card__action" href="#" download aria-describedby="fc-3"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div></div>
+<div class="at-stack at-stack--gap-2"><div class="at-file-card"><span class="at-file-card__icon" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-file-text"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="fc-2">danh-sach-man-hinh.csv</p><p class="at-file-card__meta">CSV · 12 KB</p></div><a class="at-btn at-btn--sm at-file-card__action" href="#" download aria-describedby="fc-2"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div><div class="at-file-card"><span class="at-file-card__icon" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-file-type-pdf"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="fc-3">bao-cao-thang-11.pdf</p><p class="at-file-card__meta">PDF · 1,4 MB</p></div><a class="at-btn at-btn--sm at-file-card__action" href="#" download aria-describedby="fc-3"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div></div>
 ```
 
 ## React
@@ -37,7 +37,7 @@ import { FileCard } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <FileCard id="fc-1" name="bao-cao-luot-phat-7-ngay.xlsx" format="Excel" size="48 KB" icon="table_chart" href="#" />
+    <FileCard id="fc-1" name="bao-cao-luot-phat-7-ngay.xlsx" format="Excel" size="48 KB" icon="table" href="#" />
   );
 }
 ```
@@ -50,8 +50,8 @@ import { FileCard, Stack } from "@adtrue/react";
 export default function Example() {
   return (
     <Stack gap={2}>
-      <FileCard id="fc-2" name="danh-sach-man-hinh.csv" format="CSV" size="12 KB" icon="description" href="#" />
-      <FileCard id="fc-3" name="bao-cao-thang-11.pdf" format="PDF" size="1,4 MB" icon="picture_as_pdf" href="#" />
+      <FileCard id="fc-2" name="danh-sach-man-hinh.csv" format="CSV" size="12 KB" icon="file-text" href="#" />
+      <FileCard id="fc-3" name="bao-cao-thang-11.pdf" format="PDF" size="1,4 MB" icon="file-type-pdf" href="#" />
     </Stack>
   );
 }
@@ -66,7 +66,7 @@ export default function Example() {
 | `format` | `string` | yes | "Excel", "CSV", "PDF". |
 | `size` | `string` | yes |  |
 | `href` | `string` | yes |  |
-| `icon` | `"warning" \| "info" \| "dashboard" \| "smart_toy" \| "perm_media" \| "queue_music" \| "calendar_month" \| "inbox" \| "monitor" \| "hub" \| "devices" \| "lan" \| "bar_chart" \| "settings" \| "person" \| "group" \| "apartment" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "add" \| "edit" \| "delete" \| "download" \| "upload" \| "filter_list" \| "more_vert" \| "chevron_left" \| "chevron_right" \| "keyboard_arrow_down" \| "close" \| "check" \| "error" \| "check_circle" \| "menu" \| "dark_mode" \| "light_mode" \| "language" \| "visibility" \| "visibility_off" \| "chat" \| "send" \| "stop" \| "attach_file" \| "content_copy" \| "thumb_up" \| "thumb_down" \| "build" \| "description" \| "table_chart" \| "picture_as_pdf" \| "draft" \| "image" \| "arrow_downward" \| "schedule" \| "more_horiz"` | no |  |
+| `icon` | `"layout-dashboard" \| "robot" \| "photo-video" \| "playlist" \| "calendar-month" \| "inbox" \| "device-desktop" \| "affiliate" \| "devices" \| "network" \| "chart-bar" \| "settings" \| "user" \| "users" \| "building" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "plus" \| "pencil" \| "trash" \| "download" \| "upload" \| "filter" \| "dots-vertical" \| "chevron-left" \| "chevron-right" \| "chevron-down" \| "chevron-up" \| "bell" \| "x" \| "check" \| "info-circle" \| "alert-triangle" \| "alert-circle" \| "circle-check" \| "menu-2" \| "moon" \| "sun" \| "world" \| "eye" \| "eye-off" \| "message" \| "send" \| "player-stop" \| "paperclip" \| "copy" \| "thumb-up" \| "thumb-down" \| "tool" \| "file-text" \| "table" \| "file-type-pdf" \| "file" \| "photo" \| "arrow-down" \| "clock" \| "dots" \| "minus" \| "calendar-time" \| "calendar-event" \| "keyboard" \| "loader-2" \| "tag"` | no |  |
 | `downloadLabel` | `string` | no |  |
 | `nameProps` | `HTMLAttributes<HTMLParagraphElement>` | no |  |
 

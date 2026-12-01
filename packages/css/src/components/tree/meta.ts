@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-tree",
+  "mantine": "core/tree",
   "noJs": "<details>/<summary> expand and collapse; leaves are links.",
   "a11y": [
     "With JS: role=tree/treeitem/group, aria-expanded, aria-level; Arrow keys move, Right/Left expand/collapse."

@@ -68,7 +68,7 @@ export default function Page() {
       <AppShellSidebar>
         <Sidebar id="at-nav" aria-label="Điều hướng chính">
           <SidebarNav aria-label="Menu">
-            <SidebarItem href="/dashboard" icon="dashboard" current>Tổng quan</SidebarItem>
+            <SidebarItem href="/dashboard" icon="layout-dashboard" current>Tổng quan</SidebarItem>
           </SidebarNav>
         </Sidebar>
       </AppShellSidebar>
@@ -90,7 +90,7 @@ export function NameForm({ action }: { action: (data: FormData) => Promise<void>
   return (
     <form action={action}>
       <FormField><FormFieldLabel htmlFor="name">Tên playlist</FormFieldLabel><FormFieldControl><Input id="name" name="name" required /></FormFieldControl></FormField>
-      <Button type="submit" variant="primary">Lưu</Button>
+      <Button type="submit" variant="filled">Lưu</Button>
     </form>
   );
 }

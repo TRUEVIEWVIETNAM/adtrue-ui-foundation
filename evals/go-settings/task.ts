@@ -55,7 +55,7 @@ const task: EvalTask = {
         tz?.querySelector('option[value="Asia/Ho_Chi_Minh"][selected]') ? "" : "the time zone select does not show the current value (selected)",
         sw && labelled(settings, sw) ? "" : "notifications: no labelled switch (input type=checkbox role=switch)",
         sw?.hasAttribute("checked") ? "" : "notifications: the switch is not checked although Notify is true",
-        form?.querySelector('.at-btn--primary[type="submit"], button.at-btn--primary:not([type])') ? "" : "no primary submit button",
+        form?.querySelector('.at-btn--filled[type="submit"], button.at-btn--filled:not([type])') ? "" : "no primary submit button",
         settings.querySelector("main .at-alert") ? "settings: shows an alert before saving" : "",
         savedAlert ? "" : "saved: no .at-alert--success with role=status after saving",
       ];

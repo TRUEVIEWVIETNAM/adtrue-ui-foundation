@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-dialog",
+  "mantine": "core/modal",
   "a11y": [
     "Name it with aria-labelledby; closing returns focus to the trigger (or to <main> if the trigger is gone)."
   ],

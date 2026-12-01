@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { Button, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow } from "../src";
+import { NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -94,7 +94,7 @@ describe("component behaviour", () => {
 describe("Confirm cancelHref", () => {
   it("Confirm cancelHref renders Cancel as a link", () => {
     const html = renderToStaticMarkup(<Confirm id="c" inline cancelHref="#" title="T" description="D" confirmLabel="Xoá" />);
-    expect(html).toContain('<a class="at-btn at-btn--secondary" href="#">Huỷ</a>');
+    expect(html).toContain('<a class="at-btn" href="#">Huỷ</a>');
     expect(html).not.toContain("data-at-dialog-close");
   });
   it("without cancelHref, Cancel still closes the dialog", () => {
@@ -125,6 +125,15 @@ describe("date pickers work before JavaScript runs", () => {
     expect(html).toMatch(/<input type="hidden" data-at-iso="d" value="2026-11-30"\/>/);
   });
 
+  it("DateTimePicker/MonthPicker server markup submits ISO without JS", () => {
+    const dt = renderToStaticMarkup(<DateTimePicker id="t" name="at" defaultValue="2026-12-01T09:30" />);
+    expect(dt).toMatch(/<input class="at-input at-datetimepicker__input" id="t" type="datetime-local" name="at" value="2026-12-01T09:30"/);
+    expect(dt).toMatch(/<input type="hidden" data-at-iso="t" value="2026-12-01T09:30"\/>/);
+    const mp = renderToStaticMarkup(<MonthPicker id="m" name="month" defaultValue="2026-12" />);
+    expect(mp).toMatch(/<input class="at-input at-monthpicker__input" id="m" type="month" placeholder="yyyy-mm" pattern="\[0-9\]\{4\}-\[0-9\]\{2\}" name="month" value="2026-12"/);
+    expect(mp).toMatch(/<input type="hidden" data-at-iso="m" value="2026-12"\/>/);
+  });
+
   it("DateRangePicker server markup submits ISO from two native date inputs", () => {
     const html = renderToStaticMarkup(<DateRangePicker id="r" legend="Khoảng ngày" defaultValue={{ from: "2026-12-01", to: "2026-12-31" }} />);
     expect(html).toMatch(/id="r-from" type="date" name="from" value="2026-12-01"/);
@@ -133,9 +142,128 @@ describe("date pickers work before JavaScript runs", () => {
   });
 });
 
+describe("Chip, Fieldset, RangeSlider", () => {
+  it("Chip variant × color classes", () => {
+    expect(renderToStaticMarkup(<Chip name="f" value="led">LED</Chip>)).toMatch(/^<label class="at-chip"><input class="at-chip__input" type="checkbox" name="f" value="led"\/><span class="at-chip__label">/);
+    expect(renderToStaticMarkup(<Chip type="radio" variant="outline" color="success" size="lg" name="s" value="1">Bật</Chip>)).toMatch(/^<label class="at-chip at-chip--outline at-chip--success at-chip--lg"><input class="at-chip__input" type="radio"/);
+    expect(renderToStaticMarkup(<ChipGroup legend="Loại"><Chip name="t" value="a">A</Chip></ChipGroup>)).toMatch(/^<fieldset class="at-chip__group"><legend class="at-chip__legend">Loại<\/legend><div class="at-chip__list"><label class="at-chip">/);
+  });
+  it("Fieldset variant", () => {
+    expect(renderToStaticMarkup(<Fieldset legend="Thông tin">x</Fieldset>)).toBe('<fieldset class="at-fieldset"><legend class="at-fieldset__legend">Thông tin</legend>x</fieldset>');
+    expect(renderToStaticMarkup(<Fieldset legend="L" variant="filled">x</Fieldset>)).toMatch(/class="at-fieldset at-fieldset--filled"/);
+  });
+  it("RangeSlider renders two named range inputs", () => {
+    const html = renderToStaticMarkup(<RangeSlider legend="Giá" min={0} max={100} defaultValue={[20, 60]} nameFrom="min" nameTo="max" />);
+    expect(html).toMatch(/<fieldset class="at-range-slider" data-at-range-slider="">/);
+    expect(html).toMatch(/type="range" min="0" max="100" aria-label="Từ" name="min" value="20"/);
+    expect(html).toMatch(/type="range" min="0" max="100" aria-label="Đến" name="max" value="60"/);
+  });
+});
+
+describe("ThemeIcon, Indicator, RingProgress, Kbd", () => {
+  it("ThemeIcon/Indicator variant × color classes", () => {
+    expect(renderToStaticMarkup(<ThemeIcon icon="device-desktop" />)).toMatch(/^<span class="at-theme-icon" aria-hidden="true"><svg/);
+    expect(renderToStaticMarkup(<ThemeIcon icon="check" variant="light" color="success" size="lg" radius="full" />)).toMatch(/^<span class="at-theme-icon at-theme-icon--light at-theme-icon--success at-theme-icon--lg at-theme-icon--round"/);
+    expect(renderToStaticMarkup(<Indicator label={3} color="danger" position="bottom-start" labelText="3 thông báo mới"><span>x</span></Indicator>)).toBe('<span class="at-indicator at-indicator--danger at-indicator--bottom-start"><span>x</span><span class="at-indicator__dot" aria-hidden="true">3</span><span class="at-sr-only">3 thông báo mới</span></span>');
+    expect(renderToStaticMarkup(<Indicator processing><span>x</span></Indicator>)).toMatch(/class="at-indicator at-indicator--processing"/);
+    expect(renderToStaticMarkup(<Kbd size="sm">Ctrl</Kbd>)).toBe('<kbd class="at-kbd at-kbd--sm">Ctrl</kbd>');
+  });
+  it("RingProgress has role progressbar with aria-valuenow", () => {
+    const html = renderToStaticMarkup(<RingProgress value={72} label="Đã phát" />);
+    expect(html).toMatch(/^<div class="at-ring-progress" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Đã phát"/);
+    expect(html).toContain('stroke-dashoffset="95.00"');
+    expect(html).toContain('<span class="at-ring-progress__label">72%</span>');
+  });
+});
+
+describe("Notification, LoadingOverlay, HoverCard", () => {
+  it("Notification danger uses role=alert", () => {
+    const html = renderToStaticMarkup(<Notification color="danger" title="Lỗi đồng bộ" icon="alert-triangle">Không kết nối được màn hình.</Notification>);
+    expect(html).toMatch(/^<div class="at-notification at-notification--danger" role="alert"><span class="at-theme-icon at-theme-icon--light at-theme-icon--danger at-theme-icon--round"/);
+    expect(html).toContain('<p class="at-notification__title">Lỗi đồng bộ</p>');
+    expect(html).toContain('<p class="at-notification__text">Không kết nối được màn hình.</p>');
+    expect(renderToStaticMarkup(<Notification title="Đã lưu">x</Notification>)).toMatch(/^<div class="at-notification" role="status">/);
+    expect(renderToStaticMarkup(<Notification title="T" withCloseButton>x</Notification>)).toContain('<button class="at-notification__close" type="button" aria-label="Đóng" data-at-js-only="" hidden="">');
+    expect(renderToStaticMarkup(<Notification title="T" loading>x</Notification>)).toContain('class="at-spinner');
+  });
+  it("LoadingOverlay sets aria-busy only when visible", () => {
+    expect(renderToStaticMarkup(<LoadingOverlay visible>x</LoadingOverlay>)).toMatch(/^<div class="at-loading-overlay" aria-busy="true">x<div class="at-loading-overlay__layer">/);
+    expect(renderToStaticMarkup(<LoadingOverlay visible={false}>x</LoadingOverlay>)).toMatch(/^<div class="at-loading-overlay">x<div class="at-loading-overlay__layer">/);
+  });
+  it("HoverCard renders a link target and a hidden dropdown", () => {
+    const html = renderToStaticMarkup(<HoverCard target={<a href="/screens/1">LED 01</a>} label="Thông tin LED 01">Chi tiết</HoverCard>);
+    expect(html).toMatch(/^<span class="at-hover-card" data-at-hover-card="">/);
+    expect(html).toContain('<div class="at-hover-card__dropdown" role="dialog" aria-label="Thông tin LED 01" hidden="">Chi tiết</div>');
+  });
+});
+
+describe("final review: size axis on the new inputs", () => {
+  it("NumberInput / PasswordInput / PinInput / TagsInput take size xs–xl", () => {
+    expect(renderToStaticMarkup(<NumberInput aria-label="n" size="lg" />)).toContain('class="at-input at-input--lg at-number-input__control"');
+    expect(renderToStaticMarkup(<PasswordInput aria-label="p" size="sm" />)).toContain('class="at-input at-input--sm at-password-input__control"');
+    expect(renderToStaticMarkup(<PinInput aria-label="o" size="xl" />)).toMatch(/^<div class="at-pin-input at-pin-input--xl"[^>]*><input class="at-input at-input--xl at-pin-input__single"/);
+    expect(renderToStaticMarkup(<TagsInput aria-label="t" size="xs" />)).toMatch(/^<div class="at-tags-input at-tags-input--xs"[^>]*><input class="at-input at-input--xs at-tags-input__source"/);
+    expect(renderToStaticMarkup(<NumberInput aria-label="n" />)).toContain('class="at-input at-number-input__control"');
+  });
+});
+
 describe("CheckboxGroup", () => {
   it("wraps checkboxes in a fieldset with a legend", () => {
     const html = renderToStaticMarkup(<CheckboxGroup legend="Màn hình"><Checkbox label="LED 01" name="screens" value="1" /></CheckboxGroup>);
     expect(html).toMatch(/^<fieldset class="at-checkbox__group"><legend class="at-checkbox__legend">Màn hình<\/legend><label class="at-checkbox">/);
+  });
+});
+
+describe("Button: variant × color × size (Mantine style)", () => {
+  it("a color without a variant renders filled, never a silent plain button", () => {
+    expect(renderToStaticMarkup(<Button color="danger">Xoá</Button>)).toBe('<button type="button" class="at-btn at-btn--filled at-btn--danger">Xoá</button>');
+    expect(renderToStaticMarkup(<IconButton label="Xoá" icon="trash" color="danger" />)).toMatch(/class="at-icon-btn at-icon-btn--filled at-icon-btn--danger"/);
+  });
+
+  it("Button variant × color classes", () => {
+    expect(renderToStaticMarkup(<Button variant="light" color="danger">Xoá</Button>)).toBe('<button type="button" class="at-btn at-btn--light at-btn--danger">Xoá</button>');
+    expect(renderToStaticMarkup(<Button>Huỷ</Button>)).toBe('<button type="button" class="at-btn">Huỷ</button>');
+    expect(renderToStaticMarkup(<Button variant="filled">Lưu</Button>)).toBe('<button type="button" class="at-btn at-btn--filled">Lưu</button>');
+    expect(renderToStaticMarkup(<Button variant="outline" color="gray" size="xl">X</Button>)).toBe('<button type="button" class="at-btn at-btn--outline at-btn--gray at-btn--xl">X</button>');
+  });
+
+  it("Button loading keeps the label and sets aria-busy", () => {
+    const html = renderToStaticMarkup(<Button variant="filled" loading>Lưu</Button>);
+    expect(html).toContain('aria-busy="true"');
+    expect(html).toContain(">Lưu<");
+  });
+
+  it("Badge defaults to the light variant and takes color and size", () => {
+    expect(renderToStaticMarkup(<Badge color="danger">Lỗi</Badge>)).toBe('<span class="at-badge at-badge--danger">Lỗi</span>');
+    expect(renderToStaticMarkup(<Badge variant="filled" color="danger" size="lg">Lỗi</Badge>)).toBe('<span class="at-badge at-badge--filled at-badge--danger at-badge--lg">Lỗi</span>');
+  });
+});
+
+describe("size on form controls", () => {
+  it("MultiSelect/DatePicker/Checkbox accept size", () => {
+    expect(renderToStaticMarkup(<Checkbox size="lg" label="A" />)).toMatch(/^<label class="at-checkbox at-checkbox--lg">/);
+    expect(renderToStaticMarkup(<DatePicker id="d" size="sm" />)).toMatch(/class="at-input at-input--sm at-datepicker__input"/);
+    expect(renderToStaticMarkup(<MultiSelect id="m" label="Khu vực" size="lg" options={[{ label: "Hà Nội" }]} />)).toMatch(/class="at-multiselect at-multiselect--lg"/);
+  });
+});
+
+describe("navigation variants", () => {
+  it("Tabs variant pills and Pagination size", () => {
+    expect(renderToStaticMarkup(<Tabs variant="pills" />)).toMatch(/class="at-tabs at-tabs--pills"/);
+    expect(renderToStaticMarkup(<Pagination aria-label="p" page={1} count={3} size="lg" />)).toMatch(/class="at-pagination at-pagination--lg"/);
+  });
+});
+
+describe("Alert axes", () => {
+  it("Alert variant × color classes", () => {
+    expect(renderToStaticMarkup(<Alert color="danger">Lỗi</Alert>)).toMatch(/^<div class="at-alert at-alert--danger" role="alert">/);
+    expect(renderToStaticMarkup(<Alert variant="filled" color="success">Xong</Alert>)).toMatch(/^<div class="at-alert at-alert--filled at-alert--success" role="status">/);
+  });
+});
+
+describe("data display axes", () => {
+  it("Avatar sizes and Tag variant × color", () => {
+    expect(renderToStaticMarkup(<Tag color="primary">Hà Nội</Tag>)).toMatch(/^<span class="at-tag at-tag--primary">/);
+    expect(renderToStaticMarkup(<Tag variant="outline" color="danger">Lỗi</Tag>)).toMatch(/^<span class="at-tag at-tag--outline at-tag--danger">/);
   });
 });

@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-daterange",
+  "mantine": "dates/date-picker-input",
   "a11y": [
     "Two calendars on desktop, one under 768px; presets are buttons."
   ],

@@ -10,7 +10,7 @@ import { Header } from "./shell";
 export function DashboardContent() {
   return (
     <>
-      <Header title="Tổng quan" description="Cập nhật lúc 09:30, 30/11/2026" actions={<Button asChild variant="secondary"><a href="report">Xem báo cáo</a></Button>} />
+      <Header title="Tổng quan" description="Cập nhật lúc 09:30, 30/11/2026" actions={<Button asChild><a href="report">Xem báo cáo</a></Button>} />
       <Stack gap={6}>
         <StatStrip>
           <Stat><StatLabel>Màn hình online</StatLabel><StatValue>39 <StatTotal>/ 43</StatTotal></StatValue><StatDelta trend="down">−2 so với hôm qua</StatDelta></Stat>

@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-segmented",
+  "mantine": "core/segmented-control",
   "noJs": "Fully static.",
   "a11y": [
     "Native radios: arrow keys move the selection."
@@ -47,7 +48,10 @@ export default defineComponent({
       "message": "segmented needs role=radiogroup and a name"
     }
   ],
-  "modifiers": [],
+  "modifiers": [
+    "sm",
+    "lg"
+  ],
   "states": [],
   "parents": [],
   "mistakes": [],

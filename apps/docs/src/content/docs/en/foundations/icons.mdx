@@ -3,7 +3,9 @@ title: Icons
 ---
 import IconGrid from '../../../../components/IconGrid.astro';
 
-Material Symbols **Outlined**, in a self-hosted sprite. Decorative icons get `aria-hidden="true"`; meaningful ones get `role="img"` and `aria-label`.
+[Tabler Icons](https://tabler.io/icons) **outline** (stroke 1.5, MIT license), in a self-hosted sprite. Icon names are Tabler's; only the names below are in the sprite, and `adtrue-ui check` reports any other name (AT-ICON-01). Decorative icons get `aria-hidden="true"`; meaningful ones get `role="img"` and `aria-label`.
+
+To add an icon to the library (maintainers), find its name on tabler-icons.io, add it to `packages/icons/icons.json` and run `pnpm build`; projects using AdTRUE UI ask the maintainers.
 
 ```html
 <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false">

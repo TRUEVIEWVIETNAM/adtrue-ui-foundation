@@ -25,7 +25,7 @@
 .at-upload__zone:hover,
 .at-upload[data-state="dragover"] .at-upload__zone {
   border-color: var(--at-color-primary);
-  background-color: var(--at-color-primary-subtle);
+  background-color: var(--at-color-primary-light);
 }
 .at-upload:focus-within .at-upload__zone {
   outline: 2px solid var(--at-color-focus-ring);
@@ -55,7 +55,7 @@
 }
 .at-upload__error {
   margin: 0;
-  color: var(--at-color-danger-text);
+  color: var(--at-color-danger-light-text);
   font-size: var(--at-font-size-sm);
 }
 .at-upload__error[hidden] {

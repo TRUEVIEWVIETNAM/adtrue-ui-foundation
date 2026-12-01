@@ -39,16 +39,16 @@ export function Confirm({ id, title, description, confirmLabel, cancelLabel = "H
   const cancelRef = useCallback((el: HTMLButtonElement | null) => el?.setAttribute("autofocus", ""), []);
   return (
     <dialog ref={ref} id={id} className={cx("at-dialog", "at-dialog--sm", "at-confirm", className)} role="alertdialog" aria-labelledby={`${id}-t`} aria-describedby={`${id}-d`} open={inline || undefined} {...rest}>
-      <div className="at-confirm__icon"><Icon name="warning" size={24} /></div>
+      <div className="at-confirm__icon"><Icon name="alert-triangle" size={24} /></div>
       <h2 className="at-confirm__title" id={`${id}-t`} {...titleProps}>{title}</h2>
       <p className="at-confirm__text" id={`${id}-d`}>{description}</p>
       <div className="at-confirm__actions">
         {cancelHref !== undefined ? (
-          <a className="at-btn at-btn--secondary" href={cancelHref}>{cancelLabel}</a>
+          <a className="at-btn" href={cancelHref}>{cancelLabel}</a>
         ) : (
-          <button ref={cancelRef} className="at-btn at-btn--secondary" type="button" data-at-dialog-close="">{cancelLabel}</button>
+          <button ref={cancelRef} className="at-btn" type="button" data-at-dialog-close="">{cancelLabel}</button>
         )}
-        <button className={`at-btn at-btn--${tone}`} type="button" onClick={confirm}>{confirmLabel}</button>
+        <button className={`at-btn at-btn--filled at-btn--${tone}`} type="button" onClick={confirm}>{confirmLabel}</button>
       </div>
     </dialog>
   );

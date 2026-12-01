@@ -3,5 +3,7 @@
   display: inline-block;
   flex: none;
   vertical-align: middle;
-  fill: currentColor;
+  /* Tabler Icons are stroked outlines: the sprite symbols carry fill="none", the stroke follows the text color. */
+  fill: none;
+  stroke: currentColor;
 }

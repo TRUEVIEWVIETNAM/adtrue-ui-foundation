@@ -1,0 +1,62 @@
+.at-number-input {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+.at-number-input[data-state="ready"] > .at-number-input__control {
+  padding-right: calc(var(--at-space-6) + var(--at-space-3));
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.at-number-input[data-state="ready"] > .at-number-input__control::-webkit-inner-spin-button,
+.at-number-input[data-state="ready"] > .at-number-input__control::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+.at-number-input__steps {
+  box-sizing: border-box;
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  display: flex;
+  flex-direction: column;
+  width: var(--at-space-6);
+  border-left: 1px solid var(--at-color-border-input);
+  border-radius: 0 calc(var(--at-radius-md) - 1px) calc(var(--at-radius-md) - 1px) 0;
+  overflow: hidden;
+}
+.at-number-input__step {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--at-color-text-muted);
+  cursor: pointer;
+}
+.at-number-input__step + .at-number-input__step {
+  border-top: 1px solid var(--at-color-border-input);
+}
+.at-number-input__step:hover {
+  background-color: var(--at-color-surface-hover);
+  color: var(--at-color-text);
+}
+.at-number-input__step:disabled {
+  color: var(--at-color-text-subtle);
+  cursor: not-allowed;
+}
+.at-number-input__step:disabled:hover {
+  background-color: transparent;
+}
+.at-number-input__step > .at-icon {
+  width: 12px;
+  height: 12px;
+}

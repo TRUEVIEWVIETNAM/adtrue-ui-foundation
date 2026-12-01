@@ -46,7 +46,7 @@ const task: EvalTask = {
       const name = form?.querySelector('input[name="name"]') ?? null;
       const screens = form?.querySelectorAll('fieldset input[type="checkbox"][name], .at-multiselect') ?? [];
       const date = form?.querySelector('input[type="date"]') ?? null;
-      const primaries = page.querySelectorAll("main .at-btn--primary");
+      const primaries = page.querySelectorAll("main .at-btn--filled");
       const errName = error.querySelector('main input[name="name"]');
       const describedBy = (errName?.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
       const errText = describedBy.map((id) => error.getElementById(id)?.textContent?.trim()).filter(Boolean);

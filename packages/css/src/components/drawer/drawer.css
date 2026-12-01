@@ -8,7 +8,7 @@
   border: 1px solid var(--at-color-border);
   border-radius: var(--at-radius-lg);
   background-color: var(--at-color-surface);
-  box-shadow: var(--at-shadow-dialog);
+  box-shadow: var(--at-shadow-xl);
   color: var(--at-color-text);
   font-family: var(--at-font-sans);
   font-size: var(--at-font-size-md);

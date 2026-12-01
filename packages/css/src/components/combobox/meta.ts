@@ -4,8 +4,8 @@ export default defineComponent({
   "name": "combobox",
   "group": "input",
   "title": {
-    "vi": "Ô chọn có tìm",
-    "en": "Combobox"
+    "vi": "Ô chọn có tìm (Autocomplete)",
+    "en": "Combobox (Autocomplete)"
   },
   "summary": {
     "vi": "Gõ để lọc danh sách gợi ý; so khớp không dấu.",
@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-combobox",
+  "mantine": "core/autocomplete",
   "a11y": [
     "With JS: role=combobox, aria-expanded, aria-controls, aria-activedescendant; options role=option."
   ],

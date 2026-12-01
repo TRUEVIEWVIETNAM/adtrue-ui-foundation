@@ -18,13 +18,13 @@ Class root: `at-error-page` · group: feedback
 ## HTML
 
 ```html
-<section class="at-error-page" aria-labelledby="err-404"><p class="at-error-page__code">404</p><h1 class="at-error-page__title" id="err-404">Không tìm thấy trang</h1><p class="at-error-page__text">Đường dẫn có thể đã thay đổi.</p><div class="at-error-page__actions"><a class="at-btn at-btn--primary" href="#">Về trang tổng quan</a></div></section>
+<section class="at-error-page" aria-labelledby="err-404"><p class="at-error-page__code">404</p><h1 class="at-error-page__title" id="err-404">Không tìm thấy trang</h1><p class="at-error-page__text">Đường dẫn có thể đã thay đổi.</p><div class="at-error-page__actions"><a class="at-btn at-btn--filled" href="#">Về trang tổng quan</a></div></section>
 ```
 
 ### States
 
 ```html
-<section class="at-error-page" aria-labelledby="err-403"><p class="at-error-page__code">403</p><h1 class="at-error-page__title" id="err-403">Bạn không có quyền xem trang này</h1><p class="at-error-page__text">Liên hệ quản trị viên công ty.</p><div class="at-error-page__actions"><a class="at-btn at-btn--primary" href="#">Về trang tổng quan</a></div></section><section class="at-error-page" aria-labelledby="err-500"><p class="at-error-page__code">500</p><h1 class="at-error-page__title" id="err-500">Hệ thống đang gặp sự cố</h1><p class="at-error-page__text">Vui lòng thử lại sau ít phút.</p><div class="at-error-page__actions"><a class="at-btn at-btn--primary" href="#">Về trang tổng quan</a></div></section>
+<section class="at-error-page" aria-labelledby="err-403"><p class="at-error-page__code">403</p><h1 class="at-error-page__title" id="err-403">Bạn không có quyền xem trang này</h1><p class="at-error-page__text">Liên hệ quản trị viên công ty.</p><div class="at-error-page__actions"><a class="at-btn at-btn--filled" href="#">Về trang tổng quan</a></div></section><section class="at-error-page" aria-labelledby="err-500"><p class="at-error-page__code">500</p><h1 class="at-error-page__title" id="err-500">Hệ thống đang gặp sự cố</h1><p class="at-error-page__text">Vui lòng thử lại sau ít phút.</p><div class="at-error-page__actions"><a class="at-btn at-btn--filled" href="#">Về trang tổng quan</a></div></section>
 ```
 
 ## React
@@ -37,7 +37,7 @@ import { Button, ErrorPage } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <ErrorPage code={404} title="Không tìm thấy trang" description="Đường dẫn có thể đã thay đổi." actions={<Button asChild variant="primary"><a href="#">Về trang tổng quan</a></Button>} />
+    <ErrorPage code={404} title="Không tìm thấy trang" description="Đường dẫn có thể đã thay đổi." actions={<Button asChild variant="filled"><a href="#">Về trang tổng quan</a></Button>} />
   );
 }
 ```
@@ -50,8 +50,8 @@ import { Button, ErrorPage } from "@adtrue/react";
 export default function Example() {
   return (
     <>
-      <ErrorPage code={403} title="Bạn không có quyền xem trang này" description="Liên hệ quản trị viên công ty." actions={<Button asChild variant="primary"><a href="#">Về trang tổng quan</a></Button>} />
-      <ErrorPage code={500} title="Hệ thống đang gặp sự cố" description="Vui lòng thử lại sau ít phút." actions={<Button asChild variant="primary"><a href="#">Về trang tổng quan</a></Button>} />
+      <ErrorPage code={403} title="Bạn không có quyền xem trang này" description="Liên hệ quản trị viên công ty." actions={<Button asChild variant="filled"><a href="#">Về trang tổng quan</a></Button>} />
+      <ErrorPage code={500} title="Hệ thống đang gặp sự cố" description="Vui lòng thử lại sau ít phút." actions={<Button asChild variant="filled"><a href="#">Về trang tổng quan</a></Button>} />
     </>
   );
 }

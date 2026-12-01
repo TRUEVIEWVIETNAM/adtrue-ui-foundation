@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-list",
+  "mantine": "core/list",
   "noJs": "Fully static.",
   "a11y": [],
   "elements": [

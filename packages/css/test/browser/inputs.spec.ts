@@ -43,7 +43,7 @@ test("busy button ignores clicks", async ({ page }) => {
 
 test("focus ring visible only on keyboard focus", async ({ page }) => {
   await load(page, "button", "basic.html");
-  const btn = page.locator(".at-btn--secondary");
+  const btn = page.locator(".at-btn:not([class*=\"at-btn--\"])").first();
   await btn.click();
   expect(await btn.evaluate((e) => getComputedStyle(e).outlineStyle)).toBe("none");
   await page.keyboard.press("Shift+Tab");

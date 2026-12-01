@@ -20,7 +20,7 @@ export function Search({ label, clearLabel = "Xoá tìm kiếm", inputProps, cla
       <Icon name="search" size={16} />
       <input className="at-search__input" type="search" aria-label={label} {...inputProps} />
       <button className="at-search__clear" type="button" aria-label={clearLabel} data-at-js-only="" hidden>
-        <Icon name="close" size={16} />
+        <Icon name="x" size={16} />
       </button>
     </form>
   );

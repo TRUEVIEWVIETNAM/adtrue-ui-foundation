@@ -32,7 +32,7 @@
   border: 1px solid var(--at-color-border);
   border-radius: var(--at-radius-md);
   background-color: var(--at-color-surface);
-  box-shadow: var(--at-shadow-overlay);
+  box-shadow: var(--at-shadow-md);
   color: var(--at-color-text);
   font-family: var(--at-font-sans);
   font-size: var(--at-font-size-md);
@@ -53,7 +53,7 @@
   align-items: center;
   gap: var(--at-space-2);
   width: 100%;
-  min-height: 32px;
+  min-height: var(--at-size-control-md);
   margin: 0;
   padding: var(--at-space-1) var(--at-space-2);
   border: 0;
@@ -79,7 +79,7 @@
 }
 .at-menu__item--danger,
 .at-menu__item--danger .at-icon {
-  color: var(--at-color-danger-text);
+  color: var(--at-color-danger-light-text);
 }
 .at-menu__separator {
   height: 0;
@@ -89,6 +89,6 @@
 }
 @media (pointer: coarse) {
   .at-menu__item {
-    min-height: 44px;
+    min-height: var(--at-size-control-touch);
   }
 }

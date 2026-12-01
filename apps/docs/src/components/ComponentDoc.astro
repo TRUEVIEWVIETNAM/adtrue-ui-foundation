@@ -37,10 +37,19 @@ const rows = [
   ...(c.extraClasses ?? []).map((x) => [L.extra, x]),
 ];
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+/** Visual reference on mantine.dev (meta field `mantine`, e.g. "core/action-icon" → ActionIcon). */
+const mantine = c.mantine && { name: c.mantine.split("/").pop()!.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(""), url: `https://mantine.dev/${c.mantine}/` };
 ---
 {section === "intro" && (
   <>
     <p>{c.summary[lang]}</p>
+    {mantine && (
+      <p class="at-doc-ref">
+        {lang === "vi" ? "Tham khảo giao diện: Mantine " : "Visual reference: Mantine "}
+        <a href={mantine.url} rel="external">{mantine.name}</a>
+        {lang === "vi" ? " (chỉ tham khảo, dùng class AdTRUE)." : " (look only; use AdTRUE classes)."}
+      </p>
+    )}
     <div class="at-doc-usage not-content">
       <div><p class="at-doc-usage__title">{L.use}</p><ul>{c.use[lang].map((u) => <li>{u}</li>)}</ul></div>
       <div><p class="at-doc-usage__title">{L.avoid}</p><ul>{c.avoid[lang].map((u) => <li>{u}</li>)}</ul></div>

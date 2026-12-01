@@ -27,6 +27,11 @@ if (in_array('more', $flags, TRUE)) {
   $form['evil'] = array('#type' => 'textfield', '#title' => 'Tên <script>alert(1)</script><b onclick="x()">đậm</b>');
   $form['box'] = array('#type' => 'fieldset', '#title' => 'Nhóm <img src=x onerror=alert(2)>', 'inner' => array('#type' => 'textfield', '#title' => 'Trong nhóm'));
   $form['delete'] = array('#type' => 'submit', '#value' => 'Xoá', '#button_type' => 'danger');
+  // Values documented before 1.0 still map to the new two axes.
+  $form['legacy_primary'] = array('#type' => 'submit', '#value' => 'Cũ chính', '#adtrue_variant' => 'primary');
+  $form['legacy_secondary'] = array('#type' => 'submit', '#value' => 'Cũ phụ', '#adtrue_variant' => 'secondary');
+  $form['legacy_ghost'] = array('#type' => 'submit', '#value' => 'Cũ ghost', '#adtrue_variant' => 'ghost');
+  $form['legacy_danger'] = array('#type' => 'submit', '#value' => 'Cũ xoá', '#adtrue_variant' => 'danger');
   $GLOBALS['adtrue_stub']['errors']['orientation'] = 'Chọn hướng màn hình.';
   $GLOBALS['adtrue_stub']['errors']['tags'] = 'Chọn ít nhất một nhãn.';
   $GLOBALS['adtrue_stub']['errors']['active'] = 'Phải bật màn hình.';

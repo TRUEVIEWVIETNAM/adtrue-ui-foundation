@@ -11,7 +11,7 @@ export default function Example() {
       <AuthMain>
         <AuthCard>
           <AuthTitle>Đăng nhập</AuthTitle>
-          <Alert status="danger" title="Sai email hoặc mật khẩu">Kiểm tra lại rồi thử lần nữa.</Alert>
+          <Alert color="danger" title="Sai email hoặc mật khẩu">Kiểm tra lại rồi thử lần nữa.</Alert>
           <AuthForm method="post" action="#">
             <FormField>
               <FormFieldLabel htmlFor="au-2-u">Email</FormFieldLabel>
@@ -22,7 +22,7 @@ export default function Example() {
               <FormFieldControl><Input id="au-2-p" type="password" name="password" autoComplete="current-password" required /></FormFieldControl>
             </FormField>
             <Checkbox name="remember" label="Ghi nhớ đăng nhập" />
-            <Button type="submit" variant="primary" block>Đăng nhập</Button>
+            <Button type="submit" variant="filled" block>Đăng nhập</Button>
           </AuthForm>
           <AuthFoot><a href="#">Quên mật khẩu?</a></AuthFoot>
         </AuthCard>

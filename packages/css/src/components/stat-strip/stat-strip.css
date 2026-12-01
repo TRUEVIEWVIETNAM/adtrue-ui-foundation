@@ -11,6 +11,7 @@
   font-size: var(--at-font-size-md);
   line-height: var(--at-line-height-md);
   color: var(--at-color-text);
+  box-shadow: var(--at-shadow-xs);
 }
 .at-stats__item {
   min-width: 0;
@@ -49,10 +50,10 @@
   line-height: var(--at-line-height-xs);
 }
 .at-stats__delta--up {
-  color: var(--at-color-success-text);
+  color: var(--at-color-success-light-text);
 }
 .at-stats__delta--down {
-  color: var(--at-color-danger-text);
+  color: var(--at-color-danger-light-text);
 }
 @media (min-width: 600px) {
   .at-stats {

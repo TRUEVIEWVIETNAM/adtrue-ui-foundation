@@ -1,0 +1,55 @@
+/* Accordion (Mantine default variant) over native <details>: items separated by a line, chevron turns when open. */
+.at-accordion {
+  box-sizing: border-box;
+  display: block;
+  margin: 0;
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+}
+.at-accordion__item {
+  border-bottom: 1px solid var(--at-color-border);
+}
+.at-accordion__control {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--at-space-3);
+  min-height: var(--at-size-control-lg);
+  padding: var(--at-space-2) var(--at-space-4);
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-sm);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  list-style: none;
+}
+.at-accordion__control::-webkit-details-marker {
+  display: none;
+}
+.at-accordion__control:hover {
+  background-color: var(--at-color-surface-hover);
+}
+.at-accordion__control:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: -2px;
+}
+.at-accordion__control > .at-icon {
+  flex: none;
+  margin-left: auto;
+  color: var(--at-color-text-muted);
+  transition: transform var(--at-duration-fast) var(--at-easing-standard);
+}
+.at-accordion__item[open] > .at-accordion__control > .at-icon {
+  transform: rotate(180deg);
+}
+.at-accordion__panel {
+  padding: 0 var(--at-space-4) var(--at-space-4);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-accordion__control > .at-icon {
+    transition: none;
+  }
+}

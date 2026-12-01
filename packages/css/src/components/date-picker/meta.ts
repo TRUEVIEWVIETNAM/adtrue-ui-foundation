@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-datepicker",
+  "mantine": "dates/date-picker-input",
   "a11y": [
     "With JS: calendar grid role=grid; Arrow keys move days, PageUp/PageDown months, Enter selects, Esc closes.",
     "The form still submits ISO yyyy-mm-dd through a hidden input."

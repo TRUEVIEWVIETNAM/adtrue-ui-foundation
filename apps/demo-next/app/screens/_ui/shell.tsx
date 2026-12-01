@@ -11,13 +11,13 @@ import {
 type Route = "dashboard" | "list" | "detail" | "media" | "form" | "report" | "assistant" | "settings" | "";
 
 const NAV: { href: Route; icon: IconName; label: string; section?: string; count?: number }[] = [
-  { href: "dashboard", icon: "dashboard", label: "Tổng quan" },
-  { href: "list", icon: "monitor", label: "Màn hình", section: "Thiết bị" },
+  { href: "dashboard", icon: "layout-dashboard", label: "Tổng quan" },
+  { href: "list", icon: "device-desktop", label: "Màn hình", section: "Thiết bị" },
   { href: "detail", icon: "devices", label: "Nhóm màn hình" },
-  { href: "media", icon: "perm_media", label: "Thư viện media", section: "Nội dung" },
-  { href: "form", icon: "queue_music", label: "Playlists", count: 12 },
-  { href: "report", icon: "bar_chart", label: "Báo cáo", section: "Phân tích" },
-  { href: "assistant", icon: "smart_toy", label: "Trợ lý AI" },
+  { href: "media", icon: "photo-video", label: "Thư viện media", section: "Nội dung" },
+  { href: "form", icon: "playlist", label: "Playlists", count: 12 },
+  { href: "report", icon: "chart-bar", label: "Báo cáo", section: "Phân tích" },
+  { href: "assistant", icon: "robot", label: "Trợ lý AI" },
 ];
 
 /** App shell shared by every demo screen: navy sidebar, topbar, the page's <main>. */
@@ -45,8 +45,8 @@ export function DemoShell({ current, children, after }: { current: Route; childr
             <TopbarMenu label="Mở menu" />
             <TopbarTitle>Công ty ATT Việt Nam</TopbarTitle>
             <TopbarSpacer />
-            <TopbarAction href="assistant" label="Trợ lý AI" icon="smart_toy" />
-            <TopbarAction href="login" label="Tài khoản" icon="person" />
+            <TopbarAction href="assistant" label="Trợ lý AI" icon="robot" />
+            <TopbarAction href="login" label="Tài khoản" icon="user" />
           </Topbar>
         </AppShellTopbar>
         <AppShellMain as="main" id="content">{children}</AppShellMain>

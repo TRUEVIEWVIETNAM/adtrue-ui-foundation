@@ -1,6 +1,6 @@
 import {
   Button, CardBody, CardHeader, CardTitle, Card, DateRangePicker, FileUpload, FormField, FormFieldControl, FormFieldError, FormFieldHint, FormFieldLabel, Grid,
-  Input, MultiSelect, Stack, Textarea, TimePicker,
+  Input, MultiSelect, NumberInput, Stack, TagsInput, Textarea, TimePicker,
 } from "@adtrue/react";
 import { DemoShell, Header } from "../_ui/shell";
 
@@ -28,6 +28,14 @@ export default function Page() {
               <FormFieldLabel htmlFor="pl-groups">Nhóm màn hình</FormFieldLabel>
               <MultiSelect id="pl-groups" label="Nhóm màn hình" name="groups" options={[{ label: "Hà Nội" }, { label: "TP.HCM" }, { label: "Miền Trung" }]} defaultValue={["Hà Nội"]} />
             </FormField>
+            <Grid cols={2}>
+              <FormField className="at-grid__cell"><FormFieldLabel htmlFor="pl-plays">Số lượt phát / giờ</FormFieldLabel><NumberInput id="pl-plays" name="plays" min={1} max={60} step={1} defaultValue={12} /></FormField>
+              <FormField className="at-grid__cell">
+                <FormFieldLabel htmlFor="pl-tags">Từ khoá</FormFieldLabel>
+                <TagsInput id="pl-tags" name="tags" defaultValue={["Tết", "Khuyến mãi"]} aria-describedby="pl-tags-h" />
+                <FormFieldHint id="pl-tags-h">Enter hoặc dấu phẩy để thêm.</FormFieldHint>
+              </FormField>
+            </Grid>
           </CardBody>
         </Card>
         <Card aria-labelledby="fm-time">
@@ -47,8 +55,8 @@ export default function Page() {
           </CardBody>
         </Card>
         <Stack direction="row" gap={2}>
-          <Button type="submit" variant="primary">Lưu playlist</Button>
-          <Button asChild variant="ghost"><a href="list">Huỷ</a></Button>
+          <Button type="submit" variant="filled">Lưu playlist</Button>
+          <Button asChild variant="subtle" color="gray"><a href="list">Huỷ</a></Button>
         </Stack>
       </form>
     </DemoShell>

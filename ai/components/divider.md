@@ -3,6 +3,8 @@
 
 Class root: `at-divider` · group: layout
 
+Visual reference: Mantine [Divider](https://mantine.dev/core/divider/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 A 1px line that separates groups of content.

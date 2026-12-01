@@ -30,8 +30,8 @@
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  min-height: 28px;
-  padding: var(--at-space-1) var(--at-space-3);
+  min-height: calc(var(--at-size-control-md) - 10px);
+  padding: 0 var(--at-space-3);
   border: 1px solid transparent;
   border-radius: var(--at-radius-sm);
   color: var(--at-color-text-muted);
@@ -44,6 +44,7 @@
 .at-segmented__input:checked + .at-segmented__label {
   border-color: var(--at-color-border);
   background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-xs);
   color: var(--at-color-text);
 }
 .at-segmented__input:focus-visible + .at-segmented__label {
@@ -56,6 +57,14 @@
 }
 @media (pointer: coarse) {
   .at-segmented__label {
-    min-height: 44px;
+    min-height: var(--at-size-control-touch);
   }
+}
+.at-segmented--sm .at-segmented__label {
+  min-height: calc(var(--at-size-control-sm) - 10px);
+  font-size: var(--at-font-size-xs);
+}
+.at-segmented--lg .at-segmented__label {
+  min-height: calc(var(--at-size-control-lg) - 10px);
+  font-size: var(--at-font-size-md);
 }

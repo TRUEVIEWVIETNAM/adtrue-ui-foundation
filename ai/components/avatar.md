@@ -3,6 +3,8 @@
 
 Class root: `at-avatar` · group: data
 
+Visual reference: Mantine [Avatar](https://mantine.dev/core/avatar/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 A user's photo or initials, three sizes.

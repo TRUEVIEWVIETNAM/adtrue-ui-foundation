@@ -3,9 +3,11 @@
 
 Class root: `at-btn` · group: action
 
+Visual reference: Mantine [Button](https://mantine.dev/core/button/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
-Buttons in primary, secondary, ghost and danger variants, three sizes.
+Buttons with two axes: variant (default, filled, light, outline, subtle) × color; five sizes xs–xl (28–52px).
 
 ## Use when
 
@@ -19,10 +21,10 @@ Buttons in primary, secondary, ghost and danger variants, three sizes.
 
 ```html
 <div class="at-stack at-stack--row at-stack--wrap at-stack--gap-2">
-  <button class="at-btn at-btn--primary" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-add"/></svg><span class="at-btn__label">Thêm màn hình</span></button>
-  <button class="at-btn at-btn--secondary" type="button">Xuất báo cáo</button>
-  <button class="at-btn at-btn--ghost" type="button">Huỷ</button>
-  <button class="at-btn at-btn--danger" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-delete"/></svg><span class="at-btn__label">Xoá</span></button>
+  <button class="at-btn at-btn--filled" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-plus"/></svg><span class="at-btn__label">Thêm màn hình</span></button>
+  <button class="at-btn" type="button">Xuất báo cáo</button>
+  <button class="at-btn at-btn--subtle at-btn--gray" type="button">Huỷ</button>
+  <button class="at-btn at-btn--filled at-btn--danger" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-trash"/></svg><span class="at-btn__label">Xoá</span></button>
 </div>
 ```
 
@@ -30,11 +32,11 @@ Buttons in primary, secondary, ghost and danger variants, three sizes.
 
 ```html
 <div class="at-stack at-stack--row at-stack--wrap at-stack--gap-2">
-  <button class="at-btn at-btn--primary at-btn--sm" type="button">Nhỏ</button>
-  <button class="at-btn at-btn--primary" type="button">Vừa</button>
-  <button class="at-btn at-btn--primary at-btn--lg" type="button">Lớn</button>
-  <button class="at-btn at-btn--primary" type="button" disabled>Không khả dụng</button>
-  <button class="at-btn at-btn--primary" type="button" aria-busy="true" aria-live="polite">Đang lưu</button>
+  <button class="at-btn at-btn--filled at-btn--sm" type="button">Nhỏ</button>
+  <button class="at-btn at-btn--filled" type="button">Vừa</button>
+  <button class="at-btn at-btn--filled at-btn--lg" type="button">Lớn</button>
+  <button class="at-btn at-btn--filled" type="button" disabled>Không khả dụng</button>
+  <button class="at-btn at-btn--filled" type="button" aria-busy="true" aria-live="polite">Đang lưu</button>
 </div>
 ```
 
@@ -50,10 +52,10 @@ import { Icon } from "@adtrue/icons";
 export default function Example() {
   return (
     <Stack direction="row" wrap gap={2}>
-      <Button variant="primary" icon={<Icon name="add" size={16} />}>Thêm màn hình</Button>
-      <Button variant="secondary">Xuất báo cáo</Button>
-      <Button variant="ghost">Huỷ</Button>
-      <Button variant="danger" icon={<Icon name="delete" size={16} />}>Xoá</Button>
+      <Button variant="filled" icon={<Icon name="plus" size={16} />}>Thêm màn hình</Button>
+      <Button>Xuất báo cáo</Button>
+      <Button variant="subtle" color="gray">Huỷ</Button>
+      <Button variant="filled" color="danger" icon={<Icon name="trash" size={16} />}>Xoá</Button>
     </Stack>
   );
 }
@@ -67,11 +69,11 @@ import { Button, Stack } from "@adtrue/react";
 export default function Example() {
   return (
     <Stack direction="row" wrap gap={2}>
-      <Button variant="primary" size="sm">Nhỏ</Button>
-      <Button variant="primary">Vừa</Button>
-      <Button variant="primary" size="lg">Lớn</Button>
-      <Button variant="primary" disabled>Không khả dụng</Button>
-      <Button variant="primary" loading>Đang lưu</Button>
+      <Button variant="filled" size="sm">Nhỏ</Button>
+      <Button variant="filled">Vừa</Button>
+      <Button variant="filled" size="lg">Lớn</Button>
+      <Button variant="filled" disabled>Không khả dụng</Button>
+      <Button variant="filled" loading>Đang lưu</Button>
     </Stack>
   );
 }
@@ -81,19 +83,20 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `variant` | `"danger" \| "primary" \| "secondary" \| "ghost"` | no |  |
-| `size` | `"sm" \| "md" \| "lg"` | no |  |
+| `variant` | `"light" \| "filled" \| "outline" \| "default" \| "subtle"` | no | default (no modifier: surface + input border), filled, light, outline, subtle. |
+| `color` | `"info" \| "primary" \| "success" \| "warning" \| "danger" \| "gray"` | no | Color of the filled / light / outline / subtle variants (default primary; ignored by "default"). A color without a variant renders filled. |
+| `size` | `"sm" \| "md" \| "lg" \| "xs" \| "xl"` | no | xs–xl: 28 / 32 / 36 / 44 / 52px. |
 | `block` | `boolean` | no | Full width. |
 | `loading` | `boolean` | no | Working: aria-busy + spinner, clicks ignored; the label stays and is announced politely. |
-| `icon` | `ReactNode` | no | Leading icon (e.g. <Icon name="add" size={16} />); the label is wrapped in at-btn__label. |
+| `icon` | `ReactNode` | no | Leading icon (e.g. <Icon name="plus" size={16} />); the label is wrapped in at-btn__label. |
 | `asChild` | `boolean` | no | Render on your own element (e.g. a link) instead of <button>. |
 | `ref` | `Ref<HTMLButtonElement>` | no |  |
 
-Also accepts: `ButtonHTMLAttributes<HTMLButtonElement>` (passed to the underlying element).
+Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-btn--primary`, `at-btn--secondary`, `at-btn--ghost`, `at-btn--danger`, `at-btn--sm`, `at-btn--lg`, `at-btn--block`
+- Modifiers: `at-btn--filled`, `at-btn--light`, `at-btn--outline`, `at-btn--subtle`, `at-btn--primary`, `at-btn--success`, `at-btn--warning`, `at-btn--danger`, `at-btn--info`, `at-btn--gray`, `at-btn--xs`, `at-btn--sm`, `at-btn--lg`, `at-btn--xl`, `at-btn--block`
 - Elements: `at-btn__icon`, `at-btn__label`
 
 ## States
@@ -115,5 +118,5 @@ Fully static (native control).
 ## Common mistakes
 
 - Wrong: `<button class="at-btn" style="background:#6b3ff2">Lưu</button>`
-  Right: `<button class="at-btn at-btn--primary" type="button">Lưu</button>`
+  Right: `<button class="at-btn at-btn--filled" type="button">Lưu</button>`
   Why: Variants come from modifiers and tokens.

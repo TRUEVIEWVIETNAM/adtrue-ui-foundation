@@ -12,7 +12,7 @@ components: [app-shell, page-header, search, select, multi-select, form-field, t
 
 Inside `<main class="at-shell__main">`, top to bottom:
 
-1. `at-page-header`: title (h1), a one-line count ("43 màn hình · 39 đang online"), and the primary action ("Thêm …", `at-btn--primary`, at most one).
+1. `at-page-header`: title (h1), a one-line count ("43 màn hình · 39 đang online"), and the primary action ("Thêm …", `at-btn--filled`, at most one).
 2. A `at-stack at-stack--gap-4` holding the rest, so blocks are `--at-space-4` apart:
    1. Filter row: `at-stack at-stack--row at-stack--wrap at-stack--gap-3` (gap `--at-space-3`) with `at-search` first, then labelled `at-select` / `at-multiselect` in `at-field`.
    2. `at-table-wrap` with `data-at-table`: toolbar (column toggles), bulk bar (`at-table__bulk`, `hidden data-at-js-only`), then the `at-table` with a visually hidden `<caption>`.
@@ -27,7 +27,7 @@ Rows MUST carry an `id` (or `data-id`) so selection events report which rows are
 ```html
 <div class="at-page-header">
   <div class="at-page-header__main"><h1 class="at-page-header__title">Màn hình</h1><p class="at-page-header__description">43 màn hình</p></div>
-  <div class="at-page-header__actions"><a class="at-btn at-btn--primary" href="new">Thêm màn hình</a></div>
+  <div class="at-page-header__actions"><a class="at-btn at-btn--filled" href="new">Thêm màn hình</a></div>
 </div>
 <div class="at-stack at-stack--gap-4">
   <div class="at-stack at-stack--row at-stack--wrap at-stack--gap-3">
@@ -46,6 +46,7 @@ Rows MUST carry an `id` (or `data-id`) so selection events report which rows are
 
 ## Mistakes
 
-- MUST NOT color whole rows or cells by status; use `at-status` (dot + text).
+- MUST NOT color whole rows or cells by status; use `at-status` (dot + text) or a light `at-badge`.
+- Quick filters with a few short options may be `at-chip` checkboxes in `at-chip__group` (they submit with the filter form); long option lists stay a `select` / `multi-select`.
 - MUST NOT build a custom filter bar or card list for phones; the table stacks itself.
 - MUST NOT put more than one primary button on the page.

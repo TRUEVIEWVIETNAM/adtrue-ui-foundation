@@ -1,0 +1,74 @@
+import { defineComponent } from "../../registry/define";
+
+export default defineComponent({
+  "name": "fieldset",
+  "title": {
+    "vi": "Nhóm trường",
+    "en": "Fieldset"
+  },
+  "summary": {
+    "vi": "Khung gom các trường liên quan, có tiêu đề (legend).",
+    "en": "Groups related fields under a legend."
+  },
+  "use": {
+    "vi": [
+      "Chia form dài thành các phần"
+    ],
+    "en": [
+      "Splitting a long form into sections"
+    ]
+  },
+  "avoid": {
+    "vi": [
+      "Một nhóm checkbox / radio (dùng nhóm của chính component đó)"
+    ],
+    "en": [
+      "One checkbox / radio group (use that component's own group)"
+    ]
+  },
+  "root": "at-fieldset",
+  "mantine": "core/fieldset",
+  "group": "input",
+  "noJs": "Fully static.",
+  "a11y": [
+    "Native <fieldset> + <legend> names the group for screen readers."
+  ],
+  "elements": [
+    "legend"
+  ],
+  "aria": [],
+  "modifiers": [
+    "filled",
+    "unstyled"
+  ],
+  "states": [],
+  "parents": [],
+  "mistakes": [],
+  "examples": [
+    {
+      "id": "basic",
+      "title": {
+        "vi": "Cơ bản",
+        "en": "Basic"
+      },
+      "file": "basic.html"
+    },
+    {
+      "id": "states",
+      "title": {
+        "vi": "Trạng thái",
+        "en": "States"
+      },
+      "file": "states.html"
+    },
+    {
+      "id": "longtext",
+      "title": {
+        "vi": "Chữ dài",
+        "en": "Long text"
+      },
+      "file": "longtext.html",
+      "longText": true
+    }
+  ]
+});

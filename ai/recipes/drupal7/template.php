@@ -344,7 +344,7 @@ function ADTRUE_THEME_checkboxes($variables) {
 }
 
 /**
- * Buttons (always type="submit", like core): the element keyed 'submit' (or #adtrue_variant 'primary') is the primary action.
+ * Buttons (always type="submit", like core): the element keyed 'submit' is the filled primary action; set #adtrue_variant ('filled', 'light', 'outline', 'subtle', or '' for the default look) and #adtrue_color ('danger'…) to change it. Pre-1.0 values ('primary', 'secondary', 'ghost', 'danger') still map to the new axes.
  */
 function ADTRUE_THEME_button($variables) {
   $element = $variables['element'];
@@ -352,9 +352,23 @@ function ADTRUE_THEME_button($variables) {
     return ADTRUE_THEME_at_fallback('button', $variables);
   }
   $key = end($element['#parents']);
-  $variant = isset($element['#adtrue_variant']) ? $element['#adtrue_variant'] : ($key === 'submit' ? 'primary' : 'secondary');
+  $variant = isset($element['#adtrue_variant']) ? $element['#adtrue_variant'] : ($key === 'submit' ? 'filled' : '');
+  $color = !empty($element['#adtrue_color']) ? $element['#adtrue_color'] : '';
+  // Values documented before 1.0 (one axis) map to variant × color.
+  $legacy = array('primary' => array('filled', ''), 'secondary' => array('', ''), 'ghost' => array('subtle', 'gray'), 'danger' => array('filled', 'danger'));
+  if (isset($legacy[$variant])) {
+    list($variant, $legacy_color) = $legacy[$variant];
+    $color = $color !== '' ? $color : $legacy_color;
+  }
+  $classes = array('at-btn');
+  if ($variant !== '') {
+    $classes[] = 'at-btn--' . $variant;
+  }
+  if ($color !== '' && $color !== 'primary') {
+    $classes[] = 'at-btn--' . $color;
+  }
   element_set_attributes($element, array('id', 'name', 'value'));
-  $attributes = ADTRUE_THEME_at_classes($element['#attributes'], array('at-btn', 'at-btn--' . $variant));
+  $attributes = ADTRUE_THEME_at_classes($element['#attributes'], $classes);
   $attributes['type'] = 'submit';
   return '<input' . drupal_attributes($attributes) . '>';
 }
@@ -410,14 +424,14 @@ function ADTRUE_THEME_preprocess_page(&$variables) {
  * Icon name of a menu link: 'data-icon', else a known Font Awesome name ('data-fa'), else 'dashboard'.
  */
 function ADTRUE_THEME_at_menu_icon($link) {
-  $fa = array('home' => 'dashboard', 'desktop' => 'monitor', 'television' => 'monitor', 'film' => 'perm_media', 'music' => 'queue_music', 'bar-chart' => 'bar_chart', 'cog' => 'settings', 'user' => 'person', 'users' => 'group', 'calendar' => 'calendar_month');
+  $fa = array('home' => 'layout-dashboard', 'desktop' => 'device-desktop', 'television' => 'device-desktop', 'film' => 'photo-video', 'music' => 'playlist', 'bar-chart' => 'chart-bar', 'cog' => 'settings', 'user' => 'user', 'users' => 'users', 'calendar' => 'calendar-month');
   if (isset($link['attributes']['data-icon'])) {
     return $link['attributes']['data-icon'];
   }
   if (isset($link['attributes']['data-fa']) && isset($fa[$link['attributes']['data-fa']])) {
     return $fa[$link['attributes']['data-fa']];
   }
-  return 'dashboard';
+  return 'layout-dashboard';
 }
 
 /**

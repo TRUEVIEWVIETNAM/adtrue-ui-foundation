@@ -3,6 +3,8 @@
 
 Class root: `at-timeline` · group: data
 
+Visual reference: Mantine [Timeline](https://mantine.dev/core/timeline/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Events in time order with status dots.
@@ -74,7 +76,7 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `status` | `"success" \| "warning" \| "danger" \| "info"` | no |  |
+| `status` | `"info" \| "success" \| "warning" \| "danger"` | no |  |
 
 Also accepts: `LiHTMLAttributes<HTMLLIElement>` (passed to the underlying element).
 

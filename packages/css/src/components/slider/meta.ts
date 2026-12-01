@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-slider",
+  "mantine": "core/slider",
   "group": "input",
   "noJs": "Fully static (native control).",
   "a11y": [],

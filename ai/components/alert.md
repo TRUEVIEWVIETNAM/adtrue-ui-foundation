@@ -3,6 +3,8 @@
 
 Class root: `at-alert` · group: feedback
 
+Visual reference: Mantine [Alert](https://mantine.dev/core/alert/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 In-page message: subtle background, status text color, 3px left border.
@@ -18,13 +20,13 @@ In-page message: subtle background, status text color, 3px left border.
 ## HTML
 
 ```html
-<div class="at-alert at-alert--success" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check_circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Đã lưu playlist</p><p class="at-alert__text">Playlist sẽ phát từ 08:00 ngày mai.</p></div></div>
+<div class="at-alert at-alert--success" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-circle-check"/></svg><div class="at-alert__body"><p class="at-alert__title">Đã lưu playlist</p><p class="at-alert__text">Playlist sẽ phát từ 08:00 ngày mai.</p></div></div>
 ```
 
 ### States
 
 ```html
-<div class="at-stack at-stack--gap-2"><div class="at-alert at-alert--info" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-info"/></svg><div class="at-alert__body"><p class="at-alert__title">Bảo trì hệ thống</p><p class="at-alert__text">Từ 22:00 đến 23:00.</p></div><form class="at-alert__dismiss" method="post" action="#"><button class="at-icon-btn at-icon-btn--sm" type="submit" aria-label="Đóng thông báo"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></form></div><div class="at-alert at-alert--warning" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-warning"/></svg><div class="at-alert__body"><p class="at-alert__title">Sắp hết dung lượng</p><p class="at-alert__text">Đã dùng 92% dung lượng lưu trữ.</p></div></div><div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-error"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được video</p><p class="at-alert__text">Định dạng file không được hỗ trợ.</p></div></div><div class="at-alert at-alert--info at-alert--banner" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-info"/></svg><div class="at-alert__body"><p class="at-alert__title">Banner</p><p class="at-alert__text">Banner rộng hết vùng.</p></div></div></div>
+<div class="at-stack at-stack--gap-2"><div class="at-alert at-alert--info" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-info-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Bảo trì hệ thống</p><p class="at-alert__text">Từ 22:00 đến 23:00.</p></div><form class="at-alert__dismiss" method="post" action="#"><button class="at-icon-btn at-icon-btn--sm" type="submit" aria-label="Đóng thông báo"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form></div><div class="at-alert at-alert--warning" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg><div class="at-alert__body"><p class="at-alert__title">Sắp hết dung lượng</p><p class="at-alert__text">Đã dùng 92% dung lượng lưu trữ.</p></div></div><div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được video</p><p class="at-alert__text">Định dạng file không được hỗ trợ.</p></div></div><div class="at-alert at-alert--info at-alert--banner" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-info-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Banner</p><p class="at-alert__text">Banner rộng hết vùng.</p></div></div></div>
 ```
 
 ## React
@@ -37,7 +39,7 @@ import { Alert } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <Alert status="success" title="Đã lưu playlist">Playlist sẽ phát từ 08:00 ngày mai.</Alert>
+    <Alert color="success" title="Đã lưu playlist">Playlist sẽ phát từ 08:00 ngày mai.</Alert>
   );
 }
 ```
@@ -50,10 +52,10 @@ import { Alert, Stack } from "@adtrue/react";
 export default function Example() {
   return (
     <Stack gap={2}>
-      <Alert status="info" title="Bảo trì hệ thống" dismissAction="#">Từ 22:00 đến 23:00.</Alert>
-      <Alert status="warning" title="Sắp hết dung lượng">Đã dùng 92% dung lượng lưu trữ.</Alert>
-      <Alert status="danger" title="Không tải được video">Định dạng file không được hỗ trợ.</Alert>
-      <Alert status="info" title="Banner" banner>Banner rộng hết vùng.</Alert>
+      <Alert color="info" title="Bảo trì hệ thống" dismissAction="#">Từ 22:00 đến 23:00.</Alert>
+      <Alert color="warning" title="Sắp hết dung lượng">Đã dùng 92% dung lượng lưu trữ.</Alert>
+      <Alert color="danger" title="Không tải được video">Định dạng file không được hỗ trợ.</Alert>
+      <Alert color="info" title="Banner" banner>Banner rộng hết vùng.</Alert>
     </Stack>
   );
 }
@@ -63,7 +65,8 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `status` | `Status` | yes |  |
+| `color` | `AlertColor` | no | Default info. warning / danger are announced at once (role="alert"). |
+| `variant` | `"light" \| "filled" \| "outline"` | no | light (default), filled (rare: must stand out), outline. |
 | `title` | `ReactNode` | no |  |
 | `banner` | `boolean` | no | Full-width banner under the top bar. |
 | `dismissAction` | `string` | no | Close works without JS: a POST form to this URL. |
@@ -73,7 +76,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "title">` (passed to the und
 
 ## Variants
 
-- Modifiers: `at-alert--success`, `at-alert--warning`, `at-alert--danger`, `at-alert--info`, `at-alert--banner`
+- Modifiers: `at-alert--success`, `at-alert--warning`, `at-alert--danger`, `at-alert--info`, `at-alert--banner`, `at-alert--filled`, `at-alert--outline`, `at-alert--primary`, `at-alert--gray`
 - Elements: `at-alert__body`, `at-alert__title`, `at-alert__text`, `at-alert__dismiss`
 
 ## States

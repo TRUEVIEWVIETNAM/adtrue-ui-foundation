@@ -6,23 +6,46 @@ import { float, onOutside, spriteUrl } from "../overlay";
 /** Lang for date formatting: nearest [lang], defaulting to vi. */
 export const langOf = (el: Element) => el.closest("[lang]")?.getAttribute("lang") || "vi";
 
+/** How a picker shows and reads its value: ISO for the form, display text for people. */
+export interface ValueCodec<T> {
+  /** Native input type used before JavaScript (and restored on destroy). */
+  native: string;
+  placeholder: (lang: string) => string;
+  fromISO: (iso: string) => T | null;
+  toISO: (v: T) => string;
+  format: (v: T | null, lang: string) => string;
+  parse: (text: string, lang: string) => T | null;
+}
+
+export const dateCodec: ValueCodec<Date> = {
+  native: "date",
+  placeholder: (lang) => (lang.startsWith("vi") ? "dd/mm/yyyy" : "yyyy-mm-dd"),
+  fromISO,
+  toISO,
+  format: formatDate,
+  parse: parseDate,
+};
+
 /**
- * Replace a native date input with a text input (display format) plus a hidden ISO input carrying the name.
+ * Replace a native date-like input with a text input (display format) plus a hidden ISO input carrying the name.
  * Three starting points:
- * - plain HTML: a native date input alone → the hidden input is created;
- * - framework server render: a native date input (it submits without JavaScript) plus a nameless `input[data-at-iso]` twin
+ * - plain HTML: a native input alone → the hidden input is created;
+ * - framework server render: a native input (it submits without JavaScript) plus a nameless `input[data-at-iso]` twin
  *   → the twin is reused and takes the name;
  * - adopt mode: the input is already text and the twin already carries the name → both are used as rendered.
- * `onUserChange` fires when the user types a valid date or clears it.
+ * `onUserChange` fires when the user types a valid value or clears it.
  */
-export function splitDateInput(input: HTMLInputElement, lang: string, onUserChange?: (d: Date | null) => void) {
+export function splitInput<T>(input: HTMLInputElement, lang: string, codec: ValueCodec<T>, onUserChange?: (v: T | null) => void) {
   const next = input.nextElementSibling;
   const twin =
     (input.id && input.parentElement?.querySelector<HTMLInputElement>(`input[type="hidden"][data-at-iso="${CSS.escape(input.id)}"]`)) ||
     (next instanceof HTMLInputElement && next.type === "hidden" && next.hasAttribute("data-at-iso") ? next : null);
-  const adopted = input.type !== "date" && !!twin;
+  // The attribute, not .type: browsers without the native type (month in Firefox / Safari) report "text".
+  const adopted = (input.getAttribute("type") ?? "text") !== codec.native && !!twin;
   const name = input.getAttribute("name");
   const placeholder = input.getAttribute("placeholder");
+  // A no-JS pattern (yyyy-mm) would reject the display format: drop it while upgraded.
+  const pattern = input.getAttribute("pattern");
   const hidden = twin ?? generated(document.createElement("input"));
   if (!adopted) {
     hidden.type = "hidden";
@@ -31,16 +54,17 @@ export function splitDateInput(input: HTMLInputElement, lang: string, onUserChan
     hidden.value = input.value;
     input.removeAttribute("name");
     input.type = "text";
-    input.placeholder = lang.startsWith("vi") ? "dd/mm/yyyy" : "yyyy-mm-dd";
-    input.value = formatDate(fromISO(hidden.value), lang);
+    input.placeholder = codec.placeholder(lang);
+    input.removeAttribute("pattern");
+    input.value = codec.format(codec.fromISO(hidden.value), lang);
     // Keep the attribute in sync too, so form reset and server-rendered twins show the display format.
     if (input.value) input.setAttribute("value", input.value);
     else input.removeAttribute("value");
     if (!twin) input.after(hidden);
   }
-  const set = (d: Date | null) => {
-    hidden.value = d ? toISO(d) : "";
-    input.value = formatDate(d, lang);
+  const set = (v: T | null) => {
+    hidden.value = v ? codec.toISO(v) : "";
+    input.value = codec.format(v, lang);
     input.removeAttribute("aria-invalid");
     hidden.dispatchEvent(new Event("change", { bubbles: true }));
   };
@@ -50,27 +74,32 @@ export function splitDateInput(input: HTMLInputElement, lang: string, onUserChan
       onUserChange?.(null);
       return;
     }
-    const d = parseDate(input.value, lang);
-    if (d) {
-      set(d);
-      onUserChange?.(d);
+    const v = codec.parse(input.value, lang);
+    if (v) {
+      set(v);
+      onUserChange?.(v);
     } else input.setAttribute("aria-invalid", "true");
   };
   input.addEventListener("change", onChange);
-  /** Put the native date input back (for destroy / Drupal detach); adopted markup is left as rendered, a framework's twin is kept. */
+  /** Put the native input back (for destroy / Drupal detach); adopted markup is left as rendered, a framework's twin is kept. */
   const restore = () => {
     input.removeEventListener("change", onChange);
     if (adopted) return;
-    input.type = "date";
+    input.type = codec.native;
     input.value = hidden.value;
     if (name) input.setAttribute("name", name);
     if (placeholder === null) input.removeAttribute("placeholder");
     else input.setAttribute("placeholder", placeholder);
+    if (pattern !== null) input.setAttribute("pattern", pattern);
     if (twin) hidden.removeAttribute("name");
     else hidden.remove();
   };
-  return { hidden, set, get: () => fromISO(hidden.value), restore };
+  return { hidden, set, get: () => codec.fromISO(hidden.value), restore };
 }
+
+/** splitInput for a native date input (dd/mm/yyyy ↔ yyyy-mm-dd). */
+export const splitDateInput = (input: HTMLInputElement, lang: string, onUserChange?: (d: Date | null) => void) =>
+  splitInput(input, lang, dateCodec, onUserChange);
 
 export function iconButton(cls: string, label: string, icon: string): HTMLButtonElement {
   const b = generated(document.createElement("button"));
@@ -95,7 +124,7 @@ export const datepicker: Behavior = {
     const changed = (d: Date | null) => emit(el, "at:change", { value: d ? toISO(d) : "" });
     const value = splitDateInput(input, lang, changed);
     // Adopt toggle/popover rendered by a framework, or create them.
-    const toggle = el.querySelector<HTMLButtonElement>(":scope > .at-datepicker__toggle") ?? iconButton("at-datepicker__toggle", s.pick, "calendar_month");
+    const toggle = el.querySelector<HTMLButtonElement>(":scope > .at-datepicker__toggle") ?? iconButton("at-datepicker__toggle", s.pick, "calendar-month");
     const pop = el.querySelector<HTMLElement>(":scope > .at-datepicker__popover") ?? generated(document.createElement("div"));
     if (!pop.isConnected) {
       pop.className = "at-datepicker__popover";

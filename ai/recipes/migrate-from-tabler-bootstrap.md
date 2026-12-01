@@ -59,11 +59,11 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | from | kind | source | to | note |
 |---|---|---|---|---|
 | `btn` | class | bootstrap5 | `at-btn` | Every button: at-btn plus one variant. |
-| `btn-primary` | class | bootstrap5 | `at-btn at-btn--primary` | One primary per view. |
-| `btn-danger` | class | bootstrap5 | `at-btn at-btn--danger` | Destructive actions only; confirm first. |
-| `btn-secondary` | class | bootstrap5 | `at-btn at-btn--secondary` |  |
+| `btn-primary` | class | bootstrap5 | `at-btn at-btn--filled` | One primary per view. |
+| `btn-danger` | class | bootstrap5 | `at-btn at-btn--filled at-btn--danger` | Destructive actions only; confirm first. |
+| `btn-secondary` | class | bootstrap5 | `at-btn` |  |
 | `btn-sm` | class | bootstrap5 | `at-btn--sm` |  |
-| `btn-link` | class | bootstrap5 | `at-btn at-btn--ghost` | A low-emphasis action; a real link stays a plain <a>. |
+| `btn-link` | class | bootstrap5 | `at-btn at-btn--subtle at-btn--gray` | A low-emphasis action; a real link stays a plain <a>. |
 | `btn-icon` | class | tabler | `at-icon-btn` | Icon-only buttons need aria-label. |
 | `btn-group` | class | bootstrap5 | `at-btn-group` |  |
 | `card` | class | bootstrap5 | `at-card` |  |
@@ -74,9 +74,9 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `card-sm` | class | tabler | `at-card` | Cards have one size; padding comes from the component. |
 | `box` | class | adminlte | `at-card` |  |
 | `box-body` | class | adminlte | `at-card__body` |  |
-| `box-primary` | class | adminlte |  | Colored box borders are not allowed (no filled colors); use a plain at-card. |
-| `box-success` | class | adminlte |  | Colored box borders are not allowed (no filled colors); use a plain at-card. |
-| `box-profile` | class | adminlte |  | Colored box borders are not allowed (no filled colors); use a plain at-card. |
+| `box-primary` | class | adminlte |  | Colored box borders are not allowed; use a plain at-card (an at-alert with a light color if it carries a message). |
+| `box-success` | class | adminlte |  | Colored box borders are not allowed; use a plain at-card (an at-alert with a light color if it carries a message). |
+| `box-profile` | class | adminlte |  | Colored box borders are not allowed; use a plain at-card (an at-alert with a light color if it carries a message). |
 | `row-cards` | class | tabler |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
 | `table` | class | bootstrap5 | `at-table` | Every <td> needs data-label (rows stack into cards on phones). |
 | `table-responsive` | class | bootstrap5 | `at-table-wrap` | The wrapper; add data-at-table for sort, selection and column toggles. |
@@ -112,9 +112,9 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `badge` | class | bootstrap5 | `at-badge` |  |
 | `avatar` | class | tabler | `at-avatar` |  |
 | `avatar-sm` | class | tabler | `at-avatar at-avatar--sm` |  |
-| `bg-blue-lt` | class | tabler |  | Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge. |
-| `bg-purple-lt` | class | tabler |  | Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge. |
-| `bg-red-lt` | class | tabler |  | Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge. |
+| `bg-blue-lt` | class | tabler |  | Tinted page or card backgrounds are not allowed; show state with a light at-badge (at-badge--success …) or at-status (dot + text). |
+| `bg-purple-lt` | class | tabler |  | Tinted page or card backgrounds are not allowed; show state with a light at-badge (at-badge--success …) or at-status (dot + text). |
+| `bg-red-lt` | class | tabler |  | Tinted page or card backgrounds are not allowed; show state with a light at-badge (at-badge--success …) or at-status (dot + text). |
 | `spinner-border` | class | bootstrap5 | `at-spinner` |  |
 | `spinner-border-sm` | class | bootstrap5 | `at-spinner at-spinner--sm` |  |
 | `list-group` | class | bootstrap5 | `at-list` |  |
@@ -237,7 +237,7 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `adtrue-chart` | class | adtrue_tabler | `at-chart` |  |
 | `adtrue-legend` | class | adtrue_tabler | `at-chart__legend` |  |
 | `adtrue-ms` | class | adtrue_tabler | `at-multiselect` |  |
-| `adtrue-btn-danger` | class | adtrue_tabler | `at-btn at-btn--danger` |  |
+| `adtrue-btn-danger` | class | adtrue_tabler | `at-btn at-btn--filled at-btn--danger` |  |
 | `adtrue-filter-pop` | class | adtrue_tabler | `at-popover` |  |
 | `adtrue-form-dialog` | class | adtrue_tabler | `at-dialog` |  |
 | `adtrue-action-dialog` | class | adtrue_tabler | `at-dialog` |  |
@@ -292,9 +292,9 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `--adtrue-sidebar` | var | adtrue_tabler | `--at-color-sidebar-bg` |  |
 | `--adtrue-primary` | var | adtrue_tabler | `--at-color-primary` |  |
 | `--adtrue-primary-hover` | var | adtrue_tabler | `--at-color-primary-hover` |  |
-| `--adtrue-c-online-soft` | var | adtrue_tabler | `--at-color-success-subtle` |  |
-| `--adtrue-c-offline-soft` | var | adtrue_tabler | `--at-color-danger-subtle` |  |
-| `--adtrue-c-warn-soft` | var | adtrue_tabler | `--at-color-warning-subtle` |  |
+| `--adtrue-c-online-soft` | var | adtrue_tabler | `--at-color-success-light` |  |
+| `--adtrue-c-offline-soft` | var | adtrue_tabler | `--at-color-danger-light` |  |
+| `--adtrue-c-warn-soft` | var | adtrue_tabler | `--at-color-warning-light` |  |
 | `--adtrue-c-soft` | var | adtrue_tabler | `--at-color-surface-subtle` |  |
 | `--adtrue-c-track` | var | adtrue_tabler | `--at-color-border` |  |
 | `--adtrue-c-play` | var | adtrue_tabler | `--at-color-primary` |  |
@@ -311,38 +311,53 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `--adtrue-cyan` | var | adtrue_tabler |  | Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N. |
 | `--adtrue-orange` | var | adtrue_tabler |  | Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N. |
 | `--adtrue-pink` | var | adtrue_tabler |  | Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N. |
-| `--adtrue-flat-fill` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; static elements have no shadow. |
-| `--adtrue-flat-fill-hover` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; static elements have no shadow. |
-| `--adtrue-flat-shadow` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; static elements have no shadow. |
-| `fa` | icon | fa4 |  | Font Awesome is replaced by the Material Symbols sprite: <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href=".../sprite.svg#at-icon-NAME"/></svg>. |
-| `fa-chevron-left` | icon | fa4 | `chevron_left` |  |
-| `fa-chevron-right` | icon | fa4 | `chevron_right` |  |
-| `fa-close` | icon | fa4 | `close` |  |
-| `fa-times` | icon | fa4 | `close` |  |
-| `fa-globe` | icon | fa4 | `language` |  |
-| `fa-wrench` | icon | fa4 | `build` |  |
+| `--adtrue-flat-fill` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards rest on --at-shadow-xs, overlays use --at-shadow-md and up. |
+| `--adtrue-flat-fill-hover` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards rest on --at-shadow-xs, overlays use --at-shadow-md and up. |
+| `--adtrue-flat-shadow` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards rest on --at-shadow-xs, overlays use --at-shadow-md and up. |
+| `fa` | icon | fa4 |  | Font Awesome is replaced by the Tabler Icons sprite: <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href=".../sprite.svg#at-icon-NAME"/></svg>. |
+| `fa-chevron-left` | icon | fa4 | `chevron-left` |  |
+| `fa-chevron-right` | icon | fa4 | `chevron-right` |  |
+| `fa-close` | icon | fa4 | `x` |  |
+| `fa-times` | icon | fa4 | `x` |  |
+| `fa-globe` | icon | fa4 | `world` |  |
+| `fa-wrench` | icon | fa4 | `tool` |  |
 | `fa-search` | icon | fa4 | `search` |  |
-| `fa-plus` | icon | fa4 | `add` |  |
-| `fa-pencil` | icon | fa4 | `edit` |  |
-| `fa-trash` | icon | fa4 | `delete` |  |
+| `fa-plus` | icon | fa4 | `plus` |  |
+| `fa-pencil` | icon | fa4 | `pencil` |  |
+| `fa-trash` | icon | fa4 | `trash` |  |
 | `fa-download` | icon | fa4 | `download` |  |
 | `fa-upload` | icon | fa4 | `upload` |  |
 | `fa-cog` | icon | fa4 | `settings` |  |
-| `fa-user` | icon | fa4 | `person` |  |
+| `fa-user` | icon | fa4 | `user` |  |
 | `fa-check` | icon | fa4 | `check` |  |
-| `fa-warning` | icon | fa4 | `warning` |  |
-| `fa-info-circle` | icon | fa4 | `info` |  |
-| `fa-bars` | icon | fa4 | `menu` |  |
-| `fa-calendar` | icon | fa4 | `calendar_month` |  |
-| `fa-filter` | icon | fa4 | `filter_list` |  |
-| `fa-tags` | icon | fa4 |  | No tag icon in the sprite: use the closest icon from ai/tokens.md (Icons), or ask the AdTRUE UI maintainers to add the Material Symbol "sell". |
-| `bg-green-lt` | class | tabler |  | Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge. |
-| `bg-yellow-lt` | class | tabler |  | Tinted backgrounds are not allowed; show state with at-status (dot + text) or at-badge. |
+| `fa-warning` | icon | fa4 | `alert-triangle` |  |
+| `fa-info-circle` | icon | fa4 | `info-circle` |  |
+| `fa-bars` | icon | fa4 | `menu-2` |  |
+| `fa-calendar` | icon | fa4 | `calendar-month` |  |
+| `fa-filter` | icon | fa4 | `filter` |  |
+| `fa-tags` | icon | fa4 | `tag` |  |
+| `bg-green-lt` | class | tabler |  | Tinted page or card backgrounds are not allowed; show state with a light at-badge (at-badge--success …) or at-status (dot + text). |
+| `bg-yellow-lt` | class | tabler |  | Tinted page or card backgrounds are not allowed; show state with a light at-badge (at-badge--success …) or at-status (dot + text). |
 | `card-table` | class | tabler | `at-card--flush` | On the at-card that holds the table; put the at-table-wrap directly inside (no at-card__body). |
 | `text-end` | class | bootstrap5 |  | Numbers align right with at-table__num on the cell; elsewhere let the layout component align. |
 | `m-0` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
 | `d-flex` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
 | `justify-content-between` | class | bootstrap5 |  | Layout utility: remove it and lay out with at-stack / at-grid (gaps are --at-space-* tokens). |
 | `text-muted` | class | bootstrap5 |  | Use the component's muted element or --at-color-text-muted. |
+| `--at-color-primary-subtle` | var | adtrue_ui_0 | `--at-color-primary-light` | Renamed in 1.0 (Mantine-style light variant). |
+| `--at-color-success-subtle` | var | adtrue_ui_0 | `--at-color-success-light` | Renamed in 1.0 (Mantine-style light variant). |
+| `--at-color-warning-subtle` | var | adtrue_ui_0 | `--at-color-warning-light` | Renamed in 1.0 (Mantine-style light variant). |
+| `--at-color-danger-subtle` | var | adtrue_ui_0 | `--at-color-danger-light` | Renamed in 1.0 (Mantine-style light variant). |
+| `--at-color-info-subtle` | var | adtrue_ui_0 | `--at-color-info-light` | Renamed in 1.0 (Mantine-style light variant). |
+| `--at-color-success-text` | var | adtrue_ui_0 | `--at-color-success-light-text` | Renamed in 1.0. |
+| `--at-color-warning-text` | var | adtrue_ui_0 | `--at-color-warning-light-text` | Renamed in 1.0. |
+| `--at-color-danger-text` | var | adtrue_ui_0 | `--at-color-danger-light-text` | Renamed in 1.0. |
+| `--at-color-info-text` | var | adtrue_ui_0 | `--at-color-info-light-text` | Renamed in 1.0. |
+| `--at-shadow-overlay` | var | adtrue_ui_0 | `--at-shadow-md` | Renamed in 1.0. |
+| `--at-shadow-dialog` | var | adtrue_ui_0 | `--at-shadow-xl` | Renamed in 1.0. |
+| `at-btn--secondary` | class | adtrue_ui_0 | `at-btn` | Removed in 1.0: a button with no variant modifier is the default (surface + input border). |
+| `at-btn--ghost` | class | adtrue_ui_0 | `at-btn--subtle at-btn--gray` | Renamed in 1.0 (Mantine-style variants). |
+| `at-icon-btn--secondary` | class | adtrue_ui_0 | `at-icon-btn--default` | Renamed in 1.0. |
+| `at-badge--neutral` | class | adtrue_ui_0 | `at-badge` | Removed in 1.0: a badge with no color modifier is gray. |
 
-Prefix rules for names not listed: `fa-*` → Replace with an at-icon from the Material Symbols sprite (ai/tokens.md, Icons); if none fits, ask the AdTRUE UI maintainers to add one. `adtrue-ai-*` → AI assistant UI: rebuild with the Agent kit (chat, message, prose, tool-call, file-card, proposal, composer…); see patterns/assistant.md. `adtrue-auth-*` → Sign-in page: rebuild with auth-layout; see patterns/auth.md. `adtrue-*` → Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. `--adtrue-*` → Theme variable: use the matching semantic --at-* token (ai/tokens.md).
+Prefix rules for names not listed: `fa-*` → Replace with an at-icon from the Tabler Icons sprite (ai/tokens.md, Icons); if none fits, ask the AdTRUE UI maintainers to add its Tabler name (tabler-icons.io). `adtrue-ai-*` → AI assistant UI: rebuild with the Agent kit (chat, message, prose, tool-call, file-card, proposal, composer…); see patterns/assistant.md. `adtrue-auth-*` → Sign-in page: rebuild with auth-layout; see patterns/auth.md. `adtrue-*` → Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. `--adtrue-*` → Theme variable: use the matching semantic --at-* token (ai/tokens.md).

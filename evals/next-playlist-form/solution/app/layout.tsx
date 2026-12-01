@@ -19,8 +19,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Sidebar id="at-nav" aria-label="Điều hướng chính">
               <SidebarBrand><SidebarLogo src="/adtrue-ui/brand/logo.png" alt="AdTRUE" /></SidebarBrand>
               <SidebarNav aria-label="Menu">
-                <SidebarItem href="/screens" icon="monitor">Màn hình</SidebarItem>
-                <SidebarItem href="/playlists" icon="queue_music" current>Playlists</SidebarItem>
+                <SidebarItem href="/screens" icon="device-desktop">Màn hình</SidebarItem>
+                <SidebarItem href="/playlists" icon="playlist" current>Playlists</SidebarItem>
               </SidebarNav>
               <SidebarClose href="#">Đóng menu</SidebarClose>
             </Sidebar>

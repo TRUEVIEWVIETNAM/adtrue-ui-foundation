@@ -1,0 +1,105 @@
+/*
+ * Notification (Mantine-style): a card with an icon, title, text and an optional close button.
+ * Color (accent bar when there is no icon): primary (default), --success … --gray.
+ */
+.at-notification {
+  --at-notification-accent: var(--at-color-primary-filled);
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--at-space-3);
+  max-width: 100%;
+  margin: 0;
+  padding: var(--at-space-3) var(--at-space-4);
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-lg);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  overflow: hidden;
+}
+.at-notification--primary {
+  --at-notification-accent: var(--at-color-primary-filled);
+}
+.at-notification--success {
+  --at-notification-accent: var(--at-color-success-filled);
+}
+.at-notification--warning {
+  --at-notification-accent: var(--at-color-warning-filled);
+}
+.at-notification--danger {
+  --at-notification-accent: var(--at-color-danger-filled);
+}
+.at-notification--info {
+  --at-notification-accent: var(--at-color-info-filled);
+}
+.at-notification--gray {
+  --at-notification-accent: var(--at-color-gray-filled);
+}
+/* No icon or spinner before the body: a thin accent bar on the start edge. */
+.at-notification__body:first-child {
+  padding-left: var(--at-space-2);
+}
+.at-notification__body:first-child::before {
+  content: "";
+  position: absolute;
+  top: var(--at-space-2);
+  bottom: var(--at-space-2);
+  left: var(--at-space-2);
+  width: 4px;
+  border-radius: var(--at-radius-full);
+  background-color: var(--at-notification-accent);
+}
+.at-notification[hidden] {
+  display: none;
+}
+.at-notification__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.at-notification__title {
+  margin: 0;
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-sm);
+  overflow-wrap: anywhere;
+}
+.at-notification__text {
+  margin: var(--at-space-1) 0 0;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+  overflow-wrap: anywhere;
+}
+.at-notification__close {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--at-size-control-xs);
+  height: var(--at-size-control-xs);
+  margin: calc(var(--at-space-1) * -1) calc(var(--at-space-2) * -1) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--at-radius-sm);
+  background-color: transparent;
+  color: var(--at-color-text-muted);
+  cursor: pointer;
+}
+.at-notification__close:hover {
+  background-color: var(--at-color-surface-hover);
+  color: var(--at-color-text);
+}
+.at-notification__close:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 0;
+}
+@media (pointer: coarse) {
+  .at-notification__close {
+    width: var(--at-size-control-touch);
+    height: var(--at-size-control-touch);
+  }
+}

@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-tag",
+  "mantine": "core/pill",
   "noJs": "The remove control is a real <button>; inside a form it can submit to remove the filter server-side.",
   "a11y": [],
   "elements": [
@@ -43,7 +44,16 @@ export default defineComponent({
       "message": "remove button needs aria-label with the tag name"
     }
   ],
-  "modifiers": [],
+  "modifiers": [
+    "filled",
+    "outline",
+    "primary",
+    "success",
+    "warning",
+    "danger",
+    "info",
+    "gray"
+  ],
   "states": [],
   "parents": [],
   "mistakes": [],

@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-btn-group",
+  "mantine": "core/button",
   "group": "action",
   "noJs": "Fully static (native control).",
   "a11y": [

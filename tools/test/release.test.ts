@@ -63,7 +63,7 @@ describe("release pack", () => {
     const root = `adtrue-ui-${v}/`;
     const names = Object.keys(zip).filter((n) => !n.endsWith("/"));
     expect(names.every((n) => n.startsWith(root)), names.find((n) => !n.startsWith(root))).toBe(true);
-    for (const f of ["adtrue.css", "adtrue.min.css", "adtrue-reset.css", "adtrue.js", "adtrue.esm.js", "icons/sprite.svg", "tokens.json", "ai/llms.txt", "bin/adtrue-ui.mjs", "VERSION", "manifest.json", "LICENSE.txt"]) {
+    for (const f of ["adtrue.css", "adtrue.min.css", "adtrue-reset.css", "adtrue.js", "adtrue.esm.js", "icons/sprite.svg", "icons/LICENSE", "tokens.json", "ai/llms.txt", "bin/adtrue-ui.mjs", "VERSION", "manifest.json", "LICENSE.txt"]) {
       expect(zip[root + f], f).toBeDefined();
     }
     expect(new TextDecoder().decode(zip[`${root}VERSION`]).trim()).toBe(v);
@@ -88,7 +88,7 @@ describe("release pack", () => {
       writeFileSync(join(dir, n), zip[n]);
     }
     const clean = join(dir, "clean.html");
-    writeFileSync(clean, '<button class="at-btn at-btn--primary" type="button">Lưu</button>\n');
+    writeFileSync(clean, '<button class="at-btn at-btn--filled" type="button">Lưu</button>\n');
     const r = spawnSync(process.execPath, [join(dir, root, "bin", "adtrue-ui.mjs"), "check", clean, "--format", "json"], { cwd: dir, encoding: "utf8" });
     expect(r.status, r.stderr).toBe(0);
     expect(JSON.parse(r.stdout)).toEqual([]);

@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-upload",
+  "mantine": "core/file-input",
   "a11y": [
     "The zone is the input's <label>; errors are announced with role=alert."
   ],

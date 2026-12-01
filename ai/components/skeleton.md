@@ -3,6 +3,8 @@
 
 Class root: `at-skeleton` · group: feedback
 
+Visual reference: Mantine [Skeleton](https://mantine.dev/core/skeleton/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Grey placeholders while content loads.

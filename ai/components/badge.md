@@ -3,6 +3,8 @@
 
 Class root: `at-badge` · group: data
 
+Visual reference: Mantine [Badge](https://mantine.dev/core/badge/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Small pill label for status or category; never solid-filled.
@@ -39,10 +41,10 @@ export default function Example() {
   return (
     <Stack as="p" direction="row" wrap gap={2}>
       <Badge>Nháp</Badge>
-      <Badge status="success">Đang phát</Badge>
-      <Badge status="warning">Sắp hết hạn</Badge>
-      <Badge status="danger">Lỗi file</Badge>
-      <Badge status="info">Mới</Badge>
+      <Badge color="success">Đang phát</Badge>
+      <Badge color="warning">Sắp hết hạn</Badge>
+      <Badge color="danger">Lỗi file</Badge>
+      <Badge color="info">Mới</Badge>
     </Stack>
   );
 }
@@ -57,10 +59,10 @@ export default function Example() {
   return (
     <Stack as="p" direction="row" wrap gap={2}>
       <Badge>Nháp</Badge>
-      <Badge status="success">Đang phát</Badge>
-      <Badge status="warning">Sắp hết hạn</Badge>
-      <Badge status="danger">Lỗi file</Badge>
-      <Badge status="info">Mới</Badge>
+      <Badge color="success">Đang phát</Badge>
+      <Badge color="warning">Sắp hết hạn</Badge>
+      <Badge color="danger">Lỗi file</Badge>
+      <Badge color="info">Mới</Badge>
     </Stack>
   );
 }
@@ -70,13 +72,15 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `status` | `"success" \| "warning" \| "danger" \| "info" \| "neutral"` | no |  |
+| `variant` | `"light" \| "filled" \| "outline" \| "dot"` | no | light (default, tinted), filled (stands out: errors, counts), outline, dot. |
+| `color` | `ToneColor` | no | Default gray. |
+| `size` | `"sm" \| "md" \| "lg"` | no |  |
 
-Also accepts: `HTMLAttributes<HTMLSpanElement>` (passed to the underlying element).
+Also accepts: `Omit<HTMLAttributes<HTMLSpanElement>, "color">` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-badge--neutral`, `at-badge--success`, `at-badge--warning`, `at-badge--danger`, `at-badge--info`
+- Modifiers: `at-badge--filled`, `at-badge--outline`, `at-badge--dot`, `at-badge--primary`, `at-badge--success`, `at-badge--warning`, `at-badge--danger`, `at-badge--info`, `at-badge--gray`, `at-badge--sm`, `at-badge--lg`
 - Elements: none
 
 ## States

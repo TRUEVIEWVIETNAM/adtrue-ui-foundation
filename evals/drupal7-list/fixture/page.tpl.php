@@ -19,7 +19,7 @@
   </div>
   <div class="at-shell__topbar">
     <header class="at-topbar">
-      <a class="at-topbar__menu" href="#at-nav" aria-label="<?php print t('Open menu'); ?>"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="<?php print $adtrue_sprite; ?>#at-icon-menu"/></svg></a>
+      <a class="at-topbar__menu" href="#at-nav" aria-label="<?php print t('Open menu'); ?>"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="<?php print $adtrue_sprite; ?>#at-icon-menu-2"/></svg></a>
       <span class="at-topbar__title"><?php print $site_name; ?></span>
       <span class="at-topbar__spacer"></span>
     </header>

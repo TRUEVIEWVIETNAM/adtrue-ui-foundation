@@ -1,0 +1,116 @@
+/* Indicator (Mantine-style): a dot or count on the corner of an element. Position: top-end (default), --top-start, --bottom-end, --bottom-start. */
+.at-indicator {
+  --at-tone-filled: var(--at-color-primary-filled);
+  --at-tone-on-filled: var(--at-color-primary-on-filled);
+  --at-tone-light: var(--at-color-primary-light);
+  --at-tone-light-text: var(--at-color-primary-light-text);
+  --at-indicator-x: 50%;
+  --at-indicator-y: -50%;
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.at-indicator--primary {
+  --at-tone-filled: var(--at-color-primary-filled);
+  --at-tone-on-filled: var(--at-color-primary-on-filled);
+  --at-tone-light: var(--at-color-primary-light);
+  --at-tone-light-text: var(--at-color-primary-light-text);
+}
+.at-indicator--success {
+  --at-tone-filled: var(--at-color-success-filled);
+  --at-tone-on-filled: var(--at-color-success-on-filled);
+  --at-tone-light: var(--at-color-success-light);
+  --at-tone-light-text: var(--at-color-success-light-text);
+}
+.at-indicator--warning {
+  --at-tone-filled: var(--at-color-warning-filled);
+  --at-tone-on-filled: var(--at-color-warning-on-filled);
+  --at-tone-light: var(--at-color-warning-light);
+  --at-tone-light-text: var(--at-color-warning-light-text);
+}
+.at-indicator--danger {
+  --at-tone-filled: var(--at-color-danger-filled);
+  --at-tone-on-filled: var(--at-color-danger-on-filled);
+  --at-tone-light: var(--at-color-danger-light);
+  --at-tone-light-text: var(--at-color-danger-light-text);
+}
+.at-indicator--info {
+  --at-tone-filled: var(--at-color-info-filled);
+  --at-tone-on-filled: var(--at-color-info-on-filled);
+  --at-tone-light: var(--at-color-info-light);
+  --at-tone-light-text: var(--at-color-info-light-text);
+}
+.at-indicator--gray {
+  --at-tone-filled: var(--at-color-gray-filled);
+  --at-tone-on-filled: var(--at-color-gray-on-filled);
+  --at-tone-light: var(--at-color-gray-light);
+  --at-tone-light-text: var(--at-color-gray-light-text);
+}
+.at-indicator__dot {
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 2px solid var(--at-color-surface);
+  border-radius: var(--at-radius-full);
+  background-color: var(--at-tone-filled);
+  color: var(--at-tone-on-filled);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-xs);
+  font-weight: var(--at-font-weight-semibold);
+  font-feature-settings: "tnum" 1;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(var(--at-indicator-x), var(--at-indicator-y));
+}
+.at-indicator__dot:not(:empty) {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--at-space-1);
+}
+.at-indicator--top-start > .at-indicator__dot {
+  right: auto;
+  left: 0;
+  --at-indicator-x: -50%;
+}
+.at-indicator--bottom-end > .at-indicator__dot {
+  top: auto;
+  bottom: 0;
+  --at-indicator-y: 50%;
+}
+.at-indicator--bottom-start > .at-indicator__dot {
+  top: auto;
+  right: auto;
+  bottom: 0;
+  left: 0;
+  --at-indicator-x: -50%;
+  --at-indicator-y: 50%;
+}
+.at-indicator--processing > .at-indicator__dot {
+  animation: at-indicator-pulse 1.6s var(--at-easing-standard) infinite;
+}
+@keyframes at-indicator-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--at-tone-light);
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-indicator--processing > .at-indicator__dot {
+    animation: none;
+  }
+}

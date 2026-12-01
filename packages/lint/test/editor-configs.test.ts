@@ -30,7 +30,7 @@ describe("eslint config", () => {
   });
 
   it("eslint passes registry classes", () => {
-    const msgs = linter.verify('export const A = () => <div className="at-btn at-btn--primary" />;\n', eslintConfig, "a.tsx");
+    const msgs = linter.verify('export const A = () => <div className="at-btn at-btn--filled" />;\n', eslintConfig, "a.tsx");
     expect(msgs).toEqual([]);
   });
 

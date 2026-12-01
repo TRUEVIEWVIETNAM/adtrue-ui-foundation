@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-input",
+  "mantine": "core/text-input",
   "group": "input",
   "noJs": "Fully static (native control).",
   "a11y": [
@@ -36,7 +37,9 @@ export default defineComponent({
     "sm",
     "lg",
     "prefix",
-    "suffix"
+    "suffix",
+    "xs",
+    "xl"
   ],
   "freeElements": ["wrap", "prefix", "suffix"],
   "elements": [

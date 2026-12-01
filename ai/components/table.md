@@ -3,9 +3,11 @@
 
 Class root: `at-table` · group: data · JS behavior: `data-at-table`
 
+Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
-13px table with sorting, row selection and column toggles; becomes cards on phones.
+14px table with sorting, row selection and column toggles; becomes cards on phones.
 
 ## Use when
 
@@ -24,15 +26,15 @@ Class root: `at-table` · group: data · JS behavior: `data-at-table`
     <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked data-at-col-toggle="plays"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Lượt phát</span></label>
   </fieldset>
 </div>
-<div class="at-table__bulk" hidden data-at-js-only><span>Đã chọn <span class="at-table__bulk-count">0</span></span><button class="at-btn at-btn--sm at-btn--danger" type="button">Xoá</button></div>
+<div class="at-table__bulk" hidden data-at-js-only><span>Đã chọn <span class="at-table__bulk-count">0</span></span><button class="at-btn at-btn--sm at-btn--filled at-btn--danger" type="button">Xoá</button></div>
 <table class="at-table">
 <caption class="at-sr-only">Màn hình cần chú ý</caption>
 <thead><tr>
 <th scope="col" class="at-table__select"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn tất cả" data-at-select-all><span class="at-checkbox__box"></span></label></th>
-<th scope="col" data-col="name" aria-sort="none"><a class="at-table__sort" href="?sort=name">Màn hình<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter_list"/></svg></a></th>
+<th scope="col" data-col="name" aria-sort="none"><a class="at-table__sort" href="?sort=name">Màn hình<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter"/></svg></a></th>
 <th scope="col" data-col="group">Nhóm</th>
 <th scope="col" data-col="status">Trạng thái</th>
-<th scope="col" class="at-table__num" data-col="plays" aria-sort="none"><a class="at-table__sort" href="?sort=plays">Lượt phát<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter_list"/></svg></a></th>
+<th scope="col" class="at-table__num" data-col="plays" aria-sort="none"><a class="at-table__sort" href="?sort=plays">Lượt phát<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter"/></svg></a></th>
 <th scope="col" class="at-table__actions"><span class="at-sr-only">Thao tác</span></th>
 </tr></thead>
 <tbody>
@@ -51,15 +53,15 @@ Class root: `at-table` · group: data · JS behavior: `data-at-table`
     <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked data-at-col-toggle="plays"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Lượt phát</span></label>
   </fieldset>
 </div>
-<div class="at-table__bulk" hidden data-at-js-only><span>Đã chọn <span class="at-table__bulk-count">0</span></span><button class="at-btn at-btn--sm at-btn--danger" type="button">Xoá</button></div>
+<div class="at-table__bulk" hidden data-at-js-only><span>Đã chọn <span class="at-table__bulk-count">0</span></span><button class="at-btn at-btn--sm at-btn--filled at-btn--danger" type="button">Xoá</button></div>
 <table class="at-table at-table--compact">
 <caption class="at-sr-only">Màn hình cần chú ý</caption>
 <thead><tr>
 <th scope="col" class="at-table__select"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn tất cả" data-at-select-all><span class="at-checkbox__box"></span></label></th>
-<th scope="col" data-col="name" aria-sort="none"><a class="at-table__sort" href="?sort=name">Màn hình<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter_list"/></svg></a></th>
+<th scope="col" data-col="name" aria-sort="none"><a class="at-table__sort" href="?sort=name">Màn hình<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter"/></svg></a></th>
 <th scope="col" data-col="group">Nhóm</th>
 <th scope="col" data-col="status">Trạng thái</th>
-<th scope="col" class="at-table__num" data-col="plays" aria-sort="none"><a class="at-table__sort" href="?sort=plays">Lượt phát<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter_list"/></svg></a></th>
+<th scope="col" class="at-table__num" data-col="plays" aria-sort="none"><a class="at-table__sort" href="?sort=plays">Lượt phát<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter"/></svg></a></th>
 <th scope="col" class="at-table__actions"><span class="at-sr-only">Thao tác</span></th>
 </tr></thead>
 <tbody>
@@ -83,7 +85,7 @@ export default function Example() {
       <TableToolbar>
         <TableColumns legend="Hiện cột"><TableColumnToggle column="plays" label="Lượt phát" /></TableColumns>
       </TableToolbar>
-      <TableBulk><span>Đã chọn <TableBulkCount>0</TableBulkCount></span><Button size="sm" variant="danger">Xoá</Button></TableBulk>
+      <TableBulk><span>Đã chọn <TableBulkCount>0</TableBulkCount></span><Button size="sm" variant="filled" color="danger">Xoá</Button></TableBulk>
       <Table>
         <TableCaption className="at-sr-only">Màn hình cần chú ý</TableCaption>
         <TableHead>
@@ -139,7 +141,7 @@ export default function Example() {
       <TableToolbar>
         <TableColumns legend="Hiện cột"><TableColumnToggle column="plays" label="Lượt phát" /></TableColumns>
       </TableToolbar>
-      <TableBulk><span>Đã chọn <TableBulkCount>0</TableBulkCount></span><Button size="sm" variant="danger">Xoá</Button></TableBulk>
+      <TableBulk><span>Đã chọn <TableBulkCount>0</TableBulkCount></span><Button size="sm" variant="filled" color="danger">Xoá</Button></TableBulk>
       <Table compact>
         <TableCaption className="at-sr-only">Màn hình cần chú ý</TableCaption>
         <TableHead>
@@ -195,7 +197,7 @@ Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying 
 
 ## Variants
 
-- Modifiers: `at-table--compact`, `at-table--no-stack`
+- Modifiers: `at-table--compact`, `at-table--no-stack`, `at-table--striped`, `at-table--bordered`, `at-table--sticky-header`
 - Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`
 - Also: `at-table-wrap`
 

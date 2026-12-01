@@ -28,7 +28,7 @@ export function CommandPalette({ id, items, searchHref, triggerLabel, label = "T
   const ref = useBehavior<HTMLDialogElement>();
   return (
     <>
-      <a className="at-command__trigger at-btn at-btn--secondary" href={searchHref} data-at-command-open={id}>
+      <a className="at-command__trigger at-btn" href={searchHref} data-at-command-open={id}>
         <Icon name="search" size={16} />
         {triggerLabel}
         <kbd className="at-command__kbd">{shortcut}</kbd>

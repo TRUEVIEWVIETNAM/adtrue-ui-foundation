@@ -6,7 +6,7 @@ export default function Example() {
       <TableToolbar>
         <TableColumns legend="Hiện cột"><TableColumnToggle column="plays" label="Lượt phát" /></TableColumns>
       </TableToolbar>
-      <TableBulk><span>Đã chọn <TableBulkCount>0</TableBulkCount></span><Button size="sm" variant="danger">Xoá</Button></TableBulk>
+      <TableBulk><span>Đã chọn <TableBulkCount>0</TableBulkCount></span><Button size="sm" variant="filled" color="danger">Xoá</Button></TableBulk>
       <Table compact>
         <TableCaption className="at-sr-only">Màn hình cần chú ý</TableCaption>
         <TableHead>

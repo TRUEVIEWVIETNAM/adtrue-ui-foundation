@@ -1,9 +1,11 @@
+import type { ControlSize } from "./button";
 import type { SelectHTMLAttributes } from "react";
 import { cx } from "../utils/cx";
 import { mods } from "../utils/part";
 
 export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "size"> {
-  size?: "sm" | "md" | "lg";
+  /** xs–xl: 28 / 32 / 36 / 44 / 52px. */
+  size?: ControlSize;
   invalid?: boolean;
 }
 

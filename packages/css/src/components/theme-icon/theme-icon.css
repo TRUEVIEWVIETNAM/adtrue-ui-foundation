@@ -1,0 +1,82 @@
+/* Theme icon (Mantine-style): an icon in a tinted square. Variant: filled (default), --light, --outline. Color, size sm / md / lg, --round. */
+.at-theme-icon {
+  --at-tone-filled: var(--at-color-primary-filled);
+  --at-tone-on-filled: var(--at-color-primary-on-filled);
+  --at-tone-light: var(--at-color-primary-light);
+  --at-tone-light-text: var(--at-color-primary-light-text);
+  --at-theme-icon-size: var(--at-size-control-md);
+  --at-theme-icon-bg: var(--at-tone-filled);
+  --at-theme-icon-fg: var(--at-tone-on-filled);
+  --at-theme-icon-border: transparent;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--at-theme-icon-size);
+  height: var(--at-theme-icon-size);
+  margin: 0;
+  border: 1px solid var(--at-theme-icon-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-theme-icon-bg);
+  color: var(--at-theme-icon-fg);
+  vertical-align: middle;
+}
+.at-theme-icon--primary {
+  --at-tone-filled: var(--at-color-primary-filled);
+  --at-tone-on-filled: var(--at-color-primary-on-filled);
+  --at-tone-light: var(--at-color-primary-light);
+  --at-tone-light-text: var(--at-color-primary-light-text);
+}
+.at-theme-icon--success {
+  --at-tone-filled: var(--at-color-success-filled);
+  --at-tone-on-filled: var(--at-color-success-on-filled);
+  --at-tone-light: var(--at-color-success-light);
+  --at-tone-light-text: var(--at-color-success-light-text);
+}
+.at-theme-icon--warning {
+  --at-tone-filled: var(--at-color-warning-filled);
+  --at-tone-on-filled: var(--at-color-warning-on-filled);
+  --at-tone-light: var(--at-color-warning-light);
+  --at-tone-light-text: var(--at-color-warning-light-text);
+}
+.at-theme-icon--danger {
+  --at-tone-filled: var(--at-color-danger-filled);
+  --at-tone-on-filled: var(--at-color-danger-on-filled);
+  --at-tone-light: var(--at-color-danger-light);
+  --at-tone-light-text: var(--at-color-danger-light-text);
+}
+.at-theme-icon--info {
+  --at-tone-filled: var(--at-color-info-filled);
+  --at-tone-on-filled: var(--at-color-info-on-filled);
+  --at-tone-light: var(--at-color-info-light);
+  --at-tone-light-text: var(--at-color-info-light-text);
+}
+.at-theme-icon--gray {
+  --at-tone-filled: var(--at-color-gray-filled);
+  --at-tone-on-filled: var(--at-color-gray-on-filled);
+  --at-tone-light: var(--at-color-gray-light);
+  --at-tone-light-text: var(--at-color-gray-light-text);
+}
+.at-theme-icon--light {
+  --at-theme-icon-bg: var(--at-tone-light);
+  --at-theme-icon-fg: var(--at-tone-light-text);
+}
+.at-theme-icon--outline {
+  --at-theme-icon-bg: transparent;
+  --at-theme-icon-fg: var(--at-tone-light-text);
+  --at-theme-icon-border: var(--at-tone-light-text);
+}
+.at-theme-icon--sm {
+  --at-theme-icon-size: var(--at-size-control-xs);
+}
+.at-theme-icon--lg {
+  --at-theme-icon-size: var(--at-size-control-lg);
+}
+.at-theme-icon--round {
+  border-radius: var(--at-radius-full);
+}
+.at-theme-icon > .at-icon {
+  width: 60%;
+  height: 60%;
+}

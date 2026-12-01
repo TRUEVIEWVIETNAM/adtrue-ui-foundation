@@ -3,6 +3,8 @@
 
 Class root: `at-daterange` · group: input · JS behavior: `data-at-daterange`
 
+Visual reference: Mantine [DatePickerInput](https://mantine.dev/dates/date-picker-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Pick start and end dates with presets (Today, 7 days, 30 days, This month).

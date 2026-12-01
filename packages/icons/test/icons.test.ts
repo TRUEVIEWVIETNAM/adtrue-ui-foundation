@@ -1,20 +1,18 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildSprite } from "../scripts/sprite";
 
 const require = createRequire(import.meta.url);
-const source = join(dirname(require.resolve("@material-symbols/svg-400/package.json")), "outlined");
+const source = dirname(require.resolve("@tabler/icons/outline/x.svg"));
 const names: string[] = JSON.parse(readFileSync(join(__dirname, "..", "icons.json"), "utf8"));
 
-describe("icon sprite", () => {
+describe("icon sprite (Tabler Icons outline)", () => {
   const sprite = buildSprite(names, source);
 
   it("sprite has every listed icon", () => {
-    for (const n of names) {
-      expect(sprite.match(new RegExp(`<symbol id="at-icon-${n}"`, "g")), n).toHaveLength(1);
-    }
+    for (const n of names) expect(sprite.match(new RegExp(`<symbol id="at-icon-${n}"`, "g")), n).toHaveLength(1);
   });
 
   it("sprite has no external refs", () => {
@@ -22,11 +20,20 @@ describe("icon sprite", () => {
     expect(sprite).not.toMatch(/url\(\s*["']?https?:/);
   });
 
-  it("symbols use the Material Symbols viewBox", () => {
-    expect(sprite).toContain('viewBox="0 -960 960 960"');
+  it("sprite symbols are Tabler outline glyphs at stroke 1.5", () => {
+    for (const m of sprite.matchAll(/<symbol [^>]*>/g)) {
+      expect(m[0]).toContain('viewBox="0 0 24 24"');
+      expect(m[0]).toContain('fill="none"');
+      expect(m[0]).toContain('stroke="currentColor"');
+      expect(m[0]).toContain('stroke-width="1.5"');
+    }
+  });
+
+  it("every icon in icons.json exists in @tabler/icons", () => {
+    for (const n of names) expect(existsSync(join(source, `${n}.svg`)), n).toBe(true);
   });
 
   it("unknown icon name fails build", () => {
-    expect(() => buildSprite(["not_a_real_icon"], source)).toThrow("not_a_real_icon");
+    expect(() => buildSprite(["not-a-real-icon"], source)).toThrow("not-a-real-icon");
   });
 });

@@ -33,7 +33,7 @@ Good:
 
 Gradients (`linear-gradient`, `radial-gradient`, `conic-gradient`) MUST NOT be used in UI styles; the only gradient is inside the AdTRUE logo image.
 
-*Why:* The approved direction is enterprise and restrained: flat surfaces separated by 1px borders.
+*Why:* The approved Mantine-inspired direction keeps surfaces flat: light tints, 1px borders and soft shadows; the only gradient is the logo.
 
 Bad:
 
@@ -137,7 +137,7 @@ Good:
 .cell { font-size: var(--at-font-size-sm); }
 ```
 
-**Fix:** Map to xs 12, sm 13 (tables), md 14 (body), lg 16, xl 20 / 2xl 24 (page titles), 3xl 30.
+**Fix:** Map to xs 12, sm 13, md 14 (body and tables), lg 16, xl 20 / 2xl 24 (page titles), 3xl 30.
 
 ## Space
 
@@ -187,6 +187,28 @@ Good:
 
 **Fix:** Move styling to a class; pass dynamic values through a custom property.
 
+### AT-VARIANT-01: Button colors need a variant
+
+**Level:** error
+
+A color modifier on `at-btn` / `at-icon-btn` (`--primary`, `--success`, `--warning`, `--danger`, `--info`, `--gray`) MUST come with a variant modifier (`--filled`, `--light`, `--outline`, `--subtle`).
+
+*Why:* Variant and color are two axes since 1.0; a color alone changes nothing, so an old `at-btn--primary` would silently render as a plain button.
+
+Bad:
+
+```html
+<button class="at-btn at-btn--primary" type="button">Lưu</button>
+```
+
+Good:
+
+```html
+<button class="at-btn at-btn--filled" type="button">Lưu</button>
+```
+
+**Fix:** Add a variant: at-btn--filled (was the old primary / danger button), at-btn--light, at-btn--outline or at-btn--subtle.
+
 ### AT-CLASS-01: Only real AdTRUE UI classes
 
 **Level:** error
@@ -204,7 +226,7 @@ Bad:
 Good:
 
 ```html
-<button class="at-btn at-btn--primary" type="button">Lưu</button>
+<button class="at-btn at-btn--filled" type="button">Lưu</button>
 ```
 
 **Fix:** Use a class listed in ai/components.json (root, root--modifier, root__element).
@@ -252,6 +274,30 @@ Good:
 ```
 
 **Fix:** Wrap the element in its component root, or use the documented standalone element.
+
+## Icon
+
+### AT-ICON-01: Use icons from the AdTRUE sprite
+
+**Level:** error
+
+Icons MUST use a name from the AdTRUE sprite (Tabler Icons names, listed in ai/tokens.md, Icons): `#at-icon-<name>` in HTML, `<Icon name>` in React.
+
+*Why:* A name missing from the sprite renders nothing; since 1.0 the sprite uses Tabler Icons names, not Material Symbols.
+
+Bad:
+
+```html
+<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron_left"/></svg>
+```
+
+Good:
+
+```html
+<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg>
+```
+
+**Fix:** Use a name listed in ai/tokens.md (Icons).
 
 ## Font
 
@@ -320,7 +366,7 @@ Bad:
 Good:
 
 ```css
-<a class="at-btn at-btn--primary" href="new">Thêm</a>
+<a class="at-btn at-btn--filled" href="new">Thêm</a>
 ```
 
 **Fix:** Run `adtrue-ui check <path> --migrate`; each finding names the replacement.
@@ -365,13 +411,14 @@ Drupal.behaviors.adtrueUi = {
 
 ## Visual direction (non-lintable, MUST follow)
 
-The approved direction is enterprise and restrained. These cannot all be linted; follow them anyway.
+The approved direction is Mantine-inspired (https://mantine.dev) with AdTRUE colors. These cannot all be linted; follow them anyway.
 
-- Cards, panels, stat tiles and table rows MUST NOT be filled with brand or status colors; surfaces are `color-surface` with a 1px `color-border`.
+- The look is inspired by Mantine UI (https://mantine.dev): 36px controls, 8px radius, airy spacing, light tinted variants. Use Mantine only as a visual reference; build with AdTRUE UI classes and components, never Mantine's.
+- Light fills are allowed: `color-<c>-light` with `color-<c>-light-text` for badges, alerts, notifications, chips, secondary buttons and theme icons. Page and card backgrounds MUST NOT be tinted; they stay `color-bg` / `color-surface`.
+- Filled color (`color-<c>-filled` with `color-<c>-on-filled`) is only for the primary action, the selected item, and badges / indicators / theme icons that must stand out (an error badge, a notification count). Alerts, notifications and chips MUST NOT use the filled variant.
+- Brand purple MUST NOT cover large areas; filled primary is for the main action of a view (at most one), the selected nav item, links and focus.
+- Shadows: cards and paper rest on `shadow-xs` with a 1px `color-border`; clickable cards hover to `shadow-sm`; menus, popovers, hover cards and tooltips use `shadow-md`; toasts `shadow-lg`; dialogs and drawers `shadow-xl`. Other elements MUST NOT have shadows.
 - Gradients MUST NOT be used anywhere except the AdTRUE logo.
-- Brand purple (`color-primary`) MUST NOT cover more than about 5% of a screen; it is only for the primary button, the selected nav item, links and focus.
-- Shadows MUST NOT be used on static elements; only menus, popovers, tooltips (`shadow-overlay`) and dialogs/drawers (`shadow-dialog`).
-- Status MUST NOT be shown as large colored blocks; use a status dot or `color-<status>-text` on `color-<status>-subtle`.
 - The navy sidebar color (`color-sidebar-bg`) MUST NOT be used outside the app sidebar and the sign-in brand panel.
 - Montserrat or any other font MUST NOT be used for UI text; the logo is an image.
 - Transitions and animations MUST NOT use hard-coded durations; use `var(--at-duration-*)`, which drops to 0ms under `prefers-reduced-motion: reduce`.

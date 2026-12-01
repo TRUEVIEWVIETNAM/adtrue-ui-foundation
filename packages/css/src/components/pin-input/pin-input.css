@@ -1,0 +1,39 @@
+.at-pin-input {
+  --at-pin-cell: var(--at-size-control-md);
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--at-space-2);
+  margin: 0;
+}
+/* Without JS: one field for the whole code. */
+.at-pin-input__single {
+  width: calc(var(--at-size-control-md) * 4);
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3em;
+}
+.at-pin-input__single[hidden] {
+  display: none;
+}
+.at-pin-input__cell {
+  width: var(--at-pin-cell);
+  min-height: var(--at-pin-cell);
+  min-width: 0;
+  padding: 0;
+  font-size: var(--at-font-size-lg);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.at-pin-input--xs {
+  --at-pin-cell: var(--at-size-control-xs);
+}
+.at-pin-input--sm {
+  --at-pin-cell: var(--at-size-control-sm);
+}
+.at-pin-input--lg {
+  --at-pin-cell: var(--at-size-control-lg);
+}
+.at-pin-input--xl {
+  --at-pin-cell: var(--at-size-control-xl);
+}

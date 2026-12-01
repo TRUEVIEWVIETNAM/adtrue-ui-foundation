@@ -21,12 +21,12 @@ The navy main navigation that carries the AdTRUE identity.
 <aside class="at-sidebar" id="at-nav" aria-label="Điều hướng chính">
   <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"></div>
   <nav class="at-sidebar__nav" aria-label="Menu">
-    <a class="at-sidebar__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dashboard"/></svg><span class="at-sidebar__label" data-at-longtext>Tổng quan</span></a>
+    <a class="at-sidebar__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-dashboard"/></svg><span class="at-sidebar__label" data-at-longtext>Tổng quan</span></a>
     <p class="at-sidebar__section">Nội dung</p>
-    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-perm_media"/></svg><span class="at-sidebar__label">Thư viện media</span></a>
-    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-queue_music"/></svg><span class="at-sidebar__label">Playlists</span><span class="at-sidebar__count">12</span></a>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-photo-video"/></svg><span class="at-sidebar__label">Thư viện media</span></a>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-playlist"/></svg><span class="at-sidebar__label">Playlists</span><span class="at-sidebar__count">12</span></a>
     <p class="at-sidebar__section">Thiết bị</p>
-    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-monitor"/></svg><span class="at-sidebar__label">Màn hình</span></a>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg><span class="at-sidebar__label">Màn hình</span></a>
   </nav>
   <div class="at-sidebar__footer">
     <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-settings"/></svg><span class="at-sidebar__label">Cài đặt</span></a>
@@ -41,12 +41,12 @@ The navy main navigation that carries the AdTRUE identity.
 <aside class="at-sidebar" id="at-nav-2" aria-label="Điều hướng chính">
   <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"></div>
   <nav class="at-sidebar__nav" aria-label="Menu">
-    <a class="at-sidebar__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dashboard"/></svg><span class="at-sidebar__label" data-at-longtext>Tổng quan</span></a>
+    <a class="at-sidebar__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-dashboard"/></svg><span class="at-sidebar__label" data-at-longtext>Tổng quan</span></a>
     <p class="at-sidebar__section">Nội dung</p>
-    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-perm_media"/></svg><span class="at-sidebar__label">Thư viện media</span></a>
-    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-queue_music"/></svg><span class="at-sidebar__label">Playlists</span><span class="at-sidebar__count">12</span></a>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-photo-video"/></svg><span class="at-sidebar__label">Thư viện media</span></a>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-playlist"/></svg><span class="at-sidebar__label">Playlists</span><span class="at-sidebar__count">12</span></a>
     <p class="at-sidebar__section">Thiết bị</p>
-    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-monitor"/></svg><span class="at-sidebar__label">Màn hình</span></a>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg><span class="at-sidebar__label">Màn hình</span></a>
   </nav>
   <div class="at-sidebar__footer">
     <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-settings"/></svg><span class="at-sidebar__label">Cài đặt</span></a>
@@ -96,12 +96,12 @@ export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
     <Sidebar id={id} aria-label="Điều hướng chính">
       <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /></SidebarBrand>
       <SidebarNav aria-label="Menu">
-        <SidebarItem href="#" current icon="dashboard"><SidebarLabel data-at-longtext="">Tổng quan</SidebarLabel></SidebarItem>
+        <SidebarItem href="#" current icon="layout-dashboard"><SidebarLabel data-at-longtext="">Tổng quan</SidebarLabel></SidebarItem>
         <SidebarSection>Nội dung</SidebarSection>
-        <SidebarItem href="#" icon="perm_media">Thư viện media</SidebarItem>
-        <SidebarItem href="#" icon="queue_music" count={12}>Playlists</SidebarItem>
+        <SidebarItem href="#" icon="photo-video">Thư viện media</SidebarItem>
+        <SidebarItem href="#" icon="playlist" count={12}>Playlists</SidebarItem>
         <SidebarSection>Thiết bị</SidebarSection>
-        <SidebarItem href="#" icon="monitor">Màn hình</SidebarItem>
+        <SidebarItem href="#" icon="device-desktop">Màn hình</SidebarItem>
       </SidebarNav>
       <SidebarFooter>
         <SidebarItem href="#" icon="settings">Cài đặt</SidebarItem>
@@ -117,7 +117,7 @@ export function DemoTopbar() {
       <TopbarMenu label="Mở menu" />
       <TopbarTitle data-at-longtext="">Công ty ATT Việt Nam</TopbarTitle>
       <TopbarSpacer />
-      <TopbarAction href="#" label="Tài khoản" icon="person" />
+      <TopbarAction href="#" label="Tài khoản" icon="user" />
     </Topbar>
   );
 }

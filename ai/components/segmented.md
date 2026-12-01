@@ -3,6 +3,8 @@
 
 Class root: `at-segmented` · group: input
 
+Visual reference: Mantine [SegmentedControl](https://mantine.dev/core/segmented-control/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 2–5 mutually exclusive options built on native radios.
@@ -77,7 +79,7 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## Variants
 
-- Modifiers: none
+- Modifiers: `at-segmented--sm`, `at-segmented--lg`
 - Elements: `at-segmented__item`, `at-segmented__input`, `at-segmented__label`
 
 ## States

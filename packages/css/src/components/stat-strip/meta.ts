@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-stats",
+  "mantine": "core/paper",
   "noJs": "Fully static.",
   "a11y": [
     "A <dl>: label in <dt>, value and change in <dd>."

@@ -59,7 +59,7 @@ export const upload: Behavior = {
       for (const f of input.multiple ? fresh : fresh.slice(0, 1)) {
         const li = document.createElement("li");
         li.className = "at-upload__file";
-        li.innerHTML = `<span class="at-upload__name"></span><span class="at-upload__size"></span><button class="at-icon-btn at-icon-btn--sm at-upload__remove" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="${spriteUrl()}#at-icon-close"/></svg></button><div class="at-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span class="at-progress__bar"></span></div>`;
+        li.innerHTML = `<span class="at-upload__name"></span><span class="at-upload__size"></span><button class="at-icon-btn at-icon-btn--sm at-upload__remove" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="${spriteUrl()}#at-icon-x"/></svg></button><div class="at-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span class="at-progress__bar"></span></div>`;
         li.querySelector(".at-upload__name")!.textContent = f.name;
         li.querySelector(".at-upload__size")!.textContent = fmtSize(f.size, lang);
         li.querySelector(".at-upload__remove")!.setAttribute("aria-label", `${vi ? "Xoá" : "Remove"} ${f.name}`);

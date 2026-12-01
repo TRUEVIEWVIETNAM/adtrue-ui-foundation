@@ -3,6 +3,8 @@
 
 Class root: `at-stats` · group: data
 
+Visual reference: Mantine [Paper](https://mantine.dev/core/paper/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Key figures in one frame separated by thin lines (mockup E).

@@ -50,7 +50,7 @@
 .at-chat__jump {
   align-self: center;
   margin: calc(-1 * var(--at-space-10)) 0 var(--at-space-2);
-  box-shadow: var(--at-shadow-overlay);
+  box-shadow: var(--at-shadow-md);
 }
 .at-chat__jump[hidden] {
   display: none;
@@ -78,5 +78,5 @@
   right: var(--at-space-6);
   bottom: var(--at-space-6);
   z-index: var(--at-z-dropdown);
-  box-shadow: var(--at-shadow-overlay);
+  box-shadow: var(--at-shadow-md);
 }

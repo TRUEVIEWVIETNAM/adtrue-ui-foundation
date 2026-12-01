@@ -47,7 +47,7 @@ Thành công nghĩa là: một dev hoặc một AI mở docs (hoặc `llms.txt`)
 - Không làm component cho Vue, Zalo Mini App (`zmp-ui`) hay app native. Token JSON vẫn dùng được cho các nơi này.
 
 **Điều cấm** (làm ra mà vi phạm thì coi như hỏng, dù chạy được)
-- **Màu mè.** Hướng đã duyệt là "enterprise, tiết chế": không thẻ tô đặc màu, không gradient ngoài logo, màu thương hiệu dưới khoảng 5% diện tích màn hình.
+- **Màu mè.** Hướng đã duyệt (cập nhật 01/12/2026, spec `2026-12-01-mantine-style-design.md`) lấy cảm hứng từ Mantine UI (https://mantine.dev), giữ màu AdTRUE: cho phép nền nhạt (`color-<c>-light`) cho badge, alert, notification, chip, nút phụ; màu đậm chỉ cho hành động chính, mục đang chọn và badge / indicator / theme icon cần nổi bật; không gradient ngoài logo; nền trang và thẻ không tô màu. Mantine chỉ là nguồn tham khảo giao diện, không phải thư viện phụ thuộc.
 - **Bản HTML và bản React lệch nhau.** Cùng một component, hai bản phải ra cùng pixel.
 - **Bắt buộc phải có JavaScript cho chức năng cơ bản.** Trang SSR không JS (như Hub, CSP `'self'`) phải dùng được toàn bộ component tĩnh.
 - **Tải tài nguyên từ bên ngoài lúc chạy** (Google Fonts, CDN icon). Mọi font và icon đi kèm gói.
@@ -119,16 +119,17 @@ adtrue-ui-foundation/
 | Tím chính `primary` | `#5b3cc4` | Chỉ cho nút chính, mục đang chọn, liên kết, focus |
 | Navy thanh bên | `#1b1440` | Giữ nhận diện chung của Cloud và Hub |
 | Nền trang | xám trung tính rất nhạt (~`#fafafa`) | |
-| Bề mặt | `#fff`, viền 1px (~`#e4e4e7`) | Không bóng ở trạng thái tĩnh |
-| Bo góc | 6px (nút, ô nhập), 8px (thẻ, bảng), 12px (hộp thoại) | |
-| Trạng thái | xanh lá, vàng cam, đỏ, xanh dương | Hiển thị bằng chấm hoặc chữ, không tô khối lớn |
+| Bề mặt | `#fff`, viền 1px (~`#e4e4e7`) | Thẻ có bóng `shadow-xs`; menu / popover `shadow-md`, toast `shadow-lg`, hộp thoại `shadow-xl` |
+| Bo góc | 4 / 6 / 8 / 12 / 16px (`xs`–`xl`), mặc định 8px cho nút, ô nhập, thẻ; 12px hộp thoại | Theo Mantine |
+| Chiều cao control | 28 / 32 / 36 / 44 / 52px (`xs`–`xl`), mặc định 36px | Theo Mantine |
+| Trạng thái | xanh lá, vàng cam, đỏ, xanh dương, xám | Mỗi màu có bộ `light`, `light-hover`, `light-text`, `filled`, `filled-hover`, `on-filled`; component chọn qua hai trục `variant` × `color` |
 | Dải màu logo | cyan → tím → magenta → coral | Chỉ cho logo và hình minh hoạ, không dùng trong giao diện |
 
 **Phần để builder làm:**
 - Sinh thang đầy đủ (25–950) cho primary, trung tính và các màu trạng thái, cả sáng lẫn tối, từ các giá trị gốc ở trên. Cặp chữ/nền nào cũng phải đạt AA.
-- Thang chữ: khởi điểm thân 14px (bảng 13px), tiêu đề trang 20–24px.
+- Thang chữ: thân 14px, bảng 14px, tiêu đề trang 20–24px.
 - Thang khoảng cách: bội số của 4px.
-- Độ nổi: chỉ dùng cho lớp nổi (menu, hộp thoại).
+- Độ nổi: thang `shadow-xs`…`xl` (có bản tối); thẻ dùng `xs`, lớp nổi dùng `md`–`xl`.
 - Chuyển động: ngắn, tắt khi người dùng bật `prefers-reduced-motion`.
 
 ### 5.2 CSS (`@adtrue/css`)
@@ -170,7 +171,7 @@ adtrue-ui-foundation/
 
 ### 5.5 Icon (`@adtrue/icons`)
 
-- Dùng Material Symbols (Rounded hoặc Outlined, builder chọn sao cho hợp với Inter), vì Cloud và Hub đều đang dùng.
+- Dùng Tabler Icons (nét outline, stroke 1.5, giấy phép MIT, kèm file LICENSE trong dist) và dùng đúng tên của Tabler (cập nhật 01/12/2026; trước đó là Material Symbols). `adtrue-ui check --migrate` gợi ý tên Tabler cho tên cũ.
 - Tự host, chỉ lấy bộ con thật sự dùng. Phát hành dưới hai dạng: sprite SVG (cho SSR) và component `<Icon>` cho React.
 
 ### 5.6 Tối ưu cho AI (yêu cầu PO: AI đọc và làm theo đúng 100% design system)
@@ -239,10 +240,10 @@ Hướng dẫn này không có nghĩa là chuyển Cloud ngay đợt này. Mục
 |---|---|
 | Nền | màu, chữ, khoảng cách, bo góc, viền, độ nổi, icon, logo, breakpoint, chuyển động |
 | Bố cục | app shell, sidebar (navy; thu gọn thành rail; thành drawer trên điện thoại), topbar, breadcrumb, page header, container, grid, stack, divider, khung đăng nhập (`auth-layout`: khối thương hiệu navy + cột form) |
-| Nhập liệu | button, icon button, button group, input, textarea, select, combobox / tìm có gợi ý, multi-select, checkbox, radio, switch, slider, date picker, time picker, date-range picker, file upload / dropzone, form field (nhãn, gợi ý, lỗi), search |
-| Hiển thị dữ liệu | card, stat strip, data table (sắp xếp, chọn dòng, chọn cột; thành danh sách trên điện thoại), list, description list, badge, status dot, tag / chip, avatar, tooltip, timeline, tree, khung biểu đồ + bảng màu biểu đồ, media thumbnail |
+| Nhập liệu | button, icon button, button group, input, textarea, select, combobox / tìm có gợi ý (Autocomplete của Mantine), multi-select, checkbox, radio, switch, slider, date picker, time picker, date-range picker, file upload / dropzone, form field (nhãn, gợi ý, lỗi), search; thêm 01/12/2026: number input, password input, pin input, tags input, chip, range slider, date-time picker, month picker, fieldset |
+| Hiển thị dữ liệu | card, stat strip, data table (sắp xếp, chọn dòng, chọn cột; thành danh sách trên điện thoại), list, description list, badge, status dot, tag, avatar, tooltip, timeline, tree, khung biểu đồ + bảng màu biểu đồ, media thumbnail; thêm 01/12/2026: accordion, indicator, theme icon, ring progress, kbd, spoiler |
 | Điều hướng | tabs, segmented control, pagination, dropdown menu, command palette, stepper |
-| Phản hồi | alert / banner, toast, dialog, drawer, popover, confirm, progress, spinner, skeleton, empty state, error page |
+| Phản hồi | alert / banner, toast, dialog, drawer, popover, confirm, progress, spinner, skeleton, empty state, error page; thêm 01/12/2026: hover card, loading overlay, notification |
 | Agent kit (trợ lý AI; PO yêu cầu 30/11/2026) | khung chat (trang, panel bên phải, nút nổi), tin nhắn (người dùng / trợ lý / hệ thống; đang stream; lỗi), nội dung câu trả lời (prose), khối code có nút chép, bước gọi công cụ (tool call), file đính kèm, file do agent tạo (file card), đề xuất hành động cần duyệt, gợi ý câu hỏi, đánh giá câu trả lời, ô soạn (Enter gửi, Dừng, menu lệnh "/"), danh sách hội thoại |
 
 Mỗi component phải có đủ:
@@ -329,5 +330,5 @@ Mỗi màn có đủ bốn tổ hợp: sáng và tối, desktop và điện tho�
 - Công cụ monorepo (pnpm workspaces + Turborepo hay tương đương), công cụ build token (Style Dictionary hay script riêng), công cụ build CSS (Lightning CSS / PostCSS).
 - Các giá trị chi tiết của thang màu, chữ, khoảng cách trong khung §5.1.
 - Thư viện biểu đồ dùng để minh hoạ.
-- Material Symbols kiểu Rounded hay Outlined.
+- ~~Material Symbols kiểu Rounded hay Outlined~~ (đã thay bằng Tabler Icons outline, 01/12/2026).
 - Cấu trúc thư mục bên trong từng gói.

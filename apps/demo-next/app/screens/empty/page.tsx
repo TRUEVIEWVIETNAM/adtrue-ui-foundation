@@ -8,10 +8,10 @@ export default function Page() {
     <DemoShell current="form">
       <Header title="Playlists" />
       <EmptyState
-        icon={<Icon name="queue_music" size={40} />}
+        icon={<Icon name="playlist" size={40} />}
         title="Chưa có playlist"
         description="Tạo playlist đầu tiên để bắt đầu lên lịch phát cho màn hình."
-        actions={<><Button asChild variant="primary"><a href="form">Tạo playlist</a></Button><Button asChild variant="ghost"><a href="#">Xem hướng dẫn</a></Button></>}
+        actions={<><Button asChild variant="filled"><a href="form">Tạo playlist</a></Button><Button asChild variant="subtle" color="gray"><a href="#">Xem hướng dẫn</a></Button></>}
       />
     </DemoShell>
   );

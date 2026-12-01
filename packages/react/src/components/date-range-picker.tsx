@@ -53,7 +53,7 @@ export function DateRangePicker({ id, legend, nameFrom = "from", nameTo = "to", 
       {field("from", fromLabel, nameFrom, r.from)}
       {field("to", toLabel, nameTo, r.to)}
       <button type="button" className="at-icon-btn at-icon-btn--sm at-daterange__toggle" aria-label={pickLabel} aria-haspopup="dialog" aria-expanded="false">
-        <Icon name="calendar_month" size={16} />
+        <Icon name="calendar-month" size={16} />
       </button>
       <div className="at-daterange__popover" role="dialog" aria-label={pickLabel} hidden />
     </fieldset>

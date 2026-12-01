@@ -3,6 +3,8 @@
 
 Class root: `at-card` · group: data
 
+Visual reference: Mantine [Card](https://mantine.dev/core/card/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 A white block with a 1px border and 8px radius.

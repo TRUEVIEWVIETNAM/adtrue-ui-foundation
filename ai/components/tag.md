@@ -3,6 +3,8 @@
 
 Class root: `at-tag` · group: data
 
+Visual reference: Mantine [Pill](https://mantine.dev/core/pill/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Removable label for active filters and selected values.
@@ -18,7 +20,7 @@ Removable label for active filters and selected values.
 ## HTML
 
 ```html
-<p class="at-stack at-stack--row at-stack--wrap at-stack--gap-2"><span class="at-tag"><span class="at-tag__label">Hà Nội</span><button class="at-tag__remove" type="button" aria-label="Bỏ Hà Nội"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></span><span class="at-tag"><span class="at-tag__label">LED</span><button class="at-tag__remove" type="button" aria-label="Bỏ LED"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></span></p>
+<p class="at-stack at-stack--row at-stack--wrap at-stack--gap-2"><span class="at-tag"><span class="at-tag__label">Hà Nội</span><button class="at-tag__remove" type="button" aria-label="Bỏ Hà Nội"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></span><span class="at-tag"><span class="at-tag__label">LED</span><button class="at-tag__remove" type="button" aria-label="Bỏ LED"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></span></p>
 ```
 
 ### States
@@ -61,15 +63,17 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
+| `variant` | `"light" \| "filled" \| "outline"` | no | light (default), filled, outline. |
+| `color` | `"info" \| "primary" \| "success" \| "warning" \| "danger" \| "gray"` | no | Default gray. |
 | `removeLabel` | `string` | no | aria-label of the remove button (e.g. "Bỏ Hà Nội"); omit for a read-only tag. |
 | `onRemove` | `MouseEventHandler<HTMLButtonElement>` | no |  |
 | `labelProps` | `HTMLAttributes<HTMLSpanElement>` | no | Extra attributes for the label span. |
 
-Also accepts: `HTMLAttributes<HTMLSpanElement>` (passed to the underlying element).
+Also accepts: `Omit<HTMLAttributes<HTMLSpanElement>, "color">` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: none
+- Modifiers: `at-tag--filled`, `at-tag--outline`, `at-tag--primary`, `at-tag--success`, `at-tag--warning`, `at-tag--danger`, `at-tag--info`, `at-tag--gray`
 - Elements: `at-tag__label`, `at-tag__remove`
 
 ## States

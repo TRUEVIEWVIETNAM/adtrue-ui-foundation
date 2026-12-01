@@ -87,7 +87,7 @@ export function toast(opts: ToastOptions): HTMLElement {
   close.setAttribute("data-at-toast-close", "");
   close.setAttribute("data-at-wired", "");
   close.addEventListener("click", () => el.remove());
-  close.innerHTML = `<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="${spriteUrl()}#at-icon-close"/></svg>`;
+  close.innerHTML = `<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="${spriteUrl()}#at-icon-x"/></svg>`;
   el.append(close);
   toaster().append(el);
   autoDismiss(el, opts.duration ?? DEFAULT_DURATION);

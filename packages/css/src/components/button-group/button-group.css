@@ -14,12 +14,12 @@
   border-left-width: 0;
 }
 .at-btn-group > .at-btn:first-child {
-  border-start-start-radius: var(--at-radius-sm);
-  border-end-start-radius: var(--at-radius-sm);
+  border-start-start-radius: var(--at-radius-md);
+  border-end-start-radius: var(--at-radius-md);
 }
 .at-btn-group > .at-btn:last-child {
-  border-start-end-radius: var(--at-radius-sm);
-  border-end-end-radius: var(--at-radius-sm);
+  border-start-end-radius: var(--at-radius-md);
+  border-end-end-radius: var(--at-radius-md);
 }
 .at-btn-group > .at-btn:focus-visible {
   position: relative;

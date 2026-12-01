@@ -3,6 +3,8 @@
 
 Class root: `at-dl` · group: data
 
+Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Label–value pairs in two columns (one on phones).

@@ -1,0 +1,158 @@
+/*
+ * Chip (Mantine-style): a checkbox or radio drawn as a pill. Pure CSS: the label span after the input carries the look.
+ * Variant when checked: filled (default), --light, --outline. Color: primary (default), --success … --gray. Size: --sm, (md), --lg.
+ */
+.at-chip {
+  --at-tone-filled: var(--at-color-primary-filled);
+  --at-tone-on-filled: var(--at-color-primary-on-filled);
+  --at-tone-light: var(--at-color-primary-light);
+  --at-tone-light-text: var(--at-color-primary-light-text);
+  --at-chip-h: var(--at-size-control-sm);
+  --at-chip-on-bg: var(--at-tone-filled);
+  --at-chip-on-fg: var(--at-tone-on-filled);
+  --at-chip-on-border: var(--at-tone-filled);
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  margin: 0;
+  vertical-align: middle;
+}
+.at-chip--primary {
+  --at-tone-filled: var(--at-color-primary-filled);
+  --at-tone-on-filled: var(--at-color-primary-on-filled);
+  --at-tone-light: var(--at-color-primary-light);
+  --at-tone-light-text: var(--at-color-primary-light-text);
+}
+.at-chip--success {
+  --at-tone-filled: var(--at-color-success-filled);
+  --at-tone-on-filled: var(--at-color-success-on-filled);
+  --at-tone-light: var(--at-color-success-light);
+  --at-tone-light-text: var(--at-color-success-light-text);
+}
+.at-chip--warning {
+  --at-tone-filled: var(--at-color-warning-filled);
+  --at-tone-on-filled: var(--at-color-warning-on-filled);
+  --at-tone-light: var(--at-color-warning-light);
+  --at-tone-light-text: var(--at-color-warning-light-text);
+}
+.at-chip--danger {
+  --at-tone-filled: var(--at-color-danger-filled);
+  --at-tone-on-filled: var(--at-color-danger-on-filled);
+  --at-tone-light: var(--at-color-danger-light);
+  --at-tone-light-text: var(--at-color-danger-light-text);
+}
+.at-chip--info {
+  --at-tone-filled: var(--at-color-info-filled);
+  --at-tone-on-filled: var(--at-color-info-on-filled);
+  --at-tone-light: var(--at-color-info-light);
+  --at-tone-light-text: var(--at-color-info-light-text);
+}
+.at-chip--gray {
+  --at-tone-filled: var(--at-color-gray-filled);
+  --at-tone-on-filled: var(--at-color-gray-on-filled);
+  --at-tone-light: var(--at-color-gray-light);
+  --at-tone-light-text: var(--at-color-gray-light-text);
+}
+.at-chip--light {
+  --at-chip-on-bg: var(--at-tone-light);
+  --at-chip-on-fg: var(--at-tone-light-text);
+  --at-chip-on-border: transparent;
+}
+.at-chip--outline {
+  --at-chip-on-bg: var(--at-color-surface);
+  --at-chip-on-fg: var(--at-tone-light-text);
+  --at-chip-on-border: var(--at-tone-light-text);
+}
+.at-chip--sm {
+  --at-chip-h: var(--at-size-control-xs);
+}
+.at-chip--lg {
+  --at-chip-h: var(--at-size-control-md);
+}
+/* The real input stays in the page (keyboard, forms) but is drawn by the label. */
+.at-chip__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.at-chip__label {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--at-space-1);
+  max-width: 100%;
+  min-height: var(--at-chip-h);
+  margin: 0;
+  padding: 0 var(--at-space-4);
+  border: 1px solid var(--at-color-border-input);
+  border-radius: var(--at-radius-full);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-sm);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-sm);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--at-duration-fast) var(--at-easing-standard), border-color var(--at-duration-fast) var(--at-easing-standard);
+}
+.at-chip__label:hover {
+  background-color: var(--at-color-surface-hover);
+}
+.at-chip__label > .at-icon {
+  display: none;
+  flex: none;
+}
+.at-chip__input:checked + .at-chip__label {
+  border-color: var(--at-chip-on-border);
+  background-color: var(--at-chip-on-bg);
+  color: var(--at-chip-on-fg);
+  padding-left: var(--at-space-3);
+}
+.at-chip__input:checked + .at-chip__label > .at-icon {
+  display: inline-block;
+}
+.at-chip__input:focus-visible + .at-chip__label {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+.at-chip__input:disabled + .at-chip__label {
+  border-color: var(--at-color-border);
+  background-color: var(--at-color-surface-subtle);
+  color: var(--at-color-text-subtle);
+  cursor: not-allowed;
+}
+@media (pointer: coarse) {
+  .at-chip__label {
+    min-height: var(--at-size-control-touch);
+  }
+}
+/* Several chips answering one question: <fieldset class="at-chip__group"> with a <legend>. */
+.at-chip__group {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.at-chip__legend {
+  float: none;
+  width: auto;
+  margin: 0 0 var(--at-space-2);
+  padding: 0;
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-sm);
+  font-weight: var(--at-font-weight-medium);
+}
+.at-chip__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--at-space-2);
+}

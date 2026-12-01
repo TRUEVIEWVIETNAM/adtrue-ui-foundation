@@ -10,7 +10,9 @@ export const formatIsoDate = (iso: string | undefined, lang = "vi") => {
   return !m ? "" : lang.startsWith("vi") ? `${m[3]}/${m[2]}/${m[1]}` : iso!;
 };
 
-export interface DatePickerProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "type"> {
+export interface DatePickerProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "type" | "size"> {
+  /** Input height xs–xl (28–52px). */
+  size?: "xs" | "sm" | "md" | "lg" | "xl";
   /** Form field name; the hidden input submits ISO yyyy-mm-dd. */
   name?: string;
   /** ISO date (controlled). */
@@ -25,7 +27,7 @@ export interface DatePickerProps extends Omit<InputHTMLAttributes<HTMLInputEleme
   id: string;
 }
 /** dd/mm/yyyy date input with a calendar popup; submits ISO through a hidden input. */
-export function DatePicker({ id, name, value, defaultValue, onValueChange, lang, pickLabel = "Chọn ngày", calendarLabel = "Lịch", className, ...rest }: DatePickerProps) {
+export function DatePicker({ size, id, name, value, defaultValue, onValueChange, lang, pickLabel = "Chọn ngày", calendarLabel = "Lịch", className, ...rest }: DatePickerProps) {
   // Last picked date: a re-render must not reset the hidden input (for type=hidden, defaultValue IS the value).
   const [picked, setPicked] = useState(defaultValue ?? "");
   // The server renders a native date input that submits ISO without JavaScript; the behavior turns it into dd/mm/yyyy text
@@ -46,7 +48,7 @@ export function DatePicker({ id, name, value, defaultValue, onValueChange, lang,
   return (
     <div ref={ref} className="at-datepicker" data-at-datepicker="" lang={lang}>
       <input
-        className={cx("at-input", "at-datepicker__input", className)}
+        className={cx("at-input", size && size !== "md" && `at-input--${size}`, "at-datepicker__input", className)}
         id={id}
         type={upgraded ? "text" : "date"}
         name={upgraded ? undefined : name}
@@ -55,7 +57,7 @@ export function DatePicker({ id, name, value, defaultValue, onValueChange, lang,
       />
       <input type="hidden" data-at-iso={id} name={upgraded ? name : undefined} defaultValue={iso} />
       <button type="button" className="at-icon-btn at-icon-btn--sm at-datepicker__toggle" aria-label={pickLabel} aria-haspopup="dialog" aria-expanded="false">
-        <Icon name="calendar_month" size={16} />
+        <Icon name="calendar-month" size={16} />
       </button>
       <div className="at-datepicker__popover" role="dialog" aria-label={calendarLabel} hidden />
     </div>

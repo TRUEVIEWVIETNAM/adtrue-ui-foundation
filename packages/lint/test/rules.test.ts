@@ -130,4 +130,48 @@ describe("lint rules", () => {
       expect(scan(ext, r.good).filter((id) => id === r.id), `${r.id} good`).toEqual([]);
     }
   });
+
+  it("AT-ICON-01 flags an icon name missing from the sprite, with the Tabler name as fix", () => {
+    const f = scanFile("x.html", '<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron_left"/></svg>');
+    const hit = f.find((x) => x.ruleId === "AT-ICON-01");
+    expect(hit, JSON.stringify(f)).toBeDefined();
+    expect(hit!.fix).toContain("chevron-left");
+    expect(scanFile("x.tsx", 'export const A = () => <Icon name="delete" size={16} />;').some((x) => x.ruleId === "AT-ICON-01")).toBe(true);
+    expect(scanFile("x.html", '<svg class="at-icon"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg>').some((x) => x.ruleId === "AT-ICON-01")).toBe(false);
+  });
+
+  it("AT-VARIANT-01: a color modifier without a variant on a button", () => {
+    const f = scanFile("x.html", '<button class="at-btn at-btn--primary" type="button">Lưu</button>');
+    const hit = f.find((x) => x.ruleId === "AT-VARIANT-01");
+    expect(hit, JSON.stringify(f)).toBeDefined();
+    expect(hit!.fix).toContain("at-btn--filled");
+    expect(scanFile("x.html", '<button class="at-btn at-btn--filled at-btn--danger" type="button">Xoá</button>').some((x) => x.ruleId === "AT-VARIANT-01")).toBe(false);
+    expect(scanFile("x.tsx", 'export const A = () => <button className="at-btn at-btn--danger" type="button">Xoá</button>;').some((x) => x.ruleId === "AT-VARIANT-01")).toBe(true);
+  });
+
+  it("old button modifiers are in the migrate map", () => {
+    for (const [from, to] of [["at-btn--secondary", ""], ["at-btn--ghost", "at-btn--subtle at-btn--gray"]] as const) {
+      const f = legacyFindings("x.html", `<button class="at-btn ${from}" type="button">X</button>`);
+      expect(f.some((x) => x.message.includes(from)), from).toBe(true);
+      if (to) expect(f.find((x) => x.message.includes(from))!.fix, from).toContain(to);
+    }
+  });
+});
+
+
+describe("final review: renamed 1.0 names and variant checks everywhere", () => {
+  it("default check flags classes and tokens renamed in 1.0 with the new name", () => {
+    const f = scanFile("a.html", '<button class="at-btn at-btn--ghost">Huỷ</button>');
+    const hit = f.find((x) => x.ruleId === "AT-MIGRATE-01")!;
+    expect(hit.fix).toContain("at-btn--subtle at-btn--gray");
+    expect(f.some((x) => x.ruleId === "AT-CLASS-01")).toBe(false);
+    expect(scanFile("a.css", ".x { background: var(--at-color-primary-subtle); }").find((x) => x.ruleId === "AT-MIGRATE-01")!.fix).toContain("--at-color-primary-light");
+    expect(scanFile("a.css", ".x { box-shadow: var(--at-shadow-overlay); }").some((x) => x.ruleId === "AT-MIGRATE-01")).toBe(true);
+  });
+  it("AT-VARIANT-01 also reads cn()/clsx() calls and PHP class arrays", () => {
+    expect(ids("x.tsx", 'export const A = () => <a className={cn("at-btn at-btn--primary", x)}>A</a>;')).toContain("AT-VARIANT-01");
+    expect(ids("x.tsx", 'export const A = () => <a className={clsx("at-btn", "at-btn--danger")}>A</a>;')).toContain("AT-VARIANT-01");
+    expect(ids("t.php", "<?php $b['#attributes'] = array('class' => array('at-btn', 'at-btn--primary'));")).toContain("AT-VARIANT-01");
+    expect(ids("t.php", "<?php $b['#attributes'] = array('class' => array('at-btn', 'at-btn--filled', 'at-btn--danger'));")).not.toContain("AT-VARIANT-01");
+  });
 });

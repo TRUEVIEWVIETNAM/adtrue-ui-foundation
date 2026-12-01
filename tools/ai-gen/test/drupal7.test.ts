@@ -38,7 +38,7 @@ describe("Drupal 7 samples", () => {
     expect(document.querySelector(".at-select > select.at-select__control")).toBeTruthy();
     expect(document.querySelector("label.at-checkbox > input.at-checkbox__input")).toBeTruthy();
     expect(document.querySelector("fieldset.at-radio__group > legend.at-radio__legend")).toBeTruthy();
-    expect(document.querySelector('input[type="submit"].at-btn.at-btn--primary')).toBeTruthy();
+    expect(document.querySelector('input[type="submit"].at-btn.at-btn--filled')).toBeTruthy();
     expect(document.querySelector(".form-item")).toBeNull();
   });
 
@@ -95,6 +95,15 @@ describe("Drupal 7 samples", () => {
     expect(document.querySelector("#edit-bare")).toBeTruthy();
   });
 
+  it("final review: pre-1.0 #adtrue_variant values map to variant × color", () => {
+    const document = dom(php("render-form.php", "property", "more"));
+    const cls = (v: string) => document.querySelector(`input[value="${v}"]`)!.className;
+    expect(cls("Cũ chính")).toBe("at-btn at-btn--filled");
+    expect(cls("Cũ phụ")).toBe("at-btn");
+    expect(cls("Cũ ghost")).toBe("at-btn at-btn--subtle at-btn--gray");
+    expect(cls("Cũ xoá")).toBe("at-btn at-btn--filled at-btn--danger");
+  });
+
   it("review: every button is type=submit, as in core", () => {
     const document = dom(php("render-form.php", "property", "more"));
     const del = document.querySelector('input[value="Xoá"]')!;
@@ -126,7 +135,7 @@ describe("Drupal 7 samples", () => {
 
   it("review: the sprite URL points at the active theme, also in module templates", () => {
     const html = php("render-page.php");
-    expect(html).toContain('href="/sites/all/themes/adtrue_demo/adtrue-ui/icons/sprite.svg#at-icon-menu"');
+    expect(html).toContain('href="/sites/all/themes/adtrue_demo/adtrue-ui/icons/sprite.svg#at-icon-menu-2"');
     expect(html).not.toContain("modules/custom/screens/adtrue-ui");
   });
 

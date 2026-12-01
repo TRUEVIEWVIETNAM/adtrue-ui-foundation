@@ -58,7 +58,7 @@ export default defineComponent({
   ],
   "mistakes": [
     {
-      "bad": "<details class=\"at-tool-call\" style=\"background: var(--at-color-danger-subtle)\">",
+      "bad": "<details class=\"at-tool-call\" style=\"background: var(--at-color-danger-light)\">",
       "good": "<details class=\"at-tool-call\" data-state=\"error\">",
       "why": "Status shows as a dot and text; the block is never filled with a status color."
     }

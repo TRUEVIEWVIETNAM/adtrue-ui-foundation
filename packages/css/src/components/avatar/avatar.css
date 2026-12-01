@@ -4,8 +4,8 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: var(--at-space-8);
-  height: var(--at-space-8);
+  width: var(--at-size-avatar-md);
+  height: var(--at-size-avatar-md);
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--at-color-border);
@@ -19,14 +19,14 @@
   vertical-align: middle;
 }
 .at-avatar--sm {
-  width: var(--at-space-6);
-  height: var(--at-space-6);
+  width: var(--at-size-avatar-sm);
+  height: var(--at-size-avatar-sm);
   font-size: var(--at-font-size-xs);
 }
 .at-avatar--lg {
-  width: var(--at-space-10);
-  height: var(--at-space-10);
-  font-size: var(--at-font-size-sm);
+  width: var(--at-size-avatar-lg);
+  height: var(--at-size-avatar-lg);
+  font-size: var(--at-font-size-md);
 }
 .at-avatar__image {
   display: block;

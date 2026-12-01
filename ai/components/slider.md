@@ -3,6 +3,8 @@
 
 Class root: `at-slider` · group: input
 
+Visual reference: Mantine [Slider](https://mantine.dev/core/slider/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Pick a value within a range.

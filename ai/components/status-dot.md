@@ -70,7 +70,7 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `status` | `"success" \| "warning" \| "danger" \| "info" \| "neutral"` | yes |  |
+| `status` | `"info" \| "success" \| "warning" \| "danger" \| "neutral"` | yes |  |
 | `as` | `"span" \| "li"` | no |  |
 | `textProps` | `HTMLAttributes<HTMLSpanElement>` | no | Extra attributes for the text span. |
 

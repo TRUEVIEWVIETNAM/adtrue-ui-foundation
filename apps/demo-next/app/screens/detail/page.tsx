@@ -21,10 +21,10 @@ export default function Page() {
         description={<StatusDot status="danger">Offline 3 giờ</StatusDot>}
         actions={
           <DropdownMenu label="Thao tác" align="end">
-            <MenuItem href="form" icon="edit">Sửa</MenuItem>
+            <MenuItem href="form" icon="pencil">Sửa</MenuItem>
             <MenuItem href="#" icon="download">Tải nhật ký</MenuItem>
             <MenuSeparator />
-            <MenuItem danger icon="delete">Xoá màn hình</MenuItem>
+            <MenuItem danger icon="trash">Xoá màn hình</MenuItem>
           </DropdownMenu>
         }
       />

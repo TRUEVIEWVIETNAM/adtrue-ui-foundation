@@ -39,7 +39,7 @@ describe("check --migrate", () => {
     const f = legacyFindings("page.tpl.php", '<a class="btn btn-primary <?php print $classes; ?>" href="#">Lưu</a>');
     expect(f.map((x) => x.message)).toEqual([expect.stringContaining('"btn"'), expect.stringContaining('"btn-primary"')]);
     expect(f.every((x) => x.ruleId === "AT-MIGRATE-01")).toBe(true);
-    expect(f[1].fix).toContain("at-btn at-btn--primary");
+    expect(f[1].fix).toContain("at-btn at-btn--filled");
     expect(f.some((x) => x.message.includes("$classes") || x.message.includes("print"))).toBe(false);
   });
 
@@ -55,7 +55,7 @@ describe("check --migrate", () => {
     expect(f[0].fix).toContain("--at-color-success");
     const g = legacyFindings("list.tpl.php", '<i class="fa fa-wrench"></i>');
     expect(g.map((x) => x.message.match(/"([^"]+)"/)![1])).toEqual(["fa", "fa-wrench"]);
-    expect(g[1].fix).toContain("build");
+    expect(g[1].fix).toContain("tool");
   });
 
   const names = (file: string, src: string) => legacyFindings(file, src).map((x) => /"([^"]+)"/.exec(x.message)![1]);
@@ -119,10 +119,10 @@ describe("adtrue-ui check --migrate (CLI)", () => {
     execFileSync("pnpm", ["build"], { cwd: join(__dirname, ".."), stdio: "ignore" });
     dirty = mkdtempSync(join(tmpdir(), "at-mig-"));
     writeFileSync(join(dirty, "a.tpl.php"), '<a class="btn btn-primary" href="#">Lưu</a>');
-    writeFileSync(join(dirty, "b.tpl.php"), '<a class="at-btn at-btn--primary" href="#">Lưu</a>');
+    writeFileSync(join(dirty, "b.tpl.php"), '<a class="at-btn at-btn--filled" href="#">Lưu</a>');
     clean = mkdtempSync(join(tmpdir(), "at-mig-"));
     mkdirSync(join(clean, "t"));
-    writeFileSync(join(clean, "t", "b.tpl.php"), '<a class="at-btn at-btn--primary" href="#">Lưu</a>');
+    writeFileSync(join(clean, "t", "b.tpl.php"), '<a class="at-btn at-btn--filled" href="#">Lưu</a>');
   });
 
   it("--migrate prints progress and exits 1 while legacy classes remain", () => {
@@ -143,5 +143,16 @@ describe("adtrue-ui check --migrate (CLI)", () => {
     const out = JSON.parse(r.stdout);
     expect(out.progress).toEqual({ files: 2, clean: 1 });
     expect(out.findings.length).toBe(2);
+  });
+});
+
+describe("tokens renamed for the Mantine-style 1.0", () => {
+  it("renamed tokens are in the migrate map", async () => {
+    const { lookup } = await import("../src/migrate");
+    expect(lookup("var", "--at-color-danger-subtle")?.to).toBe("--at-color-danger-light");
+    expect(lookup("var", "--at-color-primary-subtle")?.to).toBe("--at-color-primary-light");
+    expect(lookup("var", "--at-color-success-text")?.to).toBe("--at-color-success-light-text");
+    expect(lookup("var", "--at-shadow-overlay")?.to).toBe("--at-shadow-md");
+    expect(lookup("var", "--at-shadow-dialog")?.to).toBe("--at-shadow-xl");
   });
 });

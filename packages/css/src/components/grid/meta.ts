@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-grid",
+  "mantine": "core/grid",
   "modifiers": [
     "cols-2",
     "cols-3",

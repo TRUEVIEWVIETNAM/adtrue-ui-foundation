@@ -4,10 +4,10 @@ import { Icon } from "@adtrue/icons";
 export default function Example() {
   return (
     <Stack direction="row" wrap gap={2}>
-      <Button variant="primary" icon={<Icon name="add" size={16} />}>Thêm màn hình</Button>
-      <Button variant="secondary">Xuất báo cáo</Button>
-      <Button variant="ghost">Huỷ</Button>
-      <Button variant="danger" icon={<Icon name="delete" size={16} />}>Xoá</Button>
+      <Button variant="filled" icon={<Icon name="plus" size={16} />}>Thêm màn hình</Button>
+      <Button>Xuất báo cáo</Button>
+      <Button variant="subtle" color="gray">Huỷ</Button>
+      <Button variant="filled" color="danger" icon={<Icon name="trash" size={16} />}>Xoá</Button>
     </Stack>
   );
 }

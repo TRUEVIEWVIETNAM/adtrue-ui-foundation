@@ -7,7 +7,7 @@ const commands = [
 ];
 const tools = (
   <>
-    <IconButton size="sm" label="Hội thoại mới" icon="add" />
+    <IconButton size="sm" label="Hội thoại mới" icon="plus" />
     <IconButton size="sm" label="Lịch sử" icon="history" />
   </>
 );

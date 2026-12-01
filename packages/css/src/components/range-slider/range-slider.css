@@ -1,0 +1,124 @@
+/*
+ * Range slider: two native range inputs (name per bound). Without JS they stack, each with its own name;
+ * with JS (data-state="ready") they share one track with two thumbs and a filled segment between them.
+ */
+.at-range-slider {
+  --at-range-from: 0%;
+  --at-range-to: 100%;
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--at-font-sans);
+}
+.at-range-slider__legend {
+  float: none;
+  width: auto;
+  margin: 0 0 var(--at-space-1);
+  padding: 0;
+  color: var(--at-color-text);
+  font-size: var(--at-font-size-sm);
+  font-weight: var(--at-font-weight-medium);
+}
+.at-range-slider__input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: var(--at-size-control-sm);
+  margin: 0;
+  padding: 0;
+  accent-color: var(--at-color-primary);
+  cursor: pointer;
+}
+.at-range-slider__input:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+.at-range-slider__input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+/* With JS: one track. */
+.at-range-slider[data-state="ready"] {
+  min-height: var(--at-size-control-md);
+}
+.at-range-slider[data-state="ready"]::before,
+.at-range-slider[data-state="ready"]::after {
+  content: "";
+  position: absolute;
+  bottom: calc(var(--at-size-control-md) / 2 - 3px);
+  height: 6px;
+  border-radius: var(--at-radius-full);
+}
+.at-range-slider[data-state="ready"]::before {
+  right: 0;
+  left: 0;
+  background-color: var(--at-color-gray-light);
+}
+/* The selected segment between the two thumbs. */
+.at-range-slider[data-state="ready"]::after {
+  left: var(--at-range-from);
+  width: calc(var(--at-range-to) - var(--at-range-from));
+  background-color: var(--at-color-primary);
+}
+.at-range-slider[data-state="ready"] > .at-range-slider__input {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--at-size-control-md);
+  background: transparent;
+  pointer-events: none;
+  appearance: none;
+}
+.at-range-slider[data-state="ready"] > .at-range-slider__input[data-top] {
+  z-index: 1;
+}
+.at-range-slider[data-state="ready"] > .at-range-slider__input::-webkit-slider-runnable-track {
+  background: transparent;
+}
+.at-range-slider[data-state="ready"] > .at-range-slider__input::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--at-color-primary);
+  border-radius: var(--at-radius-full);
+  background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-xs);
+  cursor: pointer;
+  pointer-events: auto;
+  appearance: none;
+}
+.at-range-slider[data-state="ready"] > .at-range-slider__input::-moz-range-track {
+  background: transparent;
+}
+.at-range-slider[data-state="ready"] > .at-range-slider__input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--at-color-primary);
+  border-radius: var(--at-radius-full);
+  background-color: var(--at-color-surface);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.at-range-slider__value {
+  display: block;
+  margin: 0 0 var(--at-space-1);
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+  font-feature-settings: "tnum" 1;
+}
+/* With JS both inputs cover the whole track: draw focus on the thumb being moved, not on the track. */
+.at-range-slider[data-state="ready"] > .at-range-slider__input:focus-visible {
+  outline: none;
+}
+.at-range-slider[data-state="ready"] > .at-range-slider__input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+.at-range-slider[data-state="ready"] > .at-range-slider__input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}

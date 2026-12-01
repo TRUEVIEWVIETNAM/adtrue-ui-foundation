@@ -48,7 +48,7 @@
   min-height: 36px;
   margin: 0;
   padding: var(--at-space-2) var(--at-space-3);
-  border-radius: var(--at-radius-sm);
+  border-radius: var(--at-radius-md);
   color: inherit;
   font-weight: var(--at-font-weight-medium);
   text-decoration: none;
@@ -94,6 +94,6 @@
 }
 @media (pointer: coarse) {
   .at-sidebar__item {
-    min-height: 44px;
+    min-height: var(--at-size-control-touch);
   }
 }

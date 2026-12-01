@@ -19,13 +19,13 @@ A file attached to a question (in the composer or in a message): icon or thumbna
 ## HTML
 
 ```html
-<ul class="at-attachment__list" aria-label="File đính kèm"><li class="at-attachment"><span class="at-attachment__icon" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-table_chart"/></svg></span><span class="at-attachment__name">lich-phat-thang-12.xlsx</span><span class="at-attachment__size">24 KB</span><button class="at-icon-btn at-icon-btn--sm at-attachment__remove" type="button" aria-label="Bỏ lich-phat-thang-12.xlsx"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></li><li class="at-attachment at-attachment--image"><img class="at-attachment__thumb" src="/adtrue-ui/brand/logo.png" alt=""><span class="at-attachment__name">anh-man-hinh.png</span><span class="at-attachment__size">310 KB</span><button class="at-icon-btn at-icon-btn--sm at-attachment__remove" type="button" aria-label="Bỏ anh-man-hinh.png"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></li></ul>
+<ul class="at-attachment__list" aria-label="File đính kèm"><li class="at-attachment"><span class="at-attachment__icon" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-table"/></svg></span><span class="at-attachment__name">lich-phat-thang-12.xlsx</span><span class="at-attachment__size">24 KB</span><button class="at-icon-btn at-icon-btn--sm at-attachment__remove" type="button" aria-label="Bỏ lich-phat-thang-12.xlsx"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></li><li class="at-attachment at-attachment--image"><img class="at-attachment__thumb" src="/adtrue-ui/brand/logo.png" alt=""><span class="at-attachment__name">anh-man-hinh.png</span><span class="at-attachment__size">310 KB</span><button class="at-icon-btn at-icon-btn--sm at-attachment__remove" type="button" aria-label="Bỏ anh-man-hinh.png"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></li></ul>
 ```
 
 ### States
 
 ```html
-<ul class="at-attachment__list" aria-label="File đính kèm"><li class="at-attachment"><span class="at-attachment__icon" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-draft"/></svg></span><span class="at-attachment__name">video-khuyen-mai.mp4</span><span class="at-attachment__size">18 MB</span><span class="at-progress at-attachment__progress" role="progressbar" aria-label="Đang tải video-khuyen-mai.mp4" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 45%"><span class="at-progress__bar"></span></span><button class="at-icon-btn at-icon-btn--sm at-attachment__remove" type="button" aria-label="Bỏ video-khuyen-mai.mp4"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-close"/></svg></button></li><li class="at-attachment"><span class="at-attachment__icon" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-picture_as_pdf"/></svg></span><span class="at-attachment__name">bao-cao.pdf</span><span class="at-attachment__size">1,2 MB</span></li></ul>
+<ul class="at-attachment__list" aria-label="File đính kèm"><li class="at-attachment"><span class="at-attachment__icon" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-file"/></svg></span><span class="at-attachment__name">video-khuyen-mai.mp4</span><span class="at-attachment__size">18 MB</span><span class="at-progress at-attachment__progress" role="progressbar" aria-label="Đang tải video-khuyen-mai.mp4" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 45%"><span class="at-progress__bar"></span></span><button class="at-icon-btn at-icon-btn--sm at-attachment__remove" type="button" aria-label="Bỏ video-khuyen-mai.mp4"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></li><li class="at-attachment"><span class="at-attachment__icon" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-file-type-pdf"/></svg></span><span class="at-attachment__name">bao-cao.pdf</span><span class="at-attachment__size">1,2 MB</span></li></ul>
 ```
 
 ## React
@@ -40,7 +40,7 @@ import { ADTRUE_UI_BASE } from "@adtrue/icons";
 export default function Example() {
   return (
     <AttachmentList aria-label="File đính kèm">
-      <Attachment name="lich-phat-thang-12.xlsx" size="24 KB" kind="table_chart" />
+      <Attachment name="lich-phat-thang-12.xlsx" size="24 KB" kind="table" />
       <Attachment name="anh-man-hinh.png" size="310 KB" thumb={`${ADTRUE_UI_BASE}/brand/logo.png`} />
     </AttachmentList>
   );
@@ -55,8 +55,8 @@ import { Attachment, AttachmentList } from "@adtrue/react";
 export default function Example() {
   return (
     <AttachmentList aria-label="File đính kèm">
-      <Attachment name="video-khuyen-mai.mp4" size="18 MB" kind="draft" progress={45} />
-      <Attachment name="bao-cao.pdf" size="1,2 MB" kind="picture_as_pdf" removable={false} />
+      <Attachment name="video-khuyen-mai.mp4" size="18 MB" kind="file" progress={45} />
+      <Attachment name="bao-cao.pdf" size="1,2 MB" kind="file-type-pdf" removable={false} />
     </AttachmentList>
   );
 }
@@ -68,7 +68,7 @@ export default function Example() {
 |---|---|---|---|
 | `name` | `string` | yes |  |
 | `size` | `string` | yes | Human size ("24 KB"). |
-| `kind` | `"warning" \| "info" \| "dashboard" \| "smart_toy" \| "perm_media" \| "queue_music" \| "calendar_month" \| "inbox" \| "monitor" \| "hub" \| "devices" \| "lan" \| "bar_chart" \| "settings" \| "person" \| "group" \| "apartment" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "add" \| "edit" \| "delete" \| "download" \| "upload" \| "filter_list" \| "more_vert" \| "chevron_left" \| "chevron_right" \| "keyboard_arrow_down" \| "close" \| "check" \| "error" \| "check_circle" \| "menu" \| "dark_mode" \| "light_mode" \| "language" \| "visibility" \| "visibility_off" \| "chat" \| "send" \| "stop" \| "attach_file" \| "content_copy" \| "thumb_up" \| "thumb_down" \| "build" \| "description" \| "table_chart" \| "picture_as_pdf" \| "draft" \| "image" \| "arrow_downward" \| "schedule" \| "more_horiz"` | no | File-type icon (ignored when `thumb` is set). |
+| `kind` | `"layout-dashboard" \| "robot" \| "photo-video" \| "playlist" \| "calendar-month" \| "inbox" \| "device-desktop" \| "affiliate" \| "devices" \| "network" \| "chart-bar" \| "settings" \| "user" \| "users" \| "building" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "plus" \| "pencil" \| "trash" \| "download" \| "upload" \| "filter" \| "dots-vertical" \| "chevron-left" \| "chevron-right" \| "chevron-down" \| "chevron-up" \| "bell" \| "x" \| "check" \| "info-circle" \| "alert-triangle" \| "alert-circle" \| "circle-check" \| "menu-2" \| "moon" \| "sun" \| "world" \| "eye" \| "eye-off" \| "message" \| "send" \| "player-stop" \| "paperclip" \| "copy" \| "thumb-up" \| "thumb-down" \| "tool" \| "file-text" \| "table" \| "file-type-pdf" \| "file" \| "photo" \| "arrow-down" \| "clock" \| "dots" \| "minus" \| "calendar-time" \| "calendar-event" \| "keyboard" \| "loader-2" \| "tag"` | no | File-type icon (ignored when `thumb` is set). |
 | `thumb` | `string` | no | Image preview URL. |
 | `progress` | `number` | no | Upload progress 0–100. |
 | `removable` | `boolean` | no | Show the remove button (default true). |

@@ -3,6 +3,8 @@
 
 Class root: `at-switch` · group: input
 
+Visual reference: Mantine [Switch](https://mantine.dev/core/switch/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Turns a setting on or off immediately.
@@ -62,13 +64,14 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
+| `size` | `"sm" \| "md" \| "lg"` | no | Box size: sm 16px, md 20px (default), lg 24px. |
 | `label` | `ReactNode` | yes |  |
 
-Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role">` (passed to the underlying element).
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role" | "size">` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: none
+- Modifiers: `at-switch--sm`, `at-switch--lg`
 - Elements: `at-switch__input`, `at-switch__track`, `at-switch__label`
 
 ## States

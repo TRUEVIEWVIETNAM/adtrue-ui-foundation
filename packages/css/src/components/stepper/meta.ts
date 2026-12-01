@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-stepper",
+  "mantine": "core/stepper",
   "noJs": "Fully static.",
   "a11y": [],
   "elements": [

@@ -16,16 +16,16 @@
   background-color: var(--at-color-surface);
   color: var(--at-color-text);
   font-family: var(--at-font-sans);
-  font-size: var(--at-font-size-sm);
+  font-size: var(--at-font-size-table);
   line-height: var(--at-line-height-sm);
   font-feature-settings: "tnum" 1;
 }
 .at-table th,
 .at-table td {
   box-sizing: border-box;
-  height: 40px;
+  height: 44px;
   margin: 0;
-  padding: var(--at-space-2) var(--at-space-3);
+  padding: var(--at-space-3) var(--at-space-4);
   border-bottom: 1px solid var(--at-color-border);
   text-align: left;
   vertical-align: middle;
@@ -34,8 +34,8 @@
 .at-table th {
   background-color: var(--at-color-surface-subtle);
   color: var(--at-color-text-muted);
-  font-size: var(--at-font-size-xs);
-  font-weight: var(--at-font-weight-medium);
+  font-size: var(--at-font-size-sm);
+  font-weight: var(--at-font-weight-semibold);
   line-height: var(--at-line-height-xs);
   white-space: nowrap;
 }
@@ -210,4 +210,17 @@
 }
 .at-table__bulk-count {
   font-weight: var(--at-font-weight-semibold);
+}
+/* Mantine-style table options */
+.at-table--striped tbody tr:nth-child(even) {
+  background-color: var(--at-color-surface-subtle);
+}
+.at-table--bordered th + th,
+.at-table--bordered td + td {
+  border-left: 1px solid var(--at-color-border);
+}
+.at-table--sticky-header thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }

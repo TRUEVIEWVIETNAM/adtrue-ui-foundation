@@ -40,7 +40,7 @@ export function createDialogComponent(root: "at-dialog" | "at-drawer", displayNa
           </h2>
           {closeLabel && (
             <button className="at-icon-btn" type="button" aria-label={closeLabel} data-at-dialog-close="">
-              <Icon name="close" size={20} />
+              <Icon name="x" size={20} />
             </button>
           )}
         </header>

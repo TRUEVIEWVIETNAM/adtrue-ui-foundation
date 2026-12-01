@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-progress",
+  "mantine": "core/progress",
   "noJs": "Fully static.",
   "a11y": [
     "role=\"progressbar\" with aria-valuenow/min/max; set the width with style=\"--at-progress: 40%\"."

@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-code",
+  "mantine": "x/code-highlight",
   "behavior": "copy",
   "elements": [
     "head",

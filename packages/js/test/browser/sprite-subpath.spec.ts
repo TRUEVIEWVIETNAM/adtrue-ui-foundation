@@ -34,8 +34,8 @@ test("icons resolve under a sub path without configuration", async ({ page: p })
   await p.goto("http://at.test/sub/page.html");
   // Same origin as the page, so the path is origin-relative (matches icons rendered by @adtrue/react).
   const tagIcon = p.locator(".at-tag__remove use");
-  await expect(tagIcon).toHaveAttribute("href", "/sub/adtrue-ui/icons/sprite.svg#at-icon-close");
-  await expect(p.locator(".at-datepicker__toggle use")).toHaveAttribute("href", "/sub/adtrue-ui/icons/sprite.svg#at-icon-calendar_month");
+  await expect(tagIcon).toHaveAttribute("href", "/sub/adtrue-ui/icons/sprite.svg#at-icon-x");
+  await expect(p.locator(".at-datepicker__toggle use")).toHaveAttribute("href", "/sub/adtrue-ui/icons/sprite.svg#at-icon-calendar-month");
   await expect.poll(() => requested).toContain("http://at.test/sub/adtrue-ui/icons/sprite.svg");
   expect(notFound).toEqual([]);
 });

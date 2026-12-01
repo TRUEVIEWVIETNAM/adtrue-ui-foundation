@@ -36,9 +36,9 @@ export function AssistantChat({ n, panel }: { n: string; panel?: boolean }) {
     }, 600);
   };
   const tools: ReactNode = panel ? (
-    <><IconButton size="sm" label="Hội thoại mới" icon="add" /><IconButton size="sm" label="Đóng trợ lý" icon="close" data-at-dialog-close="" /></>
+    <><IconButton size="sm" label="Hội thoại mới" icon="plus" /><IconButton size="sm" label="Đóng trợ lý" icon="x" data-at-dialog-close="" /></>
   ) : (
-    <><IconButton size="sm" label="Hội thoại mới" icon="add" /><IconButton size="sm" label="Lịch sử hội thoại" icon="history" data-at-dialog-open="as-history" aria-haspopup="dialog" /></>
+    <><IconButton size="sm" label="Hội thoại mới" icon="plus" /><IconButton size="sm" label="Lịch sử hội thoại" icon="history" data-at-dialog-open="as-history" aria-haspopup="dialog" /></>
   );
   return (
     <Chat title="Trợ lý AI" titleId={`${n}-t`} variant={panel ? "panel" : "page"} tools={tools}>
@@ -51,7 +51,7 @@ export function AssistantChat({ n, panel }: { n: string; panel?: boolean }) {
             <ToolCall status="done" name="export_report" time="1,1 giây" io={'{"format": "xlsx", "rows": 2}'} />
           </ToolCallGroup>
           <Prose><p>Có <strong>2 màn hình offline</strong> ở Hà Nội:</p><ul><li>Vincom Bà Triệu · LED 01 (3 giờ)</li><li>Royal City · LCD 04 (25 phút)</li></ul></Prose>
-          <FileCard id={`${n}-fc-1`} name="man-hinh-offline-ha-noi.xlsx" format="Excel" size="9 KB" icon="table_chart" href="#" />
+          <FileCard id={`${n}-fc-1`} name="man-hinh-offline-ha-noi.xlsx" format="Excel" size="9 KB" icon="table" href="#" />
           <Proposal titleId={`${n}-pr-1`} title="Khởi động lại Vincom Bà Triệu · LED 01" reason="Màn hình offline 3 giờ; lần khởi động lại gần nhất đã khắc phục lỗi tương tự." scope="Ảnh hưởng: 1 màn hình" />
         </Message>
         <Suggestions aria-label="Gợi ý câu hỏi">

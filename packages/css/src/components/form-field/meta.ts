@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-field",
+  "mantine": "core/input",
   "group": "input",
   "noJs": "Fully static (native control).",
   "a11y": [

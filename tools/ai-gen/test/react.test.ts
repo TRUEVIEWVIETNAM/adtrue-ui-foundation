@@ -26,8 +26,8 @@ describe("React in the AI files", () => {
     expect(button.client).toBe(false);
     const variant = button.props.find((p: { name: string }) => p.name === "variant");
     expect(variant.required).toBe(false);
-    expect(variant.type).toMatch(/"primary"/);
-    expect(variant.type).toMatch(/"secondary"/);
+    expect(variant.type).toMatch(/"filled"/);
+    expect(variant.type).toMatch(/"subtle"/);
     expect(json.components["date-picker"].react.client).toBe(true);
     expect(json.components["date-picker"].react.props.find((p: { name: string }) => p.name === "id").required).toBe(true);
   });

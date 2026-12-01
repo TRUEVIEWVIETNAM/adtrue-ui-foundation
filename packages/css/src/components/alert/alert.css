@@ -1,23 +1,32 @@
+/*
+ * Alert (Mantine-style). Variant: light (default), --filled, --outline. Color: info (default), --primary,
+ * --success, --warning, --danger, --gray. role="status" for info / success, role="alert" for warning / danger.
+ */
 .at-alert {
+  --at-tone-filled: var(--at-color-info-filled);
+  --at-tone-on-filled: var(--at-color-info-on-filled);
+  --at-tone-light: var(--at-color-info-light);
+  --at-tone-light-text: var(--at-color-info-light-text);
+  --at-alert-bg: var(--at-tone-light);
+  --at-alert-fg: var(--at-tone-light-text);
+  --at-alert-border: transparent;
   box-sizing: border-box;
   display: flex;
   align-items: flex-start;
   gap: var(--at-space-3);
   margin: 0;
-  padding: var(--at-space-3) var(--at-space-4);
-  border: 1px solid transparent;
-  border-left: 3px solid var(--at-color-info);
+  padding: var(--at-space-4);
+  border: 1px solid var(--at-alert-border);
   border-radius: var(--at-radius-md);
-  background-color: var(--at-color-info-subtle);
-  color: var(--at-color-info-text);
+  background-color: var(--at-alert-bg);
+  color: var(--at-alert-fg);
   font-family: var(--at-font-sans);
   font-size: var(--at-font-size-md);
   line-height: var(--at-line-height-md);
 }
 .at-alert > .at-icon {
   flex: none;
-  margin: var(--at-space-1) 0 0;
-  fill: currentColor;
+  margin: 0;
 }
 .at-alert__body {
   flex: 1;
@@ -37,30 +46,54 @@
 }
 .at-alert__dismiss {
   flex: none;
-  margin: 0;
+  margin: calc(-1 * var(--at-space-1)) calc(-1 * var(--at-space-1)) 0 0;
 }
 .at-alert__dismiss .at-icon-btn {
   color: inherit;
 }
+.at-alert--primary {
+  --at-tone-filled: var(--at-color-primary-filled);
+  --at-tone-on-filled: var(--at-color-primary-on-filled);
+  --at-tone-light: var(--at-color-primary-light);
+  --at-tone-light-text: var(--at-color-primary-light-text);
+}
 .at-alert--success {
-  border-left-color: var(--at-color-success);
-  background-color: var(--at-color-success-subtle);
-  color: var(--at-color-success-text);
+  --at-tone-filled: var(--at-color-success-filled);
+  --at-tone-on-filled: var(--at-color-success-on-filled);
+  --at-tone-light: var(--at-color-success-light);
+  --at-tone-light-text: var(--at-color-success-light-text);
 }
 .at-alert--warning {
-  border-left-color: var(--at-color-warning);
-  background-color: var(--at-color-warning-subtle);
-  color: var(--at-color-warning-text);
+  --at-tone-filled: var(--at-color-warning-filled);
+  --at-tone-on-filled: var(--at-color-warning-on-filled);
+  --at-tone-light: var(--at-color-warning-light);
+  --at-tone-light-text: var(--at-color-warning-light-text);
 }
 .at-alert--danger {
-  border-left-color: var(--at-color-danger);
-  background-color: var(--at-color-danger-subtle);
-  color: var(--at-color-danger-text);
+  --at-tone-filled: var(--at-color-danger-filled);
+  --at-tone-on-filled: var(--at-color-danger-on-filled);
+  --at-tone-light: var(--at-color-danger-light);
+  --at-tone-light-text: var(--at-color-danger-light-text);
 }
 .at-alert--info {
-  border-left-color: var(--at-color-info);
-  background-color: var(--at-color-info-subtle);
-  color: var(--at-color-info-text);
+  --at-tone-filled: var(--at-color-info-filled);
+  --at-tone-on-filled: var(--at-color-info-on-filled);
+  --at-tone-light: var(--at-color-info-light);
+  --at-tone-light-text: var(--at-color-info-light-text);
+}
+.at-alert--gray {
+  --at-tone-filled: var(--at-color-gray-filled);
+  --at-tone-on-filled: var(--at-color-gray-on-filled);
+  --at-tone-light: var(--at-color-gray-light);
+  --at-tone-light-text: var(--at-color-gray-light-text);
+}
+.at-alert--filled {
+  --at-alert-bg: var(--at-tone-filled);
+  --at-alert-fg: var(--at-tone-on-filled);
+}
+.at-alert--outline {
+  --at-alert-bg: transparent;
+  --at-alert-border: var(--at-tone-light-text);
 }
 .at-alert--banner {
   border-width: 0 0 1px;

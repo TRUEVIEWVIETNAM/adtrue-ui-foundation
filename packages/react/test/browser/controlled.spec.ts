@@ -190,6 +190,8 @@ test("DatePicker uncontrolled: the hidden ISO input keeps the picked date after 
 });
 
 test("DateRangePicker uncontrolled: hidden inputs keep the picked range", async ({ page }) => {
+  // No default value: the calendar opens on today's month, so pin "today" to the month the test picks from.
+  await page.clock.setFixedTime(new Date("2026-11-30T10:00:00"));
   await page.goto(reactHarnessUrl("date-range-picker", "basic.html", { theme: "light" }));
   await ready(page);
   await page.locator(".at-daterange__toggle").click();

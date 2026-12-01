@@ -54,7 +54,7 @@ describe("@adtrue/css dist", () => {
       if (rule.selector === ".at-root" || rule.selector === ".at-icon") found[rule.selector] = rule.parent?.type ?? "";
     });
     expect(found).toEqual({ ".at-root": "root", ".at-icon": "root" });
-    expect(read("adtrue.css")).toMatch(/\.at-icon\s*{[^}]*fill:\s*currentColor/);
+    expect(read("adtrue.css")).toMatch(/\.at-icon\s*{[^}]*stroke:\s*currentColor/);
   });
 
   it("reset keeps icons inline", () => {

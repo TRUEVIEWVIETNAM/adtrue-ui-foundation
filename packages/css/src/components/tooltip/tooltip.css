@@ -25,6 +25,7 @@
   text-align: center;
   pointer-events: none;
   transform: translateX(-50%);
+  box-shadow: var(--at-shadow-md);
 }
 .at-tooltip:hover .at-tooltip__content,
 .at-tooltip:focus-within .at-tooltip__content {

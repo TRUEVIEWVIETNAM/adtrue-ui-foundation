@@ -3,7 +3,7 @@ import { Confirm, DialogTrigger } from "@adtrue/react";
 export default function Example() {
   return (
     <>
-      <DialogTrigger target="cf-1" variant="danger">Xoá playlist</DialogTrigger>
+      <DialogTrigger target="cf-1" variant="filled" color="danger">Xoá playlist</DialogTrigger>
       <Confirm
         id="cf-1"
         title="Xoá playlist “Khuyến mãi Tết”?"

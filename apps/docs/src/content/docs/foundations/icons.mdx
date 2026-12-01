@@ -3,7 +3,9 @@ title: Icon
 ---
 import IconGrid from '../../../components/IconGrid.astro';
 
-Material Symbols **Outlined**, nằm trong file sprite tự host. Icon trang trí phải có `aria-hidden="true"`; icon mang nghĩa phải có `role="img"` và `aria-label`.
+[Tabler Icons](https://tabler.io/icons) bản **outline** (nét 1.5, giấy phép MIT), nằm trong file sprite tự host. Tên icon là tên của Tabler; chỉ những tên bên dưới có trong sprite, `adtrue-ui check` báo lỗi với tên khác (AT-ICON-01). Icon trang trí phải có `aria-hidden="true"`; icon mang nghĩa phải có `role="img"` và `aria-label`.
+
+Thêm icon vào thư viện (người bảo trì): tìm tên trên tabler-icons.io, thêm vào `packages/icons/icons.json` rồi chạy `pnpm build`; dự án dùng AdTRUE UI thì nhờ người bảo trì thêm.
 
 ```html
 <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false">

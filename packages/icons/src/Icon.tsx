@@ -32,7 +32,7 @@ export interface IconProps {
   sprite?: string;
 }
 
-/** Material Symbols icon from the AdTRUE sprite. Server-component safe (no hooks, no context). */
+/** Tabler Icons outline glyph from the AdTRUE sprite. Server-component safe (no hooks, no context). */
 export function Icon({ name, size = 20, label, className, sprite = DEFAULT_SPRITE_URL }: IconProps) {
   return (
     <svg

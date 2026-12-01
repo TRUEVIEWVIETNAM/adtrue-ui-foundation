@@ -1,0 +1,50 @@
+.at-datetimepicker {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  font-family: var(--at-font-sans);
+}
+.at-datetimepicker__input {
+  padding-right: var(--at-space-10);
+}
+.at-datetimepicker__toggle {
+  position: absolute;
+  top: 50%;
+  right: var(--at-space-1);
+  transform: translateY(-50%);
+}
+.at-datetimepicker__popover {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(100% + var(--at-space-1));
+  left: 0;
+  z-index: var(--at-z-dropdown);
+  margin: 0;
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-sm);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+  min-width: 280px;
+}
+.at-datetimepicker__popover[hidden] {
+  display: none;
+}
+.at-datetimepicker__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--at-space-2);
+  padding: 0 var(--at-space-3) var(--at-space-3);
+}
+.at-datetimepicker__time {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.at-datetimepicker__done {
+  flex: none;
+}

@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-radio",
+  "mantine": "core/radio",
   "group": "input",
   "noJs": "Fully static (native control).",
   "a11y": [
@@ -50,7 +51,10 @@ export default defineComponent({
       "message": "radio groups use <fieldset> or role=radiogroup"
     }
   ],
-  "modifiers": [],
+  "modifiers": [
+    "sm",
+    "lg"
+  ],
   "states": [],
   "parents": [],
   "mistakes": [],

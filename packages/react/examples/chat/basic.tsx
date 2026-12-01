@@ -7,7 +7,7 @@ const commands = [
 ];
 const tools = (
   <>
-    <IconButton size="sm" label="Hội thoại mới" icon="add" />
+    <IconButton size="sm" label="Hội thoại mới" icon="plus" />
     <IconButton size="sm" label="Lịch sử" icon="history" />
   </>
 );
@@ -35,7 +35,7 @@ export default function Example() {
         <Message role="assistant" author="Trợ lý" time="09:13" dateTime="2026-11-30T09:13" actions={<Feedback />}>
           {steps}
           {answer}
-          <FileCard id="ch-fc-1" name="man-hinh-offline-ha-noi.xlsx" format="Excel" size="9 KB" icon="table_chart" href="#" />
+          <FileCard id="ch-fc-1" name="man-hinh-offline-ha-noi.xlsx" format="Excel" size="9 KB" icon="table" href="#" />
         </Message>
         <Suggestions aria-label="Gợi ý câu hỏi">
           <Suggestion>Khởi động lại LED 01</Suggestion>

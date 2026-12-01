@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-skeleton",
+  "mantine": "core/skeleton",
   "noJs": "Fully static.",
   "a11y": [
     "Mark the container role=\"region\" aria-busy=\"true\" with a name; skeleton blocks are aria-hidden."

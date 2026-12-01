@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-container",
+  "mantine": "core/container",
   "modifiers": [
     "narrow"
   ],

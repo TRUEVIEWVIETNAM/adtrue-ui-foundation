@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-switch",
+  "mantine": "core/switch",
   "group": "input",
   "noJs": "Fully static (native control).",
   "a11y": [
@@ -47,7 +48,10 @@ export default defineComponent({
       "message": "switch input needs role=switch"
     }
   ],
-  "modifiers": [],
+  "modifiers": [
+    "sm",
+    "lg"
+  ],
   "states": [],
   "parents": [],
   "mistakes": [],

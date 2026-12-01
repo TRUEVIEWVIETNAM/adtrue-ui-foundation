@@ -43,7 +43,7 @@ export function Message({ role, author, time, dateTime, meta, avatar, actions, s
   return (
     <div className={cls} data-state={state} {...rest}>
       {role === "assistant" && avatar !== null && (
-        <span className="at-message__avatar" aria-hidden="true">{avatar ?? <Icon name="smart_toy" size={20} />}</span>
+        <span className="at-message__avatar" aria-hidden="true">{avatar ?? <Icon name="robot" size={20} />}</span>
       )}
       <div className="at-message__body">{children}</div>
       {metaLine != null && <p className="at-message__meta">{metaLine}</p>}

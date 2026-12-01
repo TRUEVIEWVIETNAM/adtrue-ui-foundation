@@ -26,7 +26,7 @@
     "react": ">=18"
   },
   "devDependencies": {
-    "@material-symbols/svg-400": "^0.27.0",
+    "@tabler/icons": "3.35.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "react": "^19.0.0",

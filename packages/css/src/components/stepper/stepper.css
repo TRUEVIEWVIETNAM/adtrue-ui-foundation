@@ -40,7 +40,7 @@
 }
 .at-stepper__step[data-state="complete"] .at-stepper__marker {
   border-color: var(--at-color-success);
-  color: var(--at-color-success-text);
+  color: var(--at-color-success-light-text);
 }
 .at-stepper__step[data-state="current"] {
   color: var(--at-color-text);

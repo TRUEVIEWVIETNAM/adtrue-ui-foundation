@@ -4,10 +4,10 @@ export default function Example() {
   return (
     <DropdownMenu label="Thao tác với màn hình">
       <MenuLabel>Màn hình</MenuLabel>
-      <MenuItem href="#" icon="edit">Sửa</MenuItem>
+      <MenuItem href="#" icon="pencil">Sửa</MenuItem>
       <MenuItem href="#" icon="download">Tải nhật ký</MenuItem>
       <MenuSeparator />
-      <MenuItem danger icon="delete"><span data-at-longtext="">Xoá</span></MenuItem>
+      <MenuItem danger icon="trash"><span data-at-longtext="">Xoá</span></MenuItem>
     </DropdownMenu>
   );
 }

@@ -10,9 +10,9 @@ require __DIR__ . '/../../templates/recipes/drupal7/template.php';
 $full = isset($argv[1]) && $argv[1] === 'full';
 $variables = array(
   'main_menu' => array(
-    array('title' => 'Tổng quan', 'href' => 'dashboard', 'attributes' => array('data-icon' => 'dashboard')),
-    array('title' => 'Màn hình', 'href' => 'screens', 'attributes' => array('data-icon' => 'monitor')),
-    array('title' => 'Playlists', 'href' => 'playlists', 'attributes' => array('data-icon' => 'queue_music')),
+    array('title' => 'Tổng quan', 'href' => 'dashboard', 'attributes' => array('data-icon' => 'layout-dashboard')),
+    array('title' => 'Màn hình', 'href' => 'screens', 'attributes' => array('data-icon' => 'device-desktop')),
+    array('title' => 'Playlists', 'href' => 'playlists', 'attributes' => array('data-icon' => 'playlist')),
   ),
 );
 if ($full) {

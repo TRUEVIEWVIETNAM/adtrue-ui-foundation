@@ -19,10 +19,10 @@ Class root: `at-topbar` · group: navigation
 
 ```html
 <header class="at-topbar">
-  <a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu"/></svg></a>
+  <a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu-2"/></svg></a>
   <span class="at-topbar__title" data-at-longtext>Công ty ATT Việt Nam</span>
   <span class="at-topbar__spacer"></span>
-  <a class="at-topbar__action" href="#" aria-label="Tài khoản"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-person"/></svg></a>
+  <a class="at-topbar__action" href="#" aria-label="Tài khoản"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-user"/></svg></a>
 </header>
 ```
 
@@ -30,10 +30,10 @@ Class root: `at-topbar` · group: navigation
 
 ```html
 <header class="at-topbar">
-  <a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu"/></svg></a>
+  <a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu-2"/></svg></a>
   <span class="at-topbar__title" data-at-longtext>Công ty ATT Việt Nam</span>
   <span class="at-topbar__spacer"></span>
-  <a class="at-topbar__action" href="#" aria-label="Tài khoản"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-person"/></svg></a>
+  <a class="at-topbar__action" href="#" aria-label="Tài khoản"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-user"/></svg></a>
 </header>
 ```
 
@@ -78,12 +78,12 @@ export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
     <Sidebar id={id} aria-label="Điều hướng chính">
       <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /></SidebarBrand>
       <SidebarNav aria-label="Menu">
-        <SidebarItem href="#" current icon="dashboard"><SidebarLabel data-at-longtext="">Tổng quan</SidebarLabel></SidebarItem>
+        <SidebarItem href="#" current icon="layout-dashboard"><SidebarLabel data-at-longtext="">Tổng quan</SidebarLabel></SidebarItem>
         <SidebarSection>Nội dung</SidebarSection>
-        <SidebarItem href="#" icon="perm_media">Thư viện media</SidebarItem>
-        <SidebarItem href="#" icon="queue_music" count={12}>Playlists</SidebarItem>
+        <SidebarItem href="#" icon="photo-video">Thư viện media</SidebarItem>
+        <SidebarItem href="#" icon="playlist" count={12}>Playlists</SidebarItem>
         <SidebarSection>Thiết bị</SidebarSection>
-        <SidebarItem href="#" icon="monitor">Màn hình</SidebarItem>
+        <SidebarItem href="#" icon="device-desktop">Màn hình</SidebarItem>
       </SidebarNav>
       <SidebarFooter>
         <SidebarItem href="#" icon="settings">Cài đặt</SidebarItem>
@@ -99,7 +99,7 @@ export function DemoTopbar() {
       <TopbarMenu label="Mở menu" />
       <TopbarTitle data-at-longtext="">Công ty ATT Việt Nam</TopbarTitle>
       <TopbarSpacer />
-      <TopbarAction href="#" label="Tài khoản" icon="person" />
+      <TopbarAction href="#" label="Tài khoản" icon="user" />
     </Topbar>
   );
 }

@@ -12,7 +12,7 @@ Spec: `docs/superpowers/specs/2026-11-30-adtrue-ui-foundation-design.md` (đã d
 - Token và reset nằm trong `@layer at.tokens` / `at.reset`. Chế độ tối theo `prefers-color-scheme`, ép được bằng `data-theme="light|dark"` trên `<html>`.
 - Không tải tài nguyên ngoài lúc chạy (font, icon, CSS): không có `http(s)://` trong `url()`, `@import`, `src`, `href` của font hay icon.
 - Font giao diện Inter (subset vietnamese, latin, latin-ext), số `tnum`; dự phòng có "Hiragino Sans", "Yu Gothic", "Noto Sans JP".
-- Giá trị đã chốt: primary `#5b3cc4`, navy thanh bên `#1b1440`, nền ~`#fafafa`, bề mặt `#fff`, viền ~`#e4e4e7`, bo góc 6/8/12px, khoảng cách bội 4px, chữ thân 14px, bảng 13px, tiêu đề 20–24px.
-- Hướng nhìn "enterprise, tiết chế": không tô màu khối, không gradient ngoài logo, không bóng ở trạng thái tĩnh, màu trạng thái chỉ là chấm hoặc chữ.
+- Giá trị đã chốt: primary `#5b3cc4`, navy thanh bên `#1b1440`, nền ~`#fafafa`, bề mặt `#fff`, viền ~`#e4e4e7`; control cao 28/32/36/44/52px (mặc định 36), bo góc 4/6/8/12/16px (mặc định 8), khoảng cách bội 4px, chữ thân 14px, bảng 14px, tiêu đề 20–24px.
+- Phong cách lấy cảm hứng từ Mantine UI (https://mantine.dev), thay cho hướng "tiết chế" cũ (spec `docs/superpowers/specs/2026-12-01-mantine-style-design.md`): cho phép nền nhạt (`color-<c>-light`) cho badge, alert, notification, chip, nút phụ; card có bóng `shadow-xs`; màu đậm chỉ cho hành động chính, mục đang chọn, badge / indicator / theme icon cần nổi bật; không gradient ngoài logo. Biến thể và màu là hai trục (`variant` × `color`). Icon là Tabler Icons, dùng tên của Tabler.
 - Mọi cặp chữ/nền đạt WCAG AA (4.5:1 chữ, 3:1 viền focus và đồ hoạ).
 - Giấy phép đóng: mọi `package.json` có `"private": true`, `"license": "UNLICENSED"`.

@@ -70,16 +70,16 @@ export function Composer({
       <div className="at-composer__bar">
         {onAttach && (
           <button className="at-icon-btn at-composer__attach" type="button" aria-label={attachLabel} onClick={onAttach}>
-            <Icon name="attach_file" size={20} />
+            <Icon name="paperclip" size={20} />
           </button>
         )}
         <p className="at-composer__hint" id={`${id}-h`}>{hint}</p>
-        <button className="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit">
+        <button className="at-btn at-btn--filled at-btn--sm at-composer__send" type="submit">
           <Icon name="send" size={16} />
           <span className="at-btn__label">{sendLabel}</span>
         </button>
-        <button className="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button">
-          <Icon name="stop" size={16} />
+        <button className="at-btn at-btn--sm at-composer__stop" type="button">
+          <Icon name="player-stop" size={16} />
           <span className="at-btn__label">{stopLabel}</span>
         </button>
       </div>

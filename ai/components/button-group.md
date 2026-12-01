@@ -3,6 +3,8 @@
 
 Class root: `at-btn-group` · group: action
 
+Visual reference: Mantine [Button](https://mantine.dev/core/button/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Related buttons joined together.
@@ -18,13 +20,13 @@ Related buttons joined together.
 ## HTML
 
 ```html
-<div class="at-btn-group" role="group" aria-label="Xuất báo cáo"><button class="at-btn at-btn--secondary" type="button">CSV</button><button class="at-btn at-btn--secondary" type="button">Excel</button><button class="at-btn at-btn--secondary" type="button">PDF</button></div>
+<div class="at-btn-group" role="group" aria-label="Xuất báo cáo"><button class="at-btn" type="button">CSV</button><button class="at-btn" type="button">Excel</button><button class="at-btn" type="button">PDF</button></div>
 ```
 
 ### States
 
 ```html
-<div class="at-btn-group" role="group" aria-label="Kích thước"><button class="at-btn at-btn--secondary at-btn--sm" type="button">Nhỏ</button><button class="at-btn at-btn--secondary at-btn--sm" type="button" disabled>Vừa</button></div>
+<div class="at-btn-group" role="group" aria-label="Kích thước"><button class="at-btn at-btn--sm" type="button">Nhỏ</button><button class="at-btn at-btn--sm" type="button" disabled>Vừa</button></div>
 ```
 
 ## React
@@ -38,9 +40,9 @@ import { Button, ButtonGroup } from "@adtrue/react";
 export default function Example() {
   return (
     <ButtonGroup label="Xuất báo cáo">
-      <Button variant="secondary">CSV</Button>
-      <Button variant="secondary">Excel</Button>
-      <Button variant="secondary">PDF</Button>
+      <Button>CSV</Button>
+      <Button>Excel</Button>
+      <Button>PDF</Button>
     </ButtonGroup>
   );
 }
@@ -54,8 +56,8 @@ import { Button, ButtonGroup } from "@adtrue/react";
 export default function Example() {
   return (
     <ButtonGroup label="Kích thước">
-      <Button variant="secondary" size="sm">Nhỏ</Button>
-      <Button variant="secondary" size="sm" disabled>Vừa</Button>
+      <Button size="sm">Nhỏ</Button>
+      <Button size="sm" disabled>Vừa</Button>
     </ButtonGroup>
   );
 }

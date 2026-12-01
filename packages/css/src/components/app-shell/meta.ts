@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-shell",
+  "mantine": "core/app-shell",
   "elements": [
     "sidebar",
     "topbar",

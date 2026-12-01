@@ -3,6 +3,8 @@
 
 Class root: `at-tabs` · group: navigation · JS behavior: `data-at-tabs`
 
+Visual reference: Mantine [Tabs](https://mantine.dev/core/tabs/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Switch between sections of one page; without JS each tab is a link.
@@ -25,6 +27,12 @@ Switch between sections of one page; without JS each tab is a link.
 
 ```html
 <div class="at-tabs" data-at-tabs><nav class="at-tabs__list" aria-label="Chi tiết màn hình"><a class="at-tabs__tab" href="?tab=0" data-at-tab="tb2-0" aria-current="page">Một</a><a class="at-tabs__tab" href="?tab=1" data-at-tab="tb2-1">Hai</a></nav><section class="at-tabs__panel" id="tb2-0" aria-label="Một"><p>Nội dung tab Một.</p></section><section class="at-tabs__panel" id="tb2-1" aria-label="Hai" hidden><p>Nội dung tab Hai.</p></section></div>
+```
+
+### Pills
+
+```html
+<div class="at-tabs at-tabs--pills" data-at-tabs><nav class="at-tabs__list" aria-label="Khoảng thời gian"><a class="at-tabs__tab" href="?range=day" data-at-tab="tbp-0" aria-current="page">Hôm nay</a><a class="at-tabs__tab" href="?range=week" data-at-tab="tbp-1">Tuần này</a><a class="at-tabs__tab" href="?range=month" data-at-tab="tbp-2">Tháng này và các tháng trước đó</a></nav><section class="at-tabs__panel" id="tbp-0" aria-label="Hôm nay"><p>Số liệu hôm nay.</p></section><section class="at-tabs__panel" id="tbp-1" aria-label="Tuần này" hidden><p>Số liệu tuần này.</p></section><section class="at-tabs__panel" id="tbp-2" aria-label="Tháng này và các tháng trước đó" hidden><p>Số liệu tháng.</p></section></div>
 ```
 
 ## React
@@ -70,6 +78,27 @@ export default function Example() {
 }
 ```
 
+### Pills (React)
+
+```tsx
+import { Tab, TabList, TabPanel, Tabs } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tabs variant="pills" defaultValue="tbp-0">
+      <TabList aria-label="Khoảng thời gian">
+        <Tab value="tbp-0" href="?range=day">Hôm nay</Tab>
+        <Tab value="tbp-1" href="?range=week">Tuần này</Tab>
+        <Tab value="tbp-2" href="?range=month">Tháng này và các tháng trước đó</Tab>
+      </TabList>
+      <TabPanel value="tbp-0" aria-label="Hôm nay"><p>Số liệu hôm nay.</p></TabPanel>
+      <TabPanel value="tbp-1" aria-label="Tuần này"><p>Số liệu tuần này.</p></TabPanel>
+      <TabPanel value="tbp-2" aria-label="Tháng này và các tháng trước đó"><p>Số liệu tháng.</p></TabPanel>
+    </Tabs>
+  );
+}
+```
+
 ### Props of `Tabs`
 
 | Prop | Type | Required | Description |
@@ -77,12 +106,13 @@ export default function Example() {
 | `value` | `string` | no | Id of the selected panel (controlled). |
 | `defaultValue` | `string` | no |  |
 | `onValueChange` | `(value: string) => void` | no |  |
+| `variant` | `"default" \| "pills"` | no | default: underline; pills: the selected tab gets a light background. |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: none
+- Modifiers: `at-tabs--pills`
 - Elements: `at-tabs__list`, `at-tabs__tab`, `at-tabs__panel`
 
 ## States

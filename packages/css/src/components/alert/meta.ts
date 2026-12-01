@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-alert",
+  "mantine": "core/alert",
   "noJs": "The close control is a form/link handled by the server.",
   "a11y": [
     "role=\"status\" for info and success, role=\"alert\" for warning and danger.",
@@ -39,7 +40,11 @@ export default defineComponent({
     "warning",
     "danger",
     "info",
-    "banner"
+    "banner",
+    "filled",
+    "outline",
+    "primary",
+    "gray"
   ],
   "elements": [
     "body",

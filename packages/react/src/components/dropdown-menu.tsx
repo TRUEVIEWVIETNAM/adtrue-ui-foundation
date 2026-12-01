@@ -20,9 +20,9 @@ export function DropdownMenu({ label, open, defaultOpen, onOpenChange, align, cl
   useControlledOpen(node, open, rev);
   return (
     <details ref={ref} className={cx("at-menu", align === "end" && "at-menu--end", className)} data-at-menu="" open={open ?? defaultOpen} {...rest}>
-      <summary className="at-menu__trigger at-btn at-btn--secondary" aria-haspopup="menu">
+      <summary className="at-menu__trigger at-btn" aria-haspopup="menu">
         {label}
-        <Icon name="keyboard_arrow_down" size={16} />
+        <Icon name="chevron-down" size={16} />
       </summary>
       <div className="at-menu__content" role="menu" aria-label={label}>
         {children}

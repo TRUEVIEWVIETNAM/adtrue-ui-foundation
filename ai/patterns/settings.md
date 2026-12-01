@@ -23,7 +23,7 @@ components: [app-shell, page-header, tabs, card, form-field, input, select, swit
   <div class="at-card__body at-stack at-stack--gap-3">
     <label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" name="notify_offline" checked><span class="at-switch__track"></span><span class="at-switch__label">Màn hình offline quá 15 phút</span></label>
   </div>
-  <footer class="at-card__footer"><button class="at-btn at-btn--primary" type="submit">Lưu thay đổi</button></footer>
+  <footer class="at-card__footer"><button class="at-btn at-btn--filled" type="submit">Lưu thay đổi</button></footer>
 </form>
 ```
 

@@ -37,7 +37,7 @@ Behavior rules:
     <form class="at-composer" method="post" action="ask" data-at-composer data-state="running">
       <label class="at-sr-only" for="as-q">Câu hỏi cho trợ lý</label>
       <textarea class="at-composer__input" id="as-q" name="message" rows="1"></textarea>
-      <div class="at-composer__bar"><button class="at-btn at-btn--primary at-btn--sm at-composer__send" type="submit">Gửi</button><button class="at-btn at-btn--secondary at-btn--sm at-composer__stop" type="button">Dừng</button></div>
+      <div class="at-composer__bar"><button class="at-btn at-btn--filled at-btn--sm at-composer__send" type="submit">Gửi</button><button class="at-btn at-btn--sm at-composer__stop" type="button">Dừng</button></div>
     </form>
   </div>
 </section>

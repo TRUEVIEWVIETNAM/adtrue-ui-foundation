@@ -49,8 +49,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
           </CardBody>
         </Card>
         <Stack direction="row" gap={2}>
-          <Button type="submit" variant="primary">Lưu playlist</Button>
-          <Button asChild variant="ghost"><a href="/playlists">Huỷ</a></Button>
+          <Button type="submit" variant="filled">Lưu playlist</Button>
+          <Button asChild variant="subtle" color="gray"><a href="/playlists">Huỷ</a></Button>
         </Stack>
       </form>
     </>

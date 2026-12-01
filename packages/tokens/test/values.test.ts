@@ -12,23 +12,31 @@ const get = (name: string) => {
 };
 
 const STATUSES = ["success", "warning", "danger", "info"] as const;
+/** Mantine-style color axis: every color has a light (tinted) and a filled variant. */
+export const COLORS = ["primary", "success", "warning", "danger", "info", "gray"] as const;
+const VARIANT_SUFFIXES = ["light", "light-hover", "light-text", "filled", "filled-hover", "on-filled"] as const;
+const CONTROL = ["xs", "sm", "md", "lg", "xl"] as const;
 const SIZES = ["xs", "sm", "md", "lg", "xl", "2xl", "3xl"] as const;
 
 export const SEMANTIC_NAMES = [
   "color-bg", "color-surface", "color-surface-subtle", "color-surface-hover", "color-surface-selected",
   "color-border", "color-border-strong", "color-border-input", "color-focus-ring",
   "color-text", "color-text-muted", "color-text-subtle", "color-text-on-primary", "color-link",
-  "color-primary", "color-primary-hover", "color-primary-active", "color-primary-subtle",
+  "color-primary", "color-primary-hover", "color-primary-active",
   "color-sidebar-bg", "color-sidebar-text", "color-sidebar-text-muted", "color-sidebar-active-bg", "color-sidebar-active-text", "color-sidebar-focus-ring", "color-backdrop",
-  ...STATUSES.flatMap((s) => [`color-${s}`, `color-${s}-subtle`, `color-${s}-text`]),
+  ...STATUSES.map((s) => `color-${s}`),
+  ...COLORS.flatMap((c) => VARIANT_SUFFIXES.map((v) => `color-${c}-${v}`)),
   ...Array.from({ length: 8 }, (_, i) => `color-chart-${i + 1}`),
   "font-sans", "font-mono",
   ...SIZES.map((s) => `font-size-${s}`),
   ...SIZES.map((s) => `line-height-${s}`),
+  "font-size-table",
   "font-weight-regular", "font-weight-medium", "font-weight-semibold", "font-weight-bold",
   "space-0", "space-1", "space-2", "space-3", "space-4", "space-5", "space-6", "space-8", "space-10", "space-12", "space-16",
-  "radius-sm", "radius-md", "radius-lg", "radius-full",
-  "shadow-overlay", "shadow-dialog",
+  "radius-xs", "radius-sm", "radius-md", "radius-lg", "radius-xl", "radius-full",
+  "shadow-xs", "shadow-sm", "shadow-md", "shadow-lg", "shadow-xl",
+  ...CONTROL.map((s) => `size-control-${s}`), "size-control-touch", "size-check", "size-switch-width",
+  "size-avatar-sm", "size-avatar-md", "size-avatar-lg", "size-icon-sm", "size-icon-md", "size-icon-lg",
   "duration-fast", "duration-normal", "easing-standard",
   "breakpoint-sm", "breakpoint-md", "breakpoint-lg", "breakpoint-xl", "breakpoint-2xl",
   "z-dropdown", "z-sticky", "z-overlay", "z-toast",
@@ -49,6 +57,25 @@ describe("AdTRUE token values", () => {
     expect(get("font-size-sm").light).toBe("13px");
   });
 
+  it("Mantine scale: control sizes, radius, table font", () => {
+    expect(CONTROL.map((s) => get(`size-control-${s}`).light)).toEqual(["28px", "32px", "36px", "44px", "52px"]);
+    expect(get("size-control-touch").light).toBe("44px");
+    expect(get("size-check").light).toBe("20px");
+    expect(get("size-switch-width").light).toBe("36px");
+    expect(["sm", "md", "lg"].map((s) => get(`size-avatar-${s}`).light)).toEqual(["24px", "36px", "48px"]);
+    expect(["sm", "md", "lg"].map((s) => get(`size-icon-${s}`).light)).toEqual(["16px", "20px", "24px"]);
+    expect(["xs", "sm", "md", "lg", "xl", "full"].map((s) => get(`radius-${s}`).light)).toEqual(["4px", "6px", "8px", "12px", "16px", "9999px"]);
+    expect(get("font-size-table").light).toBe("14px");
+  });
+
+  it("shadows xs–xl differ between light and dark", () => {
+    for (const s of ["xs", "sm", "md", "lg", "xl"]) {
+      const t = get(`shadow-${s}`);
+      expect(t.light, s).toMatch(/rgb\(0 0 0 \/ /);
+      expect(t.dark, s).not.toBe(t.light);
+    }
+  });
+
   it("all semantic names exist", () => {
     const semantic = tokens.filter((t) => t.tier === "semantic").map((t) => t.name).sort();
     expect(semantic).toEqual([...SEMANTIC_NAMES].sort());
@@ -59,8 +86,12 @@ describe("AdTRUE token values", () => {
     ["text-muted", "bg"], ["text-muted", "surface-subtle"], ["text-muted", "surface-hover"], ["text-muted", "surface-selected"],
     ["text", "surface-hover"], ["text", "surface-selected"],
     ["text-on-primary", "primary"], ["text-on-primary", "primary-hover"], ["text-on-primary", "danger"],
-    ["danger-subtle", "danger-text"],
-    ...STATUSES.map((s): [string, string] => [`${s}-text`, `${s}-subtle`]),
+    ...COLORS.flatMap((col): [string, string][] => [
+      [`${col}-light-text`, `${col}-light`],
+      [`${col}-light-text`, `${col}-light-hover`],
+      [`${col}-on-filled`, `${col}-filled`],
+      [`${col}-on-filled`, `${col}-filled-hover`],
+    ]),
     ["sidebar-text", "sidebar-bg"], ["sidebar-active-text", "sidebar-active-bg"],
   ];
   for (const mode of MODES) {

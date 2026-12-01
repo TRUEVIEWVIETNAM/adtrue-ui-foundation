@@ -44,7 +44,7 @@
   border: 1px solid var(--at-color-border);
   border-radius: var(--at-radius-md);
   background-color: var(--at-color-surface);
-  box-shadow: var(--at-shadow-overlay);
+  box-shadow: var(--at-shadow-sm);
   color: var(--at-color-text);
   font-family: var(--at-font-sans);
   font-size: var(--at-font-size-md);

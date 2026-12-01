@@ -25,7 +25,7 @@
   border: 1px solid var(--at-color-border);
   border-radius: var(--at-radius-md);
   background-color: var(--at-color-surface);
-  box-shadow: var(--at-shadow-overlay);
+  box-shadow: var(--at-shadow-sm);
   color: var(--at-color-text);
   font-family: var(--at-font-sans);
   font-size: var(--at-font-size-md);
@@ -106,7 +106,7 @@
 }
 .at-calendar__day[data-range="middle"] {
   border-radius: 0;
-  background-color: var(--at-color-primary-subtle);
+  background-color: var(--at-color-primary-light);
 }
 .at-calendar__day[data-selected] {
   border-color: var(--at-color-primary);

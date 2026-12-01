@@ -7,8 +7,8 @@ export default defineComponent({
     "en": "Button"
   },
   "summary": {
-    "vi": "Nút bấm với các biến thể primary, secondary, ghost, danger và ba cỡ.",
-    "en": "Buttons in primary, secondary, ghost and danger variants, three sizes."
+    "vi": "Nút bấm theo hai trục: biến thể (default, filled, light, outline, subtle) × màu; năm cỡ xs–xl (28–52px).",
+    "en": "Buttons with two axes: variant (default, filled, light, outline, subtle) × color; five sizes xs–xl (28–52px)."
   },
   "use": {
     "vi": [
@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-btn",
+  "mantine": "core/button",
   "group": "action",
   "noJs": "Fully static (native control).",
   "a11y": [
@@ -35,12 +36,20 @@ export default defineComponent({
     "Busy buttons keep their label and set aria-busy=\"true\"."
   ],
   "modifiers": [
+    "filled",
+    "light",
+    "outline",
+    "subtle",
     "primary",
-    "secondary",
-    "ghost",
+    "success",
+    "warning",
     "danger",
+    "info",
+    "gray",
+    "xs",
     "sm",
     "lg",
+    "xl",
     "block"
   ],
   "elements": [
@@ -72,7 +81,7 @@ export default defineComponent({
   "mistakes": [
     {
       "bad": "<button class=\"at-btn\" style=\"background:#6b3ff2\">Lưu</button>",
-      "good": "<button class=\"at-btn at-btn--primary\" type=\"button\">Lưu</button>",
+      "good": "<button class=\"at-btn at-btn--filled\" type=\"button\">Lưu</button>",
       "why": "Variants come from modifiers and tokens."
     }
   ],

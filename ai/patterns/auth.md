@@ -24,7 +24,7 @@ components: [auth-layout, form-field, input, checkbox, button, alert]
       <h1 class="at-auth__title">Đăng nhập</h1>
       <form class="at-auth__form" method="post" action="login">
         <div class="at-field"><label class="at-field__label" for="login-email">Email</label><div class="at-field__control"><input class="at-input" id="login-email" type="email" name="email" autocomplete="username" required></div></div>
-        <button class="at-btn at-btn--primary at-btn--block" type="submit">Đăng nhập</button>
+        <button class="at-btn at-btn--filled at-btn--block" type="submit">Đăng nhập</button>
       </form>
     </div>
   </main>

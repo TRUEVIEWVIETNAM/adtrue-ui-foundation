@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-stack",
+  "mantine": "core/stack",
   "modifiers": [
     "row",
     "wrap",

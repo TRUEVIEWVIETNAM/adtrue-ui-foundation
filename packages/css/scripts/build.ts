@@ -60,6 +60,8 @@ try {
   if (existsSync(sprite)) {
     mkdirSync(join(dist, "icons"), { recursive: true });
     copyFileSync(sprite, join(dist, "icons", "sprite.svg"));
+    // Tabler Icons license (MIT) next to the sprite.
+    copyFileSync(join(dirname(sprite), "LICENSE"), join(dist, "icons", "LICENSE"));
   }
 } catch {
   /* icons package not installed yet */

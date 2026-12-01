@@ -46,17 +46,36 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | color-chart-7 | `--at-color-chart-7` | `#0e7490` | `#22d3ee` | data series 7 in charts, in order | UI chrome, text, status |
 | color-chart-8 | `--at-color-chart-8` | `#475569` | `#94a3b8` | data series 8 in charts, in order | UI chrome, text, status |
 | color-danger | `--at-color-danger` | `#dc2626` | `#ef4444` | error / destructive status dot, icon, small indicator | filled cards, large blocks, body text |
-| color-danger-subtle | `--at-color-danger-subtle` | `#fef2f2` | `#7f1d1d` | background of a error / destructive badge or inline alert | page or card backgrounds |
-| color-danger-text | `--at-color-danger-text` | `#b91c1c` | `#fee2e2` | text on danger-subtle; error / destructive message text | headings, links |
+| color-danger-filled | `--at-color-danger-filled` | `#dc2626` | `#ef4444` | solid background of the filled variant (danger): primary action, selected item, badge / indicator / theme icon that must stand out | alerts, notifications, chips, large areas |
+| color-danger-filled-hover | `--at-color-danger-filled-hover` | `#b91c1c` | `#f87171` | hover background of a filled danger control | resting backgrounds |
+| color-danger-light | `--at-color-danger-light` | `#fef2f2` | `#7f1d1d` | tinted background of the light variant (danger): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
+| color-danger-light-hover | `--at-color-danger-light-hover` | `#fee2e2` | `#8f1f1f` | hover / pressed background of a light danger control | resting backgrounds |
+| color-danger-light-text | `--at-color-danger-light-text` | `#b91c1c` | `#fee2e2` | text and icons on danger-light / danger-light-hover; danger message text | text on surface when a muted color is meant |
+| color-danger-on-filled | `--at-color-danger-on-filled` | `#ffffff` | `#09090b` | text and icons on danger-filled / danger-filled-hover | text on other backgrounds |
 | color-focus-ring | `--at-color-focus-ring` | `#5b3cc4` | `#9c95eb` | 2px focus outline of every interactive element | decoration |
+| color-gray-filled | `--at-color-gray-filled` | `#3f3f46` | `#d4d4d8` | solid background of the filled variant (gray): primary action, selected item, badge / indicator / theme icon that must stand out | alerts, notifications, chips, large areas |
+| color-gray-filled-hover | `--at-color-gray-filled-hover` | `#27272a` | `#e4e4e7` | hover background of a filled gray control | resting backgrounds |
+| color-gray-light | `--at-color-gray-light` | `#f4f4f5` | `#27272a` | tinted background of the light variant (gray): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
+| color-gray-light-hover | `--at-color-gray-light-hover` | `#e4e4e7` | `#3f3f46` | hover / pressed background of a light gray control | resting backgrounds |
+| color-gray-light-text | `--at-color-gray-light-text` | `#27272a` | `#f4f4f5` | text and icons on gray-light / gray-light-hover; gray message text | text on surface when a muted color is meant |
+| color-gray-on-filled | `--at-color-gray-on-filled` | `#ffffff` | `#09090b` | text and icons on gray-filled / gray-filled-hover | text on other backgrounds |
 | color-info | `--at-color-info` | `#2563eb` | `#3b82f6` | informational status dot, icon, small indicator | filled cards, large blocks, body text |
-| color-info-subtle | `--at-color-info-subtle` | `#eff6ff` | `#1e3a8a` | background of a informational badge or inline alert | page or card backgrounds |
-| color-info-text | `--at-color-info-text` | `#1d4ed8` | `#dbeafe` | text on info-subtle; informational message text | headings, links |
+| color-info-filled | `--at-color-info-filled` | `#2563eb` | `#3b82f6` | solid background of the filled variant (info): primary action, selected item, badge / indicator / theme icon that must stand out | alerts, notifications, chips, large areas |
+| color-info-filled-hover | `--at-color-info-filled-hover` | `#1d4ed8` | `#60a5fa` | hover background of a filled info control | resting backgrounds |
+| color-info-light | `--at-color-info-light` | `#eff6ff` | `#1e3a8a` | tinted background of the light variant (info): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
+| color-info-light-hover | `--at-color-info-light-hover` | `#dbeafe` | `#1e3f8f` | hover / pressed background of a light info control | resting backgrounds |
+| color-info-light-text | `--at-color-info-light-text` | `#1d4ed8` | `#dbeafe` | text and icons on info-light / info-light-hover; info message text | text on surface when a muted color is meant |
+| color-info-on-filled | `--at-color-info-on-filled` | `#ffffff` | `#09090b` | text and icons on info-filled / info-filled-hover | text on other backgrounds |
 | color-link | `--at-color-link` | `#5b3cc4` | `#bcb8fb` | inline links | buttons, headings |
 | color-primary | `--at-color-primary` | `#5b3cc4` | `#9c95eb` | primary button, selected nav item, links, focus | large backgrounds, cards, headings, more than ~5% of the screen |
 | color-primary-active | `--at-color-primary-active` | `#3a2087` | `#d7d6ff` | pressed state of primary button | static elements |
+| color-primary-filled | `--at-color-primary-filled` | `#5b3cc4` | `#9c95eb` | solid background of the filled variant (primary): primary action, selected item, badge / indicator / theme icon that must stand out | alerts, notifications, chips, large areas |
+| color-primary-filled-hover | `--at-color-primary-filled-hover` | `#492da3` | `#bcb8fb` | hover background of a filled primary control | resting backgrounds |
 | color-primary-hover | `--at-color-primary-hover` | `#492da3` | `#bcb8fb` | hover state of primary button | static elements |
-| color-primary-subtle | `--at-color-primary-subtle` | `#f4f4ff` | `#190348` | selected chip or segment background, light highlight | page sections, cards |
+| color-primary-light | `--at-color-primary-light` | `#f4f4ff` | `#190348` | tinted background of the light variant (primary): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
+| color-primary-light-hover | `--at-color-primary-light-hover` | `#e9e9ff` | `#2b136b` | hover / pressed background of a light primary control | resting backgrounds |
+| color-primary-light-text | `--at-color-primary-light-text` | `#492da3` | `#d7d6ff` | text and icons on primary-light / primary-light-hover; primary message text | text on surface when a muted color is meant |
+| color-primary-on-filled | `--at-color-primary-on-filled` | `#ffffff` | `#09090b` | text and icons on primary-filled / primary-filled-hover | text on other backgrounds |
 | color-sidebar-active-bg | `--at-color-sidebar-active-bg` | `#2e2468` | `#2e2468` | active nav item background in the sidebar | outside the sidebar |
 | color-sidebar-active-text | `--at-color-sidebar-active-text` | `#ffffff` | `#ffffff` | active nav item text in the sidebar | outside the sidebar |
 | color-sidebar-bg | `--at-color-sidebar-bg` | `#1b1440` | `#1b1440` | app sidebar and brand panel of sign-in page only | content areas, cards, buttons |
@@ -64,8 +83,12 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | color-sidebar-text | `--at-color-sidebar-text` | `#c9c4e6` | `#c9c4e6` | nav item text and icons in the sidebar | outside the sidebar |
 | color-sidebar-text-muted | `--at-color-sidebar-text-muted` | `#8a83b8` | `#8a83b8` | sidebar section titles | nav item labels |
 | color-success | `--at-color-success` | `#16a34a` | `#22c55e` | success / online status dot, icon, small indicator | filled cards, large blocks, body text |
-| color-success-subtle | `--at-color-success-subtle` | `#f0fdf4` | `#14532d` | background of a success / online badge or inline alert | page or card backgrounds |
-| color-success-text | `--at-color-success-text` | `#15803d` | `#dcfce7` | text on success-subtle; success / online message text | headings, links |
+| color-success-filled | `--at-color-success-filled` | `#15803d` | `#22c55e` | solid background of the filled variant (success): primary action, selected item, badge / indicator / theme icon that must stand out | alerts, notifications, chips, large areas |
+| color-success-filled-hover | `--at-color-success-filled-hover` | `#166534` | `#4ade80` | hover background of a filled success control | resting backgrounds |
+| color-success-light | `--at-color-success-light` | `#f0fdf4` | `#14532d` | tinted background of the light variant (success): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
+| color-success-light-hover | `--at-color-success-light-hover` | `#dcfce7` | `#1c5b36` | hover / pressed background of a light success control | resting backgrounds |
+| color-success-light-text | `--at-color-success-light-text` | `#15803d` | `#dcfce7` | text and icons on success-light / success-light-hover; success message text | text on surface when a muted color is meant |
+| color-success-on-filled | `--at-color-success-on-filled` | `#ffffff` | `#09090b` | text and icons on success-filled / success-filled-hover | text on other backgrounds |
 | color-surface | `--at-color-surface` | `#ffffff` | `#18181b` | cards, tables, inputs, dialogs, menus | page background |
 | color-surface-hover | `--at-color-surface-hover` | `#f4f4f5` | `#27272a` | hover state of rows, menu items, ghost buttons | static backgrounds |
 | color-surface-selected | `--at-color-surface-selected` | `#f4f4ff` | `#190348` | selected row or item background | decoration, hover |
@@ -75,8 +98,12 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | color-text-on-primary | `--at-color-text-on-primary` | `#ffffff` | `#09090b` | text and icons on primary backgrounds | text on surface |
 | color-text-subtle | `--at-color-text-subtle` | `#a1a1aa` | `#71717a` | disabled text and decorative glyphs only | placeholders and any text that must be read (fails AA) |
 | color-warning | `--at-color-warning` | `#d97706` | `#f59e0b` | warning status dot, icon, small indicator | filled cards, large blocks, body text |
-| color-warning-subtle | `--at-color-warning-subtle` | `#fffbeb` | `#78350f` | background of a warning badge or inline alert | page or card backgrounds |
-| color-warning-text | `--at-color-warning-text` | `#b45309` | `#fef3c7` | text on warning-subtle; warning message text | headings, links |
+| color-warning-filled | `--at-color-warning-filled` | `#f59e0b` | `#f59e0b` | solid background of the filled variant (warning): primary action, selected item, badge / indicator / theme icon that must stand out | alerts, notifications, chips, large areas |
+| color-warning-filled-hover | `--at-color-warning-filled-hover` | `#d97706` | `#fbbf24` | hover background of a filled warning control | resting backgrounds |
+| color-warning-light | `--at-color-warning-light` | `#fffbeb` | `#78350f` | tinted background of the light variant (warning): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
+| color-warning-light-hover | `--at-color-warning-light-hover` | `#fef3c7` | `#7c3d0d` | hover / pressed background of a light warning control | resting backgrounds |
+| color-warning-light-text | `--at-color-warning-light-text` | `#b45309` | `#fef3c7` | text and icons on warning-light / warning-light-hover; warning message text | text on surface when a muted color is meant |
+| color-warning-on-filled | `--at-color-warning-on-filled` | `#09090b` | `#09090b` | text and icons on warning-filled / warning-filled-hover | text on other backgrounds |
 
 ## Typography
 
@@ -89,6 +116,7 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | font-size-lg | `--at-font-size-lg` | `16px` | `16px` |  |  |
 | font-size-md | `--at-font-size-md` | `14px` | `14px` | Body text |  |
 | font-size-sm | `--at-font-size-sm` | `13px` | `13px` | Tables, dense lists |  |
+| font-size-table | `--at-font-size-table` | `14px` | `14px` | Table cells and headers (Mantine-style tables) |  |
 | font-size-xl | `--at-font-size-xl` | `20px` | `20px` | Page title |  |
 | font-size-xs | `--at-font-size-xs` | `12px` | `12px` |  |  |
 | font-weight-bold | `--at-font-weight-bold` | `700` | `700` |  |  |
@@ -119,21 +147,45 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | space-6 | `--at-space-6` | `24px` | `24px` |  |  |
 | space-8 | `--at-space-8` | `32px` | `32px` |  |  |
 
+## Size (controls, checks, avatars, icons)
+
+| Token | CSS variable | Light | Dark | Use for | Avoid |
+|---|---|---|---|---|---|
+| size-avatar-lg | `--at-size-avatar-lg` | `48px` | `48px` | Avatar lg |  |
+| size-avatar-md | `--at-size-avatar-md` | `36px` | `36px` | Avatar md: the default |  |
+| size-avatar-sm | `--at-size-avatar-sm` | `24px` | `24px` | Avatar sm |  |
+| size-check | `--at-size-check` | `20px` | `20px` | Checkbox and radio box |  |
+| size-control-lg | `--at-size-control-lg` | `44px` | `44px` | Control height lg |  |
+| size-control-md | `--at-size-control-md` | `36px` | `36px` | Control height md: the default |  |
+| size-control-sm | `--at-size-control-sm` | `32px` | `32px` | Control height sm |  |
+| size-control-touch | `--at-size-control-touch` | `44px` | `44px` | Minimum control height under @media (pointer: coarse) |  |
+| size-control-xl | `--at-size-control-xl` | `52px` | `52px` | Control height xl |  |
+| size-control-xs | `--at-size-control-xs` | `28px` | `28px` | Control height xs (button, input, select…) |  |
+| size-icon-lg | `--at-size-icon-lg` | `24px` | `24px` | Icon lg |  |
+| size-icon-md | `--at-size-icon-md` | `20px` | `20px` | Icon md |  |
+| size-icon-sm | `--at-size-icon-sm` | `16px` | `16px` | Icon sm: inside buttons and inputs |  |
+| size-switch-width | `--at-size-switch-width` | `36px` | `36px` | Switch track width (height is size-check) |  |
+
 ## Radius
 
 | Token | CSS variable | Light | Dark | Use for | Avoid |
 |---|---|---|---|---|---|
-| radius-full | `--at-radius-full` | `9999px` | `9999px` | Pills, avatars, dots |  |
-| radius-lg | `--at-radius-lg` | `12px` | `12px` | Dialogs, drawers |  |
-| radius-md | `--at-radius-md` | `8px` | `8px` | Cards, tables, menus |  |
-| radius-sm | `--at-radius-sm` | `6px` | `6px` | Buttons, inputs, chips |  |
+| radius-full | `--at-radius-full` | `9999px` | `9999px` | Badges, chips, avatars, indicators (pill / circle) |  |
+| radius-lg | `--at-radius-lg` | `12px` | `12px` | Dialogs, drawers, large cards, message bubbles |  |
+| radius-md | `--at-radius-md` | `8px` | `8px` | Default: buttons, inputs, cards, alerts, menus |  |
+| radius-sm | `--at-radius-sm` | `6px` | `6px` | Small tags, calendar days |  |
+| radius-xl | `--at-radius-xl` | `16px` | `16px` | Sign-in panel, large floating panels |  |
+| radius-xs | `--at-radius-xs` | `4px` | `4px` | Kbd, inline code |  |
 
-## Shadow (overlays only)
+## Shadow
 
 | Token | CSS variable | Light | Dark | Use for | Avoid |
 |---|---|---|---|---|---|
-| shadow-dialog | `--at-shadow-dialog` | `0 16px 48px rgb(0 0 0 / 0.2)` | `0 16px 48px rgb(0 0 0 / 0.2)` | Dialogs and drawers only |  |
-| shadow-overlay | `--at-shadow-overlay` | `0 4px 16px rgb(0 0 0 / 0.12), 0 0 0 1px rgb(0 0 0 / 0.04)` | `0 4px 16px rgb(0 0 0 / 0.12), 0 0 0 1px rgb(0 0 0 / 0.04)` | Menus, popovers, tooltips only |  |
+| shadow-lg | `--at-shadow-lg` | `0 1px 3px rgb(0 0 0 / 0.05), 0 28px 23px -7px rgb(0 0 0 / 0.08), 0 12px 12px -7px rgb(0 0 0 / 0.06)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 28px 23px -7px rgb(0 0 0 / 0.45), 0 12px 12px -7px rgb(0 0 0 / 0.35)` | Toasts and floating notifications |  |
+| shadow-md | `--at-shadow-md` | `0 1px 3px rgb(0 0 0 / 0.05), 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 10px 10px -5px rgb(0 0 0 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.04)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 20px 25px -5px rgb(0 0 0 / 0.45), 0 10px 10px -5px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.06)` | Menus, popovers, hover cards, tooltips |  |
+| shadow-sm | `--at-shadow-sm` | `0 1px 3px rgb(0 0 0 / 0.05), 0 10px 15px -5px rgb(0 0 0 / 0.05), 0 7px 7px -5px rgb(0 0 0 / 0.04)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 10px 15px -5px rgb(0 0 0 / 0.35), 0 7px 7px -5px rgb(0 0 0 / 0.3)` | Hovered clickable cards, input dropdowns |  |
+| shadow-xl | `--at-shadow-xl` | `0 1px 3px rgb(0 0 0 / 0.05), 0 36px 28px -7px rgb(0 0 0 / 0.12), 0 17px 17px -7px rgb(0 0 0 / 0.1)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 36px 28px -7px rgb(0 0 0 / 0.55), 0 17px 17px -7px rgb(0 0 0 / 0.45)` | Dialogs and drawers |  |
+| shadow-xs | `--at-shadow-xs` | `0 1px 3px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.1)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 1px 2px rgb(0 0 0 / 0.4)` | Cards and paper at rest |  |
 
 ## Motion
 
@@ -164,7 +216,7 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 
 ## Icons
 
-Material Symbols Outlined, served from the vendored sprite. Decorative icons get `aria-hidden="true"`; meaningful ones get `role="img"` and `aria-label`.
+Tabler Icons (outline, stroke 1.5, MIT), served from the vendored sprite; names are Tabler's (tabler-icons.io), and only names listed below exist in the sprite (AT-ICON-01). If none fits, ask the AdTRUE UI maintainers to add its Tabler name. Decorative icons get `aria-hidden="true"`; meaningful ones get `role="img"` and `aria-label`.
 
 ```html
 <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg>
@@ -175,7 +227,7 @@ import { Icon } from "@adtrue/icons";
 <Icon name="search" label="Search" />
 ```
 
-Available names: `dashboard`, `smart_toy`, `perm_media`, `queue_music`, `calendar_month`, `inbox`, `monitor`, `hub`, `devices`, `lan`, `bar_chart`, `settings`, `person`, `group`, `apartment`, `apps`, `mail`, `history`, `logout`, `search`, `add`, `edit`, `delete`, `download`, `upload`, `filter_list`, `more_vert`, `chevron_left`, `chevron_right`, `keyboard_arrow_down`, `close`, `check`, `info`, `warning`, `error`, `check_circle`, `menu`, `dark_mode`, `light_mode`, `language`, `visibility`, `visibility_off`, `chat`, `send`, `stop`, `attach_file`, `content_copy`, `thumb_up`, `thumb_down`, `build`, `description`, `table_chart`, `picture_as_pdf`, `draft`, `image`, `arrow_downward`, `schedule`, `more_horiz`.
+Available names: `layout-dashboard`, `robot`, `photo-video`, `playlist`, `calendar-month`, `inbox`, `device-desktop`, `affiliate`, `devices`, `network`, `chart-bar`, `settings`, `user`, `users`, `building`, `apps`, `mail`, `history`, `logout`, `search`, `plus`, `pencil`, `trash`, `download`, `upload`, `filter`, `dots-vertical`, `chevron-left`, `chevron-right`, `chevron-down`, `chevron-up`, `bell`, `x`, `check`, `info-circle`, `alert-triangle`, `alert-circle`, `circle-check`, `menu-2`, `moon`, `sun`, `world`, `eye`, `eye-off`, `message`, `send`, `player-stop`, `paperclip`, `copy`, `thumb-up`, `thumb-down`, `tool`, `file-text`, `table`, `file-type-pdf`, `file`, `photo`, `arrow-down`, `clock`, `dots`, `minus`, `calendar-time`, `calendar-event`, `keyboard`, `loader-2`, `tag`.
 
 ## Primitive scales (do not use directly)
 

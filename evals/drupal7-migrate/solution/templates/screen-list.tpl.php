@@ -8,7 +8,7 @@ $sprite = $adtrue_sprite; // from demo_preprocess()
 <section class="at-card" aria-labelledby="screens-t">
   <header class="at-card__header">
     <h2 class="at-card__title" id="screens-t">Màn hình</h2>
-    <div class="at-card__actions"><a class="at-btn at-btn--primary" href="/screens/add"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="<?php print $sprite; ?>#at-icon-add"/></svg><span class="at-btn__label">Thêm màn hình</span></a></div>
+    <div class="at-card__actions"><a class="at-btn at-btn--filled" href="/screens/add"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="<?php print $sprite; ?>#at-icon-plus"/></svg><span class="at-btn__label">Thêm màn hình</span></a></div>
   </header>
   <div class="at-table-wrap" data-at-table>
     <table class="at-table">
@@ -21,7 +21,7 @@ $sprite = $adtrue_sprite; // from demo_preprocess()
             <td data-label="Khu vực"><?php print check_plain($screen['region']); ?></td>
             <td data-label="Trạng thái"><span class="at-status <?php print $screen['online'] ? 'at-status--success' : 'at-status--danger'; ?>"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text"><?php print $screen['online'] ? 'Online' : 'Offline'; ?></span></span></td>
             <td class="at-table__num" data-label="Lượt phát"><?php print $screen['plays']; ?></td>
-            <td class="at-table__actions" data-label="Thao tác"><a class="at-icon-btn at-icon-btn--sm" href="/screens/<?php print $screen['id']; ?>/edit" aria-label="Sửa <?php print check_plain($screen['name']); ?>"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="<?php print $sprite; ?>#at-icon-edit"/></svg></a></td>
+            <td class="at-table__actions" data-label="Thao tác"><a class="at-icon-btn at-icon-btn--sm" href="/screens/<?php print $screen['id']; ?>/edit" aria-label="Sửa <?php print check_plain($screen['name']); ?>"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="<?php print $sprite; ?>#at-icon-pencil"/></svg></a></td>
           </tr>
         <?php endforeach; ?>
       </tbody>
@@ -29,9 +29,9 @@ $sprite = $adtrue_sprite; // from demo_preprocess()
   </div>
   <footer class="at-card__footer">
     <nav class="at-pagination" aria-label="Phân trang">
-      <a class="at-pagination__prev" href="?page=<?php print $page_no - 1; ?>" aria-label="Trang trước"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="<?php print $sprite; ?>#at-icon-chevron_left"/></svg></a>
+      <a class="at-pagination__prev" href="?page=<?php print $page_no - 1; ?>" aria-label="Trang trước"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="<?php print $sprite; ?>#at-icon-chevron-left"/></svg></a>
       <span class="at-pagination__summary">Trang <?php print $page_no; ?> / <?php print $page_count; ?></span>
-      <a class="at-pagination__next" href="?page=<?php print $page_no + 1; ?>" aria-label="Trang sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="<?php print $sprite; ?>#at-icon-chevron_right"/></svg></a>
+      <a class="at-pagination__next" href="?page=<?php print $page_no + 1; ?>" aria-label="Trang sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="<?php print $sprite; ?>#at-icon-chevron-right"/></svg></a>
     </nav>
   </footer>
 </section>

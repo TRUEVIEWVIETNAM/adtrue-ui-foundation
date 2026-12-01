@@ -17,7 +17,7 @@ export default function Page() {
             <FormField><FormFieldLabel htmlFor="login-email">Email</FormFieldLabel><FormFieldControl><Input id="login-email" type="email" name="email" autoComplete="username" required /></FormFieldControl></FormField>
             <FormField><FormFieldLabel htmlFor="login-pass">Mật khẩu</FormFieldLabel><FormFieldControl><Input id="login-pass" type="password" name="password" autoComplete="current-password" required /></FormFieldControl></FormField>
             <Checkbox name="remember" label="Ghi nhớ đăng nhập" />
-            <Button type="submit" variant="primary" block>Đăng nhập</Button>
+            <Button type="submit" variant="filled" block>Đăng nhập</Button>
           </AuthForm>
           <AuthFoot><a href="#">Quên mật khẩu?</a></AuthFoot>
         </AuthCard>

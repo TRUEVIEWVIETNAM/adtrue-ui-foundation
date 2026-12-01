@@ -3,6 +3,8 @@
 
 Class root: `at-command` · group: navigation · JS behavior: `data-at-command`
 
+Visual reference: Mantine [Spotlight](https://mantine.dev/x/spotlight/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 Quick search for pages and actions, Ctrl/⌘+K. Needs JS; without it the trigger links to the search page.
@@ -18,7 +20,7 @@ Quick search for pages and actions, Ctrl/⌘+K. Needs JS; without it the trigger
 ## HTML
 
 ```html
-<a class="at-command__trigger at-btn at-btn--secondary" href="search" data-at-command-open="cmd-1"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span data-at-longtext>Tìm nhanh</span><kbd class="at-command__kbd">Ctrl K</kbd></a>
+<a class="at-command__trigger at-btn" href="search" data-at-command-open="cmd-1"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span data-at-longtext>Tìm nhanh</span><kbd class="at-command__kbd">Ctrl K</kbd></a>
 <dialog class="at-command" id="cmd-1" aria-label="Tìm nhanh" data-at-command data-at-js-only>
   <div class="at-command__search"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-command__input" type="text" role="combobox" aria-expanded="true" aria-controls="cmd-1-list" aria-autocomplete="list" aria-label="Tìm trang, màn hình, thao tác" placeholder="Tìm trang, màn hình, thao tác…"></div>
   <ul class="at-command__list" id="cmd-1-list" role="listbox" aria-label="Kết quả"></ul>
@@ -30,7 +32,7 @@ Quick search for pages and actions, Ctrl/⌘+K. Needs JS; without it the trigger
 ### States
 
 ```html
-<a class="at-command__trigger at-btn at-btn--secondary" href="search" data-at-command-open="cmd-2"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span data-at-longtext>Tìm nhanh</span><kbd class="at-command__kbd">Ctrl K</kbd></a>
+<a class="at-command__trigger at-btn" href="search" data-at-command-open="cmd-2"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span data-at-longtext>Tìm nhanh</span><kbd class="at-command__kbd">Ctrl K</kbd></a>
 <dialog class="at-command" id="cmd-2" aria-label="Tìm nhanh" data-at-command data-at-js-only>
   <div class="at-command__search"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-command__input" type="text" role="combobox" aria-expanded="true" aria-controls="cmd-2-list" aria-autocomplete="list" aria-label="Tìm trang, màn hình, thao tác" placeholder="Tìm trang, màn hình, thao tác…"></div>
   <ul class="at-command__list" id="cmd-2-list" role="listbox" aria-label="Kết quả"></ul>

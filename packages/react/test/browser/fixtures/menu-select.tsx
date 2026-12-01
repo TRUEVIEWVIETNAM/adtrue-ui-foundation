@@ -8,7 +8,7 @@ export default function Fixture() {
   window.__selected ??= [];
   return (
     <DropdownMenu label="Thao tác">
-      <MenuItem icon="edit" onSelect={() => window.__selected.push("edit")}>Sửa</MenuItem>
+      <MenuItem icon="pencil" onSelect={() => window.__selected.push("edit")}>Sửa</MenuItem>
     </DropdownMenu>
   );
 }

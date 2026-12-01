@@ -21,10 +21,10 @@ export function Feedback({ value, defaultValue = null, onValueChange, label = "Ä
   return (
     <div ref={ref} className={cx("at-feedback", className)} role="group" aria-label={label} data-at-feedback="" {...rest}>
       <button className="at-icon-btn at-icon-btn--sm at-feedback__up" type="button" aria-pressed={v === "up"} aria-label={upLabel}>
-        <Icon name="thumb_up" size={16} />
+        <Icon name="thumb-up" size={16} />
       </button>
       <button className="at-icon-btn at-icon-btn--sm at-feedback__down" type="button" aria-pressed={v === "down"} aria-label={downLabel}>
-        <Icon name="thumb_down" size={16} />
+        <Icon name="thumb-down" size={16} />
       </button>
     </div>
   );

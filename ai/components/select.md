@@ -3,6 +3,8 @@
 
 Class root: `at-select` · group: input
 
+Visual reference: Mantine [NativeSelect](https://mantine.dev/core/native-select/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
 ## Purpose
 
 The browser's native select with a theme-colored arrow.
@@ -74,14 +76,14 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `size` | `"sm" \| "md" \| "lg"` | no |  |
+| `size` | `ControlSize` | no | xs–xl: 28 / 32 / 36 / 44 / 52px. |
 | `invalid` | `boolean` | no |  |
 
 Also accepts: `Omit<SelectHTMLAttributes<HTMLSelectElement>, "size">` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-select--sm`, `at-select--lg`
+- Modifiers: `at-select--sm`, `at-select--lg`, `at-select--xs`, `at-select--xl`
 - Elements: `at-select__control`
 
 ## States

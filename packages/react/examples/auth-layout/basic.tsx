@@ -22,7 +22,7 @@ export default function Example() {
               <FormFieldControl><Input id="au-1-p" type="password" name="password" autoComplete="current-password" required /></FormFieldControl>
             </FormField>
             <Checkbox name="remember" label="Ghi nhớ đăng nhập" />
-            <Button type="submit" variant="primary" block>Đăng nhập</Button>
+            <Button type="submit" variant="filled" block>Đăng nhập</Button>
           </AuthForm>
           <AuthFoot><a href="#">Quên mật khẩu?</a></AuthFoot>
         </AuthCard>

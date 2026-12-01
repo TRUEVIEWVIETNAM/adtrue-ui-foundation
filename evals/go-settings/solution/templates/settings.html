@@ -4,7 +4,7 @@
 </div>
 <div class="at-stack at-stack--gap-4">
   {{if .Saved}}
-  <div class="at-alert at-alert--success" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check_circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Đã lưu cài đặt</p></div></div>
+  <div class="at-alert at-alert--success" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-circle-check"/></svg><div class="at-alert__body"><p class="at-alert__title">Đã lưu cài đặt</p></div></div>
   {{end}}
   <form method="post" action="/settings">
     <section class="at-card" aria-labelledby="set-company">
@@ -22,7 +22,7 @@
         </div>
         <label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" name="notify" value="1"{{if .Notify}} checked{{end}}><span class="at-switch__track"></span><span class="at-switch__label">Gửi thông báo qua e-mail</span></label>
       </div>
-      <footer class="at-card__footer"><button class="at-btn at-btn--primary" type="submit">Lưu thay đổi</button></footer>
+      <footer class="at-card__footer"><button class="at-btn at-btn--filled" type="submit">Lưu thay đổi</button></footer>
     </section>
   </form>
 </div>

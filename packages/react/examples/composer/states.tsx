@@ -18,7 +18,7 @@ export default function Example() {
         onAttach={() => {}}
         attachments={
           <AttachmentList aria-label="File đính kèm">
-            <Attachment name="lich-phat-thang-12.xlsx" size="24 KB" kind="table_chart" />
+            <Attachment name="lich-phat-thang-12.xlsx" size="24 KB" kind="table" />
           </AttachmentList>
         }
       />

@@ -1,21 +1,37 @@
+/*
+ * Button (Mantine-style): two independent axes.
+ * - variant: default (no modifier: surface + input border), --filled, --light, --outline, --subtle
+ * - color:   --primary (default), --success, --warning, --danger, --info, --gray
+ * A color modifier sets the --at-tone-* set; the variant reads it. Sizes: --xs, --sm, (md), --lg, --xl.
+ */
 .at-btn {
+  --at-tone-filled: var(--at-color-primary-filled);
+  --at-tone-filled-hover: var(--at-color-primary-filled-hover);
+  --at-tone-on-filled: var(--at-color-primary-on-filled);
+  --at-tone-light: var(--at-color-primary-light);
+  --at-tone-light-hover: var(--at-color-primary-light-hover);
+  --at-tone-light-text: var(--at-color-primary-light-text);
+  --at-btn-bg: var(--at-color-surface);
+  --at-btn-bg-hover: var(--at-color-surface-hover);
+  --at-btn-fg: var(--at-color-text);
+  --at-btn-border: var(--at-color-border-input);
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--at-space-2);
   position: relative;
-  min-height: 32px;
+  min-height: var(--at-size-control-md);
   max-width: 100%;
   margin: 0;
-  padding: var(--at-space-1) var(--at-space-3);
-  border: 1px solid var(--at-color-border-input);
-  border-radius: var(--at-radius-sm);
-  background-color: var(--at-color-surface);
-  color: var(--at-color-text);
+  padding: 0 var(--at-space-5);
+  border: 1px solid var(--at-btn-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-btn-bg);
+  color: var(--at-btn-fg);
   font-family: var(--at-font-sans);
   font-size: var(--at-font-size-md);
-  font-weight: var(--at-font-weight-medium);
+  font-weight: var(--at-font-weight-semibold);
   line-height: var(--at-line-height-sm);
   text-align: center;
   text-decoration: none;
@@ -24,102 +40,129 @@
   appearance: none;
   overflow-wrap: anywhere;
   transition: background-color var(--at-duration-fast) var(--at-easing-standard), border-color var(--at-duration-fast) var(--at-easing-standard);
-}
-/*
- * Bridge for pages that keep Tabler/Bootstrap 5 classes during migration (e.g. "btn btn-primary at-btn at-btn--primary"):
- * Tabler's higher-specificity :focus-visible/:active/:disabled rules read these variables, so they resolve to AdTRUE values.
- */
-.at-btn {
-  --tblr-btn-color: var(--at-color-text);
-  --tblr-btn-bg: var(--at-color-surface);
-  --tblr-btn-border-color: var(--at-color-border-input);
-  --tblr-btn-hover-color: var(--at-color-text);
-  --tblr-btn-hover-bg: var(--at-color-surface-hover);
-  --tblr-btn-hover-border-color: var(--at-color-border-input);
-  --tblr-btn-active-color: var(--at-color-text);
-  --tblr-btn-active-bg: var(--at-color-surface-hover);
-  --tblr-btn-active-border-color: var(--at-color-border-strong);
+  /*
+   * Bridge for pages that keep Tabler/Bootstrap 5 classes during migration ("btn btn-primary at-btn at-btn--filled"):
+   * Tabler's higher-specificity :focus-visible/:active/:disabled rules read these variables, so they resolve to AdTRUE values.
+   */
+  --tblr-btn-color: var(--at-btn-fg);
+  --tblr-btn-bg: var(--at-btn-bg);
+  --tblr-btn-border-color: var(--at-btn-border);
+  --tblr-btn-hover-color: var(--at-btn-fg);
+  --tblr-btn-hover-bg: var(--at-btn-bg-hover);
+  --tblr-btn-hover-border-color: var(--at-btn-border);
+  --tblr-btn-active-color: var(--at-btn-fg);
+  --tblr-btn-active-bg: var(--at-btn-bg-hover);
+  --tblr-btn-active-border-color: var(--at-btn-border);
   --tblr-btn-disabled-color: var(--at-color-text-subtle);
   --tblr-btn-disabled-bg: var(--at-color-surface-subtle);
   --tblr-btn-disabled-border-color: var(--at-color-border);
   --tblr-btn-disabled-opacity: 1;
   --tblr-btn-focus-box-shadow: 0 0 0 2px var(--at-color-surface), 0 0 0 4px var(--at-color-focus-ring);
 }
-.at-btn--primary {
-  --tblr-btn-color: var(--at-color-text-on-primary);
-  --tblr-btn-bg: var(--at-color-primary);
-  --tblr-btn-border-color: var(--at-color-primary);
-  --tblr-btn-hover-color: var(--at-color-text-on-primary);
-  --tblr-btn-hover-bg: var(--at-color-primary-hover);
-  --tblr-btn-hover-border-color: var(--at-color-primary-hover);
-  --tblr-btn-active-color: var(--at-color-text-on-primary);
-  --tblr-btn-active-bg: var(--at-color-primary-active);
-  --tblr-btn-active-border-color: var(--at-color-primary-active);
-}
-.at-btn--ghost {
-  --tblr-btn-bg: transparent;
-  --tblr-btn-border-color: transparent;
-  --tblr-btn-hover-border-color: transparent;
-  --tblr-btn-active-border-color: transparent;
-}
-.at-btn--danger {
-  --tblr-btn-color: var(--at-color-text-on-primary);
-  --tblr-btn-bg: var(--at-color-danger);
-  --tblr-btn-border-color: var(--at-color-danger);
-  --tblr-btn-hover-color: var(--at-color-danger-subtle);
-  --tblr-btn-hover-bg: var(--at-color-danger-text);
-  --tblr-btn-hover-border-color: var(--at-color-danger-text);
-  --tblr-btn-active-color: var(--at-color-danger-subtle);
-  --tblr-btn-active-bg: var(--at-color-danger-text);
-  --tblr-btn-active-border-color: var(--at-color-danger-text);
-}
 .at-btn:hover {
-  background-color: var(--at-color-surface-hover);
+  background-color: var(--at-btn-bg-hover);
 }
 .at-btn:focus-visible {
   outline: 2px solid var(--at-color-focus-ring);
   outline-offset: 2px;
 }
-.at-btn--secondary {
-  background-color: var(--at-color-surface);
-  border-color: var(--at-color-border-input);
-  color: var(--at-color-text);
-}
+
+/* Color axis */
 .at-btn--primary {
-  background-color: var(--at-color-primary);
-  border-color: var(--at-color-primary);
-  color: var(--at-color-text-on-primary);
+  --at-tone-filled: var(--at-color-primary-filled);
+  --at-tone-filled-hover: var(--at-color-primary-filled-hover);
+  --at-tone-on-filled: var(--at-color-primary-on-filled);
+  --at-tone-light: var(--at-color-primary-light);
+  --at-tone-light-hover: var(--at-color-primary-light-hover);
+  --at-tone-light-text: var(--at-color-primary-light-text);
 }
-.at-btn--primary:hover {
-  background-color: var(--at-color-primary-hover);
-  border-color: var(--at-color-primary-hover);
+.at-btn--success {
+  --at-tone-filled: var(--at-color-success-filled);
+  --at-tone-filled-hover: var(--at-color-success-filled-hover);
+  --at-tone-on-filled: var(--at-color-success-on-filled);
+  --at-tone-light: var(--at-color-success-light);
+  --at-tone-light-hover: var(--at-color-success-light-hover);
+  --at-tone-light-text: var(--at-color-success-light-text);
 }
-.at-btn--primary:active {
-  background-color: var(--at-color-primary-active);
-  border-color: var(--at-color-primary-active);
-}
-.at-btn--ghost {
-  background-color: transparent;
-  border-color: transparent;
+.at-btn--warning {
+  --at-tone-filled: var(--at-color-warning-filled);
+  --at-tone-filled-hover: var(--at-color-warning-filled-hover);
+  --at-tone-on-filled: var(--at-color-warning-on-filled);
+  --at-tone-light: var(--at-color-warning-light);
+  --at-tone-light-hover: var(--at-color-warning-light-hover);
+  --at-tone-light-text: var(--at-color-warning-light-text);
 }
 .at-btn--danger {
-  background-color: var(--at-color-danger);
-  border-color: var(--at-color-danger);
-  color: var(--at-color-text-on-primary);
+  --at-tone-filled: var(--at-color-danger-filled);
+  --at-tone-filled-hover: var(--at-color-danger-filled-hover);
+  --at-tone-on-filled: var(--at-color-danger-on-filled);
+  --at-tone-light: var(--at-color-danger-light);
+  --at-tone-light-hover: var(--at-color-danger-light-hover);
+  --at-tone-light-text: var(--at-color-danger-light-text);
 }
-.at-btn--danger:hover {
-  background-color: var(--at-color-danger-text);
-  border-color: var(--at-color-danger-text);
-  color: var(--at-color-danger-subtle);
+.at-btn--info {
+  --at-tone-filled: var(--at-color-info-filled);
+  --at-tone-filled-hover: var(--at-color-info-filled-hover);
+  --at-tone-on-filled: var(--at-color-info-on-filled);
+  --at-tone-light: var(--at-color-info-light);
+  --at-tone-light-hover: var(--at-color-info-light-hover);
+  --at-tone-light-text: var(--at-color-info-light-text);
+}
+.at-btn--gray {
+  --at-tone-filled: var(--at-color-gray-filled);
+  --at-tone-filled-hover: var(--at-color-gray-filled-hover);
+  --at-tone-on-filled: var(--at-color-gray-on-filled);
+  --at-tone-light: var(--at-color-gray-light);
+  --at-tone-light-hover: var(--at-color-gray-light-hover);
+  --at-tone-light-text: var(--at-color-gray-light-text);
+}
+
+/* Variant axis (each reads the tone set above) */
+.at-btn--filled {
+  --at-btn-bg: var(--at-tone-filled);
+  --at-btn-bg-hover: var(--at-tone-filled-hover);
+  --at-btn-fg: var(--at-tone-on-filled);
+  --at-btn-border: transparent;
+}
+.at-btn--light {
+  --at-btn-bg: var(--at-tone-light);
+  --at-btn-bg-hover: var(--at-tone-light-hover);
+  --at-btn-fg: var(--at-tone-light-text);
+  --at-btn-border: transparent;
+}
+.at-btn--outline {
+  --at-btn-bg: transparent;
+  --at-btn-bg-hover: var(--at-tone-light);
+  --at-btn-fg: var(--at-tone-light-text);
+  --at-btn-border: var(--at-tone-light-text);
+}
+.at-btn--subtle {
+  --at-btn-bg: transparent;
+  --at-btn-bg-hover: var(--at-tone-light);
+  --at-btn-fg: var(--at-tone-light-text);
+  --at-btn-border: transparent;
+}
+
+/* Size axis */
+.at-btn--xs {
+  min-height: var(--at-size-control-xs);
+  padding: 0 var(--at-space-3);
+  font-size: var(--at-font-size-xs);
 }
 .at-btn--sm {
-  min-height: 28px;
-  padding: 0 var(--at-space-2);
+  min-height: var(--at-size-control-sm);
+  padding: 0 var(--at-space-4);
   font-size: var(--at-font-size-sm);
 }
 .at-btn--lg {
-  min-height: 40px;
-  padding: var(--at-space-2) var(--at-space-4);
+  min-height: var(--at-size-control-lg);
+  padding: 0 var(--at-space-6);
+  font-size: var(--at-font-size-lg);
+}
+.at-btn--xl {
+  min-height: var(--at-size-control-xl);
+  padding: 0 var(--at-space-8);
+  font-size: var(--at-font-size-lg);
 }
 .at-btn--block {
   display: flex;
@@ -146,8 +189,8 @@
 .at-btn[aria-busy="true"]::before {
   content: "";
   flex: none;
-  width: var(--at-space-3);
-  height: var(--at-space-3);
+  width: var(--at-space-4);
+  height: var(--at-space-4);
   border: 2px solid currentColor;
   border-right-color: transparent;
   border-radius: var(--at-radius-full);
@@ -165,8 +208,8 @@
 }
 @media (pointer: coarse) {
   .at-btn,
-  .at-btn--sm,
-  .at-btn--lg {
-    min-height: 44px;
+  .at-btn--xs,
+  .at-btn--sm {
+    min-height: var(--at-size-control-touch);
   }
 }

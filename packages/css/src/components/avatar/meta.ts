@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-avatar",
+  "mantine": "core/avatar",
   "noJs": "Fully static.",
   "a11y": [],
   "modifiers": [

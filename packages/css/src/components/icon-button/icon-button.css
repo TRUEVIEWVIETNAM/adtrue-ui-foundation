@@ -1,17 +1,32 @@
+/*
+ * Icon-only square button. No modifier: transparent, muted icon (toolbars, rows, close buttons).
+ * Variant: --default (surface + input border), --filled, --light, --outline, --subtle; color and size as at-btn.
+ */
 .at-icon-btn {
+  --at-tone-filled: var(--at-color-primary-filled);
+  --at-tone-filled-hover: var(--at-color-primary-filled-hover);
+  --at-tone-on-filled: var(--at-color-primary-on-filled);
+  --at-tone-light: var(--at-color-primary-light);
+  --at-tone-light-hover: var(--at-color-primary-light-hover);
+  --at-tone-light-text: var(--at-color-primary-light-text);
+  --at-icon-btn-bg: transparent;
+  --at-icon-btn-bg-hover: var(--at-color-surface-hover);
+  --at-icon-btn-fg: var(--at-color-text-muted);
+  --at-icon-btn-fg-hover: var(--at-color-text);
+  --at-icon-btn-border: transparent;
   box-sizing: border-box;
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: var(--at-size-control-md);
+  height: var(--at-size-control-md);
   margin: 0;
   padding: 0;
-  border: 1px solid transparent;
-  border-radius: var(--at-radius-sm);
-  background-color: transparent;
-  color: var(--at-color-text-muted);
+  border: 1px solid var(--at-icon-btn-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-icon-btn-bg);
+  color: var(--at-icon-btn-fg);
   font: inherit;
   cursor: pointer;
   appearance: none;
@@ -19,25 +34,104 @@
   transition: background-color var(--at-duration-fast) var(--at-easing-standard);
 }
 .at-icon-btn:hover {
-  background-color: var(--at-color-surface-hover);
-  color: var(--at-color-text);
+  background-color: var(--at-icon-btn-bg-hover);
+  color: var(--at-icon-btn-fg-hover);
 }
 .at-icon-btn:focus-visible {
   outline: 2px solid var(--at-color-focus-ring);
   outline-offset: 2px;
 }
-.at-icon-btn--secondary {
-  border-color: var(--at-color-border-input);
-  background-color: var(--at-color-surface);
-  color: var(--at-color-text);
+.at-icon-btn--primary {
+  --at-tone-filled: var(--at-color-primary-filled);
+  --at-tone-filled-hover: var(--at-color-primary-filled-hover);
+  --at-tone-on-filled: var(--at-color-primary-on-filled);
+  --at-tone-light: var(--at-color-primary-light);
+  --at-tone-light-hover: var(--at-color-primary-light-hover);
+  --at-tone-light-text: var(--at-color-primary-light-text);
+}
+.at-icon-btn--success {
+  --at-tone-filled: var(--at-color-success-filled);
+  --at-tone-filled-hover: var(--at-color-success-filled-hover);
+  --at-tone-on-filled: var(--at-color-success-on-filled);
+  --at-tone-light: var(--at-color-success-light);
+  --at-tone-light-hover: var(--at-color-success-light-hover);
+  --at-tone-light-text: var(--at-color-success-light-text);
+}
+.at-icon-btn--warning {
+  --at-tone-filled: var(--at-color-warning-filled);
+  --at-tone-filled-hover: var(--at-color-warning-filled-hover);
+  --at-tone-on-filled: var(--at-color-warning-on-filled);
+  --at-tone-light: var(--at-color-warning-light);
+  --at-tone-light-hover: var(--at-color-warning-light-hover);
+  --at-tone-light-text: var(--at-color-warning-light-text);
+}
+.at-icon-btn--danger {
+  --at-tone-filled: var(--at-color-danger-filled);
+  --at-tone-filled-hover: var(--at-color-danger-filled-hover);
+  --at-tone-on-filled: var(--at-color-danger-on-filled);
+  --at-tone-light: var(--at-color-danger-light);
+  --at-tone-light-hover: var(--at-color-danger-light-hover);
+  --at-tone-light-text: var(--at-color-danger-light-text);
+}
+.at-icon-btn--info {
+  --at-tone-filled: var(--at-color-info-filled);
+  --at-tone-filled-hover: var(--at-color-info-filled-hover);
+  --at-tone-on-filled: var(--at-color-info-on-filled);
+  --at-tone-light: var(--at-color-info-light);
+  --at-tone-light-hover: var(--at-color-info-light-hover);
+  --at-tone-light-text: var(--at-color-info-light-text);
+}
+.at-icon-btn--gray {
+  --at-tone-filled: var(--at-color-gray-filled);
+  --at-tone-filled-hover: var(--at-color-gray-filled-hover);
+  --at-tone-on-filled: var(--at-color-gray-on-filled);
+  --at-tone-light: var(--at-color-gray-light);
+  --at-tone-light-hover: var(--at-color-gray-light-hover);
+  --at-tone-light-text: var(--at-color-gray-light-text);
+}
+.at-icon-btn--default {
+  --at-icon-btn-bg: var(--at-color-surface);
+  --at-icon-btn-fg: var(--at-color-text);
+  --at-icon-btn-border: var(--at-color-border-input);
+}
+.at-icon-btn--filled {
+  --at-icon-btn-bg: var(--at-tone-filled);
+  --at-icon-btn-bg-hover: var(--at-tone-filled-hover);
+  --at-icon-btn-fg: var(--at-tone-on-filled);
+  --at-icon-btn-fg-hover: var(--at-tone-on-filled);
+}
+.at-icon-btn--light {
+  --at-icon-btn-bg: var(--at-tone-light);
+  --at-icon-btn-bg-hover: var(--at-tone-light-hover);
+  --at-icon-btn-fg: var(--at-tone-light-text);
+  --at-icon-btn-fg-hover: var(--at-tone-light-text);
+}
+.at-icon-btn--outline {
+  --at-icon-btn-bg-hover: var(--at-tone-light);
+  --at-icon-btn-fg: var(--at-tone-light-text);
+  --at-icon-btn-fg-hover: var(--at-tone-light-text);
+  --at-icon-btn-border: var(--at-tone-light-text);
+}
+.at-icon-btn--subtle {
+  --at-icon-btn-bg-hover: var(--at-tone-light);
+  --at-icon-btn-fg: var(--at-tone-light-text);
+  --at-icon-btn-fg-hover: var(--at-tone-light-text);
+}
+.at-icon-btn--xs {
+  width: var(--at-size-control-xs);
+  height: var(--at-size-control-xs);
 }
 .at-icon-btn--sm {
-  width: 28px;
-  height: 28px;
+  width: var(--at-size-control-sm);
+  height: var(--at-size-control-sm);
 }
 .at-icon-btn--lg {
-  width: 40px;
-  height: 40px;
+  width: var(--at-size-control-lg);
+  height: var(--at-size-control-lg);
+}
+.at-icon-btn--xl {
+  width: var(--at-size-control-xl);
+  height: var(--at-size-control-xl);
 }
 .at-icon-btn:disabled {
   color: var(--at-color-text-subtle);
@@ -46,9 +140,9 @@
 }
 @media (pointer: coarse) {
   .at-icon-btn,
-  .at-icon-btn--sm,
-  .at-icon-btn--lg {
-    width: 44px;
-    height: 44px;
+  .at-icon-btn--xs,
+  .at-icon-btn--sm {
+    width: var(--at-size-control-touch);
+    height: var(--at-size-control-touch);
   }
 }

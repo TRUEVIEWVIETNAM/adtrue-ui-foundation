@@ -2,11 +2,11 @@
   box-sizing: border-box;
   display: block;
   width: 100%;
-  min-height: 32px;
+  min-height: var(--at-size-control-md);
   margin: 0;
   padding: var(--at-space-1) var(--at-space-3);
   border: 1px solid var(--at-color-border-input);
-  border-radius: var(--at-radius-sm);
+  border-radius: var(--at-radius-md);
   background-color: var(--at-color-surface);
   color: var(--at-color-text);
   font-family: var(--at-font-sans);
@@ -37,17 +37,21 @@
   color: var(--at-color-text-muted);
   cursor: not-allowed;
 }
-@media (pointer: coarse) {
-  .at-input {
-    min-height: 44px;
-  }
+.at-input--xs {
+  min-height: var(--at-size-control-xs);
+  font-size: var(--at-font-size-xs);
 }
 .at-input--sm {
-  min-height: 28px;
+  min-height: var(--at-size-control-sm);
   font-size: var(--at-font-size-sm);
 }
 .at-input--lg {
-  min-height: 40px;
+  min-height: var(--at-size-control-lg);
+  font-size: var(--at-font-size-lg);
+}
+.at-input--xl {
+  min-height: var(--at-size-control-xl);
+  font-size: var(--at-font-size-lg);
 }
 .at-input__wrap {
   position: relative;
@@ -79,8 +83,9 @@
   padding-right: var(--at-space-12);
 }
 @media (pointer: coarse) {
-  .at-input--sm,
-  .at-input--lg {
-    min-height: 44px;
+  .at-input,
+  .at-input--xs,
+  .at-input--sm {
+    min-height: var(--at-size-control-touch);
   }
 }

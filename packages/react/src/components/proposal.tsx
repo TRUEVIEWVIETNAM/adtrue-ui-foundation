@@ -24,12 +24,12 @@ export function Proposal({ titleId, title, reason, scope, state, result, approve
       <p className="at-proposal__reason">{reason}</p>
       {scope != null && <p className="at-proposal__scope">{scope}</p>}
       <div className="at-proposal__actions">
-        <button className="at-btn at-btn--primary at-btn--sm" type="button" disabled={!!state} onClick={onApprove}>{approveLabel}</button>
-        <button className="at-btn at-btn--ghost at-btn--sm" type="button" disabled={!!state} onClick={onReject}>{rejectLabel}</button>
+        <button className="at-btn at-btn--filled at-btn--sm" type="button" disabled={!!state} onClick={onApprove}>{approveLabel}</button>
+        <button className="at-btn at-btn--subtle at-btn--gray at-btn--sm" type="button" disabled={!!state} onClick={onReject}>{rejectLabel}</button>
       </div>
       {state != null && result != null && (
         <p className="at-proposal__result" role="status">
-          <Icon name={state === "approved" ? "check_circle" : "close"} size={16} />
+          <Icon name={state === "approved" ? "circle-check" : "x"} size={16} />
           {result}
         </p>
       )}
