@@ -225,3 +225,19 @@ test("pills tabs have no underline", async ({ page }) => {
   await render(page, '<div class="at-tabs at-tabs--pills"><nav class="at-tabs__list" aria-label="t"><a class="at-tabs__tab" href="#a" aria-current="page">A</a></nav></div>');
   expect((await box(page, ".at-tabs__list")).shadow).toBe("none");
 });
+
+test("range-slider: the value text sits above the track, not under it", async ({ page }) => {
+  await render(page, '<fieldset class="at-range-slider" data-state="ready" style="--at-range-from:40%;--at-range-to:90%"><legend class="at-range-slider__legend">Khung giờ phát</legend><output class="at-range-slider__value">10 h – 22 h</output><input class="at-range-slider__input" type="range" aria-label="Từ"><input class="at-range-slider__input" type="range" aria-label="Đến"></fieldset>');
+  const out = await page.locator(".at-range-slider__value").boundingBox();
+  const input = await page.locator(".at-range-slider__input").first().boundingBox();
+  expect(out!.y + out!.height).toBeLessThanOrEqual(input!.y + 1);
+});
+
+test("accordion animates its height (and not under reduced motion)", async ({ page }) => {
+  await render(page, '<div class="at-accordion"><details class="at-accordion__item"><summary class="at-accordion__control">A</summary><div class="at-accordion__panel">Nội dung</div></details></div>');
+  const transition = await page.locator(".at-accordion__item").evaluate((el) => getComputedStyle(el, "::details-content").transitionProperty);
+  expect(transition).toContain("height");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const duration = await page.locator(".at-accordion__item").evaluate((el) => getComputedStyle(el, "::details-content").transitionDuration);
+  expect(duration.split(",").every((d) => parseFloat(d) === 0)).toBe(true);
+});

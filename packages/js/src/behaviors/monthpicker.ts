@@ -78,10 +78,10 @@ export const monthpicker: Behavior = {
       });
       grid.append(head, months);
     };
-    const popover = pickerPopover(el, input, "at-monthpicker", { pick: vi ? "Chọn tháng" : "Pick a month", dialog: vi ? "Chọn tháng" : "Months" }, "calendar-month", () => {
+    const popover = pickerPopover(el, input, "at-monthpicker", { pick: vi ? "Chọn tháng" : "Pick a month", dialog: vi ? "Chọn tháng" : "Months" }, "calendar-month", (moveFocus) => {
       year = Number(value.get()?.slice(0, 4)) || new Date().getFullYear();
       render();
-      (grid.querySelector<HTMLElement>('[aria-pressed="true"]') ?? grid.querySelector<HTMLElement>(".at-monthpicker__month"))?.focus();
+      if (moveFocus) (grid.querySelector<HTMLElement>('[aria-pressed="true"]') ?? grid.querySelector<HTMLElement>(".at-monthpicker__month"))?.focus();
     });
     popover.pop.append(grid);
     const onClick = (e: Event) => {

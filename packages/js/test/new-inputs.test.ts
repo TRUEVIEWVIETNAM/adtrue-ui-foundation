@@ -211,3 +211,29 @@ it("month-picker drops the no-JS pattern while upgraded and restores it", () => 
   destroy(document);
   expect(input.getAttribute("pattern")).toBe("[0-9]{4}-[0-9]{2}");
 });
+
+describe("user feedback: clicking a date-like field opens its picker", () => {
+  const cases = [
+    ["datepicker", '<div class="at-datepicker" data-at-datepicker><input class="at-input at-datepicker__input" id="d1" type="date" value="2026-12-01" aria-label="Ngày"></div>', ".at-datepicker__input", ".at-datepicker__popover"],
+    ["datetimepicker", '<div class="at-datetimepicker" data-at-datetimepicker><input class="at-input at-datetimepicker__input" id="d2" type="datetime-local" value="2026-12-01T09:30" aria-label="Lúc"></div>', ".at-datetimepicker__input", ".at-datetimepicker__popover"],
+    ["monthpicker", '<div class="at-monthpicker" data-at-monthpicker><input class="at-input at-monthpicker__input" id="d3" type="month" value="2026-12" aria-label="Tháng"></div>', ".at-monthpicker__input", ".at-monthpicker__popover"],
+  ] as const;
+  for (const [name, html, inputSel, popSel] of cases) {
+    it(`${name}: click opens the popover and keeps focus in the field; ArrowDown moves into it`, () => {
+      const root = mount(html);
+      const input = root.querySelector<HTMLInputElement>(inputSel)!;
+      const pop = root.querySelector<HTMLElement>(popSel)!;
+      input.focus();
+      input.click();
+      expect(pop.hidden).toBe(false);
+      expect(document.activeElement).toBe(input);
+      key(input, "ArrowDown");
+      expect(pop.contains(document.activeElement)).toBe(true);
+    });
+  }
+  it("date-range: clicking either field opens the popover", () => {
+    const root = mount('<fieldset class="at-daterange" data-at-daterange><legend class="at-daterange__legend">K</legend><label class="at-daterange__label" for="r-f">Từ</label><input class="at-input at-daterange__from" id="r-f" type="date" value="2026-12-01"><label class="at-daterange__label" for="r-t">Đến</label><input class="at-input at-daterange__to" id="r-t" type="date" value="2026-12-31"></fieldset>');
+    root.querySelector<HTMLInputElement>(".at-daterange__to")!.click();
+    expect(root.querySelector<HTMLElement>(".at-daterange__popover")!.hidden).toBe(false);
+  });
+});

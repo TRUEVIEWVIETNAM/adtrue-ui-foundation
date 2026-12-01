@@ -41,8 +41,9 @@
   opacity: 0.5;
 }
 /* With JS: one track. */
+/* The track and thumbs sit in a 36px band under the legend and the value text. */
 .at-range-slider[data-state="ready"] {
-  min-height: var(--at-size-control-md);
+  padding-bottom: var(--at-size-control-md);
 }
 .at-range-slider[data-state="ready"]::before,
 .at-range-slider[data-state="ready"]::after {

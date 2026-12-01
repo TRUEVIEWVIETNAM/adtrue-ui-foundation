@@ -1,6 +1,8 @@
 /* Accordion (Mantine default variant) over native <details>: items separated by a line, chevron turns when open. */
 .at-accordion {
   box-sizing: border-box;
+  /* Lets the panel animate to height: auto (Chrome 129+; others open instantly). */
+  interpolate-size: allow-keywords;
   display: block;
   margin: 0;
   color: var(--at-color-text);
@@ -47,6 +49,17 @@
   font-size: var(--at-font-size-md);
   line-height: var(--at-line-height-md);
   overflow-wrap: anywhere;
+}
+/* Open and close slide instead of jumping; durations drop to 0ms under prefers-reduced-motion. */
+.at-accordion__item::details-content {
+  height: 0;
+  overflow: hidden;
+  transition:
+    height var(--at-duration-normal) var(--at-easing-standard),
+    content-visibility var(--at-duration-normal) var(--at-easing-standard) allow-discrete;
+}
+.at-accordion__item[open]::details-content {
+  height: auto;
 }
 @media (prefers-reduced-motion: reduce) {
   .at-accordion__control > .at-icon {

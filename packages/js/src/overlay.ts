@@ -5,16 +5,23 @@ import { autoUpdate, computePosition, flip, offset, shift, size, type Placement 
  * `matchWidth` sizes it to the reference (listboxes): with position fixed, a CSS width of 100% would mean the viewport.
  */
 export function float(reference: HTMLElement, floating: HTMLElement, placement: Placement = "bottom-start", matchWidth = false): () => void {
-  return autoUpdate(reference, floating, () => {
+  // computePosition resolves later: a result arriving after stop() must not write styles back.
+  let stopped = false;
+  const stopUpdate = autoUpdate(reference, floating, () => {
     const fit = size({ apply: ({ rects }) => void (floating.style.width = `${rects.reference.width}px`) });
     computePosition(reference, floating, {
       placement,
       strategy: "fixed",
       middleware: [offset(4), ...(matchWidth ? [fit] : []), flip(), shift({ padding: 8 })],
     }).then(({ x, y }) => {
+      if (stopped) return;
       Object.assign(floating.style, { position: "fixed", left: `${x}px`, top: `${y}px`, right: "auto", bottom: "auto" });
     });
   });
+  return () => {
+    stopped = true;
+    stopUpdate();
+  };
 }
 
 interface OutsideEntry {

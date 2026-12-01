@@ -126,7 +126,8 @@ test("I9 keyboard-opened menu stops repositioning after close", async ({ page })
   await page.keyboard.press("Escape");
   await page.setViewportSize({ width: 900, height: 700 });
   await page.waitForTimeout(100);
-  expect(await page.locator(".at-menu__content").first().getAttribute("style")).toBeNull();
+  // No inline positioning left (Chrome may keep an empty style="" attribute, which positions nothing).
+  expect(await page.locator(".at-menu__content").first().evaluate((el) => (el as HTMLElement).style.cssText)).toBe("");
 });
 
 test("I10 command palette removed from the DOM ignores Ctrl+K", async ({ page }) => {

@@ -71,12 +71,12 @@ export const datetimepicker: Behavior = {
       cal.render();
       time.focus();
     }, undefined, () => popover.close(true));
-    const popover = pickerPopover(el, input, "at-datetimepicker", { pick: vi ? "Chọn ngày giờ" : "Pick date and time", dialog: s.calendar }, "calendar-time", () => {
+    const popover = pickerPopover(el, input, "at-datetimepicker", { pick: vi ? "Chọn ngày giờ" : "Pick date and time", dialog: s.calendar }, "calendar-time", (moveFocus) => {
       const f = start();
       cal.state = { month: new Date(f.getFullYear(), f.getMonth(), 1), focus: f, selected: day() };
       cal.render();
       time.value = value.get()?.split("T")[1] ?? "";
-      cal.focusDay();
+      if (moveFocus) cal.focusDay();
     });
     popover.pop.append(cal.el, footer);
     const onTime = () => commit(day());

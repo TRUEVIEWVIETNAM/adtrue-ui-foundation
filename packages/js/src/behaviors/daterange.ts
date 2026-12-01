@@ -101,7 +101,7 @@ export const daterange: Behavior = {
       });
       presets.append(btn);
     });
-    const open = () => {
+    const open = (moveFocus = true) => {
       a = from.get();
       b = to.get();
       const f = a ?? today();
@@ -111,11 +111,23 @@ export const daterange: Behavior = {
       second.render();
       pop.hidden = false;
       toggle.setAttribute("aria-expanded", "true");
-      stopFloat = float(toggle, pop, "bottom-end");
-      first.focusDay();
+      stopFloat ??= float(toggle, pop, "bottom-end");
+      if (moveFocus) first.focusDay();
     };
     const onToggle = () => (pop.hidden ? open() : close(true));
+    // A click in either field opens the calendars without moving focus; ArrowDown moves into them.
+    const onFieldClick = () => pop.hidden && open(false);
+    const onFieldKey = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowDown" || e.altKey) return;
+      e.preventDefault();
+      if (pop.hidden) open();
+      else first.focusDay();
+    };
     toggle.addEventListener("click", onToggle);
+    for (const i of [fromIn, toIn]) {
+      i.addEventListener("click", onFieldClick);
+      i.addEventListener("keydown", onFieldKey);
+    }
     const stopOutside = onOutside([el], () => !pop.hidden && close(false));
     controllers.set(el, {
       setValue(v) {
@@ -130,6 +142,10 @@ export const daterange: Behavior = {
       stopOutside();
       close(false);
       toggle.removeEventListener("click", onToggle);
+      for (const i of [fromIn, toIn]) {
+        i.removeEventListener("click", onFieldClick);
+        i.removeEventListener("keydown", onFieldKey);
+      }
       presets.remove();
       cals.remove();
       if (toggle.hasAttribute("data-at-generated")) toggle.remove();

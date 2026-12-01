@@ -150,17 +150,28 @@ export const datepicker: Behavior = {
       close(true);
     }, undefined, () => close(true));
     pop.append(cal.el);
-    const open = () => {
+    /** `moveFocus` false (a click in the field) keeps the caret in the field so people can still type. */
+    const open = (moveFocus = true) => {
       const f = start();
       cal.state = { month: new Date(f.getFullYear(), f.getMonth(), 1), focus: f, selected: value.get() };
       cal.render();
       pop.hidden = false;
       toggle.setAttribute("aria-expanded", "true");
       stopFloat = float(input, pop);
-      cal.focusDay();
+      if (moveFocus) cal.focusDay();
     };
     const onToggle = () => (pop.hidden ? open() : close(true));
+    const onFieldClick = () => pop.hidden && open(false);
+    // ArrowDown in the field moves into the calendar (opening it if needed).
+    const onFieldKey = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowDown" || e.altKey) return;
+      e.preventDefault();
+      if (pop.hidden) open();
+      else cal.focusDay();
+    };
     toggle.addEventListener("click", onToggle);
+    input.addEventListener("click", onFieldClick);
+    input.addEventListener("keydown", onFieldKey);
     const stopOutside = onOutside([el], () => !pop.hidden && close(false));
     controllers.set(el, { setValue: (v) => value.set(fromISO(String(v ?? ""))) });
     return () => {
@@ -168,6 +179,8 @@ export const datepicker: Behavior = {
       stopOutside();
       close(false);
       toggle.removeEventListener("click", onToggle);
+      input.removeEventListener("click", onFieldClick);
+      input.removeEventListener("keydown", onFieldKey);
       cal.el.remove();
       if (toggle.hasAttribute("data-at-generated")) toggle.remove();
       if (pop.hasAttribute("data-at-generated")) pop.remove();
