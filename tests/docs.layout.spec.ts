@@ -8,17 +8,15 @@ test("component page table of contents lists its sections", async ({ page }) => 
   await expect(toc.filter({ hasText: "Ví dụ" })).toHaveCount(1);
 });
 
-test("table of contents is a narrow, borderless column", async ({ page }) => {
+test("table of contents is a column to the right of the content (Starlight Nova layout)", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/components/dialog/");
-  const side = page.locator(".right-sidebar");
-  await expect(side).toBeVisible();
-  const box = (await page.locator(".right-sidebar-container").boundingBox())!;
-  expect(box.width).toBeLessThanOrEqual(240);
-  expect(await side.evaluate((el) => getComputedStyle(el).borderInlineStartWidth)).toBe("0px");
-  // The content gets the room back.
-  const main = (await page.locator(".main-pane").boundingBox())!;
-  expect(main.width).toBeGreaterThanOrEqual(1440 - 300 - 240 - 2);
+  const toc = page.locator("starlight-toc").first();
+  await expect(toc).toBeVisible();
+  const tocBox = (await toc.boundingBox())!;
+  const content = (await page.locator(".sl-markdown-content").first().boundingBox())!;
+  expect(tocBox.x).toBeGreaterThanOrEqual(content.x + content.width);
+  expect(content.width).toBeGreaterThanOrEqual(600);
 });
 
 test("light/dark buttons of an example sit on one line", async ({ page }) => {

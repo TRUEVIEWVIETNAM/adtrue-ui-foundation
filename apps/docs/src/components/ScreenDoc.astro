@@ -2,7 +2,10 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
-import { Code, TabItem, Tabs } from "@astrojs/starlight/components";
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+import { Code } from "starlight-theme-nova/components";
+// GitHub themes keep every token at WCAG AA on the code background (Nova's one-light does not).
+const CODE_THEMES = { light: "github-light-default", dark: "github-dark-default" } as const;
 import { screens } from "../../../demo-html/screens";
 
 interface Props {
@@ -44,8 +47,8 @@ const t =
       <iframe src={`${base}/screens/${p.file}`} title={p.title[lang]} loading="lazy"></iframe>
     </div>
     <Tabs>
-      <TabItem label="HTML"><Code code={html.trim()} lang="html" /></TabItem>
-      <TabItem label="Next.js"><Code code={next.trim()} lang="tsx" /></TabItem>
+      <TabItem label="HTML"><Code code={html.trim()} lang="html" themes={CODE_THEMES} /></TabItem>
+      <TabItem label="Next.js"><Code code={next.trim()} lang="tsx" themes={CODE_THEMES} /></TabItem>
     </Tabs>
   </section>
 )}

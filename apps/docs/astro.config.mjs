@@ -35,10 +35,26 @@ export default defineConfig({
       // Look: Starlight Nova (MIT, no external assets), coloured with AdTRUE tokens in theme.css.
       // Look: Starlight Nova (MIT, no external assets), coloured with AdTRUE tokens in theme.css. Header, theme toggle and
       // mobile menu button are our accessible copies of Nova's.
-      plugins: [starlightThemeNova()],
+      plugins: [
+        starlightThemeNova(),
+        // Runs after Nova: GitHub code themes keep every token at WCAG AA (Nova's one-light does not).
+        {
+          name: "adtrue-code-themes",
+          hooks: {
+            setup({ addIntegration }) {
+              addIntegration({
+                name: "adtrue-code-themes",
+                hooks: {
+                  "astro:config:setup": ({ updateConfig }) => {
+                    updateConfig({ markdown: { shikiConfig: { themes: { light: "github-light-default", dark: "github-dark-default" } } } });
+                  },
+                },
+              });
+            },
+          },
+        },
+      ],
       customCss: ["./src/styles/theme.css"],
-      // Wrapped code never scrolls, so code blocks need no keyboard focus (axe: scrollable-region-focusable).
-      expressiveCode: { defaultProps: { wrap: true } },
       components: {
         Footer: "./src/components/Footer.astro",
         Header: "./src/components/Header.astro",

@@ -1,5 +1,8 @@
 ---
-import { Code, TabItem, Tabs } from "@astrojs/starlight/components";
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+import { Code } from "starlight-theme-nova/components";
+// GitHub themes keep every token at WCAG AA on the code background (Nova's one-light does not).
+const CODE_THEMES = { light: "github-light-default", dark: "github-dark-default" } as const;
 
 interface Props {
   id: string;
@@ -24,8 +27,8 @@ const t = lang === "vi" ? { light: "Sáng", dark: "Tối", theme: "Chế độ m
   </div>
   <div class="at-doc-demo at-root not-content" data-theme="light" set:html={live} />
   <Tabs>
-    <TabItem label="HTML"><Code code={html.trim()} lang="html" /></TabItem>
-    <TabItem label="React">{tsx ? <Code code={tsx.trim()} lang="tsx" /> : <p>{t.react}</p>}</TabItem>
+    <TabItem label="HTML"><Code code={html.trim()} lang="html" themes={CODE_THEMES} /></TabItem>
+    <TabItem label="React">{tsx ? <Code code={tsx.trim()} lang="tsx" themes={CODE_THEMES} /> : <p>{t.react}</p>}</TabItem>
   </Tabs>
 </section>
 <script>

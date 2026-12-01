@@ -1,25 +1,8 @@
 /* Starlight chrome mapped onto AdTRUE tokens (tokens come from /adtrue-ui/adtrue.css). */
 :root {
+  /* Starlight Nova draws the chrome; only the UI font follows AdTRUE (Inter). */
   --sl-font: var(--at-font-sans);
   --sl-font-mono: var(--at-font-mono);
-  --sl-color-accent-low: var(--at-color-primary-light);
-  --sl-color-accent: var(--at-color-primary);
-  --sl-color-accent-high: var(--at-color-primary-active);
-  --sl-color-white: var(--at-color-text);
-  --sl-color-black: var(--at-color-surface);
-  --sl-color-bg: var(--at-color-surface);
-  --sl-color-bg-nav: var(--at-color-surface);
-  /* Sidebar on the same surface as the content (no grey panel). */
-  --sl-color-bg-sidebar: var(--at-color-surface);
-  --sl-color-hairline: var(--at-color-border);
-  --sl-color-hairline-light: var(--at-color-border);
-  --sl-color-hairline-shade: var(--at-color-border);
-  --sl-color-gray-2: var(--at-color-text);
-  --sl-color-gray-3: var(--at-color-text-muted);
-  --sl-color-text-accent: var(--at-color-link);
-}
-:root[data-theme="dark"] {
-  --sl-color-accent-high: var(--at-color-primary-hover);
 }
 body { font-feature-settings: "tnum" 1; }
 
@@ -53,45 +36,6 @@ body { font-feature-settings: "tnum" 1; }
 /* Demos show the toaster inside its frame instead of fixed to the viewport. */
 .at-doc-demo .at-toaster { position: static; width: auto; max-width: 360px; }
 
-/* "On this page": a narrow, borderless column of plain links (current section in bold). */
-@media (min-width: 72rem) {
-  .right-sidebar-container {
-    width: 14rem;
-  }
-  .right-sidebar {
-    border-inline-start: 0;
-  }
-  [data-has-sidebar][data-has-toc] .main-pane {
-    /* Starlight pushes the content right (margin-inline: auto 0); centre it in the pane instead. */
-    --sl-content-margin-inline: auto;
-    width: calc(100% - 14rem);
-  }
-  .right-sidebar-panel .sl-container {
-    width: auto;
-    max-width: none;
-  }
-}
-.right-sidebar-panel {
-  padding-inline: var(--at-space-4) var(--at-space-6);
-}
-.right-sidebar-panel h2 {
-  color: var(--at-color-text-muted);
-  font-size: var(--at-font-size-md);
-  font-weight: 500;
-  margin-bottom: var(--at-space-3);
-}
-.right-sidebar-panel a {
-  padding-block: var(--at-space-1);
-  font-size: var(--at-font-size-md);
-  color: var(--at-color-text-muted);
-}
-.right-sidebar-panel a:hover {
-  color: var(--at-color-text);
-}
-.right-sidebar-panel a[aria-current="true"] {
-  color: var(--at-color-text);
-  font-weight: 600;
-}
 
 /* The chat launcher floats bottom-right in an app; inside an example frame it stays in the flow. */
 .at-doc-demo .at-chat__launcher {
@@ -131,4 +75,11 @@ body { font-feature-settings: "tnum" 1; }
 /* Starlight Nova: the language select is sized for short names; "Tiếng Việt" needs a little more. */
 starlight-lang-select select {
   --sl-select-width: 8.5em;
+}
+
+/* Example and screen code is one long line of markup: wrap it instead of scrolling sideways. */
+.at-doc-example pre,
+.at-doc-screen pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
