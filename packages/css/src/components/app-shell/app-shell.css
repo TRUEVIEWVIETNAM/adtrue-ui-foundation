@@ -57,18 +57,60 @@
 .at-shell--fit .at-chat__log {
   flex-basis: 0;
 }
-/* Phones: the sidebar is a drawer, opened by :target (no JS) or data-state="open" (JS). */
+/*
+ * Phones: the sidebar is a drawer, opened by :target (no JS) or data-state="open" (JS).
+ * The geometry stays on while closed so the panel can slide out before display turns none.
+ * The panel (not the wrapper) moves: a transform on the wrapper would trap the fixed backdrop inside it.
+ */
 .at-shell__sidebar {
   display: none;
-}
-.at-shell__sidebar:has(.at-sidebar:target),
-.at-shell[data-state="open"] .at-shell__sidebar {
-  display: block;
   position: fixed;
   inset: 0 auto 0 0;
   z-index: var(--at-z-overlay);
   width: min(280px, 85vw);
+}
+.at-shell__sidebar:has(.at-sidebar:target),
+.at-shell[data-state="open"] .at-shell__sidebar {
+  display: block;
+}
+.at-shell__sidebar > .at-sidebar {
   box-shadow: var(--at-shadow-xl);
+  transform: translateX(-100%);
+  transition: transform var(--at-duration-normal) var(--at-easing-standard);
+}
+.at-shell__sidebar:has(.at-sidebar:target) > .at-sidebar,
+.at-shell[data-state="open"] .at-shell__sidebar > .at-sidebar {
+  transform: none;
+}
+/* Backdrop over the page: a click on it lands on .at-shell__sidebar itself, which the shell behavior closes. */
+.at-shell__sidebar::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--at-color-backdrop);
+  opacity: 0;
+  transition: opacity var(--at-duration-normal) var(--at-easing-standard);
+}
+.at-shell__sidebar:has(.at-sidebar:target)::before,
+.at-shell[data-state="open"] .at-shell__sidebar::before {
+  opacity: 1;
+}
+@starting-style {
+  .at-shell__sidebar:has(.at-sidebar:target) > .at-sidebar,
+  .at-shell[data-state="open"] .at-shell__sidebar > .at-sidebar {
+    transform: translateX(-100%);
+  }
+  .at-shell__sidebar:has(.at-sidebar:target)::before,
+  .at-shell[data-state="open"] .at-shell__sidebar::before {
+    opacity: 0;
+  }
+}
+/* Keep the closing drawer shown for its exit; where display cannot transition, it hides at once. */
+@supports (transition-behavior: allow-discrete) {
+  .at-shell__sidebar {
+    transition: display var(--at-duration-normal) allow-discrete;
+  }
 }
 .at-shell .at-sidebar__close {
   display: inline-flex;
@@ -84,10 +126,23 @@
     display: block;
     grid-area: sidebar;
     position: sticky;
-    top: 0;
+    inset: 0 auto auto;
+    z-index: auto;
     width: auto;
     height: 100vh;
+    transition: none;
+  }
+  .at-shell__sidebar > .at-sidebar,
+  .at-shell__sidebar:has(.at-sidebar:target) > .at-sidebar,
+  .at-shell[data-state="open"] .at-shell__sidebar > .at-sidebar {
     box-shadow: none;
+    transform: none;
+    transition: none;
+  }
+  .at-shell__sidebar::before,
+  .at-shell__sidebar:has(.at-sidebar:target)::before,
+  .at-shell[data-state="open"] .at-shell__sidebar::before {
+    content: none;
   }
   /* The fit shell may be shorter than 100vh (100dvh with browser toolbars): follow it. */
   .at-shell--fit .at-shell__sidebar {

@@ -37,6 +37,68 @@ test("with JS the menu toggles data-state and Esc closes, returning focus", asyn
   await expect(menu).toBeFocused();
 });
 
+test("phone drawer: a backdrop covers the page and clicking it closes the drawer", async ({ page }) => {
+  await open(page, 360, true);
+  const menu = page.locator(".at-topbar__menu");
+  await menu.click();
+  await expect(page.locator(".at-shell")).toHaveAttribute("data-state", "open");
+  // Right of the 280px drawer: the backdrop, not the page underneath.
+  const hit = await page.evaluate(() => document.elementFromPoint(340, 400)?.className);
+  expect(hit).toBe("at-shell__sidebar");
+  await page.mouse.click(340, 400);
+  await expect(page.locator(".at-shell")).toHaveAttribute("data-state", "closed");
+  await expect(menu).toBeFocused();
+});
+
+/** Toggle the phone drawer and sample it two frames in (mid-transition) and once its animations finish. */
+async function drawerFrames(page: import("@playwright/test").Page, open: boolean) {
+  return page.evaluate(async (o) => {
+    const shell = document.querySelector<HTMLElement>(".at-shell")!;
+    const wrap = document.querySelector<HTMLElement>(".at-shell__sidebar")!;
+    const panel = wrap.querySelector<HTMLElement>(".at-sidebar")!;
+    const sample = () => ({
+      display: getComputedStyle(wrap).display,
+      x: panel.getBoundingClientRect().x,
+      backdrop: Number(getComputedStyle(wrap, "::before").opacity),
+    });
+    (window as any).AdtrueUI.setOpen(shell, o);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const mid = sample();
+    await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined)));
+    return { mid, end: sample() };
+  }, open);
+}
+
+test("phone drawer slides in from the left and the backdrop fades in", async ({ page }) => {
+  await open(page, 360, true);
+  const r = await drawerFrames(page, true);
+  expect(r.mid.display).toBe("block");
+  expect(r.mid.x).toBeLessThan(0);
+  expect(r.mid.backdrop).toBeLessThan(1);
+  expect(r.end.x).toBe(0);
+  expect(r.end.backdrop).toBe(1);
+});
+
+test("phone drawer slides out before it hides", async ({ page }) => {
+  await open(page, 360, true);
+  await drawerFrames(page, true);
+  const r = await drawerFrames(page, false);
+  expect(r.mid.display).toBe("block");
+  expect(r.mid.x).toBeLessThan(0);
+  expect(r.mid.x).toBeGreaterThan(-280);
+  expect(r.mid.backdrop).toBeLessThan(1);
+  expect(r.end.display).toBe("none");
+});
+
+test("phone drawer: reduced motion opens and closes at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, 360, true);
+  const opened = await drawerFrames(page, true);
+  expect(opened.mid.x).toBe(0);
+  const closed = await drawerFrames(page, false);
+  expect(closed.mid.display).toBe("none");
+});
+
 const openAuth = async (page: import("@playwright/test").Page, width: number) => {
   await page.setViewportSize({ width, height: 800 });
   await page.goto(harnessUrl("auth-layout", "basic.html", { js: true, theme: "light" }));

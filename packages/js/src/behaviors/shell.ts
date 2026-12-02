@@ -24,7 +24,8 @@ export const shell: Behavior = {
       set(el.getAttribute("data-state") !== "open");
     };
     const onClose = (e: Event) => {
-      if (!(e.target as Element).closest(".at-sidebar__close")) return;
+      // The close link, or the backdrop (the sidebar wrapper's ::before, so the target is the wrapper).
+      if (e.target !== sidebar && !(e.target as Element).closest(".at-sidebar__close")) return;
       e.preventDefault();
       set(false, true);
     };
