@@ -103,7 +103,7 @@ describe("AdTRUE token values", () => {
   }
 
   const graphicPairs: [string, string][] = [
-    ["focus-ring", "surface"], ["border-strong", "surface"], ["border-input", "surface"],
+    ["focus-ring", "surface"], ["border-strong", "surface"],
     ["sidebar-focus-ring", "sidebar-bg"],
     ...Array.from({ length: 8 }, (_, i): [string, string] => [`chart-${i + 1}`, "surface"]),
   ];
@@ -114,6 +114,11 @@ describe("AdTRUE token values", () => {
       });
     }
   }
+
+  it("border-input is Mantine-light (below 3:1 by design, 2026-12-02)", () => {
+    expect(get("color-border-input").light).toBe("#d4d4d8");
+    expect(get("color-border-input").dark).toBe("#3f3f46");
+  });
 
   it("backdrop is a translucent black", () => {
     expect(get("color-backdrop").light).toBe("rgb(0 0 0 / 0.4)");

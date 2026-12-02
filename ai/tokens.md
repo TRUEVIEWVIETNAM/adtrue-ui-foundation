@@ -35,7 +35,7 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | color-backdrop | `--at-color-backdrop` | `rgb(0 0 0 / 0.4)` | `rgb(0 0 0 / 0.6)` | modal dialog and drawer backdrop only | any surface, text or border |
 | color-bg | `--at-color-bg` | `#fafafa` | `#09090b` | page background behind surfaces | cards, inputs, dialogs |
 | color-border | `--at-color-border` | `#e4e4e7` | `#27272a` | 1px borders of cards, tables, menus and dividers | input and control outlines (use border-input), text, icons |
-| color-border-input | `--at-color-border-input` | `#8a8a94` | `#71717a` | outline of inputs, selects, checkboxes, radios (3:1 on surface) | cards, tables, dividers |
+| color-border-input | `--at-color-border-input` | `#d4d4d8` | `#3f3f46` | resting outline of inputs, selects, textareas, default buttons and chips (Mantine-light, below 3:1 by design; hover uses border-strong) | cards, tables, dividers |
 | color-border-strong | `--at-color-border-strong` | `#71717a` | `#71717a` | input border on hover, checkbox/radio outline, meaningful separators | decorative dividers |
 | color-chart-1 | `--at-color-chart-1` | `#5b3cc4` | `#a48bff` | data series 1 in charts, in order | UI chrome, text, status |
 | color-chart-2 | `--at-color-chart-2` | `#2563eb` | `#60a5fa` | data series 2 in charts, in order | UI chrome, text, status |

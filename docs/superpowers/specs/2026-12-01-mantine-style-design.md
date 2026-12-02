@@ -257,7 +257,7 @@ Giữ nguyên phần icon của bản thiết kế trước:
 
 - `pnpm check` xanh: trùng khớp HTML / React (DOM và pixel), axe trên mọi trang docs, docs song ngữ, nhúng cạnh Tabler.
 - Ảnh mốc visual chụp lại toàn bộ. Người duyệt (PO) xem ảnh trước / sau của các màn danh sách, form, dashboard, trợ lý và trang component chính trước khi chốt.
-- Test tương phản cho mọi cặp chữ / nền nhạt mới (sáng và tối): 4.5:1 cho chữ, 3:1 cho viền focus và đồ hoạ.
+- Test tương phản cho mọi cặp chữ / nền nhạt mới (sáng và tối): 4.5:1 cho chữ, 3:1 cho viền focus và đồ hoạ. Ngoại lệ: viền nghỉ của ô nhập (`border-input`) nhạt theo Mantine, dưới 3:1 (spec `2026-12-02-input-border-light-design.md`).
 - Bản phát hành 1.0 làm sau khi xong việc này: CHANGELOG 1.0.0 viết lại theo phong cách mới.
 
 ## Phần để builder quyết định
