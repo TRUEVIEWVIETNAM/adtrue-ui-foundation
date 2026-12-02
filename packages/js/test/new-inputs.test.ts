@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { destroy, init } from "../src/lib";
 
 beforeEach(() => {
@@ -243,4 +243,67 @@ it("date-range marks itself ready (one-field look) and clears it on destroy", ()
   expect(root.getAttribute("data-state")).toBe("ready");
   destroy(document);
   expect(root.hasAttribute("data-state")).toBe(false);
+});
+
+describe("calendar outside days", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 11, 2));
+  });
+  afterEach(() => vi.useRealTimers());
+  const dp = (v: string) => mount(`<div class="at-datepicker" data-at-datepicker><input class="at-input at-datepicker__input" id="d9" type="date" value="${v}" aria-label="Ngày"></div>`);
+  const dr = (f: string, t: string) => mount(`<fieldset class="at-daterange" data-at-daterange><legend class="at-daterange__legend">K</legend><label class="at-daterange__label" for="x-f">Từ</label><input class="at-input at-daterange__from" id="x-f" type="date" value="${f}"><label class="at-daterange__label" for="x-t">Đến</label><input class="at-input at-daterange__to" id="x-t" type="date" value="${t}"></fieldset>`);
+  const openDr = (root: HTMLElement) => {
+    root.querySelector<HTMLInputElement>(".at-daterange__to")!.click();
+    return root.querySelector<HTMLElement>(".at-daterange__popover")!;
+  };
+
+  it("datepicker: outside days carry no today/selected state", () => {
+    const root = dp("2026-11-30");
+    root.querySelector<HTMLInputElement>(".at-datepicker__input")!.click();
+    const pop = root.querySelector<HTMLElement>(".at-datepicker__popover")!;
+    const dec2 = pop.querySelector<HTMLElement>('[data-date="2026-12-02"]')!;
+    expect(dec2.hasAttribute("data-outside")).toBe(true);
+    expect(dec2.hasAttribute("data-today")).toBe(false);
+    pop.querySelector<HTMLElement>('[data-nav="1"]')!.click();
+    const nov30 = pop.querySelector<HTMLElement>('[data-date="2026-11-30"]')!;
+    expect(nov30.hasAttribute("data-outside")).toBe(true);
+    expect(nov30.hasAttribute("data-selected")).toBe(false);
+    expect(nov30.closest("td")!.getAttribute("aria-selected")).toBe("false");
+    expect(pop.querySelectorAll("[data-today]")).toHaveLength(1);
+  });
+
+  it("datepicker: clicking an outside day still picks it", () => {
+    const root = dp("2026-11-30");
+    const input = root.querySelector<HTMLInputElement>(".at-datepicker__input")!;
+    input.click();
+    root.querySelector<HTMLElement>('.at-datepicker__popover [data-date="2026-12-01"]')!.click();
+    expect(input.value).toMatch(/2026-12-01|01\/12\/2026/);
+  });
+
+  it("date-range: 24/11–30/11 shows exactly 2 selected and 1 today", () => {
+    const pop = openDr(dr("2026-11-24", "2026-11-30"));
+    expect(pop.querySelectorAll("[data-selected]")).toHaveLength(2);
+    expect(pop.querySelectorAll("[data-today]")).toHaveLength(1);
+    expect(pop.querySelectorAll("[data-outside]")).toHaveLength(0);
+    expect(pop.querySelectorAll('[data-date="2026-11-30"]')).toHaveLength(1);
+  });
+
+  it("date-range: each calendar keeps a 6x7 grid", () => {
+    const pop = openDr(dr("2026-11-24", "2026-11-30"));
+    for (const g of pop.querySelectorAll(".at-calendar__grid tbody")) expect(g.querySelectorAll("td")).toHaveLength(42);
+  });
+
+  it("date-range: range across months marks 9 middle days", () => {
+    const pop = openDr(dr("2026-11-25", "2026-12-05"));
+    expect(pop.querySelectorAll('[data-range="middle"]')).toHaveLength(9);
+  });
+
+  it("date-range: ArrowRight from the last day of a month lands on a real day", () => {
+    const pop = openDr(dr("2026-11-30", "2026-12-05"));
+    const nov30 = pop.querySelector<HTMLElement>('[data-date="2026-11-30"]')!;
+    nov30.focus();
+    key(nov30, "ArrowRight");
+    expect((document.activeElement as HTMLElement).dataset.date).toBe("2026-12-01");
+  });
 });

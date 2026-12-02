@@ -49,6 +49,8 @@ export class Calendar {
     private onPick: (d: Date) => void,
     private onMove?: (focus: Date) => void,
     private onEscape?: () => void,
+    /** Leave days of the neighbouring months as empty cells (two-month range picker: no day shows twice). */
+    private readonly hideOutside = false,
   ) {
     this.el.className = "at-calendar";
     this.el.addEventListener("click", (e) => {
@@ -126,16 +128,22 @@ export class Calendar {
       for (let d = 0; d < 7; d++) {
         const day = addDays(start, w * 7 + d);
         const iso = toISO(day);
-        const ends = sameDay(day, selected ?? null) || sameDay(day, from ?? null) || sameDay(day, to ?? null);
-        const middle = from && to && day > from && day < to;
+        // Days of the neighbouring months never carry selection/range/today: that day has its own cell in its own month.
+        const outside = day.getMonth() !== month.getMonth();
+        if (outside && this.hideOutside) {
+          rows += '<td role="gridcell"></td>';
+          continue;
+        }
+        const ends = !outside && (sameDay(day, selected ?? null) || sameDay(day, from ?? null) || sameDay(day, to ?? null));
+        const middle = !outside && from && to && day > from && day < to;
         const attrs = [
           `data-date="${iso}"`,
           `tabindex="${sameDay(day, focus) ? 0 : -1}"`,
           `aria-label="${long.format(day)}"`,
           ends ? "data-selected" : "",
           middle ? 'data-range="middle"' : ends && from && to ? `data-range="${sameDay(day, from) ? "start" : "end"}"` : "",
-          sameDay(day, t) ? "data-today" : "",
-          day.getMonth() !== month.getMonth() ? "data-outside" : "",
+          !outside && sameDay(day, t) ? "data-today" : "",
+          outside ? "data-outside" : "",
         ].join(" ");
         rows += `<td role="gridcell" aria-selected="${ends}"><button class="at-calendar__day" type="button" ${attrs}>${day.getDate()}</button></td>`;
       }

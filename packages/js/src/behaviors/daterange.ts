@@ -71,8 +71,8 @@ export const daterange: Behavior = {
       second.state.month = new Date(base.getFullYear(), base.getMonth() + 1, 1);
       sync(f, which);
     };
-    const first: Calendar = new Calendar(lang, { month: today(), focus: today() }, pick, (f) => onMove(f, 0), () => close(true));
-    const second: Calendar = new Calendar(lang, { month: addMonths(today(), 1), focus: addMonths(today(), 1) }, pick, (f) => onMove(f, 1), () => close(true));
+    const first: Calendar = new Calendar(lang, { month: today(), focus: today() }, pick, (f) => onMove(f, 0), () => close(true), true);
+    const second: Calendar = new Calendar(lang, { month: addMonths(today(), 1), focus: addMonths(today(), 1) }, pick, (f) => onMove(f, 1), () => close(true), true);
     cals.append(first.el, second.el);
     const sync = (focus?: Date, which = 0) => {
       for (const [i, c] of [first, second].entries()) {
