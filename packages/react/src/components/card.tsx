@@ -5,12 +5,14 @@ import { part } from "../utils/part";
 export interface CardProps extends HTMLAttributes<HTMLElement> {
   /** No padding (for a table inside). */
   flush?: boolean;
+  /** Light shadow (--at-shadow-xs); cards are flat by default. */
+  shadow?: boolean;
   as?: "section" | "div" | "article";
 }
-/** A white block with a 1px border and 8px radius. Never filled with colour. */
-export function Card({ flush, as = "section", className, ...rest }: CardProps) {
+/** A flat white block with a 1px border and 8px radius. Never filled with colour. */
+export function Card({ flush, shadow, as = "section", className, ...rest }: CardProps) {
   const Tag = as as "section";
-  return <Tag className={cx("at-card", flush && "at-card--flush", className)} {...rest} />;
+  return <Tag className={cx("at-card", flush && "at-card--flush", shadow && "at-card--shadow", className)} {...rest} />;
 }
 export const CardHeader = part("at-card__header", "header", "CardHeader");
 export const CardTitle = part("at-card__title", "h2", "CardTitle");

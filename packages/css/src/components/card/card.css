@@ -8,7 +8,6 @@
   border: 1px solid var(--at-color-border);
   border-radius: var(--at-radius-md);
   background-color: var(--at-color-surface);
-  box-shadow: var(--at-shadow-xs);
   font-family: var(--at-font-sans);
   font-size: var(--at-font-size-md);
   line-height: var(--at-line-height-md);
@@ -65,4 +64,7 @@
 }
 .at-card--flush .at-card__footer {
   margin: 0;
+}
+.at-card--shadow {
+  box-shadow: var(--at-shadow-xs);
 }

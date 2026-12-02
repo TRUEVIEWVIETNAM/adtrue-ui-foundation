@@ -41,7 +41,7 @@ Phong cách mới **thay thẳng** vào hệ thống hiện tại, không giữ 
 | Spec gốc | Mới |
 |---|---|
 | Hướng nhìn "enterprise, tiết chế": không tô màu khối | Cho phép **nền nhạt theo màu** (biến thể "light" kiểu Mantine) cho badge, alert, notification, nút phụ, chip, theme icon. Màu đậm (filled) vẫn chỉ cho hành động chính và trạng thái được chọn. |
-| Không bóng ở trạng thái tĩnh | Card và Paper có **bóng nhẹ** (cấp `xs` / `sm`) kèm viền 1px. Menu, popover, dialog giữ bóng nổi như hiện nay. |
+| Không bóng ở trạng thái tĩnh | Card và Paper có **bóng nhẹ** (cấp `xs` / `sm`) kèm viền 1px. *(Đã thay: card phẳng mặc định, bóng tuỳ chọn; xem `2026-12-01-card-flat-design.md`.)* Menu, popover, dialog giữ bóng nổi như hiện nay. |
 | Bo góc 6 / 8 / 12px | Mềm hơn: control và card 8px mặc định (thang mới ở §1). |
 | Control 32px, chữ nhãn 13px | Theo thang Mantine: control mặc định 36px; nhãn 14px. |
 | Icon Material Symbols | Tabler Icons. |
@@ -138,7 +138,7 @@ Badge kiểu Mantine là dạng viên thuốc (pill), chữ đậm cỡ 11–12p
 
 | Token | Dùng cho |
 |---|---|
-| `--at-shadow-xs` | card, paper (tĩnh) |
+| `--at-shadow-xs` | card khi bật `at-card--shadow` (mặc định card phẳng, xem `2026-12-01-card-flat-design.md`); phần đang chọn của segmented, núm range slider |
 | `--at-shadow-sm` | card khi hover (nếu bấm được), dropdown của input |
 | `--at-shadow-md` | menu, popover, hover card, tooltip (thay `shadow-overlay`) |
 | `--at-shadow-lg` | toast, notification nổi |
@@ -158,7 +158,7 @@ Badge kiểu Mantine là dạng viên thuốc (pill), chữ đậm cỡ 11–12p
 - **Badge**: `--light` (mặc định), `--filled`, `--outline`, `--dot`; dạng pill.
 - **Alert, Notification**: nền nhạt theo màu, icon trong theme icon, nút đóng tuỳ chọn.
 - **Input** (mọi ô nhập): nền trắng, viền 1px, bo 8px, cao theo cỡ. Focus: viền primary cộng vòng focus đạt 3:1. Có `leftSection` / `rightSection` (icon hoặc đơn vị) như Mantine. Nhãn, mô tả, lỗi như Mantine (lỗi màu đỏ dưới ô).
-- **Card / Paper**: nền surface, viền 1px, bóng `xs`, bo 8px. Card bấm được thì hover lên `sm`.
+- **Card / Paper**: nền surface, viền 1px, bo 8px, phẳng; bóng `xs` chỉ khi bật `at-card--shadow` (xem `2026-12-01-card-flat-design.md`).
 - **Tabs**: kiểu Mantine `default` (gạch dưới) và `pills` (nền nhạt).
 - **Segmented, Pagination, Stepper, Timeline, Progress, Table**: theo tỉ lệ và cách trình bày của Mantine. Bảng có tuỳ chọn sọc, hover, đường kẻ dọc, đầu bảng dính (sticky).
 - **Agent kit** (chat, message, composer…): cân theo control 36px và bo 8–12px. Bong bóng tin nhắn của người dùng dùng nền primary nhạt.

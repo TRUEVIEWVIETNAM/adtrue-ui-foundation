@@ -978,7 +978,7 @@
       "xs": {
         "$type": "shadow",
         "$value": "0 1px 3px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.1)",
-        "$description": "Cards and paper at rest",
+        "$description": "Opt-in card shadow (at-card--shadow), checked segmented item, slider thumb",
         "$extensions": {
           "at": {
             "dark": "0 1px 3px rgb(0 0 0 / 0.3), 0 1px 2px rgb(0 0 0 / 0.4)"

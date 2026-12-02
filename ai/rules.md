@@ -417,7 +417,7 @@ The approved direction is Mantine-inspired (https://mantine.dev) with AdTRUE col
 - Light fills are allowed: `color-<c>-light` with `color-<c>-light-text` for badges, alerts, notifications, chips, secondary buttons and theme icons. Page and card backgrounds MUST NOT be tinted; they stay `color-bg` / `color-surface`.
 - Filled color (`color-<c>-filled` with `color-<c>-on-filled`) is only for the primary action, the selected item, and badges / indicators / theme icons that must stand out (an error badge, a notification count). Alerts, notifications and chips MUST NOT use the filled variant.
 - Brand purple MUST NOT cover large areas; filled primary is for the main action of a view (at most one), the selected nav item, links and focus.
-- Shadows: cards and paper rest on `shadow-xs` with a 1px `color-border`; clickable cards hover to `shadow-sm`; menus, popovers, hover cards and tooltips use `shadow-md`; toasts `shadow-lg`; dialogs and drawers `shadow-xl`. Other elements MUST NOT have shadows.
+- Shadows: cards, stat strips and composers are flat (1px `color-border`, no shadow); add `at-card--shadow` (`shadow-xs`) only when a card must lift; the checked segmented item and the slider thumb use `shadow-xs`; input dropdowns use `shadow-sm`; menus, popovers, hover cards and tooltips use `shadow-md`; toasts `shadow-lg`; dialogs and drawers `shadow-xl`. Other elements MUST NOT have shadows.
 - Gradients MUST NOT be used anywhere except the AdTRUE logo.
 - The navy sidebar color (`color-sidebar-bg`) MUST NOT be used outside the app sidebar and the sign-in brand panel.
 - Montserrat or any other font MUST NOT be used for UI text; the logo is an image.

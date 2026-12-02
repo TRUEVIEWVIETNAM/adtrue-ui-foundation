@@ -8,8 +8,8 @@ export default defineComponent({
     "en": "Card"
   },
   "summary": {
-    "vi": "Khối nội dung nền trắng, viền 1px, bo 8px.",
-    "en": "A white block with a 1px border and 8px radius."
+    "vi": "Khối nội dung nền trắng, viền 1px, bo 8px, phẳng (bóng tuỳ chọn).",
+    "en": "A flat white block with a 1px border and 8px radius (optional shadow)."
   },
   "use": {
     "vi": [
@@ -34,7 +34,8 @@ export default defineComponent({
     "Use <section aria-labelledby> pointing at the card title when the card is a region."
   ],
   "modifiers": [
-    "flush"
+    "flush",
+    "shadow"
   ],
   "elements": [
     "header",
@@ -62,6 +63,14 @@ export default defineComponent({
         "en": "Basic"
       },
       "file": "basic.html"
+    },
+    {
+      "id": "shadow",
+      "title": {
+        "vi": "Có bóng",
+        "en": "With shadow"
+      },
+      "file": "shadow.html"
     },
     {
       "id": "states",

@@ -491,7 +491,7 @@ The approved direction is Mantine-inspired (https://mantine.dev) with AdTRUE col
 - Light fills are allowed: `color-<c>-light` with `color-<c>-light-text` for badges, alerts, notifications, chips, secondary buttons and theme icons. Page and card backgrounds MUST NOT be tinted; they stay `color-bg` / `color-surface`.
 - Filled color (`color-<c>-filled` with `color-<c>-on-filled`) is only for the primary action, the selected item, and badges / indicators / theme icons that must stand out (an error badge, a notification count). Alerts, notifications and chips MUST NOT use the filled variant.
 - Brand purple MUST NOT cover large areas; filled primary is for the main action of a view (at most one), the selected nav item, links and focus.
-- Shadows: cards and paper rest on `shadow-xs` with a 1px `color-border`; clickable cards hover to `shadow-sm`; menus, popovers, hover cards and tooltips use `shadow-md`; toasts `shadow-lg`; dialogs and drawers `shadow-xl`. Other elements MUST NOT have shadows.
+- Shadows: cards, stat strips and composers are flat (1px `color-border`, no shadow); add `at-card--shadow` (`shadow-xs`) only when a card must lift; the checked segmented item and the slider thumb use `shadow-xs`; input dropdowns use `shadow-sm`; menus, popovers, hover cards and tooltips use `shadow-md`; toasts `shadow-lg`; dialogs and drawers `shadow-xl`. Other elements MUST NOT have shadows.
 - Gradients MUST NOT be used anywhere except the AdTRUE logo.
 - The navy sidebar color (`color-sidebar-bg`) MUST NOT be used outside the app sidebar and the sign-in brand panel.
 - Montserrat or any other font MUST NOT be used for UI text; the logo is an image.
@@ -683,7 +683,7 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | shadow-md | `--at-shadow-md` | `0 1px 3px rgb(0 0 0 / 0.05), 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 10px 10px -5px rgb(0 0 0 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.04)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 20px 25px -5px rgb(0 0 0 / 0.45), 0 10px 10px -5px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.06)` | Menus, popovers, hover cards, tooltips |  |
 | shadow-sm | `--at-shadow-sm` | `0 1px 3px rgb(0 0 0 / 0.05), 0 10px 15px -5px rgb(0 0 0 / 0.05), 0 7px 7px -5px rgb(0 0 0 / 0.04)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 10px 15px -5px rgb(0 0 0 / 0.35), 0 7px 7px -5px rgb(0 0 0 / 0.3)` | Hovered clickable cards, input dropdowns |  |
 | shadow-xl | `--at-shadow-xl` | `0 1px 3px rgb(0 0 0 / 0.05), 0 36px 28px -7px rgb(0 0 0 / 0.12), 0 17px 17px -7px rgb(0 0 0 / 0.1)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 36px 28px -7px rgb(0 0 0 / 0.55), 0 17px 17px -7px rgb(0 0 0 / 0.45)` | Dialogs and drawers |  |
-| shadow-xs | `--at-shadow-xs` | `0 1px 3px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.1)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 1px 2px rgb(0 0 0 / 0.4)` | Cards and paper at rest |  |
+| shadow-xs | `--at-shadow-xs` | `0 1px 3px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.1)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 1px 2px rgb(0 0 0 / 0.4)` | Opt-in card shadow (at-card--shadow), checked segmented item, slider thumb |  |
 
 ## Motion
 
@@ -1095,7 +1095,7 @@ Inside `<main class="at-shell__main">`, top to bottom:
 
 1. `at-page-header`: title (h1), a one-line count ("43 màn hình · 39 đang online"), and the primary action ("Thêm …", `at-btn--filled`, at most one).
 2. A `at-stack at-stack--gap-4` holding the rest, so blocks are `--at-space-4` apart:
-   1. Filter row: `at-stack at-stack--row at-stack--wrap at-stack--gap-3` (gap `--at-space-3`) with `at-search` first, then labelled `at-select` / `at-multiselect` in `at-field`.
+   1. Filter row: `at-stack at-stack--row at-stack--wrap at-stack--align-end at-stack--gap-3` (gap `--at-space-3`) with `at-search` first, then labelled `at-select` / `at-multiselect` in `at-field`. `at-stack--align-end` lines up the bottom edges, so the unlabelled search sits level with the labelled controls.
    2. `at-table-wrap` with `data-at-table`: toolbar (column toggles), bulk bar (`at-table__bulk`, `hidden data-at-js-only`), then the `at-table` with a visually hidden `<caption>`.
    3. `at-pagination` under the table.
 
@@ -1111,7 +1111,7 @@ Rows MUST carry an `id` (or `data-id`) so selection events report which rows are
   <div class="at-page-header__actions"><a class="at-btn at-btn--filled" href="new">Thêm màn hình</a></div>
 </div>
 <div class="at-stack at-stack--gap-4">
-  <div class="at-stack at-stack--row at-stack--wrap at-stack--gap-3">
+  <div class="at-stack at-stack--row at-stack--wrap at-stack--align-end at-stack--gap-3">
     <!-- at-search, then filters in at-field -->
   </div>
   <div class="at-table-wrap" data-at-table>
@@ -1701,9 +1701,9 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `--adtrue-cyan` | var | adtrue_tabler |  | Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N. |
 | `--adtrue-orange` | var | adtrue_tabler |  | Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N. |
 | `--adtrue-pink` | var | adtrue_tabler |  | Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N. |
-| `--adtrue-flat-fill` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards rest on --at-shadow-xs, overlays use --at-shadow-md and up. |
-| `--adtrue-flat-fill-hover` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards rest on --at-shadow-xs, overlays use --at-shadow-md and up. |
-| `--adtrue-flat-shadow` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards rest on --at-shadow-xs, overlays use --at-shadow-md and up. |
+| `--adtrue-flat-fill` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards are flat (border only; opt-in --at-shadow-xs via at-card--shadow), overlays use --at-shadow-md and up. |
+| `--adtrue-flat-fill-hover` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards are flat (border only; opt-in --at-shadow-xs via at-card--shadow), overlays use --at-shadow-md and up. |
+| `--adtrue-flat-shadow` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards are flat (border only; opt-in --at-shadow-xs via at-card--shadow), overlays use --at-shadow-md and up. |
 | `fa` | icon | fa4 |  | Font Awesome is replaced by the Tabler Icons sprite: <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href=".../sprite.svg#at-icon-NAME"/></svg>. |
 | `fa-chevron-left` | icon | fa4 | `chevron-left` |  |
 | `fa-chevron-right` | icon | fa4 | `chevron-right` |  |
@@ -3124,6 +3124,7 @@ Lays out items vertically or horizontally with token spacing.
 ## Use when
 
 - Even spacing between items
+- A filter row mixing labelled and unlabelled controls (search): `at-stack--row at-stack--align-end` so every control shares one bottom edge; a field's hint / error hangs under its control and the row reserves one line for it
 
 ## Do not use when
 
@@ -3139,6 +3140,7 @@ Lays out items vertically or horizontally with token spacing.
 
 ```html
 <div class="at-stack at-stack--row at-stack--wrap at-stack--between at-stack--gap-2"><span>Trái</span><span>Phải</span></div>
+<div class="at-stack at-stack--row at-stack--wrap at-stack--align-end at-stack--gap-3"><form class="at-search" role="search" aria-label="Tìm màn hình" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm màn hình" placeholder="Tìm màn hình…"><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form><div class="at-field"><label class="at-field__label" for="stack-status">Trạng thái</label><div class="at-select"><select class="at-select__control" id="stack-status" name="status" aria-describedby="stack-status-h"><option>Tất cả</option><option>Online</option><option>Offline</option></select></div><p class="at-field__hint" id="stack-status-h">Lọc theo trạng thái</p></div></div>
 ```
 
 ## React
@@ -3163,14 +3165,24 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Stack } from "@adtrue/react";
+import { FormField, FormFieldHint, FormFieldLabel, Search, Select, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <Stack direction="row" wrap justify="between" gap={2}>
-      <span>Trái</span>
-      <span>Phải</span>
-    </Stack>
+    <>
+      <Stack direction="row" wrap justify="between" gap={2}>
+        <span>Trái</span>
+        <span>Phải</span>
+      </Stack>
+      <Stack direction="row" wrap align="end" gap={3}>
+        <Search label="Tìm màn hình" inputProps={{ placeholder: "Tìm màn hình…" }} />
+        <FormField>
+          <FormFieldLabel htmlFor="stack-status">Trạng thái</FormFieldLabel>
+          <Select id="stack-status" name="status" aria-describedby="stack-status-h"><option>Tất cả</option><option>Online</option><option>Offline</option></Select>
+          <FormFieldHint id="stack-status-h">Lọc theo trạng thái</FormFieldHint>
+        </FormField>
+      </Stack>
+    </>
   );
 }
 ```
@@ -3182,7 +3194,7 @@ export default function Example() {
 | `direction` | `"column" \| "row"` | no |  |
 | `wrap` | `boolean` | no |  |
 | `justify` | `"between"` | no |  |
-| `align` | `"center"` | no |  |
+| `align` | `"end" \| "center"` | no |  |
 | `gap` | `1 \| 2 \| 3 \| 4 \| 6 \| 8` | no |  |
 | `as` | `"section" \| "div" \| "p" \| "ul"` | no |  |
 
@@ -3190,7 +3202,7 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## Variants
 
-- Modifiers: `at-stack--row`, `at-stack--wrap`, `at-stack--between`, `at-stack--center`, `at-stack--gap-1`, `at-stack--gap-2`, `at-stack--gap-3`, `at-stack--gap-4`, `at-stack--gap-6`, `at-stack--gap-8`
+- Modifiers: `at-stack--row`, `at-stack--wrap`, `at-stack--between`, `at-stack--center`, `at-stack--align-end`, `at-stack--gap-1`, `at-stack--gap-2`, `at-stack--gap-3`, `at-stack--gap-4`, `at-stack--gap-6`, `at-stack--gap-8`
 - Elements: none
 
 ## States
@@ -3207,7 +3219,15 @@ Fully static.
 
 ## Common mistakes
 
-- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+- Wrong: `<div class="at-stack at-stack--row"><form class="at-search">…</form><div class="at-field"><label class="at-field__label">…</label>…</div></div>`
+  Right: `<div class="at-stack at-stack--row at-stack--align-end"><form class="at-search">…</form><div class="at-field"><label class="at-field__label">…</label>…</div></div>`
+  Why: A row centres its items by default, so an unlabelled control sits higher than a labelled field; align-end lines up the bottom edges.
+- Wrong: `<div class="at-stack at-stack--row at-stack--align-end"><div><div class="form-item"><div class="at-field">…</div></div></div></div>`
+  Right: `<div class="at-stack at-stack--row at-stack--align-end"><div class="at-field">…</div></div>`
+  Why: Only a field that is a row item, or the last child of one wrapper (such as a <form>), drops its bottom margin and hangs its hint; deeper fields keep 16px and sit too high.
+- Wrong: `<div class="at-stack at-stack--row at-stack--center at-stack--align-end">`
+  Right: `<div class="at-stack at-stack--row at-stack--align-end">`
+  Why: center and align-end set the same property; pick one.
 
 # Button
 
@@ -6354,7 +6374,7 @@ Visual reference: Mantine [Card](https://mantine.dev/core/card/) (look only; bui
 
 ## Purpose
 
-A white block with a 1px border and 8px radius.
+A flat white block with a 1px border and 8px radius (optional shadow).
 
 ## Use when
 
@@ -6369,6 +6389,16 @@ A white block with a 1px border and 8px radius.
 ```html
 <section class="at-card" aria-labelledby="cd-516">
   <header class="at-card__header"><h2 class="at-card__title" id="cd-516">Màn hình cần chú ý</h2><div class="at-card__actions"><a class="at-card__link" href="#">Xem tất cả</a></div></header>
+  <div class="at-card__body"><p>3 màn hình offline hơn 1 giờ.</p></div>
+  <footer class="at-card__footer">Cập nhật 09:27</footer>
+</section>
+```
+
+### With shadow
+
+```html
+<section class="at-card at-card--shadow" aria-labelledby="cd-517">
+  <header class="at-card__header"><h2 class="at-card__title" id="cd-517">Màn hình cần chú ý</h2><div class="at-card__actions"><a class="at-card__link" href="#">Xem tất cả</a></div></header>
   <div class="at-card__body"><p>3 màn hình offline hơn 1 giờ.</p></div>
   <footer class="at-card__footer">Cập nhật 09:27</footer>
 </section>
@@ -6406,6 +6436,25 @@ export default function Example() {
 }
 ```
 
+### With shadow (React)
+
+```tsx
+import { Card, CardActions, CardBody, CardFooter, CardHeader, CardLink, CardTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Card shadow aria-labelledby="cd-517">
+      <CardHeader>
+        <CardTitle id="cd-517">Màn hình cần chú ý</CardTitle>
+        <CardActions><CardLink href="#">Xem tất cả</CardLink></CardActions>
+      </CardHeader>
+      <CardBody><p>3 màn hình offline hơn 1 giờ.</p></CardBody>
+      <CardFooter>Cập nhật 09:27</CardFooter>
+    </Card>
+  );
+}
+```
+
 ### States (React)
 
 ```tsx
@@ -6430,13 +6479,14 @@ export default function Example() {
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `flush` | `boolean` | no | No padding (for a table inside). |
+| `shadow` | `boolean` | no | Light shadow (--at-shadow-xs); cards are flat by default. |
 | `as` | `"section" \| "div" \| "article"` | no |  |
 
 Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-card--flush`
+- Modifiers: `at-card--flush`, `at-card--shadow`
 - Elements: `at-card__header`, `at-card__title`, `at-card__actions`, `at-card__link`, `at-card__body`, `at-card__footer`
 
 ## States

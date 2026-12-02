@@ -54,12 +54,24 @@ test("input md: 36px, radius 8px; select md: 36px", async ({ page }) => {
   expect((await box(page, ".at-select__control")).height).toBe(36);
 });
 
-test("card: radius 8px, padding 20px, box-shadow equals --at-shadow-xs", async ({ page }) => {
+test("card: radius 8px, padding 20px, flat (no shadow)", async ({ page }) => {
   await render(page, '<section class="at-card" aria-label="c"><div class="at-card__body">x</div></section>');
   const c = await box(page, ".at-card");
   expect(c.radius).toBe("8px");
-  expect(c.shadow).toBe(await token(page, "box-shadow", "var(--at-shadow-xs)"));
+  expect(c.shadow).toBe("none");
   expect(c.paddingInline).toBe("20px");
+});
+
+test("card --shadow: box-shadow equals --at-shadow-xs, also with --flush", async ({ page }) => {
+  await render(page, '<section id="a" class="at-card at-card--shadow" aria-label="a"><div class="at-card__body">x</div></section><section id="b" class="at-card at-card--flush at-card--shadow" aria-label="b"><div class="at-card__body">x</div></section>');
+  const xs = await token(page, "box-shadow", "var(--at-shadow-xs)");
+  expect((await box(page, "#a")).shadow).toBe(xs);
+  expect((await box(page, "#b")).shadow).toBe(xs);
+});
+
+test("segmented: checked label keeps --at-shadow-xs", async ({ page }) => {
+  await render(page, '<div class="at-segmented" role="radiogroup" aria-label="k"><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s" checked><span class="at-segmented__label">Ngày</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s"><span class="at-segmented__label">Tuần</span></label></div>');
+  expect((await box(page, ".at-segmented__input:checked + .at-segmented__label")).shadow).toBe(await token(page, "box-shadow", "var(--at-shadow-xs)"));
 });
 
 test("badge md: pill (radius 9999px)", async ({ page }) => {
@@ -169,11 +181,11 @@ test("tag light primary: pill, background --at-color-primary-light", async ({ pa
   expect((await box(page, "#tg")).background).toBe(await token(page, "background-color", "var(--at-color-gray-light)"));
 });
 
-test("stat-strip: radius 8px, shadow xs", async ({ page }) => {
+test("stat-strip: radius 8px, flat", async ({ page }) => {
   await render(page, '<dl class="at-stats"><div class="at-stats__item"><dt class="at-stats__label">Màn hình</dt><dd class="at-stats__value">43</dd></div></dl>');
   const s = await box(page, ".at-stats");
   expect(s.radius).toBe("8px");
-  expect(s.shadow).toBe(await token(page, "box-shadow", "var(--at-shadow-xs)"));
+  expect(s.shadow).toBe("none");
 });
 
 test("user message bubble: background --at-color-primary-light, radius 12px", async ({ page }) => {
@@ -183,11 +195,12 @@ test("user message bubble: background --at-color-primary-light, radius 12px", as
   expect(b.radius).toBe("12px");
 });
 
-test("composer: radius 12px, shadow sm, send button 36px", async ({ page }) => {
-  await render(page, '<form class="at-composer" method="post" action="#"><textarea class="at-composer__input" aria-label="q"></textarea><div class="at-composer__bar"><button class="at-btn at-btn--filled at-btn--sm at-composer__send" type="submit">Gửi</button></div></form>');
+test("composer: radius 12px, flat, send button 36px; listbox keeps shadow sm", async ({ page }) => {
+  await render(page, '<form class="at-composer" method="post" action="#"><ul class="at-composer__listbox" role="listbox" aria-label="g"><li>a</li></ul><textarea class="at-composer__input" aria-label="q"></textarea><div class="at-composer__bar"><button class="at-btn at-btn--filled at-btn--sm at-composer__send" type="submit">Gửi</button></div></form>');
   const c = await box(page, ".at-composer");
   expect(c.radius).toBe("12px");
-  expect(c.shadow).toBe(await token(page, "box-shadow", "var(--at-shadow-sm)"));
+  expect(c.shadow).toBe("none");
+  expect((await box(page, ".at-composer__listbox")).shadow).toBe(await token(page, "box-shadow", "var(--at-shadow-sm)"));
   expect((await box(page, ".at-composer__send")).height).toBe(36);
 });
 
@@ -256,4 +269,58 @@ test("date-range with JS looks like one 36px field holding from – to and the c
   });
   expect(frame).toEqual({ border: "1px", radius: "8px", height: 36 });
   expect((await box(page, ".at-daterange__from")).height).toBeLessThanOrEqual(36);
+});
+
+const FILTER_ROW = (extra: string) =>
+  `<div class="at-stack at-stack--row at-stack--gap-3 ${extra}" id="row">` +
+  `<form class="at-search" role="search" aria-label="Tìm" id="s"><input class="at-search__input" type="search" aria-label="Tìm"></form>` +
+  `<div class="at-field" id="f"><label class="at-field__label" for="st">Trạng thái</label><div class="at-select"><select class="at-select__control" id="st"><option>Tất cả</option></select></div></div>` +
+  `</div>`;
+const bottom = (page: Page, sel: string) => page.locator(sel).evaluate((el) => Math.round(el.getBoundingClientRect().bottom));
+
+test("stack align-end: search không nhãn và select có nhãn cùng cạnh dưới", async ({ page }) => {
+  await render(page, FILTER_ROW("at-stack--align-end"));
+  expect(Math.abs((await bottom(page, "#s")) - (await bottom(page, "#st")))).toBeLessThanOrEqual(1);
+});
+
+test("at-field trong hàng ngang: con trực tiếp hoặc con cuối của một lớp bọc thì margin dưới 0; sâu hai lớp giữ 16px", async ({ page }) => {
+  await render(page, FILTER_ROW("") +
+    '<div class="at-stack at-stack--row"><form><div class="at-field" id="wrapped"><label class="at-field__label">X</label></div></form></div>' +
+    '<div class="at-stack at-stack--row"><form><div><div class="at-field" id="deep"><label class="at-field__label">X</label></div></div></form></div>');
+  const mb = (sel: string) => page.locator(sel).evaluate((el) => getComputedStyle(el).marginBottom);
+  expect(await mb("#f")).toBe("0px");
+  expect(await mb("#wrapped")).toBe("0px");
+  expect(await mb("#deep")).toBe("16px");
+});
+
+const top = (page: Page, sel: string) => page.locator(sel).evaluate((el) => Math.round(el.getBoundingClientRect().top));
+const HINTED_ROW = (below: string, wrap = false) =>
+  `<div class="at-stack at-stack--row at-stack--align-end at-stack--gap-3" id="row">` +
+  `<form class="at-search" role="search" aria-label="Tìm" id="s"><input class="at-search__input" type="search" aria-label="Tìm"></form>` +
+  (wrap ? "<form>" : "") +
+  `<div class="at-field"><label class="at-field__label" for="st">Trạng thái</label><div class="at-select"><select class="at-select__control" id="st"><option>Tất cả</option></select></div>${below}</div>` +
+  (wrap ? "</form>" : "") +
+  `</div><p id="after">Sau</p>`;
+
+for (const [name, below] of [
+  ["gợi ý", '<p class="at-field__hint" id="msg">Lọc theo trạng thái</p>'],
+  ["lỗi", '<p class="at-field__error" id="msg">Không hợp lệ</p>'],
+] as const) {
+  test(`stack align-end: field có ${name} vẫn thẳng cạnh dưới ô nhập, dòng chữ nằm dưới và không đè nội dung sau hàng`, async ({ page }) => {
+    await render(page, HINTED_ROW(below));
+    expect(Math.abs((await bottom(page, "#s")) - (await bottom(page, "#st")))).toBeLessThanOrEqual(1);
+    expect(await top(page, "#msg")).toBeGreaterThanOrEqual(await bottom(page, "#st"));
+    expect(await top(page, "#after")).toBeGreaterThanOrEqual(await bottom(page, "#msg"));
+  });
+}
+
+test("stack align-end: field bọc trong form (một lớp) vẫn thẳng cạnh dưới", async ({ page }) => {
+  await render(page, HINTED_ROW("", true));
+  expect(Math.abs((await bottom(page, "#s")) - (await bottom(page, "#st")))).toBeLessThanOrEqual(1);
+});
+
+test("stack align-end: lỗi đang ẩn (hidden) không giữ chỗ dưới hàng", async ({ page }) => {
+  await render(page, HINTED_ROW('<p class="at-field__error" id="msg" hidden>Không hợp lệ</p>'));
+  expect((await top(page, "#after")) - (await bottom(page, "#row"))).toBeLessThanOrEqual(20);
+  expect(await bottom(page, "#row")).toBe(await bottom(page, "#st"));
 });

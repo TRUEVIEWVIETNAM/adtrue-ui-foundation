@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { AppShell, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow } from "../src";
+import { AppShell, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, Stack } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -17,6 +17,11 @@ function mount(node: React.ReactNode) {
 }
 
 describe("component behaviour", () => {
+  it("Stack align=end adds at-stack--align-end", () => {
+    const html = renderToStaticMarkup(<Stack direction="row" align="end" />);
+    expect(html).toContain("at-stack--align-end");
+    expect(html).not.toContain("at-stack--center");
+  });
   it("Button loading is announced", () => {
     const html = renderToStaticMarkup(<Button loading>Đang lưu</Button>);
     expect(html).toContain('aria-busy="true"');
@@ -274,5 +279,14 @@ describe("AppShell", () => {
     const plain = renderToStaticMarkup(<AppShell />);
     expect(plain).toContain('class="at-shell"');
     expect(plain).not.toContain("at-shell--fit");
+  });
+});
+
+describe("Card", () => {
+  it("is flat by default and adds at-card--shadow only with shadow", () => {
+    expect(renderToStaticMarkup(<Card shadow aria-label="c">x</Card>)).toContain('class="at-card at-card--shadow"');
+    const flat = renderToStaticMarkup(<Card aria-label="c">x</Card>);
+    expect(flat).toContain('class="at-card"');
+    expect(flat).not.toContain("at-card--shadow");
   });
 });

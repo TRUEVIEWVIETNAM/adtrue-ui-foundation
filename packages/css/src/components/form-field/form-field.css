@@ -33,6 +33,10 @@
 .at-field__hint {
   color: var(--at-color-text-muted);
 }
+.at-field__hint[hidden],
+.at-field__error[hidden] {
+  display: none;
+}
 .at-field__error {
   color: var(--at-color-danger-light-text);
 }

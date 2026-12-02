@@ -185,7 +185,7 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | shadow-md | `--at-shadow-md` | `0 1px 3px rgb(0 0 0 / 0.05), 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 10px 10px -5px rgb(0 0 0 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.04)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 20px 25px -5px rgb(0 0 0 / 0.45), 0 10px 10px -5px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.06)` | Menus, popovers, hover cards, tooltips |  |
 | shadow-sm | `--at-shadow-sm` | `0 1px 3px rgb(0 0 0 / 0.05), 0 10px 15px -5px rgb(0 0 0 / 0.05), 0 7px 7px -5px rgb(0 0 0 / 0.04)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 10px 15px -5px rgb(0 0 0 / 0.35), 0 7px 7px -5px rgb(0 0 0 / 0.3)` | Hovered clickable cards, input dropdowns |  |
 | shadow-xl | `--at-shadow-xl` | `0 1px 3px rgb(0 0 0 / 0.05), 0 36px 28px -7px rgb(0 0 0 / 0.12), 0 17px 17px -7px rgb(0 0 0 / 0.1)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 36px 28px -7px rgb(0 0 0 / 0.55), 0 17px 17px -7px rgb(0 0 0 / 0.45)` | Dialogs and drawers |  |
-| shadow-xs | `--at-shadow-xs` | `0 1px 3px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.1)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 1px 2px rgb(0 0 0 / 0.4)` | Cards and paper at rest |  |
+| shadow-xs | `--at-shadow-xs` | `0 1px 3px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.1)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 1px 2px rgb(0 0 0 / 0.4)` | Opt-in card shadow (at-card--shadow), checked segmented item, slider thumb |  |
 
 ## Motion
 

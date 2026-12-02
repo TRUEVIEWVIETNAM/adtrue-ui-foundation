@@ -11,7 +11,6 @@
   background-color: var(--at-color-surface);
   color: var(--at-color-text);
   font-family: var(--at-font-sans);
-  box-shadow: var(--at-shadow-sm);
 }
 .at-composer:focus-within {
   border-color: var(--at-color-focus-ring);

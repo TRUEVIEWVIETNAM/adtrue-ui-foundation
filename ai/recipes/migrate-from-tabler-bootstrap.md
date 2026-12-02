@@ -311,9 +311,9 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `--adtrue-cyan` | var | adtrue_tabler |  | Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N. |
 | `--adtrue-orange` | var | adtrue_tabler |  | Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N. |
 | `--adtrue-pink` | var | adtrue_tabler |  | Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N. |
-| `--adtrue-flat-fill` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards rest on --at-shadow-xs, overlays use --at-shadow-md and up. |
-| `--adtrue-flat-fill-hover` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards rest on --at-shadow-xs, overlays use --at-shadow-md and up. |
-| `--adtrue-flat-shadow` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards rest on --at-shadow-xs, overlays use --at-shadow-md and up. |
+| `--adtrue-flat-fill` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards are flat (border only; opt-in --at-shadow-xs via at-card--shadow), overlays use --at-shadow-md and up. |
+| `--adtrue-flat-fill-hover` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards are flat (border only; opt-in --at-shadow-xs via at-card--shadow), overlays use --at-shadow-md and up. |
+| `--adtrue-flat-shadow` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards are flat (border only; opt-in --at-shadow-xs via at-card--shadow), overlays use --at-shadow-md and up. |
 | `fa` | icon | fa4 |  | Font Awesome is replaced by the Tabler Icons sprite: <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href=".../sprite.svg#at-icon-NAME"/></svg>. |
 | `fa-chevron-left` | icon | fa4 | `chevron-left` |  |
 | `fa-chevron-right` | icon | fa4 | `chevron-right` |  |

@@ -519,6 +519,7 @@
         "wrap",
         "between",
         "center",
+        "align-end",
         "gap-1",
         "gap-2",
         "gap-3",
@@ -569,7 +570,7 @@
           },
           {
             "name": "align",
-            "type": "\"center\"",
+            "type": "\"end\" | \"center\"",
             "required": false,
             "description": ""
           },
@@ -2777,7 +2778,8 @@
       "title": "Card",
       "root": "at-card",
       "modifiers": [
-        "flush"
+        "flush",
+        "shadow"
       ],
       "elements": [
         "header",
@@ -2798,6 +2800,7 @@
         "doc": "components/card.md",
         "examples": [
           "basic.html",
+          "shadow.html",
           "states.html",
           "longtext.html"
         ]
@@ -2820,6 +2823,12 @@
             "type": "boolean",
             "required": false,
             "description": "No padding (for a table inside)."
+          },
+          {
+            "name": "shadow",
+            "type": "boolean",
+            "required": false,
+            "description": "Light shadow (--at-shadow-xs); cards are flat by default."
           },
           {
             "name": "as",

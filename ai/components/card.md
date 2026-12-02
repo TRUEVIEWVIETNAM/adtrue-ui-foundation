@@ -7,7 +7,7 @@ Visual reference: Mantine [Card](https://mantine.dev/core/card/) (look only; bui
 
 ## Purpose
 
-A white block with a 1px border and 8px radius.
+A flat white block with a 1px border and 8px radius (optional shadow).
 
 ## Use when
 
@@ -22,6 +22,16 @@ A white block with a 1px border and 8px radius.
 ```html
 <section class="at-card" aria-labelledby="cd-516">
   <header class="at-card__header"><h2 class="at-card__title" id="cd-516">Màn hình cần chú ý</h2><div class="at-card__actions"><a class="at-card__link" href="#">Xem tất cả</a></div></header>
+  <div class="at-card__body"><p>3 màn hình offline hơn 1 giờ.</p></div>
+  <footer class="at-card__footer">Cập nhật 09:27</footer>
+</section>
+```
+
+### With shadow
+
+```html
+<section class="at-card at-card--shadow" aria-labelledby="cd-517">
+  <header class="at-card__header"><h2 class="at-card__title" id="cd-517">Màn hình cần chú ý</h2><div class="at-card__actions"><a class="at-card__link" href="#">Xem tất cả</a></div></header>
   <div class="at-card__body"><p>3 màn hình offline hơn 1 giờ.</p></div>
   <footer class="at-card__footer">Cập nhật 09:27</footer>
 </section>
@@ -59,6 +69,25 @@ export default function Example() {
 }
 ```
 
+### With shadow (React)
+
+```tsx
+import { Card, CardActions, CardBody, CardFooter, CardHeader, CardLink, CardTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Card shadow aria-labelledby="cd-517">
+      <CardHeader>
+        <CardTitle id="cd-517">Màn hình cần chú ý</CardTitle>
+        <CardActions><CardLink href="#">Xem tất cả</CardLink></CardActions>
+      </CardHeader>
+      <CardBody><p>3 màn hình offline hơn 1 giờ.</p></CardBody>
+      <CardFooter>Cập nhật 09:27</CardFooter>
+    </Card>
+  );
+}
+```
+
 ### States (React)
 
 ```tsx
@@ -83,13 +112,14 @@ export default function Example() {
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `flush` | `boolean` | no | No padding (for a table inside). |
+| `shadow` | `boolean` | no | Light shadow (--at-shadow-xs); cards are flat by default. |
 | `as` | `"section" \| "div" \| "article"` | no |  |
 
 Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-card--flush`
+- Modifiers: `at-card--flush`, `at-card--shadow`
 - Elements: `at-card__header`, `at-card__title`, `at-card__actions`, `at-card__link`, `at-card__body`, `at-card__footer`
 
 ## States

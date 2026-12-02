@@ -55,11 +55,16 @@ describe("generateAi", () => {
     }
   });
 
-  it("visual direction allows light fills and resting card shadow, still bans gradients, credits Mantine", () => {
+  it("visual direction allows light fills, keeps cards flat with an opt-in shadow, still bans gradients, credits Mantine", () => {
     const section = files["rules.md"].split("## Visual direction")[1]?.split("\n## ")[0] ?? "";
     expect(section).toMatch(/Gradients MUST NOT/);
     expect(section).toContain("`color-<c>-light`");
     expect(section).toContain("`shadow-xs`");
+    expect(section).toMatch(/cards, stat strips and composers are flat/i);
+    expect(section).toContain("`at-card--shadow`");
+    expect(section).not.toMatch(/cards and paper rest on/i);
+    expect(files["tokens.md"]).not.toContain("Cards and paper at rest");
+    expect(files["tokens.md"]).toContain("at-card--shadow");
     expect(section).toMatch(/Mantine/);
     expect(section).not.toMatch(/Shadows MUST NOT be used on static elements/);
   });
