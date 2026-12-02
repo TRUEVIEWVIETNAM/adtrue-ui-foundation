@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow } from "../src";
+import { AppShell, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -265,5 +265,14 @@ describe("data display axes", () => {
   it("Avatar sizes and Tag variant × color", () => {
     expect(renderToStaticMarkup(<Tag color="primary">Hà Nội</Tag>)).toMatch(/^<span class="at-tag at-tag--primary">/);
     expect(renderToStaticMarkup(<Tag variant="outline" color="danger">Lỗi</Tag>)).toMatch(/^<span class="at-tag at-tag--outline at-tag--danger">/);
+  });
+});
+
+describe("AppShell", () => {
+  it("adds at-shell--fit only with fit", () => {
+    expect(renderToStaticMarkup(<AppShell fit />)).toContain('class="at-shell at-shell--fit"');
+    const plain = renderToStaticMarkup(<AppShell />);
+    expect(plain).toContain('class="at-shell"');
+    expect(plain).not.toContain("at-shell--fit");
   });
 });

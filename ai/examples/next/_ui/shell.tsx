@@ -21,10 +21,10 @@ const NAV: { href: Route; icon: IconName; label: string; section?: string; count
 ];
 
 /** App shell shared by every demo screen: navy sidebar, topbar, the page's <main>. */
-export function DemoShell({ current, children, after }: { current: Route; children: ReactNode; after?: ReactNode }) {
+export function DemoShell({ current, children, after, fit }: { current: Route; children: ReactNode; after?: ReactNode; fit?: boolean }) {
   return (
     <>
-      <AppShell>
+      <AppShell fit={fit}>
         <AppShellSidebar>
           <Sidebar id="at-nav" aria-label="Điều hướng chính">
             <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /></SidebarBrand>

@@ -8,11 +8,13 @@ export interface AppShellProps extends HTMLAttributes<HTMLDivElement> {
   /** Phone drawer open at first render. */
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Fill the viewport: the page does not scroll, the last child of AppShellMain takes the remaining height (chat pages). */
+  fit?: boolean;
 }
 /** Page frame: AppShellSidebar, AppShellTopbar, AppShellMain. Rail on tablets, drawer on phones. */
-export function AppShell({ defaultOpen, onOpenChange, className, ...rest }: AppShellProps) {
+export function AppShell({ defaultOpen, onOpenChange, fit, className, ...rest }: AppShellProps) {
   const ref = useBehavior<HTMLDivElement>({ onOpenChange });
-  return <div ref={ref} className={cx("at-shell", className)} data-at-shell="" data-state={defaultOpen ? "open" : undefined} {...rest} />;
+  return <div ref={ref} className={cx("at-shell", fit && "at-shell--fit", className)} data-at-shell="" data-state={defaultOpen ? "open" : undefined} {...rest} />;
 }
 export const AppShellSidebar = part("at-shell__sidebar", "div", "AppShellSidebar");
 export const AppShellTopbar = part("at-shell__topbar", "div", "AppShellTopbar");

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { screenPages } from "../apps/demo-html/screens";
@@ -54,6 +54,77 @@ test("dashboard follows mockup E: stat strip, chart card, 'screens needing atten
   expect(tops[0]).toBeLessThan(tops[1]);
   expect(tops[1]).toBeLessThan(tops[2]);
   await expect(page.locator(".at-table caption")).toContainText("cần chú ý");
+});
+
+/** Geometry of the fit shell after scrolling both the page and main to the bottom. */
+async function fitGeometry(page: Page, url: string, width: number, height: number) {
+  await page.setViewportSize({ width, height });
+  await page.goto(url);
+  await page.waitForLoadState("load");
+  return page.evaluate(() => {
+    scrollTo(0, 1e5);
+    const main = document.querySelector<HTMLElement>(".at-shell__main")!;
+    main.scrollTop = 1e5;
+    const rect = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+    const log = document.querySelector<HTMLElement>(".at-chat__log")!;
+    return {
+      pageScrolls: document.documentElement.scrollHeight > innerHeight,
+      mainScrolls: main.scrollHeight > main.clientHeight,
+      horizontalScroll: document.documentElement.scrollWidth > innerWidth,
+      composerInsideChat: rect(".at-composer").bottom <= rect(".at-chat").bottom,
+      sidebarTop: rect(".at-shell__sidebar").top,
+      sidebarBottom: rect(".at-shell__sidebar").bottom,
+      topbarTop: rect(".at-shell__topbar").top,
+      composerInView: rect(".at-composer").bottom <= innerHeight,
+      logScrolls: log.scrollHeight > log.clientHeight,
+      vh: innerHeight,
+    };
+  });
+}
+
+for (const [name, url] of [["HTML", screenUrl("assistant.html")], ["Next", "http://localhost:4500/screens/assistant"]] as const) {
+  test(`assistant (${name}) fits the viewport at 1280×700`, async ({ page }, info) => {
+    test.skip(info.project.name !== "light");
+    const g = await fitGeometry(page, url, 1280, 700);
+    expect(g).toMatchObject({ pageScrolls: false, mainScrolls: false, sidebarTop: 0, sidebarBottom: g.vh, composerInView: true, logScrolls: true });
+  });
+
+  test(`assistant (${name}) sidebar follows the fit shell when the shell is shorter than 100vh (dvh with browser toolbars)`, async ({ page }, info) => {
+    test.skip(info.project.name !== "light");
+    await fitGeometry(page, url, 1280, 700);
+    const r = await page.evaluate(() => {
+      document.querySelector<HTMLElement>(".at-shell")!.style.height = "600px";
+      const footer = document.querySelector(".at-sidebar__footer")!.getBoundingClientRect();
+      return { sidebarBottom: document.querySelector(".at-shell__sidebar")!.getBoundingClientRect().bottom, footerBottom: footer.bottom };
+    });
+    expect(r.sidebarBottom).toBe(600);
+    expect(r.footerBottom).toBeLessThanOrEqual(600);
+  });
+
+  test(`assistant (${name}) at 1280×360: the composer stays inside the chat border`, async ({ page }, info) => {
+    test.skip(info.project.name !== "light");
+    const g = await fitGeometry(page, url, 1280, 360);
+    expect(g).toMatchObject({ pageScrolls: false, sidebarTop: 0, composerInView: true, composerInsideChat: true });
+  });
+
+  test(`assistant (${name}) at 1280×480: composer reachable by scrolling main, sidebar stays at top`, async ({ page }, info) => {
+    test.skip(info.project.name !== "light");
+    const g = await fitGeometry(page, url, 1280, 480);
+    expect(g).toMatchObject({ pageScrolls: false, sidebarTop: 0, composerInView: true });
+  });
+
+  test(`assistant (${name}) at 360×740: composer in viewport, topbar at top`, async ({ page }, info) => {
+    test.skip(info.project.name !== "light");
+    const g = await fitGeometry(page, url, 360, 740);
+    expect(g).toMatchObject({ pageScrolls: false, mainScrolls: false, horizontalScroll: false, topbarTop: 0, composerInView: true, composerInsideChat: true });
+  });
+}
+
+test("dashboard still scrolls the page", async ({ page }, info) => {
+  test.skip(info.project.name !== "light");
+  await openScreen(page, "dashboard.html", 1280);
+  await page.setViewportSize({ width: 1280, height: 700 });
+  expect(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight)).toBe(true);
 });
 
 for (const [name, url] of [["HTML", screenUrl("assistant.html")], ["Next", "http://localhost:4500/screens/assistant"]] as const) {

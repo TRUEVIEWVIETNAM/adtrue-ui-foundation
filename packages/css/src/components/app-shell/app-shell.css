@@ -24,6 +24,39 @@
   min-width: 0;
   padding: var(--at-space-4);
 }
+/*
+ * Fit: the shell is exactly one viewport tall and the page never scrolls (chat, map, editor).
+ * Main is a column; its last child takes the remaining height (flex-basis 0 overrides a
+ * child's height: 100%) and main scrolls only when even that child's minimum does not fit.
+ */
+.at-shell--fit {
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+/* position: relative keeps absolutely positioned descendants (.at-sr-only) inside main's scroll, not the page's. */
+.at-shell--fit .at-shell__main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+/* min-height: auto beats a child's own min-height: 0 (.at-chat), so it never shrinks below its head and foot. */
+.at-shell--fit .at-shell__main > :last-child {
+  flex: 1 1 0;
+  min-height: auto;
+}
+/*
+ * In a fit shell the chat's minimum height is its head and foot: the log's messages must not count.
+ * A length basis (not flex: 1's 0%, which falls back to content size in an auto-height chat) does that.
+ */
+.at-shell--fit .at-chat__log {
+  flex-basis: 0;
+}
 /* Phones: the sidebar is a drawer, opened by :target (no JS) or data-state="open" (JS). */
 .at-shell__sidebar {
   display: none;
@@ -55,6 +88,10 @@
     width: auto;
     height: 100vh;
     box-shadow: none;
+  }
+  /* The fit shell may be shorter than 100vh (100dvh with browser toolbars): follow it. */
+  .at-shell--fit .at-shell__sidebar {
+    height: 100%;
   }
   .at-shell .at-sidebar__close,
   .at-shell .at-topbar__menu {

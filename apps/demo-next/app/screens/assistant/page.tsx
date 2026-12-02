@@ -8,6 +8,7 @@ export default function Page() {
   return (
     <DemoShell
       current="assistant"
+      fit
       after={
         <Drawer id="as-history" title="Lịch sử hội thoại" closeLabel="Đóng">
           <ConversationList>

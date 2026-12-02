@@ -33,7 +33,9 @@
   align-items: center;
   gap: var(--at-space-1);
 }
+/* position: relative keeps absolutely positioned descendants (.at-sr-only) inside the log's own scroll. */
 .at-chat__log {
+  position: relative;
   box-sizing: border-box;
   display: flex;
   flex: 1;

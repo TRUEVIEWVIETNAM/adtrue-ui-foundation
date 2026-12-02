@@ -13,10 +13,12 @@ export default defineComponent({
   },
   "use": {
     "vi": [
-      "Mọi trang quản trị đã đăng nhập"
+      "Mọi trang quản trị đã đăng nhập",
+      "Trang chat hoặc trang cần vừa màn hình (bản đồ, trình sửa): thêm at-shell--fit"
     ],
     "en": [
-      "Every signed-in admin page"
+      "Every signed-in admin page",
+      "Chat or full-height pages (map, editor): add at-shell--fit"
     ]
   },
   "avoid": {
@@ -64,9 +66,16 @@ export default defineComponent({
       "bad": "<div class=\"at-shell\"><div class=\"at-sidebar\">…</div><div>…</div></div>",
       "good": "<div class=\"at-shell\"><div class=\"at-shell__sidebar\"><aside class=\"at-sidebar\" id=\"at-nav\" aria-label=\"…\">…</aside></div><div class=\"at-shell__topbar\">…</div><main class=\"at-shell__main\" id=\"main\">…</main></div>",
       "why": "The shell grid places its __sidebar, __topbar and __main areas."
+    },
+    {
+      "bad": "<div class=\"at-shell\">…<main class=\"at-shell__main\" id=\"main\"><div class=\"at-page-header\">…</div><section class=\"at-chat\">…</section></main></div>",
+      "good": "<div class=\"at-shell at-shell--fit\">…<main class=\"at-shell__main\" id=\"main\"><div class=\"at-page-header\">…</div><section class=\"at-chat\">…</section></main></div>",
+      "why": "Without --fit the chat overflows main by the page header height, the page scrolls and the sticky sidebar is pushed up."
     }
   ],
-  "modifiers": [],
+  "modifiers": [
+    "fit"
+  ],
   "parents": [],
   "examples": [
     {
