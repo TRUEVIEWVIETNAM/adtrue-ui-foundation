@@ -2,6 +2,13 @@
 
 Mọi gói `@adtrue/*` chung một số phiên bản. Mỗi bản phát hành có trên GitHub Releases kèm tarball từng gói và file zip dist.
 
+## 1.2.0 (2026-12-02)
+
+- **Viền ô nhập nhạt theo Mantine:** `--at-color-border-input` đổi từ `#8a8a94` sang `#d4d4d8` (tối: `#3f3f46`). Áp dụng cho input, textarea, select, multi-select, tags input, search, number input, date range picker, chip và nút / icon button biến thể default. Hover, focus và lỗi giữ nguyên; checkbox, radio, switch không đổi. Viền nghỉ của ô nhập giờ dưới 3:1 có chủ đích, hover và focus vẫn đạt 3:1.
+- **App shell trên điện thoại:** drawer sidebar có nền mờ phía sau, bấm ra ngoài thì đóng (trả focus về nút menu). Drawer trượt vào từ trái khi mở và trượt ra khi đóng, nền mờ hiện dần theo; tắt chuyển động khi bật `prefers-reduced-motion`.
+- **Button:** nút giữ class Tabler (`btn btn-primary at-btn`) khi focus bằng bàn phím không còn đổi sang màu hover, chỉ thêm viền focus như nút AdTRUE.
+- **`adtrue-ui outdated` và `adtrue-ui upgrade`:** kiểm tra bản mới trên GitHub Releases (in ghi chú phát hành ở giữa) và nâng mọi gói `@adtrue/*` hoặc thư mục dist lên cùng một phiên bản. Bộ khởi động cho AI (`AGENTS.md`, skill, rule Cursor, `llms.txt`) có thêm mục nâng cấp để AI của dự án tự kiểm tra và cập nhật.
+
 ## 1.1.0 (2026-12-02)
 
 Bản phát hành đầu tiên lên GitHub Releases (1.0.0 chưa từng được tag). Gồm toàn bộ nội dung 1.0.0 (xem mục 1.0.0 trong `CHANGELOG.md`) và các thay đổi sau.
