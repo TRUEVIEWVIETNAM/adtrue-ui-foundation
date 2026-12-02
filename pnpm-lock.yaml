@@ -256,6 +256,9 @@ importers:
       eslint:
         specifier: 9.15.0
         version: 9.15.0(jiti@2.7.0)
+      fflate:
+        specifier: 0.8.2
+        version: 0.8.2
       stylelint:
         specifier: 16.10.0
         version: 16.10.0(typescript@5.9.3)

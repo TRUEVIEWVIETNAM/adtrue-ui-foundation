@@ -39,6 +39,19 @@ It writes three files with the path to the `ai/` folder filled in:
 
 Use `--only agents,claude,cursor` for a subset and `--ai-dir <path>` when `ai/` lives elsewhere. The source files are in [`ai/consumer/`](../../consumer/AGENTS.md).
 
+## Upgrading AdTRUE UI
+
+The starter kit teaches the project's AI to check for and install new versions. Ask it to "check and upgrade AdTRUE UI" and it runs:
+
+```bash
+pnpm exec adtrue-ui outdated   # installed vs latest version and the release notes in between; exit 1 = newer release
+pnpm exec adtrue-ui upgrade    # every @adtrue/* package (or the dist folder) to one version; --to <version>
+```
+
+Then it runs `init` from the new version (refreshing the `AGENTS.md` block, the skill and the Cursor rule) and `check --migrate`, applies the breaking changes in the release notes and fixes findings until 0 errors. The library is not on npm, so the kit forbids `npm outdated` and installing `@adtrue/*` from npm.
+
+Projects on a version without the `upgrade` command (1.1.0 and earlier) upgrade by hand once, following Download.
+
 ## Suggested prompt
 
 > Use AdTRUE UI for this screen. Read `ai/llms.txt` first, follow `rules.md` and `tokens.md`, then run `adtrue-ui check` on the files you changed until it reports no errors.

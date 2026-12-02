@@ -196,6 +196,8 @@ describe("docs site build", () => {
       const html = readFileSync(page, "utf8");
       for (const name of assetNames(v)) expect(html, `${page}: ${name}`).toContain(releaseUrl(v, name));
       expect(html, page).toContain("adtrue-ui init");
+      expect(html, page).toContain("adtrue-ui outdated");
+      expect(html, page).toContain("adtrue-ui upgrade");
       // adtrue-ui (init, check) comes from @adtrue/lint: the install command must include it.
       expect(html, page).toContain(`pnpm add -D ${releaseUrl(v, "adtrue-lint-" + v + ".tgz")}`);
     }
