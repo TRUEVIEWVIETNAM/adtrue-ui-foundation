@@ -13,7 +13,7 @@ export default function Page() {
     <DemoShell current="list">
       <Header title="Màn hình" description="43 màn hình · 39 đang online" actions={<Button asChild variant="filled" icon={<Icon name="plus" size={16} />}><a href="form">Thêm màn hình</a></Button>} />
       <Stack gap={4}>
-        <Stack direction="row" wrap gap={3}>
+        <Stack direction="row" wrap align="end" gap={3}>
           <Search label="Tìm màn hình" inputProps={{ name: "q", placeholder: "Tìm màn hình…" }} />
           <FormField><FormFieldLabel htmlFor="list-status">Trạng thái</FormFieldLabel><Select id="list-status" name="status"><option>Tất cả</option><option>Online</option><option>Offline</option><option>Có lỗi</option></Select></FormField>
           <FormField><FormFieldLabel htmlFor="list-groups">Nhóm</FormFieldLabel><MultiSelect id="list-groups" label="Nhóm" name="groups" options={[{ label: "Hà Nội" }, { label: "TP.HCM" }, { label: "Miền Trung" }]} /></FormField>

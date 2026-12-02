@@ -13,10 +13,12 @@ export default defineComponent({
   },
   "use": {
     "vi": [
-      "Khoảng cách đều giữa các phần tử"
+      "Khoảng cách đều giữa các phần tử",
+      "Hàng lọc trộn ô có nhãn và ô không nhãn (tìm kiếm): `at-stack--row at-stack--align-end` để mọi ô chung cạnh dưới; gợi ý / lỗi của field treo dưới ô và hàng tự chừa một dòng"
     ],
     "en": [
-      "Even spacing between items"
+      "Even spacing between items",
+      "A filter row mixing labelled and unlabelled controls (search): `at-stack--row at-stack--align-end` so every control shares one bottom edge; a field's hint / error hangs under its control and the row reserves one line for it"
     ]
   },
   "avoid": {
@@ -34,6 +36,7 @@ export default defineComponent({
     "wrap",
     "between",
     "center",
+    "align-end",
     "gap-1",
     "gap-2",
     "gap-3",
@@ -49,7 +52,23 @@ export default defineComponent({
   "states": [],
   "aria": [],
   "parents": [],
-  "mistakes": [],
+  "mistakes": [
+    {
+      "bad": "<div class=\"at-stack at-stack--row\"><form class=\"at-search\">…</form><div class=\"at-field\"><label class=\"at-field__label\">…</label>…</div></div>",
+      "good": "<div class=\"at-stack at-stack--row at-stack--align-end\"><form class=\"at-search\">…</form><div class=\"at-field\"><label class=\"at-field__label\">…</label>…</div></div>",
+      "why": "A row centres its items by default, so an unlabelled control sits higher than a labelled field; align-end lines up the bottom edges."
+    },
+    {
+      "bad": "<div class=\"at-stack at-stack--row at-stack--align-end\"><div><div class=\"form-item\"><div class=\"at-field\">…</div></div></div></div>",
+      "good": "<div class=\"at-stack at-stack--row at-stack--align-end\"><div class=\"at-field\">…</div></div>",
+      "why": "Only a field that is a row item, or the last child of one wrapper (such as a <form>), drops its bottom margin and hangs its hint; deeper fields keep 16px and sit too high."
+    },
+    {
+      "bad": "<div class=\"at-stack at-stack--row at-stack--center at-stack--align-end\">",
+      "good": "<div class=\"at-stack at-stack--row at-stack--align-end\">",
+      "why": "center and align-end set the same property; pick one."
+    }
+  ],
   "examples": [
     {
       "id": "basic",

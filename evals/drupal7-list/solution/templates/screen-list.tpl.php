@@ -29,7 +29,7 @@ $statuses = array('' => 'Tất cả', 'online' => 'Online', 'offline' => 'Offlin
   <div class="at-page-header__actions"><a class="at-btn at-btn--filled" href="/screens/add"><?php print $icon('plus'); ?><span class="at-btn__label">Thêm màn hình</span></a></div>
 </div>
 <div class="at-stack at-stack--gap-4">
-  <form class="at-stack at-stack--row at-stack--wrap at-stack--gap-3" method="get" action="/screens" role="search" aria-label="Lọc màn hình">
+  <form class="at-stack at-stack--row at-stack--wrap at-stack--align-end at-stack--gap-3" method="get" action="/screens" role="search" aria-label="Lọc màn hình">
     <div class="at-field">
       <label class="at-field__label" for="f-search">Tìm</label>
       <div class="at-field__control"><input class="at-input" type="search" id="f-search" name="search" value="<?php print check_plain($filters['search']); ?>" placeholder="Tên màn hình…"></div>

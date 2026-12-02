@@ -257,3 +257,57 @@ test("date-range with JS looks like one 36px field holding from – to and the c
   expect(frame).toEqual({ border: "1px", radius: "8px", height: 36 });
   expect((await box(page, ".at-daterange__from")).height).toBeLessThanOrEqual(36);
 });
+
+const FILTER_ROW = (extra: string) =>
+  `<div class="at-stack at-stack--row at-stack--gap-3 ${extra}" id="row">` +
+  `<form class="at-search" role="search" aria-label="Tìm" id="s"><input class="at-search__input" type="search" aria-label="Tìm"></form>` +
+  `<div class="at-field" id="f"><label class="at-field__label" for="st">Trạng thái</label><div class="at-select"><select class="at-select__control" id="st"><option>Tất cả</option></select></div></div>` +
+  `</div>`;
+const bottom = (page: Page, sel: string) => page.locator(sel).evaluate((el) => Math.round(el.getBoundingClientRect().bottom));
+
+test("stack align-end: search không nhãn và select có nhãn cùng cạnh dưới", async ({ page }) => {
+  await render(page, FILTER_ROW("at-stack--align-end"));
+  expect(Math.abs((await bottom(page, "#s")) - (await bottom(page, "#st")))).toBeLessThanOrEqual(1);
+});
+
+test("at-field trong hàng ngang: con trực tiếp hoặc con cuối của một lớp bọc thì margin dưới 0; sâu hai lớp giữ 16px", async ({ page }) => {
+  await render(page, FILTER_ROW("") +
+    '<div class="at-stack at-stack--row"><form><div class="at-field" id="wrapped"><label class="at-field__label">X</label></div></form></div>' +
+    '<div class="at-stack at-stack--row"><form><div><div class="at-field" id="deep"><label class="at-field__label">X</label></div></div></form></div>');
+  const mb = (sel: string) => page.locator(sel).evaluate((el) => getComputedStyle(el).marginBottom);
+  expect(await mb("#f")).toBe("0px");
+  expect(await mb("#wrapped")).toBe("0px");
+  expect(await mb("#deep")).toBe("16px");
+});
+
+const top = (page: Page, sel: string) => page.locator(sel).evaluate((el) => Math.round(el.getBoundingClientRect().top));
+const HINTED_ROW = (below: string, wrap = false) =>
+  `<div class="at-stack at-stack--row at-stack--align-end at-stack--gap-3" id="row">` +
+  `<form class="at-search" role="search" aria-label="Tìm" id="s"><input class="at-search__input" type="search" aria-label="Tìm"></form>` +
+  (wrap ? "<form>" : "") +
+  `<div class="at-field"><label class="at-field__label" for="st">Trạng thái</label><div class="at-select"><select class="at-select__control" id="st"><option>Tất cả</option></select></div>${below}</div>` +
+  (wrap ? "</form>" : "") +
+  `</div><p id="after">Sau</p>`;
+
+for (const [name, below] of [
+  ["gợi ý", '<p class="at-field__hint" id="msg">Lọc theo trạng thái</p>'],
+  ["lỗi", '<p class="at-field__error" id="msg">Không hợp lệ</p>'],
+] as const) {
+  test(`stack align-end: field có ${name} vẫn thẳng cạnh dưới ô nhập, dòng chữ nằm dưới và không đè nội dung sau hàng`, async ({ page }) => {
+    await render(page, HINTED_ROW(below));
+    expect(Math.abs((await bottom(page, "#s")) - (await bottom(page, "#st")))).toBeLessThanOrEqual(1);
+    expect(await top(page, "#msg")).toBeGreaterThanOrEqual(await bottom(page, "#st"));
+    expect(await top(page, "#after")).toBeGreaterThanOrEqual(await bottom(page, "#msg"));
+  });
+}
+
+test("stack align-end: field bọc trong form (một lớp) vẫn thẳng cạnh dưới", async ({ page }) => {
+  await render(page, HINTED_ROW("", true));
+  expect(Math.abs((await bottom(page, "#s")) - (await bottom(page, "#st")))).toBeLessThanOrEqual(1);
+});
+
+test("stack align-end: lỗi đang ẩn (hidden) không giữ chỗ dưới hàng", async ({ page }) => {
+  await render(page, HINTED_ROW('<p class="at-field__error" id="msg" hidden>Không hợp lệ</p>'));
+  expect((await top(page, "#after")) - (await bottom(page, "#row"))).toBeLessThanOrEqual(20);
+  expect(await bottom(page, "#row")).toBe(await bottom(page, "#st"));
+});

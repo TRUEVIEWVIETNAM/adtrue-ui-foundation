@@ -49,7 +49,7 @@ describe("drupal7-list eval", () => {
     // Move the status field and the submit button after the form, linked with the form attribute (valid HTML, works without JS).
     const dir = solutionWith((s) =>
       s
-        .replace('<form class="at-stack at-stack--row at-stack--wrap at-stack--gap-3" method="get"', '<div class="at-stack at-stack--row at-stack--wrap at-stack--gap-3"><form id="flt" method="get"')
+        .replace('<form class="at-stack at-stack--row at-stack--wrap at-stack--align-end at-stack--gap-3" method="get"', '<div class="at-stack at-stack--row at-stack--wrap at-stack--align-end at-stack--gap-3"><form id="flt" method="get"')
         .replace('placeholder="Tên màn hình…"></div>\n    </div>', 'placeholder="Tên màn hình…"></div>\n    </div></form>')
         .replace('<select class="at-select__control" id="f-status" name="status">', '<select class="at-select__control" id="f-status" name="status" form="flt">')
         .replace('<button class="at-btn" type="submit">Lọc</button>\n  </form>', '<button class="at-btn" type="submit" form="flt">Lọc</button>\n  </div>'),

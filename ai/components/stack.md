@@ -12,6 +12,7 @@ Lays out items vertically or horizontally with token spacing.
 ## Use when
 
 - Even spacing between items
+- A filter row mixing labelled and unlabelled controls (search): `at-stack--row at-stack--align-end` so every control shares one bottom edge; a field's hint / error hangs under its control and the row reserves one line for it
 
 ## Do not use when
 
@@ -27,6 +28,7 @@ Lays out items vertically or horizontally with token spacing.
 
 ```html
 <div class="at-stack at-stack--row at-stack--wrap at-stack--between at-stack--gap-2"><span>Trái</span><span>Phải</span></div>
+<div class="at-stack at-stack--row at-stack--wrap at-stack--align-end at-stack--gap-3"><form class="at-search" role="search" aria-label="Tìm màn hình" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm màn hình" placeholder="Tìm màn hình…"><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form><div class="at-field"><label class="at-field__label" for="stack-status">Trạng thái</label><div class="at-select"><select class="at-select__control" id="stack-status" name="status" aria-describedby="stack-status-h"><option>Tất cả</option><option>Online</option><option>Offline</option></select></div><p class="at-field__hint" id="stack-status-h">Lọc theo trạng thái</p></div></div>
 ```
 
 ## React
@@ -51,14 +53,24 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Stack } from "@adtrue/react";
+import { FormField, FormFieldHint, FormFieldLabel, Search, Select, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <Stack direction="row" wrap justify="between" gap={2}>
-      <span>Trái</span>
-      <span>Phải</span>
-    </Stack>
+    <>
+      <Stack direction="row" wrap justify="between" gap={2}>
+        <span>Trái</span>
+        <span>Phải</span>
+      </Stack>
+      <Stack direction="row" wrap align="end" gap={3}>
+        <Search label="Tìm màn hình" inputProps={{ placeholder: "Tìm màn hình…" }} />
+        <FormField>
+          <FormFieldLabel htmlFor="stack-status">Trạng thái</FormFieldLabel>
+          <Select id="stack-status" name="status" aria-describedby="stack-status-h"><option>Tất cả</option><option>Online</option><option>Offline</option></Select>
+          <FormFieldHint id="stack-status-h">Lọc theo trạng thái</FormFieldHint>
+        </FormField>
+      </Stack>
+    </>
   );
 }
 ```
@@ -70,7 +82,7 @@ export default function Example() {
 | `direction` | `"column" \| "row"` | no |  |
 | `wrap` | `boolean` | no |  |
 | `justify` | `"between"` | no |  |
-| `align` | `"center"` | no |  |
+| `align` | `"end" \| "center"` | no |  |
 | `gap` | `1 \| 2 \| 3 \| 4 \| 6 \| 8` | no |  |
 | `as` | `"section" \| "div" \| "p" \| "ul"` | no |  |
 
@@ -78,7 +90,7 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## Variants
 
-- Modifiers: `at-stack--row`, `at-stack--wrap`, `at-stack--between`, `at-stack--center`, `at-stack--gap-1`, `at-stack--gap-2`, `at-stack--gap-3`, `at-stack--gap-4`, `at-stack--gap-6`, `at-stack--gap-8`
+- Modifiers: `at-stack--row`, `at-stack--wrap`, `at-stack--between`, `at-stack--center`, `at-stack--align-end`, `at-stack--gap-1`, `at-stack--gap-2`, `at-stack--gap-3`, `at-stack--gap-4`, `at-stack--gap-6`, `at-stack--gap-8`
 - Elements: none
 
 ## States
@@ -95,4 +107,12 @@ Fully static.
 
 ## Common mistakes
 
-- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+- Wrong: `<div class="at-stack at-stack--row"><form class="at-search">…</form><div class="at-field"><label class="at-field__label">…</label>…</div></div>`
+  Right: `<div class="at-stack at-stack--row at-stack--align-end"><form class="at-search">…</form><div class="at-field"><label class="at-field__label">…</label>…</div></div>`
+  Why: A row centres its items by default, so an unlabelled control sits higher than a labelled field; align-end lines up the bottom edges.
+- Wrong: `<div class="at-stack at-stack--row at-stack--align-end"><div><div class="form-item"><div class="at-field">…</div></div></div></div>`
+  Right: `<div class="at-stack at-stack--row at-stack--align-end"><div class="at-field">…</div></div>`
+  Why: Only a field that is a row item, or the last child of one wrapper (such as a <form>), drops its bottom margin and hangs its hint; deeper fields keep 16px and sit too high.
+- Wrong: `<div class="at-stack at-stack--row at-stack--center at-stack--align-end">`
+  Right: `<div class="at-stack at-stack--row at-stack--align-end">`
+  Why: center and align-end set the same property; pick one.

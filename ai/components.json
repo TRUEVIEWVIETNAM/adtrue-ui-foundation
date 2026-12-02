@@ -519,6 +519,7 @@
         "wrap",
         "between",
         "center",
+        "align-end",
         "gap-1",
         "gap-2",
         "gap-3",
@@ -569,7 +570,7 @@
           },
           {
             "name": "align",
-            "type": "\"center\"",
+            "type": "\"end\" | \"center\"",
             "required": false,
             "description": ""
           },

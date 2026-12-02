@@ -6,7 +6,7 @@ export interface StackProps extends HTMLAttributes<HTMLDivElement> {
   direction?: "column" | "row";
   wrap?: boolean;
   justify?: "between";
-  align?: "center";
+  align?: "center" | "end";
   gap?: 1 | 2 | 3 | 4 | 6 | 8;
   as?: "div" | "p" | "ul" | "section";
 }
@@ -16,7 +16,7 @@ export function Stack({ direction, wrap, justify, align, gap, as = "div", classN
   const Tag = as as "div";
   return (
     <Tag
-      className={cx("at-stack", mods("at-stack", { row: direction === "row", wrap, between: justify === "between", center: align === "center", [`gap-${gap}`]: gap }), className)}
+      className={cx("at-stack", mods("at-stack", { row: direction === "row", wrap, between: justify === "between", center: align === "center", "align-end": align === "end", [`gap-${gap}`]: gap }), className)}
       {...rest}
     />
   );

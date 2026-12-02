@@ -14,7 +14,7 @@ Inside `<main class="at-shell__main">`, top to bottom:
 
 1. `at-page-header`: title (h1), a one-line count ("43 màn hình · 39 đang online"), and the primary action ("Thêm …", `at-btn--filled`, at most one).
 2. A `at-stack at-stack--gap-4` holding the rest, so blocks are `--at-space-4` apart:
-   1. Filter row: `at-stack at-stack--row at-stack--wrap at-stack--gap-3` (gap `--at-space-3`) with `at-search` first, then labelled `at-select` / `at-multiselect` in `at-field`.
+   1. Filter row: `at-stack at-stack--row at-stack--wrap at-stack--align-end at-stack--gap-3` (gap `--at-space-3`) with `at-search` first, then labelled `at-select` / `at-multiselect` in `at-field`. `at-stack--align-end` lines up the bottom edges, so the unlabelled search sits level with the labelled controls.
    2. `at-table-wrap` with `data-at-table`: toolbar (column toggles), bulk bar (`at-table__bulk`, `hidden data-at-js-only`), then the `at-table` with a visually hidden `<caption>`.
    3. `at-pagination` under the table.
 
@@ -30,7 +30,7 @@ Rows MUST carry an `id` (or `data-id`) so selection events report which rows are
   <div class="at-page-header__actions"><a class="at-btn at-btn--filled" href="new">Thêm màn hình</a></div>
 </div>
 <div class="at-stack at-stack--gap-4">
-  <div class="at-stack at-stack--row at-stack--wrap at-stack--gap-3">
+  <div class="at-stack at-stack--row at-stack--wrap at-stack--align-end at-stack--gap-3">
     <!-- at-search, then filters in at-field -->
   </div>
   <div class="at-table-wrap" data-at-table>
