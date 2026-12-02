@@ -20,7 +20,7 @@ function write(file: string, list: typeof components) {
     ...list.map((c) => `import ${ident(c.name)} from "@adtrue/react/examples/${c.name}/basic";`),
     "",
     "export const examples = [",
-    ...list.map((c) => `  { name: ${JSON.stringify(c.name)}, title: ${JSON.stringify(c.title.vi)}, Example: ${ident(c.name)} },`),
+    ...list.map((c) => `  { name: ${JSON.stringify(c.name)}, title: ${JSON.stringify(c.title.en)}, Example: ${ident(c.name)} },`),
     "];",
     "",
   ];

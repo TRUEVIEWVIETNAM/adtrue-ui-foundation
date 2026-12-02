@@ -18,7 +18,8 @@ function page(c: (typeof components)[number], lang: "vi" | "en", depth: number):
   const sections = (["examples", "props", "classes", "states", "a11y", "nojs", "mistakes", "ai"] as const).filter((k) => k !== "mistakes" || c.mistakes.length);
   return [
     "---",
-    `title: "${esc(c.title[lang])}"`,
+    // Component names stay English in every locale (AGENTS.md); summary and sections follow the page language.
+    `title: "${esc(c.title.en)}"`,
     `description: "${esc(c.summary[lang])}"`,
     "---",
     `import ComponentDoc from "${"../".repeat(depth)}components/ComponentDoc.astro";`,
@@ -41,10 +42,9 @@ for (const [lang, dir, depth] of [["vi", "components", 3], ["en", "en/components
 }
 // Sidebar groups (read by astro.config.mjs): purpose-based, registry order inside each group.
 const sidebar = COMPONENT_GROUPS.map((g) => ({
-  label: g.vi,
-  translations: { en: g.en },
+  label: g.en,
   collapsed: false,
-  items: components.filter((c) => c.group === g.id).map((c) => ({ label: c.title.vi, translations: { en: c.title.en }, link: `/components/${c.name}/` })),
+  items: components.filter((c) => c.group === g.id).map((c) => ({ label: c.title.en, link: `/components/${c.name}/` })),
 }));
 writeFileSync(join(docs, "..", "..", "component-sidebar.json"), JSON.stringify(sidebar, null, 2));
 console.log(`docs: ${components.length} component pages × 2 locales`);

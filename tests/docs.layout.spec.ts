@@ -44,13 +44,13 @@ test("toast demo stays inside its example frame", async ({ page }) => {
 });
 
 const GROUPS = {
-  "Bố cục": ["app-shell", "container", "grid", "stack", "divider", "page-header"],
-  "Nút & thao tác": ["button", "icon-button", "button-group"],
-  "Nhập dữ liệu": ["input", "select", "search", "combobox", "date-picker", "file-upload", "form-field", "segmented"],
-  "Hiển thị dữ liệu": ["table", "list", "card", "stat-strip", "chart", "badge", "status-dot"],
-  "Điều hướng": ["sidebar", "topbar", "breadcrumb", "tabs", "pagination", "stepper", "command-palette", "dropdown-menu"],
-  "Phản hồi": ["alert", "toast", "progress", "spinner", "skeleton", "empty-state", "error-page"],
-  "Lớp nổi": ["dialog", "drawer", "confirm", "popover", "tooltip"],
+  "Layout": ["app-shell", "container", "grid", "stack", "divider", "page-header"],
+  "Buttons & actions": ["button", "icon-button", "button-group"],
+  "Data input": ["input", "select", "search", "combobox", "date-picker", "file-upload", "form-field", "segmented"],
+  "Data display": ["table", "list", "card", "stat-strip", "chart", "badge", "status-dot"],
+  "Navigation": ["sidebar", "topbar", "breadcrumb", "tabs", "pagination", "stepper", "command-palette", "dropdown-menu"],
+  "Feedback": ["alert", "toast", "progress", "spinner", "skeleton", "empty-state", "error-page"],
+  "Overlays": ["dialog", "drawer", "confirm", "popover", "tooltip"],
 };
 
 test("sidebar groups components by purpose", async ({ page }) => {

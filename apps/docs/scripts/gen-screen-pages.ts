@@ -21,7 +21,7 @@ for (const [lang, dir, depth] of [["vi", "screens", 3], ["en", "en/screens", 4]]
       join(out, `${s.id}.mdx`),
       [
         "---",
-        `title: "${esc(s.title[lang])}"`,
+        `title: "${esc(s.title.en)}"`,
         `description: "${esc(DESC[lang](s.title[lang]))}"`,
         "---",
         `import ScreenDoc from "${"../".repeat(depth)}components/ScreenDoc.astro";`,
@@ -33,6 +33,6 @@ for (const [lang, dir, depth] of [["vi", "screens", 3], ["en", "en/screens", 4]]
     );
   }
 }
-const sidebar = screens.map((s) => ({ label: s.title.vi, translations: { en: s.title.en }, link: `/screens/${s.id}/` }));
+const sidebar = screens.map((s) => ({ label: s.title.en, link: `/screens/${s.id}/` }));
 writeFileSync(join(docs, "..", "..", "screen-sidebar.json"), JSON.stringify(sidebar, null, 2));
 console.log(`docs: ${screens.length} screen pages × 2 locales`);

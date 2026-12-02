@@ -14,7 +14,7 @@ const releases = `https://github.com/${REPO}/releases`;
 
 const T = {
   vi: {
-    title: "Tải về",
+    title: "Download",
     desc: `Phiên bản hiện tại: ${v}. Mỗi bản phát hành nằm trên GitHub Releases.`,
     zipTitle: "Dự án render phía server (Drupal, Go, CodeIgniter, HTML tĩnh)",
     zip: `Tải [${zipName(v)}](${url(zipName(v))}), giải nén vào thư mục \`vendor/\` (hoặc \`public/\`) của dự án và nạp \`adtrue.css\` (\`adtrue.js\` nếu cần hành vi). Thư mục \`adtrue-ui-${v}/\` có \`VERSION\` và \`manifest.json\` (mã băm từng file) để biết đang dùng bản nào. Bộ kiểm tra chạy bằng \`node vendor/adtrue-ui-${v}/bin/adtrue-ui.mjs check <đường dẫn>\`.`,
@@ -86,7 +86,7 @@ function download(lang: "vi" | "en"): string {
 
 function changelog(lang: "vi" | "en"): string {
   const body = readFileSync(join(repo, "CHANGELOG.md"), "utf8").replace(/^# .*\n/, "").trim();
-  const head = lang === "vi" ? ["---", "title: Nhật ký thay đổi", "---"] : ["---", "title: Changelog", "---", "", ":::note", "This page is in Vietnamese.", ":::"];
+  const head = lang === "vi" ? ["---", "title: Changelog", "---"] : ["---", "title: Changelog", "---", "", ":::note", "This page is in Vietnamese.", ":::"];
   return [...head, "", body, ""].join("\n");
 }
 

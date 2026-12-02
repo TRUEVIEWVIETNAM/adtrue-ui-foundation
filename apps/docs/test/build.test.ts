@@ -155,6 +155,19 @@ describe("docs site build", () => {
     expect(text).toContain("DashboardContent");
   });
 
+  it("names stay English in the vietnamese docs: every page title and sidebar label matches its /en twin", () => {
+    const pages = files(outRoot, ".html").map((f) => f.slice(outRoot.length + 1)).filter((f) => f !== "404.html" && !f.startsWith("en/") && f !== "index.html");
+    const read = (f: string) => parseHTML(readFileSync(join(outRoot, f), "utf8")).document;
+    const sidebar = (d: Document) => [...d.querySelectorAll("#starlight__sidebar a, #starlight__sidebar summary")].map((a) => norm(a.textContent ?? ""));
+    for (const f of pages) {
+      const vi = read(f);
+      const en = read(`en/${f}`);
+      expect(norm(vi.querySelector("h1")?.textContent ?? ""), f).toBe(norm(en.querySelector("h1")?.textContent ?? ""));
+      expect(sidebar(vi), f).toEqual(sidebar(en));
+    }
+    expect(norm(read("components/divider/index.html").querySelector("h1")!.textContent!)).toBe("Divider");
+  });
+
   it("sidebar lists all components", () => {
     const page = readFileSync(join(outRoot, "components", "button", "index.html"), "utf8");
     for (const c of components) expect(page, c.name).toContain(`href="/components/${c.name}/"`);
