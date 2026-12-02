@@ -2,6 +2,11 @@
 
 Mọi gói `@adtrue/*` chung một số phiên bản. Mỗi bản phát hành có trên GitHub Releases kèm tarball từng gói và file zip dist.
 
+## 1.2.1 (2026-12-02)
+
+- **Ô nhập không đổi viền khi hover** (như Mantine): input, textarea và select giữ viền nghỉ `#d4d4d8` khi rê chuột; viền chỉ đổi khi focus (primary + vòng focus) hoặc lỗi. Token `border-strong` không còn dùng cho hover ô nhập.
+- **Docs:** header có badge phiên bản (`v1.2.1`) bên phải, bấm vào mở trang Nhật ký thay đổi.
+
 ## 1.2.0 (2026-12-02)
 
 - **Viền ô nhập nhạt theo Mantine:** `--at-color-border-input` đổi từ `#8a8a94` sang `#d4d4d8` (tối: `#3f3f46`). Áp dụng cho input, textarea, select, multi-select, tags input, search, number input, date range picker, chip và nút / icon button biến thể default. Hover, focus và lỗi giữ nguyên; checkbox, radio, switch không đổi. Viền nghỉ của ô nhập giờ dưới 3:1 có chủ đích, hover và focus vẫn đạt 3:1.
