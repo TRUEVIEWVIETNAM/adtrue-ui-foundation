@@ -20,9 +20,6 @@
   color: var(--at-color-text-muted);
   opacity: 1;
 }
-.at-input:hover {
-  border-color: var(--at-color-border-strong);
-}
 .at-input:focus {
   border-color: var(--at-color-primary);
   outline: 2px solid var(--at-color-focus-ring);

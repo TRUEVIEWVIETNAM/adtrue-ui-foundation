@@ -28,3 +28,9 @@ PO thấy viền mặc định của ô nhập (input, textarea...) quá đậm.
 
 ## Để người làm tự quyết
 Câu chữ chính xác của ghi chú ngoại lệ trong AGENTS.md và `usage` của token.
+
+## Bổ sung (2026-12-02, sau 1.2.0): bỏ hover viền
+PO thấy viền hover (`border-strong`, `#71717a`) cũng quá đậm so với viền nghỉ mới. PO chọn bỏ hẳn hover như Mantine thay vì hover nhạt `#a1a1aa`.
+- `input.css`, `textarea.css`, `select.css`: bỏ rule `:hover { border-color: var(--at-color-border-strong) }`. Viền chỉ đổi khi focus (primary + vòng focus) hoặc lỗi.
+- `border-input` `usage` ghi "no hover change"; `border-strong` bỏ "input border on hover". AGENTS.md cập nhật ngoại lệ.
+- Test: `packages/css/test/browser/inputs.spec.ts` "hovering an input keeps its resting border".

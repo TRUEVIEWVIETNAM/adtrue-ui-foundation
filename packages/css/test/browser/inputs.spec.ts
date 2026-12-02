@@ -28,6 +28,24 @@ test.describe("coarse pointer", () => {
   });
 });
 
+test("hovering an input keeps its resting border (Mantine: no hover change)", async ({ page }) => {
+  for (const [c, sel] of [
+    ["input", ".at-input:not([aria-invalid]):not(:disabled)"],
+    ["textarea", ".at-textarea:not([aria-invalid]):not(:disabled)"],
+    ["select", ".at-select__control:not([aria-invalid]):not(:disabled)"],
+  ] as const) {
+    await load(page, c, "basic.html");
+    const el = page.locator(sel).first();
+    const border = () => el.evaluate((e) => getComputedStyle(e).borderTopColor);
+    await page.mouse.move(0, 0);
+    const resting = await border();
+    expect(resting, c).toBe("rgb(212, 212, 216)");
+    await el.hover();
+    await page.waitForTimeout(250);
+    expect(await border(), c).toBe(resting);
+  }
+});
+
 test("busy button ignores clicks", async ({ page }) => {
   await load(page, "button", "states.html");
   const clicked = await page.evaluate(() => {

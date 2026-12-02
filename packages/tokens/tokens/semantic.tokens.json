@@ -73,7 +73,7 @@
         "$extensions": {
           "at": {
             "dark": "{color.neutral.700}",
-            "usage": "resting outline of inputs, selects, textareas, default buttons and chips (Mantine-light, below 3:1 by design; hover uses border-strong)",
+            "usage": "resting outline of inputs, selects, textareas, default buttons and chips (Mantine-light, below 3:1 by design; no hover change, focus uses primary + focus ring)",
             "avoid": "cards, tables, dividers"
           }
         }
@@ -84,7 +84,7 @@
         "$extensions": {
           "at": {
             "dark": "{color.neutral.500}",
-            "usage": "input border on hover, checkbox/radio outline, meaningful separators",
+            "usage": "checkbox/radio outline, meaningful separators",
             "avoid": "decorative dividers"
           }
         }

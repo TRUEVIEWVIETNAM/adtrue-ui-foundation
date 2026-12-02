@@ -38,9 +38,6 @@
   text-overflow: ellipsis;
   cursor: pointer;
 }
-.at-select__control:hover {
-  border-color: var(--at-color-border-strong);
-}
 .at-select__control:focus {
   border-color: var(--at-color-primary);
   outline: 2px solid var(--at-color-focus-ring);
