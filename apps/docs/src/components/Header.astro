@@ -9,6 +9,8 @@ import SiteTitle from "virtual:starlight/components/SiteTitle";
 import SocialIcons from "virtual:starlight/components/SocialIcons";
 import ThemeSelect from "virtual:starlight/components/ThemeSelect";
 import MobileMenuToggle from "./MobileMenuToggle.astro";
+// Every @adtrue package shares one version (Changesets "fixed"); read at build time.
+import { version } from "../../../../packages/css/package.json";
 
 const { hasSidebar, lang } = Astro.locals.starlightRoute;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -41,6 +43,11 @@ const nav = [
     <Search />
   </div>
   <div class="hidden items-center gap-2 md:flex print:hidden">
+    <a
+      class="at-badge at-badge--gray at-doc-version whitespace-nowrap no-underline"
+      href={`${prefix}/changelog/`}
+      title={en ? "Changelog" : "Nhật ký thay đổi"}
+    >v{version}</a>
     <SocialIcons />
     <LanguageSelect />
     <ThemeSelect />

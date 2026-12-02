@@ -209,6 +209,24 @@ describe("docs site build", () => {
     expect(readFileSync(join(outRoot, "en", "changelog", "index.html"), "utf8")).toContain(v);
   });
 
+  it("header shows the version badge, linking to the changelog", () => {
+    const v = releaseVersion(repo);
+    const cases: [string, string][] = [
+      [join(outRoot, "index.html"), "/changelog/"],
+      [join(outRoot, "en", "index.html"), "/en/changelog/"],
+      [join(outRoot, "components", "button", "index.html"), "/changelog/"],
+      [join(outSub, "en", "components", "button", "index.html"), "/ui/en/changelog/"],
+    ];
+    for (const [page, href] of cases) {
+      const { document } = parseHTML(readFileSync(page, "utf8"));
+      const badge = document.querySelector("header a.at-doc-version");
+      expect(badge, page).not.toBeNull();
+      expect(badge!.textContent!.trim(), page).toBe(`v${v}`);
+      expect(badge!.getAttribute("href"), page).toBe(href);
+      expect(badge!.classList.contains("at-badge"), page).toBe(true);
+    }
+  });
+
   it("every page has an English twin without Vietnamese prose", () => {
     const VI = /[ạảãàáâậầấẩẫăắằặẳẵđêềếệểễơờớợởỡưừứựửữộồốổỗịỉĩìíọỏõòóụủũùúỵỷỹỳýẹẻẽèé]/i;
     const pages = files(outRoot, ".html").map((f) => f.slice(outRoot.length + 1)).filter((f) => f !== "404.html");
