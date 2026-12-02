@@ -39,4 +39,4 @@ export { focusable, restoreFocus, trapFocus } from "./focus";
 export { toast, type ToastOptions } from "./behaviors/toast";
 export { fold } from "./text";
 export { ringPath } from "./ring";
-export const version = "1.0.0";
+export const version = "1.1.0";

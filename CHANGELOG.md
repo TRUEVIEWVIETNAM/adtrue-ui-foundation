@@ -2,6 +2,19 @@
 
 Mọi gói `@adtrue/*` chung một số phiên bản. Mỗi bản phát hành có trên GitHub Releases kèm tarball từng gói và file zip dist.
 
+## 1.1.0 (2026-12-02)
+
+Bản phát hành đầu tiên lên GitHub Releases (1.0.0 chưa từng được tag). Gồm toàn bộ nội dung 1.0.0 (xem mục 1.0.0 trong `CHANGELOG.md`) và các thay đổi sau.
+
+- **Card phẳng mặc định:** card, stat strip, composer chỉ còn viền, không bóng; muốn bóng thì thêm `at-card--shadow` (React: `<Card shadow>`). Segmented, range slider và lớp nổi vẫn giữ bóng.
+- **App shell vừa màn hình:** `at-shell--fit` (React: `<AppShell fit>`) khoá shell ở 100dvh, chỉ vùng nội dung cuộn; dùng cho trang Trợ lý AI để ô nhập luôn ở đáy.
+- **Stack căn đáy:** `at-stack--align-end` (React: `align="end"`) cho hàng lọc có ô có nhãn và ô không nhãn; `at-field` trong hàng ngang bỏ margin dưới. Sửa gợi ý / lỗi của field vẫn hiện khi có `hidden`.
+- **Date range picker một khung** kiểu Mantine: "từ – đến" và nút lịch trong một ô 36px khi có JavaScript; không JavaScript vẫn là hai ô có nhãn.
+- **Lịch:** ngày của tháng bên cạnh không còn mang trạng thái chọn / trong khoảng / hôm nay; lịch chọn khoảng ẩn hẳn các ô đó (trước đây chọn 24/11–30/11 tô tím 3 ô).
+- **Picker:** click vào ô ngày / ngày giờ / tháng / khoảng ngày mở lịch ngay, focus vẫn ở ô; ArrowDown đưa focus vào lịch.
+- **Range slider:** thanh và núm nằm dưới dòng giá trị, không đè chữ. **Accordion:** trượt chiều cao khi đóng mở (Chrome 129+), tắt khi giảm chuyển động.
+- **Docs:** theme Starlight Nova, code tô màu github-light / github-dark (đạt AA). Mọi tên (component, nhóm, nền tảng, màn demo, thanh bên, tiêu đề trang) là tiếng Anh kể cả ở bản tiếng Việt; chỉ nội dung là tiếng Việt.
+
 ## 1.0.0 (2026-12-01)
 
 Bản phát hành đầu tiên. Giao diện lấy cảm hứng từ [Mantine UI](https://mantine.dev), giữ màu AdTRUE; Mantine chỉ là nguồn tham khảo, không phải thư viện phụ thuộc.
