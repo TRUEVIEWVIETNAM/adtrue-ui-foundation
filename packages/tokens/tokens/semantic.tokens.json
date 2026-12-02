@@ -69,11 +69,11 @@
       },
       "border-input": {
         "$type": "color",
-        "$value": "#8a8a94",
+        "$value": "{color.neutral.300}",
         "$extensions": {
           "at": {
-            "dark": "{color.neutral.500}",
-            "usage": "outline of inputs, selects, checkboxes, radios (3:1 on surface)",
+            "dark": "{color.neutral.700}",
+            "usage": "resting outline of inputs, selects, textareas, default buttons and chips (Mantine-light, below 3:1 by design; hover uses border-strong)",
             "avoid": "cards, tables, dividers"
           }
         }
