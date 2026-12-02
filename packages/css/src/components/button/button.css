@@ -66,6 +66,13 @@
   outline: 2px solid var(--at-color-focus-ring);
   outline-offset: 2px;
 }
+/*
+ * Tabler bridge: Tabler paints `.btn:focus-visible` (0,2,0) with --tblr-btn-hover-bg, so keyboard focus looked like hover.
+ * Focus only adds the ring; the doubled class (0,4,0) outranks Tabler without naming its classes.
+ */
+.at-btn.at-btn:focus-visible:not(:hover) {
+  background-color: var(--at-btn-bg);
+}
 
 /* Color axis */
 .at-btn--primary {
