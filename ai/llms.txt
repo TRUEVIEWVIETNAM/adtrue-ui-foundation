@@ -72,3 +72,15 @@ pnpm exec adtrue-ui check <path> --format json
 `adtrue-ui` comes from the `@adtrue/lint` tarball of the AdTRUE UI release. It is not on the public npm registry: never let `npx` download a package named `adtrue-ui`.
 
 Done = zero errors.
+
+## Upgrade
+
+Every release is on GitHub Releases (one tarball per `@adtrue/*` package and the dist zip); all packages share one version. It is not on the npm registry: never use `npm outdated` / `npm view` or install `@adtrue/*` from npm. At the project root:
+
+```sh
+pnpm exec adtrue-ui outdated   # installed vs latest + release notes; exit 1 = newer release exists (--format json)
+pnpm exec adtrue-ui upgrade    # every @adtrue/* package (or the dist folder) to one version; --to <version>
+# dist zip projects: node <dist folder>/bin/adtrue-ui.mjs outdated | upgrade
+```
+
+Then run the `init` and `check <path> --migrate` commands `upgrade` prints, and apply every breaking change in the release notes.

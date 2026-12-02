@@ -56,6 +56,17 @@ describe("adtrue-ui init", () => {
     }
   });
 
+  it("init fills the CLI command for outdated / upgrade", () => {
+    const cwd = tmp();
+    init({ cwd, aiDir: "vendor/adtrue-ui-1.0.0/ai", kitDir: kit, cliCmd: "node vendor/adtrue-ui-1.0.0/bin/adtrue-ui.mjs", targets: ["agents", "claude", "cursor"] });
+    for (const f of ["AGENTS.md", ".claude/skills/adtrue-ui/SKILL.md", ".cursor/rules/adtrue-ui.mdc"]) {
+      const body = readFileSync(join(cwd, f), "utf8");
+      expect(body, f).toContain("node vendor/adtrue-ui-1.0.0/bin/adtrue-ui.mjs check");
+      expect(body, f).toContain("node vendor/adtrue-ui-1.0.0/bin/adtrue-ui.mjs upgrade");
+      expect(body, f).not.toContain("{{CLI}}");
+    }
+  });
+
   it("cli init in an installed project uses the stable node_modules path and pnpm exec", () => {
     const cwd = tmp();
     cpSync(join(repo, "ai"), join(cwd, "node_modules", "@adtrue", "lint", "ai"), { recursive: true });
@@ -64,6 +75,7 @@ describe("adtrue-ui init", () => {
     const agents = readFileSync(join(cwd, "AGENTS.md"), "utf8");
     expect(agents).toContain("node_modules/@adtrue/lint/ai/llms.txt");
     expect(agents).toContain("pnpm exec adtrue-ui check");
+    expect(agents).toContain("pnpm exec adtrue-ui outdated");
     expect(agents).not.toContain(".pnpm");
   });
 

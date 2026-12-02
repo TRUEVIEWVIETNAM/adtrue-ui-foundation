@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { init, type InitTarget } from "./init";
 import { legacyFindings } from "./migrate";
 import { scanFile, type Finding } from "./scan";
+import { runOutdated, runUpgrade } from "./upgrade-cli";
 
 const EXTENSIONS = [".css", ".scss", ".html", ".htm", ".tpl.php", ".php", ".blade.php", ".tmpl", ".gohtml", ".jsx", ".tsx"];
 const SKIP_DIRS = new Set(["node_modules", "vendor", "dist", ".git"]);
@@ -28,7 +29,8 @@ function* walk(path: string, isRoot = true): Generator<string> {
   }
 }
 
-const USAGE = "usage: adtrue-ui check <path...> [--format text|json] [--migrate]\n       adtrue-ui init [--ai-dir <path>] [--only agents,claude,cursor]\n";
+const USAGE =
+  "usage: adtrue-ui check <path...> [--format text|json] [--migrate]\n       adtrue-ui init [--ai-dir <path>] [--only agents,claude,cursor]\n       adtrue-ui outdated [--format text|json]\n       adtrue-ui upgrade [--to <version>] [--no-install]\n";
 
 /** ai/ shipped next to this CLI: release zip (bin/../ai), package (dist/../ai), or the repo while developing. */
 function shippedAiDir(): string | undefined {
@@ -58,8 +60,8 @@ function runInit(rest: string[]): number {
   const installed = existsSync(join(cwd, "node_modules", "@adtrue", "lint", "ai", "consumer"));
   const defaultAi = installed ? "node_modules/@adtrue/lint/ai" : relative(cwd, resolve(shipped)) || ".";
   const cli = relative(cwd, fileURLToPath(import.meta.url)).split("\\").join("/");
-  const checkCmd = installed ? "pnpm exec adtrue-ui check" : `node ${cli} check`;
-  const r = init({ cwd, aiDir: aiDir ?? defaultAi, kitDir: join(shipped, "consumer"), checkCmd, targets });
+  const cliCmd = installed ? "pnpm exec adtrue-ui" : `node ${cli}`;
+  const r = init({ cwd, aiDir: aiDir ?? defaultAi, kitDir: join(shipped, "consumer"), cliCmd, targets });
   for (const f of r.written) process.stdout.write(`written  ${f}\n`);
   for (const f of r.updated) process.stdout.write(`updated  ${f}\n`);
   return 0;
@@ -117,4 +119,7 @@ function main(argv: string[]): number {
   return errors > 0 ? 1 : 0;
 }
 
-process.exitCode = main(process.argv.slice(2));
+const [command, ...args] = process.argv.slice(2);
+if (command === "outdated") runOutdated(args, process.cwd()).then((c) => (process.exitCode = c));
+else if (command === "upgrade") runUpgrade(args, process.cwd()).then((c) => (process.exitCode = c));
+else process.exitCode = main(process.argv.slice(2));

@@ -87,6 +87,7 @@ test("I6 legacy Tabler classes keep AdTRUE states", async ({ page }) => {
   await page.locator("#lb").focus();
   await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Tab");
+  await page.waitForTimeout(300); // background-color transition: read the settled focus color, not a mid-transition one
   const focus = await page.locator("#lb").evaluate((b) => ({ bg: getComputedStyle(b).backgroundColor, ring: getComputedStyle(b).boxShadow + getComputedStyle(b).outlineStyle }));
   expect(focus.bg).toBe(r.primary);
   expect(focus.ring).not.toBe("nonenone");

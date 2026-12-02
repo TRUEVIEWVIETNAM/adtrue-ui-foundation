@@ -31,7 +31,7 @@ describe("ai/consumer starter kit", () => {
     expect(desc.length).toBeGreaterThan(0);
     expect(desc.length).toBeLessThanOrEqual(1024);
     const body = md.slice(md.indexOf("\n---\n", 4) + 5);
-    const steps = ["patterns/", "Build", "{{CHECK_CMD}}", "0 errors"].map((s) => body.indexOf(s));
+    const steps = ["patterns/", "Build", "{{CLI}} check", "0 errors"].map((s) => body.indexOf(s));
     expect(steps.every((i) => i >= 0), JSON.stringify(steps)).toBe(true);
     expect([...steps].sort((a, b) => a - b)).toEqual(steps);
   });
@@ -45,6 +45,25 @@ describe("ai/consumer starter kit", () => {
     for (const [name, body] of Object.entries(files)) {
       if (name.startsWith("patterns/")) expect(body.split("\n")[0], name).toBe("---");
     }
+  });
+
+  it("every starter kit file tells the AI how to check for and install a new version", () => {
+    for (const f of ["consumer/AGENTS.md", "consumer/skills/adtrue-ui/SKILL.md", "consumer/cursor/adtrue-ui.mdc"]) {
+      const md = files[f];
+      const steps = ["{{CLI}} outdated", "{{CLI}} upgrade", "init", "--migrate"].map((s) => md.indexOf(s, md.indexOf("{{CLI}} outdated")));
+      expect(steps.every((i) => i >= 0), `${f}: ${JSON.stringify(steps)}`).toBe(true);
+      expect([...steps].sort((a, b) => a - b), f).toEqual(steps);
+      expect(md, f).toMatch(/not on the npm registry/);
+      expect(md, f).toContain("release notes");
+    }
+    expect(frontMatter(files["consumer/skills/adtrue-ui/SKILL.md"])).toMatch(/^description: .*(upgrade|new version)/m);
+  });
+
+  it("llms.txt explains upgrading", () => {
+    const llms = files["llms.txt"];
+    expect(llms).toContain("## Upgrade");
+    expect(llms).toContain("adtrue-ui outdated");
+    expect(llms).toContain("adtrue-ui upgrade");
   });
 
   it("llms.txt links the starter kit", () => {

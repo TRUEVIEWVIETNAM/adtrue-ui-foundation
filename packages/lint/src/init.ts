@@ -10,7 +10,9 @@ export interface InitOptions {
   aiDir: string;
   /** Folder holding the starter kit (ai/consumer of the release). */
   kitDir: string;
-  /** Command the project runs to check files (default `adtrue-ui check`). */
+  /** Command the project runs this CLI with (default `adtrue-ui`), e.g. `pnpm exec adtrue-ui`. */
+  cliCmd?: string;
+  /** Command the project runs to check files (default `<cliCmd> check`). */
   checkCmd?: string;
   targets: InitTarget[];
 }
@@ -27,11 +29,16 @@ const FILES: Record<InitTarget, { from: string; to: string }> = {
 /** Copies the starter kit into a project. AGENTS.md gets a marked block (replaced on re-run); the rest of the file is kept. */
 export function init(opts: InitOptions): { written: string[]; updated: string[] } {
   const aiDir = opts.aiDir.replace(/\\/g, "/").replace(/\/$/, "");
+  const cli = opts.cliCmd ?? opts.checkCmd?.replace(/ check$/, "") ?? "adtrue-ui";
   const written: string[] = [];
   const updated: string[] = [];
   for (const t of opts.targets) {
     const { from, to } = FILES[t];
-    const body = readFileSync(join(opts.kitDir, from), "utf8").replaceAll("{{AI_DIR}}", aiDir).replaceAll("{{CHECK_CMD}}", opts.checkCmd ?? "adtrue-ui check");
+    const body = readFileSync(join(opts.kitDir, from), "utf8")
+      .replaceAll("{{AI_DIR}}", aiDir)
+      .replaceAll("{{CLI}} check", opts.checkCmd ?? `${cli} check`)
+      .replaceAll("{{CHECK_CMD}}", opts.checkCmd ?? `${cli} check`)
+      .replaceAll("{{CLI}}", cli);
     const dest = join(opts.cwd, to);
     mkdirSync(dirname(dest), { recursive: true });
     const existed = existsSync(dest);

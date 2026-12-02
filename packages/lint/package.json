@@ -29,11 +29,12 @@
   "devDependencies": {
     "esbuild": "^0.24.0",
     "eslint": "9.15.0",
+    "fflate": "0.8.2",
     "stylelint": "16.10.0"
   },
   "peerDependencies": {
-    "stylelint": ">=16",
-    "eslint": ">=9"
+    "eslint": ">=9",
+    "stylelint": ">=16"
   },
   "peerDependenciesMeta": {
     "stylelint": {
