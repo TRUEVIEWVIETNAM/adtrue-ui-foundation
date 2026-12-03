@@ -214,3 +214,18 @@ rules.push({
   exampleFile: "x.tpl.php",
 });
 ruleById.set("AT-MIGRATE-01", rules[rules.length - 1]);
+
+rules.push({
+  id: "AT-MIGRATE-02",
+  level: "error",
+  category: "migrate",
+  mode: "migrate",
+  title: "No Tailwind utilities the AdTRUE theme does not provide",
+  statement: "With `@adtrue/tokens/tailwind.css`, classes MUST NOT use Tailwind's default palette, TailAdmin colour names or sizes the AdTRUE theme does not define (`text-gray-500`, `bg-brand-50`, `text-theme-sm`, `shadow-theme-xs`, `rounded-2xl`): the theme resets them, so they silently lose their style. Use the semantic utilities (`text-text-muted`, `bg-surface`, `border-border`, `bg-primary`…); drop `dark:` colour classes, the tokens follow dark mode.",
+  rationale: "The AdTRUE Tailwind theme removes the default palette and scales; a leftover class builds without error and renders unstyled.",
+  bad: '<p class="text-gray-500 dark:text-gray-400">43 màn hình</p>',
+  good: '<p class="text-text-muted">43 màn hình</p>',
+  fix: "Run `adtrue-ui check <path> --migrate`; each finding names the AdTRUE utility to use.",
+  exampleFile: "x.html",
+});
+ruleById.set("AT-MIGRATE-02", rules[rules.length - 1]);

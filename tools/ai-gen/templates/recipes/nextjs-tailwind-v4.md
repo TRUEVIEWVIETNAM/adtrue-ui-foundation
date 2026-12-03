@@ -44,6 +44,8 @@ Same as the Next.js recipe.
 pnpm exec adtrue-ui check app components --format json
 ```
 
+Moving from Tailwind's default palette or TailAdmin: run `pnpm exec adtrue-ui check app components --migrate`. AT-MIGRATE-02 lists every class the AdTRUE theme no longer styles (`text-gray-500`, `bg-brand-50`, `dark:border-gray-800`, `text-theme-sm`, `rounded-2xl`…) with the AdTRUE utility to use; `dark:` colour classes can go, the tokens follow dark mode.
+
 Editor and CI: the same rules as Stylelint and ESLint configs (`@adtrue/lint` ships both; ESLint needs your TypeScript parser for `.ts/.tsx`).
 
 ```js

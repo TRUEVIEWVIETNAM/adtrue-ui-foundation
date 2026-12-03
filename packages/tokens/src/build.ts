@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { emitCss } from "./emit-css";
 import { emitJson } from "./emit-json";
-import { emitTailwind } from "./emit-tailwind";
+import { emitTailwind, emitTailwindTheme } from "./emit-tailwind";
 import { emitTs } from "./emit-ts";
 import { loadTokens } from "./load";
 
@@ -16,6 +16,7 @@ const names = tokens.map((t) => JSON.stringify(t.name)).join(" | ");
 const files: Record<string, string> = {
   "tokens.css": emitCss(tokens),
   "tailwind.css": emitTailwind(tokens),
+  "tailwind-theme.json": JSON.stringify(emitTailwindTheme(tokens), null, 2) + "\n",
   "tokens.json": emitJson(tokens),
   "tokens.ts": emitTs(tokens),
   "tokens.js": `export const tokens = ${emitJson(tokens).trim()};\n`,

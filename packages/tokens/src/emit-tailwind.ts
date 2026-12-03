@@ -34,3 +34,27 @@ ${lines.map((l) => `  ${l}`).join("\n")}
 }
 `;
 }
+
+/** The theme values the AdTRUE Tailwind theme provides (bare names), for `adtrue-ui check --migrate` (AT-MIGRATE-02). */
+export interface TailwindTheme {
+  colors: string[];
+  text: string[];
+  radius: string[];
+  shadow: string[];
+  /** font families and font weights: font-sans, font-semibold */
+  font: string[];
+}
+
+export function emitTailwindTheme(tokens: ResolvedToken[]): TailwindTheme {
+  const theme: TailwindTheme = { colors: [], text: [], radius: [], shadow: [], font: [] };
+  for (const t of tokens.filter((t) => t.tier !== "primitive")) {
+    const n = t.name;
+    if (n.startsWith("color-")) theme.colors.push(n.slice("color-".length));
+    else if (n === "font-sans" || n === "font-mono") theme.font.push(n.slice("font-".length));
+    else if (n.startsWith("font-size-")) theme.text.push(n.slice("font-size-".length));
+    else if (n.startsWith("font-weight-")) theme.font.push(n.slice("font-weight-".length));
+    else if (n.startsWith("radius-")) theme.radius.push(n.slice("radius-".length));
+    else if (n.startsWith("shadow-")) theme.shadow.push(n.slice("shadow-".length));
+  }
+  return theme;
+}

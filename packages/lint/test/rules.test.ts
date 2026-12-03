@@ -1,4 +1,5 @@
 import { legacyFindings } from "../src/migrate";
+import { tailwindFindings } from "../src/tailwind";
 import { describe, expect, it } from "vitest";
 import { rules } from "../src/rules";
 import { scanFile } from "../src/scan";
@@ -125,7 +126,7 @@ describe("lint rules", () => {
       expect(r.good && r.bad && r.fix && r.statement, r.id).toBeTruthy();
       expect(r.statement, r.id).toMatch(/\b(MUST|MUST NOT|SHOULD)\b/);
       const ext = r.exampleFile ?? "x.css";
-      const scan = r.mode === "migrate" ? (f: string, t: string) => legacyFindings(f, t).map((x) => x.ruleId) : ids;
+      const scan = r.mode === "migrate" ? (f: string, t: string) => [...legacyFindings(f, t), ...tailwindFindings(f, t)].map((x) => x.ruleId) : ids;
       expect(scan(ext, r.bad), `${r.id} bad`).toContain(r.id);
       expect(scan(ext, r.good).filter((id) => id === r.id), `${r.id} good`).toEqual([]);
     }

@@ -226,3 +226,11 @@ func TestFuncs(t *testing.T) {
     expect(r.status, r.stdout + r.stderr).toBe(0);
   });
 });
+
+describe("Tailwind recipe: moving off the default palette / TailAdmin", () => {
+  it("tells to run check --migrate for dead Tailwind classes (AT-MIGRATE-02)", () => {
+    const md = recipe("nextjs-tailwind-v4");
+    expect(md).toContain("check app components --migrate");
+    expect(md).toContain("AT-MIGRATE-02");
+  });
+});

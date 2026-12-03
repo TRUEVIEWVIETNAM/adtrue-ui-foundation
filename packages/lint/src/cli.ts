@@ -3,6 +3,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { init, type InitTarget } from "./init";
 import { legacyFindings } from "./migrate";
+import { tailwindFindings } from "./tailwind";
 import { scanFile, type Finding } from "./scan";
 import { runOutdated, runUpgrade } from "./upgrade-cli";
 
@@ -106,7 +107,7 @@ function main(argv: string[]): number {
       const text = readFileSync(file, "utf8");
       findings.push(...scanFile(name, text));
       if (migrate) {
-        const legacy = legacyFindings(name, text);
+        const legacy = [...legacyFindings(name, text), ...tailwindFindings(name, text)];
         findings.push(...legacy);
         files++;
         if (legacy.length === 0) clean++;

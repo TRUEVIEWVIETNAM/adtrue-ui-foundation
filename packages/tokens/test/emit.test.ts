@@ -68,3 +68,21 @@ describe("emitters", () => {
     expect(ts).toContain('"color-primary"');
   });
 });
+
+describe("tailwind-theme.json (names the AdTRUE Tailwind theme provides)", () => {
+  it("matches the keys emitTailwind writes", async () => {
+    const { emitTailwind, emitTailwindTheme } = await import("../src/emit-tailwind");
+    const { loadTokens } = await import("../src/load");
+    const toks = loadTokens(join(__dirname, "..", "tokens"));
+    const css = emitTailwind(toks);
+    const theme = emitTailwindTheme(toks);
+    const keys = (re: RegExp) => [...css.matchAll(re)].map((m) => m[1]).sort();
+    expect([...theme.colors].sort()).toEqual(keys(/--color-([a-z0-9-]+):/g));
+    expect([...theme.text].sort()).toEqual(keys(/--text-([a-z0-9]+):/g));
+    expect([...theme.radius].sort()).toEqual(keys(/--radius-([a-z0-9]+):/g));
+    expect([...theme.shadow].sort()).toEqual(keys(/--shadow-([a-z0-9]+):/g));
+    expect(theme.font).toEqual(expect.arrayContaining(["sans", "mono", "semibold"]));
+    expect(theme.colors).toContain("text-muted");
+    expect(theme.colors).not.toContain("gray-500");
+  });
+});

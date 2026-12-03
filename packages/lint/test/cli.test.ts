@@ -64,3 +64,17 @@ describe("adtrue-ui check", () => {
     expect(r.stdout).toMatch(/app\.css:1:\d+ +error +AT-COLOR-01/);
   });
 });
+
+describe("adtrue-ui check --migrate: Tailwind utilities (AT-MIGRATE-02)", () => {
+  it("reports a dead Tailwind class only with --migrate", () => {
+    const dir = mkdtempSync(join(tmpdir(), "at-tw-"));
+    const f = join(dir, "page.tsx");
+    writeFileSync(f, 'export const P = () => <p className="text-gray-500">x</p>;\n');
+    const plain = run("check", f);
+    expect(plain.status, plain.stdout + plain.stderr).toBe(0);
+    const mig = run("check", f, "--migrate");
+    expect(mig.status).toBe(1);
+    expect(mig.stdout).toContain("AT-MIGRATE-02");
+    expect(mig.stdout).toContain("text-text-muted");
+  });
+});
