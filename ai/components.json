@@ -780,9 +780,9 @@
           },
           {
             "name": "icon",
-            "type": "\"layout-dashboard\" | \"robot\" | \"photo-video\" | \"playlist\" | \"calendar-month\" | \"inbox\" | \"device-desktop\" | \"affiliate\" | \"devices\" | \"network\" | \"chart-bar\" | \"settings\" | \"user\" | \"users\" | \"building\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"plus\" | \"pencil\" | \"trash\" | \"download\" | \"upload\" | \"filter\" | \"dots-vertical\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"chevron-up\" | \"bell\" | \"x\" | \"check\" | \"info-circle\" | \"alert-triangle\" | \"alert-circle\" | \"circle-check\" | \"menu-2\" | \"moon\" | \"sun\" | \"world\" | \"eye\" | \"eye-off\" | \"message\" | \"send\" | \"player-stop\" | \"paperclip\" | \"copy\" | \"thumb-up\" | \"thumb-down\" | \"tool\" | \"file-text\" | \"table\" | \"file-type-pdf\" | \"file\" | \"photo\" | \"arrow-down\" | \"clock\" | \"dots\" | \"minus\" | \"calendar-time\" | \"calendar-event\" | \"keyboard\" | \"loader-2\" | \"tag\"",
+            "type": "IconSource",
             "required": true,
-            "description": ""
+            "description": "Sprite name, or an icon element (e.g. from"
           },
           {
             "name": "variant",
@@ -2345,9 +2345,9 @@
         "props": [
           {
             "name": "icon",
-            "type": "\"layout-dashboard\" | \"robot\" | \"photo-video\" | \"playlist\" | \"calendar-month\" | \"inbox\" | \"device-desktop\" | \"affiliate\" | \"devices\" | \"network\" | \"chart-bar\" | \"settings\" | \"user\" | \"users\" | \"building\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"plus\" | \"pencil\" | \"trash\" | \"download\" | \"upload\" | \"filter\" | \"dots-vertical\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"chevron-up\" | \"bell\" | \"x\" | \"check\" | \"info-circle\" | \"alert-triangle\" | \"alert-circle\" | \"circle-check\" | \"menu-2\" | \"moon\" | \"sun\" | \"world\" | \"eye\" | \"eye-off\" | \"message\" | \"send\" | \"player-stop\" | \"paperclip\" | \"copy\" | \"thumb-up\" | \"thumb-down\" | \"tool\" | \"file-text\" | \"table\" | \"file-type-pdf\" | \"file\" | \"photo\" | \"arrow-down\" | \"clock\" | \"dots\" | \"minus\" | \"calendar-time\" | \"calendar-event\" | \"keyboard\" | \"loader-2\" | \"tag\"",
+            "type": "IconSource",
             "required": true,
-            "description": ""
+            "description": "Sprite name, or an icon element."
           },
           {
             "name": "variant",
@@ -2746,9 +2746,9 @@
           },
           {
             "name": "icon",
-            "type": "\"layout-dashboard\" | \"robot\" | \"photo-video\" | \"playlist\" | \"calendar-month\" | \"inbox\" | \"device-desktop\" | \"affiliate\" | \"devices\" | \"network\" | \"chart-bar\" | \"settings\" | \"user\" | \"users\" | \"building\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"plus\" | \"pencil\" | \"trash\" | \"download\" | \"upload\" | \"filter\" | \"dots-vertical\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"chevron-up\" | \"bell\" | \"x\" | \"check\" | \"info-circle\" | \"alert-triangle\" | \"alert-circle\" | \"circle-check\" | \"menu-2\" | \"moon\" | \"sun\" | \"world\" | \"eye\" | \"eye-off\" | \"message\" | \"send\" | \"player-stop\" | \"paperclip\" | \"copy\" | \"thumb-up\" | \"thumb-down\" | \"tool\" | \"file-text\" | \"table\" | \"file-type-pdf\" | \"file\" | \"photo\" | \"arrow-down\" | \"clock\" | \"dots\" | \"minus\" | \"calendar-time\" | \"calendar-event\" | \"keyboard\" | \"loader-2\" | \"tag\"",
+            "type": "IconSource",
             "required": false,
-            "description": "Icon in a light round square; without icon (and not loading) an accent bar shows."
+            "description": "Sprite name, or an icon element."
           },
           {
             "name": "loading",
@@ -3423,7 +3423,8 @@
         "no-stack",
         "striped",
         "bordered",
-        "sticky-header"
+        "sticky-header",
+        "sticky-first-col"
       ],
       "elements": [
         "toolbar",
@@ -3481,7 +3482,8 @@
         "examples": [
           "basic.html",
           "states.html",
-          "longtext.html"
+          "longtext.html",
+          "sticky-first-col.html"
         ]
       },
       "react": {
@@ -3516,6 +3518,18 @@
             "type": "boolean",
             "required": false,
             "description": "Keep the table layout on phones (scrolls) instead of stacking rows into cards."
+          },
+          {
+            "name": "stickyHeader",
+            "type": "boolean",
+            "required": false,
+            "description": "Header row stays at the top while the table scrolls."
+          },
+          {
+            "name": "stickyFirstCol",
+            "type": "boolean",
+            "required": false,
+            "description": "First column (and the select column before it) stays while the table scrolls sideways (768px and up)."
           }
         ],
         "extends": [
@@ -4788,6 +4802,140 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLElement>"
+        ]
+      }
+    },
+    "radio-card": {
+      "group": "input",
+      "title": "Radio card",
+      "root": "at-radio-card",
+      "modifiers": [],
+      "elements": [
+        "input",
+        "indicator",
+        "body",
+        "title",
+        "description",
+        "group",
+        "legend"
+      ],
+      "freeElements": [
+        "group",
+        "legend"
+      ],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "checked",
+          "meaning": "Selected: primary border and light primary background."
+        },
+        {
+          "attr": "disabled",
+          "meaning": "Cannot be selected; muted, no hover change."
+        }
+      ],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static: a native radio inside a label; the checked look comes from :has(:checked).",
+      "files": {
+        "doc": "components/radio-card.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "RadioCard",
+          "RadioCardGroup"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": "The option's name, shown in bold."
+          },
+          {
+            "name": "description",
+            "type": "ReactNode",
+            "required": false,
+            "description": "One line that explains the option."
+          }
+        ],
+        "extends": [
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"title\">"
+        ]
+      }
+    },
+    "checkbox-card": {
+      "group": "input",
+      "title": "Checkbox card",
+      "root": "at-checkbox-card",
+      "modifiers": [],
+      "elements": [
+        "input",
+        "indicator",
+        "body",
+        "title",
+        "description",
+        "group",
+        "legend"
+      ],
+      "freeElements": [
+        "group",
+        "legend"
+      ],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "checked",
+          "meaning": "Selected: primary border and light primary background."
+        },
+        {
+          "attr": "disabled",
+          "meaning": "Cannot be selected; muted, no hover change."
+        }
+      ],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static: a native checkbox inside a label; the checked look comes from :has(:checked).",
+      "files": {
+        "doc": "components/checkbox-card.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "CheckboxCard",
+          "CheckboxCardGroup"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": "The option's name, shown in bold."
+          },
+          {
+            "name": "description",
+            "type": "ReactNode",
+            "required": false,
+            "description": "One line that explains the option."
+          }
+        ],
+        "extends": [
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"title\">"
         ]
       }
     },
@@ -6275,9 +6423,9 @@
           },
           {
             "name": "kind",
-            "type": "\"layout-dashboard\" | \"robot\" | \"photo-video\" | \"playlist\" | \"calendar-month\" | \"inbox\" | \"device-desktop\" | \"affiliate\" | \"devices\" | \"network\" | \"chart-bar\" | \"settings\" | \"user\" | \"users\" | \"building\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"plus\" | \"pencil\" | \"trash\" | \"download\" | \"upload\" | \"filter\" | \"dots-vertical\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"chevron-up\" | \"bell\" | \"x\" | \"check\" | \"info-circle\" | \"alert-triangle\" | \"alert-circle\" | \"circle-check\" | \"menu-2\" | \"moon\" | \"sun\" | \"world\" | \"eye\" | \"eye-off\" | \"message\" | \"send\" | \"player-stop\" | \"paperclip\" | \"copy\" | \"thumb-up\" | \"thumb-down\" | \"tool\" | \"file-text\" | \"table\" | \"file-type-pdf\" | \"file\" | \"photo\" | \"arrow-down\" | \"clock\" | \"dots\" | \"minus\" | \"calendar-time\" | \"calendar-event\" | \"keyboard\" | \"loader-2\" | \"tag\"",
+            "type": "IconSource",
             "required": false,
-            "description": "File-type icon (ignored when `thumb` is set)."
+            "description": "File-type icon: sprite name, or an icon element."
           },
           {
             "name": "thumb",
@@ -6387,9 +6535,9 @@
           },
           {
             "name": "icon",
-            "type": "\"layout-dashboard\" | \"robot\" | \"photo-video\" | \"playlist\" | \"calendar-month\" | \"inbox\" | \"device-desktop\" | \"affiliate\" | \"devices\" | \"network\" | \"chart-bar\" | \"settings\" | \"user\" | \"users\" | \"building\" | \"apps\" | \"mail\" | \"history\" | \"logout\" | \"search\" | \"plus\" | \"pencil\" | \"trash\" | \"download\" | \"upload\" | \"filter\" | \"dots-vertical\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"chevron-up\" | \"bell\" | \"x\" | \"check\" | \"info-circle\" | \"alert-triangle\" | \"alert-circle\" | \"circle-check\" | \"menu-2\" | \"moon\" | \"sun\" | \"world\" | \"eye\" | \"eye-off\" | \"message\" | \"send\" | \"player-stop\" | \"paperclip\" | \"copy\" | \"thumb-up\" | \"thumb-down\" | \"tool\" | \"file-text\" | \"table\" | \"file-type-pdf\" | \"file\" | \"photo\" | \"arrow-down\" | \"clock\" | \"dots\" | \"minus\" | \"calendar-time\" | \"calendar-event\" | \"keyboard\" | \"loader-2\" | \"tag\"",
+            "type": "IconSource",
             "required": false,
-            "description": ""
+            "description": "Sprite name, or an icon element."
           },
           {
             "name": "downloadLabel",

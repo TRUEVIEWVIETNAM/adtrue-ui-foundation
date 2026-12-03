@@ -224,3 +224,52 @@
   top: 0;
   z-index: 1;
 }
+/*
+ * Sticky first column (wide tables such as roles × permissions), from 768px: phones stack rows as cards.
+ * With a select column, the select cell and the next cell both stay. The wrapper scrolls sideways;
+ * with a sticky header too it also scrolls vertically (at most 70vh tall), so the header sticks inside it.
+ * The first column must not be hidden by a column toggle.
+ */
+@media (min-width: 768px) {
+  .at-table-wrap:has(.at-table--sticky-first-col) {
+    overflow-x: auto;
+  }
+  .at-table-wrap:has(.at-table--sticky-first-col.at-table--sticky-header) {
+    max-height: 70vh;
+    overflow: auto;
+  }
+  /* DataTable toolbar and bulk bar stay at the left edge while the table scrolls sideways. */
+  .at-table-wrap:has(.at-table--sticky-first-col) > .at-table__toolbar,
+  .at-table-wrap:has(.at-table--sticky-first-col) > .at-table__bulk {
+    position: sticky;
+    inset-inline-start: 0;
+  }
+  .at-table--sticky-first-col tbody tr {
+    background-color: var(--at-color-surface);
+  }
+  .at-table--sticky-first-col tr > :first-child,
+  .at-table--sticky-first-col tr > .at-table__select + * {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+  }
+  .at-table--sticky-first-col tbody tr > :first-child,
+  .at-table--sticky-first-col tbody tr > .at-table__select + * {
+    background-color: inherit;
+  }
+  .at-table--sticky-first-col tr > .at-table__select {
+    min-width: var(--at-space-10);
+    max-width: var(--at-space-10);
+  }
+  .at-table--sticky-first-col tr > .at-table__select + * {
+    inset-inline-start: var(--at-space-10);
+  }
+  .at-table--sticky-first-col tr > :first-child:not(.at-table__select),
+  .at-table--sticky-first-col tr > .at-table__select + * {
+    border-inline-end: 1px solid var(--at-color-border);
+  }
+  .at-table--sticky-first-col.at-table--sticky-header thead tr > :first-child,
+  .at-table--sticky-first-col.at-table--sticky-header thead tr > .at-table__select + * {
+    z-index: 2;
+  }
+}

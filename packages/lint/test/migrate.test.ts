@@ -29,7 +29,8 @@ describe("migrate-map.json", () => {
       }
       if (e.kind === "class") for (const c of e.to.split(/\s+/)) expect(known.has(c), `${e.from} -> ${c}`).toBe(true);
       if (e.kind === "var") expect(cssVars.has(e.to), `${e.from} -> ${e.to}`).toBe(true);
-      if (e.kind === "icon") expect(icons.has(e.to), `${e.from} -> ${e.to}`).toBe(true);
+      // Icons outside the AdTRUE sprite are Tabler names the project installs itself: the note must say so.
+      if (e.kind === "icon") expect(icons.has(e.to) || /Tabler/.test(e.note), `${e.from} -> ${e.to}`).toBe(true);
     }
   });
 });

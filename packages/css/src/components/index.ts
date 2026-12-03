@@ -25,6 +25,8 @@ import stepperMeta from "./stepper/meta";
 import paginationMeta from "./pagination/meta";
 import segmentedMeta from "./segmented/meta";
 import bottomNavMeta from "./bottom-nav/meta";
+import radioCardMeta from "./radio-card/meta";
+import checkboxCardMeta from "./checkbox-card/meta";
 import tabsMeta from "./tabs/meta";
 import toastMeta from "./toast/meta";
 import drawerMeta from "./drawer/meta";
@@ -158,6 +160,8 @@ export const components: ComponentMeta[] = [
   tabsMeta,
   segmentedMeta,
   bottomNavMeta,
+  radioCardMeta,
+  checkboxCardMeta,
   paginationMeta,
   stepperMeta,
   treeMeta,

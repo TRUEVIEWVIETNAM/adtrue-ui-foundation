@@ -78,3 +78,63 @@ test("search clear button appears with a value and clears it (JS)", async ({ pag
   await expect(page.locator(".at-search__input")).toBeFocused();
   await expect(clear).toBeHidden();
 });
+
+const loadCard = async (page: import("@playwright/test").Page, c: string, f = "basic.html") => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(harnessUrl(c, f, { js: false, theme: "light" }));
+  await page.waitForSelector("main[data-ready]", { state: "attached" });
+};
+const style = (l: import("@playwright/test").Locator) => l.evaluate((e) => ({ border: getComputedStyle(e).borderTopColor, bg: getComputedStyle(e).backgroundColor, outline: getComputedStyle(e).outlineStyle }));
+
+test("radio card: clicking the card selects it; the checked card has another border and background", async ({ page }) => {
+  await loadCard(page, "radio-card");
+  const cards = page.locator(".at-radio-card");
+  const before = await style(cards.nth(1));
+  await cards.nth(1).click();
+  await expect(cards.nth(1).locator("input")).toBeChecked();
+  const after = await style(cards.nth(1));
+  expect(after.border).not.toBe(before.border);
+  expect(after.bg).not.toBe(before.bg);
+});
+
+test("radio card: keyboard focus shows a ring on the card and arrow keys move the selection", async ({ page }) => {
+  await loadCard(page, "radio-card");
+  const cards = page.locator(".at-radio-card");
+  await page.keyboard.press("Tab");
+  expect(await cards.first().evaluate((e) => e.matches(":has(:focus-visible)"))).toBe(true);
+  expect((await style(cards.first())).outline).not.toBe("none");
+  await page.keyboard.press("ArrowDown");
+  await expect(cards.nth(1).locator("input")).toBeChecked();
+});
+
+test("disabled card cannot be selected and does not change on hover", async ({ page }) => {
+  await loadCard(page, "radio-card", "states.html");
+  const card = page.locator(".at-radio-card:has(input:disabled)").first();
+  const before = await style(card);
+  await card.hover();
+  expect(await style(card)).toEqual(before);
+  await card.click({ force: true });
+  await expect(card.locator("input")).not.toBeChecked();
+});
+
+test("checkbox card toggles independently", async ({ page }) => {
+  await loadCard(page, "checkbox-card");
+  const cards = page.locator(".at-checkbox-card");
+  await cards.nth(0).click();
+  await cards.nth(2).click();
+  await expect(cards.nth(0).locator("input")).toBeChecked();
+  await expect(cards.nth(1).locator("input")).not.toBeChecked();
+  await expect(cards.nth(2).locator("input")).toBeChecked();
+});
+
+test("a checked and disabled card still shows it is selected", async ({ page }) => {
+  await loadCard(page, "radio-card", "states.html");
+  const card = page.locator(".at-radio-card:has(input:checked:disabled)");
+  await expect(card).toHaveCount(1);
+  const unchecked = page.locator(".at-radio-card:has(input:disabled:not(:checked))").first();
+  const ind = (l: import("@playwright/test").Locator) => l.locator(".at-radio-card__indicator").evaluate((e) => getComputedStyle(e).backgroundColor);
+  expect(await ind(card)).not.toBe(await ind(unchecked));
+  // the dot is visible: its colour differs from the indicator fill
+  const dot = await card.locator(".at-radio-card__indicator").evaluate((e) => getComputedStyle(e, "::after").backgroundColor);
+  expect(dot).not.toBe(await ind(card));
+});

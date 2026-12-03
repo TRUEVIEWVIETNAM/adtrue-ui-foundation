@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes } from "react";
+import { renderIcon, type IconSource } from "../utils/icon";
 import { Icon } from "@adtrue/icons";
 import { part } from "../utils/part";
 
@@ -26,13 +27,14 @@ export function TopbarMenu({ label, target = "at-nav", ...rest }: TopbarMenuProp
 
 export interface TopbarActionProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   label: string;
-  icon: Parameters<typeof Icon>[0]["name"];
+  /** Sprite name, or an icon element (e.g. from @tabler/icons-react with className="at-icon"). */
+  icon: IconSource;
 }
 /** Icon-only topbar link (account, notifications). */
 export function TopbarAction({ label, icon, ...rest }: TopbarActionProps) {
   return (
     <Action aria-label={label} {...rest}>
-      <Icon name={icon} size={20} />
+      {renderIcon(icon, 20)}
     </Action>
   );
 }

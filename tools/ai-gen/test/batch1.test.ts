@@ -53,3 +53,25 @@ describe("gradient strip (F9)", () => {
     expect(files["rules.md"]).toContain("logo strip");
   });
 });
+
+describe("icons: projects install Tabler for icons outside the sprite (F4)", () => {
+  it("tokens.md and the recipes explain installing Tabler", () => {
+    for (const f of ["tokens.md", "recipes/nextjs-app-router.md"]) expect(files[f], f).toContain("@tabler/icons-react");
+    for (const f of ["recipes/go-html-template.md", "recipes/static-html.md"]) expect(files[f], f).toContain("@tabler/icons");
+    expect(files["tokens.md"]).toContain("only the icons");
+  });
+});
+
+describe("choice card AI docs list their props", () => {
+  it("RadioCard and CheckboxCard document title and description", () => {
+    for (const f of ["components/radio-card.md", "components/checkbox-card.md"]) {
+      expect(files[f], f).toMatch(/`title`/);
+      expect(files[f], f).toMatch(/`description`/);
+      expect(files[f], f).not.toContain("No own props");
+    }
+  });
+  it("server-side Tabler guidance builds stroke-1.5 symbols with ids", () => {
+    expect(files["tokens.md"]).toContain('<symbol id="app-icon-');
+    expect(files["tokens.md"]).toContain('stroke-width="1.5"');
+  });
+});

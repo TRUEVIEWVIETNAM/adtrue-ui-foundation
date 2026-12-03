@@ -1833,7 +1833,7 @@
    "kind": "icon",
    "source": "fa4",
    "to": "world",
-   "note": ""
+   "note": "Not in the AdTRUE sprite: install Tabler Icons in the project (@tabler/icons-react, or SVG files from @tabler/icons) and use \"world\" with class at-icon."
   },
   {
    "from": "fa-wrench",
@@ -1945,7 +1945,7 @@
    "kind": "icon",
    "source": "fa4",
    "to": "tag",
-   "note": ""
+   "note": "Not in the AdTRUE sprite: install Tabler Icons in the project (@tabler/icons-react, or SVG files from @tabler/icons) and use \"tag\" with class at-icon."
   },
   {
    "from": "bg-green-lt",

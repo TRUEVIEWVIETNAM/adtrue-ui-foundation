@@ -25,10 +25,14 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
   compact?: boolean;
   /** Keep the table layout on phones (scrolls) instead of stacking rows into cards. */
   noStack?: boolean;
+  /** Header row stays at the top while the table scrolls. */
+  stickyHeader?: boolean;
+  /** First column (and the select column before it) stays while the table scrolls sideways (768px and up). */
+  stickyFirstCol?: boolean;
 }
 /** 14px data table; rows become labelled cards under 768px (cells need `label`). */
-export function Table({ compact, noStack, className, ...rest }: TableProps) {
-  return <table className={cx("at-table", mods("at-table", { compact, "no-stack": noStack }), className)} {...rest} />;
+export function Table({ compact, noStack, stickyHeader, stickyFirstCol, className, ...rest }: TableProps) {
+  return <table className={cx("at-table", mods("at-table", { compact, "no-stack": noStack, "sticky-header": stickyHeader, "sticky-first-col": stickyFirstCol }), className)} {...rest} />;
 }
 export const TableCaption = part("", "caption", "TableCaption");
 export const TableHead = part("", "thead", "TableHead");

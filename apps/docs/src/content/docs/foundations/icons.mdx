@@ -3,9 +3,12 @@ title: Icons
 ---
 import IconGrid from '../../../components/IconGrid.astro';
 
-[Tabler Icons](https://tabler.io/icons) bản **outline** (nét 1.5, giấy phép MIT), nằm trong file sprite tự host. Tên icon là tên của Tabler; chỉ những tên bên dưới có trong sprite, `adtrue-ui check` báo lỗi với tên khác (AT-ICON-01). Icon trang trí phải có `aria-hidden="true"`; icon mang nghĩa phải có `role="img"` và `aria-label`.
+Icon của AdTRUE UI là [Tabler Icons](https://tabler.io/icons) bản **outline** (nét 1.5, giấy phép MIT). File sprite tự host **chỉ chứa icon mà chính hệ thống dùng** (component, ví dụ, màn demo): những tên bên dưới. `#at-icon-<tên>` với tên khác bị `adtrue-ui check` báo lỗi (AT-ICON-01). Icon trang trí phải có `aria-hidden="true"`; icon mang nghĩa phải có `role="img"` và `aria-label`.
 
-Thêm icon vào thư viện (người bảo trì): tìm tên trên tabler-icons.io, thêm vào `packages/icons/icons.json` rồi chạy `pnpm build`; dự án dùng AdTRUE UI thì nhờ người bảo trì thêm.
+**Icon khác: dự án tự cài Tabler.** Không dùng bộ icon khác, không tải từ CDN; luôn gắn class `at-icon` để icon nhận đúng cỡ và màu.
+
+- Next.js / React: `pnpm add @tabler/icons-react`, rồi `import { IconKey } from "@tabler/icons-react"` và `<IconKey className="at-icon" size={20} stroke={1.5} aria-hidden />`. Bundler chỉ giữ icon được import.
+- Render phía server (Go, Drupal, Laravel, HTML tĩnh): thêm `@tabler/icons` làm dev dependency, lấy file SVG outline cần dùng (`@tabler/icons/icons/outline/<tên>.svg` trong gói). File gốc vẽ nét 2 và không có id, nên gói mỗi file thành `<symbol id="app-icon-<tên>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">` trong sprite riêng của dự án, rồi dùng `<svg class="at-icon" …><use href="app-icons.svg#app-icon-key"/></svg>`. Checker không kiểm các icon này.
 
 ```html
 <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false">

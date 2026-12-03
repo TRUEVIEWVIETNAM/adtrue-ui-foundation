@@ -1,6 +1,7 @@
 "use client";
+import { renderIcon, type IconSource } from "../utils/icon";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
-import { Icon, type IconName } from "@adtrue/icons";
+import { Icon } from "@adtrue/icons";
 import { cx } from "../utils/cx";
 import { part } from "../utils/part";
 import { useBehaviorNode, useControlledOpen } from "../utils/use-behavior";
@@ -33,7 +34,7 @@ export function DropdownMenu({ label, open, defaultOpen, onOpenChange, align, cl
 export const MenuLabel = part("at-menu__label", "p", "MenuLabel");
 export const MenuSeparator = part("at-menu__separator", "hr", "MenuSeparator");
 
-type ItemProps = { icon?: IconName; danger?: boolean; onSelect?: () => void; children?: ReactNode };
+type ItemProps = { icon?: IconSource; danger?: boolean; onSelect?: () => void; children?: ReactNode };
 export type MenuItemProps = ItemProps &
   ((Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "onSelect"> & { href: string }) | (Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onSelect"> & { href?: undefined }));
 /** A menu item: a link when href is given, otherwise a button. */
@@ -41,7 +42,7 @@ export function MenuItem({ icon, danger, onSelect, className, children, ...rest 
   const cls = cx("at-menu__item", danger && "at-menu__item--danger", className);
   const body = (
     <>
-      {icon && <Icon name={icon} size={16} />}
+      {renderIcon(icon, 16)}
       {children}
     </>
   );

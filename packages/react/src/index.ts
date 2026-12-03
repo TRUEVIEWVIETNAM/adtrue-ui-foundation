@@ -68,6 +68,8 @@ export * from "./components/toast";
 export * from "./components/tabs";
 export * from "./components/segmented";
 export * from "./components/bottom-nav";
+export * from "./components/radio-card";
+export * from "./components/checkbox-card";
 export * from "./components/pagination";
 export * from "./components/stepper";
 export * from "./components/tree";

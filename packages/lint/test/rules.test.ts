@@ -175,3 +175,20 @@ describe("final review: renamed 1.0 names and variant checks everywhere", () => 
     expect(ids("t.php", "<?php $b['#attributes'] = array('class' => array('at-btn', 'at-btn--filled', 'at-btn--danger'));")).not.toContain("AT-VARIANT-01");
   });
 });
+
+describe("AT-ICON-01: Tabler icons, the sprite holds only the system's own", () => {
+  it("a name removed in 1.4 says so and points to Tabler", () => {
+    const f = scanFile("x.html", '<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-logout"/></svg>');
+    expect(f.map((x) => x.ruleId)).toEqual(["AT-ICON-01"]);
+    expect(f[0].fix).toContain("Removed from the AdTRUE sprite in 1.4");
+    expect(f[0].fix).toContain("@tabler/icons-react");
+  });
+  it("a project's own sprite prefix is not checked", () => {
+    expect(scanFile("x.html", '<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/static/app-icons.svg#app-icon-key"/></svg>')).toEqual([]);
+  });
+  it("the rule says icons are Tabler and projects install the rest", () => {
+    const r = rules.find((x) => x.id === "AT-ICON-01")!;
+    expect(r.statement).toContain("Tabler");
+    expect(r.statement).toMatch(/install/i);
+  });
+});

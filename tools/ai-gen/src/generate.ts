@@ -394,7 +394,10 @@ function tokensMd(input: AiInput): string {
     out.push("");
   }
   out.push("## Icons", "",
-    "Tabler Icons (outline, stroke 1.5, MIT), served from the vendored sprite; names are Tabler's (tabler-icons.io), and only names listed below exist in the sprite (AT-ICON-01). If none fits, ask the AdTRUE UI maintainers to add its Tabler name. Decorative icons get `aria-hidden=\"true\"`; meaningful ones get `role=\"img\"` and `aria-label`.", "",
+    "Tabler Icons (outline, stroke 1.5, MIT). The vendored sprite holds only the icons the system itself uses (components, examples, demo screens); `#at-icon-<name>` works only for the names listed below (AT-ICON-01). Decorative icons get `aria-hidden=\"true\"`; meaningful ones get `role=\"img\"` and `aria-label`.", "",
+    "Any other icon: install Tabler Icons in the project, never another icon set or a CDN, and give the svg the class `at-icon` so it takes the AdTRUE size and colour.", "",
+    "- Next.js / React: `pnpm add @tabler/icons-react`, then `import { IconKey } from \"@tabler/icons-react\"` and `<IconKey className=\"at-icon\" size={20} stroke={1.5} aria-hidden />` (the bundler keeps only the icons you import).",
+    "- Server-rendered (Go, Drupal, Laravel, static HTML): add `@tabler/icons` as a dev dependency, take the outline SVG you need (`@tabler/icons/icons/outline/<name>.svg` inside the package). The raw files draw at stroke 2 and have no id: wrap each one as `<symbol id=\"app-icon-<name>\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">…paths…</symbol>` in a project sprite (`app-icons.svg`), or inline the svg with `stroke-width=\"1.5\"`. Then render `<svg class=\"at-icon\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/static/app-icons.svg#app-icon-key\"/></svg>`. The checker does not check these.", "",
     "```html", '<svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg>', "```", "",
     "```tsx", 'import { Icon } from "@adtrue/icons";', '<Icon name="search" label="Search" />', "```", "",
     `Available names: ${input.icons.map((i) => `\`${i}\``).join(", ")}.`, "");

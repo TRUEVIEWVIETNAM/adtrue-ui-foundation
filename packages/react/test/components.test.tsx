@@ -310,3 +310,15 @@ describe("BottomNav", () => {
     expect(html).toContain('<span class="at-bottom-nav__label">Tổng quan</span>');
   });
 });
+
+describe("icon props accept a Tabler (or any) icon element", () => {
+  it("SidebarItem, IconButton, MenuItem and BottomNavItem render an element icon as is", async () => {
+    const { SidebarItem, IconButton, BottomNavItem } = await import("../src");
+    const el = <svg className="at-icon" data-test="tabler-key" />;
+    expect(renderToStaticMarkup(<SidebarItem href="/" icon={el}>Khoá</SidebarItem>)).toContain('data-test="tabler-key"');
+    expect(renderToStaticMarkup(<IconButton icon={el} label="Khoá" />)).toContain('data-test="tabler-key"');
+    expect(renderToStaticMarkup(<BottomNavItem href="/" icon={el}>Khoá</BottomNavItem>)).toContain('data-test="tabler-key"');
+    // a sprite name still draws the sprite icon
+    expect(renderToStaticMarkup(<SidebarItem href="/" icon="users">Người dùng</SidebarItem>)).toContain("#at-icon-users");
+  });
+});

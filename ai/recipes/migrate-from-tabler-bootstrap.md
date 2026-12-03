@@ -319,7 +319,7 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `fa-chevron-right` | icon | fa4 | `chevron-right` |  |
 | `fa-close` | icon | fa4 | `x` |  |
 | `fa-times` | icon | fa4 | `x` |  |
-| `fa-globe` | icon | fa4 | `world` |  |
+| `fa-globe` | icon | fa4 | `world` | Not in the AdTRUE sprite: install Tabler Icons in the project (@tabler/icons-react, or SVG files from @tabler/icons) and use "world" with class at-icon. |
 | `fa-wrench` | icon | fa4 | `tool` |  |
 | `fa-search` | icon | fa4 | `search` |  |
 | `fa-plus` | icon | fa4 | `plus` |  |
@@ -335,7 +335,7 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `fa-bars` | icon | fa4 | `menu-2` |  |
 | `fa-calendar` | icon | fa4 | `calendar-month` |  |
 | `fa-filter` | icon | fa4 | `filter` |  |
-| `fa-tags` | icon | fa4 | `tag` |  |
+| `fa-tags` | icon | fa4 | `tag` | Not in the AdTRUE sprite: install Tabler Icons in the project (@tabler/icons-react, or SVG files from @tabler/icons) and use "tag" with class at-icon. |
 | `bg-green-lt` | class | tabler |  | Tinted page or card backgrounds are not allowed; show state with a light at-badge (at-badge--success …) or at-status (dot + text). |
 | `bg-yellow-lt` | class | tabler |  | Tinted page or card backgrounds are not allowed; show state with a light at-badge (at-badge--success …) or at-status (dot + text). |
 | `card-table` | class | tabler | `at-card--flush` | On the at-card that holds the table; put the at-table-wrap directly inside (no at-card__body). |

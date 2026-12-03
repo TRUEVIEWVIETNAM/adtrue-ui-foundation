@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from "react";
-import { Icon, type IconName } from "@adtrue/icons";
+import { renderIcon, type IconSource } from "../utils/icon";
+import { Icon } from "@adtrue/icons";
 import { cx } from "../utils/cx";
 
 export interface FileCardProps extends HTMLAttributes<HTMLDivElement> {
@@ -10,7 +11,8 @@ export interface FileCardProps extends HTMLAttributes<HTMLDivElement> {
   format: string;
   size: string;
   href: string;
-  icon?: IconName;
+  /** Sprite name, or an icon element. */
+  icon?: IconSource;
   downloadLabel?: string;
   nameProps?: HTMLAttributes<HTMLParagraphElement>;
 }
@@ -18,7 +20,7 @@ export interface FileCardProps extends HTMLAttributes<HTMLDivElement> {
 export function FileCard({ id, name, format, size, href, icon = "file-text", downloadLabel = "Tải về", nameProps, className, ...rest }: FileCardProps) {
   return (
     <div className={cx("at-file-card", className)} {...rest}>
-      <span className="at-file-card__icon" aria-hidden="true"><Icon name={icon} size={24} /></span>
+      <span className="at-file-card__icon" aria-hidden="true">{renderIcon(icon, 24)}</span>
       <div className="at-file-card__text">
         <p className="at-file-card__name" id={id} {...nameProps}>{name}</p>
         <p className="at-file-card__meta">{format} · {size}</p>

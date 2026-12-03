@@ -104,6 +104,7 @@ On a long form, a summary at the top links to each field in error.
 
 ## Extending
 
+- **Options that need explaining:** when each option needs a line of description (roles, plans, notification channels), use [Radio card](../components/radio-card.md) or [Checkbox card](../components/checkbox-card.md) (`at-radio-card`, `at-checkbox-card`) instead of radios with loose helper text.
 - **A field the foundation has no control for** (for example a screen picker on a map): wrap your control in `at-field` with `at-field__label`, `at-field__hint` and `at-field__error`, give it an `id` the label points to, and set `aria-invalid` on it. The field frame is what makes it look and behave like AdTRUE.
 - **Pick the control by the data**: exact numbers use `at-number-input`, free keywords `at-tags-input`, a date with time `at-datetimepicker`, a few short options `at-chip` or `at-radio`. A plain `at-input` for everything makes people format data by hand.
 - **Inline edit of a single value** (renaming a playlist in a list): use a small `at-dialog` with one field and the same rules, rather than turning text into an input in place.

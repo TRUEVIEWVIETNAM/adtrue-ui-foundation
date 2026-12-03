@@ -3,9 +3,12 @@ title: Icons
 ---
 import IconGrid from '../../../../components/IconGrid.astro';
 
-[Tabler Icons](https://tabler.io/icons) **outline** (stroke 1.5, MIT license), in a self-hosted sprite. Icon names are Tabler's; only the names below are in the sprite, and `adtrue-ui check` reports any other name (AT-ICON-01). Decorative icons get `aria-hidden="true"`; meaningful ones get `role="img"` and `aria-label`.
+AdTRUE UI icons are [Tabler Icons](https://tabler.io/icons) **outline** (stroke 1.5, MIT license). The self-hosted sprite holds **only the icons the system itself uses** (components, examples, demo screens): the names below. `#at-icon-<name>` with any other name is reported by `adtrue-ui check` (AT-ICON-01). Decorative icons get `aria-hidden="true"`; meaningful ones get `role="img"` and `aria-label`.
 
-To add an icon to the library (maintainers), find its name on tabler-icons.io, add it to `packages/icons/icons.json` and run `pnpm build`; projects using AdTRUE UI ask the maintainers.
+**Other icons: the project installs Tabler.** Never another icon set or a CDN; always add the class `at-icon` so the icon takes the AdTRUE size and colour.
+
+- Next.js / React: `pnpm add @tabler/icons-react`, then `import { IconKey } from "@tabler/icons-react"` and `<IconKey className="at-icon" size={20} stroke={1.5} aria-hidden />`. The bundler keeps only the icons you import.
+- Server-rendered (Go, Drupal, Laravel, static HTML): add `@tabler/icons` as a dev dependency, take the outline SVGs you need (`@tabler/icons/icons/outline/<name>.svg` inside the package). The raw files draw at stroke 2 and have no id, so wrap each one as `<symbol id="app-icon-<name>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">` in a project sprite, then use `<svg class="at-icon" …><use href="app-icons.svg#app-icon-key"/></svg>`. The checker does not check these.
 
 ```html
 <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false">

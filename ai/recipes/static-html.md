@@ -41,4 +41,5 @@ node vendor/adtrue-ui-1.3.0/bin/adtrue-ui.mjs check . --format json
 
 ## Pitfalls
 
+- Icons: `#at-icon-<name>` only exists for the names listed in `tokens.md` (the system's own icons). For any other icon, add `@tabler/icons` as a dev dependency, build a project sprite from the outline SVGs you need: each as `<symbol id="app-icon-<name>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">` (the raw files are stroke 2 with no id), and keep the class `at-icon`; never a CDN.
 - MUST NOT load fonts, icons or CSS from a CDN; everything comes from the dist folder.

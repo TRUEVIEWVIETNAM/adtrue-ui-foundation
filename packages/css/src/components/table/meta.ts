@@ -34,7 +34,8 @@ export default defineComponent({
     "no-stack",
     "striped",
     "bordered",
-    "sticky-header"
+    "sticky-header",
+    "sticky-first-col"
   ],
   "elements": [
     "toolbar",
@@ -95,6 +96,11 @@ export default defineComponent({
       "bad": "<td>Online</td> without data-label",
       "good": "<td data-label=\"Trạng thái\">Online</td>",
       "why": "On phones each cell shows its label from data-label."
+    },
+    {
+      "bad": "at-table--sticky-first-col on a table whose first data column can be hidden with a column toggle",
+      "good": "Keep the first column always visible; with at-table--sticky-header the wrapper becomes a scroll area at most 70vh tall",
+      "why": "The sticky column follows the markup, not the visible columns; a horizontally scrolling wrapper cannot let the header stick to the page, so it scrolls inside its own area."
     }
   ],
   "parents": [],
@@ -123,6 +129,14 @@ export default defineComponent({
       },
       "file": "longtext.html",
       "longText": true
+    },
+    {
+      "id": "sticky-first-col",
+      "title": {
+        "vi": "Cột đầu cố định (vai trò × quyền)",
+        "en": "Sticky first column (roles × permissions)"
+      },
+      "file": "sticky-first-col.html"
     }
   ]
 });

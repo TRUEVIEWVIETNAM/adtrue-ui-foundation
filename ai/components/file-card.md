@@ -66,7 +66,7 @@ export default function Example() {
 | `format` | `string` | yes | "Excel", "CSV", "PDF". |
 | `size` | `string` | yes |  |
 | `href` | `string` | yes |  |
-| `icon` | `"layout-dashboard" \| "robot" \| "photo-video" \| "playlist" \| "calendar-month" \| "inbox" \| "device-desktop" \| "affiliate" \| "devices" \| "network" \| "chart-bar" \| "settings" \| "user" \| "users" \| "building" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "plus" \| "pencil" \| "trash" \| "download" \| "upload" \| "filter" \| "dots-vertical" \| "chevron-left" \| "chevron-right" \| "chevron-down" \| "chevron-up" \| "bell" \| "x" \| "check" \| "info-circle" \| "alert-triangle" \| "alert-circle" \| "circle-check" \| "menu-2" \| "moon" \| "sun" \| "world" \| "eye" \| "eye-off" \| "message" \| "send" \| "player-stop" \| "paperclip" \| "copy" \| "thumb-up" \| "thumb-down" \| "tool" \| "file-text" \| "table" \| "file-type-pdf" \| "file" \| "photo" \| "arrow-down" \| "clock" \| "dots" \| "minus" \| "calendar-time" \| "calendar-event" \| "keyboard" \| "loader-2" \| "tag"` | no |  |
+| `icon` | `IconSource` | no | Sprite name, or an icon element. |
 | `downloadLabel` | `string` | no |  |
 | `nameProps` | `HTMLAttributes<HTMLParagraphElement>` | no |  |
 

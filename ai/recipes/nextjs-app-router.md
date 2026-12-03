@@ -123,6 +123,7 @@ export default [...adtrue]; // put your own config (e.g. typescript-eslint) befo
 
 ## Pitfalls
 
+- Icons: `<Icon name>` from `@adtrue/icons` only knows the names the AdTRUE sprite holds (the system's own icons, listed in `tokens.md`). For any other icon, `pnpm add @tabler/icons-react` and render `<IconKey className="at-icon" size={20} stroke={1.5} aria-hidden />`; never another icon set or a CDN.
 - Without `optimizePackageImports`, every page ships every client component.
 - Under a `basePath`, set `ADTRUE_UI_BASE` or icons point at `/adtrue-ui` and 404.
 - Do not import `@adtrue/js` (the auto-init build) in app code; it would attach a second time.

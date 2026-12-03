@@ -412,11 +412,11 @@ Good:
 
 ## Icon
 
-### AT-ICON-01: Use icons from the AdTRUE sprite
+### AT-ICON-01: Icons are Tabler Icons; #at-icon names must be in the AdTRUE sprite
 
 **Level:** error
 
-Icons MUST use a name from the AdTRUE sprite (Tabler Icons names, listed in ai/tokens.md, Icons): `#at-icon-<name>` in HTML, `<Icon name>` in React.
+Icons MUST be Tabler Icons (outline, stroke 1.5); never another icon set and never a CDN. The AdTRUE sprite holds only the icons the system itself uses: `#at-icon-<name>` (HTML) and `<Icon name>` (React) MUST use a name listed in ai/tokens.md (Icons). For any other Tabler icon, install Tabler Icons in the project (`@tabler/icons-react`, or SVG files from `@tabler/icons`) and give the svg the class `at-icon`.
 
 *Why:* A name missing from the sprite renders nothing; since 1.0 the sprite uses Tabler Icons names, not Material Symbols.
 
@@ -432,7 +432,7 @@ Good:
 <svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg>
 ```
 
-**Fix:** Use a name listed in ai/tokens.md (Icons).
+**Fix:** Use a name listed in ai/tokens.md (Icons), or install Tabler Icons in the project for any other icon.
 
 ## Font
 
@@ -785,7 +785,12 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 
 ## Icons
 
-Tabler Icons (outline, stroke 1.5, MIT), served from the vendored sprite; names are Tabler's (tabler-icons.io), and only names listed below exist in the sprite (AT-ICON-01). If none fits, ask the AdTRUE UI maintainers to add its Tabler name. Decorative icons get `aria-hidden="true"`; meaningful ones get `role="img"` and `aria-label`.
+Tabler Icons (outline, stroke 1.5, MIT). The vendored sprite holds only the icons the system itself uses (components, examples, demo screens); `#at-icon-<name>` works only for the names listed below (AT-ICON-01). Decorative icons get `aria-hidden="true"`; meaningful ones get `role="img"` and `aria-label`.
+
+Any other icon: install Tabler Icons in the project, never another icon set or a CDN, and give the svg the class `at-icon` so it takes the AdTRUE size and colour.
+
+- Next.js / React: `pnpm add @tabler/icons-react`, then `import { IconKey } from "@tabler/icons-react"` and `<IconKey className="at-icon" size={20} stroke={1.5} aria-hidden />` (the bundler keeps only the icons you import).
+- Server-rendered (Go, Drupal, Laravel, static HTML): add `@tabler/icons` as a dev dependency, take the outline SVG you need (`@tabler/icons/icons/outline/<name>.svg` inside the package). The raw files draw at stroke 2 and have no id: wrap each one as `<symbol id="app-icon-<name>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">…paths…</symbol>` in a project sprite (`app-icons.svg`), or inline the svg with `stroke-width="1.5"`. Then render `<svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/static/app-icons.svg#app-icon-key"/></svg>`. The checker does not check these.
 
 ```html
 <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg>
@@ -796,7 +801,7 @@ import { Icon } from "@adtrue/icons";
 <Icon name="search" label="Search" />
 ```
 
-Available names: `layout-dashboard`, `robot`, `photo-video`, `playlist`, `calendar-month`, `inbox`, `device-desktop`, `affiliate`, `devices`, `network`, `chart-bar`, `settings`, `user`, `users`, `building`, `apps`, `mail`, `history`, `logout`, `search`, `plus`, `pencil`, `trash`, `download`, `upload`, `filter`, `dots-vertical`, `chevron-left`, `chevron-right`, `chevron-down`, `chevron-up`, `bell`, `x`, `check`, `info-circle`, `alert-triangle`, `alert-circle`, `circle-check`, `menu-2`, `moon`, `sun`, `world`, `eye`, `eye-off`, `message`, `send`, `player-stop`, `paperclip`, `copy`, `thumb-up`, `thumb-down`, `tool`, `file-text`, `table`, `file-type-pdf`, `file`, `photo`, `arrow-down`, `clock`, `dots`, `minus`, `calendar-time`, `calendar-event`, `keyboard`, `loader-2`, `tag`.
+Available names: `layout-dashboard`, `robot`, `photo-video`, `playlist`, `calendar-month`, `inbox`, `device-desktop`, `devices`, `chart-bar`, `settings`, `user`, `users`, `building`, `history`, `search`, `plus`, `pencil`, `trash`, `download`, `upload`, `filter`, `dots-vertical`, `chevron-left`, `chevron-right`, `chevron-down`, `chevron-up`, `bell`, `x`, `check`, `info-circle`, `alert-triangle`, `alert-circle`, `circle-check`, `menu-2`, `eye`, `eye-off`, `send`, `player-stop`, `paperclip`, `copy`, `thumb-up`, `thumb-down`, `tool`, `file-text`, `table`, `file-type-pdf`, `file`, `dots`, `calendar-time`, `calendar-event`.
 
 ## Primitive scales (do not use directly)
 
@@ -1705,6 +1710,7 @@ On a long form, a summary at the top links to each field in error.
 
 ## Extending
 
+- **Options that need explaining:** when each option needs a line of description (roles, plans, notification channels), use [Radio card](../components/radio-card.md) or [Checkbox card](../components/checkbox-card.md) (`at-radio-card`, `at-checkbox-card`) instead of radios with loose helper text.
 - **A field the foundation has no control for** (for example a screen picker on a map): wrap your control in `at-field` with `at-field__label`, `at-field__hint` and `at-field__error`, give it an `id` the label points to, and set `aria-invalid` on it. The field frame is what makes it look and behave like AdTRUE.
 - **Pick the control by the data**: exact numbers use `at-number-input`, free keywords `at-tags-input`, a date with time `at-datetimepicker`, a few short options `at-chip` or `at-radio`. A plain `at-input` for everything makes people format data by hand.
 - **Inline edit of a single value** (renaming a playlist in a list): use a small `at-dialog` with one field and the same rules, rather than turning text into an input in place.
@@ -4406,6 +4412,7 @@ node third_party/adtrue-ui-1.3.0/bin/adtrue-ui.mjs check web/templates --format 
 
 ## Pitfalls
 
+- Icons: `atIcon` and `#at-icon-<name>` only know the names listed in `tokens.md` (the system's own icons). For any other icon, add `@tabler/icons` as a dev dependency, merge the outline SVGs you need into a project sprite in `web/static/`, each as `<symbol id="app-icon-<name>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">` (the raw files are stroke 2 with no id), and render them with class `at-icon`; never a CDN.
 - Content Security Policy: the files load nothing from other hosts and the CSS only uses `url(./fonts/…)` and `data:` images, so `default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:` is enough, with two exceptions. Add `script-src 'self'` when you load `adtrue.js`. Add `style-src-attr 'unsafe-inline'` when a page shows `at-progress` (also inside `at-attachment`): its value is the attribute `style="--at-progress: 40%"`, which a strict policy blocks (the bar then shows 0%). `adtrue.js` itself sets styles through the DOM, which CSP allows.
 - Never edit files under `web/static/adtrue-ui/`: the next install overwrites them. Put project CSS in its own file.
 - Build modifier classes from a fixed set (`success`, `warning`, `danger`, `info`); never from user input.
@@ -4731,7 +4738,7 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `fa-chevron-right` | icon | fa4 | `chevron-right` |  |
 | `fa-close` | icon | fa4 | `x` |  |
 | `fa-times` | icon | fa4 | `x` |  |
-| `fa-globe` | icon | fa4 | `world` |  |
+| `fa-globe` | icon | fa4 | `world` | Not in the AdTRUE sprite: install Tabler Icons in the project (@tabler/icons-react, or SVG files from @tabler/icons) and use "world" with class at-icon. |
 | `fa-wrench` | icon | fa4 | `tool` |  |
 | `fa-search` | icon | fa4 | `search` |  |
 | `fa-plus` | icon | fa4 | `plus` |  |
@@ -4747,7 +4754,7 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `fa-bars` | icon | fa4 | `menu-2` |  |
 | `fa-calendar` | icon | fa4 | `calendar-month` |  |
 | `fa-filter` | icon | fa4 | `filter` |  |
-| `fa-tags` | icon | fa4 | `tag` |  |
+| `fa-tags` | icon | fa4 | `tag` | Not in the AdTRUE sprite: install Tabler Icons in the project (@tabler/icons-react, or SVG files from @tabler/icons) and use "tag" with class at-icon. |
 | `bg-green-lt` | class | tabler |  | Tinted page or card backgrounds are not allowed; show state with a light at-badge (at-badge--success …) or at-status (dot + text). |
 | `bg-yellow-lt` | class | tabler |  | Tinted page or card backgrounds are not allowed; show state with a light at-badge (at-badge--success …) or at-status (dot + text). |
 | `card-table` | class | tabler | `at-card--flush` | On the at-card that holds the table; put the at-table-wrap directly inside (no at-card__body). |
@@ -4898,6 +4905,7 @@ export default [...adtrue]; // put your own config (e.g. typescript-eslint) befo
 
 ## Pitfalls
 
+- Icons: `<Icon name>` from `@adtrue/icons` only knows the names the AdTRUE sprite holds (the system's own icons, listed in `tokens.md`). For any other icon, `pnpm add @tabler/icons-react` and render `<IconKey className="at-icon" size={20} stroke={1.5} aria-hidden />`; never another icon set or a CDN.
 - Without `optimizePackageImports`, every page ships every client component.
 - Under a `basePath`, set `ADTRUE_UI_BASE` or icons point at `/adtrue-ui` and 404.
 - Do not import `@adtrue/js` (the auto-init build) in app code; it would attach a second time.
@@ -5010,6 +5018,7 @@ node vendor/adtrue-ui-1.3.0/bin/adtrue-ui.mjs check . --format json
 
 ## Pitfalls
 
+- Icons: `#at-icon-<name>` only exists for the names listed in `tokens.md` (the system's own icons). For any other icon, add `@tabler/icons` as a dev dependency, build a project sprite from the outline SVGs you need: each as `<symbol id="app-icon-<name>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">` (the raw files are stroke 2 with no id), and keep the class `at-icon`; never a CDN.
 - MUST NOT load fonts, icons or CSS from a CDN; everything comes from the dist folder.
 
 # Divider
@@ -6443,7 +6452,7 @@ export default function Example() {
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `label` | `string` | yes | Accessible name (aria-label), required. |
-| `icon` | `"layout-dashboard" \| "robot" \| "photo-video" \| "playlist" \| "calendar-month" \| "inbox" \| "device-desktop" \| "affiliate" \| "devices" \| "network" \| "chart-bar" \| "settings" \| "user" \| "users" \| "building" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "plus" \| "pencil" \| "trash" \| "download" \| "upload" \| "filter" \| "dots-vertical" \| "chevron-left" \| "chevron-right" \| "chevron-down" \| "chevron-up" \| "bell" \| "x" \| "check" \| "info-circle" \| "alert-triangle" \| "alert-circle" \| "circle-check" \| "menu-2" \| "moon" \| "sun" \| "world" \| "eye" \| "eye-off" \| "message" \| "send" \| "player-stop" \| "paperclip" \| "copy" \| "thumb-up" \| "thumb-down" \| "tool" \| "file-text" \| "table" \| "file-type-pdf" \| "file" \| "photo" \| "arrow-down" \| "clock" \| "dots" \| "minus" \| "calendar-time" \| "calendar-event" \| "keyboard" \| "loader-2" \| "tag"` | yes |  |
+| `icon` | `IconSource` | yes | Sprite name, or an icon element (e.g. from |
 | `variant` | `"light" \| "filled" \| "outline" \| "default" \| "subtle"` | no | None: transparent with a muted icon. |
 | `color` | `ToneColor` | no | A color without a variant renders filled. |
 | `size` | `ControlSize` | no |  |
@@ -8771,7 +8780,7 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `icon` | `"layout-dashboard" \| "robot" \| "photo-video" \| "playlist" \| "calendar-month" \| "inbox" \| "device-desktop" \| "affiliate" \| "devices" \| "network" \| "chart-bar" \| "settings" \| "user" \| "users" \| "building" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "plus" \| "pencil" \| "trash" \| "download" \| "upload" \| "filter" \| "dots-vertical" \| "chevron-left" \| "chevron-right" \| "chevron-down" \| "chevron-up" \| "bell" \| "x" \| "check" \| "info-circle" \| "alert-triangle" \| "alert-circle" \| "circle-check" \| "menu-2" \| "moon" \| "sun" \| "world" \| "eye" \| "eye-off" \| "message" \| "send" \| "player-stop" \| "paperclip" \| "copy" \| "thumb-up" \| "thumb-down" \| "tool" \| "file-text" \| "table" \| "file-type-pdf" \| "file" \| "photo" \| "arrow-down" \| "clock" \| "dots" \| "minus" \| "calendar-time" \| "calendar-event" \| "keyboard" \| "loader-2" \| "tag"` | yes |  |
+| `icon` | `IconSource` | yes | Sprite name, or an icon element. |
 | `variant` | `"light" \| "filled" \| "outline"` | no | filled (default), light, outline. |
 | `color` | `ToneColor` | no |  |
 | `size` | `"sm" \| "md" \| "lg"` | no | sm / md / lg: 28 / 36 / 44px. |
@@ -9359,7 +9368,7 @@ export default function Example() {
 |---|---|---|---|
 | `title` | `ReactNode` | yes |  |
 | `color` | `ToneColor` | no |  |
-| `icon` | `"layout-dashboard" \| "robot" \| "photo-video" \| "playlist" \| "calendar-month" \| "inbox" \| "device-desktop" \| "affiliate" \| "devices" \| "network" \| "chart-bar" \| "settings" \| "user" \| "users" \| "building" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "plus" \| "pencil" \| "trash" \| "download" \| "upload" \| "filter" \| "dots-vertical" \| "chevron-left" \| "chevron-right" \| "chevron-down" \| "chevron-up" \| "bell" \| "x" \| "check" \| "info-circle" \| "alert-triangle" \| "alert-circle" \| "circle-check" \| "menu-2" \| "moon" \| "sun" \| "world" \| "eye" \| "eye-off" \| "message" \| "send" \| "player-stop" \| "paperclip" \| "copy" \| "thumb-up" \| "thumb-down" \| "tool" \| "file-text" \| "table" \| "file-type-pdf" \| "file" \| "photo" \| "arrow-down" \| "clock" \| "dots" \| "minus" \| "calendar-time" \| "calendar-event" \| "keyboard" \| "loader-2" \| "tag"` | no | Icon in a light round square; without icon (and not loading) an accent bar shows. |
+| `icon` | `IconSource` | no | Sprite name, or an icon element. |
 | `loading` | `boolean` | no | Spinner instead of the icon. |
 | `withCloseButton` | `boolean` | no |  |
 | `closeLabel` | `string` | no |  |
@@ -10500,6 +10509,34 @@ Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; b
 </div>
 ```
 
+### Sticky first column (roles × permissions)
+
+```html
+<div class="at-table-wrap">
+<table class="at-table at-table--sticky-header at-table--sticky-first-col">
+<caption class="at-sr-only">Quyền theo vai trò</caption>
+<thead><tr><th scope="col" class="at-table__select"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn tất cả quyền"><span class="at-checkbox__box"></span></label></th><th scope="col">Quyền</th><th scope="col">Quản trị hệ thống</th><th scope="col">Quản trị công ty</th><th scope="col">Biên tập nội dung</th><th scope="col">Duyệt chiến dịch</th><th scope="col">Kỹ thuật thiết bị</th><th scope="col">Kế toán</th><th scope="col">Khách xem</th><th scope="col">Đối tác</th></tr></thead>
+<tbody>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Xem màn hình"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Xem màn hình</td><td data-label="Quản trị hệ thống">—</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">—</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">—</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Sửa màn hình"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Sửa màn hình</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">—</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">—</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Xoá màn hình"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Xoá màn hình</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">—</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">—</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">—</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Xem playlist"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Xem playlist</td><td data-label="Quản trị hệ thống">—</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">—</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">—</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Sửa playlist"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Sửa playlist</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">—</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">—</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Tạo chiến dịch"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Tạo chiến dịch</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">—</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">—</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">—</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Duyệt chiến dịch"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Duyệt chiến dịch</td><td data-label="Quản trị hệ thống">—</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">—</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">—</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Xem báo cáo"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Xem báo cáo</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">—</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">—</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Xuất báo cáo"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Xuất báo cáo</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">—</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">—</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">—</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Mời người dùng"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Mời người dùng</td><td data-label="Quản trị hệ thống">—</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">—</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">—</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Đổi vai trò"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Đổi vai trò</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">—</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">—</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Xem hoá đơn"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Xem hoá đơn</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">—</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">—</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">—</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Cài đặt công ty"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Cài đặt công ty</td><td data-label="Quản trị hệ thống">—</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">—</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">—</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Kết nối ứng dụng"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Kết nối ứng dụng</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">—</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">—</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Xem nhật ký"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Xem nhật ký</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">—</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">—</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">—</td></tr>
+</tbody>
+</table>
+</div>
+```
+
 ## React
 
 Import from `@adtrue/react`: `DataTable`, `Table`, `TableCaption`, `TableHead`, `TableBody`, `TableRow`, `TableToolbar`, `TableBulkCount`, `TableBulk`, `TableColumns`, `TableColumnToggle`, `TableHeaderCell`, `TableCell`, `TableSelectAll`, `TableSelectRow`.
@@ -10615,18 +10652,55 @@ export default function Example() {
 }
 ```
 
+### Sticky first column (roles × permissions) (React)
+
+```tsx
+import { Table } from "@adtrue/react";
+
+const roles = ["Quản trị hệ thống", "Quản trị công ty", "Biên tập nội dung", "Duyệt chiến dịch", "Kỹ thuật thiết bị", "Kế toán", "Khách xem", "Đối tác"];
+const perms = ["Xem màn hình", "Sửa màn hình", "Xoá màn hình", "Xem playlist", "Sửa playlist", "Tạo chiến dịch", "Duyệt chiến dịch", "Xem báo cáo", "Xuất báo cáo", "Mời người dùng", "Đổi vai trò", "Xem hoá đơn", "Cài đặt công ty", "Kết nối ứng dụng", "Xem nhật ký"];
+
+export default function Example() {
+  return (
+    <div className="at-table-wrap">
+      <Table stickyHeader stickyFirstCol>
+        <caption className="at-sr-only">Quyền theo vai trò</caption>
+        <thead>
+          <tr>
+            <th scope="col" className="at-table__select"><label className="at-checkbox"><input className="at-checkbox__input" type="checkbox" aria-label="Chọn tất cả quyền" /><span className="at-checkbox__box"></span></label></th>
+            <th scope="col">Quyền</th>
+            {roles.map((r) => <th key={r} scope="col">{r}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {perms.map((p, i) => (
+            <tr key={p}>
+              <td className="at-table__select" data-label="Chọn"><label className="at-checkbox"><input className="at-checkbox__input" type="checkbox" aria-label={`Chọn ${p}`} /><span className="at-checkbox__box"></span></label></td>
+              <td data-label="Quyền">{p}</td>
+              {roles.map((r, j) => <td key={r} data-label={r}>{(i + j) % 3 !== 0 ? "Có" : "—"}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+    </div>
+  );
+}
+```
+
 ### Props of `Table`
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `compact` | `boolean` | no |  |
 | `noStack` | `boolean` | no | Keep the table layout on phones (scrolls) instead of stacking rows into cards. |
+| `stickyHeader` | `boolean` | no | Header row stays at the top while the table scrolls. |
+| `stickyFirstCol` | `boolean` | no | First column (and the select column before it) stays while the table scrolls sideways (768px and up). |
 
 Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-table--compact`, `at-table--no-stack`, `at-table--striped`, `at-table--bordered`, `at-table--sticky-header`
+- Modifiers: `at-table--compact`, `at-table--no-stack`, `at-table--striped`, `at-table--bordered`, `at-table--sticky-header`, `at-table--sticky-first-col`
 - Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`
 - Also: `at-table-wrap`
 
@@ -10652,6 +10726,9 @@ Sort headers are links (?sort=…) the server handles; selection checkboxes subm
 - Wrong: `<td>Online</td> without data-label`
   Right: `<td data-label="Trạng thái">Online</td>`
   Why: On phones each cell shows its label from data-label.
+- Wrong: `at-table--sticky-first-col on a table whose first data column can be hidden with a column toggle`
+  Right: `Keep the first column always visible; with at-table--sticky-header the wrapper becomes a scroll area at most 70vh tall`
+  Why: The sticky column follows the markup, not the visible columns; a horizontally scrolling wrapper cannot let the header stick to the page, so it scrolls inside its own area.
 
 # Alert
 
@@ -12464,6 +12541,211 @@ Fully static: plain links; the current page carries aria-current="page".
 - Wrong: `Icon-only items`
   Right: `Icon plus a short label (at-bottom-nav__label)`
   Why: Icons alone are guessed wrong; the label is also the link's accessible name.
+
+# Radio card
+
+Class root: `at-radio-card` · group: input
+
+Visual reference: Mantine [Radio](https://mantine.dev/core/radio/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+## Purpose
+
+Pick one of several options, each with a title and a description; the whole card is clickable.
+
+## Use when
+
+- Each option needs a line of explanation (roles, plans)
+- 2–6 options
+
+## Do not use when
+
+- Short self-explanatory options (use radio)
+- More than six options (use select)
+
+## HTML
+
+```html
+<fieldset class="at-radio-card__group"><legend class="at-radio-card__legend">Vai trò của khách</legend><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="role" value="viewer"><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Khách xem</span><span class="at-radio-card__description">Chỉ xem báo cáo của công ty được mời.</span></span></label><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="role" value="editor"><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Biên tập</span><span class="at-radio-card__description">Sửa playlist và lịch phát, không duyệt chiến dịch.</span></span></label><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="role" value="admin"><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Quản trị công ty</span><span class="at-radio-card__description">Toàn quyền trong công ty, kể cả mời người dùng.</span></span></label></fieldset>
+```
+
+### States
+
+```html
+<fieldset class="at-radio-card__group"><legend class="at-radio-card__legend">Gói dịch vụ</legend><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan" value="basic"><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Cơ bản</span><span class="at-radio-card__description">Tối đa 10 màn hình.</span></span></label><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan" value="pro" disabled><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Chuyên nghiệp</span><span class="at-radio-card__description">Không đổi được khi đang có chiến dịch chạy.</span></span></label><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan" value="enterprise" checked disabled><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Doanh nghiệp</span><span class="at-radio-card__description">Gói hiện tại; đổi gói qua bộ phận kinh doanh.</span></span></label></fieldset>
+```
+
+## React
+
+Import from `@adtrue/react`: `RadioCard`, `RadioCardGroup`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { RadioCard, RadioCardGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <RadioCardGroup legend="Vai trò của khách">
+      <RadioCard name="role" value="viewer" title="Khách xem" description="Chỉ xem báo cáo của công ty được mời." />
+      <RadioCard name="role" value="editor" title="Biên tập" description="Sửa playlist và lịch phát, không duyệt chiến dịch." />
+      <RadioCard name="role" value="admin" title="Quản trị công ty" description="Toàn quyền trong công ty, kể cả mời người dùng." />
+    </RadioCardGroup>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { RadioCard, RadioCardGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <RadioCardGroup legend="Gói dịch vụ">
+      <RadioCard name="plan" value="basic" title="Cơ bản" description="Tối đa 10 màn hình." />
+      <RadioCard name="plan" value="pro" disabled title="Chuyên nghiệp" description="Không đổi được khi đang có chiến dịch chạy." />
+      <RadioCard name="plan" value="enterprise" defaultChecked disabled title="Doanh nghiệp" description="Gói hiện tại; đổi gói qua bộ phận kinh doanh." />
+    </RadioCardGroup>
+  );
+}
+```
+
+### Props of `RadioCard`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `title` | `ReactNode` | yes | The option's name, shown in bold. |
+| `description` | `ReactNode` | no | One line that explains the option. |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title">` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-radio-card__input`, `at-radio-card__indicator`, `at-radio-card__body`, `at-radio-card__title`, `at-radio-card__description`, `at-radio-card__group`, `at-radio-card__legend`
+- May sit outside `at-radio-card`: `at-radio-card__group`, `at-radio-card__legend`
+
+## States
+
+- `checked`: Selected: primary border and light primary background.
+- `disabled`: Cannot be selected; muted, no hover change.
+
+## Accessibility
+
+- The whole card is the <label>, so a click anywhere selects it and the title and description are part of the input's name.
+- Group cards in <fieldset class="at-radio-card__group"> with a <legend>.
+- Keyboard: Tab enters the group, arrow keys move the selection; focus shows a ring around the card.
+
+## Without JavaScript
+
+Fully static: a native radio inside a label; the checked look comes from :has(:checked).
+
+## Common mistakes
+
+- Wrong: `A card with only a title`
+  Right: `Title plus a one-line description`
+  Why: Without a description a plain radio is lighter and clearer.
+
+# Checkbox card
+
+Class root: `at-checkbox-card` · group: input
+
+Visual reference: Mantine [Checkbox](https://mantine.dev/core/checkbox/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+## Purpose
+
+Turn independent options on or off, each with a title and a description; the whole card is clickable.
+
+## Use when
+
+- Several independent options that need explaining (notification channels, features)
+
+## Do not use when
+
+- A setting that applies at once (use switch)
+- Long lists (use checkbox or multi-select)
+
+## HTML
+
+```html
+<fieldset class="at-checkbox-card__group"><legend class="at-checkbox-card__legend">Kênh thông báo</legend><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel" value="email"><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Email</span><span class="at-checkbox-card__description">Gửi bản tóm tắt mỗi sáng lúc 08:00.</span></span></label><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel" value="zalo"><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Zalo</span><span class="at-checkbox-card__description">Báo ngay khi màn hình mất kết nối.</span></span></label><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel" value="app"><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Trong ứng dụng</span><span class="at-checkbox-card__description">Hiện ở chuông thông báo.</span></span></label></fieldset>
+```
+
+### States
+
+```html
+<fieldset class="at-checkbox-card__group"><legend class="at-checkbox-card__legend">Kênh thông báo</legend><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-s" value="email" checked><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Email</span><span class="at-checkbox-card__description">Gửi bản tóm tắt mỗi sáng lúc 08:00.</span></span></label><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-s" value="zalo"><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Zalo</span><span class="at-checkbox-card__description">Báo ngay khi màn hình mất kết nối.</span></span></label><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-s" value="sms" disabled><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">SMS</span><span class="at-checkbox-card__description">Chưa có trong gói hiện tại.</span></span></label></fieldset>
+```
+
+## React
+
+Import from `@adtrue/react`: `CheckboxCard`, `CheckboxCardGroup`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { CheckboxCard, CheckboxCardGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <CheckboxCardGroup legend="Kênh thông báo">
+      <CheckboxCard name="channel" value="email" title="Email" description="Gửi bản tóm tắt mỗi sáng lúc 08:00." />
+      <CheckboxCard name="channel" value="zalo" title="Zalo" description="Báo ngay khi màn hình mất kết nối." />
+      <CheckboxCard name="channel" value="app" title="Trong ứng dụng" description="Hiện ở chuông thông báo." />
+    </CheckboxCardGroup>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { CheckboxCard, CheckboxCardGroup } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <CheckboxCardGroup legend="Kênh thông báo">
+      <CheckboxCard name="channel-s" value="email" defaultChecked title="Email" description="Gửi bản tóm tắt mỗi sáng lúc 08:00." />
+      <CheckboxCard name="channel-s" value="zalo" title="Zalo" description="Báo ngay khi màn hình mất kết nối." />
+      <CheckboxCard name="channel-s" value="sms" disabled title="SMS" description="Chưa có trong gói hiện tại." />
+    </CheckboxCardGroup>
+  );
+}
+```
+
+### Props of `CheckboxCard`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `title` | `ReactNode` | yes | The option's name, shown in bold. |
+| `description` | `ReactNode` | no | One line that explains the option. |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title">` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-checkbox-card__input`, `at-checkbox-card__indicator`, `at-checkbox-card__body`, `at-checkbox-card__title`, `at-checkbox-card__description`, `at-checkbox-card__group`, `at-checkbox-card__legend`
+- May sit outside `at-checkbox-card`: `at-checkbox-card__group`, `at-checkbox-card__legend`
+
+## States
+
+- `checked`: Selected: primary border and light primary background.
+- `disabled`: Cannot be selected; muted, no hover change.
+
+## Accessibility
+
+- The whole card is the <label>, so a click anywhere selects it and the title and description are part of the input's name.
+- Group cards in <fieldset class="at-checkbox-card__group"> with a <legend>.
+- Keyboard: Tab moves between cards, Space toggles; focus shows a ring around the card.
+
+## Without JavaScript
+
+Fully static: a native checkbox inside a label; the checked look comes from :has(:checked).
+
+## Common mistakes
+
+- Wrong: `A card with only a title`
+  Right: `Title plus a one-line description`
+  Why: Without a description a plain checkbox is lighter and clearer.
 
 # Pagination
 
@@ -14437,7 +14719,7 @@ export default function Example() {
 |---|---|---|---|
 | `name` | `string` | yes |  |
 | `size` | `string` | yes | Human size ("24 KB"). |
-| `kind` | `"layout-dashboard" \| "robot" \| "photo-video" \| "playlist" \| "calendar-month" \| "inbox" \| "device-desktop" \| "affiliate" \| "devices" \| "network" \| "chart-bar" \| "settings" \| "user" \| "users" \| "building" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "plus" \| "pencil" \| "trash" \| "download" \| "upload" \| "filter" \| "dots-vertical" \| "chevron-left" \| "chevron-right" \| "chevron-down" \| "chevron-up" \| "bell" \| "x" \| "check" \| "info-circle" \| "alert-triangle" \| "alert-circle" \| "circle-check" \| "menu-2" \| "moon" \| "sun" \| "world" \| "eye" \| "eye-off" \| "message" \| "send" \| "player-stop" \| "paperclip" \| "copy" \| "thumb-up" \| "thumb-down" \| "tool" \| "file-text" \| "table" \| "file-type-pdf" \| "file" \| "photo" \| "arrow-down" \| "clock" \| "dots" \| "minus" \| "calendar-time" \| "calendar-event" \| "keyboard" \| "loader-2" \| "tag"` | no | File-type icon (ignored when `thumb` is set). |
+| `kind` | `IconSource` | no | File-type icon: sprite name, or an icon element. |
 | `thumb` | `string` | no | Image preview URL. |
 | `progress` | `number` | no | Upload progress 0–100. |
 | `removable` | `boolean` | no | Show the remove button (default true). |
@@ -14538,7 +14820,7 @@ export default function Example() {
 | `format` | `string` | yes | "Excel", "CSV", "PDF". |
 | `size` | `string` | yes |  |
 | `href` | `string` | yes |  |
-| `icon` | `"layout-dashboard" \| "robot" \| "photo-video" \| "playlist" \| "calendar-month" \| "inbox" \| "device-desktop" \| "affiliate" \| "devices" \| "network" \| "chart-bar" \| "settings" \| "user" \| "users" \| "building" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "plus" \| "pencil" \| "trash" \| "download" \| "upload" \| "filter" \| "dots-vertical" \| "chevron-left" \| "chevron-right" \| "chevron-down" \| "chevron-up" \| "bell" \| "x" \| "check" \| "info-circle" \| "alert-triangle" \| "alert-circle" \| "circle-check" \| "menu-2" \| "moon" \| "sun" \| "world" \| "eye" \| "eye-off" \| "message" \| "send" \| "player-stop" \| "paperclip" \| "copy" \| "thumb-up" \| "thumb-down" \| "tool" \| "file-text" \| "table" \| "file-type-pdf" \| "file" \| "photo" \| "arrow-down" \| "clock" \| "dots" \| "minus" \| "calendar-time" \| "calendar-event" \| "keyboard" \| "loader-2" \| "tag"` | no |  |
+| `icon` | `IconSource` | no | Sprite name, or an icon element. |
 | `downloadLabel` | `string` | no |  |
 | `nameProps` | `HTMLAttributes<HTMLParagraphElement>` | no |  |
 

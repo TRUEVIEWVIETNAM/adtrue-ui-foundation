@@ -68,7 +68,7 @@ export default function Example() {
 |---|---|---|---|
 | `name` | `string` | yes |  |
 | `size` | `string` | yes | Human size ("24 KB"). |
-| `kind` | `"layout-dashboard" \| "robot" \| "photo-video" \| "playlist" \| "calendar-month" \| "inbox" \| "device-desktop" \| "affiliate" \| "devices" \| "network" \| "chart-bar" \| "settings" \| "user" \| "users" \| "building" \| "apps" \| "mail" \| "history" \| "logout" \| "search" \| "plus" \| "pencil" \| "trash" \| "download" \| "upload" \| "filter" \| "dots-vertical" \| "chevron-left" \| "chevron-right" \| "chevron-down" \| "chevron-up" \| "bell" \| "x" \| "check" \| "info-circle" \| "alert-triangle" \| "alert-circle" \| "circle-check" \| "menu-2" \| "moon" \| "sun" \| "world" \| "eye" \| "eye-off" \| "message" \| "send" \| "player-stop" \| "paperclip" \| "copy" \| "thumb-up" \| "thumb-down" \| "tool" \| "file-text" \| "table" \| "file-type-pdf" \| "file" \| "photo" \| "arrow-down" \| "clock" \| "dots" \| "minus" \| "calendar-time" \| "calendar-event" \| "keyboard" \| "loader-2" \| "tag"` | no | File-type icon (ignored when `thumb` is set). |
+| `kind` | `IconSource` | no | File-type icon: sprite name, or an icon element. |
 | `thumb` | `string` | no | Image preview URL. |
 | `progress` | `number` | no | Upload progress 0–100. |
 | `removable` | `boolean` | no | Show the remove button (default true). |

@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from "react";
-import { Icon, type IconName } from "@adtrue/icons";
+import { renderIcon, type IconSource } from "../utils/icon";
 import { cx } from "../utils/cx";
 import { part } from "../utils/part";
 
@@ -9,7 +9,8 @@ export const BottomNavBadge = part("at-bottom-nav__badge", "span", "BottomNavBad
 export interface BottomNavItemProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   /** Marks the page the person is on (aria-current="page"). */
   current?: boolean;
-  icon?: IconName;
+  /** Sprite name, or an icon element (e.g. from @tabler/icons-react with className="at-icon"). */
+  icon?: IconSource;
   /** Small count over the icon (unread, alerts). */
   badge?: ReactNode;
 }
@@ -17,7 +18,7 @@ export interface BottomNavItemProps extends AnchorHTMLAttributes<HTMLAnchorEleme
 export function BottomNavItem({ current, icon, badge, children, className, ...rest }: BottomNavItemProps) {
   return (
     <a className={cx("at-bottom-nav__item", className)} aria-current={current ? "page" : undefined} {...rest}>
-      {icon && <Icon name={icon} size={20} />}
+      {renderIcon(icon, 20)}
       {typeof children === "string" ? <BottomNavLabel>{children}</BottomNavLabel> : children}
       {badge != null && <BottomNavBadge>{badge}</BottomNavBadge>}
     </a>

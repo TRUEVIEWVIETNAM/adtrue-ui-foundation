@@ -167,6 +167,7 @@ node third_party/adtrue-ui-1.3.0/bin/adtrue-ui.mjs check web/templates --format 
 
 ## Pitfalls
 
+- Icons: `atIcon` and `#at-icon-<name>` only know the names listed in `tokens.md` (the system's own icons). For any other icon, add `@tabler/icons` as a dev dependency, merge the outline SVGs you need into a project sprite in `web/static/`, each as `<symbol id="app-icon-<name>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">` (the raw files are stroke 2 with no id), and render them with class `at-icon`; never a CDN.
 - Content Security Policy: the files load nothing from other hosts and the CSS only uses `url(./fonts/…)` and `data:` images, so `default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:` is enough, with two exceptions. Add `script-src 'self'` when you load `adtrue.js`. Add `style-src-attr 'unsafe-inline'` when a page shows `at-progress` (also inside `at-attachment`): its value is the attribute `style="--at-progress: 40%"`, which a strict policy blocks (the bar then shows 0%). `adtrue.js` itself sets styles through the DOM, which CSP allows.
 - Never edit files under `web/static/adtrue-ui/`: the next install overwrites them. Put project CSS in its own file.
 - Build modifier classes from a fixed set (`success`, `warning`, `danger`, `info`); never from user input.

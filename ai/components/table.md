@@ -71,6 +71,34 @@ Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; b
 </div>
 ```
 
+### Sticky first column (roles × permissions)
+
+```html
+<div class="at-table-wrap">
+<table class="at-table at-table--sticky-header at-table--sticky-first-col">
+<caption class="at-sr-only">Quyền theo vai trò</caption>
+<thead><tr><th scope="col" class="at-table__select"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn tất cả quyền"><span class="at-checkbox__box"></span></label></th><th scope="col">Quyền</th><th scope="col">Quản trị hệ thống</th><th scope="col">Quản trị công ty</th><th scope="col">Biên tập nội dung</th><th scope="col">Duyệt chiến dịch</th><th scope="col">Kỹ thuật thiết bị</th><th scope="col">Kế toán</th><th scope="col">Khách xem</th><th scope="col">Đối tác</th></tr></thead>
+<tbody>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Xem màn hình"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Xem màn hình</td><td data-label="Quản trị hệ thống">—</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">—</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">—</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Sửa màn hình"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Sửa màn hình</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">—</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">—</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Xoá màn hình"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Xoá màn hình</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">—</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">—</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">—</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Xem playlist"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Xem playlist</td><td data-label="Quản trị hệ thống">—</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">—</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">—</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Sửa playlist"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Sửa playlist</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">—</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">—</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Tạo chiến dịch"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Tạo chiến dịch</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">—</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">—</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">—</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Duyệt chiến dịch"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Duyệt chiến dịch</td><td data-label="Quản trị hệ thống">—</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">—</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">—</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Xem báo cáo"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Xem báo cáo</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">—</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">—</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Xuất báo cáo"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Xuất báo cáo</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">—</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">—</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">—</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Mời người dùng"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Mời người dùng</td><td data-label="Quản trị hệ thống">—</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">—</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">—</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Đổi vai trò"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Đổi vai trò</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">—</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">—</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Xem hoá đơn"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Xem hoá đơn</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">—</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">—</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">—</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Cài đặt công ty"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Cài đặt công ty</td><td data-label="Quản trị hệ thống">—</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">—</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">—</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Kết nối ứng dụng"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Kết nối ứng dụng</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">Có</td><td data-label="Biên tập nội dung">—</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">Có</td><td data-label="Kế toán">—</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">Có</td></tr>
+<tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Xem nhật ký"><span class="at-checkbox__box"></span></label></td><td data-label="Quyền">Xem nhật ký</td><td data-label="Quản trị hệ thống">Có</td><td data-label="Quản trị công ty">—</td><td data-label="Biên tập nội dung">Có</td><td data-label="Duyệt chiến dịch">Có</td><td data-label="Kỹ thuật thiết bị">—</td><td data-label="Kế toán">Có</td><td data-label="Khách xem">Có</td><td data-label="Đối tác">—</td></tr>
+</tbody>
+</table>
+</div>
+```
+
 ## React
 
 Import from `@adtrue/react`: `DataTable`, `Table`, `TableCaption`, `TableHead`, `TableBody`, `TableRow`, `TableToolbar`, `TableBulkCount`, `TableBulk`, `TableColumns`, `TableColumnToggle`, `TableHeaderCell`, `TableCell`, `TableSelectAll`, `TableSelectRow`.
@@ -186,18 +214,55 @@ export default function Example() {
 }
 ```
 
+### Sticky first column (roles × permissions) (React)
+
+```tsx
+import { Table } from "@adtrue/react";
+
+const roles = ["Quản trị hệ thống", "Quản trị công ty", "Biên tập nội dung", "Duyệt chiến dịch", "Kỹ thuật thiết bị", "Kế toán", "Khách xem", "Đối tác"];
+const perms = ["Xem màn hình", "Sửa màn hình", "Xoá màn hình", "Xem playlist", "Sửa playlist", "Tạo chiến dịch", "Duyệt chiến dịch", "Xem báo cáo", "Xuất báo cáo", "Mời người dùng", "Đổi vai trò", "Xem hoá đơn", "Cài đặt công ty", "Kết nối ứng dụng", "Xem nhật ký"];
+
+export default function Example() {
+  return (
+    <div className="at-table-wrap">
+      <Table stickyHeader stickyFirstCol>
+        <caption className="at-sr-only">Quyền theo vai trò</caption>
+        <thead>
+          <tr>
+            <th scope="col" className="at-table__select"><label className="at-checkbox"><input className="at-checkbox__input" type="checkbox" aria-label="Chọn tất cả quyền" /><span className="at-checkbox__box"></span></label></th>
+            <th scope="col">Quyền</th>
+            {roles.map((r) => <th key={r} scope="col">{r}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {perms.map((p, i) => (
+            <tr key={p}>
+              <td className="at-table__select" data-label="Chọn"><label className="at-checkbox"><input className="at-checkbox__input" type="checkbox" aria-label={`Chọn ${p}`} /><span className="at-checkbox__box"></span></label></td>
+              <td data-label="Quyền">{p}</td>
+              {roles.map((r, j) => <td key={r} data-label={r}>{(i + j) % 3 !== 0 ? "Có" : "—"}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+    </div>
+  );
+}
+```
+
 ### Props of `Table`
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `compact` | `boolean` | no |  |
 | `noStack` | `boolean` | no | Keep the table layout on phones (scrolls) instead of stacking rows into cards. |
+| `stickyHeader` | `boolean` | no | Header row stays at the top while the table scrolls. |
+| `stickyFirstCol` | `boolean` | no | First column (and the select column before it) stays while the table scrolls sideways (768px and up). |
 
 Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-table--compact`, `at-table--no-stack`, `at-table--striped`, `at-table--bordered`, `at-table--sticky-header`
+- Modifiers: `at-table--compact`, `at-table--no-stack`, `at-table--striped`, `at-table--bordered`, `at-table--sticky-header`, `at-table--sticky-first-col`
 - Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`
 - Also: `at-table-wrap`
 
@@ -223,3 +288,6 @@ Sort headers are links (?sort=…) the server handles; selection checkboxes subm
 - Wrong: `<td>Online</td> without data-label`
   Right: `<td data-label="Trạng thái">Online</td>`
   Why: On phones each cell shows its label from data-label.
+- Wrong: `at-table--sticky-first-col on a table whose first data column can be hidden with a column toggle`
+  Right: `Keep the first column always visible; with at-table--sticky-header the wrapper becomes a scroll area at most 70vh tall`
+  Why: The sticky column follows the markup, not the visible columns; a horizontally scrolling wrapper cannot let the header stick to the page, so it scrolls inside its own area.

@@ -1,5 +1,6 @@
 import type { ButtonHTMLAttributes, CSSProperties, HTMLAttributes } from "react";
-import { Icon, type IconName } from "@adtrue/icons";
+import { renderIcon, type IconSource } from "../utils/icon";
+import { Icon } from "@adtrue/icons";
 import { cx } from "../utils/cx";
 import { part } from "../utils/part";
 
@@ -8,7 +9,8 @@ export interface AttachmentProps extends HTMLAttributes<HTMLLIElement> {
   /** Human size ("24 KB"). */
   size: string;
   /** File-type icon (ignored when `thumb` is set). */
-  kind?: IconName;
+  /** File-type icon: sprite name, or an icon element. */
+  kind?: IconSource;
   /** Image preview URL. */
   thumb?: string;
   /** Upload progress 0–100. */
@@ -26,7 +28,7 @@ export function Attachment({ name, size, kind = "file", thumb, progress, removab
       {thumb ? (
         <img className="at-attachment__thumb" src={thumb} alt="" />
       ) : (
-        <span className="at-attachment__icon" aria-hidden="true"><Icon name={kind} size={20} /></span>
+        <span className="at-attachment__icon" aria-hidden="true">{renderIcon(kind, 20)}</span>
       )}
       <span className="at-attachment__name" {...nameProps}>{name}</span>
       <span className="at-attachment__size">{size}</span>

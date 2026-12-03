@@ -1,6 +1,7 @@
 "use client";
+import { renderIcon, type IconSource } from "../utils/icon";
 import type { HTMLAttributes, ReactNode } from "react";
-import { Icon, type IconName } from "@adtrue/icons";
+import { Icon } from "@adtrue/icons";
 import type { ToneColor } from "./button";
 import { cx } from "../utils/cx";
 import { useBehavior } from "../utils/use-behavior";
@@ -11,7 +12,8 @@ export interface NotificationProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   title: ReactNode;
   color?: ToneColor;
   /** Icon in a light round square; without icon (and not loading) an accent bar shows. */
-  icon?: IconName;
+  /** Sprite name, or an icon element. */
+  icon?: IconSource;
   /** Spinner instead of the icon. */
   loading?: boolean;
   withCloseButton?: boolean;

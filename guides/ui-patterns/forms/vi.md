@@ -55,6 +55,7 @@ Câu lỗi nói việc cần làm, có icon để không chỉ dựa vào màu, 
 
 ## Mở rộng
 
+- **Lựa chọn cần giải thích:** khi mỗi lựa chọn cần một dòng mô tả (vai trò, gói dịch vụ, kênh thông báo), dùng [Radio card](/components/radio-card/) hoặc [Checkbox card](/components/checkbox-card/) (`at-radio-card`, `at-checkbox-card`) thay vì radio kèm đoạn chú thích rời.
 - **Ô mà foundation chưa có control** (ví dụ chọn màn hình trên bản đồ): bọc control của mình trong `at-field` với `at-field__label`, `at-field__hint` và `at-field__error`, cho nó một `id` để nhãn trỏ tới, và đặt `aria-invalid` lên nó. Chính khung field làm nó trông và chạy như AdTRUE.
 - **Chọn control theo dữ liệu**: số chính xác dùng `at-number-input`, từ khoá tự do dùng `at-tags-input`, ngày kèm giờ dùng `at-datetimepicker`, vài lựa chọn ngắn dùng `at-chip` hoặc `at-radio`. Dùng `at-input` cho mọi thứ là bắt người dùng tự định dạng dữ liệu.
 - **Sửa nhanh một giá trị** (đổi tên playlist trong danh sách): dùng một `at-dialog` nhỏ có một ô, theo cùng quy tắc, thay vì biến chữ thành ô nhập tại chỗ.

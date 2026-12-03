@@ -13,6 +13,8 @@ const SPEC_6 = {
   // Agent kit: PO request 2026-11-30 (spec §6).
   // Design language (spec 2026-12-03-design-language-design.md §5.5, F2 from the ATT MCP Hub feedback).
   designLanguage: ["bottom-nav"],
+  // ATT MCP Hub feedback F5 (spec 2026-12-03-icons-table-choice-card-design.md).
+  hubF5: ["radio-card", "checkbox-card"],
   agent: ["message", "prose", "code-block", "tool-call", "attachment", "file-card", "proposal", "suggestions", "feedback", "composer", "conversation-list", "chat"],
 };
 
