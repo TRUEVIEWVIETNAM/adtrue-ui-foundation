@@ -6,10 +6,10 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { zipSync } from "fflate";
-import { PACKAGES, releaseUrl, tarballName, zipName, type PackageDir } from "./assets";
+import { PACKAGES, releaseUrl, tarballName, uiTarballName, zipName, type PackageDir } from "./assets";
 import { releaseNotes } from "./notes";
 
 export interface PackOptions {
@@ -70,8 +70,8 @@ function packPackage(repo: string, pkg: PackageDir, opts: PackOptions, url: (fil
   }
 }
 
-function distZip(repo: string, opts: PackOptions): string {
-  const root = `adtrue-ui-${opts.version}/`;
+/** The runtime files every server-rendered install gets (dist zip and @adtrue/ui), without manifest.json. */
+function runtimeFiles(repo: string, version: string): Record<string, Uint8Array> {
   const css = join(repo, "packages", "css", "dist");
   const files: Record<string, Uint8Array> = {};
   const add = (name: string, data: Uint8Array | string) => (files[name] = typeof data === "string" ? new TextEncoder().encode(data) : data);
@@ -80,25 +80,81 @@ function distZip(repo: string, opts: PackOptions): string {
   add("tokens.json", readFileSync(join(repo, "packages", "tokens", "dist", "tokens.json")));
   for (const f of walk(join(repo, "ai"))) add(`ai/${f}`, readFileSync(join(repo, "ai", f)));
   add("bin/adtrue-ui.mjs", readFileSync(join(repo, "packages", "lint", "dist", "cli.js")));
-  add("VERSION", `${opts.version}\n`);
+  add("VERSION", `${version}\n`);
   add("LICENSE.txt", LICENSE);
+  return files;
+}
+
+/** manifest.json: sha256 of every file (same format in the zip and in @adtrue/ui). */
+function manifest(files: Record<string, Uint8Array>, opts: PackOptions): string {
   const hashes = Object.fromEntries(Object.keys(files).sort().map((f) => [f, `sha256-${createHash("sha256").update(files[f]).digest("hex")}`]));
-  add("manifest.json", JSON.stringify({ name: "adtrue-ui", version: opts.version, date: opts.date, commit: opts.commit, files: hashes }, null, 2) + "\n");
+  return JSON.stringify({ name: "adtrue-ui", version: opts.version, date: opts.date, commit: opts.commit, files: hashes }, null, 2) + "\n";
+}
+
+function distZip(repo: string, opts: PackOptions): string {
+  const root = `adtrue-ui-${opts.version}/`;
+  const files = runtimeFiles(repo, opts.version);
+  files["manifest.json"] = new TextEncoder().encode(manifest(files, opts));
   const zipped = zipSync(Object.fromEntries(Object.entries(files).map(([k, v]) => [root + k, v])), { level: 9 });
   const out = join(opts.outDir, zipName(opts.version));
   writeFileSync(out, zipped);
   return out;
 }
 
+/** @adtrue/ui: the dist zip as one npm tarball, with no dependencies (examples stay on the docs site). */
+function uiPackage(repo: string, opts: PackOptions): string {
+  const files = runtimeFiles(repo, opts.version);
+  const tokens = join(repo, "packages", "tokens", "dist");
+  for (const f of ["tokens.css", "tailwind.css"]) files[f] = readFileSync(join(tokens, f));
+  files["manifest.json"] = new TextEncoder().encode(manifest(files, opts));
+  const json = {
+    name: "@adtrue/ui",
+    version: opts.version,
+    description: "AdTRUE UI: CSS, JavaScript, fonts, icons, AI docs and the adtrue-ui checker in one dependency-free package.",
+    private: true,
+    license: "UNLICENSED",
+    type: "module",
+    bin: { "adtrue-ui": "bin/adtrue-ui.mjs" },
+    exports: {
+      "./adtrue.css": "./adtrue.css",
+      "./adtrue.min.css": "./adtrue.min.css",
+      "./adtrue-reset.css": "./adtrue-reset.css",
+      "./adtrue.js": "./adtrue.js",
+      "./adtrue.esm.js": "./adtrue.esm.js",
+      "./tokens.css": "./tokens.css",
+      "./tailwind.css": "./tailwind.css",
+      "./sprite.svg": "./icons/sprite.svg",
+      "./fonts/*": "./fonts/*",
+      "./brand/*": "./brand/*",
+      "./components/*": "./components/*",
+      "./package.json": "./package.json",
+    },
+  };
+  files["package.json"] = new TextEncoder().encode(JSON.stringify(json, null, 2) + "\n");
+  const tmp = mkdtempSync(join(tmpdir(), "adtrue-pack-ui-"));
+  try {
+    for (const [name, data] of Object.entries(files)) {
+      mkdirSync(dirname(join(tmp, "package", name)), { recursive: true });
+      writeFileSync(join(tmp, "package", name), data);
+    }
+    const out = join(opts.outDir, uiTarballName(opts.version));
+    execFileSync("tar", ["-czf", out, "-C", tmp, "package"]);
+    return out;
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
 /** Writes every release asset; returns their paths. */
 export async function pack(opts: PackOptions): Promise<string[]> {
   releaseNotes(readFileSync(join(opts.repo, "CHANGELOG.md"), "utf8"), opts.version);
-  for (const f of ["packages/css/dist/adtrue.css", "packages/lint/dist/cli.js", "packages/tokens/dist/tokens.json"]) {
+  for (const f of ["packages/css/dist/adtrue.css", "packages/lint/dist/cli.js", "packages/tokens/dist/tokens.json", "packages/tokens/dist/tokens.css", "packages/tokens/dist/tailwind.css"]) {
     if (!existsSync(join(opts.repo, f))) throw new Error(`${f} is missing: run pnpm build first`);
   }
   mkdirSync(opts.outDir, { recursive: true });
   const url = opts.baseUrl ?? ((file: string) => releaseUrl(opts.version, file));
   const out = PACKAGES.map((p) => packPackage(opts.repo, p, opts, url));
+  out.push(uiPackage(opts.repo, opts));
   out.push(distZip(opts.repo, opts));
   return out;
 }

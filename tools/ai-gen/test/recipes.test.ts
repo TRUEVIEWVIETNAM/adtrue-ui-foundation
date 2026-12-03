@@ -1,5 +1,7 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { zipSync } from "fflate";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -37,7 +39,9 @@ describe("ai/recipes", () => {
     const v = loadInputs(repo).version;
     for (const s of ["drupal7-tabler", "go-html-template", "codeigniter-laravel", "static-html", "migrate-from-tabler-bootstrap"]) {
       expect(recipe(s), s).not.toContain("npx --no-install adtrue-ui");
-      expect(recipe(s), s).toContain(`node vendor/adtrue-ui-${v}/bin/adtrue-ui.mjs check`);
+      // Go: vendor/ at the module root switches the go command to -mod=vendor, so the release lives in third_party/.
+      const dir = s === "go-html-template" ? "third_party" : "vendor";
+      expect(recipe(s), s).toContain(`node ${dir}/adtrue-ui-${v}/bin/adtrue-ui.mjs check`);
     }
   });
 
@@ -68,7 +72,7 @@ describe("ai/recipes", () => {
     expect(tpl).toBeTruthy();
     const dir = mkdtempSync(join(tmpdir(), "at-go-"));
     writeFileSync(join(dir, "page.gohtml"), tpl!.code);
-    writeFileSync(join(dir, "main.go"), 'package main\nimport ("html/template"; "os")\nfunc main(){ t := template.Must(template.ParseFiles(os.Args[1])); _ = t }\n');
+    writeFileSync(join(dir, "main.go"), 'package main\nimport ("html/template"; "os")\nfunc main(){ f := template.FuncMap{"atAsset": func(string) string { return "" }, "atIcon": func(string, int) template.HTML { return "" }}; t := template.Must(template.New("page.gohtml").Funcs(f).ParseFiles(os.Args[1])); _ = t }\n');
     execFileSync("go", ["run", join(dir, "main.go"), join(dir, "page.gohtml")], { cwd: dir, env: { ...process.env, GO111MODULE: "off" } });
   });
 
@@ -85,5 +89,140 @@ describe("ai/recipes", () => {
 
   it("llms.txt lists the recipes", () => {
     for (const s of STACKS) expect(files["llms.txt"]).toContain(`./recipes/${s}.md`);
+  });
+});
+
+const goBlock = (lang: string, marker: string) => blocks(recipe("go-html-template")).find((b) => b.lang === lang && b.code.includes(marker))?.code;
+/** A release-shaped zip (adtrue-ui-<v>/… + manifest.json in the release format). */
+function fakeZip(v: string, tamper = false): Uint8Array {
+  const enc = (s: string) => new TextEncoder().encode(s);
+  const files: Record<string, Uint8Array> = {
+    "adtrue.css": enc("/*! AdTRUE UI */ .at-root{}\n"), "adtrue.min.css": enc(".at-root{}"), "adtrue-reset.css": enc("*{}"), "adtrue.js": enc("void 0;"),
+    "components/button.css": enc(".at-btn{}"), "fonts/inter.woff2": enc("font"), "icons/sprite.svg": enc("<svg/>"), "brand/logo.png": enc("png"),
+    "bin/adtrue-ui.mjs": enc("// cli"), "VERSION": enc(`${v}\n`),
+  };
+  const hashes = Object.fromEntries(Object.keys(files).sort().map((f) => [f, `sha256-${createHash("sha256").update(files[f]).digest("hex")}`]));
+  files["manifest.json"] = enc(JSON.stringify({ name: "adtrue-ui", version: v, date: "2026-12-03", commit: "0", files: hashes }, null, 2) + "\n");
+  if (tamper) files["adtrue.css"] = enc("/* changed */");
+  return zipSync(Object.fromEntries(Object.entries(files).map(([k, d]) => [`adtrue-ui-${v}/${k}`, d])));
+}
+
+describe("go recipe", () => {
+  const v = loadInputs(repo).version;
+  it("installs with curl, verifies manifest hashes, embeds and caches by version", () => {
+    const md = recipe("go-html-template");
+    for (const s of [`adtrue-ui-dist-$V.zip`, `V=${v}`, "shasum -a 256", "go:embed", "immutable", "atAsset", "atIcon", "script-src 'self'"]) expect(md, s).toContain(s);
+    // Progress sets style="--at-progress: …": a strict CSP needs style-src-attr for it.
+    expect(md).toContain("style-src-attr 'unsafe-inline'");
+    expect(md).toContain("at-progress");
+    // The version comes from the embedded VERSION file, not a constant to keep in sync by hand.
+    expect(md).not.toMatch(/AdtrueVersion\s*=\s*"/);
+    // Go projects re-run the install script; `adtrue-ui upgrade` would only update third_party/.
+    expect(md).toContain("adtrue-ui upgrade");
+    expect(md).toContain("mux.Handle(web.AdtruePattern, web.AdtrueHandler())");
+  });
+
+  function runInstall(tamper: boolean) {
+    const script = goBlock("bash", "shasum");
+    expect(script, "install script").toBeTruthy();
+    const dir = mkdtempSync(join(tmpdir(), "at-go-install-"));
+    mkdirSync(join(dir, "dl", `v${v}`), { recursive: true });
+    writeFileSync(join(dir, "dl", `v${v}`, `adtrue-ui-dist-${v}.zip`), fakeZip(v, tamper));
+    // Pasted into an interactive shell: the block must not exit that shell (set -e / trap EXIT), even when the check fails.
+    const r = spawnSync("bash", ["-c", `${script!}\necho SHELL-STILL-OPEN`], { cwd: dir, encoding: "utf8", env: { ...process.env, BASE: `file://${join(dir, "dl")}` } });
+    return { dir, r };
+  }
+
+  it("install script copies the runtime files into web/static/adtrue-ui and keeps the checker in vendor/", () => {
+    const { dir, r } = runInstall(false);
+    expect(r.status, r.stdout + r.stderr).toBe(0);
+    expect(r.stdout).toContain("SHELL-STILL-OPEN");
+    for (const f of ["adtrue.css", "adtrue.js", "components/button.css", "fonts/inter.woff2", "icons/sprite.svg", "brand/logo.png", "VERSION"]) expect(existsSync(join(dir, "web", "static", "adtrue-ui", f)), f).toBe(true);
+    expect(existsSync(join(dir, "web", "static", "adtrue-ui", "bin"))).toBe(false);
+    expect(existsSync(join(dir, "third_party", `adtrue-ui-${v}`, "bin", "adtrue-ui.mjs"))).toBe(true);
+    // A vendor/ folder at the module root would make `go build` use -mod=vendor and fail.
+    expect(existsSync(join(dir, "vendor"))).toBe(false);
+  });
+
+  it("install script stops on a file that does not match manifest.json, without closing the shell", () => {
+    const { dir, r } = runInstall(true);
+    expect(r.stdout).toContain("SHELL-STILL-OPEN");
+    expect(r.stderr).toMatch(/manifest\.json/);
+    expect(existsSync(join(dir, "web", "static", "adtrue-ui", "adtrue.css"))).toBe(false);
+  });
+
+  it.runIf(hasGo)("assets.go compiles, serves by version with immutable cache, and renders icons", () => {
+    const code = goBlock("go", "go:embed");
+    expect(code, "assets.go").toBeTruthy();
+    const dir = mkdtempSync(join(tmpdir(), "at-go-mod-"));
+    const web = join(dir, "web");
+    mkdirSync(join(web, "static", "adtrue-ui", "icons"), { recursive: true });
+    writeFileSync(join(dir, "go.mod"), "module example.com/app\n\ngo 1.22\n");
+    writeFileSync(join(web, "assets.go"), code!);
+    writeFileSync(join(web, "static", "adtrue-ui", "adtrue.css"), ".at-root{}\n");
+    writeFileSync(join(web, "static", "adtrue-ui", "icons", "sprite.svg"), "<svg/>\n");
+    writeFileSync(join(web, "static", "adtrue-ui", "VERSION"), `${v}\n`);
+    writeFileSync(join(web, "assets_test.go"), `package web
+
+import (
+	"html/template"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+)
+
+func get(path string) *httptest.ResponseRecorder {
+	w := httptest.NewRecorder()
+	AdtrueHandler().ServeHTTP(w, httptest.NewRequest(http.MethodGet, path, nil))
+	return w
+}
+
+func TestServe(t *testing.T) {
+	w := get("/adtrue-ui/${v}/adtrue.css")
+	if w.Code != 200 || !strings.Contains(w.Header().Get("Cache-Control"), "immutable") || !strings.Contains(w.Body.String(), ".at-root") {
+		t.Fatalf("css: %d %q", w.Code, w.Header().Get("Cache-Control"))
+	}
+	for _, p := range []string{"/adtrue-ui/0.0.0/adtrue.css", "/adtrue-ui/${v}/missing.css", "/adtrue-ui/${v}/", "/adtrue-ui/${v}/../assets.go"} {
+		w := get(p)
+		if w.Code != 404 || strings.Contains(w.Header().Get("Cache-Control"), "immutable") {
+			t.Fatalf("%s: %d %q", p, w.Code, w.Header().Get("Cache-Control"))
+		}
+	}
+}
+
+func TestPattern(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {})
+	mux.Handle(AdtruePattern, AdtrueHandler()) // must not panic next to "GET /"
+	w := httptest.NewRecorder()
+	mux.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/adtrue-ui/${v}/adtrue.css", nil))
+	if w.Code != 200 {
+		t.Fatalf("GET via mux: %d", w.Code)
+	}
+	if AdtrueVersion != "${v}" {
+		t.Fatalf("AdtrueVersion %q", AdtrueVersion)
+	}
+}
+
+func TestFuncs(t *testing.T) {
+	tpl := template.Must(template.New("x").Funcs(AdtrueFuncs()).Parse(\`<link rel="stylesheet" href="{{atAsset "adtrue.css"}}">{{atIcon "users" 20}}{{atIcon "x\\" onload=\\"1" 16}}\`))
+	var b strings.Builder
+	if err := tpl.Execute(&b, nil); err != nil {
+		t.Fatal(err)
+	}
+	out := b.String()
+	for _, s := range []string{\`href="/adtrue-ui/${v}/adtrue.css"\`, \`<svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/${v}/icons/sprite.svg#at-icon-users"></use></svg>\`} {
+		if !strings.Contains(out, s) {
+			t.Fatalf("missing %s in %s", s, out)
+		}
+	}
+	if strings.Contains(out, \`onload="1"\`) {
+		t.Fatalf("icon name not escaped: %s", out)
+	}
+}
+`);
+    const r = spawnSync("go", ["test", "./..."], { cwd: dir, encoding: "utf8", env: { ...process.env, GOTOOLCHAIN: "local", GOFLAGS: "-mod=mod" } });
+    expect(r.status, r.stdout + r.stderr).toBe(0);
   });
 });

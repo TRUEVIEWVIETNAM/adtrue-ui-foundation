@@ -1,0 +1,55 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { ruleById } from "../../../packages/lint/src/rules";
+import { generateAi, loadInputs } from "../src/generate";
+
+const repo = join(__dirname, "..", "..", "..");
+const files = generateAi(loadInputs(repo));
+const tokens = JSON.parse(readFileSync(join(repo, "packages", "tokens", "dist", "tokens.json"), "utf8"));
+const section = (md: string, title: string) => md.split("\n## ").find((s) => s.startsWith(title)) ?? "";
+/** "color-{success,warning,danger}-light" -> three names. */
+const expand = (name: string): string[] => {
+  const m = /\{([^}]+)\}/.exec(name);
+  return m ? m[1].split(",").flatMap((x) => expand(name.replace(m[0], x))) : [name];
+};
+
+describe("brand identity (F3)", () => {
+  const brand = section(files["rules.md"], "Brand identity");
+  it("rules.md states that the AdTRUE UI identity replaces the Platform palette", () => {
+    for (const s of ["#5b3cc4", "#6941d9", "adtrue_ssp", "2026-11-30", "Montserrat", "Inter"]) expect(brand, s).toContain(s);
+  });
+  it("brand identity comes before the first rule category", () => {
+    const r = files["rules.md"];
+    expect(r.indexOf("## Brand identity")).toBeGreaterThan(-1);
+    expect(r.indexOf("## Brand identity")).toBeLessThan(r.indexOf("### AT-"));
+  });
+  it("every mapping target is a real token", () => {
+    const targets = [...brand.matchAll(/`--at-([a-z0-9{},-]+)`/g)].flatMap((m) => expand(m[1]));
+    expect(targets.length).toBeGreaterThanOrEqual(12);
+    for (const t of targets) expect(tokens[t], t).toBeTruthy();
+  });
+  it("maps the Hub / Platform names", () => {
+    for (const s of ["brand-600", "brand-700", "brand-50", "navy", "gray-200", "gray-500", "error-50", "--font-sans", "adtrue-*"]) expect(brand, s).toContain(s);
+  });
+});
+
+describe("versioning policy (F7)", () => {
+  it("rules.md has the policy before JavaScript", () => {
+    const r = files["rules.md"];
+    const v = section(r, "Versioning");
+    for (const s of ["patch", "minor", "major", "Breaking", "Visual changes", "adtrue-ui check"]) expect(v, s).toContain(s);
+    expect(r.indexOf("## Versioning")).toBeLessThan(r.indexOf("## JavaScript"));
+  });
+  it("CHANGELOG.md opens with the policy (Vietnamese)", () => {
+    const head = readFileSync(join(repo, "CHANGELOG.md"), "utf8").split("\n## ")[0];
+    for (const s of ["patch", "minor", "major", "Thay đổi giao diện", "Breaking"]) expect(head, s).toContain(s);
+  });
+});
+
+describe("gradient strip (F9)", () => {
+  it("AT-COLOR-04 removes the sidebar logo strip", () => {
+    expect(ruleById.get("AT-COLOR-04")!.statement).toContain("logo strip");
+    expect(files["rules.md"]).toContain("logo strip");
+  });
+});

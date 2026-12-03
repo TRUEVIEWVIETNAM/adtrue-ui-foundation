@@ -38,6 +38,13 @@ function shippedAiDir(): string | undefined {
   return [join(here, "..", "ai"), join(here, "..", "..", "..", "ai")].find((d) => existsSync(join(d, "consumer", "AGENTS.md")));
 }
 
+/** How a project runs a package binary, by its lockfile (pnpm when there is none, as upgrade does). */
+function execCommand(cwd: string): string {
+  if (existsSync(join(cwd, "package-lock.json"))) return "npm exec --no -- adtrue-ui";
+  if (existsSync(join(cwd, "yarn.lock"))) return "yarn adtrue-ui";
+  return "pnpm exec adtrue-ui";
+}
+
 function runInit(rest: string[]): number {
   let aiDir: string | undefined;
   let targets: InitTarget[] = ["agents", "claude", "cursor"];
@@ -56,11 +63,13 @@ function runInit(rest: string[]): number {
     return 2;
   }
   const cwd = process.cwd();
-  // Installed as a package: point at the stable node_modules/@adtrue/lint path, not pnpm's versioned real path.
-  const installed = existsSync(join(cwd, "node_modules", "@adtrue", "lint", "ai", "consumer"));
-  const defaultAi = installed ? "node_modules/@adtrue/lint/ai" : relative(cwd, resolve(shipped)) || ".";
+  // Installed as a package (@adtrue/lint, or the all-in-one @adtrue/ui): point at the stable
+  // node_modules/@adtrue/<pkg> path, not pnpm's versioned real path.
+  const lint = existsSync(join(cwd, "node_modules", "@adtrue", "lint", "ai", "consumer"));
+  const ui = !lint && existsSync(join(cwd, "node_modules", "@adtrue", "ui", "ai", "consumer"));
+  const defaultAi = lint ? "node_modules/@adtrue/lint/ai" : ui ? "node_modules/@adtrue/ui/ai" : relative(cwd, resolve(shipped)) || ".";
   const cli = relative(cwd, fileURLToPath(import.meta.url)).split("\\").join("/");
-  const cliCmd = installed ? "pnpm exec adtrue-ui" : `node ${cli}`;
+  const cliCmd = lint ? "pnpm exec adtrue-ui" : ui ? execCommand(cwd) : `node ${cli}`;
   const r = init({ cwd, aiDir: aiDir ?? defaultAi, kitDir: join(shipped, "consumer"), cliCmd, targets });
   for (const f of r.written) process.stdout.write(`written  ${f}\n`);
   for (const f of r.updated) process.stdout.write(`updated  ${f}\n`);

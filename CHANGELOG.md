@@ -1,6 +1,14 @@
 # Nhật ký thay đổi
 
-Mọi gói `@adtrue/*` chung một số phiên bản. Mỗi bản phát hành có trên GitHub Releases kèm tarball từng gói và file zip dist.
+Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phiên bản. Mỗi bản phát hành có trên GitHub Releases kèm tarball từng gói và file zip dist.
+
+**Chính sách phiên bản:**
+
+- **patch** (1.3.0 → 1.3.1): chỉ sửa lỗi.
+- **minor** (1.3 → 1.4): thêm component, token, prop, rule mới; được chỉnh giá trị hiển thị (màu, kích thước). Không đổi tên, không bỏ class, token, prop hay rule ID nào.
+- **Đổi tên:** tên cũ vẫn chạy ít nhất một bản minor, và `adtrue-ui check` báo kèm tên mới.
+- **Bỏ hẳn:** chỉ ở bản major (2.0).
+- **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
 ## 1.2.1 (2026-12-02)
 

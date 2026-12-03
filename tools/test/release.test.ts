@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, posix } from "node:path";
 import { unzipSync } from "fflate";
 import { beforeAll, describe, expect, it } from "vitest";
-import { PACKAGES, assetNames, releaseUrl, tarballName, zipName } from "../release/assets";
+import { PACKAGES, assetNames, releaseUrl, tarballName, uiTarballName, zipName } from "../release/assets";
 import { releaseNotes } from "../release/notes";
 import { pack } from "../release/pack";
 import { releaseVersion } from "../version";
@@ -30,7 +30,8 @@ describe("release pack", () => {
   it("pack writes every asset name", () => {
     expect(files.map((f) => f.slice(out.length + 1)).sort()).toEqual(assetNames(v).sort());
     expect(assetNames(v)).toContain(zipName(v));
-    expect(assetNames(v).length).toBe(PACKAGES.length + 1);
+    expect(assetNames(v)).toContain(uiTarballName(v));
+    expect(assetNames(v).length).toBe(PACKAGES.length + 2);
   });
 
   it("tarball deps point at release URLs", () => {
@@ -56,6 +57,67 @@ describe("release pack", () => {
     expect(list).toContain("package/ai/llms.txt");
     expect(list).toContain("package/ai/consumer/AGENTS.md");
     expect(list).toContain("package/dist/cli.js");
+  });
+
+  it("ui tarball: no dependencies, runtime files, no examples", () => {
+    const f = join(out, uiTarballName(v));
+    const json = tgzJson(f);
+    const list = tgzList(f);
+    expect(json.name).toBe("@adtrue/ui");
+    expect(json.version).toBe(v);
+    expect(json.private).toBe(true);
+    expect(json.license).toBe("UNLICENSED");
+    for (const k of ["dependencies", "peerDependencies", "optionalDependencies", "devDependencies", "scripts"]) expect(json[k], k).toBeUndefined();
+    expect(json.bin).toEqual({ "adtrue-ui": "bin/adtrue-ui.mjs" });
+    expect(json.exports["./sprite.svg"]).toBe("./icons/sprite.svg");
+    for (const p of ["adtrue.css", "adtrue.min.css", "adtrue-reset.css", "adtrue.js", "adtrue.esm.js", "tokens.css", "tailwind.css", "tokens.json", "icons/sprite.svg", "icons/LICENSE", "bin/adtrue-ui.mjs", "ai/llms.txt", "manifest.json", "VERSION", "LICENSE.txt"]) {
+      expect(list, p).toContain(`package/${p}`);
+    }
+    expect(list.some((p) => p.startsWith("package/fonts/") && p.endsWith(".woff2"))).toBe(true);
+    expect(list.some((p) => p.startsWith("package/components/"))).toBe(true);
+    expect(list.some((p) => p.startsWith("package/examples/") || p.startsWith("package/src/"))).toBe(false);
+    // Every export target is in the tarball.
+    for (const [k, target] of Object.entries<string>(json.exports)) {
+      if (target.includes("*")) continue;
+      expect(list, k).toContain(`package/${target.slice(2)}`);
+    }
+  });
+
+  it("ui adtrue.esm.js imports nothing", () => {
+    const src = execFileSync("tar", ["-xzOf", join(out, uiTarballName(v)), "package/adtrue.esm.js"], { encoding: "utf8" });
+    expect(src).not.toMatch(/^\s*import[\s{*"']/m);
+    expect(src).not.toMatch(/^\s*(?:import|export)\b[^;\n]*\bfrom\s*["']/m);
+    expect(src).not.toMatch(/\bimport\(\s*["']/);
+    expect(src).not.toMatch(/\brequire\(/);
+  });
+
+  it("ui manifest hashes match the files", () => {
+    const dir = mkdtempSync(join(tmpdir(), "at-ui-x-"));
+    execFileSync("tar", ["-xzf", join(out, uiTarballName(v)), "-C", dir]);
+    const root = join(dir, "package");
+    const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
+    expect(manifest).toMatchObject({ name: "adtrue-ui", version: v });
+    const all = tgzList(join(out, uiTarballName(v))).filter((p) => !p.endsWith("/")).map((p) => p.slice("package/".length));
+    expect(Object.keys(manifest.files).sort()).toEqual(all.filter((p) => p !== "manifest.json" && p !== "package.json").sort());
+    for (const [f, hash] of Object.entries<string>(manifest.files)) {
+      expect(hash, f).toBe(`sha256-${createHash("sha256").update(readFileSync(join(root, f))).digest("hex")}`);
+    }
+  });
+
+  it("npm i of the ui tarball installs only @adtrue/ui; check and init run from node_modules", () => {
+    const dir = mkdtempSync(join(tmpdir(), "at-ui-"));
+    writeFileSync(join(dir, "package.json"), '{"name":"x","private":true}\n');
+    writeFileSync(join(dir, "page.html"), '<button class="at-btn at-btn--filled" type="button">Lưu</button>\n');
+    execFileSync("npm", ["i", "--offline", "--no-audit", "--no-fund", join(out, uiTarballName(v))], { cwd: dir, stdio: "pipe" });
+    expect(readdirSync(join(dir, "node_modules")).filter((d) => !d.startsWith("."))).toEqual(["@adtrue"]);
+    expect(readdirSync(join(dir, "node_modules", "@adtrue"))).toEqual(["ui"]);
+    const r = spawnSync("npx", ["--no-install", "adtrue-ui", "check", "page.html"], { cwd: dir, encoding: "utf8" });
+    expect(r.status, r.stdout + r.stderr).toBe(0);
+    const init = spawnSync("npx", ["--no-install", "adtrue-ui", "init", "--only", "agents"], { cwd: dir, encoding: "utf8" });
+    expect(init.status, init.stdout + init.stderr).toBe(0);
+    const agents = readFileSync(join(dir, "AGENTS.md"), "utf8");
+    expect(agents).toContain("AdTRUE UI");
+    expect(agents).toContain("node_modules/@adtrue/ui/ai");
   });
 
   it("zip is self-contained", () => {

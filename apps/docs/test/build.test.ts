@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseHTML } from "linkedom";
 import { beforeAll, describe, expect, it } from "vitest";
-import { assetNames, releaseUrl } from "../../../tools/release/assets";
+import { assetNames, releaseUrl, uiTarballName } from "../../../tools/release/assets";
 import { releaseVersion } from "../../../tools/version";
 import { writeCname } from "../scripts/copy-assets";
 
@@ -126,6 +126,9 @@ describe("docs site build", () => {
 
   it("getting started credits Mantine in vi and en", () => {
     for (const lang of ["", "en/"]) expect(readFileSync(join(outRoot, lang, "getting-started", "index.html"), "utf8")).toContain("https://mantine.dev");
+    // Versioning policy (F7) on Getting started, both locales.
+    expect(readFileSync(join(outRoot, "getting-started", "index.html"), "utf8")).toMatch(/<h2[^>]*>Chính sách phiên bản/);
+    expect(readFileSync(join(outRoot, "en", "getting-started", "index.html"), "utf8")).toMatch(/<h2[^>]*>Versioning policy/);
   });
 
   it("props table lists variant", () => {
@@ -200,6 +203,9 @@ describe("docs site build", () => {
       expect(html, page).toContain("adtrue-ui upgrade");
       // adtrue-ui (init, check) comes from @adtrue/lint: the install command must include it.
       expect(html, page).toContain(`pnpm add -D ${releaseUrl(v, "adtrue-lint-" + v + ".tgz")}`);
+      // One-command install of the dependency-free @adtrue/ui package.
+      expect(html, page).toContain(`npm i ${releaseUrl(v, uiTarballName(v))}`);
+      expect(html, page).toContain("npx --no-install adtrue-ui check");
     }
   });
 

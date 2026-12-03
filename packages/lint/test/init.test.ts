@@ -79,6 +79,27 @@ describe("adtrue-ui init", () => {
     expect(agents).not.toContain(".pnpm");
   });
 
+  it("cli init from @adtrue/ui (pnpm) uses the stable node_modules path, not pnpm's versioned one", () => {
+    const cwd = tmp();
+    cpSync(join(repo, "ai"), join(cwd, "node_modules", "@adtrue", "ui", "ai"), { recursive: true });
+    writeFileSync(join(cwd, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
+    const r = spawnSync(process.execPath, [join(repo, "packages", "lint", "dist", "cli.js"), "init", "--only", "agents"], { cwd, encoding: "utf8" });
+    expect(r.status, r.stderr).toBe(0);
+    const agents = readFileSync(join(cwd, "AGENTS.md"), "utf8");
+    expect(agents).toContain("node_modules/@adtrue/ui/ai/llms.txt");
+    expect(agents).toContain("pnpm exec adtrue-ui check");
+    expect(agents).not.toContain("packages/lint");
+  });
+
+  it("cli init from @adtrue/ui with npm runs the checker through npm exec", () => {
+    const cwd = tmp();
+    cpSync(join(repo, "ai"), join(cwd, "node_modules", "@adtrue", "ui", "ai"), { recursive: true });
+    writeFileSync(join(cwd, "package-lock.json"), "{}\n");
+    const r = spawnSync(process.execPath, [join(repo, "packages", "lint", "dist", "cli.js"), "init", "--only", "agents"], { cwd, encoding: "utf8" });
+    expect(r.status, r.stderr).toBe(0);
+    expect(readFileSync(join(cwd, "AGENTS.md"), "utf8")).toContain("npm exec --no -- adtrue-ui check");
+  });
+
   it("a block with a start marker but no end marker is replaced, not duplicated", () => {
     const cwd = tmp();
     writeFileSync(join(cwd, "AGENTS.md"), "# P\n\n<!-- adtrue-ui:start -->\nold half block\n");

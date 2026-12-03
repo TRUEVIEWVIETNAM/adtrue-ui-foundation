@@ -2,7 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { REPO, releaseUrl, tarballName, zipName, PACKAGES } from "../../../tools/release/assets";
+import { REPO, assetNames, releaseUrl, tarballName, uiTarballName, zipName, PACKAGES } from "../../../tools/release/assets";
 import { releaseVersion } from "../../../tools/version";
 
 const app = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -16,6 +16,8 @@ const T = {
   vi: {
     title: "Download",
     desc: `Phiên bản hiện tại: ${v}. Mỗi bản phát hành nằm trên GitHub Releases.`,
+    oneTitle: "Cài bằng một lệnh",
+    one: `Gói \`@adtrue/ui\` chứa đúng nội dung zip (CSS, JavaScript, font, icon, logo, tài liệu cho AI và bộ kiểm \`adtrue-ui\`) trong một tarball, không có phụ thuộc nào, nên cài không gọi npm registry. Dùng được cho mọi dự án có Node lúc build; dự án Go hay PHP có thể chép file từ \`node_modules/@adtrue/ui/\` vào thư mục tĩnh. Import theo tên: \`@adtrue/ui/adtrue.css\`, \`@adtrue/ui/adtrue.esm.js\`, \`@adtrue/ui/tokens.css\`, \`@adtrue/ui/tailwind.css\`, \`@adtrue/ui/sprite.svg\`.`,
     zipTitle: "Dự án render phía server (Drupal, Go, CodeIgniter, HTML tĩnh)",
     zip: `Tải [${zipName(v)}](${url(zipName(v))}), giải nén vào thư mục \`vendor/\` (hoặc \`public/\`) của dự án và nạp \`adtrue.css\` (\`adtrue.js\` nếu cần hành vi). Thư mục \`adtrue-ui-${v}/\` có \`VERSION\` và \`manifest.json\` (mã băm từng file) để biết đang dùng bản nào. Bộ kiểm tra chạy bằng \`node vendor/adtrue-ui-${v}/bin/adtrue-ui.mjs check <đường dẫn>\`.`,
     npmTitle: "Dự án Next.js / React",
@@ -32,6 +34,8 @@ const T = {
   en: {
     title: "Download",
     desc: `Current version: ${v}. Every release is on GitHub Releases.`,
+    oneTitle: "One-command install",
+    one: `The \`@adtrue/ui\` package holds exactly what the zip holds (CSS, JavaScript, fonts, icons, logo, AI docs and the \`adtrue-ui\` checker) in one tarball with no dependencies, so installing it never calls the npm registry. It suits any project with Node at build time; Go or PHP projects can copy files from \`node_modules/@adtrue/ui/\` into their static folder. Import by name: \`@adtrue/ui/adtrue.css\`, \`@adtrue/ui/adtrue.esm.js\`, \`@adtrue/ui/tokens.css\`, \`@adtrue/ui/tailwind.css\`, \`@adtrue/ui/sprite.svg\`.`,
     zipTitle: "Server-rendered projects (Drupal, Go, CodeIgniter, static HTML)",
     zip: `Download [${zipName(v)}](${url(zipName(v))}), unzip it into the project's \`vendor/\` (or \`public/\`) folder and load \`adtrue.css\` (and \`adtrue.js\` for behaviors). The \`adtrue-ui-${v}/\` folder has \`VERSION\` and \`manifest.json\` (a hash per file) so you know which version you run. Run the checker with \`node vendor/adtrue-ui-${v}/bin/adtrue-ui.mjs check <path>\`.`,
     npmTitle: "Next.js / React projects",
@@ -57,6 +61,15 @@ function download(lang: "vi" | "en"): string {
     "---",
     "",
     t.desc,
+    "",
+    `## ${t.oneTitle}`,
+    "",
+    t.one,
+    "",
+    "```bash",
+    `npm i ${url(uiTarballName(v))}`,
+    "npx --no-install adtrue-ui check <path>",
+    "```",
     "",
     `## ${t.zipTitle}`,
     "",
@@ -91,7 +104,7 @@ function download(lang: "vi" | "en"): string {
     "",
     `## ${t.allTitle}`,
     "",
-    ...[...PACKAGES.map((p) => tarballName(p, v)), zipName(v)].map((f) => `- [${f}](${url(f)})`),
+    ...assetNames(v).map((f) => `- [${f}](${url(f)})`),
     "",
     t.older,
     "",

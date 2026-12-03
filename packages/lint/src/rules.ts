@@ -35,7 +35,7 @@ export const rules: Rule[] = [
     level: "error",
     category: "color",
     title: "No gradients",
-    statement: "Gradients (`linear-gradient`, `radial-gradient`, `conic-gradient`) MUST NOT be used in UI styles; the only gradient is inside the AdTRUE logo image.",
+    statement: "Gradients (`linear-gradient`, `radial-gradient`, `conic-gradient`) MUST NOT be used in UI styles; the only gradient is inside the AdTRUE logo image. This includes the 3px six-colour logo strip at the top of the sidebar: it is removed in every product and is not shipped in `brand/`.",
     rationale: "The approved Mantine-inspired direction keeps surfaces flat: light tints, 1px borders and soft shadows; the only gradient is the logo.",
     bad: ".hero { background: linear-gradient(90deg, var(--at-color-primary), var(--at-color-info)); }",
     good: ".hero { background: var(--at-color-surface); border: 1px solid var(--at-color-border); }",

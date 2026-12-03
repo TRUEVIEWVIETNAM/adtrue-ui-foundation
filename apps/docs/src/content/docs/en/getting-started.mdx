@@ -27,6 +27,16 @@ The Tailwind theme points at the same `--at-*` variables, so `bg-primary`, `text
 
 `tailwind.css` loads `tokens.css` itself and removes Tailwind's default palette (`bg-red-500`, `text-white`…), so only AdTRUE utilities exist.
 
+## Versioning policy
+
+Every `@adtrue/*` package, the dist zip and `@adtrue/ui` share one version number.
+
+- **patch** (1.3.0 → 1.3.1): bug fixes only; upgrading needs no visual review.
+- **minor** (1.3 → 1.4): new components, tokens, props and rules; visible values (colours, sizes) may be tuned. No class, token, prop or rule ID is renamed or removed.
+- **Rename:** the old name keeps working for at least one minor release, and `adtrue-ui check` reports it with the new name.
+- **Removal:** only in a major release (2.0).
+- **Release notes:** a minor release that tunes visible values has a "Visual changes" section; a major release has a "Breaking" section. Read the Changelog before upgrading.
+
 ## Dark mode
 
 Follows the OS by default. Force light or dark with an attribute on `<html>`:

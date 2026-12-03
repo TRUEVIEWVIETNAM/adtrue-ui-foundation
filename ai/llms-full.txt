@@ -89,6 +89,29 @@ Then run the `init` and `check <path> --migrate` commands `upgrade` prints, and 
 
 Normative rules. MUST / MUST NOT are requirements; SHOULD is a strong default. Rule IDs match the `adtrue-ui check` output.
 
+## Brand identity
+
+The AdTRUE UI identity (font Inter, primary `#5b3cc4`) replaces the AdTRUE Platform palette of 10/2026 (`adtrue_ssp`: font Montserrat, brand purple `#6941d9`). Approved by the PO on 2026-11-30 and agreed with the Platform team. Montserrat stays only inside the logo image. Products that still use the Platform palette (Platform, ATT MCP Hub) move to the tokens below.
+
+| Platform / Hub (Tailwind) | AdTRUE UI token |
+|---|---|
+| `--font-sans` (Montserrat) | `--at-font-sans` |
+| `brand-600` (`#6941d9`) | `--at-color-primary` |
+| `brand-700` (hover) | `--at-color-primary-hover` |
+| `brand-50`, `brand-100` (tinted backgrounds) | `--at-color-primary-light` |
+| `brand-700` as text on a tinted background | `--at-color-primary-light-text` |
+| `navy` (sidebar) | `--at-color-sidebar-bg` |
+| `gray-25`, `gray-50` (page background) | `--at-color-bg` |
+| `white` (cards, panels) | `--at-color-surface` |
+| `gray-200` (borders) | `--at-color-border` |
+| `gray-300` (input borders) | `--at-color-border-input` |
+| `gray-800`, `gray-900` (text) | `--at-color-text` |
+| `gray-500`, `gray-400` (secondary text) | `--at-color-text-muted` |
+| `success-50`, `warning-50`, `error-50` | `--at-color-{success,warning,danger}-light` |
+| `success-600`, `warning-500`, `error-600` (buttons, dots) | `--at-color-{success,warning,danger}-filled` |
+| `success-700`, `warning-700`, `error-700` (text) | `--at-color-{success,warning,danger}-light-text` |
+| `adtrue-*` (the six logo colours) | not used in the UI (AT-COLOR-04) |
+
 ## Color
 
 ### AT-COLOR-01: Use color tokens, never color literals
@@ -117,7 +140,7 @@ Good:
 
 **Level:** error
 
-Gradients (`linear-gradient`, `radial-gradient`, `conic-gradient`) MUST NOT be used in UI styles; the only gradient is inside the AdTRUE logo image.
+Gradients (`linear-gradient`, `radial-gradient`, `conic-gradient`) MUST NOT be used in UI styles; the only gradient is inside the AdTRUE logo image. This includes the 3px six-colour logo strip at the top of the sidebar: it is removed in every product and is not shipped in `brand/`.
 
 *Why:* The approved Mantine-inspired direction keeps surfaces flat: light tints, 1px borders and soft shadows; the only gradient is the logo.
 
@@ -456,6 +479,16 @@ Good:
 ```
 
 **Fix:** Run `adtrue-ui check <path> --migrate`; each finding names the replacement.
+
+## Versioning
+
+Every `@adtrue/*` package, the dist zip and `@adtrue/ui` share one version number.
+
+- **patch** (1.3.0 → 1.3.1): bug fixes only.
+- **minor** (1.3 → 1.4): new components, tokens, props and rules; visible values (colours, sizes) may be tuned. No class, token, prop or rule ID is renamed or removed.
+- **Rename:** the old name keeps working for at least one minor release, and `adtrue-ui check` reports it with the new name.
+- **Removal:** only in a major release (2.0).
+- **Release notes:** a minor release that tunes visible values has a "Visual changes" section; a major release has a "Breaking" section.
 
 ## JavaScript (optional behaviors)
 
@@ -1347,9 +1380,123 @@ node vendor/adtrue-ui-1.2.1/bin/adtrue-ui.mjs check sites/all/themes/<theme> --m
 
 # Recipe: Go html/template (no JavaScript)
 
+The service embeds the AdTRUE UI files with `go:embed` and serves them itself: one binary, no Node at build or run time. The checker (`adtrue-ui check`) needs Node, but only on developer machines or in CI.
+
 ## Install
 
-Copy the dist folder into your static files (e.g. `web/static/adtrue-ui/`) and serve it with `http.FileServer`.
+Run at the root of the Go module (the package that embeds the files lives in `web/`; change the paths if yours differs). Needs `bash`, `curl`, `unzip` and `shasum` (macOS and most Linux images; on Alpine install `perl-utils`). It downloads the release zip, stops unless every file matches the SHA-256 in `manifest.json`, copies the runtime files (with `VERSION`) into `web/static/adtrue-ui/` and keeps the whole release (with the checker and the AI docs) in `third_party/adtrue-ui-<version>/`. Commit both folders. Not `vendor/`: a `vendor/` folder at the module root makes the go command build with `-mod=vendor`.
+
+```bash
+V=1.2.1 bash <<'SH'
+set -euo pipefail
+BASE="${BASE:-https://github.com/TRUEVIEWVIETNAM/adtrue-ui-foundation/releases/download}"
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+curl -fsSL -o "$TMP/adtrue-ui.zip" "$BASE/v$V/adtrue-ui-dist-$V.zip"
+unzip -q "$TMP/adtrue-ui.zip" -d "$TMP"
+SRC="$TMP/adtrue-ui-$V"
+fail() { echo "adtrue-ui: $1; nothing was installed" >&2; exit 1; }
+# Every file must match the sha256 in manifest.json.
+sed -n 's/^ *"\([^"]*\)": "sha256-\([0-9a-f]\{64\}\)",\{0,1\}$/\2  \1/p' "$SRC/manifest.json" > "$TMP/sums"
+[ "$(wc -l < "$TMP/sums")" -eq "$(grep -c '"sha256-' "$SRC/manifest.json")" ] && [ -s "$TMP/sums" ] || fail "cannot read manifest.json"
+(cd "$SRC" && shasum -a 256 -c --quiet "$TMP/sums") || fail "a file does not match manifest.json"
+rm -rf "third_party/adtrue-ui-$V" web/static/adtrue-ui
+mkdir -p third_party web/static/adtrue-ui
+cp -R "$SRC" "third_party/adtrue-ui-$V"
+cp -R "$SRC"/adtrue*.css "$SRC/adtrue.js" "$SRC/VERSION" "$SRC/components" "$SRC/fonts" "$SRC/icons" "$SRC/brand" web/static/adtrue-ui/
+echo "AdTRUE UI $V installed in web/static/adtrue-ui and third_party/adtrue-ui-$V"
+SH
+```
+
+The block runs in its own `bash`, so pasting it into a terminal never closes that terminal when a check fails.
+
+To upgrade, change `V` and run the block again, then delete the old `third_party/adtrue-ui-<old version>/`. Do not use `adtrue-ui upgrade` in a Go project: it cannot refresh the embedded copy, so it refuses and points here.
+
+Copy this file as `web/assets.go` (Go 1.22 or newer). It reads the version from the embedded `VERSION`, serves the files at `/adtrue-ui/<version>/…` with a one-year immutable cache (a new version is a new URL) and gives templates two helpers:
+
+- `atAsset "adtrue.css"`: the versioned URL of a file.
+- `atIcon "users" 20`: the icon markup (`<svg class="at-icon" … aria-hidden="true">` with the sprite `<use>`), so templates never type it by hand (AT-ICON-01, AT-ARIA-01).
+
+```go
+package web
+
+import (
+	"embed"
+	"fmt"
+	"html/template"
+	"io/fs"
+	"net/http"
+	"strings"
+)
+
+// AdtruePattern is the ServeMux pattern for AdtrueHandler (GET only, so it sits next to "GET /").
+const AdtruePattern = "GET /adtrue-ui/"
+
+//go:embed static/adtrue-ui
+var adtrueEmbed embed.FS
+
+var adtrueFiles = mustSub(adtrueEmbed, "static/adtrue-ui")
+
+// AdtrueVersion is read from static/adtrue-ui/VERSION, written by the install script.
+var AdtrueVersion = mustVersion(adtrueFiles)
+
+var adtruePrefix = "/adtrue-ui/" + AdtrueVersion + "/"
+
+func mustSub(f fs.FS, dir string) fs.FS {
+	sub, err := fs.Sub(f, dir)
+	if err != nil {
+		panic(err)
+	}
+	return sub
+}
+
+func mustVersion(f fs.FS) string {
+	b, err := fs.ReadFile(f, "VERSION")
+	if err != nil {
+		panic("adtrue-ui: static/adtrue-ui/VERSION is missing; run the install script")
+	}
+	return strings.TrimSpace(string(b))
+}
+
+// AdtrueHandler serves the embedded files at /adtrue-ui/<version>/…, cached for a year.
+// A new version gets a new URL, so browsers never keep a stale file.
+// Register it with mux.Handle(web.AdtruePattern, web.AdtrueHandler()).
+func AdtrueHandler() http.Handler {
+	files := http.StripPrefix(adtruePrefix, http.FileServerFS(adtrueFiles))
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		name, ok := strings.CutPrefix(r.URL.Path, adtruePrefix)
+		if info, err := fs.Stat(adtrueFiles, name); !ok || !fs.ValidPath(name) || err != nil || info.IsDir() {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		files.ServeHTTP(w, r)
+	})
+}
+
+// AdtrueFuncs adds atAsset and atIcon to templates: tmpl.Funcs(web.AdtrueFuncs()).
+//
+//	<link rel="stylesheet" href="{{atAsset "adtrue.css"}}">
+//	{{atIcon "users" 20}}
+func AdtrueFuncs() template.FuncMap {
+	return template.FuncMap{
+		"atAsset": func(name string) string { return adtruePrefix + strings.TrimPrefix(name, "/") },
+		"atIcon": func(name string, size int) template.HTML {
+			return template.HTML(fmt.Sprintf(
+				`<svg class="at-icon" width="%d" height="%d" aria-hidden="true" focusable="false"><use href="%sicons/sprite.svg#at-icon-%s"></use></svg>`,
+				size, size, adtruePrefix, template.HTMLEscapeString(name)))
+		},
+	}
+}
+```
+
+Wire it up in `main`:
+
+```go
+mux := http.NewServeMux()
+mux.Handle(web.AdtruePattern, web.AdtrueHandler())
+tmpl := template.Must(template.New("").Funcs(web.AdtrueFuncs()).ParseFS(templates, "templates/*.gohtml"))
+```
 
 ## Load
 
@@ -1362,13 +1509,14 @@ Everything static works without JavaScript; add `adtrue.js` only if you want the
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{.Title}} · AdTRUE</title>
-<link rel="stylesheet" href="/static/adtrue-ui/adtrue-reset.css">
-<link rel="stylesheet" href="/static/adtrue-ui/adtrue.css">
+<link rel="stylesheet" href="{{atAsset "adtrue-reset.css"}}">
+<link rel="stylesheet" href="{{atAsset "adtrue.css"}}">
 </head>
 <body class="at-root">
 <main class="at-container">
   <div class="at-page-header">
     <div class="at-page-header__main"><h1 class="at-page-header__title">{{.Title}}</h1></div>
+    <div class="at-page-header__actions"><a class="at-btn at-btn--filled" href="/screens/new">{{atIcon "plus" 16}}<span class="at-btn__label">Thêm màn hình</span></a></div>
   </div>
   {{range .Screens}}
   <p><span class="at-status at-status--{{.Tone}}"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">{{.Status}}</span></span> {{.Name}}</p>
@@ -1388,18 +1536,20 @@ Plain `<form method="post">` with `at-field` wrappers; render server-side errors
 
 ## Behaviors / JavaScript
 
-None required. If you add `adtrue.js`, it enhances the same markup in place.
+None required. If you add `adtrue.js`, load it with `<script src="{{atAsset "adtrue.js"}}" defer></script>`; it enhances the same markup in place.
 
 ## Check
 
 ```bash
-node vendor/adtrue-ui-1.2.1/bin/adtrue-ui.mjs check web/templates --format json
+node third_party/adtrue-ui-1.2.1/bin/adtrue-ui.mjs check web/templates --format json
 ```
 
 ## Pitfalls
 
+- Content Security Policy: the files load nothing from other hosts and the CSS only uses `url(./fonts/…)` and `data:` images, so `default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:` is enough, with two exceptions. Add `script-src 'self'` when you load `adtrue.js`. Add `style-src-attr 'unsafe-inline'` when a page shows `at-progress` (also inside `at-attachment`): its value is the attribute `style="--at-progress: 40%"`, which a strict policy blocks (the bar then shows 0%). `adtrue.js` itself sets styles through the DOM, which CSP allows.
+- Never edit files under `web/static/adtrue-ui/`: the next install overwrites them. Put project CSS in its own file.
 - Build modifier classes from a fixed set (`success`, `warning`, `danger`, `info`); never from user input.
-- `html/template` escapes attribute values; do not use `template.HTML` for class lists.
+- `html/template` escapes attribute values; do not use `template.HTML` for class lists (`atIcon` is the one helper that returns markup, and it escapes the icon name).
 
 # Recipe: migrate from Tabler / Bootstrap 5 / AdminLTE
 

@@ -92,6 +92,17 @@ describe("upgrade helpers", () => {
     expect(r.changed.sort()).toEqual(["@adtrue/css", "@adtrue/lint", "@adtrue/react"]);
   });
 
+  it("handles the @adtrue/ui tarball (adtrue-ui-<v>.tgz) like the other packages", () => {
+    const text = JSON.stringify({ dependencies: { "@adtrue/ui": tgz("ui", "1.3.0") } }, null, 2);
+    const r = rewritePackageJson(text, "1.4.0");
+    expect(JSON.parse(r.text).dependencies["@adtrue/ui"]).toBe(tgz("ui", "1.4.0"));
+    expect(r.changed).toEqual(["@adtrue/ui"]);
+    const cwd = tmp();
+    writeFileSync(join(cwd, "package.json"), text);
+    vendorDist(join(cwd, "node_modules", "@adtrue", "ui"), "1.3.0");
+    expect(findInstalls(cwd)).toEqual([{ kind: "package", path: "package.json", version: "1.3.0", packages: { "@adtrue/ui": "1.3.0" } }]);
+  });
+
   it("finds a package.json install and vendored dist folders, not node_modules", () => {
     const cwd = tmp();
     writeFileSync(join(cwd, "package.json"), JSON.stringify({ dependencies: { "@adtrue/css": tgz("css", "1.1.0"), "@adtrue/react": tgz("react", "1.0.0") } }));
@@ -210,6 +221,16 @@ describe("adtrue-ui outdated / upgrade", () => {
     expect(r.stdout).toContain("`at-foo` renamed to `at-bar`");
     expect(r.stdout).toContain("adtrue-ui init");
     expect(r.stdout).toContain("--migrate");
+  });
+
+  it("upgrade refuses a Go project (go.mod) and points at the recipe's install script", async () => {
+    const cwd = tmp();
+    writeFileSync(join(cwd, "go.mod"), "module example.com/app\n\ngo 1.22\n");
+    vendorDist(join(cwd, "third_party", "adtrue-ui-1.1.0"), "1.1.0");
+    const r = await run(cwd, ["upgrade"]);
+    expect(r.status).toBe(2);
+    expect(r.stderr).toContain("recipes/go-html-template.md");
+    expect(existsSync(join(cwd, "third_party", "adtrue-ui-1.2.0"))).toBe(false);
   });
 
   it("upgrade --to picks an older release", async () => {

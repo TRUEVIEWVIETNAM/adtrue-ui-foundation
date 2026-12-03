@@ -3,7 +3,7 @@
 Chuẩn giao diện chung cho các sản phẩm AdTRUE: token, CSS component, hành vi JS tuỳ chọn, linter `adtrue-ui check` và bộ tài liệu cho AI (`ai/`).
 
 - Docs: https://trueviewvietnam.github.io/adtrue-ui-foundation/
-- Tải về: [GitHub Releases](https://github.com/TRUEVIEWVIETNAM/adtrue-ui-foundation/releases) (tarball từng gói và `adtrue-ui-dist-<phiên bản>.zip`; không có trên npm), hướng dẫn ở trang [Tải về](https://trueviewvietnam.github.io/adtrue-ui-foundation/download/)
+- Tải về: [GitHub Releases](https://github.com/TRUEVIEWVIETNAM/adtrue-ui-foundation/releases) (gói tự đủ `adtrue-ui-<phiên bản>.tgz`, tarball từng gói và `adtrue-ui-dist-<phiên bản>.zip`; không có trên npm), hướng dẫn ở trang [Tải về](https://trueviewvietnam.github.io/adtrue-ui-foundation/download/)
 - Cho AI: [`ai/llms.txt`](ai/llms.txt)
 - Thiết kế: [`docs/superpowers/specs/`](docs/superpowers/specs/)
 
@@ -18,6 +18,7 @@ Chuẩn giao diện chung cho các sản phẩm AdTRUE: token, CSS component, h�
 
 ## Dùng trong dự án
 
+- Cài một lệnh, không phụ thuộc: `npm i <URL tarball adtrue-ui-<phiên bản>.tgz>` (gói `@adtrue/ui`: CSS, JS, font, icon, tài liệu AI và lệnh `adtrue-ui check`).
 - Next.js / React: `pnpm add <URL tarball của @adtrue/react, @adtrue/css, @adtrue/js, @adtrue/icons>` (danh sách URL ở trang Tải về).
 - Drupal, Go, CodeIgniter, HTML tĩnh: giải nén zip dist vào `vendor/`, nạp `adtrue.css`.
 - Cho AI của dự án: chạy `adtrue-ui init` một lần ở gốc repo; lệnh ghi khối quy tắc vào `AGENTS.md`, skill Claude Code `adtrue-ui` và rule Cursor.

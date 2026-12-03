@@ -65,7 +65,7 @@ export function loadInputs(repo: string): AiInput {
       readdirSync(join(repo, "tools", "ai-gen", "templates", "recipes"))
         .filter((f) => f.endsWith(".md"))
         .sort()
-        .map((f) => [f.replace(/\.md$/, ""), readFileSync(join(repo, "tools", "ai-gen", "templates", "recipes", f), "utf8")]),
+        .map((f) => [f.replace(/\.md$/, ""), withGoAssets(readFileSync(join(repo, "tools", "ai-gen", "templates", "recipes", f), "utf8"), repo)]),
     ),
     drupal7: Object.fromEntries(
       readdirSync(join(repo, "tools", "ai-gen", "templates", "recipes", "drupal7"))
@@ -74,6 +74,12 @@ export function loadInputs(repo: string): AiInput {
     ),
     migrateMap: JSON.parse(readFileSync(join(repo, "packages", "lint", "src", "migrate-map.json"), "utf8")),
   };
+}
+
+/** Fills {{GO_ASSETS}} with templates/recipes/go/assets.go, so the recipe shows the file the tests compile. */
+function withGoAssets(md: string, repo: string): string {
+  if (!md.includes("{{GO_ASSETS}}")) return md;
+  return md.replace("{{GO_ASSETS}}", readFileSync(join(repo, "tools", "ai-gen", "templates", "recipes", "go", "assets.go"), "utf8").trim());
 }
 
 /** Full source of the demo screens: static HTML (+ assets) and the Next.js pages. */
@@ -285,9 +291,49 @@ const REACT_RULES = [
   "- Prefer the component's own props and parts over adding `className`; `className` is merged onto the root and must still use only registry classes (AT-CLASS-01).",
 ];
 
+/** F3: the AdTRUE UI identity replaces the AdTRUE Platform palette of 10/2026; old Hub / Platform names -> tokens. */
+const BRAND_IDENTITY = [
+  "## Brand identity",
+  "",
+  "The AdTRUE UI identity (font Inter, primary `#5b3cc4`) replaces the AdTRUE Platform palette of 10/2026 (`adtrue_ssp`: font Montserrat, brand purple `#6941d9`). Approved by the PO on 2026-11-30 and agreed with the Platform team. Montserrat stays only inside the logo image. Products that still use the Platform palette (Platform, ATT MCP Hub) move to the tokens below.",
+  "",
+  "| Platform / Hub (Tailwind) | AdTRUE UI token |",
+  "|---|---|",
+  "| `--font-sans` (Montserrat) | `--at-font-sans` |",
+  "| `brand-600` (`#6941d9`) | `--at-color-primary` |",
+  "| `brand-700` (hover) | `--at-color-primary-hover` |",
+  "| `brand-50`, `brand-100` (tinted backgrounds) | `--at-color-primary-light` |",
+  "| `brand-700` as text on a tinted background | `--at-color-primary-light-text` |",
+  "| `navy` (sidebar) | `--at-color-sidebar-bg` |",
+  "| `gray-25`, `gray-50` (page background) | `--at-color-bg` |",
+  "| `white` (cards, panels) | `--at-color-surface` |",
+  "| `gray-200` (borders) | `--at-color-border` |",
+  "| `gray-300` (input borders) | `--at-color-border-input` |",
+  "| `gray-800`, `gray-900` (text) | `--at-color-text` |",
+  "| `gray-500`, `gray-400` (secondary text) | `--at-color-text-muted` |",
+  "| `success-50`, `warning-50`, `error-50` | `--at-color-{success,warning,danger}-light` |",
+  "| `success-600`, `warning-500`, `error-600` (buttons, dots) | `--at-color-{success,warning,danger}-filled` |",
+  "| `success-700`, `warning-700`, `error-700` (text) | `--at-color-{success,warning,danger}-light-text` |",
+  "| `adtrue-*` (the six logo colours) | not used in the UI (AT-COLOR-04) |",
+];
+
+/** F7: what a version number promises. */
+const VERSIONING = [
+  "## Versioning",
+  "",
+  "Every `@adtrue/*` package, the dist zip and `@adtrue/ui` share one version number.",
+  "",
+  "- **patch** (1.3.0 → 1.3.1): bug fixes only.",
+  "- **minor** (1.3 → 1.4): new components, tokens, props and rules; visible values (colours, sizes) may be tuned. No class, token, prop or rule ID is renamed or removed.",
+  "- **Rename:** the old name keeps working for at least one minor release, and `adtrue-ui check` reports it with the new name.",
+  "- **Removal:** only in a major release (2.0).",
+  "- **Release notes:** a minor release that tunes visible values has a \"Visual changes\" section; a major release has a \"Breaking\" section.",
+];
+
 function rulesMd(input: AiInput): string {
   const out = [header(input.version), "# AdTRUE UI rules", "",
-    "Normative rules. MUST / MUST NOT are requirements; SHOULD is a strong default. Rule IDs match the `adtrue-ui check` output.", ""];
+    "Normative rules. MUST / MUST NOT are requirements; SHOULD is a strong default. Rule IDs match the `adtrue-ui check` output.", "",
+    ...BRAND_IDENTITY, ""];
   const categories = [...new Set(input.rules.map((r) => r.category))];
   for (const cat of categories) {
     out.push(`## ${cat[0].toUpperCase()}${cat.slice(1)}`, "");
@@ -297,6 +343,7 @@ function rulesMd(input: AiInput): string {
         "Bad:", "", "```" + lang, r.bad, "```", "", "Good:", "", "```" + lang, r.good, "```", "", `**Fix:** ${r.fix}`, "");
     }
   }
+  out.push(...VERSIONING, "");
   out.push("## JavaScript (optional behaviors)", "",
     "Everything static works without JavaScript. Interactive components (menus, dialogs, tabs, pickers, table sort…) get their full behavior from `adtrue.js`, which ships in the dist next to `adtrue.css`.", "",
     "```html", '<link rel="stylesheet" href="/adtrue-ui/adtrue.css">', '<script src="/adtrue-ui/adtrue.js" defer></script>', "```", "",

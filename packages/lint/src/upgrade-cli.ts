@@ -145,6 +145,12 @@ export async function runUpgrade(args: string[], cwd: string): Promise<number> {
         const cli = cliFor(cwd, i);
         next.push(`Run \`${cli} init\` to refresh the AI starter kit (AGENTS.md block, Claude skill, Cursor rule) from ${target}.`);
         next.push(`Run \`${cli} check <your source folders> --migrate\` and fix every finding.`);
+      } else if (existsSync(join(cwd, "go.mod"))) {
+        // Go services embed a copy of the files (go:embed) that this command cannot see or rebuild.
+        process.stderr.write(
+          `adtrue-ui upgrade: ${i.path}: this is a Go project. Change V to ${target} in the install script of recipes/go-html-template.md and run it again; it refreshes the embedded files and this folder together.\n`,
+        );
+        return 2;
       } else {
         const zip = await fetchDistZip(target);
         const r = upgradeDist(cwd, i, zip, target);
