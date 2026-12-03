@@ -10,6 +10,15 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.5.0 (2026-12-03)
+
+F6 (thu nhỏ) từ feedback ATT MCP Hub: tìm class Tailwind đã chết khi chuyển sang AdTRUE UI.
+
+- **AT-MIGRATE-02** trong `adtrue-ui check --migrate`: báo các class Tailwind mà theme AdTRUE (`@adtrue/tokens/tailwind.css`) không còn tạo style, vì theme đặt lại màu, cỡ chữ, bo góc, bóng và font. Gồm bảng màu mặc định (`text-gray-500`), tên của TailAdmin (`bg-brand-50`, `text-theme-sm`, `shadow-theme-xs`) và cỡ không có (`rounded-2xl`, `text-base`, `font-normal`). Mỗi chỗ báo kèm tiện ích AdTRUE nên dùng (`text-text-muted`, `bg-primary-light`, `border-border`, `text-md`, `font-regular`…); class màu `dark:` được gợi ý bỏ vì token tự đổi theo chế độ tối. Quét `class` / `className` và chuỗi trong `cn()` / `clsx()`. Chạy thử trên 21 template của ATT MCP Hub: 264 class đã chết, 263 chỗ có hướng dẫn cụ thể.
+- `@adtrue/tokens` có thêm `tailwind-theme.json`: danh sách màu, cỡ chữ, bo góc, bóng, font mà theme cung cấp.
+- Recipe Next.js + Tailwind v4 nhắc chạy `check --migrate` khi chuyển từ TailAdmin hay bảng màu mặc định.
+- **Thay đổi giao diện:** không có.
+
 ## 1.4.0 (2026-12-03)
 
 F4 và F5 từ feedback ATT MCP Hub.
