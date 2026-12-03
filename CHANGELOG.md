@@ -10,6 +10,20 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.3.0 (2026-12-03)
+
+Đợt 1 feedback từ ATT MCP Hub và tầng design language.
+
+- **Gói `@adtrue/ui`** (`adtrue-ui-1.3.0.tgz`): đúng nội dung zip dist (CSS, JS, font, icon, logo, `tokens.css`, `tailwind.css`, tài liệu AI, lệnh `adtrue-ui`) trong một tarball, không có phụ thuộc; `npm i <URL>` không gọi npm registry. `adtrue-ui outdated` / `upgrade` nâng được gói này; `adtrue-ui init` ghi đường dẫn ổn định `node_modules/@adtrue/ui/ai`. Trang Download có cách cài một lệnh.
+- **Recipe Go viết lại:** tải zip bằng `curl`, dừng nếu mã băm không khớp `manifest.json`, chép vào `web/static/adtrue-ui/` và `third_party/adtrue-ui-<phiên bản>/` (không dùng `vendor/`, để `go build` không chuyển sang `-mod=vendor`); `web/assets.go` mẫu dùng `go:embed`, đọc phiên bản từ `VERSION`, phục vụ `/adtrue-ui/<phiên bản>/…` cache một năm, có `atAsset` và `atIcon`. Ghi chú CSP: `at-progress` cần `style-src-attr 'unsafe-inline'`. `adtrue-ui upgrade` từ chối dự án Go và chỉ sang khối cài trong recipe.
+- **Nhận diện:** Inter + `#5b3cc4` thay bộ màu AdTRUE Platform 10/2026 (`adtrue_ssp`: Montserrat, `#6941d9`); PO duyệt 30/11/2026, Platform đã đồng ý. `rules.md` có bảng đổi tên màu Platform / Hub sang token `--at-*`.
+- **AT-COLOR-04:** dải gradient 3px sáu màu logo ở đầu sidebar bị bỏ ở mọi sản phẩm, không có trong `brand/`.
+- **Chính sách phiên bản** ở Getting started, `rules.md` và đầu nhật ký này.
+- **Design language trên docs:** Foundations thêm Principles (mở đầu), Layout, Responsive, Content; mục mới UI patterns (Navigation, Forms, Data tables & lists, Loading, Saving, Empty states, Notification messaging, Degraded experiences, Progressive disclosure, Data visualization) và Scenarios (Create, Edit, Delete, Filter, Search, View, Sign in & authorize, gồm trang đồng ý OAuth và đăng nhập bằng mã email). Mỗi quy tắc có lý do, ví dụ Nên / Không nên bằng HTML sống và cách mở rộng khi foundation chưa có sẵn. Trang component có dòng "Dùng trong" trỏ tới các trang này.
+- **Component mới `at-bottom-nav`** (React `BottomNav`, `BottomNavItem`): thanh tab dưới đáy cho điện thoại, tối đa 5 mục, ẩn từ 768px; app shell thêm `at-shell--bottom-nav` (React `<AppShell bottomNav>`) để cuối trang không bị thanh che.
+- **`ai/`** thêm `foundations/`, `ui-patterns/`, `scenarios/`; `llms.txt`, `decision-tree.md` và bộ khởi động cho AI trỏ tới Principles khi gặp màn hình foundation chưa có.
+- **Thay đổi giao diện:** không có (chỉ thêm).
+
 ## 1.2.1 (2026-12-02)
 
 - **Ô nhập không đổi viền khi hover** (như Mantine): input, textarea và select giữ viền nghỉ `#d4d4d8` khi rê chuột; viền chỉ đổi khi focus (primary + vòng focus) hoặc lỗi. Token `border-strong` không còn dùng cho hover ô nhập.
