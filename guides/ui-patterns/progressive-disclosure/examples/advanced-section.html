@@ -1,0 +1,8 @@
+<form class="at-stack at-stack--gap-4" method="post" action="#">
+<div class="at-field at-field--required"><label class="at-field__label" for="pd-name">Tên chiến dịch</label><div class="at-field__control"><input class="at-input" id="pd-name" name="name" required value="Khuyến mãi Tết"></div></div>
+<div class="at-field at-field--required"><label class="at-field__label" for="pd-region">Khu vực</label><div class="at-select"><select class="at-select__control" id="pd-region" name="region" required><option>Hà Nội</option><option>TP.HCM</option><option>Đà Nẵng</option></select></div></div>
+<div class="at-accordion"><details class="at-accordion__item"><summary class="at-accordion__control">Nâng cao<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-down"/></svg></summary><div class="at-accordion__panel">
+<div class="at-field"><label class="at-field__label" for="pd-rate">Số lượt phát / giờ</label><div class="at-number-input" data-at-number-input><input class="at-input at-number-input__control" id="pd-rate" type="number" name="rate" min="1" max="60" step="1" value="12" aria-describedby="pd-rate-h"></div><p class="at-field__hint" id="pd-rate-h">Mặc định 12 lượt, phù hợp hầu hết chiến dịch.</p></div>
+</div></details></div>
+<div><button class="at-btn at-btn--filled" type="submit">Tạo chiến dịch</button></div>
+</form>

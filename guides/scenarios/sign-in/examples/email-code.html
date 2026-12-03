@@ -1,0 +1,17 @@
+<div class="at-auth">
+  <div class="at-auth__brand">
+    <img class="at-auth__brand-logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE">
+    <p class="at-auth__pitch">AdTRUE ID: một tài khoản cho mọi ứng dụng AdTRUE.</p>
+  </div>
+  <main class="at-auth__main">
+    <div class="at-auth__card">
+      <h1 class="at-auth__title">Nhập mã xác thực</h1>
+      <p>Mã gồm 6 số đã gửi tới lan.nguyen@vinamilk.vn, có hiệu lực trong 10 phút.</p>
+      <form class="at-auth__form" method="post" action="#">
+        <div class="at-field"><label class="at-field__label" for="si-otp">Mã xác thực</label><div class="at-pin-input" data-at-pin-input data-length="6"><input class="at-input at-pin-input__single" id="si-otp" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" required aria-describedby="si-otp-h"></div><p class="at-field__hint" id="si-otp-h">Không thấy email? Kiểm tra thư mục Spam.</p></div>
+        <button class="at-btn at-btn--filled at-btn--block" type="submit">Xác nhận</button>
+      </form>
+      <form class="at-auth__foot" method="post" action="#"><button class="at-btn at-btn--subtle at-btn--sm" type="submit" name="resend" value="1">Gửi lại mã</button></form>
+    </div>
+  </main>
+</div>

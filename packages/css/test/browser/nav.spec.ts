@@ -78,3 +78,40 @@ test("no-JS command trigger is a link to search", async ({ page }) => {
   await load(page, "command-palette", "basic.html", false);
   await expect(page.locator(".at-command__trigger")).toHaveAttribute("href", /search/);
 });
+
+test("bottom nav shows on phones only", async ({ page }) => {
+  await load(page, "bottom-nav", "basic.html", false, 360);
+  await expect(page.locator(".at-bottom-nav")).toBeVisible();
+  const box = (await page.locator(".at-bottom-nav").boundingBox())!;
+  expect(Math.round(box.y + box.height)).toBe(800);
+  expect(Math.round(box.width)).toBe(360);
+  await page.setViewportSize({ width: 768, height: 800 });
+  await expect(page.locator(".at-bottom-nav")).toBeHidden();
+});
+
+test("bottom nav items are at least 44px tall and the current one is primary", async ({ page }) => {
+  await load(page, "bottom-nav", "basic.html", false, 360);
+  const items = page.locator(".at-bottom-nav__item");
+  expect(await items.count()).toBe(5);
+  for (const b of await items.all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  const current = page.locator('.at-bottom-nav__item[aria-current="page"]');
+  await expect(current).toHaveCount(1);
+  const [cur, other] = await Promise.all([current.evaluate((e) => getComputedStyle(e).color), items.nth(1).evaluate((e) => getComputedStyle(e).color)]);
+  expect(cur).not.toBe(other);
+});
+
+test("the last content of the shell is not covered by the bottom nav", async ({ page }) => {
+  await load(page, "bottom-nav", "in-shell.html", false, 360);
+  // The page must scroll, or the end of it could never sit under the bar.
+  expect(await page.evaluate(() => document.documentElement.scrollHeight > window.innerHeight)).toBe(true);
+  const bottomOfLast = async () => {
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const last = (await page.locator("#bn-last").boundingBox())!;
+    const nav = (await page.locator(".at-bottom-nav").boundingBox())!;
+    return last.y + last.height - nav.y;
+  };
+  expect(await bottomOfLast()).toBeLessThanOrEqual(0.5);
+  // Control: without at-shell--bottom-nav the bar covers the end of the page.
+  await page.evaluate(() => document.querySelector(".at-shell")!.classList.remove("at-shell--bottom-nav"));
+  expect(await bottomOfLast()).toBeGreaterThan(0.5);
+});

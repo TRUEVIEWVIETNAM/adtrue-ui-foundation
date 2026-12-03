@@ -14,6 +14,32 @@
 5. [Components (JSON)](./components.json): every class, modifier, element, state and required ARIA; then open `components/<name>.md` for the component you use.
 6. [Tokens (JSON)](./tokens.json): token data, machine-readable.
 
+## Design language (read before building a view the foundation does not cover)
+
+Why AdTRUE screens look and behave the way they do. When no component or screen fits, read Principles, then the closest UI pattern or scenario, and build only from existing classes.
+
+- [Foundation: Principles](./foundations/principles.md): The seven principles of the AdTRUE design language, each with its reason, so you can build screens the foundation does not ship.
+- [Foundation: Layout](./foundations/layout.md): App shell, content width, grid, spacing between blocks and the page header.
+- [Foundation: Responsive](./foundations/responsive.md): The official breakpoints, tables as cards on phones, drawer or bottom nav, 44px touch targets.
+- [Foundation: Content](./foundations/content.md): Voice and formatting: address, buttons, error messages, numbers, dates, times, money, units, capitalisation.
+- [UI pattern: Navigation](./ui-patterns/navigation.md): Sidebar on desktop, drawer or bottom nav on phones, breadcrumb and tabs.
+- [UI pattern: Forms](./ui-patterns/forms.md): Labels above inputs, one column, errors at the field, one primary button.
+- [UI pattern: Data tables & lists](./ui-patterns/data-tables.md): Filter row, table, pagination, bulk selection; when a list or media grid fits better.
+- [UI pattern: Loading](./ui-patterns/loading.md): Skeleton, spinner, loading overlay or progress, chosen by the wait and the work.
+- [UI pattern: Saving](./ui-patterns/saving.md): Explicit save or autosave; saving, saved and failed states; leaving with unsaved changes.
+- [UI pattern: Empty states](./ui-patterns/empty-states.md): Nothing yet, no results, failed to load: always with a next action.
+- [UI pattern: Notification messaging](./ui-patterns/notification-messaging.md): Choosing between in-page alert, temporary notification/toast and blocking dialog; severity colours and wording.
+- [UI pattern: Degraded experiences](./ui-patterns/degraded-experiences.md): Working without JavaScript, offline, without permission or with partial data.
+- [UI pattern: Progressive disclosure](./ui-patterns/progressive-disclosure.md): Accordion, spoiler, "Advanced" sections and hover card: hide what is rarely needed, never what is required.
+- [UI pattern: Data visualization](./ui-patterns/data-visualization.md): When to use a chart, stat strip, ring progress or just a number or table; series colours and number formats.
+- [Scenario: Create](./scenarios/create.md): Create a new record: open the form, fill it in, validate, save and land on the new record.
+- [Scenario: Edit](./scenarios/edit.md): Change an existing record: see the current values, know what a change affects, save or discard.
+- [Scenario: Delete](./scenarios/delete.md): Delete or remove a record: keep the action hard to hit by accident, confirm when the impact is large, offer undo when possible.
+- [Scenario: Filter](./scenarios/filter.md): Narrow a list by attributes: labelled filters, a clear statement of what is applied, always a way to clear them.
+- [Scenario: Search](./scenarios/search.md): Find a record by typed text: say what can be searched, echo the query, never leave an empty result without a way out.
+- [Scenario: View](./scenarios/view.md): Look at one record in detail: the most important thing first, numbers with context, charts with a written summary.
+- [Scenario: Sign in & authorize](./scenarios/sign-in.md): Sign in, verify with a one-time code and let an app access the account: few steps, plain words, nothing leaked.
+
 ## Build a page
 
 Pick the pattern for the page you are building and follow its structure; each links a complete example screen.

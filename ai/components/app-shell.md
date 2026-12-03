@@ -198,12 +198,13 @@ export function DemoPageHeader({ title = "Màn hình" }: { title?: string }) {
 | `defaultOpen` | `boolean` | no | Phone drawer open at first render. |
 | `onOpenChange` | `(open: boolean) => void` | no |  |
 | `fit` | `boolean` | no | Fill the viewport: the page does not scroll, the last child of AppShellMain takes the remaining height (chat pages). |
+| `bottomNav` | `boolean` | no | The page has a BottomNav (phones): keeps the end of the page above the bar. |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-shell--fit`
+- Modifiers: `at-shell--fit`, `at-shell--bottom-nav`
 - Elements: `at-shell__sidebar`, `at-shell__topbar`, `at-shell__main`
 
 ## States

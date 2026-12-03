@@ -2,6 +2,10 @@
 
 Answer the questions top to bottom; each leaf links to the component file.
 
+## Nothing fits
+
+- No component, pattern or screen matches the view → read [foundations/principles.md](./foundations/principles.md), then the closest file in `ui-patterns/` or `scenarios/` (listed in llms.txt); compose only existing classes and tokens, then run `adtrue-ui check`.
+
 ## Picking a value
 
 - Exactly one of 2–5 options, all visible → [radio](./components/radio.md); as a compact view switch → [segmented](./components/segmented.md)

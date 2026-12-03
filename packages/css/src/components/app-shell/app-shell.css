@@ -196,3 +196,10 @@
     width: auto;
   }
 }
+
+/* With a bottom nav (phones): keep the end of the page reachable above the bar. */
+@media (max-width: 767px) {
+  .at-shell--bottom-nav .at-shell__main {
+    padding-block-end: calc(var(--at-size-control-xl) + var(--at-space-4) + env(safe-area-inset-bottom));
+  }
+}

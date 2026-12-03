@@ -24,6 +24,7 @@ import treeMeta from "./tree/meta";
 import stepperMeta from "./stepper/meta";
 import paginationMeta from "./pagination/meta";
 import segmentedMeta from "./segmented/meta";
+import bottomNavMeta from "./bottom-nav/meta";
 import tabsMeta from "./tabs/meta";
 import toastMeta from "./toast/meta";
 import drawerMeta from "./drawer/meta";
@@ -156,6 +157,7 @@ export const components: ComponentMeta[] = [
   toastMeta,
   tabsMeta,
   segmentedMeta,
+  bottomNavMeta,
   paginationMeta,
   stepperMeta,
   treeMeta,

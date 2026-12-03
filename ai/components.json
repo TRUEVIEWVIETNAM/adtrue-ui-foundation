@@ -69,7 +69,8 @@
       "title": "App shell",
       "root": "at-shell",
       "modifiers": [
-        "fit"
+        "fit",
+        "bottom-nav"
       ],
       "elements": [
         "sidebar",
@@ -135,6 +136,12 @@
             "type": "boolean",
             "required": false,
             "description": "Fill the viewport: the page does not scroll, the last child of AppShellMain takes the remaining height (chat pages)."
+          },
+          {
+            "name": "bottomNav",
+            "type": "boolean",
+            "required": false,
+            "description": "The page has a BottomNav (phones): keeps the end of the page above the bar."
           }
         ],
         "extends": [
@@ -4711,6 +4718,76 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
+        ]
+      }
+    },
+    "bottom-nav": {
+      "group": "navigation",
+      "title": "Bottom nav",
+      "root": "at-bottom-nav",
+      "modifiers": [],
+      "elements": [
+        "item",
+        "label",
+        "badge"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "aria-current",
+          "values": [
+            "page"
+          ],
+          "meaning": "The page the person is on."
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-bottom-nav",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "bottom nav needs a name (aria-label)"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static: plain links; the current page carries aria-current=\"page\".",
+      "files": {
+        "doc": "components/bottom-nav.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html",
+          "in-shell.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "BottomNavLabel",
+          "BottomNavBadge",
+          "BottomNavItem",
+          "BottomNav"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "\"aria-label\"",
+            "type": "string",
+            "required": true,
+            "description": "Accessible name of the nav (required)."
+          },
+          {
+            "name": "items",
+            "type": "(Omit<BottomNavItemProps, \"children\"> & { label: string; })[]",
+            "required": false,
+            "description": "Shortcut for the items (at most five). Or compose BottomNavItem children."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLElement>"
         ]
       }
     },

@@ -11,6 +11,8 @@ const SPEC_6 = {
   // Mantine-style 1.0 (spec 2026-12-01-mantine-style-design.md §3), group A. Mantine's Autocomplete is "combobox".
   mantine: ["number-input", "password-input", "pin-input", "tags-input", "chip", "range-slider", "date-time-picker", "month-picker", "fieldset", "accordion", "indicator", "theme-icon", "ring-progress", "kbd", "spoiler", "hover-card", "loading-overlay", "notification"],
   // Agent kit: PO request 2026-11-30 (spec §6).
+  // Design language (spec 2026-12-03-design-language-design.md §5.5, F2 from the ATT MCP Hub feedback).
+  designLanguage: ["bottom-nav"],
   agent: ["message", "prose", "code-block", "tool-call", "attachment", "file-card", "proposal", "suggestions", "feedback", "composer", "conversation-list", "chat"],
 };
 

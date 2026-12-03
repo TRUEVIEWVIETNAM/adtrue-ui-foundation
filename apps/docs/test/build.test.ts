@@ -171,6 +171,62 @@ describe("docs site build", () => {
     expect(norm(read("components/divider/index.html").querySelector("h1")!.textContent!)).toBe("Divider");
   });
 
+  it("guide pages exist in both locales with English h1", () => {
+    const h1 = (f: string) => norm(parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document.querySelector("h1")?.textContent ?? "");
+    for (const p of ["foundations/principles", "ui-patterns/navigation", "scenarios/create", "ui-patterns", "scenarios"]) {
+      expect(existsSync(join(outRoot, p, "index.html")), p).toBe(true);
+      expect(existsSync(join(outRoot, "en", p, "index.html")), `en/${p}`).toBe(true);
+    }
+    expect(h1("ui-patterns/navigation")).toBe("Navigation");
+    expect(h1("en/ui-patterns/navigation")).toBe("Navigation");
+    expect(h1("ui-patterns")).toBe("UI patterns");
+    expect(h1("scenarios")).toBe("Scenarios");
+  });
+
+  it("guide sections use the page language; Built from and Related close the page", () => {
+    const vi = readFileSync(join(outRoot, "ui-patterns", "navigation", "index.html"), "utf8");
+    const en = readFileSync(join(outRoot, "en", "ui-patterns", "navigation", "index.html"), "utf8");
+    for (const t of ["Mục đích", "Cấu tạo", "Quy tắc", "Nên và không nên", "Trợ năng", "Mở rộng", "Ghép từ", "Đọc tiếp"]) expect(vi, t).toMatch(new RegExp(`<h2[^>]*>${t}`));
+    for (const t of ["Intent", "Anatomy", "Rules", "Do and don(?:'|&#39;|’)t", "Accessibility", "Extending", "Built from", "Related"]) expect(en, t).toMatch(new RegExp(`<h2[^>]*>${t}`));
+    expect(vi).toContain('href="/components/breadcrumb/"');
+    expect(en).toContain('href="/en/components/breadcrumb/"');
+    expect(vi).toContain('href="/foundations/principles/"');
+    expect(en).toContain('href="/en/foundations/principles/"');
+  });
+
+  it("sidebar order: Principles first in Foundations; UI patterns and Scenarios before Components", () => {
+    const d = parseHTML(readFileSync(join(outRoot, "components", "button", "index.html"), "utf8")).document;
+    const labels = [...d.querySelectorAll("#starlight__sidebar a, #starlight__sidebar summary")].map((a) => norm(a.textContent ?? ""));
+    expect(labels.indexOf("Principles")).toBeLessThan(labels.indexOf("Color"));
+    expect(labels.indexOf("Icons")).toBeLessThan(labels.indexOf("UI patterns"));
+    expect(labels.indexOf("Navigation")).toBeGreaterThan(labels.indexOf("UI patterns"));
+    expect(labels.indexOf("Scenarios")).toBeLessThan(labels.indexOf("Components"));
+  });
+
+  it("dont examples are marked, say why and list the broken rules", () => {
+    const html = readFileSync(join(outRoot, "ui-patterns", "navigation", "index.html"), "utf8");
+    expect(html).toContain("data-at-dont");
+    expect(html).toContain("AT-ARIA-01");
+    expect(decode(html)).toContain("Trình đọc màn hình chỉ đọc được");
+    expect(html).toMatch(/Không nên/);
+  });
+
+  it("guide examples and links carry the base under /ui/", () => {
+    const html = readFileSync(join(outSub, "ui-patterns", "navigation", "index.html"), "utf8");
+    expect(html).not.toMatch(/(?:src|href)="\/(?:adtrue-ui|components|foundations|ui-patterns)\//);
+    expect(html).toContain('href="/ui/foundations/principles/"');
+  });
+
+  it("hand-written foundations pages are kept", () => {
+    for (const f of ["colors", "typography", "spacing", "radius", "elevation", "motion", "icons"]) expect(existsSync(join(outRoot, "foundations", f, "index.html")), f).toBe(true);
+  });
+
+  it("component page links the guides that use it", () => {
+    const vi = readFileSync(join(outRoot, "components", "bottom-nav", "index.html"), "utf8");
+    expect(vi).toContain('href="/ui-patterns/navigation/"');
+    expect(readFileSync(join(outRoot, "en", "components", "bottom-nav", "index.html"), "utf8")).toContain('href="/en/ui-patterns/navigation/"');
+  });
+
   it("sidebar lists all components", () => {
     const page = readFileSync(join(outRoot, "components", "button", "index.html"), "utf8");
     for (const c of components) expect(page, c.name).toContain(`href="/components/${c.name}/"`);

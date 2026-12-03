@@ -290,3 +290,23 @@ describe("Card", () => {
     expect(flat).not.toContain("at-card--shadow");
   });
 });
+
+describe("BottomNav", () => {
+  it("more than five items: warns and still renders (a CMS-driven menu must not crash the page)", async () => {
+    const { BottomNav } = await import("../src");
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const items = ["Một", "Hai", "Ba", "Bốn", "Năm", "Sáu"].map((label) => ({ href: "#", label }));
+    const html = renderToStaticMarkup(<BottomNav aria-label="Điều hướng chính" items={items} />);
+    expect(html.match(/at-bottom-nav__item/g)?.length).toBe(6);
+    expect(error).toHaveBeenCalledWith(expect.stringContaining("at most five"));
+    error.mockRestore();
+  });
+  it("marks the current item and wraps string children in the label", async () => {
+    const { BottomNav, BottomNavItem } = await import("../src");
+    const html = renderToStaticMarkup(
+      <BottomNav aria-label="Điều hướng chính"><BottomNavItem href="/" current>Tổng quan</BottomNavItem></BottomNav>,
+    );
+    expect(html).toContain('aria-current="page"');
+    expect(html).toContain('<span class="at-bottom-nav__label">Tổng quan</span>');
+  });
+});

@@ -1,0 +1,23 @@
+---
+// "Built from" (components of the guide) or "Related" (other guides), as links.
+import { components } from "@adtrue/css/registry";
+import { findGuide, guidePath, href } from "./guides";
+
+interface Props {
+  guide: string;
+  part: "components" | "related";
+  lang: "vi" | "en";
+}
+const { guide, part, lang } = Astro.props;
+const g = findGuide(guide)!;
+const items =
+  part === "components"
+    ? g.meta.components.map((n) => ({ label: components.find((c) => c.name === n)!.title.en, url: href(lang, `components/${n}/`) }))
+    : g.meta.related.map((k) => {
+        const r = findGuide(k)!;
+        return { label: r.meta.title, url: href(lang, guidePath(r.meta.kind, r.meta.id)), summary: r.meta.summary[lang] };
+      });
+---
+<ul>
+  {items.map((i) => <li><a href={i.url}>{i.label}</a>{"summary" in i && i.summary ? `: ${i.summary}` : ""}</li>)}
+</ul>

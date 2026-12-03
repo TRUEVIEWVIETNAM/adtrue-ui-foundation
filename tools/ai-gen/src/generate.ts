@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { readdirSync } from "node:fs";
 import { components as cssComponents, type ComponentMeta } from "@adtrue/css/registry";
 import { rules as lintRules, type Rule } from "@adtrue/lint";
+import { EXAMPLE_MARKER, KIND_DIR, SECTIONS, loadAllGuides, type Guide } from "@adtrue/guides";
 import type { TokenJson } from "@adtrue/tokens";
 import { readReactApi, type ReactComponentApi } from "./react-props";
 import { releaseUrl, tarballName, type PackageDir } from "../../release/assets";
@@ -31,6 +32,8 @@ export interface AiInput {
   drupal7: Record<string, string>;
   /** packages/lint/src/migrate-map.json (legacy class -> AdTRUE UI). */
   migrateMap: Record<string, unknown>;
+  /** Design language guides (guides/): Foundations Principles…Content, UI patterns, Scenarios. */
+  guides?: Guide[];
   /** Helpers some React examples import ("../_shared/<name>"): name -> source (packages/react/examples/_shared). */
   reactShared?: Record<string, string>;
 }
@@ -73,6 +76,7 @@ export function loadInputs(repo: string): AiInput {
         .map((f) => [f, readFileSync(join(repo, "tools", "ai-gen", "templates", "recipes", "drupal7", f), "utf8")]),
     ),
     migrateMap: JSON.parse(readFileSync(join(repo, "packages", "lint", "src", "migrate-map.json"), "utf8")),
+    guides: loadAllGuides(join(repo, "guides")),
   };
 }
 
@@ -419,6 +423,12 @@ function llmsTxt(input: AiInput): string {
     "5. [Components (JSON)](./components.json): every class, modifier, element, state and required ARIA; then open `components/<name>.md` for the component you use.",
     "6. [Tokens (JSON)](./tokens.json): token data, machine-readable.",
     "",
+    "## Design language (read before building a view the foundation does not cover)",
+    "",
+    "Why AdTRUE screens look and behave the way they do. When no component or screen fits, read Principles, then the closest UI pattern or scenario, and build only from existing classes.",
+    "",
+    ...(input.guides ?? []).map((g) => `- [${KIND_LABEL[g.meta.kind]}: ${g.meta.title}](./${guideFile(g)}): ${g.meta.summary.en}`),
+    "",
     "## Build a page",
     "",
     "Pick the pattern for the page you are building and follow its structure; each links a complete example screen.",
@@ -509,6 +519,35 @@ function patternMd(id: string, md: string, input: AiInput): string {
   return withHeader([md.trim(), "", "## Example", "", ...(links.length ? links : ["- (No demo screen yet.)"]), ""].join("\n"), input.version);
 }
 
+const KIND_LABEL = { foundation: "Foundation", "ui-pattern": "UI pattern", scenario: "Scenario" } as const;
+const guideFile = (g: Guide) => `${KIND_DIR[g.meta.kind]}/${g.meta.id}.md`;
+
+/** One guide as English Markdown for ai/: examples become html fences, docs links become ai/ file links. */
+function guideMd(g: Guide, input: AiInput): string {
+  const all = input.guides ?? [];
+  const title = (name: string) => input.components.find((c) => c.name === name)?.title.en ?? name;
+  const fence = (id: string) => {
+    const ex = g.meta.examples.find((e) => e.id === id)!;
+    const head = ex.kind === "dont" ? `<!-- DON'T: ${ex.why!.en} Breaks: ${ex.breaks?.length ? ex.breaks.join(", ") : "none"} -->` : ex.kind === "do" ? "<!-- DO -->" : `<!-- Example: ${ex.title.en} -->`;
+    return ["```html", head, g.html[id].trim(), "```"].join("\n");
+  };
+  const body = g.en.flatMap((s) => [
+    `## ${SECTIONS[s.key].en}`,
+    "",
+    s.body
+      .replace(/\]\(\/([a-z-]+)\/([a-z0-9-]+)\/\)/g, "](../$1/$2.md)")
+      // Overview pages (/ui-patterns/, /scenarios/) are listed in llms.txt.
+      .replace(/\]\(\/(?:ui-patterns|scenarios|foundations)\/\)/g, "](../llms.txt)")
+      .replace(EXAMPLE_MARKER, (_, id: string) => fence(id)),
+    "",
+  ]);
+  const built = g.meta.components.length ? ["## Built from", "", ...g.meta.components.map((n) => `- [${title(n)}](../components/${n}.md)`), ""] : [];
+  const related = g.meta.related.length
+    ? ["## Related", "", ...g.meta.related.map((k) => all.find((x) => `${x.meta.kind}/${x.meta.id}` === k)!).map((r) => `- [${r.meta.title}](../${guideFile(r)}): ${r.meta.summary.en}`), ""]
+    : [];
+  return withHeader([`---\ncomponents: [${g.meta.components.join(", ")}]\n---`, `# ${KIND_LABEL[g.meta.kind]}: ${g.meta.title}`, "", `> ${g.meta.summary.en}`, "", ...body, ...built, ...related].join("\n").trim() + "\n", input.version);
+}
+
 /** Build the ai/ file set (path -> content). Deterministic: no timestamps. */
 export function generateAi(input: AiInput): Record<string, string> {
   const llms = llmsTxt(input);
@@ -522,9 +561,11 @@ export function generateAi(input: AiInput): Record<string, string> {
   const recipes = Object.fromEntries(Object.entries(input.recipes).map(([id, md]) => [`recipes/${id}.md`, [header(input.version), withRelease(withMap(md, input.migrateMap), input.version).trim(), ""].join("\n")]));
   const drupal = Object.fromEntries(Object.entries(input.drupal7).map(([f, body]) => [`recipes/drupal7/${f}`, body]));
   const examples = Object.fromEntries(Object.entries(input.exampleFiles).map(([p, body]) => [`examples/${p}`, body]));
+  const guides = Object.fromEntries((input.guides ?? []).map((g) => [guideFile(g), guideMd(g, input)]));
   const tree = [header(input.version), readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "templates", "decision-tree.md"), "utf8").trim(), ""].join("\n");
   return {
     ...comps,
+    ...guides,
     ...patterns,
     ...consumerFiles(input),
     ...recipes,
@@ -538,7 +579,7 @@ export function generateAi(input: AiInput): Record<string, string> {
     "rules.md": rules,
     "tokens.md": tokens,
     "tokens.json": JSON.stringify(tokensJson(input), null, 2) + "\n",
-    "llms-full.txt": [header(input.version), strip(llms), strip(rules), strip(tokens), strip(tree), ...Object.values(patterns).map(strip), ...Object.values(recipes).map(strip), ...Object.values(comps).map(strip)].join("\n"),
+    "llms-full.txt": [header(input.version), strip(llms), strip(rules), strip(tokens), strip(tree), ...Object.values(guides).map(strip), ...Object.values(patterns).map(strip), ...Object.values(recipes).map(strip), ...Object.values(comps).map(strip)].join("\n"),
   };
 }
 

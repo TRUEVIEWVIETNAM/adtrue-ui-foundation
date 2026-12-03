@@ -6,7 +6,7 @@ description: Build or change any UI (page, screen, template, component, form, ta
 
 # AdTRUE UI
 
-The design system's files are in `{{AI_DIR}}/` (start at `{{AI_DIR}}/llms.txt`). Follow this loop for every UI change:
+The design system's files are in `{{AI_DIR}}/` (start at `{{AI_DIR}}/llms.txt`; for a view nothing covers, read `{{AI_DIR}}/foundations/principles.md` and the closest UI pattern or scenario). Follow this loop for every UI change:
 
 1. **Read.** Pick the page type in `{{AI_DIR}}/decision-tree.md`, read its pattern in `{{AI_DIR}}/patterns/`, then every component file the pattern lists (`{{AI_DIR}}/components/<name>.md`). For your stack, read `{{AI_DIR}}/recipes/`.
 2. **Build.** Copy the canonical HTML or React from the component files. Use only classes in `{{AI_DIR}}/components.json` and semantic tokens in `{{AI_DIR}}/tokens.md`; no hex colors, no px outside tokens, no inline styles, no new `at-` classes.

@@ -1,0 +1,69 @@
+/*
+ * Bottom nav: the phone's main navigation, a bar of at most five links fixed to the bottom edge
+ * (the last one is usually "Thêm", opening a page with the full menu). Hidden from 768px up,
+ * where the sidebar takes over. No JavaScript: plain links with aria-current="page".
+ * Inside the app shell add at-shell--bottom-nav so the end of the page stays above the bar.
+ */
+.at-bottom-nav {
+  display: none;
+  box-sizing: border-box;
+  padding-block-end: env(safe-area-inset-bottom);
+  border-block-start: 1px solid var(--at-color-border);
+  background-color: var(--at-color-surface);
+}
+@media (max-width: 767px) {
+  .at-bottom-nav {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: var(--at-z-sticky);
+    display: flex;
+  }
+}
+.at-bottom-nav__item {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--at-space-1);
+  min-width: 0;
+  min-height: var(--at-size-control-xl);
+  padding-inline: var(--at-space-1);
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  line-height: 1.2;
+  text-decoration: none;
+}
+.at-bottom-nav__item:hover {
+  color: var(--at-color-text);
+}
+.at-bottom-nav__item[aria-current="page"] {
+  color: var(--at-color-primary);
+  font-weight: 600;
+}
+.at-bottom-nav__item:focus-visible {
+  outline: 2px solid var(--at-color-primary);
+  outline-offset: -2px;
+}
+.at-bottom-nav__label {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.at-bottom-nav__badge {
+  position: absolute;
+  inset-block-start: var(--at-space-1);
+  inset-inline-start: calc(50% + var(--at-space-2));
+  min-width: var(--at-space-4);
+  padding-inline: var(--at-space-1);
+  border-radius: var(--at-radius-xl);
+  background-color: var(--at-color-danger-filled);
+  color: var(--at-color-danger-on-filled);
+  font-size: var(--at-font-size-xs);
+  font-weight: 600;
+  line-height: var(--at-space-4);
+  text-align: center;
+}

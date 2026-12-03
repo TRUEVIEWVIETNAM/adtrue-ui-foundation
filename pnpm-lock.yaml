@@ -105,6 +105,9 @@ importers:
       '@adtrue/css':
         specifier: workspace:*
         version: link:../../packages/css
+      '@adtrue/guides':
+        specifier: workspace:*
+        version: link:../../tools/guides
       '@adtrue/icons':
         specifier: workspace:*
         version: link:../../packages/icons
@@ -305,6 +308,9 @@ importers:
       '@adtrue/css':
         specifier: workspace:*
         version: link:../../packages/css
+      '@adtrue/guides':
+        specifier: workspace:*
+        version: link:../guides
       '@adtrue/icons':
         specifier: workspace:*
         version: link:../../packages/icons
@@ -318,6 +324,15 @@ importers:
       linkedom:
         specifier: ^0.18.5
         version: 0.18.15
+
+  tools/guides:
+    dependencies:
+      '@adtrue/css':
+        specifier: workspace:*
+        version: link:../../packages/css
+      '@adtrue/lint':
+        specifier: workspace:*
+        version: link:../../packages/lint
 
 packages:
 

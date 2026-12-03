@@ -35,6 +35,10 @@ body { font-feature-settings: "tnum" 1; }
 .at-doc-demo { margin-top: var(--at-space-2); padding: var(--at-space-6); border: 1px solid var(--at-color-border); border-radius: var(--at-radius-md); background-color: var(--at-color-bg); overflow-x: auto; }
 /* Demos show the toaster inside its frame instead of fixed to the viewport. */
 .at-doc-demo .at-toaster { position: static; width: auto; max-width: 360px; }
+/* The bottom nav is fixed to the phone screen and hidden on desktop: in a demo, show it in place at phone width. */
+.at-doc-demo .at-bottom-nav { position: static; display: flex; max-width: 400px; }
+/* The auth layout fills the window on a real page; in a demo it only needs its card. */
+.at-doc-demo .at-auth { min-height: 0; }
 
 
 /* The chat launcher floats bottom-right in an app; inside an example frame it stays in the flow. */

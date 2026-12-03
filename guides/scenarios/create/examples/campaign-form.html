@@ -1,0 +1,26 @@
+<form class="at-stack at-stack--gap-6" method="post" action="#" novalidate>
+  <section class="at-card" aria-labelledby="cc-basic">
+    <header class="at-card__header"><h2 class="at-card__title" id="cc-basic">Thông tin chiến dịch</h2></header>
+    <div class="at-card__body at-stack at-stack--gap-4">
+      <div class="at-field at-field--required"><label class="at-field__label" for="cc-name">Tên chiến dịch</label><div class="at-field__control"><input class="at-input" id="cc-name" name="name" required value="Khuyến mãi Tết 2027" aria-describedby="cc-name-h"></div><p class="at-field__hint" id="cc-name-h">Tối đa 80 ký tự.</p></div>
+      <fieldset class="at-daterange" data-at-daterange>
+        <legend class="at-daterange__legend">Thời gian chạy</legend>
+        <label class="at-daterange__label" for="cc-from">Từ</label>
+        <input class="at-input at-daterange__from" id="cc-from" type="date" name="from" value="2027-01-15" required>
+        <label class="at-daterange__label" for="cc-to">Đến</label>
+        <input class="at-input at-daterange__to" id="cc-to" type="date" name="to" value="2027-02-15" required>
+      </fieldset>
+      <div class="at-field at-field--required"><label class="at-field__label" for="cc-budget">Ngân sách (₫)</label><div class="at-number-input" data-at-number-input><input class="at-input at-number-input__control" id="cc-budget" type="number" name="budget" min="1000000" step="1000000" required aria-invalid="true" aria-describedby="cc-budget-e"></div><p class="at-field__error" id="cc-budget-e"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Nhập ngân sách từ 1.000.000 ₫.</p></div>
+    </div>
+  </section>
+  <section class="at-card" aria-labelledby="cc-screens">
+    <header class="at-card__header"><h2 class="at-card__title" id="cc-screens">Màn hình phát</h2></header>
+    <div class="at-card__body at-stack at-stack--gap-4">
+      <div class="at-field at-field--required"><label class="at-field__label" for="cc-groups">Nhóm màn hình</label><div class="at-multiselect" data-at-multiselect><select class="at-multiselect__native" id="cc-groups" name="groups" multiple required aria-describedby="cc-groups-h"><option selected>Hà Nội · 18 màn hình</option><option selected>TP.HCM · 21 màn hình</option><option>Miền Trung · 4 màn hình</option></select></div><p class="at-field__hint" id="cc-groups-h">Đã chọn 39 màn hình.</p></div>
+    </div>
+  </section>
+  <div class="at-stack at-stack--row at-stack--gap-2">
+    <button class="at-btn at-btn--filled" type="submit">Tạo chiến dịch</button>
+    <a class="at-btn at-btn--subtle at-btn--gray" href="#">Huỷ</a>
+  </div>
+</form>

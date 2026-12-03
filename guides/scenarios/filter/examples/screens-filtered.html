@@ -1,0 +1,20 @@
+<div class="at-stack at-stack--gap-4">
+  <form class="at-stack at-stack--row at-stack--wrap at-stack--align-end at-stack--gap-3" method="get" action="#" aria-label="Lọc màn hình">
+    <div class="at-field"><label class="at-field__label" for="fl-prov">Tỉnh / thành</label><div class="at-select"><select class="at-select__control" id="fl-prov" name="province"><option value="">Tất cả</option><option selected>Hà Nội</option><option>TP.HCM</option><option>Đà Nẵng</option></select></div></div>
+    <fieldset class="at-chip__group"><legend class="at-chip__legend">Trạng thái</legend><div class="at-chip__list"><label class="at-chip"><input class="at-chip__input" type="checkbox" name="status" value="online" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Online</span></label><label class="at-chip"><input class="at-chip__input" type="checkbox" name="status" value="offline" ><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Offline</span></label><label class="at-chip"><input class="at-chip__input" type="checkbox" name="status" value="error" ><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Có lỗi</span></label></div></fieldset>
+    <button class="at-btn" type="submit">Lọc</button>
+    <a class="at-btn at-btn--subtle at-btn--gray" href="#">Xoá bộ lọc</a>
+  </form>
+  <p role="status">3 / 43 màn hình · Hà Nội · Online</p>
+  <div class="at-table-wrap" data-at-table>
+    <table class="at-table">
+      <caption class="at-sr-only">Màn hình ở Hà Nội đang online</caption>
+      <thead><tr><th scope="col">Màn hình</th><th scope="col">Tỉnh / thành</th><th scope="col">Trạng thái</th><th scope="col" class="at-table__num">Lượt phát hôm nay</th></tr></thead>
+      <tbody>
+      <tr id="f-1"><td data-label="Màn hình"><a href="#">Royal City · LCD 04</a></td><td data-label="Tỉnh / thành">Hà Nội</td><td data-label="Trạng thái"><span class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Online</span></span></td><td class="at-table__num" data-label="Lượt phát hôm nay">2.310</td></tr>
+      <tr id="f-2"><td data-label="Màn hình"><a href="#">Vincom Bà Triệu · LED 01</a></td><td data-label="Tỉnh / thành">Hà Nội</td><td data-label="Trạng thái"><span class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Online</span></span></td><td class="at-table__num" data-label="Lượt phát hôm nay">1.204</td></tr>
+      <tr id="f-3"><td data-label="Màn hình"><a href="#">Aeon Long Biên · Kiosk 02</a></td><td data-label="Tỉnh / thành">Hà Nội</td><td data-label="Trạng thái"><span class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Online</span></span></td><td class="at-table__num" data-label="Lượt phát hôm nay">876</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

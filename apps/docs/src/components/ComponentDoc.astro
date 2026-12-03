@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { components } from "@adtrue/css/registry";
 import Demo from "./Demo.astro";
+import { guidePath, guides, href } from "./guides";
 
 interface Props {
   name: string;
@@ -37,6 +38,8 @@ const rows = [
   ...(c.extraClasses ?? []).map((x) => [L.extra, x]),
 ];
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+/** Guides (UI patterns, Scenarios, Foundations) that build with this component. */
+const usedIn = guides.filter((g) => g.meta.components.includes(c.name));
 /** Visual reference on mantine.dev (meta field `mantine`, e.g. "core/action-icon" → ActionIcon). */
 const mantine = c.mantine && { name: c.mantine.split("/").pop()!.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(""), url: `https://mantine.dev/${c.mantine}/` };
 ---
@@ -48,6 +51,12 @@ const mantine = c.mantine && { name: c.mantine.split("/").pop()!.split("-").map(
         {lang === "vi" ? "Tham khảo giao diện: Mantine " : "Visual reference: Mantine "}
         <a href={mantine.url} rel="external">{mantine.name}</a>
         {lang === "vi" ? " (chỉ tham khảo, dùng class AdTRUE)." : " (look only; use AdTRUE classes)."}
+      </p>
+    )}
+    {usedIn.length > 0 && (
+      <p class="at-doc-used-in">
+        {lang === "vi" ? "Dùng trong: " : "Used in: "}
+        {usedIn.map((g, i) => <>{i > 0 && ", "}<a href={href(lang, guidePath(g.meta.kind, g.meta.id))}>{g.meta.title}</a></>)}
       </p>
     )}
     <div class="at-doc-usage not-content">

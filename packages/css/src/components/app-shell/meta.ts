@@ -74,7 +74,8 @@ export default defineComponent({
     }
   ],
   "modifiers": [
-    "fit"
+    "fit",
+    "bottom-nav"
   ],
   "parents": [],
   "examples": [

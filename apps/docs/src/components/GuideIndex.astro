@@ -1,0 +1,14 @@
+---
+// Overview page of UI patterns or Scenarios: every guide of that kind with its one-line summary.
+import type { GuideKind } from "@adtrue/guides";
+import { guidePath, guides, href } from "./guides";
+
+interface Props {
+  kind: GuideKind;
+  lang: "vi" | "en";
+}
+const { kind, lang } = Astro.props;
+---
+<ul class="at-doc-guide-index">
+  {guides.filter((g) => g.meta.kind === kind).map((g) => <li><a href={href(lang, guidePath(kind, g.meta.id))}><strong>{g.meta.title}</strong></a>: {g.meta.summary[lang]}</li>)}
+</ul>

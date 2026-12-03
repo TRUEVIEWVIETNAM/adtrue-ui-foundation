@@ -7,6 +7,7 @@
   "scripts": {},
   "dependencies": {
     "@adtrue/css": "workspace:*",
+    "@adtrue/guides": "workspace:*",
     "@adtrue/icons": "workspace:*",
     "@adtrue/lint": "workspace:*",
     "@adtrue/tokens": "workspace:*"

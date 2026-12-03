@@ -1,0 +1,37 @@
+---
+// One example of a guide page: a live demo (Demo.astro) with a Do / Don't label; a don't also says why and which rules it breaks.
+import Demo from "./Demo.astro";
+import { findGuide } from "./guides";
+
+interface Props {
+  /** "<kind>/<id>" */
+  guide: string;
+  example: string;
+  lang: "vi" | "en";
+}
+const { guide, example, lang } = Astro.props;
+const g = findGuide(guide)!;
+const ex = g.meta.examples.find((e) => e.id === example)!;
+const L = lang === "vi" ? { do: "Nên", dont: "Không nên", breaks: "Vi phạm", none: "Lỗi này lint không bắt được." } : { do: "Do", dont: "Don't", breaks: "Breaks", none: "Lint cannot catch this one." };
+const id = `gx-${g.meta.id}-${ex.id}`;
+---
+<div class="at-doc-guide-ex" data-at-dont={ex.kind === "dont" ? "" : undefined} data-kind={ex.kind}>
+  {ex.kind !== "example" && (
+    <p class="at-doc-guide-ex__label not-content at-root">
+      <span class={`at-badge ${ex.kind === "dont" ? "at-badge--danger" : "at-badge--success"}`}>{ex.kind === "dont" ? L.dont : L.do}</span>
+    </p>
+  )}
+  <Demo id={id} title={ex.title[lang]} html={g.html[ex.id]} lang={lang} />
+  {ex.kind === "dont" && (
+    <p class="at-doc-guide-ex__why">
+      {ex.why?.[lang]}{" "}
+      {ex.breaks?.length ? <>{L.breaks}: {ex.breaks.map((r, i) => <>{i > 0 && ", "}<code>{r}</code></>)}.</> : L.none}
+    </p>
+  )}
+</div>
+<style>
+  .at-doc-guide-ex { margin-block: 1.5rem; }
+  .at-doc-guide-ex[data-at-dont] { border-inline-start: 3px solid var(--at-color-danger); padding-inline-start: 0.75rem; }
+  .at-doc-guide-ex[data-kind="do"] { border-inline-start: 3px solid var(--at-color-success); padding-inline-start: 0.75rem; }
+  .at-doc-guide-ex__label { margin: 0 0 0.5rem; background: transparent; }
+</style>
