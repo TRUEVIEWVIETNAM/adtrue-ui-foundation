@@ -10,6 +10,27 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.4.0 (2026-12-03)
+
+F4 và F5 từ feedback ATT MCP Hub.
+
+### Breaking (ngoại lệ trong bản minor)
+
+Chính sách phiên bản chỉ cho bỏ tên ở bản major; bản này là ngoại lệ có chủ đích vì chưa dự án nào tích hợp AdTRUE UI.
+
+- **Sprite chỉ còn icon mà hệ thống dùng** (66 → 50): bỏ `affiliate`, `apps`, `arrow-down`, `clock`, `keyboard`, `loader-2`, `logout`, `mail`, `message`, `minus`, `moon`, `network`, `photo`, `sun`, `tag`, `world`. Một test quét repo giữ sprite đúng bằng tập icon được dùng.
+- **Cách thay:** dự án cần các icon này, hay bất kỳ icon Tabler nào khác, thì tự cài Tabler Icons: `@tabler/icons-react` cho Next.js, SVG từ `@tabler/icons` (gói thành `<symbol>` nét 1.5) cho dự án render phía server, luôn với class `at-icon`; không dùng bộ icon khác, không CDN. `adtrue-ui check` báo tên đã bỏ kèm hướng dẫn. AT-ICON-01, trang Icons, `tokens.md` và các recipe ghi rõ quy tắc này.
+
+### Thêm
+
+- **Prop `icon` của component React** (Sidebar, IconButton, menu, BottomNav, Topbar, ThemeIcon, Notification, FileCard, Attachment) nhận cả tên trong sprite lẫn một icon element, ví dụ `<IconKey className="at-icon" stroke={1.5} />` từ `@tabler/icons-react`.
+- **Bảng cột đầu cố định:** `at-table--sticky-first-col` (React `<Table stickyFirstCol>`, thêm `stickyHeader`). Cột đầu, và cột chọn hàng trước nó, đứng yên khi cuộn ngang; dùng cùng `at-table--sticky-header` thì khung bảng cuộn bên trong (cao tối đa 70vh), ô góc nằm trên cả hai; thanh công cụ và thanh thao tác hàng loạt không trôi ngang; điện thoại vẫn xếp thẻ.
+- **Thẻ chọn:** `at-radio-card` và `at-checkbox-card` (React `RadioCard`, `CheckboxCard`, `RadioCardGroup`, `CheckboxCardGroup`): lựa chọn có tiêu đề và mô tả, cả thẻ bấm được, chọn bằng `:has(:checked)`, không cần JavaScript; có trạng thái vừa chọn vừa khoá. Guide Forms chỉ khi nào dùng.
+
+### Thay đổi giao diện
+
+Không có.
+
 ## 1.3.0 (2026-12-03)
 
 Đợt 1 feedback từ ATT MCP Hub và tầng design language.
