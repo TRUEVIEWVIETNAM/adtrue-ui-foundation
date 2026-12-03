@@ -35,7 +35,7 @@ To upgrade, change `V` and run the block again, then delete the old `third_party
 Copy this file as `web/assets.go` (Go 1.22 or newer). It reads the version from the embedded `VERSION`, serves the files at `/adtrue-ui/<version>/…` with a one-year immutable cache (a new version is a new URL) and gives templates two helpers:
 
 - `atAsset "adtrue.css"`: the versioned URL of a file.
-- `atIcon "users" 20`: the icon markup (`<svg class="at-icon" … aria-hidden="true">` with the sprite `<use>`), so templates never type it by hand (AT-ICON-01, AT-ARIA-01).
+- `atIcon "users" 20`: the icon markup (`<svg class="at-icon" … aria-hidden="true">` with the sprite `<use>`), so templates never type it by hand (AT-ICON-01, AT-ARIA-01). A name the sprite does not have is read from `web/static/icons/<name>.svg` (a Tabler file copied unchanged) and inlined; an unknown name renders nothing.
 
 ```go
 {{GO_ASSETS}}
@@ -97,7 +97,7 @@ node third_party/adtrue-ui-{{VERSION}}/bin/adtrue-ui.mjs check web/templates --f
 
 ## Pitfalls
 
-- Icons: `atIcon` and `#at-icon-<name>` only know the names listed in `tokens.md` (the system's own icons). For any other icon, add `@tabler/icons` as a dev dependency, merge the outline SVGs you need into a project sprite in `web/static/`, each as `<symbol id="app-icon-<name>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">` (the raw files are stroke 2 with no id), and render them with class `at-icon`; never a CDN.
+- Icons: `atIcon` draws the names listed in `tokens.md` (the system's own icons) from the AdTRUE sprite. For any other Tabler icon, add `@tabler/icons` as a dev dependency and copy its outline SVG unchanged into `web/static/icons/<name>.svg` (the package's `icons/outline/key.svg` becomes `web/static/icons/key.svg`): `atIcon "key" 20` inlines it with class `at-icon`, which sets the 1.5 stroke. Never another icon set or a CDN.
 - Content Security Policy: the files load nothing from other hosts and the CSS only uses `url(./fonts/…)` and `data:` images, so `default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:` is enough, with two exceptions. Add `script-src 'self'` when you load `adtrue.js`. Add `style-src-attr 'unsafe-inline'` when a page shows `at-progress` (also inside `at-attachment`): its value is the attribute `style="--at-progress: 40%"`, which a strict policy blocks (the bar then shows 0%). `adtrue.js` itself sets styles through the DOM, which CSP allows.
 - Never edit files under `web/static/adtrue-ui/`: the next install overwrites them. Put project CSS in its own file.
 - Build modifier classes from a fixed set (`success`, `warning`, `danger`, `info`); never from user input.

@@ -120,6 +120,16 @@ describe("release pack", () => {
     expect(agents).toContain("node_modules/@adtrue/ui/ai");
   });
 
+  it("zip and @adtrue/ui carry the same files (only package.json differs)", () => {
+    const zip = unzipSync(readFileSync(join(out, zipName(v))));
+    const root = `adtrue-ui-${v}/`;
+    const zipFiles = Object.keys(zip).filter((n) => !n.endsWith("/")).map((n) => n.slice(root.length)).sort();
+    const uiFiles = tgzList(join(out, uiTarballName(v))).filter((p) => !p.endsWith("/")).map((p) => p.slice("package/".length)).filter((p) => p !== "package.json").sort();
+    expect(zipFiles).toContain("tokens.css");
+    expect(zipFiles).toContain("tailwind.css");
+    expect(zipFiles).toEqual(uiFiles);
+  });
+
   it("zip is self-contained", () => {
     const zip = unzipSync(readFileSync(join(out, zipName(v))));
     const root = `adtrue-ui-${v}/`;
@@ -185,6 +195,20 @@ describe("release sources are committed", () => {
       expect(spawnSync("git", ["check-ignore", "-q", f], { cwd: repo }).status, f).toBe(1);
     }
     expect(spawnSync("git", ["check-ignore", "-q", "release/adtrue-ui-dist-1.0.0.zip"], { cwd: repo }).status).toBe(0);
+  });
+});
+
+describe("docs deploy only a released version (G1 from the Hub feedback)", () => {
+  const pages = readFileSync(join(repo, ".github", "workflows", "pages.yml"), "utf8");
+  const release = readFileSync(join(repo, ".github", "workflows", "release.yml"), "utf8");
+  it("Pages checks that the repo's version has a GitHub Release before building and deploying", () => {
+    expect(pages).toContain('gh release view "v$v"');
+    expect(pages).toMatch(/if: steps\.released\.outputs\.ok == 'true'/);
+    expect(pages).toMatch(/deploy:[\s\S]*if: needs\.build\.outputs\.released == 'true'/);
+  });
+  it("Release runs the Pages workflow once the GitHub Release exists", () => {
+    expect(release).toMatch(/gh release create[\s\S]*gh workflow run pages\.yml --ref main/);
+    expect(release).toContain("actions: write");
   });
 });
 

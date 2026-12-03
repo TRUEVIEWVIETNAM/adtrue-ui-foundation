@@ -221,8 +221,7 @@ Tabler Icons (outline, stroke 1.5, MIT). The vendored sprite holds only the icon
 Any other icon: install Tabler Icons in the project, never another icon set or a CDN, and give the svg the class `at-icon` so it takes the AdTRUE size and colour.
 
 - Next.js / React: `pnpm add @tabler/icons-react`, then `import { IconKey } from "@tabler/icons-react"` and `<IconKey className="at-icon" size={20} stroke={1.5} aria-hidden />` (the bundler keeps only the icons you import).
-- Server-rendered (Go, Drupal, Laravel, static HTML): add `@tabler/icons` as a dev dependency, take the outline SVG you need (`@tabler/icons/icons/outline/<name>.svg` inside the package). The raw files draw at stroke 2 and have no id: wrap each one as `<symbol id="app-icon-<name>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">…paths…</symbol>` in a project sprite (`app-icons.svg`), or inline the svg with `stroke-width="1.5"`. Then render `<svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/static/app-icons.svg#app-icon-key"/></svg>`. The checker does not check these.
-
+- Server-rendered (Go, Drupal, Laravel, static HTML): add `@tabler/icons` as a dev dependency and copy the outline SVG files you need (`@tabler/icons/icons/outline/<name>.svg` inside the package) unchanged into the project's static files, then inline them with `class="at-icon"`, `aria-hidden="true"` and the size. `.at-icon` sets `stroke-width: 1.5`, which overrides the files' `stroke-width="2"`, so no editing is needed. The Go recipe's `atIcon` does this for files in `web/static/icons/`. The checker does not check these.
 ```html
 <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg>
 ```

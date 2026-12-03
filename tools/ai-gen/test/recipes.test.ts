@@ -160,7 +160,10 @@ describe("go recipe", () => {
     writeFileSync(join(dir, "go.mod"), "module example.com/app\n\ngo 1.22\n");
     writeFileSync(join(web, "assets.go"), code!);
     writeFileSync(join(web, "static", "adtrue-ui", "adtrue.css"), ".at-root{}\n");
-    writeFileSync(join(web, "static", "adtrue-ui", "icons", "sprite.svg"), "<svg/>\n");
+    writeFileSync(join(web, "static", "adtrue-ui", "icons", "sprite.svg"), '<svg><symbol id="at-icon-users" viewBox="0 0 24 24"><path d="M1 1"/></symbol></svg>\n');
+    // A raw Tabler outline file, copied unchanged from @tabler/icons/icons/outline.
+    mkdirSync(join(web, "static", "icons"), { recursive: true });
+    writeFileSync(join(web, "static", "icons", "key.svg"), '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-key"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M16.5 3.8l3.6 3.6" /></svg>\n');
     writeFileSync(join(web, "static", "adtrue-ui", "VERSION"), `${v}\n`);
     writeFileSync(join(web, "assets_test.go"), `package web
 
@@ -219,6 +222,24 @@ func TestFuncs(t *testing.T) {
 	}
 	if strings.Contains(out, \`onload="1"\`) {
 		t.Fatalf("icon name not escaped: %s", out)
+	}
+}
+
+func TestTablerFallback(t *testing.T) {
+	out := string(AdtrueFuncs()["atIcon"].(func(string, int) template.HTML)("key", 20))
+	for _, s := range []string{\`class="at-icon"\`, \`width="20"\`, \`aria-hidden="true"\`, \`d="M16.5 3.8l3.6 3.6"\`} {
+		if !strings.Contains(out, s) {
+			t.Fatalf("missing %s in %s", s, out)
+		}
+	}
+	if strings.Contains(out, "icon-tabler") || strings.Contains(out, \`stroke-width="2"\`) {
+		t.Fatalf("raw svg root kept: %s", out)
+	}
+	if got := AdtrueFuncs()["atIcon"].(func(string, int) template.HTML)("../assets", 20); got != "" {
+		t.Fatalf("path traversal: %s", got)
+	}
+	if got := AdtrueFuncs()["atIcon"].(func(string, int) template.HTML)("nope", 20); got != "" {
+		t.Fatalf("unknown icon: %s", got)
 	}
 }
 `);

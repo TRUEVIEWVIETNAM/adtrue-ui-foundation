@@ -77,7 +77,7 @@ function runtimeFiles(repo: string, version: string): Record<string, Uint8Array>
   const add = (name: string, data: Uint8Array | string) => (files[name] = typeof data === "string" ? new TextEncoder().encode(data) : data);
   for (const f of ["adtrue.css", "adtrue.min.css", "adtrue-reset.css", "adtrue.js", "adtrue.esm.js"]) add(f, readFileSync(join(css, f)));
   for (const d of ["fonts", "icons", "brand", "components"]) for (const f of walk(join(css, d))) add(`${d}/${f}`, readFileSync(join(css, d, f)));
-  add("tokens.json", readFileSync(join(repo, "packages", "tokens", "dist", "tokens.json")));
+  for (const f of ["tokens.json", "tokens.css", "tailwind.css"]) add(f, readFileSync(join(repo, "packages", "tokens", "dist", f)));
   for (const f of walk(join(repo, "ai"))) add(`ai/${f}`, readFileSync(join(repo, "ai", f)));
   add("bin/adtrue-ui.mjs", readFileSync(join(repo, "packages", "lint", "dist", "cli.js")));
   add("VERSION", `${version}\n`);
@@ -104,8 +104,6 @@ function distZip(repo: string, opts: PackOptions): string {
 /** @adtrue/ui: the dist zip as one npm tarball, with no dependencies (examples stay on the docs site). */
 function uiPackage(repo: string, opts: PackOptions): string {
   const files = runtimeFiles(repo, opts.version);
-  const tokens = join(repo, "packages", "tokens", "dist");
-  for (const f of ["tokens.css", "tailwind.css"]) files[f] = readFileSync(join(tokens, f));
   files["manifest.json"] = new TextEncoder().encode(manifest(files, opts));
   const json = {
     name: "@adtrue/ui",

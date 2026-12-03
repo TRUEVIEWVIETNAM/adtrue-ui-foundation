@@ -70,8 +70,11 @@ describe("choice card AI docs list their props", () => {
       expect(files[f], f).not.toContain("No own props");
     }
   });
-  it("server-side Tabler guidance builds stroke-1.5 symbols with ids", () => {
-    expect(files["tokens.md"]).toContain('<symbol id="app-icon-');
-    expect(files["tokens.md"]).toContain('stroke-width="1.5"');
+  it("server-side Tabler guidance: raw SVG files unchanged, class at-icon sets the 1.5 stroke", () => {
+    expect(files["tokens.md"]).toContain("unchanged");
+    expect(files["tokens.md"]).toContain("stroke-width: 1.5");
+    expect(files["tokens.md"]).not.toContain("<symbol id=");
+    expect(files["recipes/go-html-template.md"]).toContain("web/static/icons/");
+    expect(files["recipes/go-html-template.md"]).not.toContain("<symbol id=");
   });
 });

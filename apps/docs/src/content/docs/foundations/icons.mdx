@@ -8,7 +8,7 @@ Icon của AdTRUE UI là [Tabler Icons](https://tabler.io/icons) bản **outline
 **Icon khác: dự án tự cài Tabler.** Không dùng bộ icon khác, không tải từ CDN; luôn gắn class `at-icon` để icon nhận đúng cỡ và màu.
 
 - Next.js / React: `pnpm add @tabler/icons-react`, rồi `import { IconKey } from "@tabler/icons-react"` và `<IconKey className="at-icon" size={20} stroke={1.5} aria-hidden />`. Bundler chỉ giữ icon được import.
-- Render phía server (Go, Drupal, Laravel, HTML tĩnh): thêm `@tabler/icons` làm dev dependency, lấy file SVG outline cần dùng (`@tabler/icons/icons/outline/<tên>.svg` trong gói). File gốc vẽ nét 2 và không có id, nên gói mỗi file thành `<symbol id="app-icon-<tên>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">` trong sprite riêng của dự án, rồi dùng `<svg class="at-icon" …><use href="app-icons.svg#app-icon-key"/></svg>`. Checker không kiểm các icon này.
+- Render phía server (Go, Drupal, Laravel, HTML tĩnh): thêm `@tabler/icons` làm dev dependency, chép **nguyên văn** file SVG outline cần dùng (`@tabler/icons/icons/outline/<tên>.svg` trong gói) vào thư mục tĩnh của dự án, rồi chèn thẳng vào trang với `class="at-icon"` và `aria-hidden="true"`. Lớp `.at-icon` đặt `stroke-width: 1.5`, thắng thuộc tính `stroke-width="2"` trong file, nên không phải sửa file. Hàm `atIcon` trong recipe Go làm sẵn việc này cho file trong `web/static/icons/`. Checker không kiểm các icon này.
 
 ```html
 <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false">

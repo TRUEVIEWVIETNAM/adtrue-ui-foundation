@@ -36,7 +36,7 @@ To upgrade, change `V` and run the block again, then delete the old `third_party
 Copy this file as `web/assets.go` (Go 1.22 or newer). It reads the version from the embedded `VERSION`, serves the files at `/adtrue-ui/<version>/…` with a one-year immutable cache (a new version is a new URL) and gives templates two helpers:
 
 - `atAsset "adtrue.css"`: the versioned URL of a file.
-- `atIcon "users" 20`: the icon markup (`<svg class="at-icon" … aria-hidden="true">` with the sprite `<use>`), so templates never type it by hand (AT-ICON-01, AT-ARIA-01).
+- `atIcon "users" 20`: the icon markup (`<svg class="at-icon" … aria-hidden="true">` with the sprite `<use>`), so templates never type it by hand (AT-ICON-01, AT-ARIA-01). A name the sprite does not have is read from `web/static/icons/<name>.svg` (a Tabler file copied unchanged) and inlined; an unknown name renders nothing.
 
 ```go
 package web
@@ -47,16 +47,34 @@ import (
 	"html/template"
 	"io/fs"
 	"net/http"
+	"regexp"
 	"strings"
 )
 
 // AdtruePattern is the ServeMux pattern for AdtrueHandler (GET only, so it sits next to "GET /").
 const AdtruePattern = "GET /adtrue-ui/"
 
-//go:embed static/adtrue-ui
+// static/adtrue-ui holds the AdTRUE UI files (install script); static/icons holds Tabler SVG files the project
+// copies unchanged from @tabler/icons/icons/outline for icons the AdTRUE sprite does not have.
+//
+//go:embed static
 var adtrueEmbed embed.FS
 
 var adtrueFiles = mustSub(adtrueEmbed, "static/adtrue-ui")
+var tablerFiles = mustSub(adtrueEmbed, "static/icons")
+
+// spriteIcons: the names the AdTRUE sprite holds (ids at-icon-<name>).
+var spriteIcons = func() map[string]bool {
+	names := map[string]bool{}
+	b, _ := fs.ReadFile(adtrueFiles, "icons/sprite.svg")
+	for _, m := range regexp.MustCompile(`id="at-icon-([a-z0-9-]+)"`).FindAllSubmatch(b, -1) {
+		names[string(m[1])] = true
+	}
+	return names
+}()
+
+var svgRoot = regexp.MustCompile(`(?s)^\s*<svg[^>]*>`)
+var iconName = regexp.MustCompile(`^[a-z0-9]+(?:-[a-z0-9]+)*$`)
 
 // AdtrueVersion is read from static/adtrue-ui/VERSION, written by the install script.
 var AdtrueVersion = mustVersion(adtrueFiles)
@@ -98,14 +116,27 @@ func AdtrueHandler() http.Handler {
 // AdtrueFuncs adds atAsset and atIcon to templates: tmpl.Funcs(web.AdtrueFuncs()).
 //
 //	<link rel="stylesheet" href="{{atAsset "adtrue.css"}}">
-//	{{atIcon "users" 20}}
+//	{{atIcon "users" 20}}  (sprite)   {{atIcon "key" 20}}  (static/icons/key.svg, from @tabler/icons)
 func AdtrueFuncs() template.FuncMap {
 	return template.FuncMap{
 		"atAsset": func(name string) string { return adtruePrefix + strings.TrimPrefix(name, "/") },
+		// A sprite name draws from the AdTRUE sprite; any other name inlines static/icons/<name>.svg (a raw Tabler file):
+		// its root is replaced, so the class at-icon sets size, colour and the 1.5 stroke. Unknown names render nothing.
 		"atIcon": func(name string, size int) template.HTML {
-			return template.HTML(fmt.Sprintf(
-				`<svg class="at-icon" width="%d" height="%d" aria-hidden="true" focusable="false"><use href="%sicons/sprite.svg#at-icon-%s"></use></svg>`,
-				size, size, adtruePrefix, template.HTMLEscapeString(name)))
+			if spriteIcons[name] {
+				return template.HTML(fmt.Sprintf(
+					`<svg class="at-icon" width="%d" height="%d" aria-hidden="true" focusable="false"><use href="%sicons/sprite.svg#at-icon-%s"></use></svg>`,
+					size, size, adtruePrefix, template.HTMLEscapeString(name)))
+			}
+			if !iconName.MatchString(name) {
+				return ""
+			}
+			b, err := fs.ReadFile(tablerFiles, name+".svg")
+			if err != nil {
+				return ""
+			}
+			root := fmt.Sprintf(`<svg class="at-icon" width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">`, size, size)
+			return template.HTML(svgRoot.ReplaceAllLiteralString(string(b), root))
 		},
 	}
 }
@@ -167,7 +198,7 @@ node third_party/adtrue-ui-1.5.0/bin/adtrue-ui.mjs check web/templates --format 
 
 ## Pitfalls
 
-- Icons: `atIcon` and `#at-icon-<name>` only know the names listed in `tokens.md` (the system's own icons). For any other icon, add `@tabler/icons` as a dev dependency, merge the outline SVGs you need into a project sprite in `web/static/`, each as `<symbol id="app-icon-<name>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">` (the raw files are stroke 2 with no id), and render them with class `at-icon`; never a CDN.
+- Icons: `atIcon` draws the names listed in `tokens.md` (the system's own icons) from the AdTRUE sprite. For any other Tabler icon, add `@tabler/icons` as a dev dependency and copy its outline SVG unchanged into `web/static/icons/<name>.svg` (the package's `icons/outline/key.svg` becomes `web/static/icons/key.svg`): `atIcon "key" 20` inlines it with class `at-icon`, which sets the 1.5 stroke. Never another icon set or a CDN.
 - Content Security Policy: the files load nothing from other hosts and the CSS only uses `url(./fonts/…)` and `data:` images, so `default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:` is enough, with two exceptions. Add `script-src 'self'` when you load `adtrue.js`. Add `style-src-attr 'unsafe-inline'` when a page shows `at-progress` (also inside `at-attachment`): its value is the attribute `style="--at-progress: 40%"`, which a strict policy blocks (the bar then shows 0%). `adtrue.js` itself sets styles through the DOM, which CSP allows.
 - Never edit files under `web/static/adtrue-ui/`: the next install overwrites them. Put project CSS in its own file.
 - Build modifier classes from a fixed set (`success`, `warning`, `danger`, `info`); never from user input.

@@ -6,16 +6,34 @@ import (
 	"html/template"
 	"io/fs"
 	"net/http"
+	"regexp"
 	"strings"
 )
 
 // AdtruePattern is the ServeMux pattern for AdtrueHandler (GET only, so it sits next to "GET /").
 const AdtruePattern = "GET /adtrue-ui/"
 
-//go:embed static/adtrue-ui
+// static/adtrue-ui holds the AdTRUE UI files (install script); static/icons holds Tabler SVG files the project
+// copies unchanged from @tabler/icons/icons/outline for icons the AdTRUE sprite does not have.
+//
+//go:embed static
 var adtrueEmbed embed.FS
 
 var adtrueFiles = mustSub(adtrueEmbed, "static/adtrue-ui")
+var tablerFiles = mustSub(adtrueEmbed, "static/icons")
+
+// spriteIcons: the names the AdTRUE sprite holds (ids at-icon-<name>).
+var spriteIcons = func() map[string]bool {
+	names := map[string]bool{}
+	b, _ := fs.ReadFile(adtrueFiles, "icons/sprite.svg")
+	for _, m := range regexp.MustCompile(`id="at-icon-([a-z0-9-]+)"`).FindAllSubmatch(b, -1) {
+		names[string(m[1])] = true
+	}
+	return names
+}()
+
+var svgRoot = regexp.MustCompile(`(?s)^\s*<svg[^>]*>`)
+var iconName = regexp.MustCompile(`^[a-z0-9]+(?:-[a-z0-9]+)*$`)
 
 // AdtrueVersion is read from static/adtrue-ui/VERSION, written by the install script.
 var AdtrueVersion = mustVersion(adtrueFiles)
@@ -57,14 +75,27 @@ func AdtrueHandler() http.Handler {
 // AdtrueFuncs adds atAsset and atIcon to templates: tmpl.Funcs(web.AdtrueFuncs()).
 //
 //	<link rel="stylesheet" href="{{atAsset "adtrue.css"}}">
-//	{{atIcon "users" 20}}
+//	{{atIcon "users" 20}}  (sprite)   {{atIcon "key" 20}}  (static/icons/key.svg, from @tabler/icons)
 func AdtrueFuncs() template.FuncMap {
 	return template.FuncMap{
 		"atAsset": func(name string) string { return adtruePrefix + strings.TrimPrefix(name, "/") },
+		// A sprite name draws from the AdTRUE sprite; any other name inlines static/icons/<name>.svg (a raw Tabler file):
+		// its root is replaced, so the class at-icon sets size, colour and the 1.5 stroke. Unknown names render nothing.
 		"atIcon": func(name string, size int) template.HTML {
-			return template.HTML(fmt.Sprintf(
-				`<svg class="at-icon" width="%d" height="%d" aria-hidden="true" focusable="false"><use href="%sicons/sprite.svg#at-icon-%s"></use></svg>`,
-				size, size, adtruePrefix, template.HTMLEscapeString(name)))
+			if spriteIcons[name] {
+				return template.HTML(fmt.Sprintf(
+					`<svg class="at-icon" width="%d" height="%d" aria-hidden="true" focusable="false"><use href="%sicons/sprite.svg#at-icon-%s"></use></svg>`,
+					size, size, adtruePrefix, template.HTMLEscapeString(name)))
+			}
+			if !iconName.MatchString(name) {
+				return ""
+			}
+			b, err := fs.ReadFile(tablerFiles, name+".svg")
+			if err != nil {
+				return ""
+			}
+			root := fmt.Sprintf(`<svg class="at-icon" width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">`, size, size)
+			return template.HTML(svgRoot.ReplaceAllLiteralString(string(b), root))
 		},
 	}
 }

@@ -15,14 +15,29 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      released: ${{ steps.released.outputs.ok }}
     steps:
       - uses: actions/checkout@v4
+      # The docs name the version and link its downloads: deploy only once that version has a GitHub Release.
+      # (Release runs this workflow again when it has created one.)
+      - name: Is this version released?
+        id: released
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="$(node -p "require('./packages/css/package.json').version")"
+          if gh release view "v$v" > /dev/null 2>&1; then echo ok=true >> "$GITHUB_OUTPUT"; else echo "::notice::v$v has no GitHub Release yet: docs not deployed"; echo ok=false >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
+        if: steps.released.outputs.ok == 'true'
         with:
           node-version: 22
       - run: corepack enable
+        if: steps.released.outputs.ok == 'true'
       - run: pnpm install --frozen-lockfile
+        if: steps.released.outputs.ok == 'true'
       - name: Build packages, ai/ and docs for the Pages base path
+        if: steps.released.outputs.ok == 'true'
         # A custom domain (repository variable DOCS_CNAME, set together with Settings → Pages → Custom domain)
         # serves the site at the domain root; otherwise it lives under /adtrue-ui-foundation/ on github.io.
         run: |
@@ -31,11 +46,14 @@ jobs:
         env:
           DOCS_CNAME: ${{ vars.DOCS_CNAME }}
       - uses: actions/configure-pages@v5
+        if: steps.released.outputs.ok == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.released.outputs.ok == 'true'
         with:
           path: apps/docs/dist
   deploy:
     needs: build
+    if: needs.build.outputs.released == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

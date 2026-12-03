@@ -6,4 +6,6 @@
   /* Tabler Icons are stroked outlines: the sprite symbols carry fill="none", the stroke follows the text color. */
   fill: none;
   stroke: currentColor;
+  /* AdTRUE draws Tabler at 1.5; a CSS value beats the stroke-width="2" attribute of a raw Tabler file. */
+  stroke-width: 1.5;
 }
