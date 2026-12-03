@@ -10,6 +10,15 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.5.1 (2026-12-03)
+
+Sửa theo đợt 2 feedback ATT MCP Hub.
+
+- **Docs chỉ đăng phiên bản đã phát hành (G1):** trước đây docs được deploy mỗi lần push `main`, nên ghi phiên bản mới (và link tải) khoảng 10 phút trước khi GitHub Release có file. Giờ workflow Pages chỉ deploy khi phiên bản trong repo đã có GitHub Release, và workflow Release gọi lại Pages ngay sau khi tạo bản phát hành.
+- **Zip dist có đủ `tokens.css` và `tailwind.css` (G3),** như gói `@adtrue/ui`; một test giữ hai bản cùng bộ file.
+- **Icon Tabler dùng nguyên văn (G4):** lớp `.at-icon` đặt `stroke-width: 1.5`, nên file SVG gốc của `@tabler/icons` (nét 2) gắn `class="at-icon"` là về đúng nét chuẩn, không phải sửa file hay gói thành sprite. `atIcon` trong recipe Go chèn `web/static/icons/<tên>.svg` khi sprite không có tên đó. Trang Icons, `tokens.md` và các recipe cập nhật theo.
+- **Thay đổi giao diện:** không có (icon trong sprite vốn đã nét 1.5).
+
 ## 1.5.0 (2026-12-03)
 
 F6 (thu nhỏ) từ feedback ATT MCP Hub: tìm class Tailwind đã chết khi chuyển sang AdTRUE UI.
