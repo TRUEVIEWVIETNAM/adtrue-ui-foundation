@@ -10,6 +10,11 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.6.1 (2026-12-04)
+
+- **Bản nén sẵn cho dịch vụ Go:** `http.FileServer` của Go không tự nén, nên trước đây CSS đi nguyên 167 KB. Zip dist và gói `@adtrue/ui` giờ có bản `.br` và `.gz` của `adtrue.css`, `adtrue.min.css`, `adtrue-reset.css`, `adtrue.js` và `icons/sprite.svg`. `AdtrueHandler` trong `assets.go` mẫu gửi bản `.br`, hoặc `.gz`, theo `Accept-Encoding` của trình duyệt (kèm `Content-Encoding` và `Vary: Accept-Encoding`); file không có bản nén thì gửi bản gốc. `adtrue.min.css` còn khoảng 21 KB với gzip, ít hơn với brotli. Khối cài trong recipe Go chép cả các bản nén.
+- **Thay đổi giao diện:** không có.
+
 ## 1.6.0 (2026-12-04)
 
 G2 từ đợt 2 feedback ATT MCP Hub: `adtrue-ui check --migrate` hiểu ngữ cảnh dự án.
