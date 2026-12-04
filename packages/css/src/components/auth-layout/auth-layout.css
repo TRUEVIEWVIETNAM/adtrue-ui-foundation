@@ -19,7 +19,7 @@
 }
 .at-auth__brand-logo {
   display: block;
-  height: var(--at-space-8);
+  height: var(--at-space-10);
   width: auto;
 }
 .at-auth__pitch {
@@ -29,15 +29,79 @@
   font-size: var(--at-font-size-lg);
   line-height: var(--at-line-height-lg);
 }
+/* Product label over the headline (spec 2026-12-04-auth-layout). Shown from 768px up. */
+.at-auth__eyebrow {
+  display: none;
+  margin: 0;
+  color: var(--at-color-sidebar-focus-ring);
+  font-size: var(--at-font-size-xs);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* A paragraph, not a heading: the card title is the page's h1. */
+.at-auth__headline {
+  max-width: 440px;
+  margin: 0;
+  color: var(--at-color-sidebar-active-text);
+  font-size: var(--at-font-size-lg);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-lg);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.at-auth__headline em {
+  color: var(--at-color-sidebar-focus-ring);
+  font-style: normal;
+}
+.at-auth__showcase {
+  display: none;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--at-space-3);
+  margin-top: auto;
+}
+.at-auth__tile {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--at-space-2);
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--at-space-3);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text);
+  font-size: var(--at-font-size-sm);
+  line-height: var(--at-line-height-sm);
+  overflow-wrap: anywhere;
+}
+.at-auth__tile > * {
+  margin: 0;
+}
+.at-auth__tile--subtle {
+  border: 1px solid var(--at-color-sidebar-text-muted);
+  background-color: var(--at-color-sidebar-active-bg);
+  color: var(--at-color-sidebar-text);
+}
+/* Two flat circles, one bigger tone of navy; drawn only where the panel is a column. */
+.at-auth__brand::before,
+.at-auth__brand::after {
+  display: none;
+}
 .at-auth__main {
   box-sizing: border-box;
   display: flex;
   flex: 1;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: var(--at-space-6);
   width: 100%;
   padding: var(--at-space-8) var(--at-space-4);
 }
+/* A flat bordered card (no shadow), like the other cards of the system. */
 .at-auth__card {
   box-sizing: border-box;
   display: flex;
@@ -45,6 +109,10 @@
   gap: var(--at-space-4);
   width: 100%;
   max-width: 400px;
+  padding: var(--at-space-6);
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-lg);
+  background-color: var(--at-color-surface);
 }
 .at-auth__title {
   margin: 0;
@@ -52,6 +120,60 @@
   font-weight: var(--at-font-weight-semibold);
   line-height: var(--at-line-height-2xl);
   overflow-wrap: anywhere;
+}
+.at-auth__desc {
+  margin: 0;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+  line-height: var(--at-line-height-sm);
+  overflow-wrap: anywhere;
+}
+/* The description belongs to the title: 4px under it instead of the card's 16px gap. */
+.at-auth__title + .at-auth__desc {
+  margin-top: calc(-1 * var(--at-space-3));
+}
+.at-auth__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--at-space-2);
+}
+.at-auth__row a {
+  color: var(--at-color-link);
+  font-size: var(--at-font-size-sm);
+}
+.at-auth__note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--at-space-2);
+  margin: 0;
+  padding-top: var(--at-space-4);
+  border-top: 1px solid var(--at-color-border);
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+  line-height: var(--at-line-height-sm);
+  overflow-wrap: anywhere;
+}
+.at-auth__note > .at-icon {
+  flex-shrink: 0;
+  /* As tall as one line, so the icon centres on the first line. */
+  height: calc(var(--at-line-height-sm) * 1em);
+}
+.at-auth__legal {
+  margin: 0;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  line-height: var(--at-line-height-xs);
+  text-align: center;
+}
+/* Same colour as the text, so the underline is what marks them as links (WCAG 1.4.1). */
+.at-auth__legal a {
+  color: inherit;
+  text-decoration: underline;
+}
+.at-auth__legal a:hover {
+  color: var(--at-color-text);
 }
 .at-auth__form {
   display: flex;
@@ -72,17 +194,59 @@
     flex-direction: row;
   }
   .at-auth__brand {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: var(--at-space-4);
     width: 40%;
     max-width: 560px;
     padding: var(--at-space-12);
   }
+  .at-auth__brand::before,
+  .at-auth__brand::after {
+    content: "";
+    display: block;
+    position: absolute;
+    z-index: -1;
+    border-radius: var(--at-radius-full);
+    background-color: var(--at-color-sidebar-active-bg);
+    pointer-events: none;
+  }
+  .at-auth__brand::before {
+    top: -20%;
+    right: -25%;
+    width: 60%;
+    aspect-ratio: 1;
+  }
+  .at-auth__brand::after {
+    bottom: -15%;
+    left: -15%;
+    width: 40%;
+    aspect-ratio: 1;
+  }
+  .at-auth__brand-logo {
+    height: var(--at-space-12);
+    margin-bottom: var(--at-space-6);
+  }
+  .at-auth__eyebrow,
   .at-auth__pitch {
     display: block;
   }
+  .at-auth__headline {
+    font-size: var(--at-font-size-2xl);
+    line-height: var(--at-line-height-2xl);
+  }
+  .at-auth__showcase {
+    display: flex;
+    padding-top: var(--at-space-6);
+  }
   .at-auth__main {
     width: auto;
+  }
+  .at-auth__card {
+    padding: var(--at-space-8);
   }
 }

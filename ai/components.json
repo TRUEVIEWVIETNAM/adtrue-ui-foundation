@@ -6020,10 +6020,20 @@
         "card",
         "title",
         "form",
-        "foot"
+        "foot",
+        "eyebrow",
+        "headline",
+        "showcase",
+        "tile",
+        "desc",
+        "row",
+        "note",
+        "legal"
       ],
       "freeElements": [],
-      "extraClasses": [],
+      "extraClasses": [
+        "at-auth__tile--subtle"
+      ],
       "states": [],
       "aria": [],
       "parents": [],
@@ -6034,6 +6044,7 @@
         "examples": [
           "basic.html",
           "states.html",
+          "adtrue-id.html",
           "longtext.html"
         ]
       },
@@ -6048,11 +6059,28 @@
           "AuthCard",
           "AuthTitle",
           "AuthForm",
-          "AuthFoot"
+          "AuthFoot",
+          "AuthEyebrow",
+          "AuthHeadline",
+          "AuthShowcase",
+          "AuthDesc",
+          "AuthRow",
+          "AuthNote",
+          "AuthLegal",
+          "AuthTile"
         ],
         "client": false,
-        "props": [],
-        "extends": []
+        "props": [
+          {
+            "name": "subtle",
+            "type": "boolean",
+            "required": false,
+            "description": "Navy tile with light text instead of the white surface."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
+        ]
       }
     },
     "message": {

@@ -2,7 +2,7 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { components } from "../../../packages/css/src/components";
-import { isClientComponent } from "../../../packages/react/test/static-components";
+import { hasClientExample } from "../../../packages/react/test/static-components";
 
 const app = join(import.meta.dirname, "..");
 const pub = join(app, "public", "adtrue-ui");
@@ -26,6 +26,6 @@ function write(file: string, list: typeof components) {
   ];
   writeFileSync(join(app, "app", file), lines.join("\n"));
 }
-write("static-examples.gen.ts", components.filter((c) => !isClientComponent(c)));
-write("interactive/examples.gen.ts", components.filter((c) => isClientComponent(c)));
+write("static-examples.gen.ts", components.filter((c) => !hasClientExample(c)));
+write("interactive/examples.gen.ts", components.filter((c) => hasClientExample(c)));
 console.log(`demo-next: ${components.length} components`);

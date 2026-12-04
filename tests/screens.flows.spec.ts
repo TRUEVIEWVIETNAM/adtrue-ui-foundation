@@ -130,3 +130,19 @@ test("assistant-panel: launcher opens the panel; Esc closes it and returns focus
   await expect(panel).toBeHidden();
   await expect(launcher).toBeFocused();
 });
+
+test("login-id: the only action is the AdTRUE ID link to the dashboard", async ({ page }) => {
+  await openScreen(page, "login-id.html");
+  await expect(page.locator("main input")).toHaveCount(0);
+  const link = page.getByRole("link", { name: "Đăng nhập bằng AdTRUE ID" });
+  await expect(link).toHaveCount(1);
+  await link.click();
+  await expect(page).toHaveURL(/dashboard\.html$/);
+});
+
+test("login: the AdTRUE ID link sits under the \"hoặc\" divider", async ({ page }) => {
+  await openScreen(page, "login.html");
+  const divider = (await page.locator(".at-divider__label").boundingBox())!;
+  const link = (await page.getByRole("link", { name: "Đăng nhập bằng AdTRUE ID" }).boundingBox())!;
+  expect(divider.y).toBeLessThan(link.y);
+});

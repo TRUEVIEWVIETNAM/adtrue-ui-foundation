@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { AppShell, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, Stack } from "../src";
+import { AppShell, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -335,5 +335,16 @@ describe("Chart legend by status (spec 2026-12-04-transcoder-feedback-1.8 §3)",
     expect(html).toContain('class="at-chart__legend-item at-chart-status-danger"');
     expect(html).toContain('class="at-chart__legend-item at-chart-series-2"');
     expect(statusClass("warning")).toBe("at-chart-status-warning");
+  });
+});
+
+describe("auth layout parts", () => {
+  it("AuthTile subtle adds the modifier and keeps the prop off the DOM", () => {
+    expect(renderToStaticMarkup(<AuthTile subtle>x</AuthTile>)).toBe('<div class="at-auth__tile at-auth__tile--subtle">x</div>');
+    expect(renderToStaticMarkup(<AuthTile>x</AuthTile>)).toBe('<div class="at-auth__tile">x</div>');
+  });
+  it("Auth parts render their tags", () => {
+    const html = renderToStaticMarkup(<><AuthHeadline /><AuthEyebrow /><AuthLegal /><AuthRow /><AuthNote /><AuthShowcase /><AuthDesc /></>);
+    expect(html).toBe('<p class="at-auth__headline"></p><p class="at-auth__eyebrow"></p><p class="at-auth__legal"></p><div class="at-auth__row"></div><div class="at-auth__note"></div><div class="at-auth__showcase"></div><p class="at-auth__desc"></p>');
   });
 });

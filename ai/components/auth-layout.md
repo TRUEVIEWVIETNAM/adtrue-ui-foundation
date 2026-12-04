@@ -5,11 +5,12 @@ Class root: `at-auth` · group: layout
 
 ## Purpose
 
-Sign-in page: navy brand panel on the left, the form centred on the right; on phones the brand panel becomes a top strip.
+Sign-in page: navy brand panel on the left (label, greeting, showcase tiles), the form in a bordered card centred on the right, with a sign-in-with-AdTRUE-ID button; on phones the brand panel becomes a top strip.
 
 ## Use when
 
 - Sign in, forgotten password, password reset, choosing a company after sign-in
+- Services that sign in only through AdTRUE ID (example "AdTRUE ID only")
 
 ## Do not use when
 
@@ -21,19 +22,32 @@ Sign-in page: navy brand panel on the left, the form centred on the right; on ph
 <div class="at-auth">
   <div class="at-auth__brand">
     <img class="at-auth__brand-logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE">
-    <p class="at-auth__pitch">Quản lý màn hình quảng cáo, lịch phát và báo cáo ở một nơi.</p>
+    <p class="at-auth__eyebrow">AdTRUE Cloud</p>
+    <p class="at-auth__headline">Màn hình, lịch phát và báo cáo. <em>Ở một nơi.</em></p>
+    <p class="at-auth__pitch">Quản lý mạng màn hình quảng cáo của bạn, từ nội dung đến lượt phát.</p>
+    <div class="at-auth__showcase">
+      <div class="at-auth__tile">
+        <p><strong>Hôm nay</strong></p>
+        <p class="at-stack at-stack--row at-stack--gap-2"><span class="at-theme-icon at-theme-icon--sm at-theme-icon--success" aria-hidden="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg></span><span>1.204 màn hình đang online</span></p>
+        <p class="at-stack at-stack--row at-stack--gap-2"><span class="at-theme-icon at-theme-icon--sm" aria-hidden="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-player-play"/></svg></span><span>8.420 lượt phát hôm nay</span></p>
+      </div>
+    </div>
   </div>
   <div class="at-auth__main">
     <div class="at-auth__card">
+      <span class="at-theme-icon at-theme-icon--light at-theme-icon--lg at-theme-icon--round" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-login-2"/></svg></span>
       <h1 class="at-auth__title">Đăng nhập</h1>
+      <p class="at-auth__desc">Chào mừng trở lại AdTRUE Cloud.</p>
       <form class="at-auth__form" method="post" action="#">
-        <div class="at-field"><label class="at-field__label" for="au-1-u">Email</label><div class="at-field__control"><input class="at-input" id="au-1-u" type="email" name="email" autocomplete="username" required></div></div>
-        <div class="at-field"><label class="at-field__label" for="au-1-p">Mật khẩu</label><div class="at-field__control"><input class="at-input" id="au-1-p" type="password" name="password" autocomplete="current-password" required></div></div>
-        <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="remember"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Ghi nhớ đăng nhập</span></label>
-        <button class="at-btn at-btn--filled at-btn--block" type="submit">Đăng nhập</button>
+        <div class="at-field"><label class="at-field__label" for="au-1-u">Email</label><div class="at-field__control"><div class="at-input__wrap"><span class="at-input__prefix"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-mail"/></svg></span><input class="at-input at-input--lg at-input--prefix" id="au-1-u" type="email" name="email" autocomplete="username" placeholder="ten@congty.vn" required></div></div></div>
+        <div class="at-field"><label class="at-field__label" for="au-1-p">Mật khẩu</label><div class="at-field__control"><div class="at-password-input" data-at-password-input><input class="at-input at-input--lg at-password-input__control" id="au-1-p" type="password" name="password" autocomplete="current-password" required></div></div></div>
+        <div class="at-auth__row"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="remember"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Ghi nhớ đăng nhập</span></label><a href="#">Quên mật khẩu?</a></div>
+        <button class="at-btn at-btn--filled at-btn--lg at-btn--block" type="submit">Đăng nhập</button>
       </form>
-      <p class="at-auth__foot"><a href="#">Quên mật khẩu?</a></p>
+      <div class="at-divider__label">hoặc</div>
+      <a class="at-btn at-btn--lg at-btn--block" href="#"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-id"/></svg><span class="at-btn__label">Đăng nhập bằng AdTRUE ID</span></a>
     </div>
+    <p class="at-auth__legal">© 2026 AdTRUE · <a href="#">Điều khoản</a> · <a href="#">Bảo mật</a></p>
   </div>
 </div>
 ```
@@ -44,58 +58,116 @@ Sign-in page: navy brand panel on the left, the form centred on the right; on ph
 <div class="at-auth">
   <div class="at-auth__brand">
     <img class="at-auth__brand-logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE">
-    <p class="at-auth__pitch">Quản lý màn hình quảng cáo, lịch phát và báo cáo ở một nơi.</p>
+    <p class="at-auth__eyebrow">AdTRUE Cloud</p>
+    <p class="at-auth__headline">Màn hình, lịch phát và báo cáo. <em>Ở một nơi.</em></p>
+    <p class="at-auth__pitch">Quản lý mạng màn hình quảng cáo của bạn, từ nội dung đến lượt phát.</p>
+    <div class="at-auth__showcase">
+      <div class="at-auth__tile">
+        <p><strong>Hôm nay</strong></p>
+        <p class="at-stack at-stack--row at-stack--gap-2"><span class="at-theme-icon at-theme-icon--sm at-theme-icon--success" aria-hidden="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg></span><span>1.204 màn hình đang online</span></p>
+        <p class="at-stack at-stack--row at-stack--gap-2"><span class="at-theme-icon at-theme-icon--sm" aria-hidden="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-player-play"/></svg></span><span>8.420 lượt phát hôm nay</span></p>
+      </div>
+    </div>
   </div>
   <div class="at-auth__main">
     <div class="at-auth__card">
+      <span class="at-theme-icon at-theme-icon--light at-theme-icon--lg at-theme-icon--round" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-login-2"/></svg></span>
       <h1 class="at-auth__title">Đăng nhập</h1>
+      <p class="at-auth__desc">Chào mừng trở lại AdTRUE Cloud.</p>
       <div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Sai email hoặc mật khẩu</p><p class="at-alert__text">Kiểm tra lại rồi thử lần nữa.</p></div></div>
       <form class="at-auth__form" method="post" action="#">
-        <div class="at-field"><label class="at-field__label" for="au-2-u">Email</label><div class="at-field__control"><input class="at-input" id="au-2-u" type="email" name="email" autocomplete="username" required></div></div>
-        <div class="at-field"><label class="at-field__label" for="au-2-p">Mật khẩu</label><div class="at-field__control"><input class="at-input" id="au-2-p" type="password" name="password" autocomplete="current-password" required></div></div>
-        <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="remember"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Ghi nhớ đăng nhập</span></label>
-        <button class="at-btn at-btn--filled at-btn--block" type="submit">Đăng nhập</button>
+        <div class="at-field"><label class="at-field__label" for="au-2-u">Email</label><div class="at-field__control"><div class="at-input__wrap"><span class="at-input__prefix"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-mail"/></svg></span><input class="at-input at-input--lg at-input--prefix" id="au-2-u" type="email" name="email" autocomplete="username" placeholder="ten@congty.vn" required></div></div></div>
+        <div class="at-field"><label class="at-field__label" for="au-2-p">Mật khẩu</label><div class="at-field__control"><div class="at-password-input" data-at-password-input><input class="at-input at-input--lg at-password-input__control" id="au-2-p" type="password" name="password" autocomplete="current-password" required></div></div></div>
+        <div class="at-auth__row"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="remember"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Ghi nhớ đăng nhập</span></label><a href="#">Quên mật khẩu?</a></div>
+        <button class="at-btn at-btn--filled at-btn--lg at-btn--block" type="submit">Đăng nhập</button>
       </form>
-      <p class="at-auth__foot"><a href="#">Quên mật khẩu?</a></p>
+      <div class="at-divider__label">hoặc</div>
+      <a class="at-btn at-btn--lg at-btn--block" href="#"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-id"/></svg><span class="at-btn__label">Đăng nhập bằng AdTRUE ID</span></a>
     </div>
+    <p class="at-auth__legal">© 2026 AdTRUE · <a href="#">Điều khoản</a> · <a href="#">Bảo mật</a></p>
+  </div>
+</div>
+```
+
+### AdTRUE ID only
+
+```html
+<div class="at-auth">
+  <div class="at-auth__brand">
+    <img class="at-auth__brand-logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE">
+    <p class="at-auth__eyebrow">DOOH Transcoder</p>
+    <p class="at-auth__headline">Chuyển mã video cho mọi màn hình. <em>Tự động.</em></p>
+    <p class="at-auth__pitch">Dịch vụ nội bộ của AdTRUE. Đăng nhập bằng tài khoản AdTRUE ID của bạn.</p>
+    <div class="at-auth__showcase">
+      <div class="at-auth__tile at-auth__tile--subtle">
+        <p><strong>Đăng nhập không mật khẩu</strong></p>
+        <p class="at-stack at-stack--row at-stack--gap-2"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-mail"/></svg><span>Mã 6 số qua email</span></p>
+        <p class="at-stack at-stack--row at-stack--gap-2"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-shield-check"/></svg><span>Quyền do quản trị cấp</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="at-auth__main">
+    <div class="at-auth__card">
+      <span class="at-theme-icon at-theme-icon--light at-theme-icon--lg at-theme-icon--round" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-shield-check"/></svg></span>
+      <h1 class="at-auth__title">Đăng nhập Transcoder</h1>
+      <p class="at-auth__desc">Dùng tài khoản AdTRUE ID, tài khoản chung của mọi ứng dụng AdTRUE.</p>
+      <a class="at-btn at-btn--filled at-btn--lg at-btn--block" href="#"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-id"/></svg><span class="at-btn__label">Đăng nhập bằng AdTRUE ID</span></a>
+      <div class="at-auth__note"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-info-circle"/></svg><span>Chưa có quyền vào Transcoder? Liên hệ quản trị viên để được cấp.</span></div>
+    </div>
+    <p class="at-auth__legal">© 2026 AdTRUE · <a href="#">Điều khoản</a> · <a href="#">Bảo mật</a></p>
   </div>
 </div>
 ```
 
 ## React
 
-Import from `@adtrue/react`: `AuthLayout`, `AuthBrand`, `AuthBrandLogo`, `AuthPitch`, `AuthMain`, `AuthCard`, `AuthTitle`, `AuthForm`, `AuthFoot`.
+Import from `@adtrue/react`: `AuthLayout`, `AuthBrand`, `AuthBrandLogo`, `AuthPitch`, `AuthMain`, `AuthCard`, `AuthTitle`, `AuthForm`, `AuthFoot`, `AuthEyebrow`, `AuthHeadline`, `AuthShowcase`, `AuthDesc`, `AuthRow`, `AuthNote`, `AuthLegal`, `AuthTile`.
 Server-safe: no hooks and no JavaScript; use it in React Server Components.
 
 ```tsx
-import { ADTRUE_UI_BASE } from "@adtrue/icons";
-import { AuthBrand, AuthBrandLogo, AuthCard, AuthFoot, AuthForm, AuthLayout, AuthMain, AuthPitch, AuthTitle, Button, Checkbox, FormField, FormFieldControl, FormFieldLabel, Input } from "@adtrue/react";
+import { ADTRUE_UI_BASE, Icon } from "@adtrue/icons";
+import { AuthBrand, AuthBrandLogo, AuthCard, AuthDesc, AuthEyebrow, AuthForm, AuthHeadline, AuthLayout, AuthLegal, AuthMain, AuthPitch, AuthRow, AuthShowcase, AuthTile, AuthTitle, Button, Checkbox, Divider, FormField, FormFieldControl, FormFieldLabel, Input, PasswordInput, Stack, ThemeIcon } from "@adtrue/react";
 
 export default function Example() {
   return (
     <AuthLayout>
       <AuthBrand>
         <AuthBrandLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" />
-        <AuthPitch>Quản lý màn hình quảng cáo, lịch phát và báo cáo ở một nơi.</AuthPitch>
+        <AuthEyebrow>AdTRUE Cloud</AuthEyebrow>
+        <AuthHeadline>Màn hình, lịch phát và báo cáo. <em>Ở một nơi.</em></AuthHeadline>
+        <AuthPitch>Quản lý mạng màn hình quảng cáo của bạn, từ nội dung đến lượt phát.</AuthPitch>
+        <AuthShowcase>
+          <AuthTile>
+            <p><strong>Hôm nay</strong></p>
+            <Stack as="p" direction="row" gap={2}><ThemeIcon icon="device-desktop" size="sm" color="success" /><span>1.204 màn hình đang online</span></Stack>
+            <Stack as="p" direction="row" gap={2}><ThemeIcon icon="player-play" size="sm" /><span>8.420 lượt phát hôm nay</span></Stack>
+          </AuthTile>
+        </AuthShowcase>
       </AuthBrand>
       <AuthMain>
         <AuthCard>
+          <ThemeIcon icon="login-2" variant="light" size="lg" radius="full" />
           <AuthTitle>Đăng nhập</AuthTitle>
-
+          <AuthDesc>Chào mừng trở lại AdTRUE Cloud.</AuthDesc>
           <AuthForm method="post" action="#">
             <FormField>
               <FormFieldLabel htmlFor="au-1-u">Email</FormFieldLabel>
-              <FormFieldControl><Input id="au-1-u" type="email" name="email" autoComplete="username" required /></FormFieldControl>
+              <FormFieldControl><Input size="lg" id="au-1-u" type="email" name="email" autoComplete="username" placeholder="ten@congty.vn" required prefix={<Icon name="mail" size={16} />} /></FormFieldControl>
             </FormField>
             <FormField>
               <FormFieldLabel htmlFor="au-1-p">Mật khẩu</FormFieldLabel>
-              <FormFieldControl><Input id="au-1-p" type="password" name="password" autoComplete="current-password" required /></FormFieldControl>
+              <FormFieldControl><PasswordInput size="lg" id="au-1-p" name="password" autoComplete="current-password" required /></FormFieldControl>
             </FormField>
-            <Checkbox name="remember" label="Ghi nhớ đăng nhập" />
-            <Button type="submit" variant="filled" block>Đăng nhập</Button>
+            <AuthRow>
+              <Checkbox name="remember" label="Ghi nhớ đăng nhập" />
+              <a href="#">Quên mật khẩu?</a>
+            </AuthRow>
+            <Button type="submit" variant="filled" size="lg" block>Đăng nhập</Button>
           </AuthForm>
-          <AuthFoot><a href="#">Quên mật khẩu?</a></AuthFoot>
+          <Divider label="hoặc" />
+          <Button asChild size="lg" block icon={<Icon name="id" size={16} />}><a href="#">Đăng nhập bằng AdTRUE ID</a></Button>
         </AuthCard>
+        <AuthLegal>© 2026 AdTRUE · <a href="#">Điều khoản</a> · <a href="#">Bảo mật</a></AuthLegal>
       </AuthMain>
     </AuthLayout>
   );
@@ -105,34 +177,87 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { ADTRUE_UI_BASE } from "@adtrue/icons";
-import { Alert, AuthBrand, AuthBrandLogo, AuthCard, AuthFoot, AuthForm, AuthLayout, AuthMain, AuthPitch, AuthTitle, Button, Checkbox, FormField, FormFieldControl, FormFieldLabel, Input } from "@adtrue/react";
+import { ADTRUE_UI_BASE, Icon } from "@adtrue/icons";
+import { Alert, AuthBrand, AuthBrandLogo, AuthCard, AuthDesc, AuthEyebrow, AuthForm, AuthHeadline, AuthLayout, AuthLegal, AuthMain, AuthPitch, AuthRow, AuthShowcase, AuthTile, AuthTitle, Button, Checkbox, Divider, FormField, FormFieldControl, FormFieldLabel, Input, PasswordInput, Stack, ThemeIcon } from "@adtrue/react";
 
 export default function Example() {
   return (
     <AuthLayout>
       <AuthBrand>
         <AuthBrandLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" />
-        <AuthPitch>Quản lý màn hình quảng cáo, lịch phát và báo cáo ở một nơi.</AuthPitch>
+        <AuthEyebrow>AdTRUE Cloud</AuthEyebrow>
+        <AuthHeadline>Màn hình, lịch phát và báo cáo. <em>Ở một nơi.</em></AuthHeadline>
+        <AuthPitch>Quản lý mạng màn hình quảng cáo của bạn, từ nội dung đến lượt phát.</AuthPitch>
+        <AuthShowcase>
+          <AuthTile>
+            <p><strong>Hôm nay</strong></p>
+            <Stack as="p" direction="row" gap={2}><ThemeIcon icon="device-desktop" size="sm" color="success" /><span>1.204 màn hình đang online</span></Stack>
+            <Stack as="p" direction="row" gap={2}><ThemeIcon icon="player-play" size="sm" /><span>8.420 lượt phát hôm nay</span></Stack>
+          </AuthTile>
+        </AuthShowcase>
       </AuthBrand>
       <AuthMain>
         <AuthCard>
+          <ThemeIcon icon="login-2" variant="light" size="lg" radius="full" />
           <AuthTitle>Đăng nhập</AuthTitle>
+          <AuthDesc>Chào mừng trở lại AdTRUE Cloud.</AuthDesc>
           <Alert color="danger" title="Sai email hoặc mật khẩu">Kiểm tra lại rồi thử lần nữa.</Alert>
           <AuthForm method="post" action="#">
             <FormField>
               <FormFieldLabel htmlFor="au-2-u">Email</FormFieldLabel>
-              <FormFieldControl><Input id="au-2-u" type="email" name="email" autoComplete="username" required /></FormFieldControl>
+              <FormFieldControl><Input size="lg" id="au-2-u" type="email" name="email" autoComplete="username" placeholder="ten@congty.vn" required prefix={<Icon name="mail" size={16} />} /></FormFieldControl>
             </FormField>
             <FormField>
               <FormFieldLabel htmlFor="au-2-p">Mật khẩu</FormFieldLabel>
-              <FormFieldControl><Input id="au-2-p" type="password" name="password" autoComplete="current-password" required /></FormFieldControl>
+              <FormFieldControl><PasswordInput size="lg" id="au-2-p" name="password" autoComplete="current-password" required /></FormFieldControl>
             </FormField>
-            <Checkbox name="remember" label="Ghi nhớ đăng nhập" />
-            <Button type="submit" variant="filled" block>Đăng nhập</Button>
+            <AuthRow>
+              <Checkbox name="remember" label="Ghi nhớ đăng nhập" />
+              <a href="#">Quên mật khẩu?</a>
+            </AuthRow>
+            <Button type="submit" variant="filled" size="lg" block>Đăng nhập</Button>
           </AuthForm>
-          <AuthFoot><a href="#">Quên mật khẩu?</a></AuthFoot>
+          <Divider label="hoặc" />
+          <Button asChild size="lg" block icon={<Icon name="id" size={16} />}><a href="#">Đăng nhập bằng AdTRUE ID</a></Button>
         </AuthCard>
+        <AuthLegal>© 2026 AdTRUE · <a href="#">Điều khoản</a> · <a href="#">Bảo mật</a></AuthLegal>
+      </AuthMain>
+    </AuthLayout>
+  );
+}
+```
+
+### AdTRUE ID only (React)
+
+```tsx
+import { ADTRUE_UI_BASE, Icon } from "@adtrue/icons";
+import { AuthBrand, AuthBrandLogo, AuthCard, AuthDesc, AuthEyebrow, AuthHeadline, AuthLayout, AuthLegal, AuthMain, AuthNote, AuthPitch, AuthShowcase, AuthTile, AuthTitle, Button, Stack, ThemeIcon } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <AuthLayout>
+      <AuthBrand>
+        <AuthBrandLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" />
+        <AuthEyebrow>DOOH Transcoder</AuthEyebrow>
+        <AuthHeadline>Chuyển mã video cho mọi màn hình. <em>Tự động.</em></AuthHeadline>
+        <AuthPitch>Dịch vụ nội bộ của AdTRUE. Đăng nhập bằng tài khoản AdTRUE ID của bạn.</AuthPitch>
+        <AuthShowcase>
+          <AuthTile subtle>
+            <p><strong>Đăng nhập không mật khẩu</strong></p>
+            <Stack as="p" direction="row" gap={2}><Icon name="mail" size={16} /><span>Mã 6 số qua email</span></Stack>
+            <Stack as="p" direction="row" gap={2}><Icon name="shield-check" size={16} /><span>Quyền do quản trị cấp</span></Stack>
+          </AuthTile>
+        </AuthShowcase>
+      </AuthBrand>
+      <AuthMain>
+        <AuthCard>
+          <ThemeIcon icon="shield-check" variant="light" size="lg" radius="full" />
+          <AuthTitle>Đăng nhập Transcoder</AuthTitle>
+          <AuthDesc>Dùng tài khoản AdTRUE ID, tài khoản chung của mọi ứng dụng AdTRUE.</AuthDesc>
+          <Button asChild variant="filled" size="lg" block icon={<Icon name="id" size={16} />}><a href="#">Đăng nhập bằng AdTRUE ID</a></Button>
+          <AuthNote><Icon name="info-circle" size={16} /><span>Chưa có quyền vào Transcoder? Liên hệ quản trị viên để được cấp.</span></AuthNote>
+        </AuthCard>
+        <AuthLegal>© 2026 AdTRUE · <a href="#">Điều khoản</a> · <a href="#">Bảo mật</a></AuthLegal>
       </AuthMain>
     </AuthLayout>
   );
@@ -141,12 +266,17 @@ export default function Example() {
 
 ### Props of `AuthLayout`
 
-No own props.
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `subtle` | `boolean` | no | Navy tile with light text instead of the white surface. |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
 - Modifiers: none
-- Elements: `at-auth__brand`, `at-auth__brand-logo`, `at-auth__pitch`, `at-auth__main`, `at-auth__card`, `at-auth__title`, `at-auth__form`, `at-auth__foot`
+- Elements: `at-auth__brand`, `at-auth__brand-logo`, `at-auth__pitch`, `at-auth__main`, `at-auth__card`, `at-auth__title`, `at-auth__form`, `at-auth__foot`, `at-auth__eyebrow`, `at-auth__headline`, `at-auth__showcase`, `at-auth__tile`, `at-auth__desc`, `at-auth__row`, `at-auth__note`, `at-auth__legal`
+- Also: `at-auth__tile--subtle`
 
 ## States
 
@@ -157,6 +287,8 @@ No own props.
 - Put the page's <main> around .at-auth__main (or make .at-auth__main the <main>); the brand panel is decoration around the logo's alt text.
 - The card title is the page's h1.
 - Inputs use autocomplete="username" / "current-password".
+- at-auth__headline is a paragraph, not a heading; the card title stays the page's h1.
+- The AdTRUE ID button is a link (<a class="at-btn">) to the identity provider, outside the password form.
 
 ## Without JavaScript
 
@@ -167,3 +299,9 @@ Fully static; the form posts normally.
 - Wrong: `<div class="at-auth__brand" style="background: linear-gradient(...)">`
   Right: `<div class="at-auth__brand">`
   Why: The brand panel is flat navy; gradients are only allowed inside the logo.
+- Wrong: `<form class="at-auth__form">…<button class="at-btn" type="submit">Đăng nhập bằng AdTRUE ID</button></form>`
+  Right: `</form><div class="at-divider__label">hoặc</div><a class="at-btn at-btn--block" href="…">Đăng nhập bằng AdTRUE ID</a>`
+  Why: AdTRUE ID sign-in is a redirect to the identity provider, not a submit of the password form.
+- Wrong: `<div class="at-auth__card">…<input class="at-input">…<button class="at-btn at-btn--filled at-btn--block">`
+  Right: `<div class="at-auth__card">…<input class="at-input at-input--lg">…<button class="at-btn at-btn--filled at-btn--lg at-btn--block">`
+  Why: Sign-in controls are large (44px): every input and button in the card takes the lg size, and so does the card's theme icon (at-theme-icon--lg).

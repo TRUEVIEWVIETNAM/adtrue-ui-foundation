@@ -16,7 +16,7 @@ export interface Screen {
 const page = (id: string, vi: string, en: string): ScreenPage => ({ id, file: `${id}.html`, title: { vi, en } });
 
 export const screens: Screen[] = [
-  { id: "login", title: { vi: "Đăng nhập", en: "Sign in" }, pattern: "auth", pages: [page("login", "Đăng nhập", "Sign in")] },
+  { id: "login", title: { vi: "Đăng nhập", en: "Sign in" }, pattern: "auth", pages: [page("login", "Đăng nhập", "Sign in"), page("login-id", "Đăng nhập bằng AdTRUE ID", "Sign in with AdTRUE ID")] },
   { id: "dashboard", title: { vi: "Tổng quan", en: "Dashboard" }, pattern: "dashboard", pages: [page("dashboard", "Tổng quan", "Dashboard")] },
   { id: "list", title: { vi: "Danh sách", en: "List" }, pattern: "list", pages: [page("list", "Danh sách màn hình", "Screen list")] },
   { id: "detail", title: { vi: "Chi tiết", en: "Detail" }, pattern: "detail", pages: [page("detail", "Chi tiết màn hình", "Screen detail")] },

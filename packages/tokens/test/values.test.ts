@@ -93,6 +93,8 @@ describe("AdTRUE token values", () => {
       [`${col}-on-filled`, `${col}-filled-hover`],
     ]),
     ["sidebar-text", "sidebar-bg"], ["sidebar-active-text", "sidebar-active-bg"],
+    // Auth brand panel: lavender accent and panel text on the navy and on its decorative circles.
+    ["sidebar-focus-ring", "sidebar-bg"], ["sidebar-focus-ring", "sidebar-active-bg"], ["sidebar-text", "sidebar-active-bg"],
   ];
   for (const mode of MODES) {
     for (const [fg, bg] of textPairs) {

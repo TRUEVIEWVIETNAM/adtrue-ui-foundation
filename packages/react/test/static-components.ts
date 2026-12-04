@@ -5,3 +5,9 @@ export const CLIENT_EXTRA = new Set(["checkbox"]);
 
 /** Client ("use client") = has an @adtrue/js behavior, or needs a ref/DOM property (CLIENT_EXTRA). */
 export const isClientComponent = (c: ComponentMeta) => Boolean(c.behavior) || CLIENT_EXTRA.has(c.name);
+
+/** Server components whose examples hold a client component (auth-layout: a PasswordInput, which loads @adtrue/js). */
+export const CLIENT_EXAMPLES = new Set(["auth-layout"]);
+
+/** The example must render on a client page (demo-next interactive kitchen sink). */
+export const hasClientExample = (c: ComponentMeta) => isClientComponent(c) || CLIENT_EXAMPLES.has(c.name);

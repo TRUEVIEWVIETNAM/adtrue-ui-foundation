@@ -48,5 +48,10 @@
   "file",
   "dots",
   "calendar-time",
-  "calendar-event"
+  "calendar-event",
+  "id",
+  "login-2",
+  "shield-check",
+  "mail",
+  "player-play"
 ]
