@@ -242,6 +242,11 @@ describe("docs deploy only a released version (G1 from the Hub feedback)", () =>
     expect(pages).toMatch(/if: steps\.released\.outputs\.ok == 'true'/);
     expect(pages).toMatch(/deploy:[\s\S]*if: needs\.build\.outputs\.released == 'true'/);
   });
+  it("Release splits the browser tests into parallel shards and publishes only after every test job", () => {
+    expect(release).toMatch(/shard: \[1, 2, 3, 4\]/);
+    expect(release).toContain("--shard=${{ matrix.shard }}/4");
+    expect(release).toMatch(/release:\s*\n\s*needs: \[unit, browser\]/);
+  });
   it("Release runs the Pages workflow once the GitHub Release exists", () => {
     expect(release).toMatch(/gh release create[\s\S]*gh workflow run pages\.yml --ref main/);
     expect(release).toContain("actions: write");

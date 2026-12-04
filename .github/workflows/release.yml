@@ -1,6 +1,8 @@
 name: Release
 # Push a tag v<version> (the version every @adtrue package carries) to publish a GitHub Release
 # with one tarball per package and the dist zip (spec §9). Nothing goes to npm.
+# The browser tests run in 4 parallel shards (a 2-core runner takes ~15 min for all of them alone);
+# the Release is created only when every test job passed.
 on:
   push:
     tags:
@@ -12,7 +14,20 @@ permissions:
 env:
   NEXT_TELEMETRY_DISABLED: "1"
 jobs:
-  release:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches the package version
+        run: |
+          v="$(node -p "require('./packages/css/package.json').version")"
+          if [ "v$v" != "$GITHUB_REF_NAME" ]; then echo "tag $GITHUB_REF_NAME does not match version $v"; exit 1; fi
+      - name: CHANGELOG.md has this version (before the long test run)
+        run: |
+          grep -Eq "^## ${GITHUB_REF_NAME#v}( |$)" CHANGELOG.md || { echo "CHANGELOG.md has no section for ${GITHUB_REF_NAME#v}"; exit 1; }
+
+  unit:
+    needs: preflight
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,17 +37,48 @@ jobs:
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - name: Tag matches the package version
-        run: |
-          v="$(node -p "require('./packages/css/package.json').version")"
-          if [ "v$v" != "$GITHUB_REF_NAME" ]; then echo "tag $GITHUB_REF_NAME does not match version $v"; exit 1; fi
-      - name: CHANGELOG.md has this version (before the long test run)
-        run: pnpm exec tsx tools/release/notes.ts "${GITHUB_REF_NAME#v}" > /dev/null
+      # The eval grader tests (evals/test) run axe in Chromium.
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test
-      - run: pnpm exec playwright test --grep-invert @visual
+
+  browser:
+    needs: preflight
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      # Visual baselines are macOS renders; they run locally with `pnpm check`.
+      - run: pnpm exec playwright test --grep-invert @visual --shard=${{ matrix.shard }}/4
         env:
           CI: "true"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-test-results-${{ matrix.shard }}
+          path: test-results
+          retention-days: 7
+
+  release:
+    needs: [unit, browser]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
       - run: pnpm release:pack
       - name: Create the GitHub Release
         env:
