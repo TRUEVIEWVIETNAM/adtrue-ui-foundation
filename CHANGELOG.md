@@ -10,6 +10,16 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.6.0 (2026-12-04)
+
+G2 từ đợt 2 feedback ATT MCP Hub: `adtrue-ui check --migrate` hiểu ngữ cảnh dự án.
+
+- **Ngữ cảnh dự án:** `--migrate` đọc stylesheet trong thư mục chạy lệnh (bỏ `node_modules`, `dist`, `vendor`, thư mục dist AdTRUE) để biết dự án có dùng Tailwind không (`@import "tailwindcss"`, `@tailwind`, `@utility`, `tailwind.config.*`), có dùng theme Tailwind của AdTRUE không, và các `@utility` riêng của dự án.
+- **AT-MIGRATE-01 trong dự án Tailwind:** class trùng tên Bootstrap / Tabler (`card`, `badge`, `mb-3`) không còn bị gắn nhãn Bootstrap 5, mà được ghi là `@utility` của dự án hoặc tiện ích Tailwind. Gợi ý class AdTRUE vẫn giữ (`card` → `at-card`); class spacing nhận lời khuyên dùng khoảng cách sẵn có của component, `at-stack` hoặc `var(--at-space-*)`. Chạy trên 25 template của ATT MCP Hub: 0 nhãn Bootstrap 5 (trước là 469).
+- **AT-MIGRATE-02 khi dự án không dùng theme Tailwind của AdTRUE:** gợi ý dạng token CSS (`color: var(--at-color-text-muted)`, `font-size: var(--at-font-size-md)`…), ưu tiên dùng component AdTRUE; thông báo không còn nói class "không có style" vì theme riêng của dự án vẫn tạo style. Dự án dùng theme AdTRUE vẫn nhận gợi ý dạng tiện ích như 1.5.0.
+- `@adtrue/lint` xuất thêm `projectContext()`; `legacyFindings()` và `tailwindFindings()` nhận ngữ cảnh tuỳ chọn.
+- **Thay đổi giao diện:** không có.
+
 ## 1.5.1 (2026-12-03)
 
 Sửa theo đợt 2 feedback ATT MCP Hub.
