@@ -38,7 +38,8 @@ export function openDialog(dialog: HTMLDialogElement, trigger?: HTMLElement | nu
   if (dialog.open) return;
   dialog.showModal();
   releases.set(dialog, trapFocus(dialog));
-  if (!quiet) emit(dialog, "at:openchange", { open: true });
+  // detail.trigger: the element that opened it (like Bootstrap's relatedTarget), null when opened from code.
+  if (!quiet) emit(dialog, "at:openchange", { open: true, trigger: trigger ?? null });
 }
 
 /** Opens the <dialog id> named by data-at-dialog-open as a modal (dialog, confirm, drawer). */

@@ -78,3 +78,21 @@ describe("choice card AI docs list their props", () => {
     expect(files["recipes/go-html-template.md"]).not.toContain("<symbol id=");
   });
 });
+
+describe("dialog trigger in at:openchange (Transcoder feedback #6)", () => {
+  it("rules.md documents detail.trigger with an example", () => {
+    const js = files["rules.md"].split("## JavaScript")[1].split("\n## ")[0];
+    expect(js).toContain("at:openchange");
+    expect(js).toContain("detail.trigger");
+    expect(js).toContain("data-at-dialog-open");
+  });
+});
+
+describe("charts: Chart.js ships with AdTRUE UI (Transcoder feedback #4)", () => {
+  it("the chart component and rules.md name adtrue-chart.js instead of a placeholder", () => {
+    expect(files["components/chart.md"]).not.toContain("(M4)");
+    expect(files["components/chart.md"]).toContain("adtrue-chart.js");
+    expect(files["components/chart.md"]).toContain("AdtrueChart.create");
+    expect(files["rules.md"]).toContain("@adtrue/js/chart");
+  });
+});

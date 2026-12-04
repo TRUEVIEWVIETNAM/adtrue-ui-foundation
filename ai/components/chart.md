@@ -146,7 +146,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underl
 
 ## Without JavaScript
 
-Fully static; a chart library (M4) draws into __canvas and reads --series-color from at-chart-series-n.
+Without JavaScript the frame is static: draw simple charts as SVG inside __canvas with at-chart-series-n (fill: var(--series-color)). For drawn charts load adtrue-chart.js (Chart.js 4 with the AdTRUE theme, shipped in the dist) and put a <canvas> inside __canvas: AdtrueChart.create(canvas, { type: "bar", data: { labels, datasets: [{ label, data }] } }). Series colours (--at-color-chart-1…8), text, grid, tooltip, the Inter font and vi-VN numbers come from the tokens, and the chart recolours itself when light / dark changes; a colour you set on a dataset is kept. With a bundler: install chart.js and use createChart(Chart, canvas, config) from @adtrue/js/chart.
 
 ## Common mistakes
 

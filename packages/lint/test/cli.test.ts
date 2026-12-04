@@ -93,3 +93,18 @@ describe("adtrue-ui check --migrate reads the project context (G2)", () => {
     expect(r.stdout).toContain("color: var(--at-color-text-muted)");
   });
 });
+
+describe("adtrue-ui check reads .ts / .js pages (Transcoder feedback #1)", () => {
+  it("checks HTML in template literals, skips .d.ts, and --migrate sees legacy classes", () => {
+    const dir = mkdtempSync(join(tmpdir(), "at-ts-"));
+    writeFileSync(join(dir, "jobs.ts"), 'export const page = () => `<button class="at-btn at-btn--danger">Xoá</button>`;\n');
+    writeFileSync(join(dir, "types.d.ts"), 'export declare const t: `<b class="at-nope">`;\n');
+    writeFileSync(join(dir, "legacy.js"), 'export const a = `<a class="btn btn-primary" href="/">Gửi</a>`;\n');
+    const r = run("check", dir, "--format", "json");
+    const files = JSON.parse(r.stdout).map((f: { file: string; ruleId: string }) => `${f.file.split("/").pop()} ${f.ruleId}`);
+    expect(files).toContain("jobs.ts AT-VARIANT-01");
+    expect(files.some((f: string) => f.startsWith("types.d.ts"))).toBe(false);
+    const mig = run("check", dir, "--migrate", "--format", "json");
+    expect(JSON.parse(mig.stdout).findings.map((f: { file: string; ruleId: string }) => `${f.file.split("/").pop()} ${f.ruleId}`)).toContain("legacy.js AT-MIGRATE-01");
+  });
+});

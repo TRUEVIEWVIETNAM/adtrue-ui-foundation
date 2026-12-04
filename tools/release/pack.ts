@@ -10,7 +10,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { zipSync } from "fflate";
 import { brotliCompressSync, constants as zlib, gzipSync } from "node:zlib";
-import { PACKAGES, releaseUrl, tarballName, uiTarballName, zipName, type PackageDir } from "./assets";
+import { PACKAGES, SUMS_NAME, releaseUrl, runtimeZipName, tarballName, uiTarballName, zipName, type PackageDir } from "./assets";
 import { releaseNotes } from "./notes";
 
 export interface PackOptions {
@@ -72,14 +72,14 @@ function packPackage(repo: string, pkg: PackageDir, opts: PackOptions, url: (fil
 }
 
 /** Text files a page loads, shipped also as .gz and .br. */
-const PRECOMPRESSED = ["adtrue.css", "adtrue.min.css", "adtrue-reset.css", "adtrue.js", "icons/sprite.svg"];
+const PRECOMPRESSED = ["adtrue.css", "adtrue.min.css", "adtrue-reset.css", "adtrue.js", "adtrue-chart.js", "icons/sprite.svg"];
 
 /** The runtime files every server-rendered install gets (dist zip and @adtrue/ui), without manifest.json. */
 function runtimeFiles(repo: string, version: string): Record<string, Uint8Array> {
   const css = join(repo, "packages", "css", "dist");
   const files: Record<string, Uint8Array> = {};
   const add = (name: string, data: Uint8Array | string) => (files[name] = typeof data === "string" ? new TextEncoder().encode(data) : data);
-  for (const f of ["adtrue.css", "adtrue.min.css", "adtrue-reset.css", "adtrue.js", "adtrue.esm.js"]) add(f, readFileSync(join(css, f)));
+  for (const f of ["adtrue.css", "adtrue.min.css", "adtrue-reset.css", "adtrue.js", "adtrue.esm.js", "adtrue-chart.js", "adtrue-chart.LICENSE.txt"]) add(f, readFileSync(join(css, f)));
   for (const d of ["fonts", "icons", "brand", "components"]) for (const f of walk(join(css, d))) add(`${d}/${f}`, readFileSync(join(css, d, f)));
   for (const f of ["tokens.json", "tokens.css", "tailwind.css"]) add(f, readFileSync(join(repo, "packages", "tokens", "dist", f)));
   for (const f of walk(join(repo, "ai"))) add(`ai/${f}`, readFileSync(join(repo, "ai", f)));
@@ -107,6 +107,25 @@ function distZip(repo: string, opts: PackOptions): string {
   const zipped = zipSync(Object.fromEntries(Object.entries(files).map(([k, v]) => [root + k, v])), { level: 9 });
   const out = join(opts.outDir, zipName(opts.version));
   writeFileSync(out, zipped);
+  return out;
+}
+
+/** The runtime zip: the dist zip without ai/, the checker and tokens.json (only what a page loads). */
+function runtimeZip(repo: string, opts: PackOptions): string {
+  const root = `adtrue-ui-${opts.version}/`;
+  const files = runtimeFiles(repo, opts.version);
+  for (const f of Object.keys(files)) if (f.startsWith("ai/") || f.startsWith("bin/") || f === "tokens.json") delete files[f];
+  files["manifest.json"] = new TextEncoder().encode(manifest(files, opts));
+  const out = join(opts.outDir, runtimeZipName(opts.version));
+  writeFileSync(out, zipSync(Object.fromEntries(Object.entries(files).map(([k, v]) => [root + k, v])), { level: 9 }));
+  return out;
+}
+
+/** SHA256SUMS: `<sha256>  <file>` for every asset written so far (sha256sum -c reads it). */
+function sums(paths: string[], outDir: string): string {
+  const lines = paths.map((p) => `${createHash("sha256").update(readFileSync(p)).digest("hex")}  ${relative(outDir, p)}`);
+  const out = join(outDir, SUMS_NAME);
+  writeFileSync(out, lines.join("\n") + "\n");
   return out;
 }
 
@@ -163,6 +182,8 @@ export async function pack(opts: PackOptions): Promise<string[]> {
   const out = PACKAGES.map((p) => packPackage(opts.repo, p, opts, url));
   out.push(uiPackage(opts.repo, opts));
   out.push(distZip(opts.repo, opts));
+  out.push(runtimeZip(opts.repo, opts));
+  out.push(sums([...out], opts.outDir));
   return out;
 }
 

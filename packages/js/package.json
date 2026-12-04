@@ -20,9 +20,15 @@
       "import": "./dist/ring.js",
       "default": "./dist/ring.js"
     },
+    "./chart": {
+      "types": "./dist/types/chart.d.ts",
+      "import": "./dist/chart.js",
+      "default": "./dist/chart.js"
+    },
     "./adtrue.js": "./dist/adtrue.js",
     "./adtrue.esm.js": "./dist/adtrue.esm.js",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./adtrue-chart.js": "./dist/adtrue-chart.js"
   },
   "files": [
     "dist",
@@ -35,7 +41,16 @@
     "@floating-ui/dom": "^1.6.12"
   },
   "devDependencies": {
+    "chart.js": "^4.5.0",
     "esbuild": "^0.24.0",
     "happy-dom": "^15.11.7"
+  },
+  "peerDependencies": {
+    "chart.js": "^4.4.0"
+  },
+  "peerDependenciesMeta": {
+    "chart.js": {
+      "optional": true
+    }
   }
 }

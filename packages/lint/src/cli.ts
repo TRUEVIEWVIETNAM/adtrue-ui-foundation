@@ -4,11 +4,13 @@ import { fileURLToPath } from "node:url";
 import { init, type InitTarget } from "./init";
 import { legacyFindings } from "./migrate";
 import { tailwindFindings } from "./tailwind";
+import { markupOf } from "./template-literal";
 import { projectContext } from "./context";
 import { scanFile, type Finding } from "./scan";
 import { runOutdated, runUpgrade } from "./upgrade-cli";
 
-const EXTENSIONS = [".css", ".scss", ".html", ".htm", ".tpl.php", ".php", ".blade.php", ".tmpl", ".gohtml", ".jsx", ".tsx"];
+// .ts / .js / .mjs / .cjs / .mts / .cts: only HTML in template literals is checked (see template-literal.ts).
+const EXTENSIONS = [".css", ".scss", ".html", ".htm", ".tpl.php", ".php", ".blade.php", ".tmpl", ".gohtml", ".jsx", ".tsx", ".ts", ".js", ".mjs", ".cjs", ".mts", ".cts"];
 const SKIP_DIRS = new Set(["node_modules", "vendor", "dist", ".git"]);
 
 /** A vendored AdTRUE UI dist folder (not the project's own code). */
@@ -110,7 +112,8 @@ function main(argv: string[]): number {
       const text = readFileSync(file, "utf8");
       findings.push(...scanFile(name, text));
       if (migrate) {
-        const legacy = [...legacyFindings(name, text, ctx), ...tailwindFindings(name, text, ctx)];
+        const markup = markupOf(name, text);
+        const legacy = [...legacyFindings(name, markup, ctx), ...tailwindFindings(name, markup, ctx)];
         findings.push(...legacy);
         files++;
         if (legacy.length === 0) clean++;

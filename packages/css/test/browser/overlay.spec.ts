@@ -157,3 +157,19 @@ test("inline (no-JS) dialog stays in the page flow", async ({ page }) => {
   await load(page, "dialog", "states.html", false);
   expect(await page.locator("dialog.at-dialog[open]").evaluate((d) => getComputedStyle(d).position)).toBe("static");
 });
+
+test("dialog: at:openchange tells which trigger opened it (fill the record name / form action)", async ({ page }) => {
+  await load(page, "dialog");
+  const detail = await page.evaluate(async () => {
+    const dialog = document.getElementById("dlg-1")!;
+    const got = new Promise<{ open: boolean; trigger: string | null }>((resolve) =>
+      dialog.addEventListener("at:openchange", (e) => {
+        const d = (e as CustomEvent).detail;
+        resolve({ open: d.open, trigger: d.trigger ? d.trigger.getAttribute("data-at-dialog-open") : null });
+      }, { once: true }),
+    );
+    document.querySelector<HTMLButtonElement>('[data-at-dialog-open="dlg-1"]')!.click();
+    return got;
+  });
+  expect(detail).toEqual({ open: true, trigger: "dlg-1" });
+});

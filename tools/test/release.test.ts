@@ -1,12 +1,12 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, posix } from "node:path";
 import { unzipSync } from "fflate";
 import { brotliDecompressSync, gunzipSync } from "node:zlib";
 import { beforeAll, describe, expect, it } from "vitest";
-import { PACKAGES, assetNames, releaseUrl, tarballName, uiTarballName, zipName } from "../release/assets";
+import { PACKAGES, SUMS_NAME, assetNames, releaseUrl, runtimeZipName, tarballName, uiTarballName, zipName } from "../release/assets";
 import { releaseNotes } from "../release/notes";
 import { pack } from "../release/pack";
 import { releaseVersion } from "../version";
@@ -32,7 +32,9 @@ describe("release pack", () => {
     expect(files.map((f) => f.slice(out.length + 1)).sort()).toEqual(assetNames(v).sort());
     expect(assetNames(v)).toContain(zipName(v));
     expect(assetNames(v)).toContain(uiTarballName(v));
-    expect(assetNames(v).length).toBe(PACKAGES.length + 2);
+    expect(assetNames(v)).toContain(runtimeZipName(v));
+    expect(assetNames(v)).toContain(SUMS_NAME);
+    expect(assetNames(v).length).toBe(PACKAGES.length + 4);
   });
 
   it("tarball deps point at release URLs", () => {
@@ -139,6 +141,28 @@ describe("release pack", () => {
       expect(gunzipSync(zip[`${root}${f}.gz`]).equals(Buffer.from(plain)), `${f}.gz`).toBe(true);
       expect(brotliDecompressSync(zip[`${root}${f}.br`]).equals(Buffer.from(plain)), `${f}.br`).toBe(true);
       expect(zip[`${root}${f}.br`].length, f).toBeLessThan(plain.length);
+    }
+  });
+
+  it("runtime zip holds only what a page loads (no ai/, no checker), with its own manifest", () => {
+    const zip = unzipSync(readFileSync(join(out, runtimeZipName(v))));
+    const root = `adtrue-ui-${v}/`;
+    const names = Object.keys(zip).filter((n) => !n.endsWith("/")).map((n) => n.slice(root.length));
+    for (const f of ["adtrue.css", "adtrue.min.css", "adtrue.min.css.br", "adtrue.js", "adtrue-chart.js", "adtrue-chart.js.br", "adtrue-chart.LICENSE.txt", "icons/sprite.svg", "VERSION", "manifest.json", "LICENSE.txt"]) expect(names, f).toContain(f);
+    expect(names.some((n) => n.startsWith("fonts/"))).toBe(true);
+    expect(names.some((n) => n.startsWith("ai/") || n.startsWith("bin/"))).toBe(false);
+    const manifest = JSON.parse(new TextDecoder().decode(zip[`${root}manifest.json`]));
+    expect(Object.keys(manifest.files).sort()).toEqual(names.filter((n) => n !== "manifest.json").sort());
+    expect(statSync(join(out, runtimeZipName(v))).size).toBeLessThan(1024 * 1024);
+  });
+
+  it("SHA256SUMS lists every other asset with its sha256, in sha256sum format", () => {
+    const lines = readFileSync(join(out, SUMS_NAME), "utf8").trim().split("\n");
+    const listed = lines.map((l) => l.split("  ")[1]).sort();
+    expect(listed).toEqual(assetNames(v).filter((n) => n !== SUMS_NAME).sort());
+    for (const l of lines) {
+      const [hash, name] = l.split("  ");
+      expect(hash, name).toBe(createHash("sha256").update(readFileSync(join(out, name))).digest("hex"));
     }
   });
 

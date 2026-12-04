@@ -21,7 +21,7 @@ An `at-chart` is a card with:
 - `at-chart__legend`: one item per series, each with a swatch and a name;
 - the numbers: a data table under the chart (here behind "Xem bảng số liệu") or in the page next to it.
 
-Series colours come from `at-chart-series-1` to `at-chart-series-8`, which read the `--at-color-chart-1` to `--at-color-chart-8` tokens; a chart library takes the colour from the `--series-color` variable set by those classes.
+Series colours come from `at-chart-series-1` to `at-chart-series-8`, which read the `--at-color-chart-1` to `--at-color-chart-8` tokens; a chart library takes the colour from the `--series-color` variable set by those classes. For charts drawn in the browser use `adtrue-chart.js`, which ships with AdTRUE UI: Chart.js with these colours, the AdTRUE font and vi-VN numbers, recoloured when light / dark changes (`AdtrueChart.create(canvas, config)`; with a bundler, `@adtrue/js/chart`). Do not load another chart library.
 
 ## Rules
 

@@ -324,13 +324,13 @@ Good:
 
 ## Font
 
-### AT-FONT-01: No external fonts or icons
+### AT-FONT-01: Use what AdTRUE UI ships; load from outside only what it does not have
 
 **Level:** error
 
-Fonts and icons MUST NOT load from external URLs (Google Fonts, CDNs).
+Pages MUST NOT load a replacement for something AdTRUE UI ships: another web font (Google Fonts…), icon set (Font Awesome, Material Icons / Symbols, Bootstrap Icons…), UI framework (Bootstrap, Tabler), UI behaviour library (Bootstrap JS, Popper, Tippy, Flatpickr, Select2, Tom Select, Choices.js) or Chart.js. Load from outside (CDN or another library) only what AdTRUE UI does not have, such as a video player, hls.js or maps: that is the project's call.
 
-*Why:* Pages run under CSP 'self'; the font and sprite ship in the AdTRUE UI dist.
+*Why:* Two systems for the same job drift apart and double the weight; the AdTRUE UI files are self-hosted in the dist and work under a 'self' Content Security Policy. A project with a strict CSP must also allow the outside sources it chooses.
 
 Bad:
 
@@ -344,7 +344,7 @@ Good:
 <link href="/adtrue-ui/adtrue.css" rel="stylesheet">
 ```
 
-**Fix:** Load adtrue.css (it includes Inter) and the vendored icons/sprite.svg.
+**Fix:** Use the AdTRUE UI file named in the finding: adtrue.css (Inter, components), the icons/sprite.svg Tabler icons, adtrue.js (behaviours) or adtrue-chart.js (charts).
 
 ## Radius
 
@@ -439,6 +439,18 @@ Everything static works without JavaScript. Interactive components (menus, dialo
 - Put `data-at-manual` on `<html>` to skip auto-init and call `AdtrueUI.init()` yourself.
 - After inserting markup (AJAX, client rendering) call `AdtrueUI.init(container)`; before removing or replacing markup call `AdtrueUI.destroy(container)`. Both are idempotent.
 - Toasts from code: `AdtrueUI.toast({ message, status: "success" | "warning" | "danger" | "info", action?, duration? })`.
+- Charts: AdTRUE UI ships Chart.js 4 with its theme. Without a bundler load `adtrue-chart.js` next to `adtrue.js` and call `AdtrueChart.create(canvas, config)` (the canvas inside `at-chart__canvas`); with a bundler install `chart.js` and use `createChart(Chart, canvas, config)` from `@adtrue/js/chart`. Colours, font, numbers and light / dark follow the tokens; never load another chart library or Chart.js from a CDN (AT-FONT-01).
+- Open / close events: dialogs, drawers, menus and popovers fire `at:openchange` with `detail.open`. When a dialog opens, `detail.trigger` is the element that opened it (the button with `data-at-dialog-open`, like Bootstrap's `relatedTarget`; `null` when opened from code): use it to fill the record name or the form action from one shared dialog.
+
+```js
+document.getElementById("confirm-delete").addEventListener("at:openchange", (e) => {
+  if (!e.detail.open || !e.detail.trigger) return;
+  const { name, action } = e.detail.trigger.dataset; // <button data-at-dialog-open="confirm-delete" data-name="LED 01" data-action="/screens/12/delete">
+  e.currentTarget.querySelector("[data-name]").textContent = name;
+  e.currentTarget.querySelector("form").action = action;
+});
+```
+
 - In bundlers import the ESM build (`adtrue.esm.js`) instead of the script tag.
 - MUST NOT re-implement these behaviors with custom JavaScript or jQuery plugins.
 

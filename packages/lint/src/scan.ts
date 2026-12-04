@@ -1,3 +1,4 @@
+import { markupOf } from "./template-literal";
 import postcss, { type Declaration, type Root } from "postcss";
 import postcssScss from "postcss-scss";
 import { checkClasses, checkStructure } from "./components";
@@ -21,6 +22,26 @@ const LENGTH = /^-?(?:\d+\.?\d*|\.\d+)(?:px|rem|em|pt|vh|vw|%)$/;
 const SPACE_PROP = /^(?:margin|padding|gap|row-gap|column-gap|inset)(?:-|$)/;
 const RADIUS_PROP = /^border(?:-[a-z]+)*-radius$/;
 const FONT_URL = /fonts\.(?:googleapis|gstatic)\.com|https?:\/\/[^"')\s]*\.(?:woff2?|ttf|otf)\b/i;
+
+/**
+ * AT-FONT-01: something AdTRUE UI already ships, loaded from elsewhere (spec 2026-12-04-transcoder-feedback-1.7 §2).
+ * Libraries AdTRUE UI does not have (hls.js, maps, players…) are the project's call and return undefined.
+ */
+function shippedDuplicate(url: string, kind: "style" | "script"): { what: string; use: string } | undefined {
+  if (/adtrue/i.test(url)) return undefined;
+  if (/font-?awesome|fontawesome|material[-+ _]?(?:icons|symbols)|bootstrap-icons|tabler-icons|@tabler\/icons|ionicons|feather-icons|remixicon/i.test(url)) {
+    return { what: "an icon set", use: "Tabler Icons: the AdTRUE sprite (#at-icon-<name>), or install @tabler/icons in the project for icons the sprite does not have" };
+  }
+  if (FONT_URL.test(url)) return { what: "a web font", use: "adtrue.css, which includes Inter" };
+  if (/\bchart(?:\.umd)?(?:\.min)?\.js\b|\/chart\.js(?:@|\/|$)/i.test(url)) return { what: "Chart.js", use: "adtrue-chart.js (Chart.js with the AdTRUE theme), or @adtrue/js/chart with a bundler" };
+  if (/popper|tippy|flatpickr|select2|tom-select|choices(?:\.min)?\.(?:js|css)|\/choices\.js/i.test(url)) {
+    return { what: "a UI behaviour library", use: "adtrue.js (tooltips, popovers, menus, dialogs, date pickers, selects)" };
+  }
+  if (/bootstrap(?:\.bundle)?(?:\.min)?\.(?:css|js)|\/bootstrap@|\/bootstrap\/dist|@tabler\/core|\btabler(?:\.min)?\.(?:css|js)|admin-?lte/i.test(url)) {
+    return kind === "script" ? { what: "a UI framework's JavaScript", use: "adtrue.js" } : { what: "a UI framework", use: "adtrue.css" };
+  }
+  return undefined;
+}
 const TW_ARBITRARY_COLOR =
   /(?<![\w-])(?:(?:bg|text|border(?:-[trblxy])?|fill|stroke|ring|outline|from|via|to|shadow|decoration|accent|caret|divide|placeholder)-\[(?:#|rgb|hsl|oklch|color:)|\[(?:color|background(?:-color)?|border-color|fill|stroke):)/g;
 const GRADIENT = /\b(?:repeating-)?(?:linear|radial|conic)-gradient\(/i;
@@ -103,6 +124,11 @@ export function checkDeclaration(prop: string, value: string): string[] {
   return out;
 }
 
+function fontFinding(file: string, line: number, column: number, url: string, kind: "style" | "script"): Finding {
+  const d = shippedDuplicate(url, kind) ?? { what: "a web font", use: "adtrue.css, which includes Inter" };
+  return finding(file, "AT-FONT-01", line, column, `"${url}" loads ${d.what}, which AdTRUE UI already ships.`, `Use ${d.use}.`);
+}
+
 function finding(file: string, ruleId: string, line: number, column: number, message?: string, fix?: string): Finding {
   const rule = ruleById.get(ruleId)!;
   return { file, line, column, ruleId, level: rule.level, message: message ?? rule.statement, fix: fix ?? rule.fix };
@@ -125,12 +151,12 @@ function scanCss(file: string, css: string, lineOffset = 0, columnOffset = 0, sc
     const inFontFace = d.parent?.type === "atrule" && (d.parent as { name?: string }).name === "font-face";
     const ids = checkDeclaration(d.prop, d.value).filter((id) => !(inFontFace && id === "AT-TYPE-01"));
     for (const id of ids) out.push(finding(file, id, line, column));
-    if (d.prop === "src" && FONT_URL.test(d.value)) out.push(finding(file, "AT-FONT-01", line, column));
+    if (d.prop === "src" && FONT_URL.test(d.value)) out.push(fontFinding(file, line, column, d.value, "style"));
   });
   root.walkAtRules("import", (r) => {
-    if (FONT_URL.test(r.params)) {
+    if (shippedDuplicate(r.params, "style")) {
       const { line, column } = at(r);
-      out.push(finding(file, "AT-FONT-01", line, column));
+      out.push(fontFinding(file, line, column, r.params, "style"));
     }
   });
   return out;
@@ -215,11 +241,18 @@ function scanMarkup(file: string, raw: string): Finding[] {
     out.push(finding(file, "AT-ICON-01", line, column, `Icon "${m[1]}" is not in the AdTRUE sprite.`, iconFix(m[1])));
   }
 
-  for (const m of text.matchAll(/<link\b[^>]*>/gi)) {
-    if (FONT_URL.test(m[0])) push(["AT-FONT-01"], m.index!);
+  for (const m of text.matchAll(/<(link|script)\b[^>]*?\b(href|src)\s*=\s*["']([^"']+)["'][^>]*>/gi)) {
+    const kind = m[1].toLowerCase() === "script" ? "script" : "style";
+    if (shippedDuplicate(m[3], kind)) {
+      const { line, column } = position(text, m.index!);
+      out.push(fontFinding(file, line, column, m[3], kind));
+    }
   }
   for (const m of text.matchAll(/@import\s+(?:url\()?\s*["']?([^"')\s;]+)/g)) {
-    if (FONT_URL.test(m[1])) push(["AT-FONT-01"], m.index!);
+    if (shippedDuplicate(m[1], "style")) {
+      const { line, column } = position(text, m.index!);
+      out.push(fontFinding(file, line, column, m[1], "style"));
+    }
   }
   for (const f of checkClasses(text)) {
     const { line, column } = position(text, f.offset);
@@ -235,8 +268,12 @@ function scanMarkup(file: string, raw: string): Finding[] {
 }
 
 /** Scan one file's content and return every finding, sorted by position. */
-export function scanFile(path: string, content: string): Finding[] {
+export { markupOf } from "./template-literal";
+
+export function scanFile(path: string, raw: string): Finding[] {
   const lower = path.toLowerCase();
+  // .ts / .js: only the HTML written in template literals is markup.
+  const content = markupOf(path, raw);
   const found = lower.endsWith(".css")
     ? scanCss(path, content)
     : lower.endsWith(".scss")

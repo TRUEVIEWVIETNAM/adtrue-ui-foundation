@@ -13,7 +13,7 @@ Use AdTRUE UI for all UI. Read `{{AI_DIR}}/llms.txt` and the matching pattern in
 - **AT-TYPE-01** Use the AdTRUE font stacks.
 - **AT-RADIUS-01** Use the radius scale.
 - **AT-STYLE-01** No inline styles.
-- **AT-FONT-01** No external fonts or icons.
+- **AT-FONT-01** Use what AdTRUE UI ships; load from outside only what it does not have.
 - **AT-CLASS-01** Only real AdTRUE UI classes.
 - **AT-ARIA-01** Required ARIA per component.
 - **AT-NEST-01** Elements live inside their component.
