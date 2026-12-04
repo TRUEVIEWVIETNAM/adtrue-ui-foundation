@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from
 import { tmpdir } from "node:os";
 import { dirname, join, posix } from "node:path";
 import { unzipSync } from "fflate";
+import { brotliDecompressSync, gunzipSync } from "node:zlib";
 import { beforeAll, describe, expect, it } from "vitest";
 import { PACKAGES, assetNames, releaseUrl, tarballName, uiTarballName, zipName } from "../release/assets";
 import { releaseNotes } from "../release/notes";
@@ -128,6 +129,17 @@ describe("release pack", () => {
     expect(zipFiles).toContain("tokens.css");
     expect(zipFiles).toContain("tailwind.css");
     expect(zipFiles).toEqual(uiFiles);
+  });
+
+  it("zip ships precompressed .gz and .br copies of the served text files", () => {
+    const zip = unzipSync(readFileSync(join(out, zipName(v))));
+    const root = `adtrue-ui-${v}/`;
+    for (const f of ["adtrue.css", "adtrue.min.css", "adtrue-reset.css", "adtrue.js", "icons/sprite.svg"]) {
+      const plain = zip[root + f];
+      expect(gunzipSync(zip[`${root}${f}.gz`]).equals(Buffer.from(plain)), `${f}.gz`).toBe(true);
+      expect(brotliDecompressSync(zip[`${root}${f}.br`]).equals(Buffer.from(plain)), `${f}.br`).toBe(true);
+      expect(zip[`${root}${f}.br`].length, f).toBeLessThan(plain.length);
+    }
   });
 
   it("zip is self-contained", () => {

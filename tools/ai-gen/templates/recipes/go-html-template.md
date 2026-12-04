@@ -4,7 +4,7 @@ The service embeds the AdTRUE UI files with `go:embed` and serves them itself: o
 
 ## Install
 
-Run at the root of the Go module (the package that embeds the files lives in `web/`; change the paths if yours differs). Needs `bash`, `curl`, `unzip` and `shasum` (macOS and most Linux images; on Alpine install `perl-utils`). It downloads the release zip, stops unless every file matches the SHA-256 in `manifest.json`, copies the runtime files (with `VERSION`) into `web/static/adtrue-ui/` and keeps the whole release (with the checker and the AI docs) in `third_party/adtrue-ui-<version>/`. Commit both folders. Not `vendor/`: a `vendor/` folder at the module root makes the go command build with `-mod=vendor`.
+Run at the root of the Go module (the package that embeds the files lives in `web/`; change the paths if yours differs). Needs `bash`, `curl`, `unzip` and `shasum` (macOS and most Linux images; on Alpine install `perl-utils`). It downloads the release zip, stops unless every file matches the SHA-256 in `manifest.json`, copies the runtime files (with `VERSION` and the precompressed `.br` / `.gz` copies) into `web/static/adtrue-ui/` and keeps the whole release (with the checker and the AI docs) in `third_party/adtrue-ui-<version>/`. Commit both folders. Not `vendor/`: a `vendor/` folder at the module root makes the go command build with `-mod=vendor`.
 
 ```bash
 V={{VERSION}} bash <<'SH'
@@ -23,7 +23,7 @@ sed -n 's/^ *"\([^"]*\)": "sha256-\([0-9a-f]\{64\}\)",\{0,1\}$/\2  \1/p' "$SRC/m
 rm -rf "third_party/adtrue-ui-$V" web/static/adtrue-ui
 mkdir -p third_party web/static/adtrue-ui
 cp -R "$SRC" "third_party/adtrue-ui-$V"
-cp -R "$SRC"/adtrue*.css "$SRC/adtrue.js" "$SRC/VERSION" "$SRC/components" "$SRC/fonts" "$SRC/icons" "$SRC/brand" web/static/adtrue-ui/
+cp -R "$SRC"/adtrue*.css* "$SRC"/adtrue.js* "$SRC/VERSION" "$SRC/components" "$SRC/fonts" "$SRC/icons" "$SRC/brand" web/static/adtrue-ui/
 echo "AdTRUE UI $V installed in web/static/adtrue-ui and third_party/adtrue-ui-$V"
 SH
 ```

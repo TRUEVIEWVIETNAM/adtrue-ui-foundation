@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { zipSync } from "fflate";
+import { brotliCompressSync, constants as zlib, gzipSync } from "node:zlib";
 import { PACKAGES, releaseUrl, tarballName, uiTarballName, zipName, type PackageDir } from "./assets";
 import { releaseNotes } from "./notes";
 
@@ -70,6 +71,9 @@ function packPackage(repo: string, pkg: PackageDir, opts: PackOptions, url: (fil
   }
 }
 
+/** Text files a page loads, shipped also as .gz and .br. */
+const PRECOMPRESSED = ["adtrue.css", "adtrue.min.css", "adtrue-reset.css", "adtrue.js", "icons/sprite.svg"];
+
 /** The runtime files every server-rendered install gets (dist zip and @adtrue/ui), without manifest.json. */
 function runtimeFiles(repo: string, version: string): Record<string, Uint8Array> {
   const css = join(repo, "packages", "css", "dist");
@@ -80,6 +84,11 @@ function runtimeFiles(repo: string, version: string): Record<string, Uint8Array>
   for (const f of ["tokens.json", "tokens.css", "tailwind.css"]) add(f, readFileSync(join(repo, "packages", "tokens", "dist", f)));
   for (const f of walk(join(repo, "ai"))) add(`ai/${f}`, readFileSync(join(repo, "ai", f)));
   add("bin/adtrue-ui.mjs", readFileSync(join(repo, "packages", "lint", "dist", "cli.js")));
+  // Precompressed copies for servers that do not compress on the fly (Go's http.FileServer): the Go recipe serves them.
+  for (const f of PRECOMPRESSED) {
+    files[`${f}.gz`] = gzipSync(files[f], { level: 9 });
+    files[`${f}.br`] = brotliCompressSync(files[f], { params: { [zlib.BROTLI_PARAM_QUALITY]: 11, [zlib.BROTLI_PARAM_SIZE_HINT]: files[f].length } });
+  }
   add("VERSION", `${version}\n`);
   add("LICENSE.txt", LICENSE);
   return files;

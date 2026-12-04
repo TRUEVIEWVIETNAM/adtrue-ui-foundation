@@ -2,6 +2,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { zipSync } from "fflate";
+import { brotliCompressSync, gzipSync } from "node:zlib";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -97,7 +98,7 @@ const goBlock = (lang: string, marker: string) => blocks(recipe("go-html-templat
 function fakeZip(v: string, tamper = false): Uint8Array {
   const enc = (s: string) => new TextEncoder().encode(s);
   const files: Record<string, Uint8Array> = {
-    "adtrue.css": enc("/*! AdTRUE UI */ .at-root{}\n"), "adtrue.min.css": enc(".at-root{}"), "adtrue-reset.css": enc("*{}"), "adtrue.js": enc("void 0;"),
+    "adtrue.css": enc("/*! AdTRUE UI */ .at-root{}\n"), "adtrue.css.gz": enc("gz"), "adtrue.css.br": enc("br"), "adtrue.min.css": enc(".at-root{}"), "adtrue-reset.css": enc("*{}"), "adtrue.js": enc("void 0;"),
     "components/button.css": enc(".at-btn{}"), "fonts/inter.woff2": enc("font"), "icons/sprite.svg": enc("<svg/>"), "brand/logo.png": enc("png"),
     "bin/adtrue-ui.mjs": enc("// cli"), "VERSION": enc(`${v}\n`),
   };
@@ -137,7 +138,7 @@ describe("go recipe", () => {
     const { dir, r } = runInstall(false);
     expect(r.status, r.stdout + r.stderr).toBe(0);
     expect(r.stdout).toContain("SHELL-STILL-OPEN");
-    for (const f of ["adtrue.css", "adtrue.js", "components/button.css", "fonts/inter.woff2", "icons/sprite.svg", "brand/logo.png", "VERSION"]) expect(existsSync(join(dir, "web", "static", "adtrue-ui", f)), f).toBe(true);
+    for (const f of ["adtrue.css", "adtrue.css.gz", "adtrue.css.br", "adtrue.js", "components/button.css", "fonts/inter.woff2", "icons/sprite.svg", "brand/logo.png", "VERSION"]) expect(existsSync(join(dir, "web", "static", "adtrue-ui", f)), f).toBe(true);
     expect(existsSync(join(dir, "web", "static", "adtrue-ui", "bin"))).toBe(false);
     expect(existsSync(join(dir, "third_party", `adtrue-ui-${v}`, "bin", "adtrue-ui.mjs"))).toBe(true);
     // A vendor/ folder at the module root would make `go build` use -mod=vendor and fail.
@@ -160,6 +161,8 @@ describe("go recipe", () => {
     writeFileSync(join(dir, "go.mod"), "module example.com/app\n\ngo 1.22\n");
     writeFileSync(join(web, "assets.go"), code!);
     writeFileSync(join(web, "static", "adtrue-ui", "adtrue.css"), ".at-root{}\n");
+    writeFileSync(join(web, "static", "adtrue-ui", "adtrue.css.gz"), gzipSync(".at-root{}\n"));
+    writeFileSync(join(web, "static", "adtrue-ui", "adtrue.css.br"), brotliCompressSync(".at-root{}\n"));
     writeFileSync(join(web, "static", "adtrue-ui", "icons", "sprite.svg"), '<svg><symbol id="at-icon-users" viewBox="0 0 24 24"><path d="M1 1"/></symbol></svg>\n');
     // A raw Tabler outline file, copied unchanged from @tabler/icons/icons/outline.
     mkdirSync(join(web, "static", "icons"), { recursive: true });
@@ -168,7 +171,9 @@ describe("go recipe", () => {
     writeFileSync(join(web, "assets_test.go"), `package web
 
 import (
+	"compress/gzip"
 	"html/template"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -222,6 +227,53 @@ func TestFuncs(t *testing.T) {
 	}
 	if strings.Contains(out, \`onload="1"\`) {
 		t.Fatalf("icon name not escaped: %s", out)
+	}
+}
+
+func getEnc(path, enc string) *httptest.ResponseRecorder {
+	w := httptest.NewRecorder()
+	r := httptest.NewRequest(http.MethodGet, path, nil)
+	if enc != "" {
+		r.Header.Set("Accept-Encoding", enc)
+	}
+	AdtrueHandler().ServeHTTP(w, r)
+	return w
+}
+
+func TestPrecompressed(t *testing.T) {
+	css := "/adtrue-ui/${v}/adtrue.css"
+	br := getEnc(css, "gzip, deflate, br")
+	if br.Header().Get("Content-Encoding") != "br" || !strings.HasPrefix(br.Header().Get("Content-Type"), "text/css") || !strings.Contains(br.Header().Get("Vary"), "Accept-Encoding") {
+		t.Fatalf("br: %q %q %q", br.Header().Get("Content-Encoding"), br.Header().Get("Content-Type"), br.Header().Get("Vary"))
+	}
+	want, _ := adtrueEmbed.ReadFile("static/adtrue-ui/adtrue.css.br")
+	if br.Body.String() != string(want) {
+		t.Fatalf("br body differs")
+	}
+	gz := getEnc(css, "gzip")
+	if gz.Header().Get("Content-Encoding") != "gzip" {
+		t.Fatalf("gzip: %q", gz.Header().Get("Content-Encoding"))
+	}
+	zr, err := gzip.NewReader(gz.Body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	plain, _ := io.ReadAll(zr)
+	if string(plain) != ".at-root{}\\n" {
+		t.Fatalf("gunzip: %q", plain)
+	}
+	raw := getEnc(css, "")
+	if raw.Header().Get("Content-Encoding") != "" || raw.Body.String() != ".at-root{}\\n" {
+		t.Fatalf("plain: %q %q", raw.Header().Get("Content-Encoding"), raw.Body.String())
+	}
+	// No precompressed copy: the plain file, whatever the client accepts.
+	sp := getEnc("/adtrue-ui/${v}/icons/sprite.svg", "br")
+	if sp.Code != 200 || sp.Header().Get("Content-Encoding") != "" {
+		t.Fatalf("sprite: %d %q", sp.Code, sp.Header().Get("Content-Encoding"))
+	}
+	// Asking for the .br file itself is not a thing.
+	if w := getEnc("/adtrue-ui/${v}/adtrue.css.br", ""); w.Code != 404 {
+		t.Fatalf("direct .br: %d", w.Code)
 	}
 }
 

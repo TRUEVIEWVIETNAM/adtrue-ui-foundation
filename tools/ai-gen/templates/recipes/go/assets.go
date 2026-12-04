@@ -1,11 +1,14 @@
 package web
 
 import (
+	"bytes"
 	"embed"
 	"fmt"
 	"html/template"
 	"io/fs"
+	"mime"
 	"net/http"
+	"path"
 	"regexp"
 	"strings"
 )
@@ -59,17 +62,56 @@ func mustVersion(f fs.FS) string {
 // AdtrueHandler serves the embedded files at /adtrue-ui/<version>/…, cached for a year.
 // A new version gets a new URL, so browsers never keep a stale file.
 // Register it with mux.Handle(web.AdtruePattern, web.AdtrueHandler()).
+//
+// The release ships .br and .gz copies of the CSS, JS and sprite (Go's file server does not compress): a browser that
+// accepts them gets the compressed copy (adtrue.min.css: about 167 KB plain, 21 KB gzip, less with br).
 func AdtrueHandler() http.Handler {
-	files := http.StripPrefix(adtruePrefix, http.FileServerFS(adtrueFiles))
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		name, ok := strings.CutPrefix(r.URL.Path, adtruePrefix)
-		if info, err := fs.Stat(adtrueFiles, name); !ok || !fs.ValidPath(name) || err != nil || info.IsDir() {
+		if !ok || !fs.ValidPath(name) || strings.HasSuffix(name, ".gz") || strings.HasSuffix(name, ".br") {
 			http.NotFound(w, r)
 			return
 		}
-		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
-		files.ServeHTTP(w, r)
+		info, err := fs.Stat(adtrueFiles, name)
+		if err != nil || info.IsDir() {
+			http.NotFound(w, r)
+			return
+		}
+		h := w.Header()
+		h.Set("Cache-Control", "public, max-age=31536000, immutable")
+		h.Add("Vary", "Accept-Encoding")
+		file := name
+		for _, enc := range [][2]string{{"br", ".br"}, {"gzip", ".gz"}} {
+			if accepts(r.Header.Get("Accept-Encoding"), enc[0]) {
+				if _, err := fs.Stat(adtrueFiles, name+enc[1]); err == nil {
+					file = name + enc[1]
+					h.Set("Content-Encoding", enc[0])
+					break
+				}
+			}
+		}
+		if ct := mime.TypeByExtension(path.Ext(name)); ct != "" {
+			h.Set("Content-Type", ct)
+		}
+		b, err := fs.ReadFile(adtrueFiles, file)
+		if err != nil {
+			http.NotFound(w, r)
+			return
+		}
+		http.ServeContent(w, r, name, info.ModTime(), bytes.NewReader(b))
 	})
+}
+
+// accepts reports whether an Accept-Encoding header allows the coding (a ";q=0" entry refuses it).
+func accepts(header, coding string) bool {
+	for _, part := range strings.Split(header, ",") {
+		token, params, _ := strings.Cut(strings.TrimSpace(part), ";")
+		if strings.EqualFold(strings.TrimSpace(token), coding) {
+			q := strings.ReplaceAll(strings.TrimSpace(params), " ", "")
+			return q != "q=0" && q != "q=0.0" && q != "q=0.00" && q != "q=0.000"
+		}
+	}
+	return false
 }
 
 // AdtrueFuncs adds atAsset and atIcon to templates: tmpl.Funcs(web.AdtrueFuncs()).
