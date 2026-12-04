@@ -83,7 +83,7 @@ export default function Example() {
 | `wrap` | `boolean` | no |  |
 | `justify` | `"between"` | no |  |
 | `align` | `"end" \| "center"` | no |  |
-| `gap` | `1 \| 2 \| 3 \| 4 \| 6 \| 8` | no |  |
+| `gap` | `2 \| 3 \| 4 \| 1 \| 6 \| 8` | no |  |
 | `as` | `"section" \| "div" \| "p" \| "ul"` | no |  |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).

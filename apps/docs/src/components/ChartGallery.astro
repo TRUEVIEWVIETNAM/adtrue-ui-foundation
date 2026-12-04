@@ -1,0 +1,141 @@
+---
+// Live Chart.js examples for the Chart page (spec 2026-12-04-transcoder-feedback-1.8 §7), drawn by the docs' own
+// adtrue-chart.js (no CDN). Like Demo.astro, a Light / Dark switch sets data-theme on the frame; the charts recolour.
+import { Code } from "starlight-theme-nova/components";
+
+interface Props {
+  lang: "vi" | "en";
+}
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const CODE_THEMES = { light: "github-light-default", dark: "github-dark-default" } as const;
+const t =
+  lang === "vi"
+    ? { title: "Biểu đồ vẽ bằng adtrue-chart.js", light: "Sáng", dark: "Tối", theme: "Chế độ màu của ví dụ" }
+    : { title: "Charts drawn with adtrue-chart.js", light: "Light", dark: "Dark", theme: "Example color mode" };
+
+const legend = (items: [string, string][]) =>
+  `<ul class="at-chart__legend" aria-label="Chú thích">${items.map(([cls, label]) => `<li class="at-chart__legend-item ${cls}"><span class="at-chart__swatch" aria-hidden="true"></span>${label}</li>`).join("")}</ul>`;
+const charts = [
+  { id: "bar", title: "Job theo ngày", meta: "7 ngày qua", label: "Biểu đồ cột: số job theo ngày, cao nhất thứ Năm 71 job", legend: "" },
+  { id: "status", title: "Job theo trạng thái", meta: "7 ngày qua", label: "Biểu đồ cột chồng: job xong, cảnh báo và lỗi theo ngày; lỗi cao nhất thứ Năm 3 job", legend: legend([["at-chart-status-success", "Xong"], ["at-chart-status-warning", "Cảnh báo"], ["at-chart-status-danger", "Lỗi"]]) },
+  { id: "time", title: "Thời gian transcode", meta: "04/12/2026, giây mỗi phút video", label: "Biểu đồ đường: thời gian transcode theo giờ của H.264, HEVC và AV1; AV1 chậm nhất, cao nhất 80 giây lúc 16:00", legend: legend([["at-chart-series-1", "H.264"], ["at-chart-series-2", "HEVC"], ["at-chart-series-3", "AV1"]]) },
+  { id: "donut", title: "Định dạng đầu ra", meta: "Tháng 12/2026", label: "Biểu đồ donut: 1080p chiếm 38%, 720p 24%, 4K 14%, 480p 11%, Audio 8%, Khác 5%", legend: legend(["1080p 38%", "720p 24%", "4K 14%", "480p 11%", "Audio 8%", "Khác 5%"].map((l, i) => [`at-chart-series-${i + 1}`, l])) },
+  { id: "series", title: "Job theo khu vực", meta: "Theo quý, 2026", label: "Biểu đồ cột nhóm: số job theo quý của 8 khu vực", legend: legend(["Hà Nội", "TP.HCM", "Đà Nẵng", "Hải Phòng", "Cần Thơ", "Huế", "Nha Trang", "Khác"].map((l, i) => [`at-chart-series-${i + 1}`, l])) },
+];
+
+const sample = `<section class="at-chart at-card" aria-labelledby="c-title">
+  <header class="at-chart__header"><h2 class="at-chart__title" id="c-title">Job theo trạng thái</h2></header>
+  <div class="at-chart__canvas"><canvas id="c" role="img" aria-label="Job xong, cảnh báo và lỗi theo ngày"></canvas></div>
+  <ul class="at-chart__legend" aria-label="Chú thích">
+    <li class="at-chart__legend-item at-chart-status-danger"><span class="at-chart__swatch" aria-hidden="true"></span>Lỗi</li>
+  </ul>
+</section>
+<script src="/adtrue-ui/adtrue-chart.js"></script>
+<script>
+  AdtrueChart.create(document.getElementById("c"), {
+    type: "bar",
+    data: {
+      labels: ["T2", "T3", "T4"],
+      datasets: [
+        { label: "Xong", data: [38, 52, 30], atColor: "success" },
+        { label: "Lỗi", data: [1, 2, 2], atColor: "danger" },
+      ],
+    },
+    options: { maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true } } },
+  });
+  // Trục thời gian: scales: { x: { type: "time" } } với data [{ x: epochMs, y }]
+  // Vùng tô: { fill: "origin" } (nền tự lấy màu chuỗi ở 16%)
+  // Màu cho code khác: AdtrueChart.color("danger"), AdtrueChart.alpha(color, 0.16)
+</script>`;
+---
+<section class="at-doc-example at-doc-chart-gallery" aria-labelledby="chart-gallery-title">
+  <div class="at-doc-example__bar not-content">
+    <h3 class="at-doc-example__title" id="chart-gallery-title">{t.title}</h3>
+    <div class="at-doc-example__theme" role="group" aria-label={t.theme}>
+      <button type="button" data-doc-theme="light" aria-pressed="true">{t.light}</button>
+      <button type="button" data-doc-theme="dark" aria-pressed="false">{t.dark}</button>
+    </div>
+  </div>
+  <div class="at-doc-demo at-root not-content" data-theme="light">
+    <div class="at-grid at-grid--cols-2">
+      {charts.map((c) => (
+        <section class="at-grid__cell at-chart at-card" aria-labelledby={`cg-${c.id}-t`}>
+          <header class="at-chart__header">
+            <h4 class="at-chart__title" id={`cg-${c.id}-t`}>{c.title}</h4>
+            <span class="at-chart__meta">{c.meta}</span>
+          </header>
+          <div class="at-chart__canvas"><canvas data-chart-gallery={c.id} role="img" aria-label={c.label}></canvas></div>
+          <Fragment set:html={c.legend} />
+        </section>
+      ))}
+    </div>
+  </div>
+  <Code code={sample} lang="html" themes={CODE_THEMES} />
+</section>
+<script is:inline src={`${base}/adtrue-ui/adtrue-chart.js`} defer></script>
+<script>
+  type Config = Record<string, unknown>;
+  const days = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+  const start = new Date(2026, 11, 4).getTime();
+  const hours = Array.from({ length: 12 }, (_, i) => start + i * 2 * 3600e3);
+  const line = (data: number[]) => data.map((y, i) => ({ x: hours[i], y }));
+  const fit = { maintainAspectRatio: false };
+  const configs: Record<string, Config> = {
+    bar: { type: "bar", data: { labels: days, datasets: [{ label: "Job", data: [42, 58, 35, 71, 64, 28, 19] }] }, options: { ...fit, plugins: { legend: { display: false } } } },
+    status: {
+      type: "bar",
+      data: {
+        labels: days,
+        datasets: [
+          { label: "Xong", data: [38, 52, 30, 63, 57, 25, 17], atColor: "success" },
+          { label: "Cảnh báo", data: [3, 4, 3, 5, 4, 2, 1], atColor: "warning" },
+          { label: "Lỗi", data: [1, 2, 2, 3, 3, 1, 1], atColor: "danger" },
+        ],
+      },
+      options: { ...fit, plugins: { legend: { display: false } }, scales: { x: { stacked: true }, y: { stacked: true } } },
+    },
+    time: {
+      type: "line",
+      data: {
+        datasets: [
+          { label: "H.264", data: line([22, 24, 21, 30, 34, 28, 26, 25, 31, 29, 24, 23]), fill: "origin" },
+          { label: "HEVC", data: line([35, 38, 33, 41, 47, 44, 40, 39, 45, 43, 37, 36]) },
+          { label: "AV1", data: line([61, 58, 66, 70, 78, 74, 69, 72, 80, 76, 68, 65]) },
+        ],
+      },
+      options: { ...fit, plugins: { legend: { display: false } }, scales: { x: { type: "time" } } },
+    },
+    donut: { type: "doughnut", data: { labels: ["1080p", "720p", "4K", "480p", "Audio", "Khác"], datasets: [{ label: "Tỷ lệ (%)", data: [38, 24, 14, 11, 8, 5] }] }, options: { ...fit, plugins: { legend: { display: false } } } },
+    series: {
+      type: "bar",
+      data: {
+        labels: ["Q1", "Q2", "Q3", "Q4"],
+        datasets: ["Hà Nội", "TP.HCM", "Đà Nẵng", "Hải Phòng", "Cần Thơ", "Huế", "Nha Trang", "Khác"].map((label, i) => ({
+          label,
+          data: [0, 1, 2, 3].map((q) => 20 + ((i * 7 + q * 13) % 17) + q * 3),
+          maxBarThickness: 14,
+        })),
+      },
+      options: { ...fit, plugins: { legend: { display: false } } },
+    },
+  };
+
+  const draw = () => {
+    const A = (window as unknown as { AdtrueChart?: { create: (c: HTMLCanvasElement, cfg: Config) => unknown } }).AdtrueChart;
+    if (!A) return;
+    document.querySelectorAll<HTMLCanvasElement>("canvas[data-chart-gallery]").forEach((c) => A.create(c, configs[c.dataset.chartGallery!]));
+  };
+  if ((window as unknown as { AdtrueChart?: unknown }).AdtrueChart) draw();
+  else window.addEventListener("load", draw, { once: true });
+
+  document.querySelectorAll<HTMLElement>(".at-doc-chart-gallery").forEach((ex) => {
+    const demo = ex.querySelector<HTMLElement>(".at-doc-demo")!;
+    ex.querySelectorAll<HTMLButtonElement>("[data-doc-theme]").forEach((b) =>
+      b.addEventListener("click", () => {
+        demo.dataset.theme = b.dataset.docTheme!;
+        ex.querySelectorAll("[data-doc-theme]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      }),
+    );
+  });
+</script>

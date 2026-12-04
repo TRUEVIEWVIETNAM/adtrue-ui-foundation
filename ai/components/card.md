@@ -47,6 +47,27 @@ A flat white block with a 1px border and 8px radius (optional shadow).
 </section>
 ```
 
+### Table in a card
+
+```html
+<section class="at-card at-card--flush" aria-labelledby="cd-tbl">
+  <header class="at-card__header"><h2 class="at-card__title" id="cd-tbl">Job gần đây</h2><div class="at-card__actions"><a class="at-card__link" href="#">Xem tất cả</a></div></header>
+  <div class="at-card__body">
+    <div class="at-table-wrap">
+<table class="at-table at-table--compact">
+<caption class="at-sr-only">Job transcode gần đây</caption>
+<thead><tr><th scope="col">Video</th><th scope="col">Trạng thái</th><th scope="col" class="at-table__num">Thời gian</th></tr></thead>
+<tbody>
+<tr><td data-label="Video">Quảng cáo Tết · 1080p</td><td data-label="Trạng thái"><span class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span></td><td class="at-table__num" data-label="Thời gian">00:42</td></tr>
+<tr><td data-label="Video">Khai trương Vincom · 4K</td><td data-label="Trạng thái"><span class="at-status at-status--info"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Đang chạy</span></span></td><td class="at-table__num" data-label="Thời gian">02:15</td></tr>
+<tr><td data-label="Video">Banner LED 01 · 720p</td><td data-label="Trạng thái"><span class="at-status at-status--danger"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Lỗi</span></span></td><td class="at-table__num" data-label="Thời gian">00:08</td></tr>
+</tbody>
+</table>
+    </div>
+  </div>
+</section>
+```
+
 ## React
 
 Import from `@adtrue/react`: `Card`, `CardHeader`, `CardTitle`, `CardActions`, `CardLink`, `CardBody`, `CardFooter`.
@@ -102,6 +123,46 @@ export default function Example() {
       </CardHeader>
       <CardBody><p>Thẻ flush dùng cho bảng bên trong.</p></CardBody>
       <CardFooter>Cập nhật 09:27</CardFooter>
+    </Card>
+  );
+}
+```
+
+### Table in a card (React)
+
+```tsx
+import { Card, CardActions, CardBody, CardHeader, CardLink, CardTitle, Table } from "@adtrue/react";
+
+const rows = [
+  ["Quảng cáo Tết · 1080p", "Xong", "success", "00:42"],
+  ["Khai trương Vincom · 4K", "Đang chạy", "info", "02:15"],
+  ["Banner LED 01 · 720p", "Lỗi", "danger", "00:08"],
+] as const;
+
+export default function Example() {
+  return (
+    <Card flush aria-labelledby="cd-tbl">
+      <CardHeader>
+        <CardTitle id="cd-tbl">Job gần đây</CardTitle>
+        <CardActions><CardLink href="#">Xem tất cả</CardLink></CardActions>
+      </CardHeader>
+      <CardBody>
+        <div className="at-table-wrap">
+          <Table compact>
+            <caption className="at-sr-only">Job transcode gần đây</caption>
+            <thead><tr><th scope="col">Video</th><th scope="col">Trạng thái</th><th scope="col" className="at-table__num">Thời gian</th></tr></thead>
+            <tbody>
+              {rows.map(([n, s, c, t]) => (
+                <tr key={n}>
+                  <td data-label="Video">{n}</td>
+                  <td data-label="Trạng thái"><span className={`at-status at-status--${c}`}><span className="at-status__dot" aria-hidden="true"></span><span className="at-status__text">{s}</span></span></td>
+                  <td className="at-table__num" data-label="Thời gian">{t}</td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        </div>
+      </CardBody>
     </Card>
   );
 }

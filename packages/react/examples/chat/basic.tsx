@@ -13,8 +13,8 @@ const tools = (
 );
 const steps = (
   <ToolCallGroup aria-label="Các bước">
-    <ToolCall status="done" name="list_screens" time="0,4 giây" io={'{"region": "Hà Nội", "status": "offline"}'} />
-    <ToolCall status="done" name="export_report" time="1,1 giây" io={'{"format": "xlsx", "rows": 2}'} />
+    <ToolCall status="done" title="Tìm màn hình" name="list_screens" time="0,4 giây" io={'{"region": "Hà Nội", "status": "offline"}'} />
+    <ToolCall status="done" title="Xuất báo cáo" name="export_report" time="1,1 giây" io={'{"format": "xlsx", "rows": 2}'} />
   </ToolCallGroup>
 );
 const answer = (
@@ -32,10 +32,10 @@ export default function Example() {
     <Chat title="Trợ lý AI" titleId="ch-1-t" tools={tools}>
       <ChatLog>
         {question}
-        <Message role="assistant" author="Trợ lý" time="09:13" dateTime="2026-11-30T09:13" actions={<Feedback />}>
+        <Message role="assistant" author="Trợ lý" time="09:13" dateTime="2026-11-30T09:13" actions={<><IconButton size="sm" label="Chép câu trả lời" icon="copy" /><Feedback /></>}>
           {steps}
           {answer}
-          <FileCard id="ch-fc-1" name="man-hinh-offline-ha-noi.xlsx" format="Excel" size="9 KB" icon="table" href="#" />
+          <FileCard compact id="ch-fc-1" name="man-hinh-offline-ha-noi.xlsx" format="Excel" size="9 KB" icon="table" href="#" />
         </Message>
         <Suggestions aria-label="Gợi ý câu hỏi">
           <Suggestion>Khởi động lại LED 01</Suggestion>

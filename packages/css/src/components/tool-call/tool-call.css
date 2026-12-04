@@ -1,8 +1,9 @@
+/* A step is a plain line (spec 2026-12-04-assistant-message): no box, so the answer stays the strongest thing.
+   Markup from before 1.8 (a leading #at-icon-tool icon plus an .at-status dot and text) still renders; the sprite
+   keeps that icon for it. */
 .at-tool-call {
   box-sizing: border-box;
   margin: 0;
-  border: 1px solid var(--at-color-border);
-  border-radius: var(--at-radius-md);
   color: var(--at-color-text);
   font-family: var(--at-font-sans);
   font-size: var(--at-font-size-sm);
@@ -11,48 +12,140 @@
 .at-tool-call__group {
   display: flex;
   flex-direction: column;
-  gap: var(--at-space-2);
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+/* Inline flow, so a narrow column wraps the words like a sentence; the status icon sits in the left gutter. */
 .at-tool-call__summary {
   box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--at-space-2);
-  min-height: var(--at-space-8);
-  padding: var(--at-space-1) var(--at-space-3);
+  position: relative;
+  display: block;
+  min-height: var(--at-size-control-xs);
+  padding: var(--at-space-1) 0;
   color: var(--at-color-text-muted);
   cursor: pointer;
   list-style: none;
+}
+.at-tool-call__summary:has(> .at-tool-call__icon) {
+  padding-left: var(--at-space-6);
+}
+.at-tool-call__title + .at-tool-call__name,
+.at-tool-call__status {
+  margin-left: var(--at-space-2);
+}
+/* Pre-1.8 markup: the leading tool icon is inline. */
+.at-tool-call__summary > .at-icon:first-child {
+  margin-right: var(--at-space-2);
+  vertical-align: -3px;
 }
 .at-tool-call__summary::-webkit-details-marker {
   display: none;
 }
 .at-tool-call__summary:focus-visible {
   outline: 2px solid var(--at-color-focus-ring);
-  outline-offset: -2px;
-  border-radius: var(--at-radius-md);
+  outline-offset: 2px;
+  border-radius: var(--at-radius-sm);
+}
+.at-tool-call__icon {
+  position: absolute;
+  top: var(--at-space-1);
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--at-space-4);
+  height: var(--at-space-5);
+}
+.at-tool-call[data-state="done"] .at-tool-call__icon {
+  color: var(--at-color-success-light-text);
+}
+.at-tool-call[data-state="running"] .at-tool-call__icon {
+  color: var(--at-color-primary);
+}
+.at-tool-call[data-state="error"] .at-tool-call__icon {
+  color: var(--at-color-danger-light-text);
+}
+/* Running: a ring drawn here (the at-spinner component would need role=status; this one is decorative). */
+.at-tool-call[data-state="running"] .at-tool-call__icon::before {
+  content: "";
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--at-radius-full);
+  animation: at-spinner-spin 0.8s linear infinite;
+}
+/* Title and name wrap as whole pieces (inline-block), not mid-phrase; each still breaks inside when longer than the line. */
+.at-tool-call__title,
+.at-tool-call__name {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+.at-tool-call__title {
+  min-width: 0;
+  color: var(--at-color-text);
+  font-weight: var(--at-font-weight-medium);
+  overflow-wrap: anywhere;
 }
 .at-tool-call__name {
   min-width: 0;
   color: var(--at-color-text);
   font-family: var(--at-font-mono);
+  font-size: var(--at-font-size-xs);
   overflow-wrap: anywhere;
+}
+.at-tool-call__title ~ .at-tool-call__name {
+  color: var(--at-color-text-muted);
 }
 .at-tool-call__status {
   font-size: var(--at-font-size-xs);
 }
+/* Done is said by the check icon; the word stays for screen readers. Errors and running steps show it. */
+.at-tool-call[data-state="done"] .at-tool-call__status:not(.at-status) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.at-tool-call[data-state="error"] .at-tool-call__status:not(.at-status) {
+  color: var(--at-color-danger-light-text);
+}
 .at-tool-call__time {
-  margin-left: auto;
+  margin-left: var(--at-space-1);
   font-feature-settings: "tnum" 1;
+  white-space: nowrap;
+}
+.at-tool-call__time::before {
+  content: "· ";
+}
+/* The no-break space keeps the chevron on the line of the word before it. */
+.at-tool-call__time::after {
+  content: "\00a0";
+}
+.at-tool-call__chevron {
+  margin-left: 0;
+  vertical-align: -3px;
+  color: var(--at-color-text-muted);
+  transition: transform 120ms ease;
+}
+.at-tool-call[open] > .at-tool-call__summary .at-tool-call__chevron {
+  transform: rotate(90deg);
 }
 .at-tool-call__detail {
   box-sizing: border-box;
-  padding: var(--at-space-2) var(--at-space-3) var(--at-space-3);
-  border-top: 1px solid var(--at-color-border);
+  /* Lines up with the text after the 16px icon and its 8px gap. */
+  padding: 0 0 var(--at-space-2) var(--at-space-6);
 }
 .at-tool-call__io {
   margin: 0;
@@ -60,10 +153,18 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: inherit;
+  color: var(--at-color-text-muted);
   line-height: var(--at-line-height-xs);
   overflow-x: auto;
   font-family: var(--at-font-mono);
   font-size: var(--at-font-size-xs);
   white-space: pre-wrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-tool-call__chevron {
+    transition: none;
+  }
+  .at-tool-call[data-state="running"] .at-tool-call__icon::before {
+    animation-duration: 2.4s;
+  }
 }

@@ -232,6 +232,20 @@ describe("docs site build", () => {
     for (const c of components) expect(page, c.name).toContain(`href="/components/${c.name}/"`);
   });
 
+  it("Chart page has live Chart.js examples, loaded from the docs' own dist (spec 2026-12-04-transcoder-feedback-1.8 §7)", () => {
+    for (const [out, base] of [[outRoot, "/"], [outSub, "/ui/"]] as const) {
+      for (const lang of ["", "en/"]) {
+        const page = readFileSync(join(out, lang, "components", "chart", "index.html"), "utf8");
+        const { document } = parseHTML(page);
+        const gallery = document.querySelector(".at-doc-chart-gallery");
+        expect(gallery, `${base}${lang}`).not.toBeNull();
+        expect(gallery!.querySelectorAll('canvas[role="img"][aria-label]').length).toBe(5);
+        expect(page).toMatch(new RegExp(`<script[^>]*src="${base}adtrue-ui/adtrue-chart\\.js"`));
+        expect(page).not.toMatch(/<script[^>]*src="https?:/);
+      }
+    }
+  });
+
   it("adtrue.js loaded with base", () => {
     expect(readFileSync(join(outSub, "components", "button", "index.html"), "utf8")).toMatch(/<script[^>]*src="\/ui\/adtrue-ui\/adtrue\.js"/);
   });

@@ -114,6 +114,14 @@ export default defineComponent({
       "file": "basic.html"
     },
     {
+      "id": "in-card",
+      "title": {
+        "vi": "Trong thẻ",
+        "en": "In a card"
+      },
+      "file": "in-card.html"
+    },
+    {
       "id": "states",
       "title": {
         "vi": "Trạng thái",

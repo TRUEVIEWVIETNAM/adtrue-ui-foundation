@@ -144,12 +144,6 @@
   background-color: var(--at-color-surface-selected);
   font-size: var(--at-font-size-sm);
 }
-.at-table__bulk[hidden] {
-  display: none;
-}
-.at-table-wrap .at-table [data-col][hidden] {
-  display: none;
-}
 /* Tablets and up: no-stack tables scroll inside the wrapper. */
 .at-table-wrap:has(.at-table--no-stack) {
   overflow-x: auto;

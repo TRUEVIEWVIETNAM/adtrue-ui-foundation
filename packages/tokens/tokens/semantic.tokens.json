@@ -312,7 +312,7 @@
         },
         "2": {
           "$type": "color",
-          "$value": "#2563eb",
+          "$value": "#3b82f6",
           "$extensions": {
             "at": {
               "dark": "#60a5fa",
@@ -323,10 +323,10 @@
         },
         "3": {
           "$type": "color",
-          "$value": "#0d9488",
+          "$value": "#0891b2",
           "$extensions": {
             "at": {
-              "dark": "#2dd4bf",
+              "dark": "#22d3ee",
               "usage": "data series 3 in charts, in order",
               "avoid": "UI chrome, text, status"
             }
@@ -334,10 +334,10 @@
         },
         "4": {
           "$type": "color",
-          "$value": "#b45309",
+          "$value": "#059669",
           "$extensions": {
             "at": {
-              "dark": "#fbbf24",
+              "dark": "#34d399",
               "usage": "data series 4 in charts, in order",
               "avoid": "UI chrome, text, status"
             }
@@ -345,10 +345,10 @@
         },
         "5": {
           "$type": "color",
-          "$value": "#db2777",
+          "$value": "#d97706",
           "$extensions": {
             "at": {
-              "dark": "#f472b6",
+              "dark": "#fbbf24",
               "usage": "data series 5 in charts, in order",
               "avoid": "UI chrome, text, status"
             }
@@ -356,10 +356,10 @@
         },
         "6": {
           "$type": "color",
-          "$value": "#15803d",
+          "$value": "#e11d48",
           "$extensions": {
             "at": {
-              "dark": "#4ade80",
+              "dark": "#fb7185",
               "usage": "data series 6 in charts, in order",
               "avoid": "UI chrome, text, status"
             }
@@ -367,10 +367,10 @@
         },
         "7": {
           "$type": "color",
-          "$value": "#0e7490",
+          "$value": "#c026d3",
           "$extensions": {
             "at": {
-              "dark": "#22d3ee",
+              "dark": "#e879f9",
               "usage": "data series 7 in charts, in order",
               "avoid": "UI chrome, text, status"
             }
@@ -378,7 +378,7 @@
         },
         "8": {
           "$type": "color",
-          "$value": "#475569",
+          "$value": "#64748b",
           "$extensions": {
             "at": {
               "dark": "#94a3b8",

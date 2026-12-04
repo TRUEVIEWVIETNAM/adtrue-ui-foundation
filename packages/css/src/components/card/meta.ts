@@ -81,6 +81,14 @@ export default defineComponent({
       "file": "states.html"
     },
     {
+      "id": "table",
+      "title": {
+        "vi": "Bảng trong thẻ",
+        "en": "Table in a card"
+      },
+      "file": "table.html"
+    },
+    {
       "id": "longtext",
       "title": {
         "vi": "Chữ dài",

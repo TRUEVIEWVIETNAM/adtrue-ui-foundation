@@ -37,7 +37,8 @@ export default defineComponent({
   ],
   "noJs": "Static; the download is a plain link.",
   "a11y": [
-    "The download link is described by the file name (aria-describedby), so \"Tải về\" is not ambiguous."
+    "The download link is described by the file name (aria-describedby), so \"Tải về\" is not ambiguous.",
+    "Compact action (at-icon-btn, for a chat answer): the link has no visible text, so it needs aria-label (\"Tải về\") as well as aria-describedby."
   ],
   "modifiers": [],
   "states": [],

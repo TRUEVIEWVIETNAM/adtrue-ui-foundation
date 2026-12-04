@@ -13,7 +13,7 @@ components: [chat, message, prose, code-block, tool-call, attachment, file-card,
 - Page: `at-page-header`, then one `at-chat`. History (past conversations, `at-conversations`) opens in a `at-drawer` from the chat header.
 - Panel: an `.at-chat__launcher` button (`data-at-dialog-open`) opens an `at-drawer` whose body holds `at-chat at-chat--panel`; the chat header has the close button (`data-at-dialog-close`).
 - Inside `at-chat`: `at-chat__head` (h2 + icon tools), `at-chat__log` (`role="log"`, `aria-live="polite"`), `at-chat__foot` with the `at-composer` and a one-line note ("Trợ lý có thể sai…"). Messages are `--at-space-4` apart (from the log).
-- An assistant answer (`at-message--assistant`) contains, in order, `--at-space-3` apart: the tool steps (`at-tool-call__group`), the text (`at-prose`), produced files (`at-file-card`), and any `at-proposal`. Under it, `at-feedback` in `at-message__actions`.
+- An assistant answer (`at-message--assistant`) contains, in order: the tool steps (`at-tool-call__group`, plain lines, `--at-space-2` above the text; give each step an `at-tool-call__title` such as "Tìm màn hình"), the text (`at-prose`), produced files (`at-file-card`, compact download button in a chat), and any `at-proposal`, `--at-space-3` apart. Under it one footer row: `at-message__meta` on the left, `at-message__actions` (copy, `at-feedback`) on the right.
 
 Behavior rules:
 

@@ -3,6 +3,11 @@ import { cx } from "../utils/cx";
 
 /** Class that sets --series-color to chart token n (1–8) for SVG fills, legends and chart libraries. */
 export const seriesClass = (n: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8) => `at-chart-series-${n}`;
+export type ChartStatus = "success" | "warning" | "danger" | "info";
+/** Class that sets --series-color to a status colour (--at-color-<status>-filled), for data that is a status. */
+export const statusClass = (s: ChartStatus) => `at-chart-status-${s}`;
+/** One legend item: a series colour (1–8) or a status colour. */
+export type ChartLegendItem = { label: ReactNode } & ({ series: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 } | { status: ChartStatus });
 
 export interface ChartProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   title: ReactNode;
@@ -13,7 +18,7 @@ export interface ChartProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   summary?: string;
   /** Canvas aspect ratio, e.g. "3 / 1" (sets --at-chart-ratio; default 16 / 9). */
   ratio?: string;
-  legend?: { label: ReactNode; series: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 }[];
+  legend?: ChartLegendItem[];
   legendLabel?: string;
   /** Shown instead of the canvas when there is no data. */
   empty?: ReactNode;
@@ -35,7 +40,7 @@ export function Chart({ title, titleId, meta, summary, ratio, legend, legendLabe
       {legend && (
         <ul className="at-chart__legend" aria-label={legendLabel}>
           {legend.map((l, i) => (
-            <li key={i} className={cx("at-chart__legend-item", seriesClass(l.series))}>
+            <li key={i} className={cx("at-chart__legend-item", "status" in l ? statusClass(l.status) : seriesClass(l.series))}>
               <span className="at-chart__swatch" aria-hidden="true" />
               {l.label}
             </li>

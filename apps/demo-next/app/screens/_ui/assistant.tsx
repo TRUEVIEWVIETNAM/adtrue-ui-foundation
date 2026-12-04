@@ -47,11 +47,11 @@ export function AssistantChat({ n, panel }: { n: string; panel?: boolean }) {
         <Message role="user" author="Bạn" time="09:12" dateTime="2026-11-30T09:12"><p>Màn hình nào ở Hà Nội đang offline? Xuất giúp tôi danh sách.</p></Message>
         <Message role="assistant" author="Trợ lý" time="09:13" dateTime="2026-11-30T09:13" actions={<Feedback />}>
           <ToolCallGroup aria-label="Các bước">
-            <ToolCall status="done" name="list_screens" time="0,4 giây" io={'{"region": "Hà Nội", "status": "offline"}'} />
-            <ToolCall status="done" name="export_report" time="1,1 giây" io={'{"format": "xlsx", "rows": 2}'} />
+            <ToolCall status="done" title="Tìm màn hình" name="list_screens" time="0,4 giây" io={'{"region": "Hà Nội", "status": "offline"}'} />
+            <ToolCall status="done" title="Xuất báo cáo" name="export_report" time="1,1 giây" io={'{"format": "xlsx", "rows": 2}'} />
           </ToolCallGroup>
           <Prose><p>Có <strong>2 màn hình offline</strong> ở Hà Nội:</p><ul><li>Vincom Bà Triệu · LED 01 (3 giờ)</li><li>Royal City · LCD 04 (25 phút)</li></ul></Prose>
-          <FileCard id={`${n}-fc-1`} name="man-hinh-offline-ha-noi.xlsx" format="Excel" size="9 KB" icon="table" href="#" />
+          <FileCard compact id={`${n}-fc-1`} name="man-hinh-offline-ha-noi.xlsx" format="Excel" size="9 KB" icon="table" href="#" />
           <Proposal titleId={`${n}-pr-1`} title="Khởi động lại Vincom Bà Triệu · LED 01" reason="Màn hình offline 3 giờ; lần khởi động lại gần nhất đã khắc phục lỗi tương tự." scope="Ảnh hưởng: 1 màn hình" />
         </Message>
         <Suggestions aria-label="Gợi ý câu hỏi">

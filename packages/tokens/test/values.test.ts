@@ -115,6 +115,13 @@ describe("AdTRUE token values", () => {
     }
   }
 
+  it("chart palette B (2026-12-04)", () => {
+    const light = ["#5b3cc4", "#3b82f6", "#0891b2", "#059669", "#d97706", "#e11d48", "#c026d3", "#64748b"];
+    const dark = ["#a48bff", "#60a5fa", "#22d3ee", "#34d399", "#fbbf24", "#fb7185", "#e879f9", "#94a3b8"];
+    light.forEach((v, i) => expect(get(`color-chart-${i + 1}`).light).toBe(v));
+    dark.forEach((v, i) => expect(get(`color-chart-${i + 1}`).dark).toBe(v));
+  });
+
   it("border-input is Mantine-light (below 3:1 by design, 2026-12-02)", () => {
     expect(get("color-border-input").light).toBe("#d4d4d8");
     expect(get("color-border-input").dark).toBe("#3f3f46");

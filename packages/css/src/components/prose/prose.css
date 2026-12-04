@@ -41,6 +41,13 @@
 .at-prose ol {
   padding-left: var(--at-space-6);
 }
+/* Set explicitly: Tailwind-style preflights (ol, ul { list-style: none }) would otherwise strip the bullets. */
+.at-prose ul {
+  list-style: disc;
+}
+.at-prose ol {
+  list-style: decimal;
+}
 .at-prose li + li {
   margin-top: var(--at-space-1);
 }

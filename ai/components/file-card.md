@@ -18,13 +18,13 @@ A file the assistant produced (Excel report, CSV, PDF): name, format, size, down
 ## HTML
 
 ```html
-<div class="at-file-card"><span class="at-file-card__icon" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-table"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="fc-1">bao-cao-luot-phat-7-ngay.xlsx</p><p class="at-file-card__meta">Excel · 48 KB</p></div><a class="at-btn at-btn--sm at-file-card__action" href="#" download aria-describedby="fc-1"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div>
+<div class="at-file-card"><span class="at-file-card__icon at-theme-icon at-theme-icon--light" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-table"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="fc-1">bao-cao-luot-phat-7-ngay.xlsx</p><p class="at-file-card__meta">Excel · 48 KB</p></div><a class="at-btn at-btn--sm at-file-card__action" href="#" download aria-describedby="fc-1"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div>
 ```
 
 ### States
 
 ```html
-<div class="at-stack at-stack--gap-2"><div class="at-file-card"><span class="at-file-card__icon" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-file-text"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="fc-2">danh-sach-man-hinh.csv</p><p class="at-file-card__meta">CSV · 12 KB</p></div><a class="at-btn at-btn--sm at-file-card__action" href="#" download aria-describedby="fc-2"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div><div class="at-file-card"><span class="at-file-card__icon" aria-hidden="true"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-file-type-pdf"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="fc-3">bao-cao-thang-11.pdf</p><p class="at-file-card__meta">PDF · 1,4 MB</p></div><a class="at-btn at-btn--sm at-file-card__action" href="#" download aria-describedby="fc-3"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div></div>
+<div class="at-stack at-stack--gap-2"><div class="at-file-card"><span class="at-file-card__icon at-theme-icon at-theme-icon--light" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-file-text"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="fc-2">danh-sach-man-hinh.csv</p><p class="at-file-card__meta">CSV · 12 KB</p></div><a class="at-btn at-btn--sm at-file-card__action" href="#" download aria-describedby="fc-2"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div><div class="at-file-card"><span class="at-file-card__icon at-theme-icon at-theme-icon--light" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-file-type-pdf"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="fc-3">bao-cao-thang-11.pdf</p><p class="at-file-card__meta">PDF · 1,4 MB</p></div><a class="at-btn at-btn--sm at-file-card__action" href="#" download aria-describedby="fc-3"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg><span class="at-btn__label">Tải về</span></a></div><div class="at-file-card"><span class="at-file-card__icon at-theme-icon at-theme-icon--light" aria-hidden="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-table"/></svg></span><div class="at-file-card__text"><p class="at-file-card__name" id="fc-4">man-hinh-offline-ha-noi.xlsx</p><p class="at-file-card__meta">Excel · 9 KB</p></div><a class="at-icon-btn at-icon-btn--sm at-file-card__action" href="#" download aria-label="Tải về" aria-describedby="fc-4"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg></a></div></div>
 ```
 
 ## React
@@ -52,6 +52,7 @@ export default function Example() {
     <Stack gap={2}>
       <FileCard id="fc-2" name="danh-sach-man-hinh.csv" format="CSV" size="12 KB" icon="file-text" href="#" />
       <FileCard id="fc-3" name="bao-cao-thang-11.pdf" format="PDF" size="1,4 MB" icon="file-type-pdf" href="#" />
+      <FileCard compact id="fc-4" name="man-hinh-offline-ha-noi.xlsx" format="Excel" size="9 KB" icon="table" href="#" />
     </Stack>
   );
 }
@@ -68,6 +69,7 @@ export default function Example() {
 | `href` | `string` | yes |  |
 | `icon` | `IconSource` | no | Sprite name, or an icon element. |
 | `downloadLabel` | `string` | no |  |
+| `compact` | `boolean` | no | Icon-only download button (named by `downloadLabel`), for tight places such as a chat answer. |
 | `nameProps` | `HTMLAttributes<HTMLParagraphElement>` | no |  |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
@@ -84,6 +86,7 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 ## Accessibility
 
 - The download link is described by the file name (aria-describedby), so "Tải về" is not ambiguous.
+- Compact action (at-icon-btn, for a chat answer): the link has no visible text, so it needs aria-label ("Tải về") as well as aria-describedby.
 
 ## Without JavaScript
 

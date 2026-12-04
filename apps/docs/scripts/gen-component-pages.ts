@@ -10,6 +10,8 @@ const HEADINGS = {
   vi: { examples: "Ví dụ", props: "Props", classes: "Class", states: "Trạng thái", a11y: "Trợ năng", nojs: "Khi không có JavaScript", mistakes: "Lỗi hay gặp", ai: "Cho AI" },
   en: { examples: "Examples", props: "Props", classes: "Classes", states: "States", a11y: "Accessibility", nojs: "Without JavaScript", mistakes: "Common mistakes", ai: "For AI" },
 } as const;
+/** The Chart page also shows live Chart.js examples (ChartGallery.astro), right after the HTML examples. */
+const CHART_GALLERY = { vi: "Biểu đồ Chart.js", en: "Chart.js charts" } as const;
 
 /** Section headings are plain Markdown so Starlight lists them in "On this page". */
 function page(c: (typeof components)[number], lang: "vi" | "en", depth: number): string {
@@ -23,10 +25,14 @@ function page(c: (typeof components)[number], lang: "vi" | "en", depth: number):
     `description: "${esc(c.summary[lang])}"`,
     "---",
     `import ComponentDoc from "${"../".repeat(depth)}components/ComponentDoc.astro";`,
+    ...(c.name === "chart" ? [`import ChartGallery from "${"../".repeat(depth)}components/ChartGallery.astro";`] : []),
     "",
     part("intro"),
     "",
-    ...sections.flatMap((k) => [`## ${h[k]}`, "", part(k), ""]),
+    ...sections.flatMap((k) => [
+      `## ${h[k]}`, "", part(k), "",
+      ...(c.name === "chart" && k === "examples" ? [`## ${CHART_GALLERY[lang]}`, "", `<ChartGallery lang="${lang}" />`, ""] : []),
+    ]),
   ].join("\n");
 }
 for (const [lang, dir, depth] of [["vi", "components", 3], ["en", "en/components", 4]] as const) {

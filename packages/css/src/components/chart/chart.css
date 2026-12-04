@@ -100,3 +100,15 @@
 .at-chart-series-8 {
   --series-color: var(--at-color-chart-8);
 }
+.at-chart-status-success {
+  --series-color: var(--at-color-success-filled);
+}
+.at-chart-status-warning {
+  --series-color: var(--at-color-warning-filled);
+}
+.at-chart-status-danger {
+  --series-color: var(--at-color-danger-filled);
+}
+.at-chart-status-info {
+  --series-color: var(--at-color-info-filled);
+}

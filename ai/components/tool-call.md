@@ -5,7 +5,7 @@ Class root: `at-tool-call` · group: agent
 
 ## Purpose
 
-One step where the assistant calls a tool: tool name, status, duration; expands to show input and output.
+One step where the assistant calls a tool, as a plain line: status icon, readable name, tool name, duration; expands to show input and output.
 
 ## Use when
 
@@ -18,13 +18,13 @@ One step where the assistant calls a tool: tool name, status, duration; expands 
 ## HTML
 
 ```html
-<ul class="at-tool-call__group" aria-label="Các bước"><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-tool"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">list_screens</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">0,4 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"region": "Hà Nội", "status": "offline"}</pre></div></details></li><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-tool"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">playback_stats</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">1,2 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"days": 7, "total": 8420}</pre></div></details></li></ul>
+<ul class="at-tool-call__group" aria-label="Các bước"><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><span class="at-tool-call__icon" aria-hidden="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></span><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__title">Tìm màn hình</span><span class="at-tool-call__name">list_screens</span><span class="at-tool-call__status">Xong</span><span class="at-tool-call__time">0,4 giây</span><svg class="at-icon at-tool-call__chevron" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"region": "Hà Nội", "status": "offline"}</pre></div></details></li><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><span class="at-tool-call__icon" aria-hidden="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></span><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">playback_stats</span><span class="at-tool-call__status">Xong</span><span class="at-tool-call__time">1,2 giây</span><svg class="at-icon at-tool-call__chevron" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"days": 7, "total": 8420}</pre></div></details></li></ul>
 ```
 
 ### States
 
 ```html
-<ul class="at-tool-call__group" aria-label="Các bước"><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-tool"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">list_screens</span><span class="at-tool-call__status at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Xong</span></span><span class="at-tool-call__time">0,4 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"region": "Hà Nội", "status": "offline"}</pre></div></details></li><li><details class="at-tool-call" data-state="running"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-tool"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">export_report</span><span class="at-tool-call__status at-status at-status--info"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Đang chạy</span></span><span class="at-tool-call__time">…</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"region": "Hà Nội", "status": "offline"}</pre></div></details></li><li><details class="at-tool-call" data-state="error"><summary class="at-tool-call__summary"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-tool"/></svg><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__name">send_command</span><span class="at-tool-call__status at-status at-status--danger"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Lỗi</span></span><span class="at-tool-call__time">2,0 giây</span></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">Màn hình không phản hồi sau 2 giây.</pre></div></details></li></ul>
+<ul class="at-tool-call__group" aria-label="Các bước"><li><details class="at-tool-call" data-state="done"><summary class="at-tool-call__summary"><span class="at-tool-call__icon" aria-hidden="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></span><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__title">Tìm màn hình</span><span class="at-tool-call__name">list_screens</span><span class="at-tool-call__status">Xong</span><span class="at-tool-call__time">0,4 giây</span><svg class="at-icon at-tool-call__chevron" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"region": "Hà Nội", "status": "offline"}</pre></div></details></li><li><details class="at-tool-call" data-state="running"><summary class="at-tool-call__summary"><span class="at-tool-call__icon" aria-hidden="true"></span><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__title">Xuất báo cáo</span><span class="at-tool-call__name">export_report</span><span class="at-tool-call__status">Đang chạy</span><span class="at-tool-call__time">…</span><svg class="at-icon at-tool-call__chevron" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">{"region": "Hà Nội", "status": "offline"}</pre></div></details></li><li><details class="at-tool-call" data-state="error"><summary class="at-tool-call__summary"><span class="at-tool-call__icon" aria-hidden="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg></span><span class="at-sr-only">Công cụ: </span><span class="at-tool-call__title">Gửi lệnh</span><span class="at-tool-call__name">send_command</span><span class="at-tool-call__status">Lỗi</span><span class="at-tool-call__time">2,0 giây</span><svg class="at-icon at-tool-call__chevron" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></summary><div class="at-tool-call__detail"><pre class="at-tool-call__io">Màn hình không phản hồi sau 2 giây.</pre></div></details></li></ul>
 ```
 
 ## React
@@ -38,7 +38,7 @@ import { ToolCall, ToolCallGroup } from "@adtrue/react";
 export default function Example() {
   return (
     <ToolCallGroup aria-label="Các bước">
-      <ToolCall status="done" name="list_screens" time="0,4 giây" io={'{"region": "Hà Nội", "status": "offline"}'} />
+      <ToolCall status="done" title="Tìm màn hình" name="list_screens" time="0,4 giây" io={'{"region": "Hà Nội", "status": "offline"}'} />
       <ToolCall status="done" name="playback_stats" time="1,2 giây" io={'{"days": 7, "total": 8420}'} />
     </ToolCallGroup>
   );
@@ -53,9 +53,9 @@ import { ToolCall, ToolCallGroup } from "@adtrue/react";
 export default function Example() {
   return (
     <ToolCallGroup aria-label="Các bước">
-      <ToolCall status="done" name="list_screens" time="0,4 giây" io={'{"region": "Hà Nội", "status": "offline"}'} />
-      <ToolCall status="running" name="export_report" time="…" io={'{"region": "Hà Nội", "status": "offline"}'} />
-      <ToolCall status="error" name="send_command" time="2,0 giây" io={"Màn hình không phản hồi sau 2 giây."} />
+      <ToolCall status="done" title="Tìm màn hình" name="list_screens" time="0,4 giây" io={'{"region": "Hà Nội", "status": "offline"}'} />
+      <ToolCall status="running" title="Xuất báo cáo" name="export_report" time="…" io={'{"region": "Hà Nội", "status": "offline"}'} />
+      <ToolCall status="error" title="Gửi lệnh" name="send_command" time="2,0 giây" io={"Màn hình không phản hồi sau 2 giây."} />
     </ToolCallGroup>
   );
 }
@@ -66,6 +66,7 @@ export default function Example() {
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `name` | `string` | yes | Tool name (monospace). |
+| `title` | `string` | no | Readable step name ("Tìm màn hình"); the tool name then shows muted beside it. |
 | `status` | `"running" \| "done" \| "error"` | yes |  |
 | `time` | `ReactNode` | no | Duration ("0,4 giây"). |
 | `io` | `string` | no | Input/output shown when expanded (plain text, monospace). Use children for richer content. |
@@ -73,22 +74,22 @@ export default function Example() {
 | `statusLabels` | `Partial<Record<"running" \| "done" \| "error", string>>` | no |  |
 | `nameProps` | `HTMLAttributes<HTMLSpanElement>` | no |  |
 
-Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "name">` (passed to the underlying element).
+Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "name" | "title">` (passed to the underlying element).
 
 ## Variants
 
 - Modifiers: none
-- Elements: `at-tool-call__group`, `at-tool-call__summary`, `at-tool-call__name`, `at-tool-call__status`, `at-tool-call__time`, `at-tool-call__detail`, `at-tool-call__io`
+- Elements: `at-tool-call__group`, `at-tool-call__summary`, `at-tool-call__icon`, `at-tool-call__title`, `at-tool-call__name`, `at-tool-call__status`, `at-tool-call__time`, `at-tool-call__detail`, `at-tool-call__io`, `at-tool-call__chevron`
 - May sit outside `at-tool-call`: `at-tool-call__group`
 
 ## States
 
-- `data-state` = `running` / `done` / `error`: Shown as a status dot plus text in .at-tool-call__status
+- `data-state` = `running` / `done` / `error`: Shown by the icon in .at-tool-call__icon (check, spinner, alert-circle) plus the word in .at-tool-call__status (visually hidden when done)
 
 ## Accessibility
 
 - The summary starts with visually hidden text ("Công cụ: ") so the step reads as a sentence.
-- Status is a dot plus text, never color alone.
+- Status is an icon of its own shape plus text, never color alone; the word stays readable by screen readers when done.
 
 ## Without JavaScript
 
@@ -96,6 +97,9 @@ Native <details>: expands without JavaScript.
 
 ## Common mistakes
 
+- Wrong: `<div class="at-card"><details class="at-tool-call">…</details></div>`
+  Right: `<details class="at-tool-call">…</details>`
+  Why: A step is a plain line; a box around it competes with the answer.
 - Wrong: `<details class="at-tool-call" style="background: var(--at-color-danger-light)">`
   Right: `<details class="at-tool-call" data-state="error">`
   Why: Status shows as a dot and text; the block is never filled with a status color.

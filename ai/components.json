@@ -583,7 +583,7 @@
           },
           {
             "name": "gap",
-            "type": "1 | 2 | 3 | 4 | 6 | 8",
+            "type": "2 | 3 | 4 | 1 | 6 | 8",
             "required": false,
             "description": ""
           },
@@ -2809,6 +2809,7 @@
           "basic.html",
           "shadow.html",
           "states.html",
+          "table.html",
           "longtext.html"
         ]
       },
@@ -3481,6 +3482,7 @@
         "doc": "components/table.md",
         "examples": [
           "basic.html",
+          "in-card.html",
           "states.html",
           "longtext.html",
           "sticky-first-col.html"
@@ -5909,7 +5911,11 @@
         "at-chart-series-5",
         "at-chart-series-6",
         "at-chart-series-7",
-        "at-chart-series-8"
+        "at-chart-series-8",
+        "at-chart-status-success",
+        "at-chart-status-warning",
+        "at-chart-status-danger",
+        "at-chart-status-info"
       ],
       "states": [],
       "aria": [
@@ -5924,7 +5930,7 @@
       ],
       "parents": [],
       "behavior": null,
-      "noJs": "Without JavaScript the frame is static: draw simple charts as SVG inside __canvas with at-chart-series-n (fill: var(--series-color)). For drawn charts load adtrue-chart.js (Chart.js 4 with the AdTRUE theme, shipped in the dist) and put a <canvas> inside __canvas: AdtrueChart.create(canvas, { type: \"bar\", data: { labels, datasets: [{ label, data }] } }). Series colours (--at-color-chart-1…8), text, grid, tooltip, the Inter font and vi-VN numbers come from the tokens, and the chart recolours itself when light / dark changes; a colour you set on a dataset is kept. With a bundler: install chart.js and use createChart(Chart, canvas, config) from @adtrue/js/chart.",
+      "noJs": "Without JavaScript the frame is static: draw simple charts as SVG inside __canvas with at-chart-series-n (fill: var(--series-color)). For drawn charts load adtrue-chart.js (Chart.js 4 with the AdTRUE theme, shipped in the dist) and put a <canvas> inside __canvas: AdtrueChart.create(canvas, { type: \"bar\", data: { labels, datasets: [{ label, data }] } }). Series colours (--at-color-chart-1…8), text, grid, tooltip, the Inter font and vi-VN numbers come from the tokens, and the chart recolours itself when light / dark changes; a colour you set on a dataset is kept. The look is built in (rounded gapped bars, no vertical grid, lines without points, rounded tooltip, one colour per doughnut slice); options you set win. Status data: atColor: \"success\" | \"warning\" | \"danger\" | \"info\" on the dataset (atColor: n for series n) and at-chart-status-* in the legend. Time axis: scales: { x: { type: \"time\" } } works without a date library (vi-VN labels). Area: fill: \"origin\" (16% of the series colour). Colours for other code: AdtrueChart.color(name), AdtrueChart.series(n), AdtrueChart.alpha(color, a). With a bundler: install chart.js and use createChart(Chart, canvas, config) from @adtrue/js/chart.",
       "files": {
         "doc": "components/chart.md",
         "examples": [
@@ -5972,7 +5978,7 @@
           },
           {
             "name": "legend",
-            "type": "{ label: ReactNode; series: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8; }[]",
+            "type": "ChartLegendItem[]",
             "required": false,
             "description": ""
           },
@@ -6271,11 +6277,14 @@
       "elements": [
         "group",
         "summary",
+        "icon",
+        "title",
         "name",
         "status",
         "time",
         "detail",
-        "io"
+        "io",
+        "chevron"
       ],
       "freeElements": [
         "group"
@@ -6289,7 +6298,7 @@
             "done",
             "error"
           ],
-          "meaning": "Shown as a status dot plus text in .at-tool-call__status"
+          "meaning": "Shown by the icon in .at-tool-call__icon (check, spinner, alert-circle) plus the word in .at-tool-call__status (visually hidden when done)"
         }
       ],
       "aria": [],
@@ -6317,6 +6326,12 @@
             "type": "string",
             "required": true,
             "description": "Tool name (monospace)."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "description": "Readable step name (\"Tìm màn hình\"); the tool name then shows muted beside it."
           },
           {
             "name": "status",
@@ -6356,7 +6371,7 @@
           }
         ],
         "extends": [
-          "Omit<HTMLAttributes<HTMLDetailsElement>, \"name\">"
+          "Omit<HTMLAttributes<HTMLDetailsElement>, \"name\" | \"title\">"
         ]
       }
     },
@@ -6544,6 +6559,12 @@
             "type": "string",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "compact",
+            "type": "boolean",
+            "required": false,
+            "description": "Icon-only download button (named by `downloadLabel`), for tight places such as a chat answer."
           },
           {
             "name": "nameProps",

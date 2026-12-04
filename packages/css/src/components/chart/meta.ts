@@ -21,10 +21,12 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "Tự chọn màu cho series (dùng at-chart-series-n)"
+      "Tự chọn màu cho series (dùng at-chart-series-n)",
+      "Dùng màu series cho trạng thái Xong / Lỗi / Cảnh báo (dùng at-chart-status-*)"
     ],
     "en": [
-      "Picking series colors by hand (use at-chart-series-n)"
+      "Picking series colors by hand (use at-chart-series-n)",
+      "Series colors for statuses such as done / failed / warning (use at-chart-status-*)"
     ]
   },
   "root": "at-chart",
@@ -47,7 +49,11 @@ export default defineComponent({
     "at-chart-series-5",
     "at-chart-series-6",
     "at-chart-series-7",
-    "at-chart-series-8"
+    "at-chart-series-8",
+    "at-chart-status-success",
+    "at-chart-status-warning",
+    "at-chart-status-danger",
+    "at-chart-status-info"
   ],
   "aria": [
     {
@@ -59,7 +65,7 @@ export default defineComponent({
       "message": "chart canvas needs role=img and a text summary (or a hidden data table)"
     }
   ],
-  "noJs": "Without JavaScript the frame is static: draw simple charts as SVG inside __canvas with at-chart-series-n (fill: var(--series-color)). For drawn charts load adtrue-chart.js (Chart.js 4 with the AdTRUE theme, shipped in the dist) and put a <canvas> inside __canvas: AdtrueChart.create(canvas, { type: \"bar\", data: { labels, datasets: [{ label, data }] } }). Series colours (--at-color-chart-1…8), text, grid, tooltip, the Inter font and vi-VN numbers come from the tokens, and the chart recolours itself when light / dark changes; a colour you set on a dataset is kept. With a bundler: install chart.js and use createChart(Chart, canvas, config) from @adtrue/js/chart.",
+  "noJs": "Without JavaScript the frame is static: draw simple charts as SVG inside __canvas with at-chart-series-n (fill: var(--series-color)). For drawn charts load adtrue-chart.js (Chart.js 4 with the AdTRUE theme, shipped in the dist) and put a <canvas> inside __canvas: AdtrueChart.create(canvas, { type: \"bar\", data: { labels, datasets: [{ label, data }] } }). Series colours (--at-color-chart-1…8), text, grid, tooltip, the Inter font and vi-VN numbers come from the tokens, and the chart recolours itself when light / dark changes; a colour you set on a dataset is kept. The look is built in (rounded gapped bars, no vertical grid, lines without points, rounded tooltip, one colour per doughnut slice); options you set win. Status data: atColor: \"success\" | \"warning\" | \"danger\" | \"info\" on the dataset (atColor: n for series n) and at-chart-status-* in the legend. Time axis: scales: { x: { type: \"time\" } } works without a date library (vi-VN labels). Area: fill: \"origin\" (16% of the series colour). Colours for other code: AdtrueChart.color(name), AdtrueChart.series(n), AdtrueChart.alpha(color, a). With a bundler: install chart.js and use createChart(Chart, canvas, config) from @adtrue/js/chart.",
   "a11y": [
     "Give the canvas role=\"img\" and an aria-label that states the key takeaway, or add a visually hidden data table."
   ],

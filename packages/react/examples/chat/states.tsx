@@ -13,8 +13,8 @@ const tools = (
 );
 const steps = (
   <ToolCallGroup aria-label="Các bước">
-    <ToolCall status="done" name="list_screens" time="0,4 giây" io={'{"region": "Hà Nội", "status": "offline"}'} />
-    <ToolCall status="done" name="export_report" time="1,1 giây" io={'{"format": "xlsx", "rows": 2}'} />
+    <ToolCall status="done" title="Tìm màn hình" name="list_screens" time="0,4 giây" io={'{"region": "Hà Nội", "status": "offline"}'} />
+    <ToolCall status="done" title="Xuất báo cáo" name="export_report" time="1,1 giây" io={'{"format": "xlsx", "rows": 2}'} />
   </ToolCallGroup>
 );
 const answer = (

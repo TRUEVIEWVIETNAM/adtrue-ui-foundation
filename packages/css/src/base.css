@@ -3,6 +3,14 @@
  * Unlayered single-class rule: beats host element rules such as Bootstrap reboot `body {…}`,
  * while host classes can still override it. Host pages without .at-root are untouched.
  */
+/*
+ * `hidden` always hides. Component rules (unlayered `display: flex|block|…`) beat the browser's own
+ * `[hidden] { display: none }`, so without !important `<div class="at-alert" hidden>` would still show.
+ */
+[hidden] {
+  display: none !important;
+}
+
 .at-root {
   font-family: var(--at-font-sans);
   font-size: var(--at-font-size-md);

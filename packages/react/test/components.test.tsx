@@ -322,3 +322,18 @@ describe("icon props accept a Tabler (or any) icon element", () => {
     expect(renderToStaticMarkup(<SidebarItem href="/" icon="users">Người dùng</SidebarItem>)).toContain("#at-icon-users");
   });
 });
+
+describe("Chart legend by status (spec 2026-12-04-transcoder-feedback-1.8 §3)", () => {
+  it("a legend item with status gets at-chart-status-<status>", async () => {
+    const { Chart, statusClass } = await import("../src");
+    const html = renderToStaticMarkup(
+      <Chart title="Job" titleId="j" legend={[{ label: "Xong", status: "success" }, { label: "Lỗi", status: "danger" }, { label: "Kế hoạch", series: 2 }]}>
+        <svg />
+      </Chart>,
+    );
+    expect(html).toContain('class="at-chart__legend-item at-chart-status-success"');
+    expect(html).toContain('class="at-chart__legend-item at-chart-status-danger"');
+    expect(html).toContain('class="at-chart__legend-item at-chart-series-2"');
+    expect(statusClass("warning")).toBe("at-chart-status-warning");
+  });
+});

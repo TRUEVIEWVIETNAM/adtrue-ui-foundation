@@ -38,13 +38,13 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | color-border-input | `--at-color-border-input` | `#d4d4d8` | `#3f3f46` | resting outline of inputs, selects, textareas, default buttons and chips (Mantine-light, below 3:1 by design; no hover change, focus uses primary + focus ring) | cards, tables, dividers |
 | color-border-strong | `--at-color-border-strong` | `#71717a` | `#71717a` | checkbox/radio outline, meaningful separators | decorative dividers |
 | color-chart-1 | `--at-color-chart-1` | `#5b3cc4` | `#a48bff` | data series 1 in charts, in order | UI chrome, text, status |
-| color-chart-2 | `--at-color-chart-2` | `#2563eb` | `#60a5fa` | data series 2 in charts, in order | UI chrome, text, status |
-| color-chart-3 | `--at-color-chart-3` | `#0d9488` | `#2dd4bf` | data series 3 in charts, in order | UI chrome, text, status |
-| color-chart-4 | `--at-color-chart-4` | `#b45309` | `#fbbf24` | data series 4 in charts, in order | UI chrome, text, status |
-| color-chart-5 | `--at-color-chart-5` | `#db2777` | `#f472b6` | data series 5 in charts, in order | UI chrome, text, status |
-| color-chart-6 | `--at-color-chart-6` | `#15803d` | `#4ade80` | data series 6 in charts, in order | UI chrome, text, status |
-| color-chart-7 | `--at-color-chart-7` | `#0e7490` | `#22d3ee` | data series 7 in charts, in order | UI chrome, text, status |
-| color-chart-8 | `--at-color-chart-8` | `#475569` | `#94a3b8` | data series 8 in charts, in order | UI chrome, text, status |
+| color-chart-2 | `--at-color-chart-2` | `#3b82f6` | `#60a5fa` | data series 2 in charts, in order | UI chrome, text, status |
+| color-chart-3 | `--at-color-chart-3` | `#0891b2` | `#22d3ee` | data series 3 in charts, in order | UI chrome, text, status |
+| color-chart-4 | `--at-color-chart-4` | `#059669` | `#34d399` | data series 4 in charts, in order | UI chrome, text, status |
+| color-chart-5 | `--at-color-chart-5` | `#d97706` | `#fbbf24` | data series 5 in charts, in order | UI chrome, text, status |
+| color-chart-6 | `--at-color-chart-6` | `#e11d48` | `#fb7185` | data series 6 in charts, in order | UI chrome, text, status |
+| color-chart-7 | `--at-color-chart-7` | `#c026d3` | `#e879f9` | data series 7 in charts, in order | UI chrome, text, status |
+| color-chart-8 | `--at-color-chart-8` | `#64748b` | `#94a3b8` | data series 8 in charts, in order | UI chrome, text, status |
 | color-danger | `--at-color-danger` | `#dc2626` | `#ef4444` | error / destructive status dot, icon, small indicator | filled cards, large blocks, body text |
 | color-danger-filled | `--at-color-danger-filled` | `#dc2626` | `#ef4444` | solid background of the filled variant (danger): primary action, selected item, badge / indicator / theme icon that must stand out | alerts, notifications, chips, large areas |
 | color-danger-filled-hover | `--at-color-danger-filled-hover` | `#b91c1c` | `#f87171` | hover background of a filled danger control | resting backgrounds |

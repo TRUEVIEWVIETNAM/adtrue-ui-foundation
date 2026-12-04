@@ -8,8 +8,8 @@ export default defineComponent({
     "en": "Tool call"
   },
   "summary": {
-    "vi": "Một bước trợ lý gọi công cụ: tên công cụ, trạng thái, thời gian; mở ra xem đầu vào và đầu ra.",
-    "en": "One step where the assistant calls a tool: tool name, status, duration; expands to show input and output."
+    "vi": "Một bước trợ lý gọi công cụ, hiện thành một dòng chữ trơn: icon trạng thái, tên dễ đọc, tên công cụ, thời gian; mở ra xem đầu vào và đầu ra.",
+    "en": "One step where the assistant calls a tool, as a plain line: status icon, readable name, tool name, duration; expands to show input and output."
   },
   "use": {
     "vi": [
@@ -31,11 +31,14 @@ export default defineComponent({
   "elements": [
     "group",
     "summary",
+    "icon",
+    "title",
     "name",
     "status",
     "time",
     "detail",
-    "io"
+    "io",
+    "chevron"
   ],
   "freeElements": [
     "group"
@@ -48,15 +51,20 @@ export default defineComponent({
         "done",
         "error"
       ],
-      "meaning": "Shown as a status dot plus text in .at-tool-call__status"
+      "meaning": "Shown by the icon in .at-tool-call__icon (check, spinner, alert-circle) plus the word in .at-tool-call__status (visually hidden when done)"
     }
   ],
   "noJs": "Native <details>: expands without JavaScript.",
   "a11y": [
     "The summary starts with visually hidden text (\"Công cụ: \") so the step reads as a sentence.",
-    "Status is a dot plus text, never color alone."
+    "Status is an icon of its own shape plus text, never color alone; the word stays readable by screen readers when done."
   ],
   "mistakes": [
+    {
+      "bad": "<div class=\"at-card\"><details class=\"at-tool-call\">…</details></div>",
+      "good": "<details class=\"at-tool-call\">…</details>",
+      "why": "A step is a plain line; a box around it competes with the answer."
+    },
     {
       "bad": "<details class=\"at-tool-call\" style=\"background: var(--at-color-danger-light)\">",
       "good": "<details class=\"at-tool-call\" data-state=\"error\">",

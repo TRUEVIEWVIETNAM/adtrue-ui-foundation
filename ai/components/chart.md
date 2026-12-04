@@ -14,6 +14,7 @@ Frame for charts: title, canvas, legend, empty state and the series palette 1–
 ## Do not use when
 
 - Picking series colors by hand (use at-chart-series-n)
+- Series colors for statuses such as done / failed / warning (use at-chart-status-*)
 
 ## HTML
 
@@ -122,7 +123,7 @@ export function DemoBars() {
 | `meta` | `ReactNode` | no |  |
 | `summary` | `string` | no | Text summary of what the chart shows (aria-label of the canvas). |
 | `ratio` | `string` | no | Canvas aspect ratio, e.g. "3 / 1" (sets --at-chart-ratio; default 16 / 9). |
-| `legend` | `{ label: ReactNode; series: 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8; }[]` | no |  |
+| `legend` | `ChartLegendItem[]` | no |  |
 | `legendLabel` | `string` | no |  |
 | `empty` | `ReactNode` | no | Shown instead of the canvas when there is no data. |
 | `titleProps` | `HTMLAttributes<HTMLHeadingElement>` | no |  |
@@ -133,7 +134,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underl
 
 - Modifiers: none
 - Elements: `at-chart__header`, `at-chart__title`, `at-chart__meta`, `at-chart__canvas`, `at-chart__axis`, `at-chart__legend`, `at-chart__legend-item`, `at-chart__swatch`, `at-chart__empty`
-- Also: `at-chart-series-1`, `at-chart-series-2`, `at-chart-series-3`, `at-chart-series-4`, `at-chart-series-5`, `at-chart-series-6`, `at-chart-series-7`, `at-chart-series-8`
+- Also: `at-chart-series-1`, `at-chart-series-2`, `at-chart-series-3`, `at-chart-series-4`, `at-chart-series-5`, `at-chart-series-6`, `at-chart-series-7`, `at-chart-series-8`, `at-chart-status-success`, `at-chart-status-warning`, `at-chart-status-danger`, `at-chart-status-info`
 
 ## States
 
@@ -146,7 +147,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underl
 
 ## Without JavaScript
 
-Without JavaScript the frame is static: draw simple charts as SVG inside __canvas with at-chart-series-n (fill: var(--series-color)). For drawn charts load adtrue-chart.js (Chart.js 4 with the AdTRUE theme, shipped in the dist) and put a <canvas> inside __canvas: AdtrueChart.create(canvas, { type: "bar", data: { labels, datasets: [{ label, data }] } }). Series colours (--at-color-chart-1…8), text, grid, tooltip, the Inter font and vi-VN numbers come from the tokens, and the chart recolours itself when light / dark changes; a colour you set on a dataset is kept. With a bundler: install chart.js and use createChart(Chart, canvas, config) from @adtrue/js/chart.
+Without JavaScript the frame is static: draw simple charts as SVG inside __canvas with at-chart-series-n (fill: var(--series-color)). For drawn charts load adtrue-chart.js (Chart.js 4 with the AdTRUE theme, shipped in the dist) and put a <canvas> inside __canvas: AdtrueChart.create(canvas, { type: "bar", data: { labels, datasets: [{ label, data }] } }). Series colours (--at-color-chart-1…8), text, grid, tooltip, the Inter font and vi-VN numbers come from the tokens, and the chart recolours itself when light / dark changes; a colour you set on a dataset is kept. The look is built in (rounded gapped bars, no vertical grid, lines without points, rounded tooltip, one colour per doughnut slice); options you set win. Status data: atColor: "success" | "warning" | "danger" | "info" on the dataset (atColor: n for series n) and at-chart-status-* in the legend. Time axis: scales: { x: { type: "time" } } works without a date library (vi-VN labels). Area: fill: "origin" (16% of the series colour). Colours for other code: AdtrueChart.color(name), AdtrueChart.series(n), AdtrueChart.alpha(color, a). With a bundler: install chart.js and use createChart(Chart, canvas, config) from @adtrue/js/chart.
 
 ## Common mistakes
 

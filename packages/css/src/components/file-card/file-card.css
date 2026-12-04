@@ -12,11 +12,12 @@
   color: var(--at-color-text);
   font-family: var(--at-font-sans);
 }
+/* The tile is an at-theme-icon (light); 32px here. */
 .at-file-card__icon {
+  --at-theme-icon-size: var(--at-size-control-sm);
   box-sizing: border-box;
   display: inline-flex;
   flex: none;
-  color: var(--at-color-text-muted);
 }
 .at-file-card__text {
   flex: 1;

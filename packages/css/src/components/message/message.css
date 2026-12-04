@@ -28,13 +28,14 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.at-message__body > * + * {
+/* .at-message scope: components inside (at-file-card, at-prose…) reset their own margin to 0 at the same specificity. */
+.at-message .at-message__body > * + * {
   margin-top: var(--at-space-3);
 }
-.at-message__body > :first-child {
+.at-message .at-message__body > :first-child {
   margin-top: 0;
 }
-.at-message__body > :last-child {
+.at-message .at-message__body > :last-child {
   margin-bottom: 0;
 }
 .at-message__meta {
@@ -100,8 +101,36 @@
     visibility: hidden;
   }
 }
+/* Assistant (spec 2026-12-04-assistant-message): brand avatar, footer is one row (meta left, actions right). */
+.at-message--assistant {
+  grid-template-columns: var(--at-space-8) minmax(0, 1fr) auto;
+  row-gap: var(--at-space-2);
+}
+.at-message--assistant .at-message__avatar {
+  color: var(--at-color-primary);
+}
+.at-message--assistant .at-message__body {
+  grid-column: 2 / -1;
+}
+.at-message--assistant .at-message__meta {
+  grid-column: 2;
+  align-self: center;
+}
 .at-message--assistant .at-message__actions {
+  grid-column: 3;
+  align-self: center;
+  justify-self: end;
   color: var(--at-color-text-muted);
+}
+.at-message--assistant .at-message__meta:last-child,
+.at-message--assistant .at-message__body + .at-message__actions {
+  grid-column: 2 / -1;
+}
+.at-message--assistant .at-message__body + .at-message__actions {
+  justify-self: start;
+}
+.at-message .at-message__body > .at-tool-call__group + * {
+  margin-top: var(--at-space-2);
 }
 @media (prefers-reduced-motion: reduce) {
   .at-message[data-state="streaming"] .at-message__body::after {

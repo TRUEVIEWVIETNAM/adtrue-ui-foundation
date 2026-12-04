@@ -65,6 +65,20 @@
 .at-card--flush .at-card__footer {
   margin: 0;
 }
+/* A table of the flush card itself: the card draws the border and rounds the corners (no double border). */
+.at-card--flush > .at-table,
+.at-card--flush > .at-card__body > .at-table,
+.at-card--flush > .at-table-wrap > .at-table,
+.at-card--flush > .at-card__body > .at-table-wrap > .at-table {
+  border: 0;
+  border-radius: 0;
+}
+.at-card--flush > .at-table thead th,
+.at-card--flush > .at-card__body > .at-table thead th,
+.at-card--flush > .at-table-wrap > .at-table thead th,
+.at-card--flush > .at-card__body > .at-table-wrap > .at-table thead th {
+  border-radius: 0;
+}
 .at-card--shadow {
   box-shadow: var(--at-shadow-xs);
 }

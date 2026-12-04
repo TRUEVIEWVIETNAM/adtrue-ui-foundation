@@ -116,3 +116,27 @@ test("sticky first col: a DataTable toolbar and bulk bar inside the wrapper do n
   expect(Math.abs((await x("tb")) - tb0)).toBeLessThanOrEqual(1);
   expect(Math.abs((await x("bk")) - bk0)).toBeLessThanOrEqual(1);
 });
+
+// Spec 2026-12-04-transcoder-feedback-1.8 §1: a table inside a flush card has no border of its own.
+const box = (page: import("@playwright/test").Page, sel: string) =>
+  page.locator(sel).first().evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { top: s.borderTopWidth, left: s.borderLeftWidth, radius: s.borderTopLeftRadius };
+  });
+
+for (const theme of ["light", "dark"] as const) {
+  test(`table in a flush card: no double border, no nested radius (${theme})`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(harnessUrl("card", "table.html", { js: false, theme }));
+    await page.waitForSelector("main[data-ready]", { state: "attached" });
+    expect(await box(page, ".at-card--flush .at-table")).toEqual({ top: "0px", left: "0px", radius: "0px" });
+    expect((await box(page, ".at-card--flush .at-table thead th:first-child")).radius).toBe("0px");
+    expect((await box(page, ".at-card--flush .at-table thead th:last-child")).radius).toBe("0px");
+    expect((await box(page, ".at-card--flush")).top).toBe("1px");
+  });
+}
+
+test("table outside a card keeps its border and radius", async ({ page }) => {
+  await load(page, false);
+  expect(await box(page, ".at-table")).toEqual({ top: "1px", left: "1px", radius: "8px" });
+});
