@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { init, type InitTarget } from "./init";
 import { legacyFindings } from "./migrate";
 import { tailwindFindings } from "./tailwind";
+import { projectContext } from "./context";
 import { scanFile, type Finding } from "./scan";
 import { runOutdated, runUpgrade } from "./upgrade-cli";
 
@@ -99,6 +100,8 @@ function main(argv: string[]): number {
     return 2;
   }
   const findings: Finding[] = [];
+  // --migrate: what kind of project this is (Tailwind? on the AdTRUE theme?) decides labels and advice.
+  const ctx = migrate ? projectContext(process.cwd()) : undefined;
   let files = 0;
   let clean = 0;
   for (const p of paths) {
@@ -107,7 +110,7 @@ function main(argv: string[]): number {
       const text = readFileSync(file, "utf8");
       findings.push(...scanFile(name, text));
       if (migrate) {
-        const legacy = [...legacyFindings(name, text), ...tailwindFindings(name, text)];
+        const legacy = [...legacyFindings(name, text, ctx), ...tailwindFindings(name, text, ctx)];
         findings.push(...legacy);
         files++;
         if (legacy.length === 0) clean++;

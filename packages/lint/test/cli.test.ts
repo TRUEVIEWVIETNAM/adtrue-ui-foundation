@@ -78,3 +78,18 @@ describe("adtrue-ui check --migrate: Tailwind utilities (AT-MIGRATE-02)", () => 
     expect(mig.stdout).toContain("text-text-muted");
   });
 });
+
+describe("adtrue-ui check --migrate reads the project context (G2)", () => {
+  it("a Tailwind project with its own @utility: no Bootstrap label, token-form colour advice", () => {
+    const dir = mkdtempSync(join(tmpdir(), "at-g2-"));
+    mkdirSync(join(dir, "web"));
+    mkdirSync(join(dir, "templates"));
+    writeFileSync(join(dir, "web", "input.css"), '@import "tailwindcss";\n@utility card { border-radius: 8px; }\n');
+    writeFileSync(join(dir, "templates", "page.gohtml"), '<div class="card mb-3"><p class="text-gray-500">43 màn hình</p></div>\n');
+    const r = spawnSync("node", [cli, "check", "templates", "--migrate"], { cwd: dir, encoding: "utf8" });
+    expect(r.status).toBe(1);
+    expect(r.stdout).not.toContain("bootstrap5");
+    expect(r.stdout).toContain("project @utility");
+    expect(r.stdout).toContain("color: var(--at-color-text-muted)");
+  });
+});

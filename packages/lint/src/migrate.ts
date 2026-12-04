@@ -1,3 +1,4 @@
+import type { MigrateContext } from "./context";
 import map from "./migrate-map.json" with { type: "json" };
 import type { Finding } from "./scan";
 
@@ -50,9 +51,24 @@ function position(starts: number[], offset: number) {
   return { line: lo + 1, column: offset - starts[lo] + 1 };
 }
 
-function finding(file: string, starts: number[], offset: number, e: MigrateEntry): Finding {
+/** Advice for a Tailwind spacing / layout utility that has no AdTRUE class of its own. */
+const TW_SPACING = "Tailwind spacing / layout utility: rely on the component's own spacing, at-stack (at-stack--gap-*), or var(--at-space-*).";
+
+function finding(file: string, starts: number[], offset: number, e: MigrateEntry, ctx?: MigrateContext): Finding {
   const what = e.kind === "var" ? "CSS variable" : e.kind === "icon" ? "icon class" : "class";
   const use = e.to ? (e.kind === "icon" ? `Use the at-icon "${e.to}".` : `Use "${e.to}".`) : "";
+  // In a Tailwind project a name shared with Bootstrap / Tabler (card, badge, mb-3) is a Tailwind or project utility.
+  if (ctx?.tailwind && e.kind === "class" && !e.source.startsWith("adtrue")) {
+    const own = ctx.projectUtilities.includes(e.from);
+    return {
+      file,
+      ...position(starts, offset),
+      ruleId: "AT-MIGRATE-01",
+      level: "error",
+      message: `Class "${e.from}" (${own ? "project @utility" : "Tailwind / project utility"}) is not an AdTRUE UI class.`,
+      fix: use || TW_SPACING,
+    };
+  }
   return {
     file,
     ...position(starts, offset),
@@ -124,7 +140,7 @@ function* literals(text: string, from: number, to: number): Generator<{ value: s
  * jQuery addClass/removeClass/toggleClass/hasClass and classList calls, `var(--adtrue-…)`, selectors in CSS files
  * and in `<style>` blocks, and legacy families built from a variable (`bg-<?php print $tone; ?>`).
  */
-export function legacyFindings(file: string, raw: string): Finding[] {
+export function legacyFindings(file: string, raw: string, ctx?: MigrateContext): Finding[] {
   const out: Finding[] = [];
   const seen = new Set<number>();
   const starts = lineStarts(raw);
@@ -135,7 +151,7 @@ export function legacyFindings(file: string, raw: string): Finding[] {
     const e = kind === "class" && name.endsWith("-") ? family(name) : lookup(kind, name);
     if (!e) return;
     seen.add(offset);
-    out.push(finding(file, starts, offset, e));
+    out.push(finding(file, starts, offset, e, ctx));
   };
   const tokens = (value: string, offset: number) => {
     for (const m of blankExpr(value).matchAll(/[A-Za-z][\w-]*/g)) report(m[0], offset + m.index!);

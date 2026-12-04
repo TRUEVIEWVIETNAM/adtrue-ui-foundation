@@ -157,3 +157,23 @@ describe("tokens renamed for the Mantine-style 1.0", () => {
     expect(lookup("var", "--at-shadow-dialog")?.to).toBe("--at-shadow-xl");
   });
 });
+
+describe("--migrate in a Tailwind project (G2 from the Hub feedback)", () => {
+  const tw = { tailwind: true, adtrueTailwind: false, projectUtilities: ["card", "card-title"] };
+  const html = '<div class="card mb-3"><h2 class="card-title">Màn hình</h2><span class="badge">2</span></div>';
+  it("names it a Tailwind / project utility, not a Bootstrap 5 class, and keeps the AdTRUE target", () => {
+    const f = legacyFindings("x.html", html, tw);
+    expect(f.map((x) => x.message).join("\n")).not.toContain("bootstrap5");
+    const card = f.find((x) => x.message.includes('"card"'))!;
+    expect(card.message).toContain("project @utility");
+    expect(card.fix).toContain('"at-card"');
+    expect(f.find((x) => x.message.includes('"badge"'))!.message).toContain("Tailwind / project utility");
+  });
+  it("spacing utilities get AdTRUE spacing advice, not Bootstrap's", () => {
+    const mb = legacyFindings("x.html", html, tw).find((x) => x.message.includes('"mb-3"'))!;
+    expect(mb.fix).toMatch(/at-stack|--at-space/);
+  });
+  it("without a Tailwind context the Bootstrap label stays", () => {
+    expect(legacyFindings("x.html", html).map((x) => x.message).join("\n")).toContain("bootstrap5");
+  });
+});

@@ -49,3 +49,35 @@ describe("AT-MIGRATE-02: Tailwind utilities the AdTRUE theme does not provide", 
     expect(one("rounded-2xl").fix).toContain('"rounded-xl"');
   });
 });
+
+describe("AT-MIGRATE-02 outside the AdTRUE Tailwind theme: suggestions as CSS tokens (G2)", () => {
+  const ctx = { tailwind: true, adtrueTailwind: false, projectUtilities: [] };
+  const fix = (cls: string) => {
+    const f = tailwindFindings("x.html", `<p class="${cls}">x</p>`, ctx);
+    expect(f.map((x) => x.ruleId), cls).toEqual(["AT-MIGRATE-02"]);
+    return f[0].fix;
+  };
+  it("colours become token declarations", () => {
+    expect(fix("text-gray-500")).toContain("color: var(--at-color-text-muted)");
+    expect(fix("bg-brand-50")).toContain("background-color: var(--at-color-primary-light)");
+    expect(fix("border-gray-200")).toContain("border-color: var(--at-color-border)");
+  });
+  it("sizes become token declarations", () => {
+    expect(fix("text-base")).toContain("font-size: var(--at-font-size-md)");
+    expect(fix("rounded-2xl")).toContain("border-radius: var(--at-radius-xl)");
+    expect(fix("shadow-theme-xs")).toContain("box-shadow: var(--at-shadow-xs)");
+    expect(fix("font-normal")).toContain("font-weight: var(--at-font-weight-regular)");
+  });
+  it("does not claim the class is unstyled when the project has its own Tailwind theme", () => {
+    const f = tailwindFindings("x.html", '<p class="text-gray-500">x</p>', ctx);
+    expect(f[0].message).not.toContain("has no style");
+    expect(f[0].message).toContain("not an AdTRUE token");
+  });
+  it("mentions the AdTRUE component as the first choice", () => {
+    expect(fix("text-gray-500")).toMatch(/component/);
+  });
+  it("on the AdTRUE theme the utility form stays", () => {
+    const f = tailwindFindings("x.html", '<p class="text-gray-500">x</p>', { ...ctx, adtrueTailwind: true });
+    expect(f[0].fix).toContain('"text-text-muted"');
+  });
+});

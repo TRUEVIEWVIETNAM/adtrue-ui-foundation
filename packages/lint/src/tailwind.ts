@@ -3,6 +3,7 @@
 // classes silently lose their style. Only reported by `adtrue-ui check --migrate`.
 import theme from "../../tokens/dist/tailwind-theme.json" with { type: "json" };
 import { codeClassGroups } from "./migrate";
+import type { MigrateContext } from "./context";
 import type { Finding } from "./scan";
 
 const COLORS = new Set<string>(theme.colors);
@@ -74,18 +75,40 @@ const position = (raw: string, offset: number) => {
   return { line, column: offset - before.lastIndexOf("\n") };
 };
 
-function check(file: string, raw: string, token: string, offset: number): Finding | undefined {
+/** CSS property a colour utility sets, for token-form suggestions. */
+const COLOR_PROPERTY: Record<string, string> = {
+  text: "color", placeholder: "color", caret: "caret-color", accent: "accent-color", decoration: "text-decoration-color",
+  bg: "background-color", from: "background-color", via: "background-color", to: "background-color",
+  fill: "fill", stroke: "stroke", outline: "outline-color",
+};
+const TOKEN_HINT = "Prefer the AdTRUE component that already sets it; in your own CSS use";
+
+function check(file: string, raw: string, token: string, offset: number, ctx?: MigrateContext): Finding | undefined {
+  // Outside the AdTRUE Tailwind theme, suggest CSS token declarations instead of AdTRUE utilities.
+  const tokens = ctx !== undefined && !ctx.adtrueTailwind;
   const parts = token.split(":");
   const dark = parts.slice(0, -1).includes("dark");
   let u = parts[parts.length - 1].replace(/^!/, "").replace(/^-/, "");
   if (/[[(]/.test(u)) return undefined;
   u = u.replace(/\/[\w.]+$/, "");
-  const report = (fix: string) => ({ file, ...position(raw, offset), ruleId: "AT-MIGRATE-02", level: "error" as const, message: `"${token}" is not in the AdTRUE Tailwind theme, so it has no style.`, fix });
+  const report = (fix: string) => ({ file, ...position(raw, offset), ruleId: "AT-MIGRATE-02", level: "error" as const, message: tokens ? `"${token}" is a Tailwind class, not an AdTRUE token.` : `"${token}" is not in the AdTRUE Tailwind theme, so it has no style.`, fix });
   const generic = "Use a utility the AdTRUE theme provides (ai/tokens.md, Tailwind): semantic colours such as text-text-muted, bg-surface, border-border, bg-primary; sizes xs–3xl; radius xs–xl.";
 
   const sized = (kind: "text" | "shadow" | "rounded" | "font", key: string, base = kind as string) => {
     const to = sizeAlias(kind, key);
-    return report(to ? `Use "${base}-${to}".` : generic);
+    if (!to) return report(generic);
+    if (!tokens) return report(`Use "${base}-${to}".`);
+    const decl =
+      kind === "text"
+        ? `font-size: var(--at-font-size-${to})`
+        : kind === "shadow"
+          ? `box-shadow: var(--at-shadow-${to})`
+          : kind === "rounded"
+            ? `border-radius: var(--at-radius-${to})`
+            : to === "sans" || to === "mono"
+              ? `font-family: var(--at-font-${to})`
+              : `font-weight: var(--at-font-weight-${to})`;
+    return report(`${TOKEN_HINT} \`${decl}\`.`);
   };
   const prefix = COLOR_PREFIXES.find((p) => u.startsWith(`${p}-`));
   if (prefix) {
@@ -97,7 +120,9 @@ function check(file: string, raw: string, token: string, offset: number): Findin
     if (pal) {
       if (dark) return report("AdTRUE tokens follow dark mode by themselves: remove this dark: class and map the light one to a token.");
       const name = semantic(pal[1], pal[2] ? Number(pal[2]) : undefined, roleOf(prefix));
-      return report(name && COLORS.has(name) ? `Use "${prefix}-${name}".` : generic);
+      if (!name || !COLORS.has(name)) return report(generic);
+      if (!tokens) return report(`Use "${prefix}-${name}".`);
+      return report(`${TOKEN_HINT} \`${COLOR_PROPERTY[prefix] ?? "border-color"}: var(--at-color-${name})\`.`);
     }
     if (prefix === "text" && !TEXT.has(rest) && !TEXT_OTHER.has(rest) && SIZE_LIKE.test(rest)) return sized("text", rest);
     if (prefix === "shadow" && !SHADOW.has(rest) && (SIZE_LIKE.test(rest) || rest === "inner")) return sized("shadow", rest);
@@ -113,7 +138,7 @@ function check(file: string, raw: string, token: string, offset: number): Findin
 }
 
 /** Dead Tailwind utilities in class / className attributes and cn() / clsx() / cx() / classNames() / twMerge() literals. */
-export function tailwindFindings(file: string, raw: string): Finding[] {
+export function tailwindFindings(file: string, raw: string, ctx?: MigrateContext): Finding[] {
   const out: Finding[] = [];
   const seen = new Set<string>();
   const text = raw.replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, (m) => " ".repeat(m.length));
@@ -121,7 +146,7 @@ export function tailwindFindings(file: string, raw: string): Finding[] {
     // one cn() call reports all its literals at the offset of the first, so key by token too
     const key = `${offset}:${token}`;
     if (seen.has(key)) return;
-    const f = check(file, raw, token, offset);
+    const f = check(file, raw, token, offset, ctx);
     if (f) {
       seen.add(key);
       out.push(f);
