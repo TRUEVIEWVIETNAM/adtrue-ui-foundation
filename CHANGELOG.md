@@ -10,6 +10,23 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.8.1 (2026-12-04)
+
+Góp ý từ Transcoder về 1.8.0, và ô chọn file.
+
+- **Bảng trong thẻ flush trên điện thoại:** dưới 768px, bảng xếp mỗi dòng thành thẻ con. Trong `at-card--flush`, các dòng giờ là một danh sách phẳng:
+  - không viền quanh, không bo góc;
+  - chỉ có đường kẻ giữa các dòng;
+  - chữ thẳng hàng với tiêu đề thẻ.
+
+  Không còn "thẻ trong thẻ" và khe ở đáy thẻ. Bảng ngoài thẻ giữ nguyên.
+- **`at-stats` trong thẻ flush:** dải số liệu bỏ khung riêng để thẻ vẽ khung. Docs của Stat strip ghi rõ: không đặt dải trong thân `at-card` thường (ra viền đôi), mà dùng `at-card--flush`.
+- **Ô chọn file:** `at-input` trên `<input type="file">` có nút chọn file kiểu nút light của AdTRUE (nền tím nhạt, bo góc), thay cho nút xám của trình duyệt; ô vẫn cao 36px. Chữ "Choose File" và tên file do trình duyệt hiển thị, theo ngôn ngữ của trình duyệt. Trang Input có ví dụ "File".
+- **Thay đổi giao diện:**
+  - bảng trong thẻ flush ở màn hẹp;
+  - `at-stats` trong thẻ flush;
+  - nút chọn file.
+
 ## 1.8.0 (2026-12-04)
 
 Góp ý từ Transcoder về 1.7.0, và làm lại tin nhắn trợ lý trong Chat.
