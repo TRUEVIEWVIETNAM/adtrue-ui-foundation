@@ -34,6 +34,39 @@
   color: var(--at-color-text-muted);
   cursor: not-allowed;
 }
+/* File input (spec 2026-12-04-transcoder-feedback-1.8.1 §3): the browse button is a light primary button.
+   Its words ("Choose File", "No file chosen") come from the browser, in the browser's language. */
+.at-input[type="file"] {
+  padding: var(--at-space-1);
+  cursor: pointer;
+}
+.at-input[type="file"]::file-selector-button {
+  box-sizing: border-box;
+  /* Fills the field minus its 4px inset and 1px border, so the field stays at the control height. */
+  height: calc(var(--at-size-control-md) - 2 * var(--at-space-1) - 2px);
+  margin: 0 var(--at-space-3) 0 0;
+  padding: 0 var(--at-space-3);
+  border: 0;
+  border-radius: var(--at-radius-sm);
+  background-color: var(--at-color-primary-light);
+  color: var(--at-color-primary-light-text);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-sm);
+  font-weight: var(--at-font-weight-medium);
+  cursor: pointer;
+  transition: background-color var(--at-duration-fast) var(--at-easing-standard);
+}
+.at-input[type="file"]:hover:not(:disabled)::file-selector-button {
+  background-color: var(--at-color-primary-light-hover);
+}
+.at-input[type="file"]:disabled,
+.at-input[type="file"]:disabled::file-selector-button {
+  cursor: not-allowed;
+}
+.at-input[type="file"]:disabled::file-selector-button {
+  background-color: var(--at-color-surface-subtle);
+  color: var(--at-color-text-muted);
+}
 .at-input--xs {
   min-height: var(--at-size-control-xs);
   font-size: var(--at-font-size-xs);

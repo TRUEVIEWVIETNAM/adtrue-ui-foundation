@@ -910,6 +910,7 @@
         "examples": [
           "basic.html",
           "states.html",
+          "file.html",
           "longtext.html"
         ]
       },

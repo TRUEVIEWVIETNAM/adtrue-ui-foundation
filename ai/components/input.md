@@ -37,6 +37,15 @@ Single-line text input, optionally with a prefix or suffix.
 </div>
 ```
 
+### File
+
+```html
+<div class="at-stack at-stack--gap-2">
+<input class="at-input" type="file" aria-label="File video" accept="video/mp4">
+<input class="at-input" type="file" aria-label="File khoá" disabled>
+</div>
+```
+
 ## React
 
 Import from `@adtrue/react`: `Input`.
@@ -70,6 +79,21 @@ export default function Example() {
       <Input suffix="giây" aria-label="Thời lượng" defaultValue="15" />
       <Input size="sm" aria-label="Nhỏ" placeholder="Nhỏ" />
       <Input size="lg" aria-label="Lớn" placeholder="Lớn" />
+    </Stack>
+  );
+}
+```
+
+### File (React)
+
+```tsx
+import { Input, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={2}>
+      <Input type="file" aria-label="File video" accept="video/mp4" />
+      <Input type="file" aria-label="File khoá" disabled />
     </Stack>
   );
 }

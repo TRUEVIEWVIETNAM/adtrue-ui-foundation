@@ -140,3 +140,49 @@ test("table outside a card keeps its border and radius", async ({ page }) => {
   await load(page, false);
   expect(await box(page, ".at-table")).toEqual({ top: "1px", left: "1px", radius: "8px" });
 });
+
+// Spec 2026-12-04-transcoder-feedback-1.8.1 §1: stacked (< 768px) rows in a flush card are a flat list, not cards in a card.
+test("stacked table in a flush card at 360: flat rows aligned with the header, no gap at the bottom", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.goto(harnessUrl("card", "table.html", { js: false, theme: "light" }));
+  await page.waitForSelector("main[data-ready]", { state: "attached" });
+  const rows = page.locator(".at-card--flush .at-table tbody tr");
+  const n = await rows.count();
+  expect(n).toBeGreaterThanOrEqual(2);
+  for (let i = 0; i < n; i++) {
+    const s = await rows.nth(i).evaluate((el) => {
+      const c = getComputedStyle(el);
+      return { left: c.borderLeftWidth, top: c.borderTopWidth, radius: c.borderTopLeftRadius, mb: c.marginBottom, bottom: c.borderBottomWidth };
+    });
+    expect({ left: s.left, top: s.top, radius: s.radius, mb: s.mb }).toEqual({ left: "0px", top: "0px", radius: "0px", mb: "0px" });
+    expect(s.bottom).toBe(i === n - 1 ? "0px" : "1px");
+  }
+  const x = (sel: string) => page.locator(sel).first().evaluate((el) => el.getBoundingClientRect().left);
+  expect(Math.abs((await x(".at-card--flush .at-table tbody tr td")) - (await x(".at-card--flush .at-card__title")))).toBeLessThanOrEqual(1);
+  const gap = await page.locator(".at-card--flush").first().evaluate((card) => card.getBoundingClientRect().bottom - card.querySelector("tbody tr:last-child")!.getBoundingClientRect().bottom);
+  expect(gap).toBeLessThanOrEqual(1);
+});
+
+test("stacked table outside a card keeps its row cards at 360", async ({ page }) => {
+  await load(page, false, 360);
+  const s = await page.locator(".at-table tbody tr").first().evaluate((el) => ({ left: getComputedStyle(el).borderLeftWidth, radius: getComputedStyle(el).borderTopLeftRadius }));
+  expect(s).toEqual({ left: "1px", radius: "8px" });
+});
+
+// Spec 2026-12-04-transcoder-feedback-1.8.1 §2: a stat strip in a flush card has no frame of its own.
+test("stat strip in a flush card has no frame; outside a card it keeps it", async ({ page }) => {
+  await page.goto(harnessUrl("stat-strip", "basic.html", { js: false, theme: "light" }));
+  await page.waitForSelector("main[data-ready]", { state: "attached" });
+  const outside = await box(page, ".at-stats");
+  expect(outside).toEqual({ top: "1px", left: "1px", radius: "8px" });
+  await page.evaluate(() => {
+    const strip = document.querySelector(".at-stats")!.cloneNode(true) as HTMLElement;
+    strip.id = "in-card";
+    const card = document.createElement("section");
+    card.className = "at-card at-card--flush";
+    card.innerHTML = '<header class="at-card__header"><h2 class="at-card__title">Tổng quan</h2></header>';
+    card.append(strip);
+    document.querySelector("main")!.append(card);
+  });
+  expect(await box(page, "#in-card")).toEqual({ top: "0px", left: "0px", radius: "0px" });
+});

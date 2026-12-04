@@ -79,6 +79,31 @@
 .at-card--flush > .at-card__body > .at-table-wrap > .at-table thead th {
   border-radius: 0;
 }
+/* Stacked table (< 768px) in a flush card: the rows are a flat list aligned with the header, not cards in a card. */
+@media (max-width: 767px) {
+  .at-card--flush > .at-table:not(.at-table--no-stack) tbody tr,
+    .at-card--flush > .at-card__body > .at-table:not(.at-table--no-stack) tbody tr,
+    .at-card--flush > .at-table-wrap > .at-table:not(.at-table--no-stack) tbody tr,
+    .at-card--flush > .at-card__body > .at-table-wrap > .at-table:not(.at-table--no-stack) tbody tr {
+    margin: 0;
+    padding: var(--at-space-3) var(--at-space-5);
+    border: 0;
+    border-bottom: 1px solid var(--at-color-border);
+    border-radius: 0;
+  }
+  .at-card--flush > .at-table:not(.at-table--no-stack) tbody tr:last-child,
+    .at-card--flush > .at-card__body > .at-table:not(.at-table--no-stack) tbody tr:last-child,
+    .at-card--flush > .at-table-wrap > .at-table:not(.at-table--no-stack) tbody tr:last-child,
+    .at-card--flush > .at-card__body > .at-table-wrap > .at-table:not(.at-table--no-stack) tbody tr:last-child {
+    border-bottom: 0;
+  }
+}
+/* A stat strip of the flush card itself: the card draws the frame. */
+.at-card--flush > .at-stats,
+.at-card--flush > .at-card__body > .at-stats {
+  border: 0;
+  border-radius: 0;
+}
 .at-card--shadow {
   box-shadow: var(--at-shadow-xs);
 }

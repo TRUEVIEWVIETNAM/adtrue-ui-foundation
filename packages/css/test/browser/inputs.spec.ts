@@ -138,3 +138,28 @@ test("a checked and disabled card still shows it is selected", async ({ page }) 
   const dot = await card.locator(".at-radio-card__indicator").evaluate((e) => getComputedStyle(e, "::after").backgroundColor);
   expect(dot).not.toBe(await ind(card));
 });
+
+// Spec 2026-12-04-transcoder-feedback-1.8.1 §3: the browse button of a file input is an AdTRUE light button.
+test("file input: the browse button is a light primary button, 26px, inside a 36px field", async ({ page }) => {
+  await load(page, "input", "file.html");
+  const tok = (t: string) =>
+    page.evaluate((t) => {
+      const p = document.createElement("span");
+      p.style.color = `var(${t})`;
+      document.body.append(p);
+      const v = getComputedStyle(p).color;
+      p.remove();
+      return v;
+    }, t);
+  const input = page.locator('.at-input[type="file"]').first();
+  const btn = await input.evaluate((el) => {
+    const s = getComputedStyle(el, "::file-selector-button");
+    return { bg: s.backgroundColor, color: s.color, border: s.borderTopWidth, radius: s.borderTopLeftRadius, height: s.height, weight: s.fontWeight };
+  });
+  expect(btn.bg).toBe(await tok("--at-color-primary-light"));
+  expect(btn.color).toBe(await tok("--at-color-primary-light-text"));
+  expect(btn).toMatchObject({ border: "0px", radius: "6px", height: "26px", weight: "500" });
+  expect(await input.evaluate((el) => el.getBoundingClientRect().height)).toBe(36);
+  const off = await page.locator('.at-input[type="file"]:disabled').evaluate((el) => getComputedStyle(el, "::file-selector-button").color);
+  expect(off).toBe(await tok("--at-color-text-muted"));
+});

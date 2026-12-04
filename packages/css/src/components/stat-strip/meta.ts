@@ -21,7 +21,8 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "Thẻ số liệu tô màu riêng từng ô"
+      "Thẻ số liệu tô màu riêng từng ô",
+      "Trong thân at-card thường (dải tự vẽ khung, ra viền đôi); trong thẻ thì dùng at-card--flush, dải sẽ bỏ khung"
     ],
     "en": [
       "Separately colored stat tiles"

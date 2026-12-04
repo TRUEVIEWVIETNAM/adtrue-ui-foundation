@@ -89,6 +89,14 @@ export default defineComponent({
       "file": "states.html"
     },
     {
+      "id": "file",
+      "title": {
+        "vi": "Chọn file",
+        "en": "File"
+      },
+      "file": "file.html"
+    },
+    {
       "id": "longtext",
       "title": {
         "vi": "Chữ dài",
