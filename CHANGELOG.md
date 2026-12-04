@@ -10,6 +10,36 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.9.0 (2026-12-04)
+
+Trang đăng nhập đầy đủ hơn, và mẫu cho dịch vụ chỉ đăng nhập qua AdTRUE ID.
+
+- **Panel thương hiệu (từ 768px):**
+  - logo 48px;
+  - `at-auth__eyebrow` (tên sản phẩm);
+  - `at-auth__headline`: câu chào 2–3 dòng, chữ trong `<em>` màu tím nhạt;
+  - `at-auth__pitch`;
+  - `at-auth__showcase` chứa các `at-auth__tile` (ô trắng, hoặc `at-auth__tile--subtle` nền navy);
+  - hai vòng tròn trang trí vẽ bằng CSS, không cần thêm markup.
+
+  Trên điện thoại, panel là dải trên cùng chỉ có logo (40px) và câu chào.
+- **Thẻ form:**
+  - `at-auth__card` có nền, viền 1px, bo góc 12px;
+  - đầu thẻ là `at-theme-icon` tròn cỡ lg;
+  - phần tử mới: `at-auth__desc` (mô tả dưới tiêu đề), `at-auth__row` (ghi nhớ / quên mật khẩu), `at-auth__note` (ghi chú cuối thẻ), `at-auth__legal` (bản quyền dưới thẻ);
+  - ô nhập và nút trong thẻ dùng cỡ lg (44px);
+  - nút "Đăng nhập bằng AdTRUE ID" là link `at-btn`, đặt sau đường "hoặc".
+- **React:** `AuthEyebrow`, `AuthHeadline`, `AuthShowcase`, `AuthTile` (prop `subtle`), `AuthDesc`, `AuthRow`, `AuthNote`, `AuthLegal`.
+- **Chỉ AdTRUE ID:**
+  - Auth layout có thêm ví dụ "AdTRUE ID only";
+  - màn demo "Sign in" có thêm trang "Đăng nhập bằng AdTRUE ID" (HTML và Next);
+  - pattern `auth` cho AI có mục "AdTRUE ID only".
+- **Icon mới:** `id`, `login-2`, `shield-check`, `mail`, `player-play`.
+- **Thay đổi giao diện:**
+  - markup 1.8 vẫn chạy, nhưng form giờ nằm trong thẻ có viền;
+  - panel có hai vòng tròn trang trí, logo to hơn;
+  - nội dung panel xếp từ trên xuống thay vì đẩy câu giới thiệu xuống đáy.
+
 ## 1.8.1 (2026-12-04)
 
 Góp ý từ Transcoder về 1.8.0, và ô chọn file.

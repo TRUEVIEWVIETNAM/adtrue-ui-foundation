@@ -1,7 +1,7 @@
 {
  "$meta": {
-  "generated": "tools/ai-gen; do not edit; version 1.8.1; source packages/lint/src/migrate-map.json",
-  "version": "1.8.1"
+  "generated": "tools/ai-gen; do not edit; version 1.9.0; source packages/lint/src/migrate-map.json",
+  "version": "1.9.0"
  },
  "version": 1,
  "entries": [
