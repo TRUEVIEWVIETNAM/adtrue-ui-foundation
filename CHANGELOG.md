@@ -10,6 +10,50 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.8.0 (2026-12-04)
+
+Góp ý từ Transcoder về 1.7.0, và làm lại tin nhắn trợ lý trong Chat.
+
+- **`hidden` luôn ẩn:** `[hidden] { display: none !important }` trong `base.css`, nên thuộc tính `hidden` ẩn được mọi component, kể cả component tự đặt `display`.
+- **Bảng trong thẻ:** bảng (hoặc `at-table-wrap`) đặt trong `at-card--flush` không còn viền đôi; bảng nằm ngoài thẻ vẫn giữ viền. Card và Table có ví dụ "Table in a card".
+- **Biểu đồ:**
+  - **Màu và trạng thái:**
+    - bảng màu `--at-color-chart-1…8` mới, tươi hơn, vẫn đạt 3:1 ở cả sáng và tối;
+    - `at-chart-status-success|warning|danger|info` tô chuỗi theo trạng thái;
+    - legend React nhận `status`;
+    - dataset Chart.js nhận `atColor` (`"success"`, `"danger"`, `3`…);
+    - `AdtrueChart.color()`, `series()`, `alpha()` cho code khác.
+  - **Kiểu dáng sẵn:**
+    - cột bo góc, có khe;
+    - không lưới dọc;
+    - đường không chấm, vùng tô 16%;
+    - donut mỗi lát một màu;
+    - tooltip bo góc, hiện nhanh theo cả cột.
+
+    Màu đúng ngay khung đầu và khi đổi sáng / tối. Biểu đồ bị huỷ không còn bị giữ trong bộ nhớ.
+  - **Trục thời gian** `type: "time"` chạy không cần thư viện ngày (adapter `Intl` vi-VN, có sẵn trong `adtrue-chart.js` và `@adtrue/js/chart`).
+  - **Trang docs:** trang Chart có 5 biểu đồ Chart.js chạy thật.
+- **Tin nhắn trợ lý gọn kiểu Claude Code:**
+  - **Bước công cụ:** mỗi bước `at-tool-call` là một dòng chữ trơn, không hộp viền. Dòng gồm:
+    - icon trạng thái: dấu check, vòng xoay hoặc dấu chấm than;
+    - tên dễ đọc `at-tool-call__title` (mới, React `title`);
+    - tên công cụ chữ mono nhạt;
+    - thời gian;
+    - mũi tên mở rộng.
+
+    Markup cũ (icon `tool` và chấm `at-status`) vẫn hiện đúng.
+  - **Chân tin nhắn trợ lý** là một hàng: giờ bên trái, nút (chép, đánh giá) bên phải. Avatar dùng màu thương hiệu.
+  - **Khoảng cách giữa các khối:** các khối trong câu trả lời cách nhau đều. Trước đây file card, `at-prose` và nhóm bước tự đặt margin 0 nên dính sát nhau.
+  - **`at-prose`** giữ dấu đầu dòng cả khi trang có CSS reset kiểu Tailwind (`ol, ul { list-style: none }`).
+  - **File card:** ô icon nền nhạt 32px (`at-theme-icon--light`), và nút tải về gọn chỉ có icon (`compact` trong React, `at-icon-btn` có `aria-label`).
+- **Thay đổi giao diện:**
+  - màu biểu đồ;
+  - kiểu dáng mặc định của Chart.js;
+  - bước công cụ, chân tin nhắn trợ lý, avatar trợ lý, ô icon của file card;
+  - khoảng cách trong câu trả lời của trợ lý.
+
+  Không đổi tên hay bỏ class, token, prop nào.
+
 ## 1.7.0 (2026-12-04)
 
 Góp ý từ Transcoder (dịch vụ Node / TypeScript sinh HTML bằng template string).
