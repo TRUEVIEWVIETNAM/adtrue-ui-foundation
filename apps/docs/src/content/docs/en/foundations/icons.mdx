@@ -5,7 +5,7 @@ import IconGrid from '../../../../components/IconGrid.astro';
 
 AdTRUE UI icons are [Tabler Icons](https://tabler.io/icons) **outline** (stroke 1.5, MIT license). The self-hosted sprite holds **only the icons the system itself uses** (components, examples, demo screens): the names below. `#at-icon-<name>` with any other name is reported by `adtrue-ui check` (AT-ICON-01). Decorative icons get `aria-hidden="true"`; meaningful ones get `role="img"` and `aria-label`.
 
-**Other icons: the project installs Tabler.** Never another icon set or a CDN; always add the class `at-icon` so the icon takes the AdTRUE size and colour.
+**Other icons: the project adds them itself.** AdTRUE UI does not package icons for projects and has no command for it: any icon the sprite lacks, the project takes from Tabler in the way that suits its stack (common ways below). Never another icon set or a CDN; always add the class `at-icon` so the icon takes the AdTRUE size and colour.
 
 - Next.js / React: `pnpm add @tabler/icons-react`, then `import { IconKey } from "@tabler/icons-react"` and `<IconKey className="at-icon" size={20} stroke={1.5} aria-hidden />`. The bundler keeps only the icons you import.
 - Server-rendered (Go, Drupal, Laravel, static HTML): add `@tabler/icons` as a dev dependency, copy the outline SVG files you need (`@tabler/icons/icons/outline/<name>.svg` inside the package) **unchanged** into the project's static files, then inline them with `class="at-icon"` and `aria-hidden="true"`. `.at-icon` sets `stroke-width: 1.5`, which overrides the files' `stroke-width="2"`, so no editing is needed. The Go recipe's `atIcon` does this for files in `web/static/icons/`. The checker does not check these.

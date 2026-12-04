@@ -190,6 +190,6 @@ describe("AT-ICON-01: Tabler icons, the sprite holds only the system's own", () 
   it("the rule says icons are Tabler and projects install the rest", () => {
     const r = rules.find((x) => x.id === "AT-ICON-01")!;
     expect(r.statement).toContain("Tabler");
-    expect(r.statement).toMatch(/install/i);
+    expect(r.statement).toMatch(/adds them itself/);
   });
 });

@@ -10,6 +10,18 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.7.0 (2026-12-04)
+
+Góp ý từ Transcoder (dịch vụ Node / TypeScript sinh HTML bằng template string).
+
+- **Checker đọc `.ts`, `.js`, `.mjs`, `.cjs`, `.mts`, `.cts`:** chỉ quét HTML trong template literal (kể cả template lồng trong `${…}`, như `.map()` dựng danh sách), bỏ qua code trong `${…}`, chuỗi thường và comment; dòng / cột báo đúng file gốc. `--migrate` cũng chạy trên các file này. Không quét `.d.ts` và `.min.js`.
+- **AT-FONT-01 "Use what AdTRUE UI ships":** báo khi trang nạp thứ AdTRUE UI đã có (font ngoài, bộ icon khác như Font Awesome / Material, Bootstrap / Tabler CSS và JS, thư viện hành vi trùng `adtrue.js` như Popper, Tippy, Flatpickr, Select2, Tom Select, Choices.js, và Chart.js), kèm thứ của AdTRUE UI nên dùng. Thư viện AdTRUE UI không có (hls.js, bản đồ, trình phát…) do dự án tự quyết; dự án đặt CSP chặt thì tự cho phép nguồn đó.
+- **Dialog:** `at:openchange` khi mở có `detail.trigger`, phần tử đã mở dialog (như `relatedTarget` của Bootstrap), để điền tên bản ghi và `action` của form vào một dialog dùng chung. `rules.md` có ví dụ.
+- **Chart.js đi kèm:** `adtrue-chart.js` (Chart.js 4, MIT, kèm `adtrue-chart.LICENSE.txt`; khoảng 73 KB gzip, có bản `.br` / `.gz`) và `AdtrueChart.create(canvas, config)`: màu chuỗi `--at-color-chart-1…8`, chữ, lưới, tooltip, font Inter, số vi-VN lấy từ token; tự đổi màu khi chuyển sáng / tối; màu dự án tự đặt được giữ. Dự án có bundler dùng `createChart(Chart, canvas, config)` từ `@adtrue/js/chart` (`chart.js` là peer dependency tuỳ chọn). Trang Chart và guide Data visualization hướng dẫn theo.
+- **Icon của dự án:** AT-ICON-01, `tokens.md` và trang Icons ghi rõ: AdTRUE UI không có lệnh hay gói nào để gói icon cho dự án; icon nào sprite không có thì dự án tự lấy từ Tabler theo cách hợp với stack của mình, gắn lớp `at-icon`.
+- **Gói phát hành:** thêm `adtrue-ui-runtime-<phiên bản>.zip` chỉ gồm phần trang tải (CSS, JS, font, icon, logo, dưới 1 MB) cho dự án commit dist vào repo, và `SHA256SUMS` (mã SHA-256 của mọi file, kiểm bằng `shasum -a 256 -c SHA256SUMS`).
+- **Thay đổi giao diện:** không có.
+
 ## 1.6.1 (2026-12-04)
 
 - **Bản nén sẵn cho dịch vụ Go:** `http.FileServer` của Go không tự nén, nên trước đây CSS đi nguyên 167 KB. Zip dist và gói `@adtrue/ui` giờ có bản `.br` và `.gz` của `adtrue.css`, `adtrue.min.css`, `adtrue-reset.css`, `adtrue.js` và `icons/sprite.svg`. `AdtrueHandler` trong `assets.go` mẫu gửi bản `.br`, hoặc `.gz`, theo `Accept-Encoding` của trình duyệt (kèm `Content-Encoding` và `Vary: Accept-Encoding`); file không có bản nén thì gửi bản gốc. `adtrue.min.css` còn khoảng 21 KB với gzip, ít hơn với brotli. Khối cài trong recipe Go chép cả các bản nén.

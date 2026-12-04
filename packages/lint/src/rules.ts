@@ -126,7 +126,7 @@ export const rules: Rule[] = [
     level: "error",
     category: "icon",
     title: "Icons are Tabler Icons; #at-icon names must be in the AdTRUE sprite",
-    statement: "Icons MUST be Tabler Icons (outline, stroke 1.5); never another icon set and never a CDN. The AdTRUE sprite holds only the icons the system itself uses: `#at-icon-<name>` (HTML) and `<Icon name>` (React) MUST use a name listed in ai/tokens.md (Icons). For any other Tabler icon, install Tabler Icons in the project (`@tabler/icons-react`, or SVG files from `@tabler/icons`) and give the svg the class `at-icon`.",
+    statement: "Icons MUST be Tabler Icons (outline, stroke 1.5); never another icon set and never a CDN. The AdTRUE sprite holds only the icons the system itself uses: `#at-icon-<name>` (HTML) and `<Icon name>` (React) MUST use a name listed in ai/tokens.md (Icons). For any other Tabler icon the project adds them itself (`@tabler/icons-react`, or SVG files from `@tabler/icons`; AdTRUE UI ships no tool for project icons) and gives the svg the class `at-icon`.",
     rationale: "A name missing from the sprite renders nothing; since 1.0 the sprite uses Tabler Icons names, not Material Symbols.",
     bad: '<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron_left"/></svg>',
     good: '<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg>',
