@@ -10,6 +10,26 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.10.0 (2026-12-05)
+
+Góp ý của Transcoder về 1.9.0: checker bắt thêm hai lỗi dùng sai component, ô nhập có chỗ đặt nút chép / hiện, và hai lỗi hiển thị.
+
+- **`adtrue-ui check`, hai cảnh báo mới:**
+  - `AT-DATE-01`: ô `date` / `datetime-local` / `month` / `time` nằm ngoài picker của AdTRUE thì báo, kèm tên picker nên dùng (lọc theo khoảng ngày thì dùng Date range picker);
+  - `AT-ACTIONS-01`: `at-page-header__actions` hoặc `at-card__actions` có từ 3 `at-btn`, hoặc từ 2 nút `--filled`, thì báo và gợi ý gom thao tác phụ vào `at-menu` "Thao tác". Nút nằm trong menu và `at-icon-btn` không bị tính.
+- **Nút trong ô nhập:**
+  - element mới `at-input__actions` chứa một hoặc hai `at-input__action` (nút icon nằm ở mép phải ô), dùng cho URL server, stream key, link m3u8;
+  - modifier `at-input--mono` cho chữ mono.
+- **JS:**
+  - `data-at-copy` trỏ vào `input` / `textarea` thì chép giá trị của ô (trước đây chép ra chuỗi rỗng);
+  - behavior mới `data-at-reveal="<id>"`: hiện / che ô, có `aria-pressed` và icon con mắt.
+- **React:**
+  - `Input` nhận `actions` và `mono`;
+  - component mới `InputAction` (`copy` hoặc `reveal`).
+- **Sửa lỗi:**
+  - `.at-table-wrap` có `position: relative`: chữ `at-sr-only` trong bảng cuộn ngang không còn làm cả trang có thanh cuộn ngang;
+  - menu và popover gần mép màn hình không còn hiện một khung ở sai chỗ rồi nhảy về (trông như trượt từ phải sang).
+
 ## 1.9.0 (2026-12-04)
 
 Trang đăng nhập đầy đủ hơn, và mẫu cho dịch vụ chỉ đăng nhập qua AdTRUE ID.

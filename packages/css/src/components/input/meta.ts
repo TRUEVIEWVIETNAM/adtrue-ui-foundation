@@ -13,7 +13,7 @@ export default defineComponent({
   "use": {
     "vi": [
       "Nhập văn bản ngắn, số, email",
-      "Giá trị lâu dài cần chép nhiều lần (URL server, stream key): thêm nút chép / hiện trong ô bằng `at-input__actions`"
+      "Giá trị lâu dài cần chép nhiều lần (URL server, stream key): thêm nút chép / hiện trong ô bằng at-input__actions"
     ],
     "en": [
       "Short text, numbers, email"
