@@ -10,6 +10,16 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.10.1 (2026-12-05)
+
+Sửa lỗi của 1.10.0, phát hiện khi review.
+
+- **`AT-ACTIONS-01` báo nhầm:** giờ luật chỉ đếm các nút trong chính hàng thao tác (con trực tiếp của `at-page-header__actions` / `at-card__actions`, hoặc của `at-stack` / `at-button-group` đặt thẳng trong đó). Nút mở menu "Thao tác" (`summary.at-btn`), hộp xác nhận và popover không còn bị đếm.
+- **React `InputProps` trở lại là `interface`:** các dự án dùng `interface X extends InputProps` lại biên dịch được. `actions` và `suffix` vẫn không dùng chung, nhưng điều này chỉ ghi trong chú thích. Bảng props của Input trong docs có lại `suffix` và có thêm `actions`.
+- **`data-at-reveal`:** khi gỡ behavior, ô trở về `type` ban đầu và nút trở về trạng thái `disabled` ban đầu.
+- **Nạp `adtrue.min.css`:** recipe (HTML tĩnh, Go, CodeIgniter / Laravel, Drupal 7, Next.js), trang Getting started và Download, các màn demo HTML và hướng dẫn cho AI giờ nạp `adtrue.min.css` thay cho `adtrue.css`. Nội dung giống nhau, nhưng bản min nhỏ hơn khoảng 25% sau nén (Brotli 18 KB thay vì 24 KB). `adtrue.css` vẫn có trong bản phát hành để đọc và debug. Dự án đang dùng `adtrue.css` chỉ cần đổi tên file trong thẻ `<link>`.
+- **Docs tiếng Anh:** Input, Password input và Stat strip có lại các dòng "dùng khi" / "không dùng khi" còn thiếu. Có thêm test để bản vi và en luôn cùng số dòng.
+
 ## 1.10.0 (2026-12-05)
 
 Góp ý của Transcoder về 1.9.0: checker bắt thêm hai lỗi dùng sai component, ô nhập có chỗ đặt nút chép / hiện, và hai lỗi hiển thị.
