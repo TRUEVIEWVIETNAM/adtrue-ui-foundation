@@ -92,3 +92,7 @@
     min-height: var(--at-size-control-touch);
   }
 }
+/* With JS: transparent (still focusable for ArrowDown) until @adtrue/js has placed it, so it never shows a frame at its static spot and jumps. */
+.at-menu[data-state="ready"] > .at-menu__content:not([data-at-placed]) {
+  opacity: 0;
+}

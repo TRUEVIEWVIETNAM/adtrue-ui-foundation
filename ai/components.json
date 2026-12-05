@@ -867,17 +867,22 @@
         "prefix",
         "suffix",
         "xs",
-        "xl"
+        "xl",
+        "mono"
       ],
       "elements": [
         "wrap",
         "prefix",
-        "suffix"
+        "suffix",
+        "actions",
+        "action"
       ],
       "freeElements": [
         "wrap",
         "prefix",
-        "suffix"
+        "suffix",
+        "actions",
+        "action"
       ],
       "extraClasses": [],
       "states": [
@@ -900,17 +905,25 @@
             "id|aria-label|aria-labelledby"
           ],
           "message": "form control needs a <label for> (id) or aria-label"
+        },
+        {
+          "selector": ".at-input__action",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "icon-only action needs an aria-label"
         }
       ],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static (native control).",
+      "noJs": "Native control. Copy / reveal actions (data-at-copy, data-at-reveal) need @adtrue/js; mark them data-at-js-only hidden so they stay hidden without JS.",
       "files": {
         "doc": "components/input.md",
         "examples": [
           "basic.html",
           "states.html",
           "file.html",
+          "actions.html",
           "longtext.html"
         ]
       },
@@ -934,16 +947,16 @@
             "description": "Icon or text before the value; wraps the input in at-input__wrap."
           },
           {
-            "name": "suffix",
-            "type": "ReactNode",
-            "required": false,
-            "description": "Unit or icon after the value."
-          },
-          {
             "name": "invalid",
             "type": "boolean",
             "required": false,
             "description": "Sets aria-invalid=\"true\". Point aria-describedby at the error."
+          },
+          {
+            "name": "mono",
+            "type": "boolean",
+            "required": false,
+            "description": "Monospace value (keys, URLs)."
           }
         ],
         "extends": [

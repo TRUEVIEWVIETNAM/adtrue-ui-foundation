@@ -16,11 +16,14 @@ export function float(reference: HTMLElement, floating: HTMLElement, placement: 
     }).then(({ x, y }) => {
       if (stopped) return;
       Object.assign(floating.style, { position: "fixed", left: `${x}px`, top: `${y}px`, right: "auto", bottom: "auto" });
+      // CSS may keep an overlay hidden until it has a real position (no first frame at its static place).
+      floating.setAttribute("data-at-placed", "");
     });
   });
   return () => {
     stopped = true;
     stopUpdate();
+    floating.removeAttribute("data-at-placed");
   };
 }
 

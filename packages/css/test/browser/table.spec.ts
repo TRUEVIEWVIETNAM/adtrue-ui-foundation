@@ -186,3 +186,26 @@ test("stat strip in a flush card has no frame; outside a card it keeps it", asyn
   });
   expect(await box(page, "#in-card")).toEqual({ top: "0px", left: "0px", radius: "0px" });
 });
+
+test("a wide scrolling table with an sr-only header does not widen the page", async ({ page }) => {
+  await load(page, false, 1024);
+  for (const [name, wrapAttrs, tableCls] of [
+    ["no-stack", "", "at-table--no-stack"],
+    ["sticky-first-col", "", "at-table--sticky-first-col"],
+    ["product overflow-x", ' style="overflow-x:auto"', ""],
+  ] as const) {
+    const r = await page.evaluate(
+      ([wrapAttrs, tableCls]) => {
+        const cols = Array.from({ length: 10 }, (_, i) => `<th scope="col" style="min-width:200px">Cột ${i + 1}</th>`).join("");
+        const cells = Array.from({ length: 10 }, (_, i) => `<td data-label="Cột ${i + 1}">Giá trị ${i + 1}</td>`).join("");
+        document.querySelector("main")!.innerHTML =
+          `<div class="at-table-wrap"${wrapAttrs}><table class="at-table ${tableCls}" style="width:2000px"><caption class="at-sr-only">Bảng rộng</caption>` +
+          `<thead><tr>${cols}<th class="at-table__actions" scope="col"><span class="at-sr-only">Thao tác</span></th></tr></thead>` +
+          `<tbody><tr>${cells}<td class="at-table__actions"></td></tr></tbody></table></div>`;
+        return { scroll: document.documentElement.scrollWidth, inner: document.documentElement.clientWidth };
+      },
+      [wrapAttrs, tableCls] as const,
+    );
+    expect(r.scroll, name).toBeLessThanOrEqual(r.inner);
+  }
+});

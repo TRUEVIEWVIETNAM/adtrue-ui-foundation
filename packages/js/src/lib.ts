@@ -21,6 +21,7 @@ import { copy } from "./behaviors/copy";
 import { feedback } from "./behaviors/feedback";
 import { numberInput } from "./behaviors/number-input";
 import { passwordInput } from "./behaviors/password-input";
+import { reveal } from "./behaviors/reveal";
 import { pinInput } from "./behaviors/pin-input";
 import { tagsInput } from "./behaviors/tags-input";
 import { datetimepicker } from "./behaviors/datetimepicker";
@@ -31,7 +32,7 @@ import { spoiler } from "./behaviors/spoiler";
 import { hovercard } from "./behaviors/hovercard";
 import { notification } from "./behaviors/notification";
 
-for (const b of [shell, search, table, menu, popover, tooltip, dialog, dialogElement, toastBehavior, tabs, tree, command, combobox, multiselect, timepicker, datepicker, daterange, upload, chat, composer, feedback, copy, numberInput, passwordInput, pinInput, tagsInput, datetimepicker, monthpicker, rangeslider, accordion, spoiler, hovercard, notification]) define(b);
+for (const b of [shell, search, table, menu, popover, tooltip, dialog, dialogElement, toastBehavior, tabs, tree, command, combobox, multiselect, timepicker, datepicker, daterange, upload, chat, composer, feedback, copy, numberInput, passwordInput, reveal, pinInput, tagsInput, datetimepicker, monthpicker, rangeslider, accordion, spoiler, hovercard, notification]) define(b);
 
 export { define, destroy, emit, init, setOpen, setValue } from "./core";
 export type { Behavior, Controller } from "./core";

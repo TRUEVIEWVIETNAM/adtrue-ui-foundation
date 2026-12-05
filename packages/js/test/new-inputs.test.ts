@@ -307,3 +307,80 @@ describe("calendar outside days", () => {
     expect((document.activeElement as HTMLElement).dataset.date).toBe("2026-12-01");
   });
 });
+
+describe("copy from input", () => {
+  const clip = () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    return writeText;
+  };
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+
+  it("copies the real value of a masked input", async () => {
+    const writeText = clip();
+    mount('<div><input class="at-input" id="k" type="password" value="sk_live_123" readonly aria-label="k"><button type="button" data-at-copy="k" aria-label="Chép">c</button></div>');
+    document.querySelector<HTMLButtonElement>("[data-at-copy]")!.click();
+    await tick();
+    expect(writeText).toHaveBeenCalledWith("sk_live_123");
+  });
+
+  it("copies a textarea value", async () => {
+    const writeText = clip();
+    mount('<div><textarea id="t" aria-label="t">abc</textarea><button type="button" data-at-copy="t" aria-label="Chép">c</button></div>');
+    document.querySelector<HTMLTextAreaElement>("#t")!.value = "abc def";
+    document.querySelector<HTMLButtonElement>("[data-at-copy]")!.click();
+    await tick();
+    expect(writeText).toHaveBeenCalledWith("abc def");
+  });
+
+  it("missing source does nothing", async () => {
+    const writeText = clip();
+    mount('<div><button type="button" data-at-copy="nope" aria-label="Chép">c</button></div>');
+    expect(() => document.querySelector<HTMLButtonElement>("[data-at-copy]")!.click()).not.toThrow();
+    await tick();
+    expect(writeText).not.toHaveBeenCalled();
+  });
+});
+
+describe("reveal", () => {
+  const html = (attrs = "") =>
+    `<div class="at-input__wrap"><input class="at-input" id="sk" type="password" value="abc" readonly aria-label="Stream key"${attrs}><div class="at-input__actions"><button class="at-input__action" type="button" data-at-reveal="sk" aria-label="Hiện stream key"></button></div></div>`;
+  const use = (b: Element) => b.querySelector("use")?.getAttribute("href") ?? "";
+
+  it("toggles type, aria-pressed and icon; label stays", () => {
+    mount(html());
+    const input = document.querySelector<HTMLInputElement>("#sk")!;
+    const btn = document.querySelector<HTMLButtonElement>("[data-at-reveal]")!;
+    expect(btn.getAttribute("aria-pressed")).toBe("false");
+    expect(use(btn)).toContain("#at-icon-eye");
+    btn.click();
+    expect(input.type).toBe("text");
+    expect(btn.getAttribute("aria-pressed")).toBe("true");
+    expect(use(btn)).toContain("#at-icon-eye-off");
+    expect(btn.getAttribute("aria-label")).toBe("Hiện stream key");
+  });
+
+  it("destroy masks the value again", () => {
+    mount(html());
+    document.querySelector<HTMLButtonElement>("[data-at-reveal]")!.click();
+    destroy(document);
+    expect(document.querySelector<HTMLInputElement>("#sk")!.type).toBe("password");
+  });
+
+  it("disabled input disables the button", () => {
+    mount(html(" disabled"));
+    expect(document.querySelector<HTMLButtonElement>("[data-at-reveal]")!.disabled).toBe(true);
+  });
+
+  it("unhides a js-only button and hides it again on destroy", () => {
+    mount(html().replace('data-at-reveal="sk"', 'data-at-reveal="sk" data-at-js-only hidden'));
+    const btn = document.querySelector<HTMLButtonElement>("[data-at-reveal]")!;
+    expect(btn.hidden).toBe(false);
+    destroy(document);
+    expect(btn.hidden).toBe(true);
+  });
+
+  it("missing target is ignored", () => {
+    expect(() => mount('<div><button class="at-input__action" type="button" data-at-reveal="nope" aria-label="x"></button></div>')).not.toThrow();
+  });
+});

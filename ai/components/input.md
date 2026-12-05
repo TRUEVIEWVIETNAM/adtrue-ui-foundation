@@ -46,6 +46,32 @@ Single-line text input, optionally with a prefix or suffix.
 </div>
 ```
 
+### Actions
+
+```html
+<div class="at-stack at-stack--gap-4">
+<div class="at-field">
+<label class="at-field__label" for="in-rtmp">URL server RTMP</label>
+<div class="at-input__wrap">
+  <input class="at-input at-input--mono" id="in-rtmp" type="text" value="rtmp://live.adtrue.vn/app" readonly>
+  <div class="at-input__actions">
+    <button class="at-input__action" type="button" aria-label="Chép URL server" data-at-copy="in-rtmp" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-copy"/></svg></button>
+  </div>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="in-key">Stream key</label>
+<div class="at-input__wrap">
+  <input class="at-input at-input--mono" id="in-key" type="password" value="live_8f3a91c2e7b44d05" readonly>
+  <div class="at-input__actions">
+    <button class="at-input__action" type="button" aria-label="Hiện stream key" data-at-reveal="in-key" data-at-js-only hidden></button>
+    <button class="at-input__action" type="button" aria-label="Chép stream key" data-at-copy="in-key" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-copy"/></svg></button>
+  </div>
+</div>
+</div>
+</div>
+```
+
 ## React
 
 Import from `@adtrue/react`: `Input`.
@@ -99,22 +125,55 @@ export default function Example() {
 }
 ```
 
+### Actions (React)
+
+```tsx
+import { Input, InputAction, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={4}>
+      <div className="at-field">
+        <label className="at-field__label" htmlFor="in-rtmp">URL server RTMP</label>
+        <Input id="in-rtmp" type="text" mono readOnly defaultValue="rtmp://live.adtrue.vn/app" actions={<InputAction aria-label="Chép URL server" copy="in-rtmp" />} />
+      </div>
+      <div className="at-field">
+        <label className="at-field__label" htmlFor="in-key">Stream key</label>
+        <Input
+          id="in-key"
+          type="password"
+          mono
+          readOnly
+          defaultValue="live_8f3a91c2e7b44d05"
+          actions={
+            <>
+              <InputAction aria-label="Hiện stream key" reveal="in-key" />
+              <InputAction aria-label="Chép stream key" copy="in-key" />
+            </>
+          }
+        />
+      </div>
+    </Stack>
+  );
+}
+```
+
 ### Props of `Input`
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `size` | `ControlSize` | no | xs–xl: 28 / 32 / 36 / 44 / 52px. |
 | `prefix` | `ReactNode` | no | Icon or text before the value; wraps the input in at-input__wrap. |
-| `suffix` | `ReactNode` | no | Unit or icon after the value. |
 | `invalid` | `boolean` | no | Sets aria-invalid="true". Point aria-describedby at the error. |
+| `mono` | `boolean` | no | Monospace value (keys, URLs). |
 
 Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "prefix">` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-input--sm`, `at-input--lg`, `at-input--prefix`, `at-input--suffix`, `at-input--xs`, `at-input--xl`
-- Elements: `at-input__wrap`, `at-input__prefix`, `at-input__suffix`
-- May sit outside `at-input`: `at-input__wrap`, `at-input__prefix`, `at-input__suffix`
+- Modifiers: `at-input--sm`, `at-input--lg`, `at-input--prefix`, `at-input--suffix`, `at-input--xs`, `at-input--xl`, `at-input--mono`
+- Elements: `at-input__wrap`, `at-input__prefix`, `at-input__suffix`, `at-input__actions`, `at-input__action`
+- May sit outside `at-input`: `at-input__wrap`, `at-input__prefix`, `at-input__suffix`, `at-input__actions`, `at-input__action`
 
 ## States
 
@@ -125,10 +184,11 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "prefix">` (
 
 - Pair with <label for> (see form field).
 - MUST: `.at-input, .at-textarea, .at-select__control` has `id` or `aria-label` or `aria-labelledby` — form control needs a <label for> (id) or aria-label (AT-ARIA-01)
+- MUST: `.at-input__action` has `aria-label` or `aria-labelledby` — icon-only action needs an aria-label (AT-ARIA-01)
 
 ## Without JavaScript
 
-Fully static (native control).
+Native control. Copy / reveal actions (data-at-copy, data-at-reveal) need @adtrue/js; mark them data-at-js-only hidden so they stay hidden without JS.
 
 ## Common mistakes
 

@@ -1,6 +1,6 @@
 import { generated, type Behavior } from "../core";
 
-/** Copy button: copies the text of the element whose id is in data-at-copy, then says "Đã chép" for 2 s. */
+/** Copy button: copies the text (or, for an input / textarea, the value) of the element whose id is in data-at-copy, then says "Đã chép" for 2 s. */
 export const copy: Behavior = {
   name: "copy",
   selector: "[data-at-copy]",
@@ -17,7 +17,8 @@ export const copy: Behavior = {
       const source = document.getElementById(btn.getAttribute("data-at-copy") ?? "");
       if (!source) return;
       try {
-        await navigator.clipboard.writeText(source.textContent ?? "");
+        const text = source instanceof HTMLInputElement || source instanceof HTMLTextAreaElement ? source.value : (source.textContent ?? "");
+        await navigator.clipboard.writeText(text);
         status.textContent = vi ? "Đã chép" : "Copied";
       } catch {
         status.textContent = vi ? "Không chép được" : "Copy failed";

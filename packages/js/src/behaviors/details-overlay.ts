@@ -85,12 +85,15 @@ function attachDetails(el: HTMLElement, opts: { root: string; roving: boolean })
       sync();
     },
   });
+  // With JS the content stays invisible until float() has placed it (CSS: [data-state="ready"]).
+  el.setAttribute("data-state", "ready");
   details.addEventListener("toggle", sync);
   el.addEventListener("keydown", onKey);
   content.addEventListener("click", onItemClick);
   sync();
   return () => {
     controllers.delete(el);
+    el.removeAttribute("data-state");
     details.removeEventListener("toggle", sync);
     el.removeEventListener("keydown", onKey);
     content.removeEventListener("click", onItemClick);

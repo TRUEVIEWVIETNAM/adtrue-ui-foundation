@@ -2,7 +2,7 @@ import { parseHTML } from "linkedom";
 import { allClasses, components, satisfies, type ComponentMeta } from "@adtrue/css/registry";
 
 export interface ComponentFinding {
-  ruleId: "AT-CLASS-01" | "AT-ARIA-01" | "AT-NEST-01";
+  ruleId: "AT-CLASS-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01";
   offset: number;
   message?: string;
   fix?: string;
@@ -89,6 +89,8 @@ export function checkStructure(text: string, opts: { nesting: boolean } = { nest
       }
     }
   }
+  checkDates(document, text, pos, out);
+  checkActions(document, pos, out);
   if (!opts.nesting) return out;
   for (const el of document.querySelectorAll("[class*='at-']")) {
     for (const cls of [...el.classList].filter((x) => x.startsWith("at-"))) {
@@ -108,4 +110,37 @@ export function checkStructure(text: string, opts: { nesting: boolean } = { nest
     }
   }
   return out;
+}
+
+const PICKERS = ".at-datepicker, .at-daterange, .at-datetimepicker, .at-monthpicker, .at-timepicker";
+const DATE_HINT: Record<string, string> = {
+  date: "use Date picker (at-datepicker), or Date range picker (at-daterange) for a from–to filter.",
+  "datetime-local": "use Date time picker (at-datetimepicker).",
+  month: "use Month picker (at-monthpicker).",
+  time: "use Time picker (at-timepicker).",
+};
+
+/** AT-DATE-01: native date / time inputs outside an AdTRUE picker. */
+function checkDates(document: Document, text: string, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const el of document.querySelectorAll("input[type]")) {
+    const type = (el.getAttribute("type") ?? "").toLowerCase();
+    const hint = DATE_HINT[type];
+    if (!hint || el.closest(PICKERS) || TEMPLATE.test(rawTag(text, pos(el)))) continue;
+    out.push({ ruleId: "AT-DATE-01", offset: pos(el), message: `Bare ${type} input: ${hint}` });
+  }
+}
+
+/** AT-ACTIONS-01: a row of buttons in a page header / card action area. */
+function checkActions(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const box of document.querySelectorAll(".at-page-header__actions, .at-card__actions")) {
+    const cls = box.classList.contains("at-card__actions") ? "at-card__actions" : "at-page-header__actions";
+    const btns = [...box.querySelectorAll(".at-btn")].filter((b) => {
+      const inMenu = b.closest(".at-menu__content");
+      return !inMenu || !box.contains(inMenu);
+    });
+    const filled = btns.filter((b) => b.classList.contains("at-btn--filled")).length;
+    if (btns.length >= 3)
+      out.push({ ruleId: "AT-ACTIONS-01", offset: pos(box), message: `${btns.length} buttons in .${cls}: keep one primary action and move the rest into an at-menu ("Thao tác").` });
+    if (filled >= 2) out.push({ ruleId: "AT-ACTIONS-01", offset: pos(box), message: `${filled} filled buttons in .${cls}: one primary action per area.` });
+  }
 }

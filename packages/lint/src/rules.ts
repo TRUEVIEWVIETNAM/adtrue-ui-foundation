@@ -201,6 +201,34 @@ rules.push(
 for (const r of rules.slice(-3)) ruleById.set(r.id, r);
 
 rules.push({
+  id: "AT-DATE-01",
+  level: "warn",
+  category: "style",
+  title: "Dates through AdTRUE pickers",
+  statement: "`<input type=date|datetime-local|month|time>` SHOULD sit inside `at-datepicker`, `at-daterange`, `at-datetimepicker`, `at-monthpicker` or `at-timepicker`; a bare one renders the browser's own field.",
+  rationale: "The browser draws its own dd/mm/yyyy field and calendar icon, out of step with the selects beside it.",
+  bad: '<input class="at-input" type="date" aria-label="Từ ngày">',
+  good: '<div class="at-datepicker" data-at-datepicker><input class="at-input at-datepicker__input" type="date" aria-label="Từ ngày"></div>',
+  fix: "Wrap the input in the picker the message names (Date range picker for a from–to filter).",
+  exampleFile: "x.html",
+});
+ruleById.set("AT-DATE-01", rules[rules.length - 1]);
+
+rules.push({
+  id: "AT-ACTIONS-01",
+  level: "warn",
+  category: "style",
+  title: "One primary action, the rest in a menu",
+  statement: "`at-page-header__actions` and `at-card__actions` SHOULD hold at most two `at-btn` and at most one `at-btn--filled`; put further record actions in an `at-menu` (\"Thao tác\").",
+  rationale: "A row of equal buttons hides the main action and puts dangerous ones next to it.",
+  bad: '<div class="at-page-header__actions"><button class="at-btn at-btn--outline" type="button">Sửa</button><button class="at-btn at-btn--outline" type="button">Tắt phiên</button><button class="at-btn at-btn--outline" type="button">Xoá</button></div>',
+  good: '<div class="at-page-header__actions"><button class="at-btn at-btn--filled" type="button">Sửa</button><details class="at-menu"><summary class="at-menu__trigger" aria-haspopup="menu">Thao tác</summary><div class="at-menu__content" role="menu" aria-label="Thao tác"><a class="at-menu__item" role="menuitem" href="#">Tắt phiên</a><a class="at-menu__item" role="menuitem" href="#">Xoá</a></div></details></div>',
+  fix: "Keep one filled primary action; move the others into an at-menu \"Thao tác\" (see patterns/detail).",
+  exampleFile: "x.html",
+});
+ruleById.set("AT-ACTIONS-01", rules[rules.length - 1]);
+
+rules.push({
   id: "AT-MIGRATE-01",
   level: "error",
   category: "migrate",

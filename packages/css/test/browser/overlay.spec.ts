@@ -33,6 +33,43 @@ test("click outside closes the menu", async ({ page }) => {
   await expect(page.locator(".at-menu").first()).not.toHaveAttribute("open", "");
 });
 
+test("menu near the right edge is never painted at its unplaced CSS position", async ({ page }) => {
+  // Transcoder 1.9.0: the menu first showed left-aligned (overflowing right), then jumped left = looked like a slide.
+  await load(page, "dropdown-menu");
+  for (let i = 0; i < 5; i++) {
+    const r = await page.evaluate(() => {
+      const menu = document.querySelector<HTMLDetailsElement>(".at-menu")!;
+      menu.open = false;
+      Object.assign(menu.style, { position: "fixed", top: "80px", right: "8px" });
+      const content = menu.querySelector<HTMLElement>(".at-menu__content")!;
+      menu.querySelector<HTMLElement>(".at-menu__trigger")!.click();
+      // Synchronously after the click: <details> is open, the async toggle / positioning has not run yet.
+      const b = content.getBoundingClientRect();
+      return { open: menu.open, visible: getComputedStyle(content).opacity !== "0", right: b.right, vw: innerWidth };
+    });
+    expect(r.open).toBe(true);
+    if (r.visible) expect(r.right).toBeLessThanOrEqual(r.vw);
+    await expect(page.locator(".at-menu__content").first()).toBeVisible();
+    const placed = await page.locator(".at-menu__content").first().evaluate((c) => c.getBoundingClientRect().right);
+    expect(placed).toBeLessThanOrEqual(await page.evaluate(() => innerWidth - 8));
+  }
+});
+
+test("popover near the right edge is never painted at its unplaced CSS position", async ({ page }) => {
+  await load(page, "popover");
+  const r = await page.evaluate(() => {
+    const pop = document.querySelector<HTMLDetailsElement>(".at-popover")!;
+    Object.assign(pop.style, { position: "fixed", top: "80px", right: "8px" });
+    const content = pop.querySelector<HTMLElement>(".at-popover__content")!;
+    pop.querySelector<HTMLElement>(".at-popover__trigger")!.click();
+    const b = content.getBoundingClientRect();
+    return { open: pop.open, visible: getComputedStyle(content).opacity !== "0", right: b.right, vw: innerWidth };
+  });
+  expect(r.open).toBe(true);
+  if (r.visible) expect(r.right).toBeLessThanOrEqual(r.vw);
+  await expect(page.locator(".at-popover__content").first()).toBeVisible();
+});
+
 test("no-JS menu opens via details", async ({ page }) => {
   await load(page, "dropdown-menu", "basic.html", false);
   await page.locator(".at-menu__trigger").first().click();

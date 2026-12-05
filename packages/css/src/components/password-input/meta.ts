@@ -20,7 +20,8 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "Khoá API hiển thị một lần (dùng code block có nút sao chép)"
+      "Khoá API hiển thị một lần (dùng code block có nút sao chép)",
+      "Khoá / stream key lâu dài, chỉ đọc, cần chép (dùng ô nhập có `at-input__actions`)"
     ],
     "en": [
       "One-time API keys (use a code block with copy)"

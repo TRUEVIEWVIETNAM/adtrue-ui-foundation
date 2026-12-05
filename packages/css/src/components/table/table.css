@@ -1,5 +1,7 @@
 .at-table-wrap {
   box-sizing: border-box;
+  /* Containing block for .at-sr-only inside a scrolling table, so the scroller clips it. */
+  position: relative;
   min-width: 0;
   margin: 0;
   font-family: var(--at-font-sans);

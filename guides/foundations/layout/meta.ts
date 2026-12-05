@@ -20,7 +20,7 @@ const meta: GuideMeta = {
       why: { vi: "30px nằm ngoài lưới 4px và chỉ đúng ở một chỗ; at-stack giữ nhịp chung cho cả trang.", en: "30px is off the 4px grid and fixes one spot only; at-stack keeps one rhythm for the whole page." },
     },
     {
-      id: "two-titles", file: "two-titles.html", title: { vi: "Hai h1 và hai nút chính", en: "Two h1 and two main actions" }, kind: "dont", breaks: [],
+      id: "two-titles", file: "two-titles.html", title: { vi: "Hai h1 và hai nút chính", en: "Two h1 and two main actions" }, kind: "dont", breaks: ["AT-ACTIONS-01"],
       why: { vi: "Trình đọc màn hình gặp hai tiêu đề cấp một, và hai nút đậm làm người dùng không biết bắt đầu từ đâu.", en: "Screen readers meet two top-level titles, and two filled buttons leave people unsure where to start." },
     },
   ],

@@ -41,3 +41,7 @@
   margin: 0 0 var(--at-space-2);
   font-weight: var(--at-font-weight-semibold);
 }
+/* With JS: transparent (still focusable for ArrowDown) until @adtrue/js has placed it, so it never shows a frame at its static spot and jumps. */
+.at-popover[data-state="ready"] > .at-popover__content:not([data-at-placed]) {
+  opacity: 0;
+}

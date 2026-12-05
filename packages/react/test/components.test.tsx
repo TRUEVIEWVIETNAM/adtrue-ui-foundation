@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { AppShell, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc } from "../src";
+import { AppShell, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -346,5 +346,43 @@ describe("auth layout parts", () => {
   it("Auth parts render their tags", () => {
     const html = renderToStaticMarkup(<><AuthHeadline /><AuthEyebrow /><AuthLegal /><AuthRow /><AuthNote /><AuthShowcase /><AuthDesc /></>);
     expect(html).toBe('<p class="at-auth__headline"></p><p class="at-auth__eyebrow"></p><p class="at-auth__legal"></p><div class="at-auth__row"></div><div class="at-auth__note"></div><div class="at-auth__showcase"></div><p class="at-auth__desc"></p>');
+  });
+});
+
+describe("Input actions", () => {
+  it("renders the wrap and the actions slot, mono font", () => {
+    const html = renderToStaticMarkup(
+      <Input id="k" aria-label="k" mono readOnly actions={<button className="at-input__action" type="button" aria-label="Chép" data-at-copy="k" />} />,
+    );
+    expect(html).toContain('<div class="at-input__wrap">');
+    expect(html).toContain('class="at-input at-input--mono"');
+    expect(html).toContain('<div class="at-input__actions"><button class="at-input__action"');
+  });
+
+  it("actions and suffix are exclusive", () => {
+    // @ts-expect-error suffix cannot sit with actions
+    const el = <Input aria-label="x" actions={<span />} suffix="kbps" />;
+    expect(el).toBeTruthy();
+  });
+});
+
+describe("InputAction", () => {
+  it("copy renders a js-only icon button pointing at the input", () => {
+    const html = renderToStaticMarkup(<InputAction copy="k" aria-label="Chép" />);
+    expect(html).toMatch(/^<button class="at-input__action" type="button"/);
+    expect(html).toContain('data-at-copy="k"');
+    expect(html).toContain("hidden");
+    expect(html).toContain("#at-icon-copy");
+  });
+
+  it("reveal shows and masks the input once mounted", () => {
+    const { el, root } = mount(
+      <Input id="rk" aria-label="Stream key" readOnly defaultValue="abc" type="password" actions={<InputAction reveal="rk" aria-label="Hiện stream key" />} />,
+    );
+    const btn = el.querySelector<HTMLButtonElement>("[data-at-reveal]")!;
+    expect(btn.hidden).toBe(false);
+    act(() => btn.click());
+    expect(el.querySelector<HTMLInputElement>("#rk")!.type).toBe("text");
+    act(() => root.unmount());
   });
 });

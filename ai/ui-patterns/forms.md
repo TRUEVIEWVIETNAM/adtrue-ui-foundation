@@ -61,8 +61,8 @@ On a long form, a summary at the top links to each field in error.
 <form class="at-stack at-stack--gap-6" method="post" action="#">
   <fieldset class="at-fieldset"><legend class="at-fieldset__legend">Lịch phát</legend>
     <div class="at-grid at-grid--cols-2">
-      <div class="at-field at-field--required"><label class="at-field__label" for="fm-fa-start">Từ giờ</label><div class="at-field__control"><input class="at-input" id="fm-fa-start" name="start" type="time" required value="08:00"></div></div>
-      <div class="at-field at-field--required"><label class="at-field__label" for="fm-fa-end">Đến giờ</label><div class="at-field__control"><input class="at-input" id="fm-fa-end" name="end" type="time" required value="22:00"></div></div>
+      <div class="at-field at-field--required"><label class="at-field__label" for="fm-fa-start">Từ giờ</label><div class="at-field__control"><div class="at-timepicker" data-at-timepicker data-step="15"><input class="at-input at-timepicker__input" id="fm-fa-start" name="start" type="time" required value="08:00"></div></div></div>
+      <div class="at-field at-field--required"><label class="at-field__label" for="fm-fa-end">Đến giờ</label><div class="at-field__control"><div class="at-timepicker" data-at-timepicker data-step="15"><input class="at-input at-timepicker__input" id="fm-fa-end" name="end" type="time" required value="22:00"></div></div></div>
     </div>
   </fieldset>
   <div class="at-stack at-stack--row at-stack--gap-2">

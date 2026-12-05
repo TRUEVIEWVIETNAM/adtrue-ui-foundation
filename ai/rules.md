@@ -298,6 +298,50 @@ Good:
 
 **Fix:** Wrap the element in its component root, or use the documented standalone element.
 
+### AT-DATE-01: Dates through AdTRUE pickers
+
+**Level:** warn
+
+`<input type=date|datetime-local|month|time>` SHOULD sit inside `at-datepicker`, `at-daterange`, `at-datetimepicker`, `at-monthpicker` or `at-timepicker`; a bare one renders the browser's own field.
+
+*Why:* The browser draws its own dd/mm/yyyy field and calendar icon, out of step with the selects beside it.
+
+Bad:
+
+```html
+<input class="at-input" type="date" aria-label="Từ ngày">
+```
+
+Good:
+
+```html
+<div class="at-datepicker" data-at-datepicker><input class="at-input at-datepicker__input" type="date" aria-label="Từ ngày"></div>
+```
+
+**Fix:** Wrap the input in the picker the message names (Date range picker for a from–to filter).
+
+### AT-ACTIONS-01: One primary action, the rest in a menu
+
+**Level:** warn
+
+`at-page-header__actions` and `at-card__actions` SHOULD hold at most two `at-btn` and at most one `at-btn--filled`; put further record actions in an `at-menu` ("Thao tác").
+
+*Why:* A row of equal buttons hides the main action and puts dangerous ones next to it.
+
+Bad:
+
+```html
+<div class="at-page-header__actions"><button class="at-btn at-btn--outline" type="button">Sửa</button><button class="at-btn at-btn--outline" type="button">Tắt phiên</button><button class="at-btn at-btn--outline" type="button">Xoá</button></div>
+```
+
+Good:
+
+```html
+<div class="at-page-header__actions"><button class="at-btn at-btn--filled" type="button">Sửa</button><details class="at-menu"><summary class="at-menu__trigger" aria-haspopup="menu">Thao tác</summary><div class="at-menu__content" role="menu" aria-label="Thao tác"><a class="at-menu__item" role="menuitem" href="#">Tắt phiên</a><a class="at-menu__item" role="menuitem" href="#">Xoá</a></div></details></div>
+```
+
+**Fix:** Keep one filled primary action; move the others into an at-menu "Thao tác" (see patterns/detail).
+
 ## Icon
 
 ### AT-ICON-01: Icons are Tabler Icons; #at-icon names must be in the AdTRUE sprite

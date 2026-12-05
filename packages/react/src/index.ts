@@ -15,6 +15,7 @@ export * from "./components/button";
 export * from "./components/icon-button";
 export * from "./components/button-group";
 export * from "./components/input";
+export * from "./components/input-action";
 export * from "./components/textarea";
 export * from "./components/select";
 export * from "./components/checkbox";

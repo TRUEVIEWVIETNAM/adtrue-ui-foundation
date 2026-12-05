@@ -1,5 +1,5 @@
 import {
-  Button, Card, CardBody, CardHeader, CardTitle, FormField, FormFieldControl, FormFieldError, FormFieldLabel, Input, MultiSelect,
+  Button, Card, CardBody, CardHeader, CardTitle, DatePicker, FormField, FormFieldControl, FormFieldError, FormFieldLabel, Input, MultiSelect,
   PageHeader, PageHeaderDescription, PageHeaderMain, PageHeaderTitle, Stack, Textarea,
 } from "@adtrue/react";
 
@@ -44,7 +44,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
             </FormField>
             <FormField>
               <FormFieldLabel htmlFor="pl-start">Ngày bắt đầu</FormFieldLabel>
-              <FormFieldControl><Input id="pl-start" name="start" type="date" /></FormFieldControl>
+              <FormFieldControl><DatePicker id="pl-start" name="start" /></FormFieldControl>
             </FormField>
           </CardBody>
         </Card>

@@ -163,3 +163,30 @@ test("file input: the browse button is a light primary button, 26px, inside a 36
   const off = await page.locator('.at-input[type="file"]:disabled').evaluate((el) => getComputedStyle(el, "::file-selector-button").color);
   expect(off).toBe(await tok("--at-color-text-muted"));
 });
+
+test("input actions sit inside the field and long values stop before them", async ({ page }) => {
+  await load(page, "input", "actions.html", true);
+  const wraps = page.locator(".at-input__wrap:has(.at-input__actions)");
+  expect(await wraps.count()).toBeGreaterThanOrEqual(2);
+  for (const wrap of await wraps.all()) {
+    const r = await wrap.evaluate((w) => {
+      const input = w.querySelector<HTMLInputElement>(".at-input")!;
+      input.value = "rtmp://live.adtrue.vn/app/" + "x".repeat(200);
+      const ib = input.getBoundingClientRect();
+      const ab = w.querySelector(".at-input__actions")!.getBoundingClientRect();
+      const btns = [...w.querySelectorAll(".at-input__action")].map((b) => b.getBoundingClientRect());
+      const cs = getComputedStyle(input);
+      const textRight = ib.left + input.clientLeft + input.clientWidth - parseFloat(cs.paddingRight);
+      return {
+        height: ib.height,
+        textRight,
+        actionsLeft: ab.left,
+        inside: btns.every((b) => b.left >= ib.left && b.right <= ib.right && b.top >= ib.top && b.bottom <= ib.bottom),
+        count: btns.length,
+      };
+    });
+    expect(r.height).toBe(36);
+    expect(r.inside).toBe(true);
+    expect(r.textRight).toBeLessThanOrEqual(r.actionsLeft);
+  }
+});

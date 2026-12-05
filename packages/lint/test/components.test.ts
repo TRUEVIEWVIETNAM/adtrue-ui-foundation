@@ -70,3 +70,80 @@ describe("component checks from the registry", () => {
     expect(find("a.tpl.php", '<button class="at-icon-btn" type="button" aria-label="<?php print t(\'Sửa\'); ?>"></button>', "AT-ARIA-01")).toEqual([]);
   });
 });
+
+describe("AT-DATE-01", () => {
+  const msg = (file: string, html: string) => find(file, html, "AT-DATE-01").map((f) => f.message ?? "");
+
+  it("bare date input warns, partials included", () => {
+    const f = find("a.tpl.php", '<input class="at-input" type="date" aria-label="x">', "AT-DATE-01");
+    expect(f).toHaveLength(1);
+    expect(f[0].level).toBe("warn");
+    expect(f[0].message).toContain("at-daterange");
+  });
+
+  it("suggests the matching picker per type", () => {
+    expect(msg("a.html", '<input type="datetime-local" aria-label="x">')[0]).toContain("at-datetimepicker");
+    expect(msg("a.html", '<input type="month" aria-label="x">')[0]).toContain("at-monthpicker");
+    expect(msg("a.html", '<input type="time" aria-label="x">')[0]).toContain("at-timepicker");
+  });
+
+  it("inputs inside a picker and text inputs are fine", () => {
+    expect(msg("a.html", '<div class="at-datepicker"><input class="at-input at-datepicker__input" type="date" aria-label="x"></div>')).toEqual([]);
+    expect(msg("a.html", '<input class="at-input" type="text" aria-label="x">')).toEqual([]);
+  });
+
+  it("template-generated types are skipped", () => {
+    expect(msg("a.tpl.php", '<input class="at-input" type="<?php print $t ?>" aria-label="x">')).toEqual([]);
+    expect(msg("a.gohtml", '<input {{ .Attrs }} type="date">')).toEqual([]);
+  });
+});
+
+describe("AT-ACTIONS-01", () => {
+  const btn = (label: string, v = "outline") => `<button class="at-btn at-btn--${v}" type="button">${label}</button>`;
+  const header = (inner: string) => `<div class="at-page-header"><div class="at-page-header__actions">${inner}</div></div>`;
+  const menu = (items: string) =>
+    `<details class="at-menu"><summary class="at-menu__trigger" aria-haspopup="menu">Thao tác</summary><div class="at-menu__content" role="menu" aria-label="Thao tác">${items}</div></details>`;
+  const msgs = (html: string) => find("a.tpl.php", html, "AT-ACTIONS-01").map((f) => f.message ?? "");
+
+  it("five outline buttons in a page header warn", () => {
+    const m = msgs(header(["Sửa", "Tắt phiên", "Đổi stream key", "Đổi link phát", "Xoá"].map((l) => btn(l)).join("")));
+    expect(m).toHaveLength(1);
+    expect(m[0]).toContain("5 buttons");
+    expect(m[0]).toContain("at-menu");
+  });
+
+  it("two filled buttons in card actions warn", () => {
+    const m = msgs(`<div class="at-card"><div class="at-card__actions">${btn("Lưu", "filled")}${btn("Gửi", "filled")}</div></div>`);
+    expect(m).toHaveLength(1);
+    expect(m[0]).toContain("filled");
+  });
+
+  it("three buttons with two filled report both", () => {
+    expect(msgs(header(btn("A", "filled") + btn("B", "filled") + btn("C")))).toHaveLength(2);
+  });
+
+  it("buttons inside a menu are not counted", () => {
+    const items = ["Tắt", "Đổi", "Đổi", "Xoá", "Khác"].map((l) => `<a class="at-btn at-btn--subtle" role="menuitem" href="#">${l}</a>`).join("");
+    expect(msgs(header(btn("Sửa", "filled") + menu(items)))).toEqual([]);
+  });
+
+  it("icon buttons are not counted", () => {
+    const icons = '<button class="at-icon-btn" type="button" aria-label="x"></button>'.repeat(3);
+    expect(msgs(header(btn("Sửa", "filled") + btn("Xuất") + icons))).toEqual([]);
+  });
+
+  it("buttons wrapped in a button group are counted", () => {
+    expect(msgs(header(`<div class="at-button-group">${btn("A")}${btn("B")}${btn("C")}</div>`))).toHaveLength(1);
+  });
+});
+
+describe("input actions", () => {
+  it("icon-only action without aria-label", () => {
+    expect(find("a.html", '<button class="at-input__action" type="button"></button>', "AT-ARIA-01")).toHaveLength(1);
+  });
+
+  it("actions inside the wrap are known and well placed", () => {
+    const html = '<div class="at-input__wrap"><input class="at-input at-input--mono" id="u" readonly aria-label="URL"><div class="at-input__actions"><button class="at-input__action" type="button" data-at-copy="u" aria-label="Chép URL"></button></div></div>';
+    expect(scanFile("a.html", html)).toEqual([]);
+  });
+});

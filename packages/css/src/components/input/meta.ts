@@ -12,7 +12,8 @@ export default defineComponent({
   },
   "use": {
     "vi": [
-      "Nhập văn bản ngắn, số, email"
+      "Nhập văn bản ngắn, số, email",
+      "Giá trị lâu dài cần chép nhiều lần (URL server, stream key): thêm nút chép / hiện trong ô bằng `at-input__actions`"
     ],
     "en": [
       "Short text, numbers, email"
@@ -29,7 +30,7 @@ export default defineComponent({
   "root": "at-input",
   "mantine": "core/text-input",
   "group": "input",
-  "noJs": "Fully static (native control).",
+  "noJs": "Native control. Copy / reveal actions (data-at-copy, data-at-reveal) need @adtrue/js; mark them data-at-js-only hidden so they stay hidden without JS.",
   "a11y": [
     "Pair with <label for> (see form field)."
   ],
@@ -39,13 +40,16 @@ export default defineComponent({
     "prefix",
     "suffix",
     "xs",
-    "xl"
+    "xl",
+    "mono"
   ],
-  "freeElements": ["wrap", "prefix", "suffix"],
+  "freeElements": ["wrap", "prefix", "suffix", "actions", "action"],
   "elements": [
     "wrap",
     "prefix",
-    "suffix"
+    "suffix",
+    "actions",
+    "action"
   ],
   "states": [
     {
@@ -67,6 +71,13 @@ export default defineComponent({
         "id|aria-label|aria-labelledby"
       ],
       "message": "form control needs a <label for> (id) or aria-label"
+    },
+    {
+      "selector": ".at-input__action",
+      "requires": [
+        "aria-label|aria-labelledby"
+      ],
+      "message": "icon-only action needs an aria-label"
     }
   ],
   "parents": [],
@@ -95,6 +106,14 @@ export default defineComponent({
         "en": "File"
       },
       "file": "file.html"
+    },
+    {
+      "id": "actions",
+      "title": {
+        "vi": "Nút trong ô",
+        "en": "Actions"
+      },
+      "file": "actions.html"
     },
     {
       "id": "longtext",

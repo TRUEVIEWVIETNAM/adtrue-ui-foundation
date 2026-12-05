@@ -119,3 +119,52 @@
     min-height: var(--at-size-control-touch);
   }
 }
+.at-input--mono {
+  font-family: var(--at-font-mono);
+}
+.at-input__actions {
+  position: absolute;
+  top: 50%;
+  right: var(--at-space-1);
+  display: flex;
+  align-items: center;
+  gap: var(--at-space-1);
+  transform: translateY(-50%);
+}
+.at-input__action {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--at-size-control-xs);
+  height: var(--at-size-control-xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--at-radius-sm);
+  background-color: transparent;
+  color: var(--at-color-text-muted);
+  cursor: pointer;
+}
+.at-input__action[hidden] {
+  display: none;
+}
+.at-input__action:hover {
+  background-color: var(--at-color-surface-hover);
+  color: var(--at-color-text);
+}
+.at-input__action:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 0;
+}
+.at-input__action:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+/* Room for the visible actions: one or two buttons. */
+.at-input__wrap:has(> .at-input__actions > .at-input__action:not([hidden])) > .at-input {
+  padding-right: calc(var(--at-size-control-xs) + var(--at-space-2));
+}
+.at-input__wrap:has(> .at-input__actions > .at-input__action:not([hidden]) ~ .at-input__action:not([hidden])) > .at-input {
+  padding-right: calc(2 * var(--at-size-control-xs) + var(--at-space-3));
+}

@@ -61,7 +61,7 @@ The page background is `--at-color-bg` (about `#fafafa`); cards and tables are w
 </section>
 ```
 ```html
-<!-- DON'T: Screen readers meet two top-level titles, and two filled buttons leave people unsure where to start. Breaks: none -->
+<!-- DON'T: Screen readers meet two top-level titles, and two filled buttons leave people unsure where to start. Breaks: AT-ACTIONS-01 -->
 <div class="at-page-header">
   <div class="at-page-header__main"><h1 class="at-page-header__title">Chiến dịch</h1></div>
   <div class="at-page-header__actions"><a class="at-btn at-btn--filled" href="#">Tạo chiến dịch</a><a class="at-btn at-btn--filled" href="#">Nhập từ Excel</a></div>

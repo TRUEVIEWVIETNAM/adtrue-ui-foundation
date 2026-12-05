@@ -410,6 +410,50 @@ Good:
 
 **Fix:** Wrap the element in its component root, or use the documented standalone element.
 
+### AT-DATE-01: Dates through AdTRUE pickers
+
+**Level:** warn
+
+`<input type=date|datetime-local|month|time>` SHOULD sit inside `at-datepicker`, `at-daterange`, `at-datetimepicker`, `at-monthpicker` or `at-timepicker`; a bare one renders the browser's own field.
+
+*Why:* The browser draws its own dd/mm/yyyy field and calendar icon, out of step with the selects beside it.
+
+Bad:
+
+```html
+<input class="at-input" type="date" aria-label="Từ ngày">
+```
+
+Good:
+
+```html
+<div class="at-datepicker" data-at-datepicker><input class="at-input at-datepicker__input" type="date" aria-label="Từ ngày"></div>
+```
+
+**Fix:** Wrap the input in the picker the message names (Date range picker for a from–to filter).
+
+### AT-ACTIONS-01: One primary action, the rest in a menu
+
+**Level:** warn
+
+`at-page-header__actions` and `at-card__actions` SHOULD hold at most two `at-btn` and at most one `at-btn--filled`; put further record actions in an `at-menu` ("Thao tác").
+
+*Why:* A row of equal buttons hides the main action and puts dangerous ones next to it.
+
+Bad:
+
+```html
+<div class="at-page-header__actions"><button class="at-btn at-btn--outline" type="button">Sửa</button><button class="at-btn at-btn--outline" type="button">Tắt phiên</button><button class="at-btn at-btn--outline" type="button">Xoá</button></div>
+```
+
+Good:
+
+```html
+<div class="at-page-header__actions"><button class="at-btn at-btn--filled" type="button">Sửa</button><details class="at-menu"><summary class="at-menu__trigger" aria-haspopup="menu">Thao tác</summary><div class="at-menu__content" role="menu" aria-label="Thao tác"><a class="at-menu__item" role="menuitem" href="#">Tắt phiên</a><a class="at-menu__item" role="menuitem" href="#">Xoá</a></div></details></div>
+```
+
+**Fix:** Keep one filled primary action; move the others into an at-menu "Thao tác" (see patterns/detail).
+
 ## Icon
 
 ### AT-ICON-01: Icons are Tabler Icons; #at-icon names must be in the AdTRUE sprite
@@ -1178,7 +1222,7 @@ The page background is `--at-color-bg` (about `#fafafa`); cards and tables are w
 </section>
 ```
 ```html
-<!-- DON'T: Screen readers meet two top-level titles, and two filled buttons leave people unsure where to start. Breaks: none -->
+<!-- DON'T: Screen readers meet two top-level titles, and two filled buttons leave people unsure where to start. Breaks: AT-ACTIONS-01 -->
 <div class="at-page-header">
   <div class="at-page-header__main"><h1 class="at-page-header__title">Chiến dịch</h1></div>
   <div class="at-page-header__actions"><a class="at-btn at-btn--filled" href="#">Tạo chiến dịch</a><a class="at-btn at-btn--filled" href="#">Nhập từ Excel</a></div>
@@ -1701,8 +1745,8 @@ On a long form, a summary at the top links to each field in error.
 <form class="at-stack at-stack--gap-6" method="post" action="#">
   <fieldset class="at-fieldset"><legend class="at-fieldset__legend">Lịch phát</legend>
     <div class="at-grid at-grid--cols-2">
-      <div class="at-field at-field--required"><label class="at-field__label" for="fm-fa-start">Từ giờ</label><div class="at-field__control"><input class="at-input" id="fm-fa-start" name="start" type="time" required value="08:00"></div></div>
-      <div class="at-field at-field--required"><label class="at-field__label" for="fm-fa-end">Đến giờ</label><div class="at-field__control"><input class="at-input" id="fm-fa-end" name="end" type="time" required value="22:00"></div></div>
+      <div class="at-field at-field--required"><label class="at-field__label" for="fm-fa-start">Từ giờ</label><div class="at-field__control"><div class="at-timepicker" data-at-timepicker data-step="15"><input class="at-input at-timepicker__input" id="fm-fa-start" name="start" type="time" required value="08:00"></div></div></div>
+      <div class="at-field at-field--required"><label class="at-field__label" for="fm-fa-end">Đến giờ</label><div class="at-field__control"><div class="at-timepicker" data-at-timepicker data-step="15"><input class="at-input at-timepicker__input" id="fm-fa-end" name="end" type="time" required value="22:00"></div></div></div>
     </div>
   </fieldset>
   <div class="at-stack at-stack--row at-stack--gap-2">
@@ -6777,6 +6821,32 @@ Single-line text input, optionally with a prefix or suffix.
 </div>
 ```
 
+### Actions
+
+```html
+<div class="at-stack at-stack--gap-4">
+<div class="at-field">
+<label class="at-field__label" for="in-rtmp">URL server RTMP</label>
+<div class="at-input__wrap">
+  <input class="at-input at-input--mono" id="in-rtmp" type="text" value="rtmp://live.adtrue.vn/app" readonly>
+  <div class="at-input__actions">
+    <button class="at-input__action" type="button" aria-label="Chép URL server" data-at-copy="in-rtmp" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-copy"/></svg></button>
+  </div>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="in-key">Stream key</label>
+<div class="at-input__wrap">
+  <input class="at-input at-input--mono" id="in-key" type="password" value="live_8f3a91c2e7b44d05" readonly>
+  <div class="at-input__actions">
+    <button class="at-input__action" type="button" aria-label="Hiện stream key" data-at-reveal="in-key" data-at-js-only hidden></button>
+    <button class="at-input__action" type="button" aria-label="Chép stream key" data-at-copy="in-key" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-copy"/></svg></button>
+  </div>
+</div>
+</div>
+</div>
+```
+
 ## React
 
 Import from `@adtrue/react`: `Input`.
@@ -6830,22 +6900,55 @@ export default function Example() {
 }
 ```
 
+### Actions (React)
+
+```tsx
+import { Input, InputAction, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={4}>
+      <div className="at-field">
+        <label className="at-field__label" htmlFor="in-rtmp">URL server RTMP</label>
+        <Input id="in-rtmp" type="text" mono readOnly defaultValue="rtmp://live.adtrue.vn/app" actions={<InputAction aria-label="Chép URL server" copy="in-rtmp" />} />
+      </div>
+      <div className="at-field">
+        <label className="at-field__label" htmlFor="in-key">Stream key</label>
+        <Input
+          id="in-key"
+          type="password"
+          mono
+          readOnly
+          defaultValue="live_8f3a91c2e7b44d05"
+          actions={
+            <>
+              <InputAction aria-label="Hiện stream key" reveal="in-key" />
+              <InputAction aria-label="Chép stream key" copy="in-key" />
+            </>
+          }
+        />
+      </div>
+    </Stack>
+  );
+}
+```
+
 ### Props of `Input`
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `size` | `ControlSize` | no | xs–xl: 28 / 32 / 36 / 44 / 52px. |
 | `prefix` | `ReactNode` | no | Icon or text before the value; wraps the input in at-input__wrap. |
-| `suffix` | `ReactNode` | no | Unit or icon after the value. |
 | `invalid` | `boolean` | no | Sets aria-invalid="true". Point aria-describedby at the error. |
+| `mono` | `boolean` | no | Monospace value (keys, URLs). |
 
 Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "prefix">` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-input--sm`, `at-input--lg`, `at-input--prefix`, `at-input--suffix`, `at-input--xs`, `at-input--xl`
-- Elements: `at-input__wrap`, `at-input__prefix`, `at-input__suffix`
-- May sit outside `at-input`: `at-input__wrap`, `at-input__prefix`, `at-input__suffix`
+- Modifiers: `at-input--sm`, `at-input--lg`, `at-input--prefix`, `at-input--suffix`, `at-input--xs`, `at-input--xl`, `at-input--mono`
+- Elements: `at-input__wrap`, `at-input__prefix`, `at-input__suffix`, `at-input__actions`, `at-input__action`
+- May sit outside `at-input`: `at-input__wrap`, `at-input__prefix`, `at-input__suffix`, `at-input__actions`, `at-input__action`
 
 ## States
 
@@ -6856,10 +6959,11 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "prefix">` (
 
 - Pair with <label for> (see form field).
 - MUST: `.at-input, .at-textarea, .at-select__control` has `id` or `aria-label` or `aria-labelledby` — form control needs a <label for> (id) or aria-label (AT-ARIA-01)
+- MUST: `.at-input__action` has `aria-label` or `aria-labelledby` — icon-only action needs an aria-label (AT-ARIA-01)
 
 ## Without JavaScript
 
-Fully static (native control).
+Native control. Copy / reveal actions (data-at-copy, data-at-reveal) need @adtrue/js; mark them data-at-js-only hidden so they stay hidden without JS.
 
 ## Common mistakes
 
