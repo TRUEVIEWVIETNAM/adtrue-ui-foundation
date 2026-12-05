@@ -34,7 +34,7 @@ To upgrade, change `V` and run the block again, then delete the old `third_party
 
 Copy this file as `web/assets.go` (Go 1.22 or newer). It reads the version from the embedded `VERSION`, serves the files at `/adtrue-ui/<version>/…` with a one-year immutable cache (a new version is a new URL) and gives templates two helpers:
 
-- `atAsset "adtrue.css"`: the versioned URL of a file.
+- `atAsset "adtrue.min.css"`: the versioned URL of a file.
 - `atIcon "users" 20`: the icon markup (`<svg class="at-icon" … aria-hidden="true">` with the sprite `<use>`), so templates never type it by hand (AT-ICON-01, AT-ARIA-01). A name the sprite does not have is read from `web/static/icons/<name>.svg` (a Tabler file copied unchanged) and inlined; an unknown name renders nothing.
 
 ```go
@@ -61,7 +61,7 @@ Everything static works without JavaScript; add `adtrue.js` only if you want the
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{.Title}} · AdTRUE</title>
 <link rel="stylesheet" href="{{atAsset "adtrue-reset.css"}}">
-<link rel="stylesheet" href="{{atAsset "adtrue.css"}}">
+<link rel="stylesheet" href="{{atAsset "adtrue.min.css"}}">
 </head>
 <body class="at-root">
 <main class="at-container">

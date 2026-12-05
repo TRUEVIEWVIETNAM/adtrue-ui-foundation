@@ -10,7 +10,7 @@ In the main layout (`resources/views/layouts/app.blade.php`):
 
 ```blade
 <link rel="stylesheet" href="{{ asset('adtrue-ui/adtrue-reset.css') }}">
-<link rel="stylesheet" href="{{ asset('adtrue-ui/adtrue.css') }}">
+<link rel="stylesheet" href="{{ asset('adtrue-ui/adtrue.min.css') }}">
 <script src="{{ asset('adtrue-ui/adtrue.js') }}" defer></script>
 ```
 

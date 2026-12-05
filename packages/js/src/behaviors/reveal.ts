@@ -16,6 +16,8 @@ export const reveal: Behavior = {
     if (!hadLabel) btn.setAttribute("aria-label", vi ? "Hiện giá trị" : "Show value");
     const oldHtml = btn.innerHTML;
     const wasHidden = b.hidden;
+    const wasDisabled = b.disabled;
+    const oldType = input.type;
     b.hidden = false; // data-at-js-only: usable once JS runs
     b.disabled = input.disabled;
     const render = () => {
@@ -31,10 +33,11 @@ export const reveal: Behavior = {
     btn.addEventListener("click", onClick);
     return () => {
       btn.removeEventListener("click", onClick);
-      input.type = "password";
+      input.type = oldType;
       btn.removeAttribute("aria-pressed");
       btn.innerHTML = oldHtml;
       b.hidden = wasHidden;
+      b.disabled = wasDisabled;
       if (!hadLabel) btn.removeAttribute("aria-label");
     };
   },

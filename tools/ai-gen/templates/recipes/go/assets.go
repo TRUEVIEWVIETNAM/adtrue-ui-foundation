@@ -116,7 +116,7 @@ func accepts(header, coding string) bool {
 
 // AdtrueFuncs adds atAsset and atIcon to templates: tmpl.Funcs(web.AdtrueFuncs()).
 //
-//	<link rel="stylesheet" href="{{atAsset "adtrue.css"}}">
+//	<link rel="stylesheet" href="{{atAsset "adtrue.min.css"}}">
 //	{{atIcon "users" 20}}  (sprite)   {{atIcon "key" 20}}  (static/icons/key.svg, from @tabler/icons)
 func AdtrueFuncs() template.FuncMap {
 	return template.FuncMap{

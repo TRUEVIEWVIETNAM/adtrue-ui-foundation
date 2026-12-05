@@ -24,7 +24,8 @@ export default defineComponent({
       "Khoá / stream key lâu dài, chỉ đọc, cần chép (dùng ô nhập có at-input__actions)"
     ],
     "en": [
-      "One-time API keys (use a code block with copy)"
+      "One-time API keys (use a code block with copy)",
+      "Long-lived read-only keys / stream keys to copy (use an input with at-input__actions)"
     ]
   },
   "root": "at-password-input",

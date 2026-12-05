@@ -947,6 +947,18 @@
             "description": "Icon or text before the value; wraps the input in at-input__wrap."
           },
           {
+            "name": "suffix",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Unit or icon after the value. Do not combine with `actions` (both sit at the end)."
+          },
+          {
+            "name": "actions",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Buttons inside the field, at the end: one or two `<InputAction copy=… / reveal=… aria-label=… />`. Do not combine with `suffix`."
+          },
+          {
             "name": "invalid",
             "type": "boolean",
             "required": false,

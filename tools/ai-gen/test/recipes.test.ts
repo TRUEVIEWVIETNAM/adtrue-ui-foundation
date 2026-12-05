@@ -19,6 +19,27 @@ const blocks = (md: string) => [...md.matchAll(/```([\w-]*)[^\n]*\n([\s\S]*?)```
 const recipe = (s: string) => files[`recipes/${s}.md`];
 const hasGo = spawnSync("go", ["version"]).status === 0;
 
+describe("which stylesheet pages load", () => {
+  // Loading lines: <link href=…>, Drupal .info stylesheets[], Go atAsset, "Load `adtrue.css`" instructions.
+  const LOADS_FULL = /href=[^\n>]*\/adtrue\.css\b|href=\{[^\n}]*\/adtrue\.css`|stylesheets\[all\]\[\] = \S*adtrue\.css\b|atAsset "adtrue\.css"|[Ll]oad `adtrue-reset\.css` then `adtrue\.css`/;
+
+  it("generated AI docs load adtrue.min.css, never the readable adtrue.css", () => {
+    for (const [name, text] of Object.entries(files)) {
+      if (typeof text !== "string") continue;
+      expect(LOADS_FULL.exec(text)?.[0], name).toBeUndefined();
+    }
+    for (const s of STACKS) if (!s.startsWith("nextjs-tailwind")) expect(recipe(s), s).toContain("adtrue.min.css");
+  });
+
+  it("the Getting started pages load adtrue.min.css", () => {
+    for (const p of ["apps/docs/src/content/docs/getting-started.mdx", "apps/docs/src/content/docs/en/getting-started.mdx"]) {
+      const text = readFileSync(join(repo, p), "utf8");
+      expect(LOADS_FULL.exec(text)?.[0], p).toBeUndefined();
+      expect(text, p).toContain('href="/adtrue-ui/adtrue.min.css"');
+    }
+  });
+});
+
 describe("ai/recipes", () => {
   it("every recipe has the fixed sections", () => {
     for (const s of STACKS) {

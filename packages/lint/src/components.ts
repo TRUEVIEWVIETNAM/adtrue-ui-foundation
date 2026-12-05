@@ -134,10 +134,10 @@ function checkDates(document: Document, text: string, pos: (el: Element) => numb
 function checkActions(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
   for (const box of document.querySelectorAll(".at-page-header__actions, .at-card__actions")) {
     const cls = box.classList.contains("at-card__actions") ? "at-card__actions" : "at-page-header__actions";
-    const btns = [...box.querySelectorAll(".at-btn")].filter((b) => {
-      const inMenu = b.closest(".at-menu__content");
-      return !inMenu || !box.contains(inMenu);
-    });
+    // The row itself: direct children, or children of a direct at-stack / at-button-group. Menu and popover
+    // triggers (summary.at-btn) and buttons inside menus, popovers and dialogs are not part of the row.
+    const row = [...box.children].flatMap((c) => (c.matches(".at-stack, .at-button-group") ? [...c.children] : [c]));
+    const btns = row.filter((b) => b.classList.contains("at-btn"));
     const filled = btns.filter((b) => b.classList.contains("at-btn--filled")).length;
     if (btns.length >= 3)
       out.push({ ruleId: "AT-ACTIONS-01", offset: pos(box), message: `${btns.length} buttons in .${cls}: keep one primary action and move the rest into an at-menu ("Thao tác").` });

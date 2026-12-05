@@ -132,6 +132,21 @@ describe("AT-ACTIONS-01", () => {
     expect(msgs(header(btn("Sửa", "filled") + btn("Xuất") + icons))).toEqual([]);
   });
 
+  it("the house menu trigger (summary.at-btn) is not counted", () => {
+    const trigger = '<details class="at-menu"><summary class="at-menu__trigger at-btn" aria-haspopup="menu">Thao tác</summary><div class="at-menu__content" role="menu" aria-label="Thao tác"><a class="at-menu__item" role="menuitem" href="#">Xoá</a></div></details>';
+    expect(msgs(header(btn("Sửa", "filled") + btn("Tải") + trigger))).toEqual([]);
+  });
+
+  it("buttons inside a confirm dialog are not counted", () => {
+    const dialog = `<dialog class="at-dialog at-dialog--sm at-confirm" id="cf" role="alertdialog" aria-labelledby="cf-t"><h2 class="at-confirm__title" id="cf-t">Xoá?</h2><div class="at-confirm__actions">${btn("Huỷ")}${btn("Xoá", "filled")}</div></dialog>`;
+    expect(msgs(header(btn("Sửa", "filled") + btn("Xoá") + dialog))).toEqual([]);
+  });
+
+  it("buttons inside a popover are not counted", () => {
+    const pop = `<details class="at-popover"><summary class="at-popover__trigger at-btn">Lọc</summary><div class="at-popover__content">${btn("Bỏ lọc")}${btn("Áp dụng", "filled")}</div></details>`;
+    expect(msgs(`<div class="at-card"><div class="at-card__actions">${btn("Lưu", "filled")}${pop}</div></div>`)).toEqual([]);
+  });
+
   it("buttons wrapped in a button group are counted", () => {
     expect(msgs(header(`<div class="at-button-group">${btn("A")}${btn("B")}${btn("C")}</div>`))).toHaveLength(1);
   });

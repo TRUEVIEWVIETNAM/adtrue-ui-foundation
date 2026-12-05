@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
 import { AppShell, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction } from "../src";
+import type { InputProps } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -359,10 +360,12 @@ describe("Input actions", () => {
     expect(html).toContain('<div class="at-input__actions"><button class="at-input__action"');
   });
 
-  it("actions and suffix are exclusive", () => {
-    // @ts-expect-error suffix cannot sit with actions
-    const el = <Input aria-label="x" actions={<span />} suffix="kbps" />;
-    expect(el).toBeTruthy();
+  it("InputProps stays an interface that products can extend", () => {
+    interface KeyFieldProps extends InputProps {
+      hint?: string;
+    }
+    const KeyField = ({ hint, ...rest }: KeyFieldProps) => <Input {...rest} aria-describedby={hint} />;
+    expect(renderToStaticMarkup(<KeyField id="k" aria-label="k" actions={<span />} />)).toContain('<div class="at-input__actions">');
   });
 });
 

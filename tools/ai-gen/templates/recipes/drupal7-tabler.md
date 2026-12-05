@@ -9,7 +9,7 @@ Copy the dist folder of the release zip into the theme, e.g. `sites/all/themes/<
 In `<theme>.info`, after Tabler so AdTRUE wins where both apply:
 
 ```text
-stylesheets[all][] = adtrue-ui/adtrue.css
+stylesheets[all][] = adtrue-ui/adtrue.min.css
 scripts[] = adtrue-ui/adtrue.js
 ```
 

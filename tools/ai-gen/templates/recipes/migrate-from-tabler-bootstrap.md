@@ -4,7 +4,7 @@ Move an app that runs Tabler, Bootstrap 5 or AdminLTE (such as AdTRUE Cloud on D
 
 ## 1. Load AdTRUE UI next to the old theme
 
-- Copy the dist folder into the theme (`sites/all/themes/<theme>/adtrue-ui/`) and add `adtrue-ui/adtrue.css` and `adtrue-ui/adtrue.js` after Tabler in the theme `.info` (see [drupal7-tabler.md](./drupal7-tabler.md)).
+- Copy the dist folder into the theme (`sites/all/themes/<theme>/adtrue-ui/`) and add `adtrue-ui/adtrue.min.css` and `adtrue-ui/adtrue.js` after Tabler in the theme `.info` (see [drupal7-tabler.md](./drupal7-tabler.md)).
 - Every AdTRUE rule is a single `at-` class, so Tabler pages are not affected; a test loads both stylesheets to prove it.
 - Put `.at-root` on `<body>` (in `html.tpl.php`) once the pages using that template are AdTRUE; while a page is mixed, put it on the converted region instead (for example the `.at-shell`). It sets the font, text color, background and link color for that region.
 - Your theme may keep its own classes (no `at-` prefix) for page-specific layout; style them with tokens only (`var(--at-*)`) and never restyle `at-` classes.

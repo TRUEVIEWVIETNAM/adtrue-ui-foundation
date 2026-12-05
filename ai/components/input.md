@@ -12,6 +12,7 @@ Single-line text input, optionally with a prefix or suffix.
 ## Use when
 
 - Short text, numbers, email
+- Long-lived values copied often (server URL, stream key): copy / reveal buttons inside the field with at-input__actions
 
 ## Do not use when
 
@@ -164,6 +165,8 @@ export default function Example() {
 |---|---|---|---|
 | `size` | `ControlSize` | no | xs–xl: 28 / 32 / 36 / 44 / 52px. |
 | `prefix` | `ReactNode` | no | Icon or text before the value; wraps the input in at-input__wrap. |
+| `suffix` | `ReactNode` | no | Unit or icon after the value. Do not combine with `actions` (both sit at the end). |
+| `actions` | `ReactNode` | no | Buttons inside the field, at the end: one or two `<InputAction copy=… / reveal=… aria-label=… />`. Do not combine with `suffix`. |
 | `invalid` | `boolean` | no | Sets aria-invalid="true". Point aria-describedby at the error. |
 | `mono` | `boolean` | no | Monospace value (keys, URLs). |
 

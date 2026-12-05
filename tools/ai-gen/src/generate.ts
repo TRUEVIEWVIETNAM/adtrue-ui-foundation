@@ -287,7 +287,7 @@ const VISUAL_DIRECTION = [
 const REACT_RULES = [
   "## React / Next.js", "",
   "`@adtrue/react` renders exactly the HTML in each component file and reuses `@adtrue/js` for behavior. Setup, config and a page shell: [recipes/nextjs-app-router.md](./recipes/nextjs-app-router.md) (with Tailwind: [recipes/nextjs-tailwind-v4.md](./recipes/nextjs-tailwind-v4.md)).", "",
-  "- Load `adtrue-reset.css` then `adtrue.css` with `<link>` tags in the root layout. MUST NOT add the `adtrue.js` script tag: React components load @adtrue/js themselves.",
+  "- Load `adtrue-reset.css` then `adtrue.min.css` with `<link>` tags in the root layout. MUST NOT add the `adtrue.js` script tag: React components load @adtrue/js themselves.",
   "- MUST NOT call `AdtrueUI.init` / `AdtrueUI.destroy` (or `init`/`destroy` from @adtrue/js) in React code; client components attach and detach their behavior on mount and unmount.",
   "- Static components (no `\"use client\"`, see `react.client` in components.json) MUST stay usable in Server Components.",
   "- Next.js MUST set `experimental.optimizePackageImports` to include `@adtrue/react`, otherwise every page ships every client component and @adtrue/js.",
@@ -352,7 +352,7 @@ function rulesMd(input: AiInput): string {
   out.push(...VERSIONING, "");
   out.push("## JavaScript (optional behaviors)", "",
     "Everything static works without JavaScript. Interactive components (menus, dialogs, tabs, pickers, table sort…) get their full behavior from `adtrue.js`, which ships in the dist next to `adtrue.css`.", "",
-    "```html", '<link rel="stylesheet" href="/adtrue-ui/adtrue.css">', '<script src="/adtrue-ui/adtrue.js" defer></script>', "```", "",
+    "```html", '<link rel="stylesheet" href="/adtrue-ui/adtrue.min.css">', '<script src="/adtrue-ui/adtrue.js" defer></script>', "```", "",
     "- `adtrue.js` initialises the whole document on DOMContentLoaded. Elements opt in through their `data-at-<behavior>` attribute (listed per component in components.json).",
     "- Put `data-at-manual` on `<html>` to skip auto-init and call `AdtrueUI.init()` yourself.",
     "- After inserting markup (AJAX, client rendering) call `AdtrueUI.init(container)`; before removing or replacing markup call `AdtrueUI.destroy(container)`. Both are idempotent.",

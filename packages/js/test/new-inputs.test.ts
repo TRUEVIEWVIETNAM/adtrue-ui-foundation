@@ -380,6 +380,16 @@ describe("reveal", () => {
     expect(btn.hidden).toBe(true);
   });
 
+  it("destroy restores the original type and the button's own disabled state", () => {
+    mount(html().replace('type="password"', 'type="text"').replace('aria-label="Hiện stream key"', 'aria-label="Hiện stream key" disabled'));
+    const input = document.querySelector<HTMLInputElement>("#sk")!;
+    const btn = document.querySelector<HTMLButtonElement>("[data-at-reveal]")!;
+    expect(btn.disabled).toBe(false); // follows the (enabled) input while attached
+    destroy(document);
+    expect(input.type).toBe("text");
+    expect(btn.disabled).toBe(true);
+  });
+
   it("missing target is ignored", () => {
     expect(() => mount('<div><button class="at-input__action" type="button" data-at-reveal="nope" aria-label="x"></button></div>')).not.toThrow();
   });

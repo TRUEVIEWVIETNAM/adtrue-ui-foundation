@@ -436,7 +436,7 @@ Good:
 
 **Level:** warn
 
-`at-page-header__actions` and `at-card__actions` SHOULD hold at most two `at-btn` and at most one `at-btn--filled`; put further record actions in an `at-menu` ("Thao tác").
+`at-page-header__actions` and `at-card__actions` SHOULD hold at most two `at-btn` and at most one `at-btn--filled` in their row (menu / popover triggers and buttons inside menus, popovers and dialogs do not count); put further record actions in an `at-menu` ("Thao tác").
 
 *Why:* A row of equal buttons hides the main action and puts dangerous ones next to it.
 
@@ -449,7 +449,7 @@ Bad:
 Good:
 
 ```html
-<div class="at-page-header__actions"><button class="at-btn at-btn--filled" type="button">Sửa</button><details class="at-menu"><summary class="at-menu__trigger" aria-haspopup="menu">Thao tác</summary><div class="at-menu__content" role="menu" aria-label="Thao tác"><a class="at-menu__item" role="menuitem" href="#">Tắt phiên</a><a class="at-menu__item" role="menuitem" href="#">Xoá</a></div></details></div>
+<div class="at-page-header__actions"><button class="at-btn at-btn--filled" type="button">Sửa</button><details class="at-menu"><summary class="at-menu__trigger at-btn" aria-haspopup="menu">Thao tác</summary><div class="at-menu__content" role="menu" aria-label="Thao tác"><a class="at-menu__item" role="menuitem" href="#">Tắt phiên</a><a class="at-menu__item" role="menuitem" href="#">Xoá</a></div></details></div>
 ```
 
 **Fix:** Keep one filled primary action; move the others into an at-menu "Thao tác" (see patterns/detail).
@@ -497,7 +497,7 @@ Bad:
 Good:
 
 ```html
-<link href="/adtrue-ui/adtrue.css" rel="stylesheet">
+<link href="/adtrue-ui/adtrue.min.css" rel="stylesheet">
 ```
 
 **Fix:** Use the AdTRUE UI file named in the finding: adtrue.css (Inter, components), the icons/sprite.svg Tabler icons, adtrue.js (behaviours) or adtrue-chart.js (charts).
@@ -587,7 +587,7 @@ Every `@adtrue/*` package, the dist zip and `@adtrue/ui` share one version numbe
 Everything static works without JavaScript. Interactive components (menus, dialogs, tabs, pickers, table sort…) get their full behavior from `adtrue.js`, which ships in the dist next to `adtrue.css`.
 
 ```html
-<link rel="stylesheet" href="/adtrue-ui/adtrue.css">
+<link rel="stylesheet" href="/adtrue-ui/adtrue.min.css">
 <script src="/adtrue-ui/adtrue.js" defer></script>
 ```
 
@@ -624,7 +624,7 @@ Drupal.behaviors.adtrueUi = {
 
 `@adtrue/react` renders exactly the HTML in each component file and reuses `@adtrue/js` for behavior. Setup, config and a page shell: [recipes/nextjs-app-router.md](./recipes/nextjs-app-router.md) (with Tailwind: [recipes/nextjs-tailwind-v4.md](./recipes/nextjs-tailwind-v4.md)).
 
-- Load `adtrue-reset.css` then `adtrue.css` with `<link>` tags in the root layout. MUST NOT add the `adtrue.js` script tag: React components load @adtrue/js themselves.
+- Load `adtrue-reset.css` then `adtrue.min.css` with `<link>` tags in the root layout. MUST NOT add the `adtrue.js` script tag: React components load @adtrue/js themselves.
 - MUST NOT call `AdtrueUI.init` / `AdtrueUI.destroy` (or `init`/`destroy` from @adtrue/js) in React code; client components attach and detach their behavior on mount and unmount.
 - Static components (no `"use client"`, see `react.client` in components.json) MUST stay usable in Server Components.
 - Next.js MUST set `experimental.optimizePackageImports` to include `@adtrue/react`, otherwise every page ships every client component and @adtrue/js.
@@ -4259,7 +4259,7 @@ In the main layout (`resources/views/layouts/app.blade.php`):
 
 ```blade
 <link rel="stylesheet" href="{{ asset('adtrue-ui/adtrue-reset.css') }}">
-<link rel="stylesheet" href="{{ asset('adtrue-ui/adtrue.css') }}">
+<link rel="stylesheet" href="{{ asset('adtrue-ui/adtrue.min.css') }}">
 <script src="{{ asset('adtrue-ui/adtrue.js') }}" defer></script>
 ```
 
@@ -4314,7 +4314,7 @@ Copy the dist folder of the release zip into the theme, e.g. `sites/all/themes/<
 In `<theme>.info`, after Tabler so AdTRUE wins where both apply:
 
 ```text
-stylesheets[all][] = adtrue-ui/adtrue.css
+stylesheets[all][] = adtrue-ui/adtrue.min.css
 scripts[] = adtrue-ui/adtrue.js
 ```
 
@@ -4403,7 +4403,7 @@ To upgrade, change `V` and run the block again, then delete the old `third_party
 
 Copy this file as `web/assets.go` (Go 1.22 or newer). It reads the version from the embedded `VERSION`, serves the files at `/adtrue-ui/<version>/…` with a one-year immutable cache (a new version is a new URL) and gives templates two helpers:
 
-- `atAsset "adtrue.css"`: the versioned URL of a file.
+- `atAsset "adtrue.min.css"`: the versioned URL of a file.
 - `atIcon "users" 20`: the icon markup (`<svg class="at-icon" … aria-hidden="true">` with the sprite `<use>`), so templates never type it by hand (AT-ICON-01, AT-ARIA-01). A name the sprite does not have is read from `web/static/icons/<name>.svg` (a Tabler file copied unchanged) and inlined; an unknown name renders nothing.
 
 ```go
@@ -4525,7 +4525,7 @@ func accepts(header, coding string) bool {
 
 // AdtrueFuncs adds atAsset and atIcon to templates: tmpl.Funcs(web.AdtrueFuncs()).
 //
-//	<link rel="stylesheet" href="{{atAsset "adtrue.css"}}">
+//	<link rel="stylesheet" href="{{atAsset "adtrue.min.css"}}">
 //	{{atIcon "users" 20}}  (sprite)   {{atIcon "key" 20}}  (static/icons/key.svg, from @tabler/icons)
 func AdtrueFuncs() template.FuncMap {
 	return template.FuncMap{
@@ -4572,7 +4572,7 @@ Everything static works without JavaScript; add `adtrue.js` only if you want the
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{.Title}} · AdTRUE</title>
 <link rel="stylesheet" href="{{atAsset "adtrue-reset.css"}}">
-<link rel="stylesheet" href="{{atAsset "adtrue.css"}}">
+<link rel="stylesheet" href="{{atAsset "adtrue.min.css"}}">
 </head>
 <body class="at-root">
 <main class="at-container">
@@ -4620,7 +4620,7 @@ Move an app that runs Tabler, Bootstrap 5 or AdminLTE (such as AdTRUE Cloud on D
 
 ## 1. Load AdTRUE UI next to the old theme
 
-- Copy the dist folder into the theme (`sites/all/themes/<theme>/adtrue-ui/`) and add `adtrue-ui/adtrue.css` and `adtrue-ui/adtrue.js` after Tabler in the theme `.info` (see [drupal7-tabler.md](./drupal7-tabler.md)).
+- Copy the dist folder into the theme (`sites/all/themes/<theme>/adtrue-ui/`) and add `adtrue-ui/adtrue.min.css` and `adtrue-ui/adtrue.js` after Tabler in the theme `.info` (see [drupal7-tabler.md](./drupal7-tabler.md)).
 - Every AdTRUE rule is a single `at-` class, so Tabler pages are not affected; a test loads both stylesheets to prove it.
 - Put `.at-root` on `<body>` (in `html.tpl.php`) once the pages using that template are AdTRUE; while a page is mixed, put it on the converted region instead (for example the `.at-shell`). It sets the font, text color, background and link color for that region.
 - Your theme may keep its own classes (no `at-` prefix) for page-specific layout; style them with tokens only (`var(--at-*)`) and never restyle `at-` classes.
@@ -5006,7 +5006,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="vi">
       <head>
         <link rel="stylesheet" href={`${process.env.ADTRUE_UI_BASE}/adtrue-reset.css`} />
-        <link rel="stylesheet" href={`${process.env.ADTRUE_UI_BASE}/adtrue.css`} />
+        <link rel="stylesheet" href={`${process.env.ADTRUE_UI_BASE}/adtrue.min.css`} />
       </head>
       <body className="at-root">{children}</body>
     </html>
@@ -5184,7 +5184,7 @@ Copy the dist folder next to your pages as `adtrue-ui/`.
 
 ```html
 <link rel="stylesheet" href="adtrue-ui/adtrue-reset.css">
-<link rel="stylesheet" href="adtrue-ui/adtrue.css">
+<link rel="stylesheet" href="adtrue-ui/adtrue.min.css">
 <script src="adtrue-ui/adtrue.js" defer></script>
 ```
 
@@ -6787,6 +6787,7 @@ Single-line text input, optionally with a prefix or suffix.
 ## Use when
 
 - Short text, numbers, email
+- Long-lived values copied often (server URL, stream key): copy / reveal buttons inside the field with at-input__actions
 
 ## Do not use when
 
@@ -6939,6 +6940,8 @@ export default function Example() {
 |---|---|---|---|
 | `size` | `ControlSize` | no | xs–xl: 28 / 32 / 36 / 44 / 52px. |
 | `prefix` | `ReactNode` | no | Icon or text before the value; wraps the input in at-input__wrap. |
+| `suffix` | `ReactNode` | no | Unit or icon after the value. Do not combine with `actions` (both sit at the end). |
+| `actions` | `ReactNode` | no | Buttons inside the field, at the end: one or two `<InputAction copy=… / reveal=… aria-label=… />`. Do not combine with `suffix`. |
 | `invalid` | `boolean` | no | Sets aria-invalid="true". Point aria-describedby at the error. |
 | `mono` | `boolean` | no | Monospace value (keys, URLs). |
 
@@ -7876,6 +7879,7 @@ Password field with a show / hide toggle.
 ## Do not use when
 
 - One-time API keys (use a code block with copy)
+- Long-lived read-only keys / stream keys to copy (use an input with at-input__actions)
 
 ## HTML
 
@@ -9899,6 +9903,7 @@ Key figures in one frame separated by thin lines (mockup E).
 ## Do not use when
 
 - Separately colored stat tiles
+- Inside a padded at-card body (the strip draws its own frame: double border); in a card use at-card--flush and the strip drops its frame
 
 ## HTML
 

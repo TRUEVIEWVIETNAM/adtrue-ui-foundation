@@ -7,10 +7,10 @@ Giao diện AdTRUE UI lấy cảm hứng từ [Mantine UI](https://mantine.dev):
 
 ## Dự án render phía server (Drupal, Go, CodeIgniter, HTML tĩnh)
 
-Chép thư mục dist (`adtrue.css`, `fonts/`, `icons/`, `brand/`) vào repo của bạn, rồi nạp file CSS. Không tải gì từ bên ngoài, nên chạy được với CSP `'self'`.
+Chép thư mục dist (`adtrue.min.css`, `fonts/`, `icons/`, `brand/`) vào repo của bạn, rồi nạp file CSS. `adtrue.css` có cùng nội dung nhưng chưa thu gọn, chỉ dùng khi cần đọc hay debug CSS. Không tải gì từ bên ngoài, nên chạy được với CSP `'self'`.
 
 ```html
-<link rel="stylesheet" href="/adtrue-ui/adtrue.css">
+<link rel="stylesheet" href="/adtrue-ui/adtrue.min.css">
 <body class="at-root">…</body>
 ```
 

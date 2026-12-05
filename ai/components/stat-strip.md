@@ -16,6 +16,7 @@ Key figures in one frame separated by thin lines (mockup E).
 ## Do not use when
 
 - Separately colored stat tiles
+- Inside a padded at-card body (the strip draws its own frame: double border); in a card use at-card--flush and the strip drops its frame
 
 ## HTML
 

@@ -3,30 +3,20 @@ import type { InputHTMLAttributes, ReactNode } from "react";
 import { cx } from "../utils/cx";
 import { mods } from "../utils/part";
 
-interface InputBaseProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "prefix"> {
+export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "prefix"> {
   /** xs–xl: 28 / 32 / 36 / 44 / 52px. */
   size?: ControlSize;
   /** Icon or text before the value; wraps the input in at-input__wrap. */
   prefix?: ReactNode;
+  /** Unit or icon after the value. Do not combine with `actions` (both sit at the end). */
+  suffix?: ReactNode;
+  /** Buttons inside the field, at the end: one or two `<InputAction copy=… / reveal=… aria-label=… />`. Do not combine with `suffix`. */
+  actions?: ReactNode;
   /** Sets aria-invalid="true". Point aria-describedby at the error. */
   invalid?: boolean;
   /** Monospace value (keys, URLs). */
   mono?: boolean;
 }
-
-export type InputProps = InputBaseProps &
-  (
-    | {
-        /** Unit or icon after the value. */
-        suffix?: ReactNode;
-        actions?: undefined;
-      }
-    | {
-        suffix?: never;
-        /** Buttons inside the field, at the end: one or two `<InputAction copy=… / reveal=… aria-label=… />`. */
-        actions: ReactNode;
-      }
-  );
 
 /** Single-line text input. Pair with a <label for> (see FormField). */
 export function Input({ size, prefix, suffix, actions, invalid, mono, className, ...rest }: InputProps) {

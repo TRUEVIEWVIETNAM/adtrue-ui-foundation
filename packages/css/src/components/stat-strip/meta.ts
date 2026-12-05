@@ -25,7 +25,8 @@ export default defineComponent({
       "Trong thân at-card thường (dải tự vẽ khung, ra viền đôi); trong thẻ thì dùng at-card--flush, dải sẽ bỏ khung"
     ],
     "en": [
-      "Separately colored stat tiles"
+      "Separately colored stat tiles",
+      "Inside a padded at-card body (the strip draws its own frame: double border); in a card use at-card--flush and the strip drops its frame"
     ]
   },
   "root": "at-stats",

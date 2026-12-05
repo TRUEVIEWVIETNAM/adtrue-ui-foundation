@@ -111,3 +111,15 @@ describe("component registry", () => {
     }
   });
 });
+
+describe("bilingual meta", () => {
+  it("use / avoid have one English line per Vietnamese line", () => {
+    for (const c of components) {
+      for (const k of ["use", "avoid"] as const) {
+        const list = (c as unknown as Record<string, { vi?: string[]; en?: string[] } | undefined>)[k];
+        if (!list) continue;
+        expect(list.en?.length ?? 0, `${c.name}.${k}`).toBe(list.vi?.length ?? 0);
+      }
+    }
+  });
+});

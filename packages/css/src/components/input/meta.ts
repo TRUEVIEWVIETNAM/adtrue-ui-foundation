@@ -16,7 +16,8 @@ export default defineComponent({
       "Giá trị lâu dài cần chép nhiều lần (URL server, stream key): thêm nút chép / hiện trong ô bằng at-input__actions"
     ],
     "en": [
-      "Short text, numbers, email"
+      "Short text, numbers, email",
+      "Long-lived values copied often (server URL, stream key): copy / reveal buttons inside the field with at-input__actions"
     ]
   },
   "avoid": {

@@ -324,7 +324,7 @@ Good:
 
 **Level:** warn
 
-`at-page-header__actions` and `at-card__actions` SHOULD hold at most two `at-btn` and at most one `at-btn--filled`; put further record actions in an `at-menu` ("Thao tác").
+`at-page-header__actions` and `at-card__actions` SHOULD hold at most two `at-btn` and at most one `at-btn--filled` in their row (menu / popover triggers and buttons inside menus, popovers and dialogs do not count); put further record actions in an `at-menu` ("Thao tác").
 
 *Why:* A row of equal buttons hides the main action and puts dangerous ones next to it.
 
@@ -337,7 +337,7 @@ Bad:
 Good:
 
 ```html
-<div class="at-page-header__actions"><button class="at-btn at-btn--filled" type="button">Sửa</button><details class="at-menu"><summary class="at-menu__trigger" aria-haspopup="menu">Thao tác</summary><div class="at-menu__content" role="menu" aria-label="Thao tác"><a class="at-menu__item" role="menuitem" href="#">Tắt phiên</a><a class="at-menu__item" role="menuitem" href="#">Xoá</a></div></details></div>
+<div class="at-page-header__actions"><button class="at-btn at-btn--filled" type="button">Sửa</button><details class="at-menu"><summary class="at-menu__trigger at-btn" aria-haspopup="menu">Thao tác</summary><div class="at-menu__content" role="menu" aria-label="Thao tác"><a class="at-menu__item" role="menuitem" href="#">Tắt phiên</a><a class="at-menu__item" role="menuitem" href="#">Xoá</a></div></details></div>
 ```
 
 **Fix:** Keep one filled primary action; move the others into an at-menu "Thao tác" (see patterns/detail).
@@ -385,7 +385,7 @@ Bad:
 Good:
 
 ```html
-<link href="/adtrue-ui/adtrue.css" rel="stylesheet">
+<link href="/adtrue-ui/adtrue.min.css" rel="stylesheet">
 ```
 
 **Fix:** Use the AdTRUE UI file named in the finding: adtrue.css (Inter, components), the icons/sprite.svg Tabler icons, adtrue.js (behaviours) or adtrue-chart.js (charts).
@@ -475,7 +475,7 @@ Every `@adtrue/*` package, the dist zip and `@adtrue/ui` share one version numbe
 Everything static works without JavaScript. Interactive components (menus, dialogs, tabs, pickers, table sort…) get their full behavior from `adtrue.js`, which ships in the dist next to `adtrue.css`.
 
 ```html
-<link rel="stylesheet" href="/adtrue-ui/adtrue.css">
+<link rel="stylesheet" href="/adtrue-ui/adtrue.min.css">
 <script src="/adtrue-ui/adtrue.js" defer></script>
 ```
 
@@ -512,7 +512,7 @@ Drupal.behaviors.adtrueUi = {
 
 `@adtrue/react` renders exactly the HTML in each component file and reuses `@adtrue/js` for behavior. Setup, config and a page shell: [recipes/nextjs-app-router.md](./recipes/nextjs-app-router.md) (with Tailwind: [recipes/nextjs-tailwind-v4.md](./recipes/nextjs-tailwind-v4.md)).
 
-- Load `adtrue-reset.css` then `adtrue.css` with `<link>` tags in the root layout. MUST NOT add the `adtrue.js` script tag: React components load @adtrue/js themselves.
+- Load `adtrue-reset.css` then `adtrue.min.css` with `<link>` tags in the root layout. MUST NOT add the `adtrue.js` script tag: React components load @adtrue/js themselves.
 - MUST NOT call `AdtrueUI.init` / `AdtrueUI.destroy` (or `init`/`destroy` from @adtrue/js) in React code; client components attach and detach their behavior on mount and unmount.
 - Static components (no `"use client"`, see `react.client` in components.json) MUST stay usable in Server Components.
 - Next.js MUST set `experimental.optimizePackageImports` to include `@adtrue/react`, otherwise every page ships every client component and @adtrue/js.

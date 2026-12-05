@@ -8,7 +8,7 @@ Copy the dist folder next to your pages as `adtrue-ui/`.
 
 ```html
 <link rel="stylesheet" href="adtrue-ui/adtrue-reset.css">
-<link rel="stylesheet" href="adtrue-ui/adtrue.css">
+<link rel="stylesheet" href="adtrue-ui/adtrue.min.css">
 <script src="adtrue-ui/adtrue.js" defer></script>
 ```
 

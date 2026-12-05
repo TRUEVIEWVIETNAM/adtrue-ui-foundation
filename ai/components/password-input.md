@@ -16,6 +16,7 @@ Password field with a show / hide toggle.
 ## Do not use when
 
 - One-time API keys (use a code block with copy)
+- Long-lived read-only keys / stream keys to copy (use an input with at-input__actions)
 
 ## HTML
 

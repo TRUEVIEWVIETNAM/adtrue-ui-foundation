@@ -7,10 +7,10 @@ The look of AdTRUE UI is inspired by [Mantine UI](https://mantine.dev): soft cor
 
 ## Server-rendered projects (Drupal, Go, CodeIgniter, static HTML)
 
-Copy the dist folder (`adtrue.css`, `fonts/`, `icons/`, `brand/`) into your repo and load the stylesheet. Nothing loads from outside, so it works under CSP `'self'`.
+Copy the dist folder (`adtrue.min.css`, `fonts/`, `icons/`, `brand/`) into your repo and load the stylesheet. `adtrue.css` holds the same rules unminified; use it only to read or debug the CSS. Nothing loads from outside, so it works under CSP `'self'`.
 
 ```html
-<link rel="stylesheet" href="/adtrue-ui/adtrue.css">
+<link rel="stylesheet" href="/adtrue-ui/adtrue.min.css">
 <body class="at-root">…</body>
 ```
 
