@@ -18,7 +18,7 @@
   font-size: var(--at-font-size-xl);
   font-weight: var(--at-font-weight-semibold);
   line-height: var(--at-line-height-xl);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
   overflow-wrap: anywhere;
 }
 .at-page-header__description {

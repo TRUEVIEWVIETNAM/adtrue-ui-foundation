@@ -5,7 +5,7 @@ test("component page table of contents lists its sections", async ({ page }) => 
   await page.goto("/components/dialog/");
   const toc = page.locator("starlight-toc nav a");
   expect(await toc.count()).toBeGreaterThanOrEqual(5);
-  await expect(toc.filter({ hasText: "Ví dụ" })).toHaveCount(1);
+  await expect(toc.filter({ hasText: "Examples" })).toHaveCount(1);
 });
 
 test("table of contents is a column to the right of the content (Starlight Nova layout)", async ({ page }) => {
@@ -71,9 +71,9 @@ test("screen preview switches to phone width and dark theme", async ({ page }) =
   // Desktop: the page renders at 1280px (scaled down to the column), so the app sidebar is visible.
   const desktopNav = await frame.evaluate((f: HTMLIFrameElement) => f.contentWindow!.innerWidth);
   expect(desktopNav).toBe(1280);
-  await bar.getByRole("button", { name: "Điện thoại" }).click();
+  await bar.getByRole("button", { name: "Phone" }).click();
   expect(Math.round((await frame.boundingBox())!.width)).toBe(375);
-  await bar.getByRole("button", { name: "Tối" }).click();
+  await bar.getByRole("button", { name: "Dark" }).click();
   const theme = await frame.evaluate((f: HTMLIFrameElement) => f.contentDocument!.documentElement.getAttribute("data-theme"));
   expect(theme).toBe("dark");
 });
@@ -87,7 +87,7 @@ test("sidebar lists the screens group", async ({ page }) => {
 for (const width of [1280, 1440, 1920]) {
   test(`content column is centred between the sidebar and the table of contents at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/en/components/app-shell/");
+    await page.goto("/vi/components/app-shell/");
     const [main, content] = await Promise.all([page.locator(".main-pane").boundingBox(), page.locator(".sl-markdown-content").first().boundingBox()]);
     const left = content!.x - main!.x;
     const right = main!.x + main!.width - (content!.x + content!.width);
@@ -96,7 +96,7 @@ for (const width of [1280, 1440, 1920]) {
 }
 
 const statesDemo = (page: import("@playwright/test").Page) =>
-  page.locator(".at-doc-example").filter({ has: page.locator(".at-doc-example__title", { hasText: /^Trạng thái$/ }) }).locator(".at-doc-demo");
+  page.locator(".at-doc-example").filter({ has: page.locator(".at-doc-example__title", { hasText: /^States$/ }) }).locator(".at-doc-demo");
 
 for (const [slug, label] of [["confirm", "Huỷ"], ["dialog", "Quay lại"], ["drawer", "Quay lại"]] as const) {
   test(`${slug}: the States example cannot be closed and does not jump`, async ({ page }) => {
@@ -113,4 +113,38 @@ test("confirm States example has no trigger button", async ({ page }) => {
   await page.goto("/components/confirm/");
   await expect(statesDemo(page).locator("dialog[open]")).toBeVisible();
   await expect(statesDemo(page).locator("[data-at-dialog-open]")).toHaveCount(0);
+});
+
+test("prop names and single-word types stay on one line in Props table", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/components/input/");
+  const items = await page.locator(".at-doc-table").first().locator("tbody tr").evaluateAll((rows) =>
+    rows.flatMap((row) =>
+      [...row.querySelectorAll("td:first-child code, td:nth-child(2) code")].map((el) => ({
+        text: el.textContent ?? "",
+        rects: el.getClientRects().length,
+        height: Math.round(el.getBoundingClientRect().height),
+      })),
+    ),
+  );
+  expect(items.length).toBeGreaterThan(0);
+  for (const item of items) {
+    if (!/\s/.test(item.text)) {
+      expect(item.rects, `${item.text} wrapped across rects`).toBe(1);
+      expect(item.height, `${item.text} wrapped vertically`).toBeLessThanOrEqual(30);
+    }
+  }
+});
+
+test("docs prose and headings use compact 14px body scale without shrinking demos", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/components/button/");
+  const sizes = await page.evaluate(() => ({
+    body: parseFloat(getComputedStyle(document.querySelector(".sl-markdown-content p")!).fontSize),
+    usage: parseFloat(getComputedStyle(document.querySelector(".at-doc-usage")!).fontSize),
+    h1: parseFloat(getComputedStyle(document.querySelector("h1")!).fontSize),
+  }));
+  expect(sizes.body).toBe(14);
+  expect(sizes.usage).toBe(14);
+  expect(sizes.h1).toBe(28);
 });

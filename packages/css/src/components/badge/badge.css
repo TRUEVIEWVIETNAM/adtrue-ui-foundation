@@ -9,7 +9,7 @@
   --at-tone-light-text: var(--at-color-gray-light-text);
   --at-badge-bg: var(--at-tone-light);
   --at-badge-fg: var(--at-tone-light-text);
-  --at-badge-border: transparent;
+  --at-badge-border: color-mix(in srgb, var(--at-tone-light-text) 22%, transparent);
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -26,7 +26,9 @@
   font-size: var(--at-font-size-xs);
   font-weight: var(--at-font-weight-semibold);
   line-height: var(--at-line-height-xs);
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   vertical-align: middle;
 }
 .at-badge--primary {
@@ -68,6 +70,7 @@
 .at-badge--filled {
   --at-badge-bg: var(--at-tone-filled);
   --at-badge-fg: var(--at-tone-on-filled);
+  --at-badge-border: transparent;
 }
 .at-badge--outline {
   --at-badge-bg: transparent;

@@ -4,13 +4,13 @@ AdTRUE UI is the single interface standard for AdTRUE products: DOOH screen mana
 
 **Identity.** The AdTRUE UI identity, font Inter and primary `#5b3cc4`, replaces the AdTRUE Platform palette of 10/2026 (`adtrue_ssp`: font Montserrat, brand purple `#6941d9`). The PO approved it on 30/11/2026 and the Platform team agreed. Montserrat stays only inside the logo image; all interface text uses Inter. The 3px six-colour logo gradient strip at the top of the sidebar is removed in every product: there are no gradients except the logo (rule AT-COLOR-04). Products still on the Platform palette (Platform, ATT MCP Hub) move to the `--at-*` tokens; the colour mapping is in `ai/rules.md`.
 
-**Look.** The look is inspired by [Mantine UI](https://mantine.dev): soft corners, airy spacing, light tinted variants. Mantine is only the visual reference. Build with AdTRUE classes, tokens and Tabler icons, never with Mantine's classes or components.
+**Look.** The look combines the spacing scale of [Mantine UI](https://mantine.dev) with Enterprise craft inspired by Stripe Sail and Shopify Polaris: soft corners, calm spacing, tinted variants with crisp borders, and a cool-slate contact shadow (`--at-shadow-xs`) that separates surfaces without visual clutter. Build with AdTRUE classes, tokens and Tabler icons, never with external component libraries or their class names.
 
 The next pages apply these principles: [Layout](/foundations/layout/), [Responsive](/foundations/responsive/), [Content](/foundations/content/), then the [UI patterns](/ui-patterns/).
 
 ## Rules
 
-- **Keep surfaces flat, with 1px borders.** A dashboard holds many blocks at once; borders separate them without the visual noise of stacked shadows, and the only gradient is inside the logo.
+- **Keep surfaces crisp with 1px borders and subtle contact shadows.** Standalone cards, stat strips and tables rest on `--at-shadow-xs` with a 1px border; add `at-card--flat` when nesting cleanly inside another surface, and never stack hand-written shadows or gradients (the only gradient is inside the logo).
 - **Use filled colour only for the main action, the selected item and badges or indicators that must stand out.** Colour is a signal; if everything is filled, nothing is, and light tints (`color-<c>-light`) are enough for secondary states.
 - **Give each area one main action.** The eye needs one starting point, and people should not read every button before acting.
 - **Keep density calm: 36px controls, 14px text, spacing on a 4px grid.** People scan long tables of screens and campaigns all day; one rhythm across products makes every screen feel familiar.
@@ -22,7 +22,7 @@ The next pages apply these principles: [Layout](/foundations/layout/), [Responsi
 
 ### Flat surfaces
 
-A card is a white surface with a 1px border. Add `at-card--shadow` (`shadow-xs`) only when a block must lift above its neighbours. Never decorate with gradients or hand-written shadows.
+A card rests on a clean surface with a 1px border and a subtle contact shadow (`--at-shadow-xs`). Use `at-card--flat` to turn off the shadow when flat embedding is needed, or `at-card--shadow` (`--at-shadow-sm`) when a block must lift above its neighbours. Never decorate with gradients or hand-written shadows.
 
 <!-- example: flat-card -->
 <!-- example: gradient-strip -->

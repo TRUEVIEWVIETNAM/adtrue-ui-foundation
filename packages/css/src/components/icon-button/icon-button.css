@@ -93,18 +93,22 @@
   --at-icon-btn-bg: var(--at-color-surface);
   --at-icon-btn-fg: var(--at-color-text);
   --at-icon-btn-border: var(--at-color-border-input);
+  box-shadow: var(--at-shadow-control);
 }
 .at-icon-btn--filled {
   --at-icon-btn-bg: var(--at-tone-filled);
   --at-icon-btn-bg-hover: var(--at-tone-filled-hover);
   --at-icon-btn-fg: var(--at-tone-on-filled);
   --at-icon-btn-fg-hover: var(--at-tone-on-filled);
+  box-shadow: var(--at-shadow-control-filled);
 }
 .at-icon-btn--light {
   --at-icon-btn-bg: var(--at-tone-light);
   --at-icon-btn-bg-hover: var(--at-tone-light-hover);
   --at-icon-btn-fg: var(--at-tone-light-text);
   --at-icon-btn-fg-hover: var(--at-tone-light-text);
+  --at-icon-btn-border: color-mix(in srgb, var(--at-tone-light-text) 20%, transparent);
+  box-shadow: none;
 }
 .at-icon-btn--outline {
   --at-icon-btn-bg-hover: var(--at-tone-light);
@@ -137,6 +141,7 @@
   color: var(--at-color-text-subtle);
   cursor: not-allowed;
   background-color: transparent;
+  box-shadow: none;
 }
 @media (pointer: coarse) {
   .at-icon-btn,

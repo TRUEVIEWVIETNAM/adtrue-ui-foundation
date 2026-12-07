@@ -21,7 +21,12 @@ async function body(page: Page): Promise<string> {
       .map((el) => el.outerHTML)
       .join(""),
   );
-  return normalizeHtml(html.replace(/(href|action)="([^"#?]*?)\.html/g, '$1="$2').replace(/\.\.\/adtrue-ui\//g, "/adtrue-ui/"));
+  return normalizeHtml(
+    html
+      .replace(/(href|action)="([^"#?]*?)\.html/g, '$1="$2')
+      .replace(/("href"\s*:\s*"[^"#?]*?)\.html/g, "$1")
+      .replace(/\.\.\/adtrue-ui\//g, "/adtrue-ui/"),
+  );
 }
 
 async function capture(page: Page, url: string, width: number, act?: (p: Page) => Promise<void>) {

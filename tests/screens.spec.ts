@@ -54,6 +54,34 @@ test("dashboard follows mockup E: stat strip, chart card, 'screens needing atten
   expect(tops[0]).toBeLessThan(tops[1]);
   expect(tops[1]).toBeLessThan(tops[2]);
   await expect(page.locator(".at-table caption")).toContainText("cần chú ý");
+  await expect(page.locator('.at-card--flush:has(.at-table)')).toHaveCount(1);
+});
+
+test("demo topbar search opens command palette with JS and has list fallback without JS", async ({ page }) => {
+  await openScreen(page, "dashboard.html", 1280);
+  await expect(page.locator(".at-topbar__search")).toHaveAttribute("href", "list.html");
+  await page.locator(".at-topbar__search").click();
+  await expect(page.locator("dialog#at-cmd")).toHaveAttribute("open", "");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog#at-cmd")).not.toHaveAttribute("open", "");
+});
+
+test("demo chart axis labels fit inside the SVG without clipping at 360px", async ({ page }, info) => {
+  test.skip(info.project.name !== "light");
+  await openScreen(page, "dashboard.html", 360);
+  const res = await page.evaluate(() => {
+    const svg = document.querySelector(".at-chart__canvas svg")!.getBoundingClientRect();
+    const grid = document.querySelector(".at-chart__grid")!.getBoundingClientRect();
+    const labels = [...document.querySelectorAll(".at-chart__axis")].map((el) => {
+      const r = el.getBoundingClientRect();
+      return { text: el.textContent ?? "", left: r.left - svg.left, right: r.right - svg.left, gridLeft: grid.left - svg.left, width: svg.width };
+    });
+    return labels;
+  });
+  for (const l of res) {
+    expect(l.left, `${l.text} clipped on left`).toBeGreaterThanOrEqual(-0.5);
+    expect(l.right, `${l.text} clipped on right`).toBeLessThanOrEqual(l.width + 0.5);
+  }
 });
 
 /** Geometry of the fit shell after scrolling both the page and main to the bottom. */

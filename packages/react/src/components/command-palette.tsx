@@ -22,17 +22,21 @@ export interface CommandPaletteProps {
   placeholder?: string;
   emptyText?: string;
   shortcut?: string;
+  /** Hide the built-in trigger link when another control (such as TopbarSearch) opens the dialog. */
+  hideTrigger?: boolean;
 }
 /** Quick search for pages and actions (Ctrl/⌘+K). Without JS the trigger is a link to the search page. */
-export function CommandPalette({ id, items, searchHref, triggerLabel, label = "Tìm nhanh", inputLabel = "Tìm trang, màn hình, thao tác", placeholder = "Tìm trang, màn hình, thao tác…", emptyText = "Không có kết quả.", shortcut = "Ctrl K" }: CommandPaletteProps) {
+export function CommandPalette({ id, items, searchHref, triggerLabel, label = "Tìm nhanh", inputLabel = "Tìm trang, màn hình, thao tác", placeholder = "Tìm trang, màn hình, thao tác…", emptyText = "Không có kết quả.", shortcut = "Ctrl K", hideTrigger }: CommandPaletteProps) {
   const ref = useBehavior<HTMLDialogElement>();
   return (
     <>
-      <a className="at-command__trigger at-btn" href={searchHref} data-at-command-open={id}>
-        <Icon name="search" size={16} />
-        {triggerLabel}
-        <kbd className="at-command__kbd">{shortcut}</kbd>
-      </a>
+      {!hideTrigger && (
+        <a className="at-command__trigger at-btn" href={searchHref} data-at-command-open={id}>
+          <Icon name="search" size={16} />
+          {triggerLabel}
+          <kbd className="at-command__kbd">{shortcut}</kbd>
+        </a>
+      )}
       <dialog ref={ref} className="at-command" id={id} aria-label={label} data-at-command="" data-at-js-only="">
         <div className="at-command__search">
           <Icon name="search" size={20} />

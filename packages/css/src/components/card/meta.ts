@@ -8,8 +8,8 @@ export default defineComponent({
     "en": "Card"
   },
   "summary": {
-    "vi": "Khối nội dung nền trắng, viền 1px, bo 8px, phẳng (bóng tuỳ chọn).",
-    "en": "A flat white block with a 1px border and 8px radius (optional shadow)."
+    "vi": "Khối nội dung nền trắng, viền 1px, bo 8px, có bóng tiếp xúc nhẹ (--at-shadow-xs; dùng --flat để tắt hoặc --shadow để nổi hơn).",
+    "en": "A surface block with a 1px border, 8px radius and subtle contact shadow (--at-shadow-xs; opt out with --flat or emphasize with --shadow)."
   },
   "use": {
     "vi": [
@@ -35,7 +35,8 @@ export default defineComponent({
   ],
   "modifiers": [
     "flush",
-    "shadow"
+    "shadow",
+    "flat"
   ],
   "elements": [
     "header",

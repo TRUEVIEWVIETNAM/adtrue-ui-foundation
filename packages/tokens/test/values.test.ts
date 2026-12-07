@@ -23,7 +23,7 @@ export const SEMANTIC_NAMES = [
   "color-border", "color-border-strong", "color-border-input", "color-focus-ring",
   "color-text", "color-text-muted", "color-text-subtle", "color-text-on-primary", "color-link",
   "color-primary", "color-primary-hover", "color-primary-active",
-  "color-sidebar-bg", "color-sidebar-text", "color-sidebar-text-muted", "color-sidebar-active-bg", "color-sidebar-active-text", "color-sidebar-focus-ring", "color-backdrop",
+  "color-sidebar-bg", "color-sidebar-text", "color-sidebar-text-muted", "color-sidebar-active-bg", "color-sidebar-active-text", "color-sidebar-focus-ring", "color-sidebar-accent", "color-backdrop",
   ...STATUSES.map((s) => `color-${s}`),
   ...COLORS.flatMap((c) => VARIANT_SUFFIXES.map((v) => `color-${c}-${v}`)),
   ...Array.from({ length: 8 }, (_, i) => `color-chart-${i + 1}`),
@@ -35,6 +35,7 @@ export const SEMANTIC_NAMES = [
   "space-0", "space-1", "space-2", "space-3", "space-4", "space-5", "space-6", "space-8", "space-10", "space-12", "space-16",
   "radius-xs", "radius-sm", "radius-md", "radius-lg", "radius-xl", "radius-full",
   "shadow-xs", "shadow-sm", "shadow-md", "shadow-lg", "shadow-xl",
+  "shadow-control", "shadow-control-filled", "shadow-focus", "shadow-focus-danger",
   ...CONTROL.map((s) => `size-control-${s}`), "size-control-touch", "size-check", "size-switch-width",
   "size-avatar-sm", "size-avatar-md", "size-avatar-lg", "size-icon-sm", "size-icon-md", "size-icon-lg",
   "duration-fast", "duration-normal", "easing-standard",
@@ -71,9 +72,21 @@ describe("AdTRUE token values", () => {
   it("shadows xs–xl differ between light and dark", () => {
     for (const s of ["xs", "sm", "md", "lg", "xl"]) {
       const t = get(`shadow-${s}`);
-      expect(t.light, s).toMatch(/rgb\(0 0 0 \/ /);
+      expect(t.light, s).toMatch(/rgb\((0 0 0|15 23 42) \/ /);
       expect(t.dark, s).not.toBe(t.light);
     }
+  });
+
+  it("Enterprise cool-slate palette and dark tonal ladder", () => {
+    expect(get("color-bg").light).toBe("#f3f5f9");
+    expect(get("color-text").light).toBe("#0f172a");
+    expect(get("color-bg").dark).toBe("#0b0e14");
+    expect(get("color-surface").dark).toBe("#131722");
+    expect(get("color-surface-subtle").dark).toBe("#1a2030");
+    expect(get("color-primary").dark).toBe("#8f77f0");
+    expect(get("color-primary-filled").dark).toBe("#8f77f0");
+    expect(get("color-focus-ring").dark).toBe("#8f77f0");
+    expect(get("color-info-light-hover").dark).toBe("#1b3057");
   });
 
   it("all semantic names exist", () => {
@@ -106,7 +119,7 @@ describe("AdTRUE token values", () => {
 
   const graphicPairs: [string, string][] = [
     ["focus-ring", "surface"], ["border-strong", "surface"],
-    ["sidebar-focus-ring", "sidebar-bg"],
+    ["sidebar-focus-ring", "sidebar-bg"], ["sidebar-accent", "sidebar-active-bg"],
     ...Array.from({ length: 8 }, (_, i): [string, string] => [`chart-${i + 1}`, "surface"]),
   ];
   for (const mode of MODES) {
@@ -125,8 +138,8 @@ describe("AdTRUE token values", () => {
   });
 
   it("border-input is Mantine-light (below 3:1 by design, 2026-12-02)", () => {
-    expect(get("color-border-input").light).toBe("#d4d4d8");
-    expect(get("color-border-input").dark).toBe("#3f3f46");
+    expect(get("color-border-input").light).toBe("#cbd5e1");
+    expect(get("color-border-input").dark).toBe("#334155");
   });
 
   it("backdrop is a translucent black", () => {

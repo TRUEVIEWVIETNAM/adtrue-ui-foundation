@@ -7,6 +7,7 @@
   border: 1px solid var(--at-color-border);
   border-radius: var(--at-radius-md);
   background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-xs);
   font-family: var(--at-font-sans);
   font-size: var(--at-font-size-md);
   line-height: var(--at-line-height-md);
@@ -34,7 +35,7 @@
   font-size: var(--at-font-size-xl);
   font-weight: var(--at-font-weight-semibold);
   line-height: var(--at-line-height-xl);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   font-feature-settings: "tnum" 1;
 }
 .at-stats__total {

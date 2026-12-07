@@ -25,9 +25,10 @@ const token = (page: Page, prop: string, value: string) =>
     return getComputedStyle(el).getPropertyValue(p);
   }, [prop, value]);
 
-test("button md: 36px, radius 8px, padding 20px", async ({ page }) => {
-  await render(page, '<button class="at-btn" type="button">Lưu</button>');
-  expect(await box(page, ".at-btn")).toMatchObject({ height: 36, radius: "8px", paddingInline: "20px" });
+test("button md: 36px, radius 8px, padding 16px, control shadows", async ({ page }) => {
+  await render(page, '<button class="at-btn" id="d" type="button">Lưu</button><button class="at-btn at-btn--filled" id="f" type="button">Lưu</button>');
+  expect(await box(page, "#d")).toMatchObject({ height: 36, radius: "8px", paddingInline: "16px", shadow: await token(page, "box-shadow", "var(--at-shadow-control)") });
+  expect((await box(page, "#f")).shadow).toBe(await token(page, "box-shadow", "var(--at-shadow-control-filled)"));
 });
 
 test("button xs/sm/lg/xl: 28/32/44/52px", async ({ page }) => {
@@ -54,19 +55,21 @@ test("input md: 36px, radius 8px; select md: 36px", async ({ page }) => {
   expect((await box(page, ".at-select__control")).height).toBe(36);
 });
 
-test("card: radius 8px, padding 20px, flat (no shadow)", async ({ page }) => {
-  await render(page, '<section class="at-card" aria-label="c"><div class="at-card__body">x</div></section>');
-  const c = await box(page, ".at-card");
+test("card: radius 8px, padding 20px, default --at-shadow-xs, --flat disables shadow, title 16px", async ({ page }) => {
+  await render(page, '<section id="c" class="at-card" aria-label="c"><header class="at-card__header"><h2 class="at-card__title">Tiêu đề</h2></header><div class="at-card__body">x</div></section><section id="cf" class="at-card at-card--flat" aria-label="cf"><div class="at-card__body">x</div></section>');
+  const c = await box(page, "#c");
   expect(c.radius).toBe("8px");
-  expect(c.shadow).toBe("none");
+  expect(c.shadow).toBe(await token(page, "box-shadow", "var(--at-shadow-xs)"));
   expect(c.paddingInline).toBe("20px");
+  expect((await box(page, "#cf")).shadow).toBe("none");
+  expect((await box(page, ".at-card__title")).fontSize).toBe("16px");
 });
 
-test("card --shadow: box-shadow equals --at-shadow-xs, also with --flush", async ({ page }) => {
+test("card --shadow: box-shadow equals --at-shadow-sm, also with --flush", async ({ page }) => {
   await render(page, '<section id="a" class="at-card at-card--shadow" aria-label="a"><div class="at-card__body">x</div></section><section id="b" class="at-card at-card--flush at-card--shadow" aria-label="b"><div class="at-card__body">x</div></section>');
-  const xs = await token(page, "box-shadow", "var(--at-shadow-xs)");
-  expect((await box(page, "#a")).shadow).toBe(xs);
-  expect((await box(page, "#b")).shadow).toBe(xs);
+  const sm = await token(page, "box-shadow", "var(--at-shadow-sm)");
+  expect((await box(page, "#a")).shadow).toBe(sm);
+  expect((await box(page, "#b")).shadow).toBe(sm);
 });
 
 test("segmented: checked label keeps --at-shadow-xs", async ({ page }) => {
@@ -74,9 +77,21 @@ test("segmented: checked label keeps --at-shadow-xs", async ({ page }) => {
   expect((await box(page, ".at-segmented__input:checked + .at-segmented__label")).shadow).toBe(await token(page, "box-shadow", "var(--at-shadow-xs)"));
 });
 
-test("badge md: pill (radius 9999px)", async ({ page }) => {
-  await render(page, '<span class="at-badge">Mới</span>');
-  expect((await box(page, ".at-badge")).radius).toBe("9999px");
+test("badge md: pill (radius 9999px), 1px tinted border, single-line without 360px overflow", async ({ page }) => {
+  await render(page, '<span class="at-badge" id="b">Mới</span>');
+  expect((await box(page, "#b")).radius).toBe("9999px");
+  const st = await page.locator("#b").evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { bw: s.borderTopWidth, bc: s.borderTopColor, ws: s.whiteSpace };
+  });
+  expect(st.bw).toBe("1px");
+  expect(st.bc).not.toBe("rgba(0, 0, 0, 0)");
+  expect(st.ws).toBe("nowrap");
+
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.setContent(`<!doctype html><html lang="vi"><head><style>${css}</style></head><body class="at-root"><main style="padding:16px"><span class="at-badge" id="bl">Trạng thái rất dài liên tục không có khoảng trắng để kiểm tra tràn ngang trên điện thoại 360px</span></main></body></html>`);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  expect((await box(page, "#bl")).height).toBeLessThanOrEqual(24);
 });
 
 test("table cell: font 14px, padding 12px 16px", async ({ page }) => {
@@ -134,19 +149,28 @@ test("pagination sizes 28/32/36", async ({ page }) => {
   expect([(await box(page, "#ps")).height, (await box(page, "#pm")).height, (await box(page, "#pl")).height]).toEqual([28, 32, 36]);
 });
 
-test("topbar height 56px; sidebar item ≥ 36px with radius 8px", async ({ page }) => {
-  await render(page, '<header class="at-topbar"><span class="at-topbar__title">ATT</span></header><aside class="at-sidebar" aria-label="m"><nav class="at-sidebar__nav" aria-label="n"><a class="at-sidebar__item" href="#"><span class="at-sidebar__label">Màn hình</span></a></nav></aside>');
+test("topbar height 56px; sidebar item ≥ 36px with radius 8px and 3px active accent bar", async ({ page }) => {
+  await render(page, '<header class="at-topbar"><span class="at-topbar__title">ATT</span></header><aside class="at-sidebar" aria-label="m"><nav class="at-sidebar__nav" aria-label="n"><a class="at-sidebar__item" href="#" aria-current="page"><span class="at-sidebar__label">Màn hình</span></a></nav></aside>');
   expect((await box(page, ".at-topbar")).height).toBe(56);
   const item = await box(page, ".at-sidebar__item");
   expect(item.height).toBeGreaterThanOrEqual(36);
   expect(item.radius).toBe("8px");
+  const bar = await page.locator('.at-sidebar__item[aria-current="page"]').evaluate((el) => {
+    const s = getComputedStyle(el, "::before");
+    return { width: s.width, bg: s.backgroundColor };
+  });
+  expect(bar.width).toBe("3px");
+  expect(bar.bg).toBe(await token(page, "background-color", "var(--at-color-sidebar-accent)"));
 });
 
-test("alert light danger: background --at-color-danger-light, text --at-color-danger-light-text; filled uses on-filled", async ({ page }) => {
-  await render(page, '<div class="at-alert at-alert--danger" role="alert" id="al"><div class="at-alert__body"><p class="at-alert__text">Lỗi</p></div></div><div class="at-alert at-alert--filled at-alert--success" role="status" id="af"><div class="at-alert__body"><p class="at-alert__text">Xong</p></div></div>');
+test("alert light danger: background --at-color-danger-light, text --at-color-danger-light-text, 1px tinted border; filled uses on-filled", async ({ page }) => {
+  await render(page, '<div class="at-alert at-alert--danger" role="alert" id="al"><div class="at-alert__body"><p class="at-alert__text">Lỗi</p></div></div><div class="at-alert at-alert--filled at-alert--success" role="status" id="af"><div class="at-alert__body"><p class="at-alert__text">Xong</p></div></div><label class="at-chip at-chip--light"><input class="at-chip__input" type="checkbox" checked><span class="at-chip__label" id="ch">Lọc</span></label><div class="at-notification" id="nt"><div class="at-notification__body"><p class="at-notification__title">Thông báo</p></div></div>');
   const a = await box(page, "#al");
   expect(a.background).toBe(await token(page, "background-color", "var(--at-color-danger-light)"));
   expect(a.color).toBe(await token(page, "color", "var(--at-color-danger-light-text)"));
+  expect(await page.locator("#al").evaluate((e) => getComputedStyle(e).borderTopColor)).not.toBe("rgba(0, 0, 0, 0)");
+  expect(await page.locator("#ch").evaluate((e) => getComputedStyle(e).borderTopColor)).not.toBe("rgba(0, 0, 0, 0)");
+  expect(await page.locator("#nt").evaluate((e) => getComputedStyle(e).borderTopColor)).toBe(await token(page, "border-top-color", "var(--at-color-border)"));
   const f = await box(page, "#af");
   expect(f.background).toBe(await token(page, "background-color", "var(--at-color-success-filled)"));
   expect(f.color).toBe(await token(page, "color", "var(--at-color-success-on-filled)"));
@@ -181,11 +205,11 @@ test("tag light primary: pill, background --at-color-primary-light", async ({ pa
   expect((await box(page, "#tg")).background).toBe(await token(page, "background-color", "var(--at-color-gray-light)"));
 });
 
-test("stat-strip: radius 8px, flat", async ({ page }) => {
+test("stat-strip: radius 8px, --at-shadow-xs", async ({ page }) => {
   await render(page, '<dl class="at-stats"><div class="at-stats__item"><dt class="at-stats__label">Màn hình</dt><dd class="at-stats__value">43</dd></div></dl>');
   const s = await box(page, ".at-stats");
   expect(s.radius).toBe("8px");
-  expect(s.shadow).toBe("none");
+  expect(s.shadow).toBe(await token(page, "box-shadow", "var(--at-shadow-xs)"));
 });
 
 test("user message bubble: background --at-color-primary-light, radius 12px", async ({ page }) => {
@@ -323,4 +347,37 @@ test("stack align-end: lỗi đang ẩn (hidden) không giữ chỗ dưới hàn
   await render(page, HINTED_ROW('<p class="at-field__error" id="msg" hidden>Không hợp lệ</p>'));
   expect((await top(page, "#after")) - (await bottom(page, "#row"))).toBeLessThanOrEqual(20);
   expect(await bottom(page, "#row")).toBe(await bottom(page, "#st"));
+});
+
+test("table: standalone has --at-shadow-xs; inside flush card has no shadow/border; uppercase header; record link un-underlined until hover", async ({ page }) => {
+  await render(page, '<table class="at-table" id="ts"><thead><tr><th scope="col">Màn hình</th></tr></thead><tbody><tr><td data-label="Màn hình"><a href="#a" id="lnk">LED 01</a><span class="at-table__sub">Sảnh 1</span></td><td class="at-table__actions"><a href="#v" id="act">Xem</a></td></tr></tbody></table><section class="at-card at-card--flush" aria-label="f"><table class="at-table" id="tf"><thead><tr><th scope="col">A</th></tr></thead><tbody><tr><td data-label="A">x</td></tr></tbody></table></section>');
+  expect((await box(page, "#ts")).shadow).toBe(await token(page, "box-shadow", "var(--at-shadow-xs)"));
+  expect((await box(page, "#tf")).shadow).toBe("none");
+  expect(await page.locator("#tf").evaluate((e) => getComputedStyle(e).borderTopWidth)).toBe("0px");
+  const th = await page.locator("#ts thead th").evaluate((e) => { const s = getComputedStyle(e); return { fs: s.fontSize, tt: s.textTransform }; });
+  expect(th).toEqual({ fs: "12px", tt: "uppercase" });
+  const lnk = page.locator("#lnk");
+  expect(await lnk.evaluate((e) => getComputedStyle(e).textDecorationLine)).toBe("none");
+  expect(await lnk.evaluate((e) => getComputedStyle(e).color)).toBe(await token(page, "color", "var(--at-color-text)"));
+  await lnk.hover();
+  expect(await lnk.evaluate((e) => getComputedStyle(e).textDecorationLine)).toBe("underline");
+  expect(await lnk.evaluate((e) => getComputedStyle(e).color)).toBe(await token(page, "color", "var(--at-color-link)"));
+  expect(await page.locator("#act").evaluate((e) => getComputedStyle(e).textDecorationLine)).toBe("none");
+});
+
+test("topbar search collapses to icon at 360px without horizontal overflow", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.setContent(`<!doctype html><html lang="vi"><head><style>${css}</style></head><body class="at-root"><header class="at-topbar"><a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu">M</a><span class="at-topbar__crumb"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__sep" aria-hidden="true">/</span><span class="at-topbar__current">Tổng quan dài để kiểm cắt gọn</span></span><span class="at-topbar__spacer"></span><a class="at-topbar__search" href="#s" aria-label="Tìm nhanh"><span class="at-topbar__search-label">Tìm nhanh</span><kbd class="at-kbd">⌘K</kbd></a><span class="at-avatar at-avatar--sm">DK</span></header></body></html>`);
+  expect((await box(page, ".at-topbar")).height).toBe(56);
+  expect(await page.locator(".at-topbar__search-label").evaluate((e) => getComputedStyle(e).display)).toBe("none");
+  expect(await page.locator(".at-topbar__search .at-kbd").evaluate((e) => getComputedStyle(e).display)).toBe("none");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+});
+
+test("chart title is 16px and .at-chart__grid uses border stroke", async ({ page }) => {
+  await render(page, '<section class="at-chart at-card" aria-labelledby="ct"><header class="at-chart__header"><h2 class="at-chart__title" id="ct">Lượt phát</h2></header><div class="at-chart__canvas" role="img" aria-label="x"><svg width="100%" height="100%"><line class="at-chart__grid" x1="0" y1="20" x2="100" y2="20"></line></svg></div></section>');
+  expect((await box(page, ".at-chart__title")).fontSize).toBe("16px");
+  const grid = await page.locator(".at-chart__grid").evaluate((e) => { const s = getComputedStyle(e); return { stroke: s.stroke, dash: s.strokeDasharray }; });
+  expect(grid.stroke).toBe(await token(page, "color", "var(--at-color-border)"));
+  expect(grid.dash).toBe("3px, 3px");
 });

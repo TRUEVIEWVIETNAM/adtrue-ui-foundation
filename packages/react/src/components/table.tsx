@@ -106,3 +106,4 @@ export function TableSelectAll({ label }: { label: string }) {
 export function TableSelectRow({ label }: { label: string }) {
   return <Checkbox aria-label={label} data-at-select-row="" />;
 }
+export const TableSub = part("at-table__sub", "span", "TableSub");

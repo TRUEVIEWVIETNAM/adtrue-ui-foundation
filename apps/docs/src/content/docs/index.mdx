@@ -1,19 +1,19 @@
 ---
 title: AdTRUE UI Foundation
-description: Chuẩn giao diện chung cho mọi sản phẩm AdTRUE.
+description: The shared UI standard for every AdTRUE product.
 ---
 
-AdTRUE UI Foundation là **một chuẩn giao diện duy nhất** cho mọi sản phẩm AdTRUE. Bạn dùng được nó trong dự án Next.js lẫn dự án render phía server (Drupal 7, Go `html/template`, CodeIgniter / Laravel).
+AdTRUE UI Foundation is **one UI standard** for every AdTRUE product. It works in Next.js projects and in server-rendered ones (Drupal 7, Go `html/template`, CodeIgniter / Laravel).
 
-Giao diện lấy cảm hứng từ **[Mantine UI](https://mantine.dev)**, giữ màu AdTRUE:
-- Bo góc mềm (mặc định 8px), control cao 36px, khoảng cách thoáng, chữ thân 14px.
-- Nền nhạt cho badge, alert, notification, chip và nút phụ; màu đậm chỉ cho hành động chính, mục đang chọn và badge / indicator cần nổi bật.
-- Thẻ phẳng (chỉ viền), bật bóng nhẹ khi cần bằng `at-card--shadow`; không gradient ngoài logo. Thanh bên navy giữ nhận diện AdTRUE.
-- Mantine chỉ là nguồn tham khảo giao diện: luôn dùng class và component của AdTRUE UI.
+The look combines the spacing scale of **[Mantine UI](https://mantine.dev)** with Enterprise craft inspired by Stripe Sail & Shopify Polaris, in AdTRUE colors:
+- Soft corners (8px by default), 36px controls, calm spacing, 14px body text.
+- Light tinted fills with crisp borders for badges, alerts and chips; filled color only for the main action, the selected item and badges / indicators that must stand out.
+- Standalone cards, stat strips and tables rest on a hairline contact shadow (`--at-shadow-xs`) with a 1px border (`at-card--flat` / `<Card flat>` to flatten when nested, `at-card--shadow` for `--at-shadow-sm`); composers stay flat; no gradients except the logo. The navy sidebar carries the AdTRUE identity.
+- Mantine is only the scale reference: always use AdTRUE UI classes and components.
 
-## Bắt đầu từ đâu
+## Where to start
 
-- [Bắt đầu](getting-started/): nhúng `adtrue.css` hoặc dùng token trong Tailwind.
-- [Nền tảng](foundations/colors/): màu, chữ, khoảng cách, bo góc, độ nổi, chuyển động, icon.
-- [Cho AI](ai/): bộ file để AI đọc và làm theo, cùng công cụ `adtrue-ui check`.
+- [Getting started](getting-started/): load `adtrue.css` or use the tokens in Tailwind.
+- [Foundations](foundations/colors/): color, type, spacing, radius, elevation, motion, icons.
+- [For AI](ai/): the files AI agents read and follow, plus the `adtrue-ui check` tool.
 

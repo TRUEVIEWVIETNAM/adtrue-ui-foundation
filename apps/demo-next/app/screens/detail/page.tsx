@@ -15,7 +15,7 @@ const LOG: { status?: "success" | "danger"; title: string; time: string }[] = [
 
 export default function Page() {
   return (
-    <DemoShell current="list">
+    <DemoShell current="list" crumb="Chi tiết màn hình">
       <Header
         title="Vincom Bà Triệu · LED 01"
         description={<StatusDot status="danger">Offline 3 giờ</StatusDot>}

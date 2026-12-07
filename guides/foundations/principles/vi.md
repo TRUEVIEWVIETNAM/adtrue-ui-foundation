@@ -4,13 +4,13 @@ AdTRUE UI là chuẩn giao diện chung cho các sản phẩm AdTRUE: quản lý
 
 **Nhận diện.** Nhận diện AdTRUE UI, font Inter và màu chính `#5b3cc4`, thay bộ màu AdTRUE Platform 10/2026 (`adtrue_ssp`: font Montserrat, tím thương hiệu `#6941d9`). PO đã duyệt ngày 30/11/2026 và nhóm Platform đã đồng ý. Montserrat chỉ còn nằm trong ảnh logo; mọi chữ giao diện dùng Inter. Dải gradient 3px sáu màu logo ở đầu sidebar bị bỏ ở mọi sản phẩm: không có gradient nào ngoài logo (rule AT-COLOR-04). Sản phẩm còn dùng bộ màu Platform (Platform, ATT MCP Hub) chuyển sang token `--at-*`; bảng đổi màu nằm trong `ai/rules.md`.
 
-**Phong cách.** Giao diện lấy cảm hứng từ [Mantine UI](https://mantine.dev): góc bo mềm, khoảng cách thoáng, biến thể nền nhạt. Mantine chỉ là tham chiếu về hình thức. Dựng bằng class, token AdTRUE và icon Tabler, không bao giờ dùng class hay component của Mantine.
+**Phong cách.** Giao diện kết hợp tỷ lệ của [Mantine UI](https://mantine.dev) với độ tinh xảo Enterprise lấy cảm hứng từ Stripe Sail và Shopify Polaris: góc bo mềm, khoảng cách thoáng, biến thể nền nhạt kèm viền mảnh, và contact shadow cool-slate siêu mảnh (`--at-shadow-xs`) tách khối rõ ràng mà không rối mắt. Dựng bằng class, token AdTRUE và icon Tabler, không bao giờ dùng thư viện hay class của bên ngoài.
 
 Các trang tiếp theo áp dụng những nguyên tắc này: [Layout](/foundations/layout/), [Responsive](/foundations/responsive/), [Content](/foundations/content/), rồi đến [UI patterns](/ui-patterns/).
 
 ## Quy tắc
 
-- **Giữ bề mặt phẳng, viền 1px.** Một dashboard có nhiều khối cùng lúc; viền tách khối mà không rối như bóng chồng lên nhau, và gradient duy nhất nằm trong logo.
+- **Giữ bề mặt gọn sạch, viền 1px và contact shadow siêu mảnh.** Card, stat strip và bảng đứng riêng dùng `--at-shadow-xs` cùng viền 1px; thêm `at-card--flat` khi cần lồng phẳng vào khối khác, không chồng bóng tự viết hay gradient (gradient duy nhất nằm trong logo).
 - **Chỉ dùng màu đậm cho hành động chính, mục đang chọn và badge hay indicator cần nổi bật.** Màu là tín hiệu; cái gì cũng đậm thì không còn gì nổi, và nền nhạt (`color-<c>-light`) là đủ cho trạng thái phụ.
 - **Mỗi vùng chỉ có một hành động chính.** Mắt cần một điểm bắt đầu, người dùng không nên phải đọc hết các nút rồi mới bấm.
 - **Giữ mật độ vừa phải: control 36px, chữ 14px, khoảng cách theo lưới 4px.** Người dùng dò bảng màn hình và chiến dịch cả ngày; một nhịp chung giữa các sản phẩm giúp màn hình nào cũng quen.
@@ -22,7 +22,7 @@ Các trang tiếp theo áp dụng những nguyên tắc này: [Layout](/foundati
 
 ### Bề mặt phẳng
 
-Card là bề mặt trắng có viền 1px. Chỉ thêm `at-card--shadow` (`shadow-xs`) khi một khối cần nổi lên trên các khối bên cạnh. Không trang trí bằng gradient hay bóng tự viết.
+Card nằm trên bề mặt sạch có viền 1px và contact shadow siêu mảnh (`--at-shadow-xs`). Dùng `at-card--flat` để tắt bóng khi cần lồng phẳng, hoặc `at-card--shadow` (`--at-shadow-sm`) khi một khối cần nổi bật lên trên các khối bên cạnh. Không trang trí bằng gradient hay bóng tự viết.
 
 <!-- example: flat-card -->
 <!-- example: gradient-strip -->

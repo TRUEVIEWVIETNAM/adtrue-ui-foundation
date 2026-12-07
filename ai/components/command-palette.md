@@ -95,6 +95,7 @@ export default function Example() {
 | `placeholder` | `string` | no |  |
 | `emptyText` | `string` | no |  |
 | `shortcut` | `string` | no |  |
+| `hideTrigger` | `boolean` | no | Hide the built-in trigger link when another control (such as TopbarSearch) opens the dialog. |
 
 ## Variants
 

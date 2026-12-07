@@ -109,12 +109,13 @@
   border: 1px solid var(--at-color-border-input);
   border-radius: var(--at-radius-md);
   background-color: var(--at-color-surface);
-  transition: border-color var(--at-duration-fast) var(--at-easing-standard);
+  transition: border-color var(--at-duration-fast) var(--at-easing-standard), box-shadow var(--at-duration-fast) var(--at-easing-standard);
 }
 .at-daterange[data-state="ready"]:focus-within::before {
   border-color: var(--at-color-primary);
-  outline: 2px solid var(--at-color-focus-ring);
-  outline-offset: -1px;
+  box-shadow: var(--at-shadow-focus);
+  outline: 2px solid transparent;
+  outline-offset: 0;
 }
 .at-daterange[data-state="ready"]::after {
   content: "–";
@@ -155,6 +156,8 @@
 }
 .at-daterange[data-state="ready"] > .at-daterange__from:focus,
 .at-daterange[data-state="ready"] > .at-daterange__to:focus {
+  border-color: transparent;
+  box-shadow: none;
   outline: none;
 }
 .at-daterange[data-state="ready"] > .at-daterange__toggle {

@@ -3,12 +3,12 @@ title: Icons
 ---
 import IconGrid from '../../../components/IconGrid.astro';
 
-Icon của AdTRUE UI là [Tabler Icons](https://tabler.io/icons) bản **outline** (nét 1.5, giấy phép MIT). File sprite tự host **chỉ chứa icon mà chính hệ thống dùng** (component, ví dụ, màn demo): những tên bên dưới. `#at-icon-<tên>` với tên khác bị `adtrue-ui check` báo lỗi (AT-ICON-01). Icon trang trí phải có `aria-hidden="true"`; icon mang nghĩa phải có `role="img"` và `aria-label`.
+AdTRUE UI icons are [Tabler Icons](https://tabler.io/icons) **outline** (stroke 1.5, MIT license). The self-hosted sprite holds **only the icons the system itself uses** (components, examples, demo screens): the names below. `#at-icon-<name>` with any other name is reported by `adtrue-ui check` (AT-ICON-01). Decorative icons get `aria-hidden="true"`; meaningful ones get `role="img"` and `aria-label`.
 
-**Icon khác: dự án tự thêm.** AdTRUE UI không gói icon cho dự án và không có lệnh nào làm việc đó: icon nào sprite không có thì dự án tự lấy từ Tabler, theo cách hợp với stack của mình (các cách thường dùng ở dưới). Không dùng bộ icon khác, không tải từ CDN; luôn gắn class `at-icon` để icon nhận đúng cỡ và màu.
+**Other icons: the project adds them itself.** AdTRUE UI does not package icons for projects and has no command for it: any icon the sprite lacks, the project takes from Tabler in the way that suits its stack (common ways below). Never another icon set or a CDN; always add the class `at-icon` so the icon takes the AdTRUE size and colour.
 
-- Next.js / React: `pnpm add @tabler/icons-react`, rồi `import { IconKey } from "@tabler/icons-react"` và `<IconKey className="at-icon" size={20} stroke={1.5} aria-hidden />`. Bundler chỉ giữ icon được import.
-- Render phía server (Go, Drupal, Laravel, HTML tĩnh): thêm `@tabler/icons` làm dev dependency, chép **nguyên văn** file SVG outline cần dùng (`@tabler/icons/icons/outline/<tên>.svg` trong gói) vào thư mục tĩnh của dự án, rồi chèn thẳng vào trang với `class="at-icon"` và `aria-hidden="true"`. Lớp `.at-icon` đặt `stroke-width: 1.5`, thắng thuộc tính `stroke-width="2"` trong file, nên không phải sửa file. Hàm `atIcon` trong recipe Go làm sẵn việc này cho file trong `web/static/icons/`. Checker không kiểm các icon này.
+- Next.js / React: `pnpm add @tabler/icons-react`, then `import { IconKey } from "@tabler/icons-react"` and `<IconKey className="at-icon" size={20} stroke={1.5} aria-hidden />`. The bundler keeps only the icons you import.
+- Server-rendered (Go, Drupal, Laravel, static HTML): add `@tabler/icons` as a dev dependency, copy the outline SVG files you need (`@tabler/icons/icons/outline/<name>.svg` inside the package) **unchanged** into the project's static files, then inline them with `class="at-icon"` and `aria-hidden="true"`. `.at-icon` sets `stroke-width: 1.5`, which overrides the files' `stroke-width="2"`, so no editing is needed. The Go recipe's `atIcon` does this for files in `web/static/icons/`. The checker does not check these.
 
 ```html
 <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false">
@@ -16,15 +16,15 @@ Icon của AdTRUE UI là [Tabler Icons](https://tabler.io/icons) bản **outline
 </svg>
 ```
 
-Icon do JavaScript tự vẽ (nút xoá tag, nút lịch, toast) tìm sprite theo icon có sẵn trên trang, không có thì theo đường dẫn file `adtrue.js`. Nếu dùng bundler và phục vụ dist dưới đường dẫn con, đặt `data-at-sprite` trên `<html>`:
+Icons drawn by JavaScript (tag remove, calendar toggle, toast) find the sprite from an icon already on the page, else from the `adtrue.js` script URL. With a bundler serving the dist under a sub path, set `data-at-sprite` on `<html>`:
 
 ```html
-<html lang="vi" data-at-sprite="/duong-dan/adtrue-ui/icons/sprite.svg">
+<html lang="en" data-at-sprite="/your-path/adtrue-ui/icons/sprite.svg">
 ```
 
 ```tsx
 import { Icon } from "@adtrue/icons";
-<Icon name="search" label="Tìm" />
+<Icon name="search" label="Search" />
 ```
 
 <IconGrid />

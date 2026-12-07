@@ -273,11 +273,11 @@ const GROUPS: [string, (n: string) => boolean][] = [
 ];
 
 const VISUAL_DIRECTION = [
-  "The look is inspired by Mantine UI (https://mantine.dev): 36px controls, 8px radius, airy spacing, light tinted variants. Use Mantine only as a visual reference; build with AdTRUE UI classes and components, never Mantine's.",
+  "The look combines the spacing scale of Mantine UI (https://mantine.dev) with Enterprise craft inspired by Stripe Sail & Shopify Polaris: 36px controls, 8px radius, calm spacing, light tinted variants with crisp borders, and a cool-slate contact shadow. Use Mantine only as a visual scale reference; build with AdTRUE UI classes and components, never Mantine's.",
   "Light fills are allowed: `color-<c>-light` with `color-<c>-light-text` for badges, alerts, notifications, chips, secondary buttons and theme icons. Page and card backgrounds MUST NOT be tinted; they stay `color-bg` / `color-surface`.",
   "Filled color (`color-<c>-filled` with `color-<c>-on-filled`) is only for the primary action, the selected item, and badges / indicators / theme icons that must stand out (an error badge, a notification count). Alerts, notifications and chips MUST NOT use the filled variant.",
   "Brand purple MUST NOT cover large areas; filled primary is for the main action of a view (at most one), the selected nav item, links and focus.",
-  "Shadows: cards, stat strips and composers are flat (1px `color-border`, no shadow); add `at-card--shadow` (`shadow-xs`) only when a card must lift; the checked segmented item and the slider thumb use `shadow-xs`; input dropdowns use `shadow-sm`; menus, popovers, hover cards and tooltips use `shadow-md`; toasts `shadow-lg`; dialogs and drawers `shadow-xl`. Other elements MUST NOT have shadows.",
+  "Shadows: standalone cards, stat strips and tables rest on a hairline contact shadow (`shadow-xs`) with 1px `color-border`; add `at-card--flat` (`<Card flat>`) when embedding flat, or `at-card--shadow` (`shadow-sm`) to lift above neighbours; composers stay flat at rest; default and filled buttons use `shadow-control` / `shadow-control-filled`; text/select inputs use `shadow-focus` / `shadow-focus-danger` on focus; the checked segmented item and slider thumb use `shadow-xs`; input dropdowns use `shadow-sm`; menus, popovers, hover cards and tooltips use `shadow-md`; toasts `shadow-lg`; dialogs and drawers `shadow-xl`. Other elements MUST NOT have shadows.",
   "Gradients MUST NOT be used anywhere except the AdTRUE logo.",
   "The navy sidebar color (`color-sidebar-bg`) MUST NOT be used outside the app sidebar and the sign-in brand panel.",
   "Montserrat or any other font MUST NOT be used for UI text; the logo is an image.",

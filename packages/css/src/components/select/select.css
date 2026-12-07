@@ -33,18 +33,23 @@
   font-weight: var(--at-font-weight-regular);
   line-height: var(--at-line-height-sm);
   appearance: none;
-  transition: border-color var(--at-duration-fast) var(--at-easing-standard);
+  transition: border-color var(--at-duration-fast) var(--at-easing-standard), box-shadow var(--at-duration-fast) var(--at-easing-standard);
   padding-right: var(--at-space-10);
   text-overflow: ellipsis;
   cursor: pointer;
 }
 .at-select__control:focus {
   border-color: var(--at-color-primary);
-  outline: 2px solid var(--at-color-focus-ring);
-  outline-offset: -1px;
+  box-shadow: var(--at-shadow-focus);
+  outline: 2px solid transparent;
+  outline-offset: 0;
 }
 .at-select__control[aria-invalid="true"] {
   border-color: var(--at-color-danger);
+}
+.at-select__control[aria-invalid="true"]:focus {
+  border-color: var(--at-color-danger);
+  box-shadow: var(--at-shadow-focus-danger);
 }
 .at-select__control:disabled {
   background-color: var(--at-color-surface-subtle);

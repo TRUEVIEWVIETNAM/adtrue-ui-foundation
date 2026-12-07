@@ -16,6 +16,7 @@
   border: 1px solid var(--at-color-border);
   border-radius: var(--at-radius-md);
   background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-xs);
   color: var(--at-color-text);
   font-family: var(--at-font-sans);
   font-size: var(--at-font-size-table);
@@ -36,9 +37,11 @@
 .at-table th {
   background-color: var(--at-color-surface-subtle);
   color: var(--at-color-text-muted);
-  font-size: var(--at-font-size-sm);
+  font-size: var(--at-font-size-xs);
   font-weight: var(--at-font-weight-semibold);
   line-height: var(--at-line-height-xs);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 .at-table thead th:first-child {
@@ -84,6 +87,29 @@
 .at-table td.at-table__actions,
 .at-table th.at-table__actions {
   text-align: right;
+}
+.at-table td:not(.at-table__actions) a:not([class]) {
+  color: var(--at-color-text);
+  font-weight: var(--at-font-weight-medium);
+  text-decoration: none;
+}
+.at-table td:not(.at-table__actions) a:not([class]):hover {
+  color: var(--at-color-link);
+  text-decoration: underline;
+}
+.at-table td.at-table__actions a:not([class]) {
+  color: var(--at-color-link);
+  text-decoration: none;
+}
+.at-table td.at-table__actions a:not([class]):hover {
+  text-decoration: underline;
+}
+.at-table__sub {
+  display: block;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  font-weight: var(--at-font-weight-regular);
+  line-height: var(--at-line-height-xs);
 }
 .at-table__sort {
   display: inline-flex;

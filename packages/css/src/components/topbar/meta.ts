@@ -32,15 +32,20 @@ export default defineComponent({
     "menu",
     "title",
     "spacer",
-    "action"
+    "action",
+    "crumb",
+    "sep",
+    "current",
+    "search",
+    "search-label"
   ],
   "aria": [
     {
-      "selector": ".at-topbar__menu, .at-topbar__action",
+      "selector": ".at-topbar__menu, .at-topbar__action, .at-topbar__search",
       "requires": [
         "aria-label"
       ],
-      "message": "icon-only topbar controls need aria-label"
+      "message": "icon-only and collapsible topbar controls need aria-label"
     }
   ],
   "noJs": "Fully static; the menu link targets #at-nav.",

@@ -24,10 +24,11 @@
   min-height: var(--at-size-control-md);
   max-width: 100%;
   margin: 0;
-  padding: 0 var(--at-space-5);
+  padding: 0 var(--at-space-4);
   border: 1px solid var(--at-btn-border);
   border-radius: var(--at-radius-md);
   background-color: var(--at-btn-bg);
+  box-shadow: var(--at-shadow-control);
   color: var(--at-btn-fg);
   font-family: var(--at-font-sans);
   font-size: var(--at-font-size-md);
@@ -39,7 +40,7 @@
   cursor: pointer;
   appearance: none;
   overflow-wrap: anywhere;
-  transition: background-color var(--at-duration-fast) var(--at-easing-standard), border-color var(--at-duration-fast) var(--at-easing-standard);
+  transition: background-color var(--at-duration-fast) var(--at-easing-standard), border-color var(--at-duration-fast) var(--at-easing-standard), box-shadow var(--at-duration-fast) var(--at-easing-standard);
   /*
    * Bridge for pages that keep Tabler/Bootstrap 5 classes during migration ("btn btn-primary at-btn at-btn--filled"):
    * Tabler's higher-specificity :focus-visible/:active/:disabled rules read these variables, so they resolve to AdTRUE values.
@@ -130,24 +131,28 @@
   --at-btn-bg-hover: var(--at-tone-filled-hover);
   --at-btn-fg: var(--at-tone-on-filled);
   --at-btn-border: transparent;
+  box-shadow: var(--at-shadow-control-filled);
 }
 .at-btn--light {
   --at-btn-bg: var(--at-tone-light);
   --at-btn-bg-hover: var(--at-tone-light-hover);
   --at-btn-fg: var(--at-tone-light-text);
-  --at-btn-border: transparent;
+  --at-btn-border: color-mix(in srgb, var(--at-tone-light-text) 20%, transparent);
+  box-shadow: none;
 }
 .at-btn--outline {
   --at-btn-bg: transparent;
   --at-btn-bg-hover: var(--at-tone-light);
   --at-btn-fg: var(--at-tone-light-text);
   --at-btn-border: var(--at-tone-light-text);
+  box-shadow: none;
 }
 .at-btn--subtle {
   --at-btn-bg: transparent;
   --at-btn-bg-hover: var(--at-tone-light);
   --at-btn-fg: var(--at-tone-light-text);
   --at-btn-border: transparent;
+  box-shadow: none;
 }
 
 /* Size axis */
@@ -158,17 +163,17 @@
 }
 .at-btn--sm {
   min-height: var(--at-size-control-sm);
-  padding: 0 var(--at-space-4);
+  padding: 0 var(--at-space-3);
   font-size: var(--at-font-size-sm);
 }
 .at-btn--lg {
   min-height: var(--at-size-control-lg);
-  padding: 0 var(--at-space-6);
+  padding: 0 var(--at-space-5);
   font-size: var(--at-font-size-lg);
 }
 .at-btn--xl {
   min-height: var(--at-size-control-xl);
-  padding: 0 var(--at-space-8);
+  padding: 0 var(--at-space-6);
   font-size: var(--at-font-size-lg);
 }
 .at-btn--block {
@@ -186,6 +191,7 @@
 .at-btn[aria-disabled="true"] {
   background-color: var(--at-color-surface-subtle);
   border-color: var(--at-color-border);
+  box-shadow: none;
   color: var(--at-color-text-subtle);
   cursor: not-allowed;
 }

@@ -13,7 +13,10 @@
   font-family: var(--at-font-sans);
 }
 .at-composer:focus-within {
-  border-color: var(--at-color-focus-ring);
+  border-color: var(--at-color-primary);
+  box-shadow: var(--at-shadow-focus);
+  outline: 2px solid transparent;
+  outline-offset: 0;
 }
 .at-composer__input {
   box-sizing: border-box;

@@ -35,7 +35,7 @@ function page(c: (typeof components)[number], lang: "vi" | "en", depth: number):
     ]),
   ].join("\n");
 }
-for (const [lang, dir, depth] of [["vi", "components", 3], ["en", "en/components", 4]] as const) {
+for (const [lang, dir, depth] of [["en", "components", 3], ["vi", "vi/components", 4]] as const) {
   const out = join(docs, dir);
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });

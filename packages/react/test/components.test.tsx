@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { AppShell, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction } from "../src";
+import { AppShell, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction } from "../src";
 import type { InputProps } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -387,5 +387,42 @@ describe("InputAction", () => {
     act(() => btn.click());
     expect(el.querySelector<HTMLInputElement>("#rk")!.type).toBe("text");
     act(() => root.unmount());
+  });
+});
+
+describe("Card flat", () => {
+  it("renders at-card--flat only when flat is true", () => {
+    const def = renderToStaticMarkup(<Card aria-label="c">x</Card>);
+    expect(def).toContain('class="at-card"');
+    expect(def).not.toContain("at-card--flat");
+    const flat = renderToStaticMarkup(<Card flat aria-label="c">x</Card>);
+    expect(flat).toContain('class="at-card at-card--flat"');
+  });
+});
+
+describe("Enterprise polish React parts (TableSub, Topbar*, CommandPalette hideTrigger)", () => {
+  it("renders TableSub, TopbarCrumb/Sep/Current/Search and CommandPalette hideTrigger", () => {
+    const t = renderToStaticMarkup(<TableSub>Sảnh 1</TableSub>);
+    expect(t).toBe('<span class="at-table__sub">Sảnh 1</span>');
+    const tb = renderToStaticMarkup(
+      <Topbar>
+        <TopbarCrumb>
+          <span>Công ty</span>
+          <TopbarSep aria-hidden="true">/</TopbarSep>
+          <TopbarCurrent>Tổng quan</TopbarCurrent>
+        </TopbarCrumb>
+        <TopbarSearch href="list" target="at-cmd" label="Tìm nhanh" shortcut="⌘K" />
+      </Topbar>,
+    );
+    expect(tb).toContain('class="at-topbar__crumb"');
+    expect(tb).toContain('class="at-topbar__sep"');
+    expect(tb).toContain('class="at-topbar__current"');
+    expect(tb).toContain('class="at-topbar__search"');
+    expect(tb).toContain('data-at-command-open="at-cmd"');
+    expect(tb).toContain('class="at-topbar__search-label"');
+    expect(tb).toContain('<kbd class="at-kbd">⌘K</kbd>');
+    const cmd = renderToStaticMarkup(<CommandPalette id="at-cmd" searchHref="list" triggerLabel="Tìm nhanh" hideTrigger items={[]} />);
+    expect(cmd).not.toContain("at-command__trigger");
+    expect(cmd).toContain('id="at-cmd"');
   });
 });

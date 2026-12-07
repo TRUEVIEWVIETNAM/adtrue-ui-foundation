@@ -21,8 +21,8 @@ const guides = loadAllGuides();
 const problems = [...validateGuides(guides, components.map((c) => c.name)), ...lintGuideExamples(guides)];
 if (problems.length) throw new Error(`guides/ has problems:\n${problems.map((p) => `  ${p}`).join("\n")}`);
 
-/** Site link inside guide text: "/x/" -> "<base>[/en]/x/". */
-const links = (md: string, lang: "vi" | "en") => md.replace(/\]\(\/(?!\/)/g, `](${base}${lang === "en" ? "/en" : ""}/`);
+/** Site link inside guide text: "/x/" -> "<base>[/vi]/x/". */
+const links = (md: string, lang: "vi" | "en") => md.replace(/\]\(\/(?!\/)/g, `](${base}${lang === "vi" ? "/vi" : ""}/`);
 
 function page(g: Guide, lang: "vi" | "en", depth: number): string {
   const key = `${g.meta.kind}/${g.meta.id}`;
@@ -57,7 +57,7 @@ const tracked = (file: string) => {
   }
 };
 
-for (const [lang, prefix, depth] of [["vi", "", 3], ["en", "en/", 4]] as const) {
+for (const [lang, prefix, depth] of [["en", "", 3], ["vi", "vi/", 4]] as const) {
   for (const kind of ["ui-pattern", "scenario"] as const) {
     const out = join(docs, prefix + KIND_DIR[kind]);
     rmSync(out, { recursive: true, force: true });

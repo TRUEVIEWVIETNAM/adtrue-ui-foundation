@@ -133,7 +133,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underl
 ## Variants
 
 - Modifiers: none
-- Elements: `at-chart__header`, `at-chart__title`, `at-chart__meta`, `at-chart__canvas`, `at-chart__axis`, `at-chart__legend`, `at-chart__legend-item`, `at-chart__swatch`, `at-chart__empty`
+- Elements: `at-chart__header`, `at-chart__title`, `at-chart__meta`, `at-chart__canvas`, `at-chart__grid`, `at-chart__axis`, `at-chart__legend`, `at-chart__legend-item`, `at-chart__swatch`, `at-chart__empty`
 - Also: `at-chart-series-1`, `at-chart-series-2`, `at-chart-series-3`, `at-chart-series-4`, `at-chart-series-5`, `at-chart-series-6`, `at-chart-series-7`, `at-chart-series-8`, `at-chart-status-success`, `at-chart-status-warning`, `at-chart-status-danger`, `at-chart-status-info`
 
 ## States

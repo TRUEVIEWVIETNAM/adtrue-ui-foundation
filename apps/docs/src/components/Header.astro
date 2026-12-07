@@ -14,8 +14,9 @@ import { version } from "../../../../packages/css/package.json";
 
 const { hasSidebar, lang } = Astro.locals.starlightRoute;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const en = lang.startsWith("en");
-const prefix = `${base}${en ? "/en" : ""}`;
+const vi = lang.startsWith("vi");
+const en = !vi;
+const prefix = `${base}${vi ? "/vi" : ""}`;
 const nav = [
   { label: en ? "Components" : "Component", href: `${prefix}/components/button/` },
   { label: en ? "Screens" : "Màn demo", href: `${prefix}/screens/dashboard/` },

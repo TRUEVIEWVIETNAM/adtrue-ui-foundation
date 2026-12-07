@@ -5,7 +5,7 @@ export const metadata = { title: "Playlists · AdTRUE" };
 
 export default function Page() {
   return (
-    <DemoShell current="form">
+    <DemoShell current="form" crumb="Danh sách trống">
       <Header title="Playlists" />
       <EmptyState
         icon={<Icon name="playlist" size={40} />}

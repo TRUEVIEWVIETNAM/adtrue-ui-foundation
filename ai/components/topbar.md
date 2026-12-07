@@ -39,7 +39,7 @@ Class root: `at-topbar` · group: navigation
 
 ## React
 
-Import from `@adtrue/react`: `Topbar`, `TopbarTitle`, `TopbarSpacer`, `TopbarMenu`, `TopbarAction`.
+Import from `@adtrue/react`: `Topbar`, `TopbarTitle`, `TopbarCrumb`, `TopbarSep`, `TopbarCurrent`, `TopbarSpacer`, `TopbarMenu`, `TopbarAction`, `TopbarSearch`.
 Server-safe: no hooks and no JavaScript; use it in React Server Components.
 
 ```tsx
@@ -131,7 +131,7 @@ Also accepts: `AnchorHTMLAttributes<HTMLAnchorElement>` (passed to the underlyin
 ## Variants
 
 - Modifiers: none
-- Elements: `at-topbar__menu`, `at-topbar__title`, `at-topbar__spacer`, `at-topbar__action`
+- Elements: `at-topbar__menu`, `at-topbar__title`, `at-topbar__spacer`, `at-topbar__action`, `at-topbar__crumb`, `at-topbar__sep`, `at-topbar__current`, `at-topbar__search`, `at-topbar__search-label`
 
 ## States
 
@@ -140,7 +140,7 @@ Also accepts: `AnchorHTMLAttributes<HTMLAnchorElement>` (passed to the underlyin
 ## Accessibility
 
 - Icon-only controls need aria-label.
-- MUST: `.at-topbar__menu, .at-topbar__action` has `aria-label` — icon-only topbar controls need aria-label (AT-ARIA-01)
+- MUST: `.at-topbar__menu, .at-topbar__action, .at-topbar__search` has `aria-label` — icon-only and collapsible topbar controls need aria-label (AT-ARIA-01)
 
 ## Without JavaScript
 

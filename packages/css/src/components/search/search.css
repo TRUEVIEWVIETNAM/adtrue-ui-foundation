@@ -29,7 +29,7 @@
   font-weight: var(--at-font-weight-regular);
   line-height: var(--at-line-height-sm);
   appearance: none;
-  transition: border-color var(--at-duration-fast) var(--at-easing-standard);
+  transition: border-color var(--at-duration-fast) var(--at-easing-standard), box-shadow var(--at-duration-fast) var(--at-easing-standard);
   padding-left: var(--at-space-10);
   padding-right: var(--at-space-10);
   text-overflow: ellipsis;
@@ -40,8 +40,9 @@
 }
 .at-search__input:focus {
   border-color: var(--at-color-primary);
-  outline: 2px solid var(--at-color-focus-ring);
-  outline-offset: -1px;
+  box-shadow: var(--at-shadow-focus);
+  outline: 2px solid transparent;
+  outline-offset: 0;
 }
 .at-search__input::-webkit-search-cancel-button {
   cursor: pointer;

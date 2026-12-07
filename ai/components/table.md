@@ -122,7 +122,7 @@ Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; b
 
 ## React
 
-Import from `@adtrue/react`: `DataTable`, `Table`, `TableCaption`, `TableHead`, `TableBody`, `TableRow`, `TableToolbar`, `TableBulkCount`, `TableBulk`, `TableColumns`, `TableColumnToggle`, `TableHeaderCell`, `TableCell`, `TableSelectAll`, `TableSelectRow`.
+Import from `@adtrue/react`: `DataTable`, `Table`, `TableCaption`, `TableHead`, `TableBody`, `TableRow`, `TableToolbar`, `TableBulkCount`, `TableBulk`, `TableColumns`, `TableColumnToggle`, `TableHeaderCell`, `TableCell`, `TableSelectAll`, `TableSelectRow`, `TableSub`.
 Client component (`"use client"`): it attaches the `table` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
 
 ```tsx
@@ -324,7 +324,7 @@ Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying 
 ## Variants
 
 - Modifiers: `at-table--compact`, `at-table--no-stack`, `at-table--striped`, `at-table--bordered`, `at-table--sticky-header`, `at-table--sticky-first-col`
-- Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`
+- Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`, `at-table__sub`
 - Also: `at-table-wrap`
 
 ## States

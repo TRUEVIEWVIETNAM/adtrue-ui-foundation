@@ -1,6 +1,6 @@
 ---
 import Default from "@astrojs/starlight/components/Footer.astro";
-const lang = Astro.currentLocale === "en" ? "en" : "vi";
+const lang = Astro.locals.starlightRoute.lang.startsWith("vi") ? "vi" : "en";
 const year = new Date().getFullYear();
 const text = lang === "en" ? `© ${year} ATT Vietnam. All rights reserved.` : `© ${year} ATT Việt Nam. Bảo lưu mọi quyền.`;
 ---

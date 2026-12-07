@@ -39,10 +39,42 @@ test("hovering an input keeps its resting border (Mantine: no hover change)", as
     const border = () => el.evaluate((e) => getComputedStyle(e).borderTopColor);
     await page.mouse.move(0, 0);
     const resting = await border();
-    expect(resting, c).toBe("rgb(212, 212, 216)");
+    expect(resting, c).toBe("rgb(203, 213, 225)");
     await el.hover();
     await page.waitForTimeout(250);
     expect(await border(), c).toBe(resting);
+  }
+});
+
+test("focusing text inputs shows --at-shadow-focus halo (and danger halo when invalid)", async ({ page }) => {
+  await load(page, "input", "states.html");
+  const tok = (t: string) =>
+    page.evaluate((t) => {
+      const p = document.createElement("div");
+      p.style.boxShadow = `var(${t})`;
+      document.body.append(p);
+      const v = getComputedStyle(p).boxShadow;
+      p.remove();
+      return v;
+    }, t);
+  const valid = page.locator(".at-input:not([aria-invalid]):not(:disabled)").first();
+  await valid.focus();
+  await expect(valid).toHaveCSS("box-shadow", await tok("--at-shadow-focus"));
+  await expect(valid).toHaveCSS("outline-style", "solid");
+  await expect(valid).toHaveCSS("outline-color", "rgba(0, 0, 0, 0)");
+
+  const invalid = page.locator('.at-input[aria-invalid="true"]').first();
+  await invalid.focus();
+  await expect(invalid).toHaveCSS("box-shadow", await tok("--at-shadow-focus-danger"));
+
+  for (const [c, sel] of [
+    ["textarea", ".at-textarea:not([aria-invalid]):not(:disabled)"],
+    ["select", ".at-select__control:not([aria-invalid]):not(:disabled)"],
+  ] as const) {
+    await load(page, c, "basic.html");
+    const el = page.locator(sel).first();
+    await el.focus();
+    await expect(el, c).toHaveCSS("box-shadow", await tok("--at-shadow-focus"));
   }
 });
 

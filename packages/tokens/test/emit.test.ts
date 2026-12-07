@@ -80,7 +80,7 @@ describe("tailwind-theme.json (names the AdTRUE Tailwind theme provides)", () =>
     expect([...theme.colors].sort()).toEqual(keys(/--color-([a-z0-9-]+):/g));
     expect([...theme.text].sort()).toEqual(keys(/--text-([a-z0-9]+):/g));
     expect([...theme.radius].sort()).toEqual(keys(/--radius-([a-z0-9]+):/g));
-    expect([...theme.shadow].sort()).toEqual(keys(/--shadow-([a-z0-9]+):/g));
+    expect([...theme.shadow].sort()).toEqual(keys(/--shadow-([a-z0-9-]+):/g));
     expect(theme.font).toEqual(expect.arrayContaining(["sans", "mono", "semibold"]));
     expect(theme.colors).toContain("text-muted");
     expect(theme.colors).not.toContain("gray-500");

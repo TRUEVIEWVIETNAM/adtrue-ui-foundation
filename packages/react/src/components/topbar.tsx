@@ -6,9 +6,13 @@ import { part } from "../utils/part";
 /** 56px bar above the content. */
 export const Topbar = part("at-topbar", "header", "Topbar");
 export const TopbarTitle = part("at-topbar__title", "span", "TopbarTitle");
+export const TopbarCrumb = part("at-topbar__crumb", "span", "TopbarCrumb");
+export const TopbarSep = part("at-topbar__sep", "span", "TopbarSep");
+export const TopbarCurrent = part("at-topbar__current", "span", "TopbarCurrent");
 export const TopbarSpacer = part("at-topbar__spacer", "span", "TopbarSpacer");
 const Menu = part("at-topbar__menu", "a", "TopbarMenu");
 const Action = part("at-topbar__action", "a", "TopbarAction");
+const Search = part("at-topbar__search", "a", "TopbarSearch");
 
 export interface TopbarMenuProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   /** aria-label, e.g. "Mở menu". */
@@ -36,5 +40,21 @@ export function TopbarAction({ label, icon, ...rest }: TopbarActionProps) {
     <Action aria-label={label} {...rest}>
       {renderIcon(icon, 20)}
     </Action>
+  );
+}
+
+export interface TopbarSearchProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  label?: string;
+  shortcut?: string;
+  target?: string;
+}
+/** Compact quick-search trigger in the topbar; opens the command palette when JS runs or navigates to href without JS. */
+export function TopbarSearch({ label = "Tìm nhanh", shortcut = "⌘K", target, ...rest }: TopbarSearchProps) {
+  return (
+    <Search aria-label={label} data-at-command-open={target} {...rest}>
+      <Icon name="search" size={16} />
+      <span className="at-topbar__search-label">{label}</span>
+      {shortcut != null && <kbd className="at-kbd">{shortcut}</kbd>}
+    </Search>
   );
 }

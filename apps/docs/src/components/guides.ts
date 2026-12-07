@@ -8,9 +8,9 @@ const root = join(dirname(createRequire(import.meta.url).resolve("@adtrue/guides
 export const guides: Guide[] = loadAllGuides(root);
 export const guideKey = (g: Guide) => `${g.meta.kind}/${g.meta.id}`;
 export const findGuide = (key: string) => guides.find((g) => guideKey(g) === key);
-/** Site path of a docs page, with the base and /en for English: href("vi", "components/button/"). */
+/** Site path of a docs page, with the base and /vi for Vietnamese: href("en", "components/button/"). */
 export function href(lang: "vi" | "en", path: string): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-  return `${base}${lang === "en" ? "/en" : ""}/${path}`;
+  return `${base}${lang === "vi" ? "/vi" : ""}/${path}`;
 }
 export const guidePath = (kind: GuideKind, id: string) => `${KIND_DIR[kind]}/${id}/`;

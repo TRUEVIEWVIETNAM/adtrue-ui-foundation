@@ -101,7 +101,7 @@
   width: 100%;
   padding: var(--at-space-8) var(--at-space-4);
 }
-/* A flat bordered card (no shadow), like the other cards of the system. */
+/* A bordered surface card with subtle contact shadow (--at-shadow-xs), matching the rest of the system. */
 .at-auth__card {
   box-sizing: border-box;
   display: flex;
@@ -113,6 +113,7 @@
   border: 1px solid var(--at-color-border);
   border-radius: var(--at-radius-lg);
   background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-xs);
 }
 .at-auth__title {
   margin: 0;

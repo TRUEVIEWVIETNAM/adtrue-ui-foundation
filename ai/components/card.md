@@ -7,7 +7,7 @@ Visual reference: Mantine [Card](https://mantine.dev/core/card/) (look only; bui
 
 ## Purpose
 
-A flat white block with a 1px border and 8px radius (optional shadow).
+A surface block with a 1px border, 8px radius and subtle contact shadow (--at-shadow-xs; opt out with --flat or emphasize with --shadow).
 
 ## Use when
 
@@ -173,14 +173,15 @@ export default function Example() {
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `flush` | `boolean` | no | No padding (for a table inside). |
-| `shadow` | `boolean` | no | Light shadow (--at-shadow-xs); cards are flat by default. |
+| `shadow` | `boolean` | no | Stronger elevation (--at-shadow-sm). |
+| `flat` | `boolean` | no | Disable the default resting contact shadow (--at-shadow-xs). |
 | `as` | `"section" \| "div" \| "article"` | no |  |
 
 Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-card--flush`, `at-card--shadow`
+- Modifiers: `at-card--flush`, `at-card--shadow`, `at-card--flat`
 - Elements: `at-card__header`, `at-card__title`, `at-card__actions`, `at-card__link`, `at-card__body`, `at-card__footer`
 
 ## States

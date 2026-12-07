@@ -208,7 +208,7 @@ test("auth card is a bordered surface", async ({ page }) => {
     expect(await style(page, ".at-auth__card", "border-top-width")).toBe("1px");
     expect(await style(page, ".at-auth__card", "border-top-color")).toBe(await token(page, ".at-auth__main", "color", "var(--at-color-border)"));
     expect(await style(page, ".at-auth__card", "border-top-left-radius")).toBe("12px");
-    expect(await style(page, ".at-auth__card", "box-shadow")).toBe("none");
+    expect(await style(page, ".at-auth__card", "box-shadow")).toBe(await style(page, ".at-auth__main", "box-shadow").then(() => page.locator(".at-auth__main").evaluate((el) => { const p = document.createElement("div"); p.style.boxShadow = "var(--at-shadow-xs)"; el.append(p); const v = getComputedStyle(p).boxShadow; p.remove(); return v; })));
     expect(await style(page, ".at-auth__card", "padding-top")).toBe(pad);
   }
 });
@@ -218,7 +218,7 @@ test("auth card in dark mode uses the dark surface, the panel stays navy", async
   const surface = await token(page, ".at-auth__main", "backgroundColor", "var(--at-color-surface)");
   expect(await style(page, ".at-auth__card", "background-color")).toBe(surface);
   expect(surface).not.toBe("rgb(255, 255, 255)");
-  expect(await style(page, ".at-auth__brand", "background-color")).toBe("rgb(27, 20, 64)");
+  expect(await style(page, ".at-auth__brand", "background-color")).toBe("rgb(19, 14, 48)");
 });
 
 test("auth desc sits close under the title", async ({ page }) => {

@@ -21,7 +21,7 @@ export function DashboardContent() {
         <Chart title="Lượt phát theo ngày" titleId="dash-chart" meta="7 ngày qua" ratio="3 / 1" summary="Biểu đồ cột lượt phát 7 ngày qua, cao nhất thứ Năm 1.540 lượt, thấp nhất Chủ nhật 860 lượt" legend={[{ label: "Lượt phát", series: 1 }]}>
           <DemoBars />
         </Chart>
-        <Card aria-labelledby="dash-attention">
+        <Card flush aria-labelledby="dash-attention">
           <CardHeader><CardTitle id="dash-attention">Màn hình cần chú ý</CardTitle><CardActions><CardLink href="list">Xem tất cả</CardLink></CardActions></CardHeader>
           <Table>
             <TableCaption className="at-sr-only">Màn hình cần chú ý</TableCaption>

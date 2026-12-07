@@ -11,7 +11,7 @@ const DESC = {
   en: (t: string) => `Demo screen "${t}": a static HTML version and a Next.js version built from the same components.`,
 };
 
-for (const [lang, dir, depth] of [["vi", "screens", 3], ["en", "en/screens", 4]] as const) {
+for (const [lang, dir, depth] of [["en", "screens", 3], ["vi", "vi/screens", 4]] as const) {
   const out = join(docs, dir);
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });

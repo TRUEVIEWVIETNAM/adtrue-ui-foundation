@@ -18,9 +18,10 @@
 .at-chart__title {
   min-width: 0;
   margin: 0;
-  font-size: var(--at-font-size-md);
+  font-size: var(--at-font-size-lg);
   font-weight: var(--at-font-weight-semibold);
-  line-height: var(--at-line-height-md);
+  line-height: var(--at-line-height-lg);
+  letter-spacing: -0.015em;
   overflow-wrap: anywhere;
 }
 .at-chart__meta {
@@ -40,10 +41,16 @@
   fill: var(--series-color);
   stroke: var(--series-color);
 }
+.at-chart__grid {
+  stroke: var(--at-color-border);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
 .at-chart__axis {
   fill: var(--at-color-text-muted);
   font-family: var(--at-font-sans);
   font-size: var(--at-font-size-xs);
+  font-feature-settings: "tnum" 1;
 }
 .at-chart__legend {
   display: flex;

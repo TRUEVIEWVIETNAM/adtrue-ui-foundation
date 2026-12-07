@@ -22,12 +22,17 @@
   background-color: var(--at-color-surface);
   color: var(--at-color-text);
   cursor: text;
-  transition: border-color var(--at-duration-fast) var(--at-easing-standard);
+  transition: border-color var(--at-duration-fast) var(--at-easing-standard), box-shadow var(--at-duration-fast) var(--at-easing-standard);
 }
 .at-tags-input__control:focus-within {
   border-color: var(--at-color-primary);
-  outline: 2px solid var(--at-color-focus-ring);
+  box-shadow: var(--at-shadow-focus);
+  outline: 2px solid transparent;
   outline-offset: 0;
+}
+.at-tags-input__control[aria-invalid="true"]:focus-within {
+  border-color: var(--at-color-danger);
+  box-shadow: var(--at-shadow-focus-danger);
 }
 .at-tags-input__entry {
   box-sizing: border-box;

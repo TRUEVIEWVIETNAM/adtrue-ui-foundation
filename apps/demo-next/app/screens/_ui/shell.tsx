@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { Icon, ADTRUE_UI_BASE, type IconName } from "@adtrue/icons";
 import {
-  AppShell, AppShellMain, AppShellSidebar, AppShellTopbar,
+  AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, CommandPalette,
   PageHeader, PageHeaderActions, PageHeaderDescription, PageHeaderMain, PageHeaderTitle,
   Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLogo, SidebarNav, SidebarSection,
-  Topbar, TopbarAction, TopbarMenu, TopbarSpacer, TopbarTitle,
+  Topbar, TopbarAction, TopbarCrumb, TopbarCurrent, TopbarMenu, TopbarSearch, TopbarSep, TopbarSpacer, TopbarTitle,
 } from "@adtrue/react";
 
 /** Pages of the demo (relative links, like the static screens). */
@@ -20,8 +20,28 @@ const NAV: { href: Route; icon: IconName; label: string; section?: string; count
   { href: "assistant", icon: "robot", label: "Trợ lý AI" },
 ];
 
+const CRUMB: Record<Route, string> = {
+  dashboard: "Tổng quan",
+  list: "Màn hình",
+  detail: "Nhóm màn hình",
+  media: "Thư viện media",
+  form: "Playlists",
+  report: "Báo cáo",
+  assistant: "Trợ lý AI",
+  settings: "Cài đặt",
+  "": "Hệ thống",
+};
+
+const CMD_ITEMS = [
+  { group: "Trang", label: "Tổng quan", href: "dashboard" },
+  { group: "Trang", label: "Màn hình", href: "list" },
+  { group: "Trang", label: "Báo cáo lượt phát", href: "report" },
+  { group: "Thao tác", label: "Tạo playlist", href: "form" },
+  { group: "Thao tác", label: "Trợ lý AI", href: "assistant" },
+];
+
 /** App shell shared by every demo screen: navy sidebar, topbar, the page's <main>. */
-export function DemoShell({ current, children, after, fit }: { current: Route; children: ReactNode; after?: ReactNode; fit?: boolean }) {
+export function DemoShell({ current, crumb, children, after, fit }: { current: Route; crumb?: string; children: ReactNode; after?: ReactNode; fit?: boolean }) {
   return (
     <>
       <AppShell fit={fit}>
@@ -43,15 +63,21 @@ export function DemoShell({ current, children, after, fit }: { current: Route; c
         <AppShellTopbar>
           <Topbar>
             <TopbarMenu label="Mở menu" />
-            <TopbarTitle>Công ty ATT Việt Nam</TopbarTitle>
+            <TopbarCrumb>
+              <TopbarTitle>Công ty ATT Việt Nam</TopbarTitle>
+              <TopbarSep aria-hidden="true">/</TopbarSep>
+              <TopbarCurrent>{crumb ?? CRUMB[current]}</TopbarCurrent>
+            </TopbarCrumb>
             <TopbarSpacer />
+            <TopbarSearch href="list" target="at-cmd" label="Tìm nhanh" shortcut="⌘K" />
             <TopbarAction href="assistant" label="Trợ lý AI" icon="robot" />
-            <TopbarAction href="login" label="Tài khoản" icon="user" />
+            <a className="at-topbar__action" href="login" aria-label="Tài khoản"><Avatar size="sm" name="Tài khoản" aria-hidden="true">DK</Avatar></a>
           </Topbar>
         </AppShellTopbar>
         <AppShellMain as="main" id="content">{children}</AppShellMain>
       </AppShell>
       {after}
+      <CommandPalette id="at-cmd" searchHref="list" triggerLabel="Tìm nhanh" hideTrigger items={CMD_ITEMS} />
     </>
   );
 }

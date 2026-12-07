@@ -21,6 +21,55 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.at-topbar__crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--at-space-2);
+  min-width: 0;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+}
+.at-topbar__sep {
+  flex: none;
+  opacity: 0.5;
+}
+.at-topbar__current {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--at-color-text);
+  font-weight: var(--at-font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.at-topbar__search {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--at-space-2);
+  height: var(--at-size-control-sm);
+  padding: 0 var(--at-space-2) 0 var(--at-space-3);
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-bg);
+  color: var(--at-color-text-muted);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-xs);
+  line-height: var(--at-line-height-xs);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--at-duration-fast) var(--at-easing-standard), color var(--at-duration-fast) var(--at-easing-standard), background-color var(--at-duration-fast) var(--at-easing-standard);
+}
+.at-topbar__search:hover {
+  border-color: var(--at-color-border-input);
+  background-color: var(--at-color-surface-hover);
+  color: var(--at-color-text);
+}
+.at-topbar__search:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
 .at-topbar__spacer {
   flex: 1;
 }
@@ -45,10 +94,29 @@
   outline: 2px solid var(--at-color-focus-ring);
   outline-offset: 2px;
 }
+@media (max-width: 599px) {
+  .at-topbar__search {
+    justify-content: center;
+    width: var(--at-size-control-sm);
+    padding: 0;
+  }
+  .at-topbar__search-label,
+  .at-topbar__search .at-kbd {
+    display: none;
+  }
+}
 @media (pointer: coarse) {
   .at-topbar__menu,
   .at-topbar__action {
     width: 44px;
     height: var(--at-size-control-touch);
+  }
+  .at-topbar__search {
+    min-height: var(--at-size-control-touch);
+  }
+}
+@media (max-width: 599px) and (pointer: coarse) {
+  .at-topbar__search {
+    width: var(--at-size-control-touch);
   }
 }

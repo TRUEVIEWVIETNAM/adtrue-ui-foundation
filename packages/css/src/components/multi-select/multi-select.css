@@ -24,8 +24,10 @@
   display: none;
 }
 .at-multiselect__native:focus {
-  outline: 2px solid var(--at-color-focus-ring);
-  outline-offset: -1px;
+  border-color: var(--at-color-primary);
+  box-shadow: var(--at-shadow-focus);
+  outline: 2px solid transparent;
+  outline-offset: 0;
 }
 .at-multiselect__control {
   box-sizing: border-box;
@@ -42,8 +44,13 @@
 }
 .at-multiselect__control:focus-within {
   border-color: var(--at-color-primary);
-  outline: 2px solid var(--at-color-focus-ring);
-  outline-offset: -1px;
+  box-shadow: var(--at-shadow-focus);
+  outline: 2px solid transparent;
+  outline-offset: 0;
+}
+.at-multiselect__control[aria-invalid="true"]:focus-within {
+  border-color: var(--at-color-danger);
+  box-shadow: var(--at-shadow-focus-danger);
 }
 .at-multiselect__input {
   flex: 1;

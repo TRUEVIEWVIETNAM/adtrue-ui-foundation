@@ -57,7 +57,7 @@
 .at-chip--light {
   --at-chip-on-bg: var(--at-tone-light);
   --at-chip-on-fg: var(--at-tone-light-text);
-  --at-chip-on-border: transparent;
+  --at-chip-on-border: color-mix(in srgb, var(--at-tone-light-text) 22%, transparent);
 }
 .at-chip--outline {
   --at-chip-on-bg: var(--at-color-surface);

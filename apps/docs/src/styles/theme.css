@@ -1,15 +1,36 @@
 /* Starlight chrome mapped onto AdTRUE tokens (tokens come from /adtrue-ui/adtrue.css). */
 :root {
-  /* Starlight Nova draws the chrome; only the UI font follows AdTRUE (Inter). */
+  /* Starlight Nova draws the chrome; align UI font (Inter) and docs scale with AdTRUE density (14px body). */
   --sl-font: var(--at-font-sans);
   --sl-font-mono: var(--at-font-mono);
+  --sl-text-2xs: 0.6875rem;
+  --sl-text-xs: 0.75rem;
+  --sl-text-sm: 0.8125rem;
+  --sl-text-base: 0.875rem;
+  --sl-text-lg: 1rem;
+  --sl-text-xl: 1.125rem;
+  --sl-text-2xl: 1.375rem;
+  --sl-text-3xl: 1.625rem;
+  --sl-text-4xl: 1.75rem;
+  --sl-text-5xl: 1.875rem;
+  --sl-text-body: var(--sl-text-base);
+  --sl-text-body-sm: var(--sl-text-xs);
+  --sl-text-code: var(--sl-text-sm);
+  --sl-text-code-sm: var(--sl-text-xs);
+  --sl-text-h1: 1.75rem;
+  --sl-text-h2: 1.25rem;
+  --sl-text-h3: 1.0625rem;
+  --sl-text-h4: 0.9375rem;
+  --sl-text-h5: 0.875rem;
+  --sl-text-h6: 0.8125rem;
 }
-body { font-feature-settings: "tnum" 1; }
+body { font-size: var(--sl-text-body); font-feature-settings: "tnum" 1; }
 
 .at-doc-table { width: 100%; border-collapse: collapse; font-size: var(--at-font-size-sm); }
 .at-doc-table th, .at-doc-table td { text-align: left; vertical-align: top; padding: var(--at-space-2) var(--at-space-3); border-bottom: 1px solid var(--at-color-border); }
 .at-doc-table th { color: var(--at-color-text-muted); font-weight: var(--at-font-weight-medium); }
-.at-doc-table code { font-size: var(--at-font-size-xs); word-break: break-all; }
+.at-doc-table code { display: inline-block; font-size: var(--at-font-size-xs); word-break: normal; overflow-wrap: break-word; }
+.at-doc-table td:first-child code { white-space: nowrap; }
 .at-doc-scroll { overflow-x: auto; }
 .at-swatch { display: block; width: var(--at-space-12); height: var(--at-space-8); border-radius: var(--at-radius-sm); border: 1px solid var(--at-color-border); background: var(--swatch); }
 .at-doc-bar { height: var(--at-space-3); background: var(--at-color-primary); border-radius: var(--at-radius-sm); width: var(--bar); }

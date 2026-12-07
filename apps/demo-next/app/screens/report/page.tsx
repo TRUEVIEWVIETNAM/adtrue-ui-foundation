@@ -30,7 +30,7 @@ export default function Page() {
         <Chart title="Lượt phát theo ngày" titleId="rp-chart" meta="24/11 – 30/11/2026" ratio="3 / 1" summary="Biểu đồ cột lượt phát từ 24/11 đến 30/11/2026, cao nhất thứ Năm 1.540 lượt">
           <DemoBars />
         </Chart>
-        <Card aria-labelledby="rp-regions">
+        <Card flush aria-labelledby="rp-regions">
           <CardHeader><CardTitle id="rp-regions">Theo khu vực</CardTitle></CardHeader>
           <Table>
             <TableCaption className="at-sr-only">Lượt phát theo khu vực</TableCaption>

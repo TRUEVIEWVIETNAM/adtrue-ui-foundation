@@ -34,10 +34,11 @@
   <div class="at-shell__topbar">
     <header class="at-topbar">
       <a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-menu-2"/></svg></a>
-      <span class="at-topbar__title">Công ty ATT Việt Nam</span>
+      <span class="at-topbar__crumb"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__sep" aria-hidden="true">/</span><span class="at-topbar__current">Trợ lý AI</span></span>
       <span class="at-topbar__spacer"></span>
+      <a class="at-topbar__search" href="list.html" aria-label="Tìm nhanh" data-at-command-open="at-cmd"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span class="at-topbar__search-label">Tìm nhanh</span><kbd class="at-kbd">⌘K</kbd></a>
       <a class="at-topbar__action" href="assistant.html" aria-label="Trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-robot"/></svg></a>
-      <a class="at-topbar__action" href="login.html" aria-label="Tài khoản"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-user"/></svg></a>
+      <a class="at-topbar__action" href="login.html" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" role="img" aria-label="Tài khoản" aria-hidden="true">DK</span></a>
     </header>
   </div>
   <main class="at-shell__main" id="content">
@@ -73,6 +74,7 @@
     </ul></nav>
   </div>
 </dialog>
+<dialog class="at-command" id="at-cmd" aria-label="Tìm nhanh" data-at-command="" data-at-js-only=""><div class="at-command__search"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-command__input" type="text" role="combobox" aria-expanded="true" aria-controls="at-cmd-list" aria-autocomplete="list" aria-label="Tìm trang, màn hình, thao tác" placeholder="Tìm trang, màn hình, thao tác…"></div><ul class="at-command__list" id="at-cmd-list" role="listbox" aria-label="Kết quả"></ul><p class="at-command__empty" hidden>Không có kết quả.</p><script type="application/json" data-at-command-items="">[{"group":"Trang","label":"Tổng quan","href":"dashboard.html"},{"group":"Trang","label":"Màn hình","href":"list.html"},{"group":"Trang","label":"Báo cáo lượt phát","href":"report.html"},{"group":"Thao tác","label":"Tạo playlist","href":"form.html"},{"group":"Thao tác","label":"Trợ lý AI","href":"assistant.html"}]</script></dialog>
 <script>
   // Demo wiring: the page listens to the composer's at:submit and appends messages.
   // A real app sends the text to its assistant service and streams the answer into the last message.

@@ -57,11 +57,11 @@ describe("docs site build", () => {
     expect(readFileSync(join(outRoot, "llms.txt"), "utf8")).toBe(readFileSync(join(repo, "ai", "llms.txt"), "utf8"));
   });
 
-  it("vietnamese default, english under /en", () => {
-    const vi = readFileSync(join(outRoot, "foundations", "colors", "index.html"), "utf8");
-    const en = readFileSync(join(outRoot, "en", "foundations", "colors", "index.html"), "utf8");
-    expect(vi).toMatch(/<html[^>]*lang="vi"/);
+  it("english default, vietnamese under /vi", () => {
+    const en = readFileSync(join(outRoot, "foundations", "colors", "index.html"), "utf8");
+    const vi = readFileSync(join(outRoot, "vi", "foundations", "colors", "index.html"), "utf8");
     expect(en).toMatch(/<html[^>]*lang="en"/);
+    expect(vi).toMatch(/<html[^>]*lang="vi"/);
   });
 
   it("color page lists every semantic token", () => {
@@ -94,10 +94,10 @@ describe("docs site build", () => {
     expect(existsSync(join(outRoot, "adtrue-ui", "icons", "sprite.svg"))).toBe(true);
   });
 
-  it("every component has vi and en pages", () => {
+  it("every component has en and vi pages", () => {
     for (const c of components) {
       expect(existsSync(join(outRoot, "components", c.name, "index.html")), c.name).toBe(true);
-      expect(existsSync(join(outRoot, "en", "components", c.name, "index.html")), c.name).toBe(true);
+      expect(existsSync(join(outRoot, "vi", "components", c.name, "index.html")), c.name).toBe(true);
     }
   });
 
@@ -121,26 +121,26 @@ describe("docs site build", () => {
   });
 
   it("component pages link their Mantine reference", () => {
-    for (const lang of ["", "en/"]) expect(readFileSync(join(outRoot, lang, "components", "button", "index.html"), "utf8")).toContain("https://mantine.dev/core/button/");
+    for (const lang of ["", "vi/"]) expect(readFileSync(join(outRoot, lang, "components", "button", "index.html"), "utf8")).toContain("https://mantine.dev/core/button/");
   });
 
-  it("getting started credits Mantine in vi and en", () => {
-    for (const lang of ["", "en/"]) expect(readFileSync(join(outRoot, lang, "getting-started", "index.html"), "utf8")).toContain("https://mantine.dev");
+  it("getting started credits Mantine in en and vi", () => {
+    for (const lang of ["", "vi/"]) expect(readFileSync(join(outRoot, lang, "getting-started", "index.html"), "utf8")).toContain("https://mantine.dev");
     // Versioning policy (F7) on Getting started, both locales.
-    expect(readFileSync(join(outRoot, "getting-started", "index.html"), "utf8")).toMatch(/<h2[^>]*>Chính sách phiên bản/);
-    expect(readFileSync(join(outRoot, "en", "getting-started", "index.html"), "utf8")).toMatch(/<h2[^>]*>Versioning policy/);
+    expect(readFileSync(join(outRoot, "getting-started", "index.html"), "utf8")).toMatch(/<h2[^>]*>Versioning policy/);
+    expect(readFileSync(join(outRoot, "vi", "getting-started", "index.html"), "utf8")).toMatch(/<h2[^>]*>Chính sách phiên bản/);
   });
 
   it("props table lists variant", () => {
     const page = readFileSync(join(outRoot, "components", "button", "index.html"), "utf8");
     expect(page).toMatch(/<table class="at-doc-table"[^]*?<code>variant<\/code>[^]*?&quot;filled&quot;/);
-    expect(readFileSync(join(outRoot, "en", "components", "button", "index.html"), "utf8")).toContain('id="props"');
+    expect(readFileSync(join(outRoot, "vi", "components", "button", "index.html"), "utf8")).toContain('id="props"');
   });
 
-  it("every screen has vi and en pages", () => {
+  it("every screen has en and vi pages", () => {
     for (const sc of screens) {
       expect(existsSync(join(outRoot, "screens", sc.id, "index.html")), sc.id).toBe(true);
-      expect(existsSync(join(outRoot, "en", "screens", sc.id, "index.html")), sc.id).toBe(true);
+      expect(existsSync(join(outRoot, "vi", "screens", sc.id, "index.html")), sc.id).toBe(true);
     }
   });
 
@@ -158,40 +158,40 @@ describe("docs site build", () => {
     expect(text).toContain("DashboardContent");
   });
 
-  it("names stay English in the vietnamese docs: every page title and sidebar label matches its /en twin", () => {
-    const pages = files(outRoot, ".html").map((f) => f.slice(outRoot.length + 1)).filter((f) => f !== "404.html" && !f.startsWith("en/") && f !== "index.html");
+  it("names stay English in the vietnamese docs: every page title and sidebar label matches its English twin", () => {
+    const pages = files(outRoot, ".html").map((f) => f.slice(outRoot.length + 1)).filter((f) => f !== "404.html" && !f.startsWith("vi/") && f !== "index.html");
     const read = (f: string) => parseHTML(readFileSync(join(outRoot, f), "utf8")).document;
     const sidebar = (d: Document) => [...d.querySelectorAll("#starlight__sidebar a, #starlight__sidebar summary")].map((a) => norm(a.textContent ?? ""));
     for (const f of pages) {
-      const vi = read(f);
-      const en = read(`en/${f}`);
+      const en = read(f);
+      const vi = read(`vi/${f}`);
       expect(norm(vi.querySelector("h1")?.textContent ?? ""), f).toBe(norm(en.querySelector("h1")?.textContent ?? ""));
       expect(sidebar(vi), f).toEqual(sidebar(en));
     }
-    expect(norm(read("components/divider/index.html").querySelector("h1")!.textContent!)).toBe("Divider");
+    expect(norm(read("vi/components/divider/index.html").querySelector("h1")!.textContent!)).toBe("Divider");
   });
 
   it("guide pages exist in both locales with English h1", () => {
     const h1 = (f: string) => norm(parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document.querySelector("h1")?.textContent ?? "");
     for (const p of ["foundations/principles", "ui-patterns/navigation", "scenarios/create", "ui-patterns", "scenarios"]) {
       expect(existsSync(join(outRoot, p, "index.html")), p).toBe(true);
-      expect(existsSync(join(outRoot, "en", p, "index.html")), `en/${p}`).toBe(true);
+      expect(existsSync(join(outRoot, "vi", p, "index.html")), `vi/${p}`).toBe(true);
     }
     expect(h1("ui-patterns/navigation")).toBe("Navigation");
-    expect(h1("en/ui-patterns/navigation")).toBe("Navigation");
+    expect(h1("vi/ui-patterns/navigation")).toBe("Navigation");
     expect(h1("ui-patterns")).toBe("UI patterns");
     expect(h1("scenarios")).toBe("Scenarios");
   });
 
   it("guide sections use the page language; Built from and Related close the page", () => {
-    const vi = readFileSync(join(outRoot, "ui-patterns", "navigation", "index.html"), "utf8");
-    const en = readFileSync(join(outRoot, "en", "ui-patterns", "navigation", "index.html"), "utf8");
+    const en = readFileSync(join(outRoot, "ui-patterns", "navigation", "index.html"), "utf8");
+    const vi = readFileSync(join(outRoot, "vi", "ui-patterns", "navigation", "index.html"), "utf8");
     for (const t of ["Mục đích", "Cấu tạo", "Quy tắc", "Nên và không nên", "Trợ năng", "Mở rộng", "Ghép từ", "Đọc tiếp"]) expect(vi, t).toMatch(new RegExp(`<h2[^>]*>${t}`));
     for (const t of ["Intent", "Anatomy", "Rules", "Do and don(?:'|&#39;|’)t", "Accessibility", "Extending", "Built from", "Related"]) expect(en, t).toMatch(new RegExp(`<h2[^>]*>${t}`));
-    expect(vi).toContain('href="/components/breadcrumb/"');
-    expect(en).toContain('href="/en/components/breadcrumb/"');
-    expect(vi).toContain('href="/foundations/principles/"');
-    expect(en).toContain('href="/en/foundations/principles/"');
+    expect(en).toContain('href="/components/breadcrumb/"');
+    expect(vi).toContain('href="/vi/components/breadcrumb/"');
+    expect(en).toContain('href="/foundations/principles/"');
+    expect(vi).toContain('href="/vi/foundations/principles/"');
   });
 
   it("sidebar order: Principles first in Foundations; UI patterns and Scenarios before Components", () => {
@@ -204,11 +204,16 @@ describe("docs site build", () => {
   });
 
   it("dont examples are marked, say why and list the broken rules", () => {
-    const html = readFileSync(join(outRoot, "ui-patterns", "navigation", "index.html"), "utf8");
-    expect(html).toContain("data-at-dont");
-    expect(html).toContain("AT-ARIA-01");
-    expect(decode(html)).toContain("Trình đọc màn hình chỉ đọc được");
-    expect(html).toMatch(/Không nên/);
+    const en = readFileSync(join(outRoot, "ui-patterns", "navigation", "index.html"), "utf8");
+    expect(en).toContain("data-at-dont");
+    expect(en).toContain("AT-ARIA-01");
+    expect(decode(en)).toContain("Screen readers announce only");
+    expect(en).toMatch(/Don(?:'|&#39;|’)t/);
+    const vi = readFileSync(join(outRoot, "vi", "ui-patterns", "navigation", "index.html"), "utf8");
+    expect(vi).toContain("data-at-dont");
+    expect(vi).toContain("AT-ARIA-01");
+    expect(decode(vi)).toContain("Trình đọc màn hình chỉ đọc được");
+    expect(vi).toMatch(/Không nên/);
   });
 
   it("guide examples and links carry the base under /ui/", () => {
@@ -222,9 +227,9 @@ describe("docs site build", () => {
   });
 
   it("component page links the guides that use it", () => {
-    const vi = readFileSync(join(outRoot, "components", "bottom-nav", "index.html"), "utf8");
-    expect(vi).toContain('href="/ui-patterns/navigation/"');
-    expect(readFileSync(join(outRoot, "en", "components", "bottom-nav", "index.html"), "utf8")).toContain('href="/en/ui-patterns/navigation/"');
+    const en = readFileSync(join(outRoot, "components", "bottom-nav", "index.html"), "utf8");
+    expect(en).toContain('href="/ui-patterns/navigation/"');
+    expect(readFileSync(join(outRoot, "vi", "components", "bottom-nav", "index.html"), "utf8")).toContain('href="/vi/ui-patterns/navigation/"');
   });
 
   it("sidebar lists all components", () => {
@@ -234,7 +239,7 @@ describe("docs site build", () => {
 
   it("Chart page has live Chart.js examples, loaded from the docs' own dist (spec 2026-12-04-transcoder-feedback-1.8 §7)", () => {
     for (const [out, base] of [[outRoot, "/"], [outSub, "/ui/"]] as const) {
-      for (const lang of ["", "en/"]) {
+      for (const lang of ["", "vi/"]) {
         const page = readFileSync(join(out, lang, "components", "chart", "index.html"), "utf8");
         const { document } = parseHTML(page);
         const gallery = document.querySelector(".at-doc-chart-gallery");
@@ -265,7 +270,7 @@ describe("docs site build", () => {
 
   it("download page links every release asset", () => {
     const v = releaseVersion(repo);
-    for (const page of [join(outRoot, "download", "index.html"), join(outRoot, "en", "download", "index.html")]) {
+    for (const page of [join(outRoot, "download", "index.html"), join(outRoot, "vi", "download", "index.html")]) {
       const html = readFileSync(page, "utf8");
       for (const name of assetNames(v)) expect(html, `${page}: ${name}`).toContain(releaseUrl(v, name));
       expect(html, page).toContain("adtrue-ui init");
@@ -282,16 +287,16 @@ describe("docs site build", () => {
   it("changelog page shows the current version", () => {
     const v = releaseVersion(repo);
     expect(readFileSync(join(outRoot, "changelog", "index.html"), "utf8")).toContain(v);
-    expect(readFileSync(join(outRoot, "en", "changelog", "index.html"), "utf8")).toContain(v);
+    expect(readFileSync(join(outRoot, "vi", "changelog", "index.html"), "utf8")).toContain(v);
   });
 
   it("header shows the version badge, linking to the changelog", () => {
     const v = releaseVersion(repo);
     const cases: [string, string][] = [
       [join(outRoot, "index.html"), "/changelog/"],
-      [join(outRoot, "en", "index.html"), "/en/changelog/"],
+      [join(outRoot, "vi", "index.html"), "/vi/changelog/"],
       [join(outRoot, "components", "button", "index.html"), "/changelog/"],
-      [join(outSub, "en", "components", "button", "index.html"), "/ui/en/changelog/"],
+      [join(outSub, "vi", "components", "button", "index.html"), "/ui/vi/changelog/"],
     ];
     for (const [page, href] of cases) {
       const { document } = parseHTML(readFileSync(page, "utf8"));
@@ -303,14 +308,14 @@ describe("docs site build", () => {
     }
   });
 
-  it("every page has an English twin without Vietnamese prose", () => {
+  it("every page has an English default twin without Vietnamese prose", () => {
     const VI = /[ạảãàáâậầấẩẫăắằặẳẵđêềếệểễơờớợởỡưừứựửữộồốổỗịỉĩìíọỏõòóụủũùúỵỷỹỳýẹẻẽèé]/i;
     const pages = files(outRoot, ".html").map((f) => f.slice(outRoot.length + 1)).filter((f) => f !== "404.html");
-    const vi = pages.filter((f) => !f.startsWith("en/"));
-    const missing = vi.filter((f) => !pages.includes(`en/${f}`));
+    const enPages = pages.filter((f) => !f.startsWith("vi/"));
+    const missing = enPages.filter((f) => !pages.includes(`vi/${f}`));
     expect(missing).toEqual([]);
     const leaks: string[] = [];
-    for (const f of pages.filter((p) => p.startsWith("en/") && !p.startsWith("en/changelog/"))) {
+    for (const f of enPages.filter((p) => !p.startsWith("changelog/"))) {
       const { document } = parseHTML(readFileSync(join(outRoot, f), "utf8"));
       const main = document.querySelector("main");
       if (!main) continue;

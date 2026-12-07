@@ -45,7 +45,8 @@ export default defineComponent({
     "select",
     "sort",
     "num",
-    "actions"
+    "actions",
+    "sub"
   ],
   "extraClasses": [
     "at-table-wrap"

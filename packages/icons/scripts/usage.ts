@@ -8,7 +8,7 @@ const MARKUP_DIRS = ["packages/css/src", "packages/js/src", "packages/react/src"
 const CODE_DIRS = ["packages/js/src", "packages/react/src", "packages/react/examples", "apps/demo-next/app"];
 const SKIP = new Set(["node_modules", "dist", ".astro", ".next"]);
 /** Generated docs pages copy guide/component content; reading the sources is enough. */
-const SKIP_PATHS = ["apps/docs/src/content/docs/components", "apps/docs/src/content/docs/en/components", "apps/docs/src/content/docs/screens", "apps/docs/src/content/docs/en/screens", "apps/docs/src/content/docs/ui-patterns", "apps/docs/src/content/docs/en/ui-patterns", "apps/docs/src/content/docs/scenarios", "apps/docs/src/content/docs/en/scenarios"];
+const SKIP_PATHS = ["apps/docs/src/content/docs/components", "apps/docs/src/content/docs/vi/components", "apps/docs/src/content/docs/screens", "apps/docs/src/content/docs/vi/screens", "apps/docs/src/content/docs/ui-patterns", "apps/docs/src/content/docs/vi/ui-patterns", "apps/docs/src/content/docs/scenarios", "apps/docs/src/content/docs/vi/scenarios"];
 const TEXT = /\.(html|css|ts|tsx|astro|mdx?|php|gohtml|json|svg|js)$/;
 
 function files(repo: string, dir: string): string[] {

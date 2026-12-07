@@ -3,8 +3,8 @@ title: Elevation
 ---
 import TokenTable from '../../../components/TokenTable.astro';
 
-Giao diện phẳng: khối tách nhau bằng viền 1px, **không đổ bóng ở trạng thái tĩnh**. Bóng chỉ dùng cho lớp nổi (menu, popover, tooltip) và hộp thoại.
+Standalone containers (`at-card`, `at-stats`, `at-table`) separate from the page canvas with a 1px border and a hairline contact shadow `--at-shadow-xs` (use `at-card--flat` / `<Card flat>` when nesting flat, or `at-card--shadow` to lift with `--at-shadow-sm`); buttons use `--at-shadow-control` / `--at-shadow-control-filled`; text/select inputs use the `--at-shadow-focus` halo; composers stay flat at rest; floating layers (menus, popovers, tooltips, dialogs) use `--at-shadow-md` through `--at-shadow-xl`.
 
-<TokenTable lang="vi" group="shadow-" sample="shadow" />
+<TokenTable lang="en" group="shadow-" sample="shadow" />
 
-<TokenTable lang="vi" group="z-" />
+<TokenTable lang="en" group="z-" />

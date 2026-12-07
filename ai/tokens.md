@@ -33,10 +33,10 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | Token | CSS variable | Light | Dark | Use for | Avoid |
 |---|---|---|---|---|---|
 | color-backdrop | `--at-color-backdrop` | `rgb(0 0 0 / 0.4)` | `rgb(0 0 0 / 0.6)` | modal dialog and drawer backdrop only | any surface, text or border |
-| color-bg | `--at-color-bg` | `#fafafa` | `#09090b` | page background behind surfaces | cards, inputs, dialogs |
-| color-border | `--at-color-border` | `#e4e4e7` | `#27272a` | 1px borders of cards, tables, menus and dividers | input and control outlines (use border-input), text, icons |
-| color-border-input | `--at-color-border-input` | `#d4d4d8` | `#3f3f46` | resting outline of inputs, selects, textareas, default buttons and chips (Mantine-light, below 3:1 by design; no hover change, focus uses primary + focus ring) | cards, tables, dividers |
-| color-border-strong | `--at-color-border-strong` | `#71717a` | `#71717a` | checkbox/radio outline, meaningful separators | decorative dividers |
+| color-bg | `--at-color-bg` | `#f3f5f9` | `#0b0e14` | page background behind surfaces | cards, inputs, dialogs |
+| color-border | `--at-color-border` | `#e2e8f0` | `#242b3d` | 1px borders of cards, tables, menus and dividers | input and control outlines (use border-input), text, icons |
+| color-border-input | `--at-color-border-input` | `#cbd5e1` | `#334155` | resting outline of inputs, selects, textareas, default buttons and chips (Mantine-light, below 3:1 by design; no hover change, focus uses primary + focus halo) | cards, tables, dividers |
+| color-border-strong | `--at-color-border-strong` | `#64748b` | `#64748b` | checkbox/radio outline, meaningful separators | decorative dividers |
 | color-chart-1 | `--at-color-chart-1` | `#5b3cc4` | `#a48bff` | data series 1 in charts, in order | UI chrome, text, status |
 | color-chart-2 | `--at-color-chart-2` | `#3b82f6` | `#60a5fa` | data series 2 in charts, in order | UI chrome, text, status |
 | color-chart-3 | `--at-color-chart-3` | `#0891b2` | `#22d3ee` | data series 3 in charts, in order | UI chrome, text, status |
@@ -48,62 +48,63 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | color-danger | `--at-color-danger` | `#dc2626` | `#ef4444` | error / destructive status dot, icon, small indicator | filled cards, large blocks, body text |
 | color-danger-filled | `--at-color-danger-filled` | `#dc2626` | `#ef4444` | solid background of the filled variant (danger): primary action, selected item, badge / indicator / theme icon that must stand out | alerts, notifications, chips, large areas |
 | color-danger-filled-hover | `--at-color-danger-filled-hover` | `#b91c1c` | `#f87171` | hover background of a filled danger control | resting backgrounds |
-| color-danger-light | `--at-color-danger-light` | `#fef2f2` | `#7f1d1d` | tinted background of the light variant (danger): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
-| color-danger-light-hover | `--at-color-danger-light-hover` | `#fee2e2` | `#8f1f1f` | hover / pressed background of a light danger control | resting backgrounds |
-| color-danger-light-text | `--at-color-danger-light-text` | `#b91c1c` | `#fee2e2` | text and icons on danger-light / danger-light-hover; danger message text | text on surface when a muted color is meant |
-| color-danger-on-filled | `--at-color-danger-on-filled` | `#ffffff` | `#09090b` | text and icons on danger-filled / danger-filled-hover | text on other backgrounds |
-| color-focus-ring | `--at-color-focus-ring` | `#5b3cc4` | `#9c95eb` | 2px focus outline of every interactive element | decoration |
-| color-gray-filled | `--at-color-gray-filled` | `#3f3f46` | `#d4d4d8` | solid background of the filled variant (gray): primary action, selected item, badge / indicator / theme icon that must stand out | alerts, notifications, chips, large areas |
-| color-gray-filled-hover | `--at-color-gray-filled-hover` | `#27272a` | `#e4e4e7` | hover background of a filled gray control | resting backgrounds |
-| color-gray-light | `--at-color-gray-light` | `#f4f4f5` | `#27272a` | tinted background of the light variant (gray): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
-| color-gray-light-hover | `--at-color-gray-light-hover` | `#e4e4e7` | `#3f3f46` | hover / pressed background of a light gray control | resting backgrounds |
-| color-gray-light-text | `--at-color-gray-light-text` | `#27272a` | `#f4f4f5` | text and icons on gray-light / gray-light-hover; gray message text | text on surface when a muted color is meant |
-| color-gray-on-filled | `--at-color-gray-on-filled` | `#ffffff` | `#09090b` | text and icons on gray-filled / gray-filled-hover | text on other backgrounds |
+| color-danger-light | `--at-color-danger-light` | `#fef2f2` | `#36161b` | tinted background of the light variant (danger): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
+| color-danger-light-hover | `--at-color-danger-light-hover` | `#fee2e2` | `#471d24` | hover / pressed background of a light danger control | resting backgrounds |
+| color-danger-light-text | `--at-color-danger-light-text` | `#b91c1c` | `#fecaca` | text and icons on danger-light / danger-light-hover; danger message text | text on surface when a muted color is meant |
+| color-danger-on-filled | `--at-color-danger-on-filled` | `#ffffff` | `#0b0e14` | text and icons on danger-filled / danger-filled-hover | text on other backgrounds |
+| color-focus-ring | `--at-color-focus-ring` | `#5b3cc4` | `#8f77f0` | 2px focus outline of action and navigation controls | decoration |
+| color-gray-filled | `--at-color-gray-filled` | `#334155` | `#cbd5e1` | solid background of the filled variant (gray): primary action, selected item, badge / indicator / theme icon that must stand out | alerts, notifications, chips, large areas |
+| color-gray-filled-hover | `--at-color-gray-filled-hover` | `#1e2538` | `#e2e8f0` | hover background of a filled gray control | resting backgrounds |
+| color-gray-light | `--at-color-gray-light` | `#f1f5f9` | `#1e2536` | tinted background of the light variant (gray): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
+| color-gray-light-hover | `--at-color-gray-light-hover` | `#e2e8f0` | `#283146` | hover / pressed background of a light gray control | resting backgrounds |
+| color-gray-light-text | `--at-color-gray-light-text` | `#334155` | `#e2e8f0` | text and icons on gray-light / gray-light-hover; gray message text | text on surface when a muted color is meant |
+| color-gray-on-filled | `--at-color-gray-on-filled` | `#ffffff` | `#0b0e14` | text and icons on gray-filled / gray-filled-hover | text on other backgrounds |
 | color-info | `--at-color-info` | `#2563eb` | `#3b82f6` | informational status dot, icon, small indicator | filled cards, large blocks, body text |
 | color-info-filled | `--at-color-info-filled` | `#2563eb` | `#3b82f6` | solid background of the filled variant (info): primary action, selected item, badge / indicator / theme icon that must stand out | alerts, notifications, chips, large areas |
 | color-info-filled-hover | `--at-color-info-filled-hover` | `#1d4ed8` | `#60a5fa` | hover background of a filled info control | resting backgrounds |
-| color-info-light | `--at-color-info-light` | `#eff6ff` | `#1e3a8a` | tinted background of the light variant (info): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
-| color-info-light-hover | `--at-color-info-light-hover` | `#dbeafe` | `#1e3f8f` | hover / pressed background of a light info control | resting backgrounds |
-| color-info-light-text | `--at-color-info-light-text` | `#1d4ed8` | `#dbeafe` | text and icons on info-light / info-light-hover; info message text | text on surface when a muted color is meant |
-| color-info-on-filled | `--at-color-info-on-filled` | `#ffffff` | `#09090b` | text and icons on info-filled / info-filled-hover | text on other backgrounds |
-| color-link | `--at-color-link` | `#5b3cc4` | `#bcb8fb` | inline links | buttons, headings |
-| color-primary | `--at-color-primary` | `#5b3cc4` | `#9c95eb` | primary button, selected nav item, links, focus | large backgrounds, cards, headings, more than ~5% of the screen |
-| color-primary-active | `--at-color-primary-active` | `#3a2087` | `#d7d6ff` | pressed state of primary button | static elements |
-| color-primary-filled | `--at-color-primary-filled` | `#5b3cc4` | `#9c95eb` | solid background of the filled variant (primary): primary action, selected item, badge / indicator / theme icon that must stand out | alerts, notifications, chips, large areas |
-| color-primary-filled-hover | `--at-color-primary-filled-hover` | `#492da3` | `#bcb8fb` | hover background of a filled primary control | resting backgrounds |
-| color-primary-hover | `--at-color-primary-hover` | `#492da3` | `#bcb8fb` | hover state of primary button | static elements |
-| color-primary-light | `--at-color-primary-light` | `#f4f4ff` | `#190348` | tinted background of the light variant (primary): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
-| color-primary-light-hover | `--at-color-primary-light-hover` | `#e9e9ff` | `#2b136b` | hover / pressed background of a light primary control | resting backgrounds |
-| color-primary-light-text | `--at-color-primary-light-text` | `#492da3` | `#d7d6ff` | text and icons on primary-light / primary-light-hover; primary message text | text on surface when a muted color is meant |
-| color-primary-on-filled | `--at-color-primary-on-filled` | `#ffffff` | `#09090b` | text and icons on primary-filled / primary-filled-hover | text on other backgrounds |
-| color-sidebar-active-bg | `--at-color-sidebar-active-bg` | `#2e2468` | `#2e2468` | active nav item background in the sidebar | outside the sidebar |
+| color-info-light | `--at-color-info-light` | `#eff6ff` | `#142442` | tinted background of the light variant (info): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
+| color-info-light-hover | `--at-color-info-light-hover` | `#dbeafe` | `#1b3057` | hover / pressed background of a light info control | resting backgrounds |
+| color-info-light-text | `--at-color-info-light-text` | `#1d4ed8` | `#bfdbfe` | text and icons on info-light / info-light-hover; info message text | text on surface when a muted color is meant |
+| color-info-on-filled | `--at-color-info-on-filled` | `#ffffff` | `#0b0e14` | text and icons on info-filled / info-filled-hover | text on other backgrounds |
+| color-link | `--at-color-link` | `#5b3cc4` | `#c4b5fd` | inline links | buttons, headings |
+| color-primary | `--at-color-primary` | `#5b3cc4` | `#8f77f0` | primary button, selected nav item, links, focus | large backgrounds, cards, headings, more than ~5% of the screen |
+| color-primary-active | `--at-color-primary-active` | `#3a2087` | `#c4b5fd` | pressed state of primary button | static elements |
+| color-primary-filled | `--at-color-primary-filled` | `#5b3cc4` | `#8f77f0` | solid background of the filled variant (primary): primary action, selected item, badge / indicator / theme icon that must stand out | alerts, notifications, chips, large areas |
+| color-primary-filled-hover | `--at-color-primary-filled-hover` | `#4c2fb0` | `#a792f6` | hover background of a filled primary control | resting backgrounds |
+| color-primary-hover | `--at-color-primary-hover` | `#4c2fb0` | `#a792f6` | hover state of primary button | static elements |
+| color-primary-light | `--at-color-primary-light` | `#f3f0ff` | `#211947` | tinted background of the light variant (primary): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
+| color-primary-light-hover | `--at-color-primary-light-hover` | `#e8e2ff` | `#2c225e` | hover / pressed background of a light primary control | resting backgrounds |
+| color-primary-light-text | `--at-color-primary-light-text` | `#4c2fb0` | `#ddd6fe` | text and icons on primary-light / primary-light-hover; primary message text | text on surface when a muted color is meant |
+| color-primary-on-filled | `--at-color-primary-on-filled` | `#ffffff` | `#0b0e14` | text and icons on primary-filled / primary-filled-hover | text on other backgrounds |
+| color-sidebar-accent | `--at-color-sidebar-accent` | `#a78bfa` | `#a78bfa` | 3px active bar and active icon tint in the sidebar | outside the sidebar |
+| color-sidebar-active-bg | `--at-color-sidebar-active-bg` | `#2b2163` | `#261e57` | active nav item background in the sidebar | outside the sidebar |
 | color-sidebar-active-text | `--at-color-sidebar-active-text` | `#ffffff` | `#ffffff` | active nav item text in the sidebar | outside the sidebar |
-| color-sidebar-bg | `--at-color-sidebar-bg` | `#1b1440` | `#1b1440` | app sidebar and brand panel of sign-in page only | content areas, cards, buttons |
+| color-sidebar-bg | `--at-color-sidebar-bg` | `#1b1440` | `#130e30` | app sidebar and brand panel of sign-in page only | content areas, cards, buttons |
 | color-sidebar-focus-ring | `--at-color-sidebar-focus-ring` | `#bcb8fb` | `#bcb8fb` | focus outline of nav items inside the sidebar | outside the sidebar |
-| color-sidebar-text | `--at-color-sidebar-text` | `#c9c4e6` | `#c9c4e6` | nav item text and icons in the sidebar | outside the sidebar |
+| color-sidebar-text | `--at-color-sidebar-text` | `#cbd5e1` | `#cbd5e1` | nav item text and icons in the sidebar | outside the sidebar |
 | color-sidebar-text-muted | `--at-color-sidebar-text-muted` | `#8a83b8` | `#8a83b8` | sidebar section titles | nav item labels |
 | color-success | `--at-color-success` | `#16a34a` | `#22c55e` | success / online status dot, icon, small indicator | filled cards, large blocks, body text |
 | color-success-filled | `--at-color-success-filled` | `#15803d` | `#22c55e` | solid background of the filled variant (success): primary action, selected item, badge / indicator / theme icon that must stand out | alerts, notifications, chips, large areas |
 | color-success-filled-hover | `--at-color-success-filled-hover` | `#166534` | `#4ade80` | hover background of a filled success control | resting backgrounds |
-| color-success-light | `--at-color-success-light` | `#f0fdf4` | `#14532d` | tinted background of the light variant (success): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
-| color-success-light-hover | `--at-color-success-light-hover` | `#dcfce7` | `#1c5b36` | hover / pressed background of a light success control | resting backgrounds |
-| color-success-light-text | `--at-color-success-light-text` | `#15803d` | `#dcfce7` | text and icons on success-light / success-light-hover; success message text | text on surface when a muted color is meant |
-| color-success-on-filled | `--at-color-success-on-filled` | `#ffffff` | `#09090b` | text and icons on success-filled / success-filled-hover | text on other backgrounds |
-| color-surface | `--at-color-surface` | `#ffffff` | `#18181b` | cards, tables, inputs, dialogs, menus | page background |
-| color-surface-hover | `--at-color-surface-hover` | `#f4f4f5` | `#27272a` | hover state of rows, menu items, ghost buttons | static backgrounds |
-| color-surface-selected | `--at-color-surface-selected` | `#f4f4ff` | `#190348` | selected row or item background | decoration, hover |
-| color-surface-subtle | `--at-color-surface-subtle` | `#fafafa` | `#09090b` | table header, secondary panel, code block | primary content areas |
-| color-text | `--at-color-text` | `#18181b` | `#fafafa` | body text, headings, table cells | text on primary or sidebar |
-| color-text-muted | `--at-color-text-muted` | `#6a6a73` | `#a1a1aa` | secondary text: labels, captions, column headers, meta, placeholders | primary content, disabled state |
-| color-text-on-primary | `--at-color-text-on-primary` | `#ffffff` | `#09090b` | text and icons on primary backgrounds | text on surface |
-| color-text-subtle | `--at-color-text-subtle` | `#a1a1aa` | `#71717a` | disabled text and decorative glyphs only | placeholders and any text that must be read (fails AA) |
+| color-success-light | `--at-color-success-light` | `#ecfdf5` | `#0f2e24` | tinted background of the light variant (success): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
+| color-success-light-hover | `--at-color-success-light-hover` | `#d1fae5` | `#153d30` | hover / pressed background of a light success control | resting backgrounds |
+| color-success-light-text | `--at-color-success-light-text` | `#047857` | `#a7f3d0` | text and icons on success-light / success-light-hover; success message text | text on surface when a muted color is meant |
+| color-success-on-filled | `--at-color-success-on-filled` | `#ffffff` | `#0b0e14` | text and icons on success-filled / success-filled-hover | text on other backgrounds |
+| color-surface | `--at-color-surface` | `#ffffff` | `#131722` | cards, tables, inputs, dialogs, menus | page background |
+| color-surface-hover | `--at-color-surface-hover` | `#eef2f7` | `#1e2538` | hover state of rows, menu items, ghost buttons | static backgrounds |
+| color-surface-selected | `--at-color-surface-selected` | `#f3f0ff` | `#211947` | selected row or item background | decoration, hover |
+| color-surface-subtle | `--at-color-surface-subtle` | `#f8fafc` | `#1a2030` | table header, secondary panel, code block | primary content areas |
+| color-text | `--at-color-text` | `#0f172a` | `#f1f5f9` | body text, headings, table cells | text on primary or sidebar |
+| color-text-muted | `--at-color-text-muted` | `#526075` | `#94a3b8` | secondary text: labels, captions, column headers, meta, placeholders | primary content, disabled state |
+| color-text-on-primary | `--at-color-text-on-primary` | `#ffffff` | `#0b0e14` | text and icons on primary backgrounds | text on surface |
+| color-text-subtle | `--at-color-text-subtle` | `#94a3b8` | `#64748b` | disabled text and decorative glyphs only | placeholders and any text that must be read (fails AA) |
 | color-warning | `--at-color-warning` | `#d97706` | `#f59e0b` | warning status dot, icon, small indicator | filled cards, large blocks, body text |
 | color-warning-filled | `--at-color-warning-filled` | `#f59e0b` | `#f59e0b` | solid background of the filled variant (warning): primary action, selected item, badge / indicator / theme icon that must stand out | alerts, notifications, chips, large areas |
 | color-warning-filled-hover | `--at-color-warning-filled-hover` | `#d97706` | `#fbbf24` | hover background of a filled warning control | resting backgrounds |
-| color-warning-light | `--at-color-warning-light` | `#fffbeb` | `#78350f` | tinted background of the light variant (warning): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
-| color-warning-light-hover | `--at-color-warning-light-hover` | `#fef3c7` | `#7c3d0d` | hover / pressed background of a light warning control | resting backgrounds |
-| color-warning-light-text | `--at-color-warning-light-text` | `#b45309` | `#fef3c7` | text and icons on warning-light / warning-light-hover; warning message text | text on surface when a muted color is meant |
-| color-warning-on-filled | `--at-color-warning-on-filled` | `#09090b` | `#09090b` | text and icons on warning-filled / warning-filled-hover | text on other backgrounds |
+| color-warning-light | `--at-color-warning-light` | `#fffbeb` | `#33220d` | tinted background of the light variant (warning): badge, alert, notification, chip, secondary button, theme icon | page or card backgrounds, large areas |
+| color-warning-light-hover | `--at-color-warning-light-hover` | `#fef3c7` | `#452e12` | hover / pressed background of a light warning control | resting backgrounds |
+| color-warning-light-text | `--at-color-warning-light-text` | `#b45309` | `#fde68a` | text and icons on warning-light / warning-light-hover; warning message text | text on surface when a muted color is meant |
+| color-warning-on-filled | `--at-color-warning-on-filled` | `#0b0e14` | `#0b0e14` | text and icons on warning-filled / warning-filled-hover | text on other backgrounds |
 
 ## Typography
 
@@ -181,11 +182,15 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 
 | Token | CSS variable | Light | Dark | Use for | Avoid |
 |---|---|---|---|---|---|
-| shadow-lg | `--at-shadow-lg` | `0 1px 3px rgb(0 0 0 / 0.05), 0 28px 23px -7px rgb(0 0 0 / 0.08), 0 12px 12px -7px rgb(0 0 0 / 0.06)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 28px 23px -7px rgb(0 0 0 / 0.45), 0 12px 12px -7px rgb(0 0 0 / 0.35)` | Toasts and floating notifications |  |
-| shadow-md | `--at-shadow-md` | `0 1px 3px rgb(0 0 0 / 0.05), 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 10px 10px -5px rgb(0 0 0 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.04)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 20px 25px -5px rgb(0 0 0 / 0.45), 0 10px 10px -5px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.06)` | Menus, popovers, hover cards, tooltips |  |
-| shadow-sm | `--at-shadow-sm` | `0 1px 3px rgb(0 0 0 / 0.05), 0 10px 15px -5px rgb(0 0 0 / 0.05), 0 7px 7px -5px rgb(0 0 0 / 0.04)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 10px 15px -5px rgb(0 0 0 / 0.35), 0 7px 7px -5px rgb(0 0 0 / 0.3)` | Hovered clickable cards, input dropdowns |  |
-| shadow-xl | `--at-shadow-xl` | `0 1px 3px rgb(0 0 0 / 0.05), 0 36px 28px -7px rgb(0 0 0 / 0.12), 0 17px 17px -7px rgb(0 0 0 / 0.1)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 36px 28px -7px rgb(0 0 0 / 0.55), 0 17px 17px -7px rgb(0 0 0 / 0.45)` | Dialogs and drawers |  |
-| shadow-xs | `--at-shadow-xs` | `0 1px 3px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.1)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 1px 2px rgb(0 0 0 / 0.4)` | Opt-in card shadow (at-card--shadow), checked segmented item, slider thumb |  |
+| shadow-control | `--at-shadow-control` | `0 1px 2px rgb(15 23 42 / 0.05)` | `0 1px 2px rgb(0 0 0 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.05)` | Subtle resting contact shadow on default buttons and icon buttons |  |
+| shadow-control-filled | `--at-shadow-control-filled` | `0 1px 2px rgb(91 60 196 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.18)` | `0 1px 2px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.18)` | Contact shadow and 1px top specular highlight on filled buttons |  |
+| shadow-focus | `--at-shadow-focus` | `0 0 0 3px rgb(91 60 196 / 0.16)` | `0 0 0 3px rgb(143 119 240 / 0.28)` | Soft focus halo for inputs, selects and textareas |  |
+| shadow-focus-danger | `--at-shadow-focus-danger` | `0 0 0 3px rgb(220 38 38 / 0.16)` | `0 0 0 3px rgb(239 68 68 / 0.26)` | Soft focus halo for invalid inputs, selects and textareas |  |
+| shadow-lg | `--at-shadow-lg` | `0 1px 3px rgb(15 23 42 / 0.06), 0 28px 23px -7px rgb(15 23 42 / 0.09), 0 12px 12px -7px rgb(15 23 42 / 0.06)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 28px 23px -7px rgb(0 0 0 / 0.45), 0 12px 12px -7px rgb(0 0 0 / 0.35)` | Toasts and floating notifications |  |
+| shadow-md | `--at-shadow-md` | `0 1px 3px rgb(15 23 42 / 0.06), 0 20px 25px -5px rgb(15 23 42 / 0.08), 0 10px 10px -5px rgb(15 23 42 / 0.05), 0 0 0 1px rgb(15 23 42 / 0.04)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 20px 25px -5px rgb(0 0 0 / 0.45), 0 10px 10px -5px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.06)` | Menus, popovers, hover cards, tooltips |  |
+| shadow-sm | `--at-shadow-sm` | `0 1px 3px rgb(15 23 42 / 0.06), 0 10px 15px -5px rgb(15 23 42 / 0.06), 0 7px 7px -5px rgb(15 23 42 / 0.04)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 10px 15px -5px rgb(0 0 0 / 0.35), 0 7px 7px -5px rgb(0 0 0 / 0.3)` | Emphasized cards (at-card--shadow), hovered clickable cards, input dropdowns |  |
+| shadow-xl | `--at-shadow-xl` | `0 1px 3px rgb(15 23 42 / 0.06), 0 36px 28px -7px rgb(15 23 42 / 0.13), 0 17px 17px -7px rgb(15 23 42 / 0.09)` | `0 1px 3px rgb(0 0 0 / 0.3), 0 36px 28px -7px rgb(0 0 0 / 0.55), 0 17px 17px -7px rgb(0 0 0 / 0.45)` | Dialogs and drawers |  |
+| shadow-xs | `--at-shadow-xs` | `0 1px 2px rgb(15 23 42 / 0.05), 0 1px 1px rgb(15 23 42 / 0.03)` | `0 1px 2px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.04)` | Default contact shadow of cards (opt out via at-card--flat), stat strips, standalone tables, checked segmented item, slider thumb |  |
 
 ## Motion
 
@@ -237,4 +242,4 @@ Available names: `layout-dashboard`, `robot`, `photo-video`, `playlist`, `calend
 
 These exist only to define semantic tokens. They are not emitted as CSS variables; using them is AT-COLOR-03.
 
-`color-amber-100` #fef3c7 · `color-amber-50` #fffbeb · `color-amber-500` #f59e0b · `color-amber-600` #d97706 · `color-amber-700` #b45309 · `color-amber-900` #78350f · `color-blue-100` #dbeafe · `color-blue-50` #eff6ff · `color-blue-500` #3b82f6 · `color-blue-600` #2563eb · `color-blue-700` #1d4ed8 · `color-blue-900` #1e3a8a · `color-green-100` #dcfce7 · `color-green-50` #f0fdf4 · `color-green-500` #22c55e · `color-green-600` #16a34a · `color-green-700` #15803d · `color-green-900` #14532d · `color-navy-100` #c9c4e6 · `color-navy-300` #8a83b8 · `color-navy-700` #2e2468 · `color-navy-800` #241c55 · `color-navy-900` #1b1440 · `color-neutral-100` #f4f4f5 · `color-neutral-200` #e4e4e7 · `color-neutral-25` #fcfcfc · `color-neutral-300` #d4d4d8 · `color-neutral-400` #a1a1aa · `color-neutral-50` #fafafa · `color-neutral-500` #71717a · `color-neutral-600` #52525b · `color-neutral-700` #3f3f46 · `color-neutral-800` #27272a · `color-neutral-900` #18181b · `color-neutral-950` #09090b · `color-red-100` #fee2e2 · `color-red-50` #fef2f2 · `color-red-500` #ef4444 · `color-red-600` #dc2626 · `color-red-700` #b91c1c · `color-red-900` #7f1d1d · `color-violet-100` #e9e9ff · `color-violet-200` #d7d6ff · `color-violet-25` #f9f9ff · `color-violet-300` #bcb8fb · `color-violet-400` #9c95eb · `color-violet-50` #f4f4ff · `color-violet-500` #7b6dd9 · `color-violet-600` #5b3cc4 · `color-violet-700` #492da3 · `color-violet-800` #3a2087 · `color-violet-900` #2b136b · `color-violet-950` #190348 · `color-white` #ffffff
+`color-amber-100` #fef3c7 · `color-amber-50` #fffbeb · `color-amber-500` #f59e0b · `color-amber-600` #d97706 · `color-amber-700` #b45309 · `color-amber-900` #78350f · `color-blue-100` #dbeafe · `color-blue-50` #eff6ff · `color-blue-500` #3b82f6 · `color-blue-600` #2563eb · `color-blue-700` #1d4ed8 · `color-blue-900` #1e3a8a · `color-green-100` #dcfce7 · `color-green-50` #f0fdf4 · `color-green-500` #22c55e · `color-green-600` #16a34a · `color-green-700` #15803d · `color-green-900` #14532d · `color-navy-100` #c9c4e6 · `color-navy-200` #cbd5e1 · `color-navy-300` #8a83b8 · `color-navy-700` #2b2163 · `color-navy-750` #261e57 · `color-navy-800` #241c55 · `color-navy-900` #1b1440 · `color-navy-950` #130e30 · `color-neutral-100` #eef2f7 · `color-neutral-200` #e2e8f0 · `color-neutral-25` #f8fafc · `color-neutral-300` #cbd5e1 · `color-neutral-400` #94a3b8 · `color-neutral-50` #f3f5f9 · `color-neutral-500` #64748b · `color-neutral-600` #526075 · `color-neutral-700` #334155 · `color-neutral-750` #242b3d · `color-neutral-800` #1e2538 · `color-neutral-850` #1a2030 · `color-neutral-900` #131722 · `color-neutral-925` #0f172a · `color-neutral-950` #0b0e14 · `color-red-100` #fee2e2 · `color-red-50` #fef2f2 · `color-red-500` #ef4444 · `color-red-600` #dc2626 · `color-red-700` #b91c1c · `color-red-900` #7f1d1d · `color-violet-100` #e9e9ff · `color-violet-200` #d7d6ff · `color-violet-25` #f9f9ff · `color-violet-300` #bcb8fb · `color-violet-400` #9c95eb · `color-violet-50` #f4f4ff · `color-violet-500` #7b6dd9 · `color-violet-600` #5b3cc4 · `color-violet-700` #492da3 · `color-violet-800` #3a2087 · `color-violet-900` #2b136b · `color-violet-950` #190348 · `color-white` #ffffff

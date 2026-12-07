@@ -35,6 +35,7 @@ export default defineComponent({
     "title",
     "meta",
     "canvas",
+    "grid",
     "axis",
     "legend",
     "legend-item",

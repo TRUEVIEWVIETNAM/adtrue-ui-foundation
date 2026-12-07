@@ -119,7 +119,7 @@ function changelog(lang: "vi" | "en"): string {
   return [...head, "", body, ""].join("\n");
 }
 
-for (const [lang, dir] of [["vi", docs], ["en", join(docs, "en")]] as const) {
+for (const [lang, dir] of [["en", docs], ["vi", join(docs, "vi")]] as const) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "download.md"), download(lang));
   writeFileSync(join(dir, "changelog.md"), changelog(lang));

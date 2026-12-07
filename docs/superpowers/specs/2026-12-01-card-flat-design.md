@@ -2,6 +2,9 @@
 
 Ngày: 2026-12-01. Cỡ: thay đổi nhỏ. Sửa một phần spec `2026-12-01-mantine-style-design.md` (bảng Bóng).
 
+> [!NOTE]
+> Một phần quy ước trong tài liệu này đã được thay thế bởi `2026-12-07-enterprise-polish-design.md`: `.at-card`, `.at-stats` và `.at-table` dùng contact shadow siêu mảnh `--at-shadow-xs` làm mặc định (dùng `.at-card--flat` / `<Card flat>` để tắt khi cần, `.at-card--shadow` nâng lên `--at-shadow-sm`). `.at-composer` vẫn giữ phẳng mặc định.
+
 ## Vì sao
 PO thấy `at-card` "không phẳng": viền 1px cộng `--at-shadow-xs` tạo một dải bóng mờ ở mép dưới, nhất là khi card nằm trên nền xám. Mantine gốc cũng không làm vậy: `Card`/`Paper` mặc định không có bóng, bóng chỉ bật qua prop `shadow`.
 

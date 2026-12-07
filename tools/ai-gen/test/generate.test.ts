@@ -55,15 +55,16 @@ describe("generateAi", () => {
     }
   });
 
-  it("visual direction allows light fills, keeps cards flat with an opt-in shadow, still bans gradients, credits Mantine", () => {
+  it("visual direction allows light fills, uses contact shadow-xs with flat opt-out, still bans gradients", () => {
     const section = files["rules.md"].split("## Visual direction")[1]?.split("\n## ")[0] ?? "";
     expect(section).toMatch(/Gradients MUST NOT/);
     expect(section).toContain("`color-<c>-light`");
     expect(section).toContain("`shadow-xs`");
-    expect(section).toMatch(/cards, stat strips and composers are flat/i);
+    expect(section).toContain("`at-card--flat`");
     expect(section).toContain("`at-card--shadow`");
-    expect(section).not.toMatch(/cards and paper rest on/i);
-    expect(files["tokens.md"]).not.toContain("Cards and paper at rest");
+    expect(section).toContain("`shadow-control`");
+    expect(section).not.toMatch(/cards, stat strips and composers are flat/i);
+    expect(files["tokens.md"]).toContain("at-card--flat");
     expect(files["tokens.md"]).toContain("at-card--shadow");
     expect(section).toMatch(/Mantine/);
     expect(section).not.toMatch(/Shadows MUST NOT be used on static elements/);

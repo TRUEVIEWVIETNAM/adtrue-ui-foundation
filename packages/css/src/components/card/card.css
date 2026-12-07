@@ -8,6 +8,7 @@
   border: 1px solid var(--at-color-border);
   border-radius: var(--at-radius-md);
   background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-xs);
   font-family: var(--at-font-sans);
   font-size: var(--at-font-size-md);
   line-height: var(--at-line-height-md);
@@ -25,9 +26,10 @@
   min-width: 0;
   margin: 0;
   color: var(--at-color-text);
-  font-size: var(--at-font-size-md);
+  font-size: var(--at-font-size-lg);
   font-weight: var(--at-font-weight-semibold);
-  line-height: var(--at-line-height-md);
+  line-height: var(--at-line-height-lg);
+  letter-spacing: -0.015em;
   overflow-wrap: anywhere;
 }
 .at-card__actions {
@@ -72,6 +74,7 @@
 .at-card--flush > .at-card__body > .at-table-wrap > .at-table {
   border: 0;
   border-radius: 0;
+  box-shadow: none;
 }
 .at-card--flush > .at-table thead th,
 .at-card--flush > .at-card__body > .at-table thead th,
@@ -105,5 +108,8 @@
   border-radius: 0;
 }
 .at-card--shadow {
-  box-shadow: var(--at-shadow-xs);
+  box-shadow: var(--at-shadow-sm);
+}
+.at-card--flat {
+  box-shadow: none;
 }

@@ -1,0 +1,19 @@
+---
+title: AdTRUE UI Foundation
+description: Chuẩn giao diện chung cho mọi sản phẩm AdTRUE.
+---
+
+AdTRUE UI Foundation là **một chuẩn giao diện duy nhất** cho mọi sản phẩm AdTRUE. Bạn dùng được nó trong dự án Next.js lẫn dự án render phía server (Drupal 7, Go `html/template`, CodeIgniter / Laravel).
+
+Giao diện kết hợp tỷ lệ của **[Mantine UI](https://mantine.dev)** với độ tinh xảo Enterprise (lấy cảm hứng Stripe Sail & Shopify Polaris), giữ màu AdTRUE:
+- Bo góc mềm (mặc định 8px), control cao 36px, khoảng cách thoáng, chữ thân 14px.
+- Nền nhạt kèm viền mảnh cho badge, alert, chip; màu đậm chỉ cho hành động chính, mục đang chọn và badge / indicator cần nổi bật.
+- Thẻ, stat strip và bảng đứng riêng dùng contact shadow siêu mảnh `--at-shadow-xs` cùng viền 1px (`at-card--flat` / `<Card flat>` để tắt bóng khi lồng, `at-card--shadow` nâng lên `--at-shadow-sm`); composer giữ phẳng; không gradient ngoài logo. Thanh bên navy giữ nhận diện AdTRUE.
+- Mantine chỉ là nguồn tham khảo tỷ lệ: luôn dùng class và component của AdTRUE UI.
+
+## Bắt đầu từ đâu
+
+- [Bắt đầu](getting-started/): nhúng `adtrue.css` hoặc dùng token trong Tailwind.
+- [Nền tảng](foundations/colors/): màu, chữ, khoảng cách, bo góc, độ nổi, chuyển động, icon.
+- [Cho AI](ai/): bộ file để AI đọc và làm theo, cùng công cụ `adtrue-ui check`.
+

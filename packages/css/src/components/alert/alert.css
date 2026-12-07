@@ -9,7 +9,7 @@
   --at-tone-light-text: var(--at-color-info-light-text);
   --at-alert-bg: var(--at-tone-light);
   --at-alert-fg: var(--at-tone-light-text);
-  --at-alert-border: transparent;
+  --at-alert-border: color-mix(in srgb, var(--at-tone-light-text) 22%, transparent);
   box-sizing: border-box;
   display: flex;
   align-items: flex-start;
@@ -90,6 +90,7 @@
 .at-alert--filled {
   --at-alert-bg: var(--at-tone-filled);
   --at-alert-fg: var(--at-tone-on-filled);
+  --at-alert-border: transparent;
 }
 .at-alert--outline {
   --at-alert-bg: transparent;

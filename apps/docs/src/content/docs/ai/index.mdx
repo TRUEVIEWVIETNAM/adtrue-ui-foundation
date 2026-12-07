@@ -1,57 +1,57 @@
 ---
 title: For AI
-description: Bộ file để AI đọc và làm theo đúng design system.
+description: The files AI agents read to follow the design system exactly.
 ---
 
-AI là người dùng chính của thư viện, ngang với dev. Bộ file trong thư mục `ai/` được **sinh tự động** từ cùng nguồn với trang docs này, nên hai bên không bao giờ lệch nhau. Các file viết bằng tiếng Anh vì AI làm theo tiếng Anh ổn định hơn.
+AI agents are first-class users of this library. The `ai/` files are **generated** from the same source as these docs, so they never drift. They are written in English because models follow English instructions most reliably.
 
-- [llms.txt](../llms.txt): mục lục, đọc file này trước.
-- [llms-full.txt](../llms-full.txt): toàn bộ nội dung gộp thành một file.
-- [rules.md](../rules.md): các quy tắc có mã (`AT-COLOR-01`…), ghi rõ BẮT BUỘC / KHÔNG ĐƯỢC.
-- [tokens.md](../tokens.md) và [tokens.json](../tokens.json): mọi token kèm cách dùng.
+- [llms.txt](../llms.txt): the index; read it first.
+- [llms-full.txt](../llms-full.txt): everything in one file.
+- [rules.md](../rules.md): rules with IDs (`AT-COLOR-01`…), written as MUST / MUST NOT.
+- [tokens.md](../tokens.md) and [tokens.json](../tokens.json): every token with usage.
 
-Các file này cũng nằm trong mỗi bản phát hành, nên AI trong repo dự án đọc được mà không cần mạng.
+The same files ship in every release, so an agent working in a product repo can read them offline.
 
-## Tự kiểm bằng `adtrue-ui check`
+## Self-check with `adtrue-ui check`
 
-"Đúng design system" nghĩa là bộ kiểm tra không báo lỗi nào:
+"Following the design system" means the checker reports zero errors:
 
 ```sh
 pnpm exec adtrue-ui check src/ --format json
 ```
 
-Mỗi lỗi có mã quy tắc, vị trí và cách sửa. AI sửa cho tới khi kết quả có 0 lỗi.
+Each finding has a rule ID, a location and a fix. Iterate until there are no errors.
 
-## Bộ khởi động cho dự án
+## Starter kit for projects
 
-Chạy một lần ở gốc repo dự án để AI của dự án (Claude Code, Cursor, các agent đọc `AGENTS.md`) tự làm theo AdTRUE UI:
+Run once at the root of a project so its AI (Claude Code, Cursor, agents that read `AGENTS.md`) follows AdTRUE UI:
 
 ```bash
 pnpm exec adtrue-ui init
-# dự án chép zip dist vào vendor/: node vendor/adtrue-ui-<phiên bản>/bin/adtrue-ui.mjs init
+# projects that vendor the dist zip: node vendor/adtrue-ui-<version>/bin/adtrue-ui.mjs init
 ```
 
-Lệnh ghi ba file, đường dẫn tới thư mục `ai/` được điền sẵn:
+It writes three files with the path to the `ai/` folder filled in:
 
-- `AGENTS.md`: thêm một khối nằm giữa `<!-- adtrue-ui:start -->` và `<!-- adtrue-ui:end -->`, giữ nguyên phần còn lại; chạy lại chỉ thay khối đó.
-- `.claude/skills/adtrue-ui/SKILL.md`: skill bắt AI làm theo vòng đọc pattern → dựng → chạy `adtrue-ui check` → sửa đến khi sạch.
-- `.cursor/rules/adtrue-ui.mdc`: quy tắc tương đương cho Cursor.
+- `AGENTS.md`: adds a block between `<!-- adtrue-ui:start -->` and `<!-- adtrue-ui:end -->` and keeps the rest; running it again only replaces that block.
+- `.claude/skills/adtrue-ui/SKILL.md`: a skill that makes the AI read the pattern → build → run `adtrue-ui check` → fix until clean.
+- `.cursor/rules/adtrue-ui.mdc`: the same rule for Cursor.
 
-Chỉ cần một phần thì dùng `--only agents,claude,cursor`; thư mục `ai/` ở chỗ khác thì dùng `--ai-dir <đường dẫn>`. Bản gốc của ba file nằm ở [`ai/consumer/`](../consumer/AGENTS.md).
+Use `--only agents,claude,cursor` for a subset and `--ai-dir <path>` when `ai/` lives elsewhere. The source files are in [`ai/consumer/`](../consumer/AGENTS.md).
 
-## Cập nhật AdTRUE UI
+## Upgrading AdTRUE UI
 
-Bộ khởi động dạy AI của dự án cách tự kiểm tra và cập nhật phiên bản. Chỉ cần nói "kiểm tra và cập nhật AdTRUE UI", AI sẽ chạy:
+The starter kit teaches the project's AI to check for and install new versions. Ask it to "check and upgrade AdTRUE UI" and it runs:
 
 ```bash
-pnpm exec adtrue-ui outdated   # bản đang dùng, bản mới nhất, ghi chú phát hành ở giữa; mã thoát 1 = có bản mới
-pnpm exec adtrue-ui upgrade    # mọi gói @adtrue/* (hoặc thư mục dist) lên cùng một phiên bản; --to <phiên bản>
+pnpm exec adtrue-ui outdated   # installed vs latest version and the release notes in between; exit 1 = newer release
+pnpm exec adtrue-ui upgrade    # every @adtrue/* package (or the dist folder) to one version; --to <version>
 ```
 
-Sau đó AI chạy `init` của bản mới (làm mới khối trong `AGENTS.md`, skill và rule Cursor), rồi `check --migrate`, áp dụng các thay đổi phá vỡ trong ghi chú phát hành và sửa tới khi 0 lỗi. Thư viện không có trên npm, nên bộ khởi động cấm AI dùng `npm outdated` hay cài `@adtrue/*` từ npm.
+Then it runs `init` from the new version (refreshing the `AGENTS.md` block, the skill and the Cursor rule) and `check --migrate`, applies the breaking changes in the release notes and fixes findings until 0 errors. The library is not on npm, so the kit forbids `npm outdated` and installing `@adtrue/*` from npm.
 
-Dự án đang ở bản chưa có lệnh `upgrade` (1.1.0 trở về trước) thì phải nâng tay một lần, theo trang Download.
+Projects on a version without the `upgrade` command (1.1.0 and earlier) upgrade by hand once, following Download.
 
-## Gợi ý câu lệnh cho AI
+## Suggested prompt
 
-> Dùng AdTRUE UI cho giao diện này. Đọc `ai/llms.txt` trước, làm theo `rules.md` và `tokens.md`, rồi chạy `adtrue-ui check` trên các file đã sửa cho tới khi không còn lỗi.
+> Use AdTRUE UI for this screen. Read `ai/llms.txt` first, follow `rules.md` and `tokens.md`, then run `adtrue-ui check` on the files you changed until it reports no errors.

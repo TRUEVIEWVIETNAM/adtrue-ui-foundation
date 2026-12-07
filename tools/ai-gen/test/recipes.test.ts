@@ -32,7 +32,7 @@ describe("which stylesheet pages load", () => {
   });
 
   it("the Getting started pages load adtrue.min.css", () => {
-    for (const p of ["apps/docs/src/content/docs/getting-started.mdx", "apps/docs/src/content/docs/en/getting-started.mdx"]) {
+    for (const p of ["apps/docs/src/content/docs/getting-started.mdx", "apps/docs/src/content/docs/vi/getting-started.mdx"]) {
       const text = readFileSync(join(repo, p), "utf8");
       expect(LOADS_FULL.exec(text)?.[0], p).toBeUndefined();
       expect(text, p).toContain('href="/adtrue-ui/adtrue.min.css"');

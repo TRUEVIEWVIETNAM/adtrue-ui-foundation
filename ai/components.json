@@ -247,18 +247,23 @@
         "menu",
         "title",
         "spacer",
-        "action"
+        "action",
+        "crumb",
+        "sep",
+        "current",
+        "search",
+        "search-label"
       ],
       "freeElements": [],
       "extraClasses": [],
       "states": [],
       "aria": [
         {
-          "selector": ".at-topbar__menu, .at-topbar__action",
+          "selector": ".at-topbar__menu, .at-topbar__action, .at-topbar__search",
           "requires": [
             "aria-label"
           ],
-          "message": "icon-only topbar controls need aria-label"
+          "message": "icon-only and collapsible topbar controls need aria-label"
         }
       ],
       "parents": [],
@@ -277,9 +282,13 @@
         "components": [
           "Topbar",
           "TopbarTitle",
+          "TopbarCrumb",
+          "TopbarSep",
+          "TopbarCurrent",
           "TopbarSpacer",
           "TopbarMenu",
-          "TopbarAction"
+          "TopbarAction",
+          "TopbarSearch"
         ],
         "client": false,
         "props": [
@@ -2812,7 +2821,8 @@
       "root": "at-card",
       "modifiers": [
         "flush",
-        "shadow"
+        "shadow",
+        "flat"
       ],
       "elements": [
         "header",
@@ -2862,7 +2872,13 @@
             "name": "shadow",
             "type": "boolean",
             "required": false,
-            "description": "Light shadow (--at-shadow-xs); cards are flat by default."
+            "description": "Stronger elevation (--at-shadow-sm)."
+          },
+          {
+            "name": "flat",
+            "type": "boolean",
+            "required": false,
+            "description": "Disable the default resting contact shadow (--at-shadow-xs)."
           },
           {
             "name": "as",
@@ -3461,7 +3477,8 @@
         "select",
         "sort",
         "num",
-        "actions"
+        "actions",
+        "sub"
       ],
       "freeElements": [],
       "extraClasses": [
@@ -3531,7 +3548,8 @@
           "TableHeaderCell",
           "TableCell",
           "TableSelectAll",
-          "TableSelectRow"
+          "TableSelectRow",
+          "TableSub"
         ],
         "client": true,
         "props": [
@@ -5316,6 +5334,12 @@
             "type": "string",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "hideTrigger",
+            "type": "boolean",
+            "required": false,
+            "description": "Hide the built-in trigger link when another control (such as TopbarSearch) opens the dialog."
           }
         ],
         "extends": []
@@ -5922,6 +5946,7 @@
         "title",
         "meta",
         "canvas",
+        "grid",
         "axis",
         "legend",
         "legend-item",

@@ -10,14 +10,14 @@ const PAGES = [
   "/foundations/spacing/",
   "/foundations/icons/",
   "/ai/",
-  "/en/foundations/colors/",
+  "/vi/foundations/colors/",
   "/components/button/",
   "/components/table/",
   "/components/dialog/",
-  "/en/components/button/",
+  "/vi/components/button/",
   "/screens/dashboard/",
   "/screens/assistant/",
-  "/en/screens/list/",
+  "/vi/screens/list/",
 ];
 
 for (const path of PAGES) {
@@ -36,7 +36,7 @@ const GUIDE_PATHS = [
   ...Object.entries(GUIDE_ORDER).flatMap(([kind, ids]) => ids.map((id) => `${KIND_DIR[kind as keyof typeof KIND_DIR]}/${id}/`)),
 ];
 // Every guide page in both locales.
-const GUIDE_PAGES = GUIDE_PATHS.flatMap((p) => [`/${p}`, `/en/${p}`]);
+const GUIDE_PAGES = GUIDE_PATHS.flatMap((p) => [`/${p}`, `/vi/${p}`]);
 for (const path of GUIDE_PAGES) {
   test(`axe wcag2aa: ${path}`, async ({ page }) => {
     await page.goto(path);

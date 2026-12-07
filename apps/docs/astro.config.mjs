@@ -28,8 +28,8 @@ export default defineConfig({
       logo: { src: "./src/assets/logo.png", replacesTitle: false, alt: "AdTRUE" },
       defaultLocale: "root",
       locales: {
-        root: { label: "Tiếng Việt", lang: "vi" },
-        en: { label: "English", lang: "en" },
+        root: { label: "English", lang: "en" },
+        vi: { label: "Tiếng Việt", lang: "vi" },
       },
       head: [
         { tag: "link", attrs: { rel: "stylesheet", href: withBase("adtrue-ui/adtrue.css") } },

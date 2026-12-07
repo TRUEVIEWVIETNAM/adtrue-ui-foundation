@@ -1781,21 +1781,21 @@
    "kind": "var",
    "source": "adtrue_tabler",
    "to": null,
-   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; cards are flat (border only; opt-in --at-shadow-xs via at-card--shadow), overlays use --at-shadow-md and up."
+   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; cards use subtle contact shadow --at-shadow-xs by default (opt out via at-card--flat; stronger lift --at-shadow-sm via at-card--shadow), overlays use --at-shadow-md and up."
   },
   {
    "from": "--adtrue-flat-fill-hover",
    "kind": "var",
    "source": "adtrue_tabler",
    "to": null,
-   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; cards are flat (border only; opt-in --at-shadow-xs via at-card--shadow), overlays use --at-shadow-md and up."
+   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; cards use subtle contact shadow --at-shadow-xs by default (opt out via at-card--flat; stronger lift --at-shadow-sm via at-card--shadow), overlays use --at-shadow-md and up."
   },
   {
    "from": "--adtrue-flat-shadow",
    "kind": "var",
    "source": "adtrue_tabler",
    "to": null,
-   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; cards are flat (border only; opt-in --at-shadow-xs via at-card--shadow), overlays use --at-shadow-md and up."
+   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; cards use subtle contact shadow --at-shadow-xs by default (opt out via at-card--flat; stronger lift --at-shadow-sm via at-card--shadow), overlays use --at-shadow-md and up."
   },
   {
    "from": "fa",
