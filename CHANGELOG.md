@@ -10,6 +10,27 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.11.0 (2026-12-07)
+
+Nâng cấp thẩm mỹ Enterprise theo hướng Stripe Sail + Shopify Polaris, bổ sung tiện ích bảng / topbar / command palette và chuyển tài liệu sang tiếng Anh mặc định.
+
+### Thay đổi giao diện
+
+- **Bảng màu trung tính cool-slate & phân tầng dark mode:** nền `--at-color-bg` dùng `#f3f5f9`, chữ `#0f172a`, thang tối đi lên `#0b0e14` → `#131722` → `#1a2030` để đầu bảng dark mode không bị lún mảng đen; sửa dark `color-info-light-hover` thành `#1b3057`.
+- **Contact shadow & tách tầng bề mặt:** `at-card`, `at-stats`, `at-table` đứng riêng và `at-auth__card` dùng contact shadow siêu mảnh `--at-shadow-xs` làm mặc định (`at-card--flat` / `<Card flat>` để tắt bóng khi lồng; `at-card--shadow` nâng lên `--at-shadow-sm`); `at-composer` giữ phẳng ở trạng thái nghỉ; nút và nút icon dùng `--at-shadow-control` / `--at-shadow-control-filled`.
+- **Viền tint & focus halo mềm:** `at-badge`, `at-alert` và `at-chip--light` thêm viền `1px` cùng tông (`at-notification` giữ viền neutral `--at-color-border`); 8 component nhập liệu chuyển sang vòng focus halo mềm `--at-shadow-focus` / `--at-shadow-focus-danger`.
+- **Sidebar & 13 màn app-shell demo:** thanh báo mục đang chọn ở sidebar dùng `--at-color-sidebar-accent`; bảng trong card dùng `at-card--flush` bỏ viền kép; biểu đồ SVG có lưới ngang `.at-chart__grid` và nhãn trục Y; topbar có breadcrumb, nút tìm nhanh `⌘K` (mở `#at-cmd` command palette, fallback không JS về danh sách) và avatar chữ tắt `DK`.
+
+### Token, CSS & React mới
+
+- **Token:** thêm `--at-color-sidebar-accent`, `--at-shadow-control`, `--at-shadow-control-filled`, `--at-shadow-focus`, `--at-shadow-focus-danger`.
+- **CSS & React:** thêm `at-card--flat` / `<Card flat>`, `at-table__sub` / `TableSub`, `TopbarCrumb`, `TopbarSep`, `TopbarCurrent`, `TopbarSearch`, `<CommandPalette hideTrigger>` và `.at-chart__grid`.
+
+### Trang tài liệu (Docs)
+
+- Chuyển tiếng Anh thành ngôn ngữ mặc định tại gốc `/` và tiếng Việt tại `/vi/`.
+- Sửa lỗi gãy ngang thẻ `<code>` trong bảng Props (`apps/docs/src/styles/theme.css`) và thu gọn tỷ lệ chữ docs về thân `14px` cho đồng bộ mật độ AdTRUE UI.
+
 ## 1.10.1 (2026-12-05)
 
 Sửa lỗi của 1.10.0, phát hiện khi review.
