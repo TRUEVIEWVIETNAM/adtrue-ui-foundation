@@ -70,6 +70,9 @@
   outline: 2px solid var(--at-color-focus-ring);
   outline-offset: 2px;
 }
+.at-topbar__search .at-kbd {
+  margin-inline-start: auto;
+}
 .at-topbar__spacer {
   flex: 1;
 }
@@ -93,6 +96,26 @@
 .at-topbar__action:focus-visible {
   outline: 2px solid var(--at-color-focus-ring);
   outline-offset: 2px;
+}
+.at-topbar__action:has(> .at-avatar) {
+  border-radius: var(--at-radius-full);
+}
+.at-topbar__action > .at-avatar {
+  width: var(--at-size-control-sm);
+  height: var(--at-size-control-sm);
+  font-size: var(--at-font-size-sm);
+}
+@media (min-width: 768px) {
+  .at-topbar__search {
+    flex: 0 1 200px;
+    min-width: 160px;
+  }
+}
+@media (min-width: 1200px) {
+  .at-topbar__search {
+    flex-basis: 260px;
+    min-width: 200px;
+  }
 }
 @media (max-width: 599px) {
   .at-topbar__crumb {

@@ -432,3 +432,44 @@ test("topbar crumb hides under 600px and account menu submits logout form", asyn
   await logoutBtn.click();
   expect(await page.evaluate(() => (window as any).__submitted)).toBe(true);
 });
+
+test("topbar account avatar is 32px and search expands with right-aligned shortcut on desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(harnessUrl("topbar", "account.html", { js: true, theme: "light" }));
+  await page.waitForSelector("main[data-ready]", { state: "attached" });
+
+  const avatar = page.locator(".at-topbar__action > .at-avatar");
+  const avatarBox = (await avatar.boundingBox())!;
+  expect(avatarBox.width).toBeCloseTo(32, 0);
+  expect(avatarBox.height).toBeCloseTo(32, 0);
+  expect(await avatar.evaluate((el) => getComputedStyle(el).fontSize)).toBe("13px");
+  expect(await page.locator("summary.at-topbar__action").evaluate((el) => getComputedStyle(el).borderRadius)).toBe("9999px");
+
+  const search = page.locator(".at-topbar__search");
+  const searchBox = (await search.boundingBox())!;
+  expect(searchBox.width).toBeGreaterThanOrEqual(240);
+  expect(searchBox.width).toBeLessThanOrEqual(280);
+  expect(searchBox.height).toBeCloseTo(32, 0);
+
+  const labelBox = (await search.locator(".at-topbar__search-label").boundingBox())!;
+  const kbdBox = (await search.locator(".at-kbd").boundingBox())!;
+  expect(searchBox.x + searchBox.width - (kbdBox.x + kbdBox.width)).toBeLessThanOrEqual(16);
+  expect(kbdBox.x - (labelBox.x + labelBox.width)).toBeGreaterThanOrEqual(20);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
+
+  await page.setViewportSize({ width: 768, height: 800 });
+  const mdSearchBox = (await search.boundingBox())!;
+  expect(mdSearchBox.width).toBeGreaterThanOrEqual(160);
+  expect(mdSearchBox.width).toBeLessThanOrEqual(220);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(768);
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  const smSearchBox = (await search.boundingBox())!;
+  expect(smSearchBox.width).toBeCloseTo(32, 0);
+  await expect(search.locator(".at-topbar__search-label")).toBeHidden();
+  await expect(search.locator(".at-kbd")).toBeHidden();
+  const smAvatarBox = (await avatar.boundingBox())!;
+  expect(smAvatarBox.width).toBeCloseTo(32, 0);
+  expect(smAvatarBox.height).toBeCloseTo(32, 0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});

@@ -67,16 +67,20 @@ function palette(el: Element) {
 }
 
 const px = (el: Element, name: string, fallback: number) => parseFloat(token(el, name)) || fallback;
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 
 /**
  * Sets Chart.defaults from the tokens of the document: font, colours, tooltip, vi-VN numbers, and the AdTRUE look
- * (rounded gapped bars, no axis lines, thin lines without points, rounded tooltip). Defaults only: options a project
- * sets on a chart win.
+ * (rounded gapped bars, no axis lines, thin lines without points, rounded tooltip, 500ms load animation). Defaults only:
+ * options a project sets on a chart win.
  */
 export function applyAdtrueTheme(Chart: ChartCtor, el: Element = document.documentElement): void {
   const p = palette(el);
+  const reduced = prefersReducedMotion();
   installDateAdapter();
   const set = (scope: string, values: Record<string, unknown>) => (Chart.defaults as unknown as { set: (s: string, v: object) => void }).set(scope, values);
+  set("animation", { duration: reduced ? 0 : 500, easing: "easeOutQuart" });
   set("datasets.bar", { borderRadius: px(el, "radius-xs", 4), borderSkipped: "start", maxBarThickness: 28, categoryPercentage: 0.7, barPercentage: 0.85 });
   set("datasets.line", { borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, pointHoverBorderWidth: 2, tension: 0.35 });
   set("datasets.doughnut", { borderWidth: 2 });
@@ -87,7 +91,9 @@ export function applyAdtrueTheme(Chart: ChartCtor, el: Element = document.docume
   if (overrides.line) overrides.line.interaction = { mode: "index", intersect: false };
   if (overrides.bar) overrides.bar.interaction = { mode: "index", intersect: false };
   // Chart.js eases tooltips and hover states over 400ms, which reads as lag; keep a short, quiet transition.
-  set("transitions.active", { animation: { duration: 120 } });
+  set("transitions.active", { animation: { duration: reduced ? 0 : 120 } });
+  // Custom transition for theme switches: recolours in 120ms (0ms under reduced motion) without activating hover styles.
+  set("transitions.recolor", { animation: { duration: reduced ? 0 : 120 } });
   if (overrides.doughnut) overrides.doughnut.cutout = "68%";
   Chart.defaults.font.family = p.font;
   Chart.defaults.font.size = p.size;
@@ -104,7 +110,7 @@ export function applyAdtrueTheme(Chart: ChartCtor, el: Element = document.docume
   tooltip.padding = { x: 12, y: 8 } as never;
   tooltip.usePointStyle = true;
   tooltip.boxPadding = 4;
-  tooltip.animation = { duration: 120 } as never;
+  tooltip.animation = { duration: reduced ? 0 : 120 } as never;
 }
 
 /** Applies the theme of the canvas to one chart: series colours (unless set by the project), ticks, grid, legend. */
@@ -168,12 +174,13 @@ function watch(Chart: ChartCtor): void {
           continue;
         }
         paint(c);
-        // A full update: "none" keeps the colours Chart.js resolved before (the chart would stay in the old theme).
-        c.update();
+        // Custom "recolor" transition updates shared colours in 120ms / 0ms without activating hover styles or replaying the 500ms load animation.
+        c.update("recolor" as never);
       }
     });
   };
   window.matchMedia?.("(prefers-color-scheme: dark)").addEventListener("change", repaint);
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").addEventListener("change", () => applyAdtrueTheme(Chart));
   new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"], subtree: true });
 }
 
@@ -195,9 +202,9 @@ export function createChart(Chart: ChartCtor, canvas: HTMLCanvasElement, config:
   config.plugins = [...(config.plugins ?? []), { id: "adtrue-theme", afterDestroy: (c: AnyChart) => void charts.delete(c) }];
   const chart = new Chart(canvas, config);
   ownGrid.set(chart, own);
-  // Scales exist once the chart is built: theme them, then draw without animation.
+  // Scales exist once the chart is built: theme them, then run the initial draw (animating unless disabled).
   paint(chart);
-  chart.update("none");
+  chart.update();
   charts.add(chart);
   return chart;
 }

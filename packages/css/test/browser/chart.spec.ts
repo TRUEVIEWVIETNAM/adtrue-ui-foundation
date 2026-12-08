@@ -307,5 +307,134 @@ test.describe("final review fixes", () => {
     const title = await page.evaluate(() => (window as unknown as { chart: { tooltip: { title: string[] } } }).chart.tooltip.title);
     expect(title).toEqual(["A"]);
   });
+});
 
+test.describe("AdtrueChart load animation", () => {
+  test("charts animate on load with a 500ms easeOutQuart default", async ({ page }) => {
+    await open(page);
+    const initial = await page.evaluate(() => {
+      const box = document.querySelector(".at-chart__canvas")!;
+      box.innerHTML = '<canvas id="c" width="600" height="300"></canvas>';
+      const w = window as unknown as {
+        AdtrueChart: {
+          Chart: { defaults: { animation: { duration: number; easing: string } } };
+          create: (c: HTMLCanvasElement, cfg: unknown) => { getDatasetMeta: (i: number) => { data: { y: number; base: number }[] } };
+        };
+        chart: unknown;
+      };
+      const chart = w.AdtrueChart.create(document.getElementById("c") as HTMLCanvasElement, {
+        type: "bar",
+        data: { labels: ["T2", "T3"], datasets: [{ label: "Job", data: [40, 80] }] },
+      });
+      w.chart = chart;
+      const el = chart.getDatasetMeta(0).data[0];
+      return {
+        duration: w.AdtrueChart.Chart.defaults.animation.duration,
+        easing: w.AdtrueChart.Chart.defaults.animation.easing,
+        y: el.y,
+        base: el.base,
+      };
+    });
+    expect(initial.duration).toBe(500);
+    expect(initial.easing).toBe("easeOutQuart");
+    // At frame 0, bar starts at the baseline rather than snapping to its final height.
+    expect(Math.abs(initial.y - initial.base)).toBeLessThan(5);
+
+    await page.waitForTimeout(650);
+    const settled = await page.evaluate(() => {
+      const c = (window as unknown as { chart: { canvas: HTMLCanvasElement; getDatasetMeta: (i: number) => { data: { x: number; y: number; base: number }[] } } }).chart;
+      const el = c.getDatasetMeta(0).data[0];
+      const r = window.devicePixelRatio;
+      const d = c.canvas.getContext("2d")!.getImageData(Math.round(el.x * r), Math.round((el.base - 4) * r), 1, 1).data;
+      return {
+        y: el.y,
+        base: el.base,
+        pixel: `#${[d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, "0")).join("")}`,
+      };
+    });
+    expect(settled.y).toBeLessThan(settled.base - 20);
+    expect(settled.pixel).toBe(await cssVar(page, "--at-color-chart-1"));
+  });
+
+  test("doughnut animates on load", async ({ page }) => {
+    await open(page);
+    const initial = await page.evaluate(() => {
+      const box = document.querySelector(".at-chart__canvas")!;
+      box.innerHTML = '<canvas id="c" width="300" height="300"></canvas>';
+      const w = window as unknown as {
+        AdtrueChart: { create: (c: HTMLCanvasElement, cfg: unknown) => { getDatasetMeta: (i: number) => { data: { circumference: number }[] } } };
+        chart: unknown;
+      };
+      const chart = w.AdtrueChart.create(document.getElementById("c") as HTMLCanvasElement, {
+        type: "doughnut",
+        data: { labels: ["1080p", "720p"], datasets: [{ data: [60, 40] }] },
+      });
+      w.chart = chart;
+      return chart.getDatasetMeta(0).data[0].circumference;
+    });
+    expect(initial).toBeLessThan(0.5);
+
+    await page.waitForTimeout(650);
+    const settled = await page.evaluate(() => (window as unknown as { chart: { getDatasetMeta: (i: number) => { data: { circumference: number }[] } } }).chart.getDatasetMeta(0).data[0].circumference);
+    expect(settled).toBeGreaterThan(3);
+  });
+
+  test("prefers-reduced-motion: reduce disables load, hover and tooltip animations", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page);
+    const state = await page.evaluate(() => {
+      const box = document.querySelector(".at-chart__canvas")!;
+      box.innerHTML = '<canvas id="c" width="600" height="300"></canvas>';
+      const w = window as unknown as {
+        AdtrueChart: {
+          Chart: { defaults: Record<string, any> };
+          create: (c: HTMLCanvasElement, cfg: unknown) => { canvas: HTMLCanvasElement; getDatasetMeta: (i: number) => { data: { x: number; y: number; base: number }[] } };
+        };
+      };
+      const chart = w.AdtrueChart.create(document.getElementById("c") as HTMLCanvasElement, {
+        type: "bar",
+        data: { labels: ["T2", "T3"], datasets: [{ label: "Job", data: [40, 80] }] },
+      });
+      const el = chart.getDatasetMeta(0).data[0];
+      const r = window.devicePixelRatio;
+      const d = chart.canvas.getContext("2d")!.getImageData(Math.round(el.x * r), Math.round((el.base - 4) * r), 1, 1).data;
+      const C = w.AdtrueChart.Chart;
+      return {
+        load: C.defaults.animation.duration,
+        hover: C.defaults.transitions.active.animation.duration,
+        tip: C.defaults.plugins.tooltip.animation.duration,
+        y: el.y,
+        base: el.base,
+        pixel: `#${[d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, "0")).join("")}`,
+      };
+    });
+    expect(state.load).toBe(0);
+    expect(state.hover).toBe(0);
+    expect(state.tip).toBe(0);
+    expect(state.y).toBeLessThan(state.base - 20);
+    expect(state.pixel).toBe(await cssVar(page, "--at-color-chart-1"));
+  });
+
+  test("project animation option overrides the default", async ({ page }) => {
+    await open(page);
+    await make(page, { type: "bar", options: { animation: { duration: 250 } }, data: { labels: ["T2"], datasets: [{ data: [40] }] } });
+    const duration = await page.evaluate(() => (window as unknown as { chart: { options: { animation: { duration: number } } } }).chart.options.animation.duration);
+    expect(duration).toBe(250);
+  });
+
+  test("theme switch recolours an animated chart quickly", async ({ page }) => {
+    await open(page);
+    await make(page, { type: "bar", data: { labels: ["T2", "T3"], datasets: [{ data: [30, 40] }] } });
+    await page.waitForTimeout(650);
+    await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+    await page.waitForTimeout(220);
+    const pixel = await page.evaluate(() => {
+      const c = (window as unknown as { chart: { canvas: HTMLCanvasElement; getDatasetMeta: (i: number) => { data: { x: number; base: number }[] } } }).chart;
+      const el = c.getDatasetMeta(0).data[0];
+      const r = window.devicePixelRatio;
+      const d = c.canvas.getContext("2d")!.getImageData(Math.round(el.x * r), Math.round((el.base - 4) * r), 1, 1).data;
+      return `#${[d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+    });
+    expect(pixel).toBe(await cssVar(page, "--at-color-chart-1"));
+  });
 });

@@ -27,4 +27,13 @@ describe("1.12 shell, sidebar and topbar metadata & styles", () => {
     const menuCss = readFileSync("packages/css/src/components/dropdown-menu/dropdown-menu.css", "utf8");
     expect(menuCss).toMatch(/\.at-menu__content\s*>\s*form\s*\{\s*margin:\s*0;/);
   });
+
+  it("sizes topbar account avatar to 32px and widens search on desktop with right-aligned kbd", () => {
+    const topbarCss = readFileSync("packages/css/src/components/topbar/topbar.css", "utf8");
+    expect(topbarCss).toMatch(/\.at-topbar__action\s*>\s*\.at-avatar\s*\{[\s\S]*width:\s*var\(--at-size-control-sm\);[\s\S]*height:\s*var\(--at-size-control-sm\);[\s\S]*font-size:\s*var\(--at-font-size-sm\);/);
+    expect(topbarCss).toMatch(/\.at-topbar__action:has\(\s*>\s*\.at-avatar\s*\)\s*\{[\s\S]*border-radius:\s*var\(--at-radius-full\);/);
+    expect(topbarCss).toMatch(/\.at-topbar__search\s+\.at-kbd\s*\{[\s\S]*margin-inline-start:\s*auto;/);
+    expect(topbarCss).toMatch(/@media \(min-width: 768px\)[\s\S]*\.at-topbar__search/);
+    expect(topbarCss).toMatch(/@media \(min-width: 1200px\)[\s\S]*\.at-topbar__search/);
+  });
 });
