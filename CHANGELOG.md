@@ -10,6 +10,21 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.13.0 (2026-12-08)
+
+Góp ý từ Transcoder về logo Sidebar v1.12.1: tăng kích thước, căn giữa thẳng hàng với topbar và bổ sung logo ngắn cho chế độ rail.
+
+- **Logo Sidebar đầy đủ (`sidebar.css`, `app-shell.css`):**
+  - `.at-sidebar__brand` cao tối thiểu `56px`, `flex: none`, căn giữa hai chiều (`align-items: center; justify-content: center`) và bù `padding-top` của `.at-sidebar` (`margin-top: calc(-1 * var(--at-space-3))`) để tâm dọc logo trùng đúng đường giữa topbar (`56px`).
+  - `.at-sidebar__logo` tăng chiều cao từ `32px` lên `44px` (`width: auto; max-width: 100%`) ở sidebar đầy đủ (`>=1200px` không thu gọn) và drawer trên điện thoại (`<768px`), giúp wordmark và tagline dễ đọc hơn.
+- **Logo ngắn cho chế độ rail (`brand/logo-mark.png`, `sidebar.css`, `app-shell.css`, `@adtrue/react`):**
+  - Thêm tài nguyên vuông `brand/logo-mark.png` (`192×192px`), element `.at-sidebar__logo-mark` (yêu cầu `alt`) và component React `SidebarLogoMark`.
+  - Khi đặt `.at-sidebar__logo-mark` cạnh `.at-sidebar__logo` trong `.at-sidebar__brand`, chế độ rail (`768px–1199px` và desktop `data-collapsed="true"`) tự động ẩn logo dài và hiển thị logo ngắn `32×32px` căn giữa thẳng hàng với cột icon và tâm dọc topbar.
+  - Tương thích ngược: sản phẩm chưa thêm `.at-sidebar__logo-mark` vẫn giữ fallback cắt `32×32px` căn giữa từ `.at-sidebar__logo`.
+- **Thay đổi giao diện:**
+  - logo ở sidebar đầy đủ lớn hơn (`44px` thay vì `32px`), căn giữa theo chiều ngang và thẳng tâm dọc với thanh topbar `56px`;
+  - ở chế độ rail `64px`, các màn demo và ví dụ hiển thị biểu tượng vuông `brand/logo-mark.png` (`32×32px`) thay vì cắt góc từ logo ngang.
+
 ## 1.12.1 (2026-12-08)
 
 Góp ý từ Transcoder về Topbar v1.12.0 và thêm animation xuất hiện khi tải biểu đồ Chart.js.
