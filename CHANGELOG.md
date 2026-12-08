@@ -10,6 +10,25 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.12.0 (2026-12-08)
+
+Bổ sung tính năng thu gọn / mở rộng thanh bên trên desktop, tinh chỉnh topbar trên màn hình hẹp, chuẩn hoá mẫu menu tài khoản và hướng dẫn + kiểm tra bố cục topbar cho dự án áp dụng.
+
+### Tính năng & component mới
+
+- **Thu gọn / mở rộng sidebar trên desktop (`AppShell`, `Sidebar`, `shell`):**
+  - Thêm trạng thái `data-collapsed="true"` trên `[data-at-shell]` tái sử dụng giao diện rail 64px ở màn hình `>=1200px`, và nút `at-sidebar__toggle` (React `SidebarToggle`) trong `at-sidebar__footer` (ẩn khi không có JS và dưới 1200px).
+  - Tự lưu trạng thái vào `localStorage` (`at-sidebar-collapsed`; điều chỉnh hoặc tắt qua `data-at-persist` / prop `persist`) và ưu tiên giá trị `data-collapsed` do server render (cookie) để không nháy trang.
+  - Tự động hiển thị tooltip nổi `at-sidebar__tooltip` (định vị `fixed` bằng `float()`, không bị cắt bởi thanh cuộn) cho các mục sidebar ở cả chế độ rail trên tablet và desktop thu gọn.
+  - React `AppShell` bổ sung props `collapsed`, `defaultCollapsed`, `onCollapsedChange`, `persist`.
+- **Topbar responsive & menu tài khoản (`Topbar`, `TopbarAccount`, `@adtrue/icons`):**
+  - Tự động ẩn `.at-topbar__crumb` dưới `600px` để tránh bóp chữ trên điện thoại.
+  - Bổ sung mẫu menu tài khoản chuẩn ở topbar dùng `details.at-menu.at-menu--end` (React: client companion `TopbarAccount`) với tên, email và `<form method="post">` Đăng xuất; thêm `.at-menu__content > form { margin: 0; }` và bỏ yêu cầu `aria-label` bắt buộc ở `AT-ARIA-01` khi `.at-avatar` mang `aria-hidden="true"`.
+  - Thêm icon `layout-sidebar-left-collapse` và đưa `logout` trở lại `@adtrue/icons`.
+- **Hướng dẫn Topbar & luật `AT-TOPBAR-01` (`warn`):**
+  - Thêm rule `AT-TOPBAR-01` mức `warn` (chiến lược blocklist) trong `@adtrue/lint`: cảnh báo khi topbar thiếu ngữ cảnh trái (`at-topbar__title` / `at-topbar__crumb`) hoặc đặt trực tiếp nút `.at-btn`, form không phải `.at-search`, `<nav>`, heading, chữ/link trơn lên thanh trên; vẫn cho phép các phần tử mở rộng hợp lệ (`at-indicator`, `at-badge`, `at-status`, `at-select`, `at-tooltip`, `at-popover`…).
+  - Bổ sung hướng dẫn Topbar anatomy và quy tắc thu gọn sidebar trong `ui-patterns/navigation`, `components/topbar`, `components/app-shell`, `components/sidebar` và `ai/consumer`.
+
 ## 1.11.0 (2026-12-07)
 
 Nâng cấp thẩm mỹ Enterprise theo hướng Stripe Sail + Shopify Polaris, bổ sung tiện ích bảng / topbar / command palette và chuyển tài liệu sang tiếng Anh mặc định.
