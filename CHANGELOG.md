@@ -10,6 +10,21 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.12.1 (2026-12-08)
+
+Góp ý từ Transcoder về Topbar v1.12.0 và thêm animation xuất hiện khi tải biểu đồ Chart.js.
+
+- **Avatar tài khoản trên Topbar (`topbar.css`):** avatar nằm trực tiếp trong `.at-topbar__action` tự động phóng lên `32×32px` (`--at-size-control-sm`), chữ `13px` (`--at-font-size-sm`), và nút bọc `.at-topbar__action:has(> .at-avatar)` bo tròn `--at-radius-full`. Sản phẩm đang dùng `at-avatar--sm` theo docs (và `TopbarAccount` của React) tự nhận thay đổi mà không cần sửa markup; trên màn cảm ứng (`pointer: coarse`), vùng bấm vẫn `44×44px`.
+- **Ô tìm nhanh trên Topbar (`topbar.css`):** `.at-topbar__search` mở rộng theo kích thước màn hình (`flex: 0 1 200px; min-width: 160px` từ `768px`, `flex-basis: 260px; min-width: 200px` từ `1200px`), đẩy phím tắt `.at-kbd` về sát mép phải (`margin-inline-start: auto`), tự co khi breadcrumb dài và giữ nguyên nút icon `32×32px` dưới `600px`.
+- **Animation khi tải biểu đồ Chart.js (`adtrue-chart.js`, `@adtrue/js/chart`):**
+  - `AdtrueChart.create` / `createChart` bật mặc định hiệu ứng xuất hiện `500ms` (`easeOutQuart`) thay vì tắt bằng `update("none")`, đồng thời vẫn tôn trọng `options.animation` do dự án đặt (như `animation: false`).
+  - Tự động tắt toàn bộ chuyển động (`0ms` cho load, hover và tooltip) khi bật `prefers-reduced-motion: reduce`.
+  - Chuyển chế độ sáng / tối dùng transition riêng `recolor` (`120ms`, hoặc `0ms` dưới reduced motion / `animation: false`) để đổi màu nhanh mà không bật trạng thái hover hay chạy lại hiệu ứng load `500ms`.
+- **Thay đổi giao diện:**
+  - avatar tài khoản trên topbar lớn lên `32×32px` đồng cao với ô tìm nhanh;
+  - ô tìm nhanh `.at-topbar__search` rộng `200–260px` trên desktop với `⌘K` căn phải;
+  - biểu đồ Chart.js chạy hiệu ứng xuất hiện `500ms` khi khởi tạo.
+
 ## 1.12.0 (2026-12-08)
 
 Bổ sung tính năng thu gọn / mở rộng thanh bên trên desktop, tinh chỉnh topbar trên màn hình hẹp, chuẩn hoá mẫu menu tài khoản và hướng dẫn + kiểm tra bố cục topbar cho dự án áp dụng.
