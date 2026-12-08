@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction } from "../src";
+import { AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction } from "../src";
 import type { InputProps } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -528,5 +528,10 @@ describe("Enterprise polish React parts (TableSub, Topbar*, CommandPalette hideT
     const cmd = renderToStaticMarkup(<CommandPalette id="at-cmd" searchHref="list" triggerLabel="Tìm nhanh" hideTrigger items={[]} />);
     expect(cmd).not.toContain("at-command__trigger");
     expect(cmd).toContain('id="at-cmd"');
+  });
+
+  it("renders SidebarLogoMark with at-sidebar__logo-mark class", () => {
+    const html = renderToStaticMarkup(<SidebarLogoMark src="/adtrue-ui/brand/logo-mark.png" alt="AdTRUE" />);
+    expect(html).toContain('<img class="at-sidebar__logo-mark" src="/adtrue-ui/brand/logo-mark.png" alt="AdTRUE"/>');
   });
 });

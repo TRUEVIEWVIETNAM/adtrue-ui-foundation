@@ -14,15 +14,25 @@
   line-height: var(--at-line-height-md);
 }
 .at-sidebar__brand {
+  box-sizing: border-box;
   display: flex;
+  flex: none;
   align-items: center;
-  margin: 0 0 var(--at-space-3);
-  padding: var(--at-space-2);
+  justify-content: center;
+  min-height: 56px;
+  margin: calc(-1 * var(--at-space-3)) 0 var(--at-space-3);
+  padding: var(--at-space-1) var(--at-space-2);
 }
 .at-sidebar__logo {
   display: block;
-  height: var(--at-space-8);
+  height: 44px;
   width: auto;
+  max-width: 100%;
+}
+.at-sidebar__logo-mark {
+  display: none;
+  width: var(--at-space-8);
+  height: var(--at-space-8);
 }
 .at-sidebar__nav {
   display: flex;

@@ -191,6 +191,7 @@
       "elements": [
         "brand",
         "logo",
+        "logo-mark",
         "nav",
         "section",
         "item",
@@ -235,6 +236,13 @@
           "message": "logo needs alt text"
         },
         {
+          "selector": ".at-sidebar__logo-mark",
+          "requires": [
+            "alt"
+          ],
+          "message": "logo mark needs alt text"
+        },
+        {
           "selector": ".at-sidebar__toggle",
           "requires": [
             "aria-label"
@@ -259,6 +267,7 @@
           "Sidebar",
           "SidebarBrand",
           "SidebarLogo",
+          "SidebarLogoMark",
           "SidebarNav",
           "SidebarSection",
           "SidebarLabel",

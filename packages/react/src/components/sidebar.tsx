@@ -14,6 +14,7 @@ export function Sidebar({ className, ...rest }: SidebarProps) {
 }
 export const SidebarBrand = part("at-sidebar__brand", "div", "SidebarBrand");
 export const SidebarLogo = part("at-sidebar__logo", "img", "SidebarLogo");
+export const SidebarLogoMark = part("at-sidebar__logo-mark", "img", "SidebarLogoMark");
 export const SidebarNav = part("at-sidebar__nav", "nav", "SidebarNav");
 export const SidebarSection = part("at-sidebar__section", "p", "SidebarSection");
 export const SidebarLabel = part("at-sidebar__label", "span", "SidebarLabel");

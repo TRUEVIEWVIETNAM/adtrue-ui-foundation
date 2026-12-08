@@ -10,7 +10,7 @@ const cssFiles = () => readdirSync(dist, { recursive: true }).map(String).filter
 describe("@adtrue/css dist", () => {
   it("dist files exist", () => {
     expect(existsSync(join(dist, "examples", "harness.html")), "harness must not ship").toBe(false);
-    for (const f of ["adtrue.css", "adtrue.min.css", "adtrue-reset.css", "brand/logo.png", "icons/sprite.svg", "adtrue.js", "adtrue.esm.js"]) {
+    for (const f of ["adtrue.css", "adtrue.min.css", "adtrue-reset.css", "brand/logo.png", "brand/logo-mark.png", "icons/sprite.svg", "adtrue.js", "adtrue.esm.js"]) {
       expect(existsSync(join(dist, f)), f).toBe(true);
     }
     expect(readdirSync(join(dist, "fonts")).filter((f) => f.endsWith(".woff2"))).toHaveLength(3);

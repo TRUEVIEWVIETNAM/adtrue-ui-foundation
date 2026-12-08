@@ -36,4 +36,19 @@ describe("1.12 shell, sidebar and topbar metadata & styles", () => {
     expect(topbarCss).toMatch(/@media \(min-width: 768px\)[\s\S]*\.at-topbar__search/);
     expect(topbarCss).toMatch(/@media \(min-width: 1200px\)[\s\S]*\.at-topbar__search/);
   });
+
+  it("registers logo-mark and styles 44px centered sidebar logo with 32x32 rail logo-mark", () => {
+    expect(classes.has("at-sidebar__logo-mark")).toBe(true);
+    const sidebar = components.find((c) => c.name === "sidebar")!;
+    expect(sidebar.aria.some((a) => a.selector.includes(".at-sidebar__logo-mark") && a.requires.includes("alt"))).toBe(true);
+
+    const sidebarCss = readFileSync("packages/css/src/components/sidebar/sidebar.css", "utf8");
+    expect(sidebarCss).toMatch(/\.at-sidebar__brand\s*\{[\s\S]*flex:\s*none;[\s\S]*align-items:\s*center;[\s\S]*justify-content:\s*center;[\s\S]*min-height:\s*56px;[\s\S]*margin:\s*calc\(-1 \* var\(--at-space-3\)\) 0 var\(--at-space-3\);/);
+    expect(sidebarCss).toMatch(/\.at-sidebar__logo\s*\{[\s\S]*height:\s*44px;/);
+    expect(sidebarCss).toMatch(/\.at-sidebar__logo-mark\s*\{[\s\S]*display:\s*none;[\s\S]*width:\s*var\(--at-space-8\);[\s\S]*height:\s*var\(--at-space-8\);/);
+
+    const shellCss = readFileSync("packages/css/src/components/app-shell/app-shell.css", "utf8");
+    expect(shellCss).toMatch(/@media \(min-width: 768px\)[\s\S]*\.at-shell \.at-sidebar__brand\s*\{\s*padding-inline:\s*0;\s*\}[\s\S]*\.at-shell \.at-sidebar__logo\s*\{[\s\S]*width:\s*var\(--at-space-8\);[\s\S]*height:\s*var\(--at-space-8\);[\s\S]*\}[\s\S]*\.at-shell \.at-sidebar__brand:has\(\.at-sidebar__logo-mark\) \.at-sidebar__logo\s*\{\s*display:\s*none;\s*\}[\s\S]*\.at-shell \.at-sidebar__logo-mark\s*\{\s*display:\s*block;\s*\}/);
+    expect(shellCss).toMatch(/@media \(min-width: 1200px\)[\s\S]*\.at-shell:not\(\[data-collapsed="true"\]\) \.at-sidebar__brand\s*\{\s*padding-inline:\s*var\(--at-space-2\);\s*\}[\s\S]*\.at-shell:not\(\[data-collapsed="true"\]\) \.at-sidebar__logo\s*\{[\s\S]*width:\s*auto;[\s\S]*height:\s*44px;[\s\S]*\}[\s\S]*\.at-shell:not\(\[data-collapsed="true"\]\) \.at-sidebar__brand:has\(\.at-sidebar__logo-mark\) \.at-sidebar__logo\s*\{\s*display:\s*block;\s*\}[\s\S]*\.at-shell:not\(\[data-collapsed="true"\]\) \.at-sidebar__logo-mark\s*\{\s*display:\s*none;\s*\}/);
+  });
 });

@@ -31,6 +31,7 @@ export default defineComponent({
   "elements": [
     "brand",
     "logo",
+    "logo-mark",
     "nav",
     "section",
     "item",
@@ -71,6 +72,13 @@ export default defineComponent({
         "alt"
       ],
       "message": "logo needs alt text"
+    },
+    {
+      "selector": ".at-sidebar__logo-mark",
+      "requires": [
+        "alt"
+      ],
+      "message": "logo mark needs alt text"
     },
     {
       "selector": ".at-sidebar__toggle",

@@ -1572,7 +1572,7 @@ The sidebar marks the current section with `aria-current="page"`; the count badg
 ```html
 <!-- DO -->
 <aside class="at-sidebar" id="nav-sidebar" aria-label="Điều hướng chính">
-  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"></div>
+  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"><img class="at-sidebar__logo-mark" src="/adtrue-ui/brand/logo-mark.png" alt="AdTRUE"></div>
   <nav class="at-sidebar__nav" aria-label="Menu">
     <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-dashboard"/></svg><span class="at-sidebar__label">Tổng quan</span></a>
     <p class="at-sidebar__section">Quảng cáo</p>
@@ -1733,7 +1733,7 @@ Both can live together: with a bottom nav, the drawer is still there for the ful
 - **A second level inside a section** (for example settings with many pages): use link tabs or an `at-list` of links on the section's landing page. Do not nest a second sidebar or add sub-items under sidebar items; the sidebar has no tree mode.
 - **More than five phone destinations:** keep four in the bottom nav, put the rest on the "Thêm" page as an `at-list` of links grouped by the same sections as the sidebar (`at-sidebar__section` names).
 - **A badge on a destination** (new alerts, offline screens): use `at-sidebar__count` in the sidebar and `at-bottom-nav__badge` in the bottom nav; keep the number short ("99+").
-- **Collapsible desktop sidebar:** place `at-sidebar__toggle` inside `at-sidebar__footer` (with `data-at-js-only hidden`) so desktop users (`>=1200px`) can collapse to the 64px rail with floating tooltips and `localStorage` persistence; for SSR without flicker, set `data-collapsed="true|false"` on `.at-shell` from a cookie.
+- **Collapsible desktop sidebar:** place `at-sidebar__toggle` inside `at-sidebar__footer` (with `data-at-js-only hidden`) so desktop users (`>=1200px`) can collapse to the 64px rail with floating tooltips and `localStorage` persistence; for SSR without flicker, set `data-collapsed="true|false"` on `.at-shell` from a cookie. Placing `at-sidebar__logo-mark` (`brand/logo-mark.png`) next to `at-sidebar__logo` inside `at-sidebar__brand` switches automatically to the 32×32px square mark in rail mode (optional; omitting it keeps the legacy cropped fallback).
 - **Filters that look like tabs** ("Hôm nay", "Tuần này"): use `at-tabs--pills` or `at-segmented`, not the main tabs, because they filter one view rather than switch views.
 - Do not invent a top navigation bar, mega menu or floating action button: none exists in the foundation, and each would compete with the sidebar. If a product truly needs one, raise it with the design system team.
 
@@ -5416,7 +5416,7 @@ Page frame with the navy sidebar, a top bar and the content area. Collapses to a
 <div class="at-shell" data-at-shell>
 <div class="at-shell__sidebar">
 <aside class="at-sidebar" id="at-nav" aria-label="Điều hướng chính">
-  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"></div>
+  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"><img class="at-sidebar__logo-mark" src="/adtrue-ui/brand/logo-mark.png" alt="AdTRUE"></div>
   <nav class="at-sidebar__nav" aria-label="Menu">
     <a class="at-sidebar__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-dashboard"/></svg><span class="at-sidebar__label" data-at-longtext>Tổng quan</span></a>
     <p class="at-sidebar__section">Nội dung</p>
@@ -5461,7 +5461,7 @@ Page frame with the navy sidebar, a top bar and the content area. Collapses to a
 <div class="at-shell" data-at-shell data-state="open">
 <div class="at-shell__sidebar">
 <aside class="at-sidebar" id="at-nav" aria-label="Điều hướng chính">
-  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"></div>
+  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"><img class="at-sidebar__logo-mark" src="/adtrue-ui/brand/logo-mark.png" alt="AdTRUE"></div>
   <nav class="at-sidebar__nav" aria-label="Menu">
     <a class="at-sidebar__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-dashboard"/></svg><span class="at-sidebar__label" data-at-longtext>Tổng quan</span></a>
     <p class="at-sidebar__section">Nội dung</p>
@@ -5534,7 +5534,7 @@ These are docs helpers, not part of @adtrue/react: copy the parts you need.
 import { ADTRUE_UI_BASE } from "@adtrue/icons";
 import {
   PageHeader, PageHeaderActions, PageHeaderDescription, PageHeaderLink, PageHeaderMain, PageHeaderTitle,
-  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLabel, SidebarLogo, SidebarNav, SidebarSection, SidebarToggle,
+  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLabel, SidebarLogo, SidebarLogoMark, SidebarNav, SidebarSection, SidebarToggle,
   Topbar, TopbarAction, TopbarMenu, TopbarSpacer, TopbarTitle,
 } from "@adtrue/react";
 
@@ -5542,7 +5542,7 @@ import {
 export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
   return (
     <Sidebar id={id} aria-label="Điều hướng chính">
-      <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /></SidebarBrand>
+      <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /><SidebarLogoMark src={`${ADTRUE_UI_BASE}/brand/logo-mark.png`} alt="AdTRUE" /></SidebarBrand>
       <SidebarNav aria-label="Menu">
         <SidebarItem href="#" current icon="layout-dashboard"><SidebarLabel data-at-longtext="">Tổng quan</SidebarLabel></SidebarItem>
         <SidebarSection>Nội dung</SidebarSection>
@@ -5650,7 +5650,7 @@ The navy main navigation that carries the AdTRUE identity.
 
 ```html
 <aside class="at-sidebar" id="at-nav" aria-label="Điều hướng chính">
-  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"></div>
+  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"><img class="at-sidebar__logo-mark" src="/adtrue-ui/brand/logo-mark.png" alt="AdTRUE"></div>
   <nav class="at-sidebar__nav" aria-label="Menu">
     <a class="at-sidebar__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-dashboard"/></svg><span class="at-sidebar__label" data-at-longtext>Tổng quan</span></a>
     <p class="at-sidebar__section">Nội dung</p>
@@ -5671,7 +5671,7 @@ The navy main navigation that carries the AdTRUE identity.
 
 ```html
 <aside class="at-sidebar" id="at-nav-2" aria-label="Điều hướng chính">
-  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"></div>
+  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"><img class="at-sidebar__logo-mark" src="/adtrue-ui/brand/logo-mark.png" alt="AdTRUE"></div>
   <nav class="at-sidebar__nav" aria-label="Menu">
     <a class="at-sidebar__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-dashboard"/></svg><span class="at-sidebar__label" data-at-longtext>Tổng quan</span></a>
     <p class="at-sidebar__section">Nội dung</p>
@@ -5690,7 +5690,7 @@ The navy main navigation that carries the AdTRUE identity.
 
 ## React
 
-Import from `@adtrue/react`: `Sidebar`, `SidebarBrand`, `SidebarLogo`, `SidebarNav`, `SidebarSection`, `SidebarLabel`, `SidebarCount`, `SidebarFooter`, `SidebarClose`, `SidebarItem`, `SidebarToggle`.
+Import from `@adtrue/react`: `Sidebar`, `SidebarBrand`, `SidebarLogo`, `SidebarLogoMark`, `SidebarNav`, `SidebarSection`, `SidebarLabel`, `SidebarCount`, `SidebarFooter`, `SidebarClose`, `SidebarItem`, `SidebarToggle`.
 Server-safe: no hooks and no JavaScript; use it in React Server Components.
 
 ```tsx
@@ -5719,7 +5719,7 @@ These are docs helpers, not part of @adtrue/react: copy the parts you need.
 import { ADTRUE_UI_BASE } from "@adtrue/icons";
 import {
   PageHeader, PageHeaderActions, PageHeaderDescription, PageHeaderLink, PageHeaderMain, PageHeaderTitle,
-  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLabel, SidebarLogo, SidebarNav, SidebarSection, SidebarToggle,
+  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLabel, SidebarLogo, SidebarLogoMark, SidebarNav, SidebarSection, SidebarToggle,
   Topbar, TopbarAction, TopbarMenu, TopbarSpacer, TopbarTitle,
 } from "@adtrue/react";
 
@@ -5727,7 +5727,7 @@ import {
 export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
   return (
     <Sidebar id={id} aria-label="Điều hướng chính">
-      <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /></SidebarBrand>
+      <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /><SidebarLogoMark src={`${ADTRUE_UI_BASE}/brand/logo-mark.png`} alt="AdTRUE" /></SidebarBrand>
       <SidebarNav aria-label="Menu">
         <SidebarItem href="#" current icon="layout-dashboard"><SidebarLabel data-at-longtext="">Tổng quan</SidebarLabel></SidebarItem>
         <SidebarSection>Nội dung</SidebarSection>
@@ -5782,7 +5782,7 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 ## Variants
 
 - Modifiers: none
-- Elements: `at-sidebar__brand`, `at-sidebar__logo`, `at-sidebar__nav`, `at-sidebar__section`, `at-sidebar__item`, `at-sidebar__label`, `at-sidebar__count`, `at-sidebar__footer`, `at-sidebar__toggle`, `at-sidebar__tooltip`, `at-sidebar__close`
+- Elements: `at-sidebar__brand`, `at-sidebar__logo`, `at-sidebar__logo-mark`, `at-sidebar__nav`, `at-sidebar__section`, `at-sidebar__item`, `at-sidebar__label`, `at-sidebar__count`, `at-sidebar__footer`, `at-sidebar__toggle`, `at-sidebar__tooltip`, `at-sidebar__close`
 
 ## States
 
@@ -5796,6 +5796,7 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 - MUST: `.at-sidebar` has `aria-label` or `aria-labelledby` — sidebar needs an accessible name (AT-ARIA-01)
 - MUST: `.at-sidebar__nav` has `aria-label` or `aria-labelledby` — sidebar nav needs an accessible name (AT-ARIA-01)
 - MUST: `.at-sidebar__logo` has `alt` — logo needs alt text (AT-ARIA-01)
+- MUST: `.at-sidebar__logo-mark` has `alt` — logo mark needs alt text (AT-ARIA-01)
 - MUST: `.at-sidebar__toggle` has `aria-label` — sidebar toggle needs aria-label (AT-ARIA-01)
 
 ## Without JavaScript
@@ -5932,7 +5933,7 @@ These are docs helpers, not part of @adtrue/react: copy the parts you need.
 import { ADTRUE_UI_BASE } from "@adtrue/icons";
 import {
   PageHeader, PageHeaderActions, PageHeaderDescription, PageHeaderLink, PageHeaderMain, PageHeaderTitle,
-  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLabel, SidebarLogo, SidebarNav, SidebarSection, SidebarToggle,
+  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLabel, SidebarLogo, SidebarLogoMark, SidebarNav, SidebarSection, SidebarToggle,
   Topbar, TopbarAction, TopbarMenu, TopbarSpacer, TopbarTitle,
 } from "@adtrue/react";
 
@@ -5940,7 +5941,7 @@ import {
 export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
   return (
     <Sidebar id={id} aria-label="Điều hướng chính">
-      <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /></SidebarBrand>
+      <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /><SidebarLogoMark src={`${ADTRUE_UI_BASE}/brand/logo-mark.png`} alt="AdTRUE" /></SidebarBrand>
       <SidebarNav aria-label="Menu">
         <SidebarItem href="#" current icon="layout-dashboard"><SidebarLabel data-at-longtext="">Tổng quan</SidebarLabel></SidebarItem>
         <SidebarSection>Nội dung</SidebarSection>
@@ -6224,7 +6225,7 @@ These are docs helpers, not part of @adtrue/react: copy the parts you need.
 import { ADTRUE_UI_BASE } from "@adtrue/icons";
 import {
   PageHeader, PageHeaderActions, PageHeaderDescription, PageHeaderLink, PageHeaderMain, PageHeaderTitle,
-  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLabel, SidebarLogo, SidebarNav, SidebarSection, SidebarToggle,
+  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLabel, SidebarLogo, SidebarLogoMark, SidebarNav, SidebarSection, SidebarToggle,
   Topbar, TopbarAction, TopbarMenu, TopbarSpacer, TopbarTitle,
 } from "@adtrue/react";
 
@@ -6232,7 +6233,7 @@ import {
 export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
   return (
     <Sidebar id={id} aria-label="Điều hướng chính">
-      <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /></SidebarBrand>
+      <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /><SidebarLogoMark src={`${ADTRUE_UI_BASE}/brand/logo-mark.png`} alt="AdTRUE" /></SidebarBrand>
       <SidebarNav aria-label="Menu">
         <SidebarItem href="#" current icon="layout-dashboard"><SidebarLabel data-at-longtext="">Tổng quan</SidebarLabel></SidebarItem>
         <SidebarSection>Nội dung</SidebarSection>

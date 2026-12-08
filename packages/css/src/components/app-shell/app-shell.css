@@ -170,10 +170,20 @@
   .at-shell .at-sidebar__toggle {
     justify-content: center;
   }
+  .at-shell .at-sidebar__brand {
+    padding-inline: 0;
+  }
   .at-shell .at-sidebar__logo {
     width: var(--at-space-8);
+    height: var(--at-space-8);
     object-fit: cover;
     object-position: left;
+  }
+  .at-shell .at-sidebar__brand:has(.at-sidebar__logo-mark) .at-sidebar__logo {
+    display: none;
+  }
+  .at-shell .at-sidebar__logo-mark {
+    display: block;
   }
 }
 @media (min-width: 1200px) {
@@ -194,8 +204,18 @@
   .at-shell:not([data-collapsed="true"]) .at-sidebar__toggle {
     justify-content: flex-start;
   }
+  .at-shell:not([data-collapsed="true"]) .at-sidebar__brand {
+    padding-inline: var(--at-space-2);
+  }
   .at-shell:not([data-collapsed="true"]) .at-sidebar__logo {
     width: auto;
+    height: 44px;
+  }
+  .at-shell:not([data-collapsed="true"]) .at-sidebar__brand:has(.at-sidebar__logo-mark) .at-sidebar__logo {
+    display: block;
+  }
+  .at-shell:not([data-collapsed="true"]) .at-sidebar__logo-mark {
+    display: none;
   }
   .at-shell[data-collapsed="true"] .at-sidebar__toggle .at-icon {
     transform: scaleX(-1);

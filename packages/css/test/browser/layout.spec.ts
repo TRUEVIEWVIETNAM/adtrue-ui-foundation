@@ -473,3 +473,63 @@ test("topbar account avatar is 32px and search expands with right-aligned shortc
   expect(smAvatarBox.height).toBeCloseTo(32, 0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
+
+test("sidebar shows 44px centered logo when expanded and 32px centered logo-mark in rail (with fallback)", async ({ page }) => {
+  await open(page, 1280, true);
+  const brand = page.locator(".at-sidebar__brand");
+  const logo = page.locator(".at-sidebar__logo");
+  const mark = page.locator(".at-sidebar__logo-mark");
+  const topbar = page.locator(".at-topbar");
+
+  await expect(logo).toBeVisible();
+  await expect(mark).toBeHidden();
+  const brandBox = (await brand.boundingBox())!;
+  const logoBox = (await logo.boundingBox())!;
+  const topbarBox = (await topbar.boundingBox())!;
+  expect(Math.abs(brandBox.y)).toBeLessThanOrEqual(1);
+  expect(Math.abs(brandBox.height - 56)).toBeLessThanOrEqual(1);
+  expect(Math.abs(logoBox.height - 44)).toBeLessThanOrEqual(1);
+  expect(logoBox.width).toBeGreaterThanOrEqual(125);
+  expect(logoBox.width).toBeLessThanOrEqual(135);
+  expect(Math.abs(logoBox.x + logoBox.width / 2 - (brandBox.x + brandBox.width / 2))).toBeLessThanOrEqual(1);
+  expect(Math.abs(logoBox.y + logoBox.height / 2 - (topbarBox.y + topbarBox.height / 2))).toBeLessThanOrEqual(1);
+
+  await page.locator(".at-sidebar__toggle").click();
+  await expect(logo).toBeHidden();
+  await expect(mark).toBeVisible();
+  const railMarkBox = (await mark.boundingBox())!;
+  const railIconBox = (await page.locator(".at-sidebar__item .at-icon").first().boundingBox())!;
+  const railTopbarBox = (await topbar.boundingBox())!;
+  expect(Math.abs(railMarkBox.width - 32)).toBeLessThanOrEqual(1);
+  expect(Math.abs(railMarkBox.height - 32)).toBeLessThanOrEqual(1);
+  expect(Math.abs(railMarkBox.x + railMarkBox.width / 2 - (railIconBox.x + railIconBox.width / 2))).toBeLessThanOrEqual(1);
+  expect(Math.abs(railMarkBox.y + railMarkBox.height / 2 - (railTopbarBox.y + railTopbarBox.height / 2))).toBeLessThanOrEqual(1);
+
+  await open(page, 1024, true);
+  await expect(logo).toBeHidden();
+  await expect(mark).toBeVisible();
+  const tabletMarkBox = (await mark.boundingBox())!;
+  const tabletIconBox = (await page.locator(".at-sidebar__item .at-icon").first().boundingBox())!;
+  const tabletTopbarBox = (await topbar.boundingBox())!;
+  expect(Math.abs(tabletMarkBox.width - 32)).toBeLessThanOrEqual(1);
+  expect(Math.abs(tabletMarkBox.height - 32)).toBeLessThanOrEqual(1);
+  expect(Math.abs(tabletMarkBox.x + tabletMarkBox.width / 2 - (tabletIconBox.x + tabletIconBox.width / 2))).toBeLessThanOrEqual(1);
+  expect(Math.abs(tabletMarkBox.y + tabletMarkBox.height / 2 - (tabletTopbarBox.y + tabletTopbarBox.height / 2))).toBeLessThanOrEqual(1);
+
+  await page.evaluate(() => document.querySelector(".at-sidebar__logo-mark")?.remove());
+  await expect(logo).toBeVisible();
+  const fallbackLogoBox = (await logo.boundingBox())!;
+  expect(Math.abs(fallbackLogoBox.width - 32)).toBeLessThanOrEqual(1);
+  expect(Math.abs(fallbackLogoBox.height - 32)).toBeLessThanOrEqual(1);
+  expect(Math.abs(fallbackLogoBox.x + fallbackLogoBox.width / 2 - (tabletIconBox.x + tabletIconBox.width / 2))).toBeLessThanOrEqual(1);
+
+  await open(page, 360, true);
+  await page.locator(".at-topbar__menu").click();
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+  await expect(logo).toBeVisible();
+  await expect(mark).toBeHidden();
+  const phoneBrandBox = (await brand.boundingBox())!;
+  const phoneLogoBox = (await logo.boundingBox())!;
+  expect(Math.abs(phoneLogoBox.height - 44)).toBeLessThanOrEqual(1);
+  expect(Math.abs(phoneLogoBox.x + phoneLogoBox.width / 2 - (phoneBrandBox.x + phoneBrandBox.width / 2))).toBeLessThanOrEqual(1);
+});

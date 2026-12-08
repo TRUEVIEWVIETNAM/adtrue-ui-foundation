@@ -123,7 +123,7 @@ These are docs helpers, not part of @adtrue/react: copy the parts you need.
 import { ADTRUE_UI_BASE } from "@adtrue/icons";
 import {
   PageHeader, PageHeaderActions, PageHeaderDescription, PageHeaderLink, PageHeaderMain, PageHeaderTitle,
-  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLabel, SidebarLogo, SidebarNav, SidebarSection, SidebarToggle,
+  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLabel, SidebarLogo, SidebarLogoMark, SidebarNav, SidebarSection, SidebarToggle,
   Topbar, TopbarAction, TopbarMenu, TopbarSpacer, TopbarTitle,
 } from "@adtrue/react";
 
@@ -131,7 +131,7 @@ import {
 export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
   return (
     <Sidebar id={id} aria-label="Điều hướng chính">
-      <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /></SidebarBrand>
+      <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /><SidebarLogoMark src={`${ADTRUE_UI_BASE}/brand/logo-mark.png`} alt="AdTRUE" /></SidebarBrand>
       <SidebarNav aria-label="Menu">
         <SidebarItem href="#" current icon="layout-dashboard"><SidebarLabel data-at-longtext="">Tổng quan</SidebarLabel></SidebarItem>
         <SidebarSection>Nội dung</SidebarSection>

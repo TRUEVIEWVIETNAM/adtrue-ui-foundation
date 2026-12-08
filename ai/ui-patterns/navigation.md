@@ -39,7 +39,7 @@ The sidebar marks the current section with `aria-current="page"`; the count badg
 ```html
 <!-- DO -->
 <aside class="at-sidebar" id="nav-sidebar" aria-label="Điều hướng chính">
-  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"></div>
+  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"><img class="at-sidebar__logo-mark" src="/adtrue-ui/brand/logo-mark.png" alt="AdTRUE"></div>
   <nav class="at-sidebar__nav" aria-label="Menu">
     <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-dashboard"/></svg><span class="at-sidebar__label">Tổng quan</span></a>
     <p class="at-sidebar__section">Quảng cáo</p>
@@ -200,7 +200,7 @@ Both can live together: with a bottom nav, the drawer is still there for the ful
 - **A second level inside a section** (for example settings with many pages): use link tabs or an `at-list` of links on the section's landing page. Do not nest a second sidebar or add sub-items under sidebar items; the sidebar has no tree mode.
 - **More than five phone destinations:** keep four in the bottom nav, put the rest on the "Thêm" page as an `at-list` of links grouped by the same sections as the sidebar (`at-sidebar__section` names).
 - **A badge on a destination** (new alerts, offline screens): use `at-sidebar__count` in the sidebar and `at-bottom-nav__badge` in the bottom nav; keep the number short ("99+").
-- **Collapsible desktop sidebar:** place `at-sidebar__toggle` inside `at-sidebar__footer` (with `data-at-js-only hidden`) so desktop users (`>=1200px`) can collapse to the 64px rail with floating tooltips and `localStorage` persistence; for SSR without flicker, set `data-collapsed="true|false"` on `.at-shell` from a cookie.
+- **Collapsible desktop sidebar:** place `at-sidebar__toggle` inside `at-sidebar__footer` (with `data-at-js-only hidden`) so desktop users (`>=1200px`) can collapse to the 64px rail with floating tooltips and `localStorage` persistence; for SSR without flicker, set `data-collapsed="true|false"` on `.at-shell` from a cookie. Placing `at-sidebar__logo-mark` (`brand/logo-mark.png`) next to `at-sidebar__logo` inside `at-sidebar__brand` switches automatically to the 32×32px square mark in rail mode (optional; omitting it keeps the legacy cropped fallback).
 - **Filters that look like tabs** ("Hôm nay", "Tuần này"): use `at-tabs--pills` or `at-segmented`, not the main tabs, because they filter one view rather than switch views.
 - Do not invent a top navigation bar, mega menu or floating action button: none exists in the foundation, and each would compete with the sidebar. If a product truly needs one, raise it with the design system team.
 

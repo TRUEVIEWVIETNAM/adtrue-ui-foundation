@@ -3,7 +3,7 @@ import { Icon, ADTRUE_UI_BASE, type IconName } from "@adtrue/icons";
 import {
   AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, CommandPalette,
   PageHeader, PageHeaderActions, PageHeaderDescription, PageHeaderMain, PageHeaderTitle,
-  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLogo, SidebarNav, SidebarSection, SidebarToggle,
+  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLogo, SidebarLogoMark, SidebarNav, SidebarSection, SidebarToggle,
   Topbar, TopbarAccount, TopbarAction, TopbarCrumb, TopbarCurrent, TopbarMenu, TopbarSearch, TopbarSep, TopbarSpacer, TopbarTitle,
 } from "@adtrue/react";
 
@@ -47,7 +47,7 @@ export function DemoShell({ current, crumb, children, after, fit }: { current: R
       <AppShell fit={fit}>
         <AppShellSidebar>
           <Sidebar id="at-nav" aria-label="Điều hướng chính">
-            <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /></SidebarBrand>
+            <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /><SidebarLogoMark src={`${ADTRUE_UI_BASE}/brand/logo-mark.png`} alt="AdTRUE" /></SidebarBrand>
             <SidebarNav aria-label="Menu">
               {NAV.flatMap((n) => [
                 n.section ? <SidebarSection key={`s-${n.href}`}>{n.section}</SidebarSection> : null,
