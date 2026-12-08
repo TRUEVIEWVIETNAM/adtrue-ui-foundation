@@ -34,6 +34,18 @@ Trên điện thoại, link menu trên topbar mở sidebar thành drawer. Link t
 
 <!-- example: topbar-menu -->
 
+### Cấu trúc Topbar chuẩn
+
+Thanh trên 56px được `at-topbar__spacer` chia thành hai vùng gọn gàng — không bao giờ bỏ trống bên trái và không trải thẳng nút trang hay dòng tài khoản ra ngoài:
+
+- **Bên trái:** `at-topbar__menu` (chỉ hiện trên điện thoại) + ngữ cảnh (`at-topbar__title`, hoặc `at-topbar__crumb` gồm tên công ty + `at-topbar__sep` + `at-topbar__current`). Dưới 600px, `.at-topbar__crumb` tự ẩn vì ngay bên dưới đã có `at-page-header` hiện tên trang.
+- **Bên phải:** công cụ toàn cục (`at-topbar__search`, các nút icon `at-topbar__action`) và menu tài khoản (`details.at-menu.at-menu--end`, hoặc `<TopbarAccount>` trong React) chứa tên/email trong `.at-menu__label` và nút Đăng xuất trong `<form method="post">`. Dự án có thể bổ sung các phần tử mở rộng gọn như `at-indicator`, `at-tooltip`, `at-badge`, `at-status`, `at-select`, `at-combobox`, `at-segmented`, `at-search`, `at-popover`, `at-icon-btn`.
+- **Không đặt lên topbar:** nút thao tác trang (`at-btn` thuộc `.at-page-header__actions`), thanh `<nav>` thứ hai, tiêu đề `<h1>`–`<h6>`, chữ/email trơn hoặc link/form Đăng xuất đặt thẳng ngoài thanh (`AT-TOPBAR-01`).
+
+<!-- example: topbar-account -->
+
+<!-- example: topbar-bare-logout -->
+
 Với sản phẩm dùng chủ yếu trên điện thoại, bottom nav giữ bốn đích dùng nhiều nhất cách một lần chạm, còn "Thêm" dẫn tới trang menu đầy đủ.
 
 <!-- example: bottom-nav -->
@@ -70,5 +82,6 @@ Hai cách có thể đi cùng nhau: khi có bottom nav, drawer vẫn còn cho me
 - **Cấp thứ hai trong một khu** (ví dụ cài đặt có nhiều trang): dùng tabs dạng link hoặc một `at-list` các link trên trang đầu của khu. Không lồng sidebar thứ hai, không thêm mục con dưới mục sidebar; sidebar không có chế độ cây.
 - **Hơn năm đích trên điện thoại:** giữ bốn đích trong bottom nav, phần còn lại đặt ở trang "Thêm" thành `at-list` các link, nhóm theo đúng các nhóm của sidebar (tên `at-sidebar__section`).
 - **Số đếm trên một đích** (cảnh báo mới, màn hình offline): dùng `at-sidebar__count` trong sidebar và `at-bottom-nav__badge` trong bottom nav; số giữ ngắn ("99+").
+- **Thu gọn sidebar trên máy tính:** đặt `at-sidebar__toggle` trong `at-sidebar__footer` (kèm `data-at-js-only hidden`) để từ `1200px` người dùng tự thu sidebar thành rail 64px có tooltip nổi và nhớ trạng thái qua `localStorage`; khi render SSR, gắn sẵn `data-collapsed="true|false"` trên `.at-shell` từ cookie để không bị nháy trang.
 - **Bộ lọc trông như tabs** (Hôm nay, Tuần này): dùng `at-tabs--pills` hoặc `at-segmented`, không dùng tabs chính, vì chúng lọc một góc nhìn chứ không đổi góc nhìn.
 - Không tự chế thanh điều hướng ngang trên cùng, mega menu hay nút nổi: foundation không có, và mỗi thứ đều tranh vai với sidebar. Nếu sản phẩm thật sự cần, đưa lên nhóm design system.

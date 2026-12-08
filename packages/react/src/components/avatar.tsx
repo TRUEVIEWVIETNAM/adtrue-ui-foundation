@@ -20,8 +20,9 @@ export function Avatar({ name, src, alt, size, className, children, ...rest }: A
       </span>
     );
   }
+  const hidden = rest["aria-hidden"] === true || rest["aria-hidden"] === "true";
   return (
-    <span className={cls} role="img" aria-label={name} {...rest}>
+    <span className={cls} role={hidden ? undefined : "img"} aria-label={name} {...rest}>
       {children}
     </span>
   );

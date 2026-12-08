@@ -55,7 +55,18 @@ export default defineComponent({
   "modifiers": [],
   "states": [],
   "parents": [],
-  "mistakes": [],
+  "mistakes": [
+    {
+      "bad": "<header class=\"at-topbar\"><span class=\"at-topbar__spacer\"></span><span>user@company.vn</span><form action=\"/logout\"><button class=\"at-btn\">Đăng xuất</button></form></header>",
+      "good": "<header class=\"at-topbar\"><span class=\"at-topbar__title\">Công ty ATT Việt Nam</span><span class=\"at-topbar__spacer\"></span><details class=\"at-menu at-menu--end\" data-at-menu>…</details></header>",
+      "why": "Always keep product/company context on the left and put user name, email and sign-out inside the account menu (AT-TOPBAR-01)."
+    },
+    {
+      "bad": "<header class=\"at-topbar\"><span class=\"at-topbar__title\">Công ty ATT Việt Nam</span><span class=\"at-topbar__spacer\"></span><a class=\"at-btn at-btn--filled\" href=\"new\">Thêm màn hình</a></header>",
+      "good": "<header class=\"at-topbar\">…</header> <!-- Page CTAs go in .at-page-header__actions -->",
+      "why": "Topbar holds global tools (search, assistant, account menu); page primary actions belong in the page header (AT-TOPBAR-01)."
+    }
+  ],
   "examples": [
     {
       "id": "basic",
@@ -64,6 +75,14 @@ export default defineComponent({
         "en": "Basic"
       },
       "file": "basic.html"
+    },
+    {
+      "id": "account",
+      "title": {
+        "vi": "Menu tài khoản",
+        "en": "Account menu"
+      },
+      "file": "account.html"
     },
     {
       "id": "states",

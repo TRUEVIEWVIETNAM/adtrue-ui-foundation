@@ -27,6 +27,7 @@
       </nav>
       <div class="at-sidebar__footer">
         <a class="at-sidebar__item" href="settings.html" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-settings"/></svg><span class="at-sidebar__label">Cài đặt</span></a>
+        <button class="at-sidebar__toggle" type="button" aria-controls="at-nav" aria-expanded="true" aria-label="Thu gọn menu" data-at-label-collapse="Thu gọn menu" data-at-label-expand="Mở rộng menu" data-at-js-only hidden><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-layout-sidebar-left-collapse"/></svg><span class="at-sidebar__label">Thu gọn</span></button>
       </div>
       <a class="at-sidebar__close" href="#">Đóng menu</a>
     </aside>
@@ -38,7 +39,17 @@
       <span class="at-topbar__spacer"></span>
       <a class="at-topbar__search" href="list.html" aria-label="Tìm nhanh" data-at-command-open="at-cmd"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span class="at-topbar__search-label">Tìm nhanh</span><kbd class="at-kbd">⌘K</kbd></a>
       <a class="at-topbar__action" href="assistant.html" aria-label="Trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-robot"/></svg></a>
-      <a class="at-topbar__action" href="login.html" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" role="img" aria-label="Tài khoản" aria-hidden="true">DK</span></a>
+      <details class="at-menu at-menu--end" data-at-menu>
+        <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary>
+        <div class="at-menu__content" role="menu" aria-label="Tài khoản">
+          <p class="at-menu__label">Duy Khánh<br>khanh.bui@attvietnam.vn</p>
+          <hr class="at-menu__separator">
+          <a class="at-menu__item" role="menuitem" href="settings.html">Cài đặt tài khoản</a>
+          <form method="get" action="login.html">
+            <button class="at-menu__item at-menu__item--danger" role="menuitem" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-logout"/></svg>Đăng xuất</button>
+          </form>
+        </div>
+      </details>
     </header>
   </div>
   <main class="at-shell__main" id="content">

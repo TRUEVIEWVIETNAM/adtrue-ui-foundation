@@ -10,6 +10,8 @@ const meta: GuideMeta = {
   examples: [
     { id: "sidebar", file: "sidebar.html", title: { vi: "Sidebar với mục đang chọn", en: "Sidebar with the current item" }, kind: "do" },
     { id: "topbar-menu", file: "topbar-menu.html", title: { vi: "Nút mở drawer có nhãn", en: "Drawer button with a label" }, kind: "do" },
+    { id: "topbar-account", file: "topbar-account.html", title: { vi: "Topbar có ngữ cảnh trái và menu tài khoản", en: "Topbar with left context and account menu" }, kind: "do" },
+    { id: "topbar-bare-logout", file: "topbar-bare-logout.html", title: { vi: "Topbar trống bên trái và trải email / Đăng xuất ra ngoài", en: "Empty left topbar with bare email and sign-out button" }, kind: "dont", breaks: ["AT-TOPBAR-01"], why: { vi: "Để trống bên trái khiến mất ngữ cảnh ứng dụng, còn trải email và nút Đăng xuất ra thanh trên làm chật topbar trên màn hẹp; đặt tên công ty/breadcrumb bên trái và gom tài khoản + Đăng xuất vào menu tài khoản (at-menu--end).", en: "Leaving the left side empty hides product context, and placing raw email and sign-out controls directly on the bar crowds narrow screens; keep company/breadcrumb on the left and put user info and sign-out inside an account menu (at-menu--end)." } },
     { id: "bottom-nav", file: "bottom-nav.html", title: { vi: "Bottom nav: bốn đích chính và \"Thêm\"", en: "Bottom nav: four main destinations and \"Thêm\"" }, kind: "do" },
     { id: "breadcrumb", file: "breadcrumb.html", title: { vi: "Breadcrumb", en: "Breadcrumb" }, kind: "do" },
     { id: "tabs-links", file: "tabs-links.html", title: { vi: "Tabs là link, chạy không cần JS", en: "Link tabs that work without JS" }, kind: "do" },

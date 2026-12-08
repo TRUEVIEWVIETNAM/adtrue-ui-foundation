@@ -6,7 +6,7 @@ Every screen, template and component in this project uses AdTRUE UI. Before writ
 1. Read `{{AI_DIR}}/llms.txt`, then the pattern for the page type in `{{AI_DIR}}/patterns/` and the component files it lists in `{{AI_DIR}}/components/`.
 2. Use only classes from `{{AI_DIR}}/components.json` and tokens from `{{AI_DIR}}/tokens.md`. React / Next.js: use `@adtrue/react` components.
 3. A view no pattern or component covers: read `{{AI_DIR}}/foundations/principles.md` and the closest file in `{{AI_DIR}}/ui-patterns/` or `{{AI_DIR}}/scenarios/`, then compose only existing classes.
-4. Run `{{CLI}} check <changed files>` and fix every finding by its rule ID (`{{AI_DIR}}/rules.md`) until it reports 0 errors. Never silence a rule.
+4. Run `{{CLI}} check <changed files>` and fix every finding by its rule ID (`{{AI_DIR}}/rules.md`) until it reports 0 errors and addresses layout warnings (`AT-TOPBAR-01`, `AT-ACTIONS-01`, `AT-DATE-01`). Never silence a rule.
 
 The ten rules broken most often:
 

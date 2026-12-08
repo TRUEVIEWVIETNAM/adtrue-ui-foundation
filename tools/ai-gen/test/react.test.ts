@@ -67,5 +67,19 @@ describe("React in the AI files", () => {
       }
     }
   });
-});
 
+  it("includes client companion components (TopbarAccount under topbar, InputAction under input) while keeping the root server flag", () => {
+    expect(json.components.topbar.react.components).toContain("TopbarAccount");
+    expect(json.components.topbar.react.client).toBe(false);
+    expect(json.components.topbar.react.companions?.[0]).toMatchObject({ name: "TopbarAccount", client: true });
+    expect(json.components.topbar.react.companions?.[0].props.map((p: { name: string }) => p.name)).toEqual(
+      expect.arrayContaining(["label", "name", "email", "initials", "open", "onOpenChange"]),
+    );
+    expect(files["components/topbar.md"]).toContain("TopbarAccount");
+    expect(files["components/topbar.md"]).toContain("Props of `TopbarAccount`");
+    expect(json.components.input.react.components).toContain("InputAction");
+    expect(files["components/input.md"]).toContain("Props of `InputAction`");
+    expect(files["components/input.md"]).toContain("| `copy` |");
+    expect(files["components/input.md"]).toContain("| `reveal` |");
+  });
+});

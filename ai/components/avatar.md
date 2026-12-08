@@ -88,7 +88,7 @@ Also accepts: `HTMLAttributes<HTMLSpanElement>` (passed to the underlying elemen
 
 ## Accessibility
 
-- MUST: `.at-avatar:not(:has(img))` has `aria-label` or `title` — initials avatar needs aria-label (AT-ARIA-01)
+- MUST: `.at-avatar:not(:has(img)):not([aria-hidden="true"])` has `aria-label` or `title` — initials avatar needs aria-label (AT-ARIA-01)
 - MUST: `.at-avatar__image` has `alt` — avatar image needs alt (AT-ARIA-01)
 
 ## Without JavaScript

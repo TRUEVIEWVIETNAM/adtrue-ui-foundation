@@ -76,8 +76,8 @@ test("report: date range picks a range; export menu offers CSV and Excel", async
   await page.locator(".at-daterange__toggle").click();
   await expect(page.locator(".at-daterange__popover")).toBeVisible();
   await page.keyboard.press("Escape");
-  await page.locator(".at-menu__trigger").click();
-  const menu = page.locator(".at-menu__content");
+  await page.locator("main .at-menu__trigger").click();
+  const menu = page.locator("main .at-menu__content");
   await expect(menu).toContainText("CSV");
   await expect(menu).toContainText("Excel");
 });

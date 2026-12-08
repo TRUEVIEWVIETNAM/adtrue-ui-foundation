@@ -75,7 +75,7 @@ Single-line text input, optionally with a prefix or suffix.
 
 ## React
 
-Import from `@adtrue/react`: `Input`.
+Import from `@adtrue/react`: `Input`, `InputAction`.
 Server-safe: no hooks and no JavaScript; use it in React Server Components.
 
 ```tsx
@@ -171,6 +171,16 @@ export default function Example() {
 | `mono` | `boolean` | no | Monospace value (keys, URLs). |
 
 Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "prefix">` (passed to the underlying element).
+
+### Props of `InputAction` (client component)
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `"aria-label"` | `string` | yes | Icon-only button: the name is required. |
+| `copy` | `string` | no | Id of the input whose value is copied. |
+| `reveal` | `string` | no | Id of the input to show / mask (type password ↔ text). |
+
+Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "children">` (passed to the underlying element).
 
 ## Variants
 

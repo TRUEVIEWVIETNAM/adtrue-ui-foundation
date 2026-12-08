@@ -74,7 +74,7 @@ These are docs helpers, not part of @adtrue/react: copy the parts you need.
 import { ADTRUE_UI_BASE } from "@adtrue/icons";
 import {
   PageHeader, PageHeaderActions, PageHeaderDescription, PageHeaderLink, PageHeaderMain, PageHeaderTitle,
-  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLabel, SidebarLogo, SidebarNav, SidebarSection,
+  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLabel, SidebarLogo, SidebarNav, SidebarSection, SidebarToggle,
   Topbar, TopbarAction, TopbarMenu, TopbarSpacer, TopbarTitle,
 } from "@adtrue/react";
 
@@ -93,6 +93,7 @@ export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
       </SidebarNav>
       <SidebarFooter>
         <SidebarItem href="#" icon="settings">Cài đặt</SidebarItem>
+        <SidebarToggle controls={id} />
       </SidebarFooter>
       <SidebarClose href="#">Đóng menu</SidebarClose>
     </Sidebar>

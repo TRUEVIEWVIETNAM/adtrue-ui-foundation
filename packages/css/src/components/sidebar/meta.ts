@@ -37,6 +37,8 @@ export default defineComponent({
     "label",
     "count",
     "footer",
+    "toggle",
+    "tooltip",
     "close"
   ],
   "states": [
@@ -69,6 +71,13 @@ export default defineComponent({
         "alt"
       ],
       "message": "logo needs alt text"
+    },
+    {
+      "selector": ".at-sidebar__toggle",
+      "requires": [
+        "aria-label"
+      ],
+      "message": "sidebar toggle needs aria-label"
     }
   ],
   "parents": [],

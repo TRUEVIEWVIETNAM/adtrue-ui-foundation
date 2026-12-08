@@ -81,6 +81,9 @@
 .at-menu__item--danger .at-icon {
   color: var(--at-color-danger-light-text);
 }
+.at-menu__content > form {
+  margin: 0;
+}
 .at-menu__separator {
   height: 0;
   margin: var(--at-space-1) 0;

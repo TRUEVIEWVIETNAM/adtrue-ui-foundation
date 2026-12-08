@@ -1,4 +1,5 @@
-import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
+import { Icon } from "@adtrue/icons";
 import { renderIcon, type IconSource } from "../utils/icon";
 import { cx } from "../utils/cx";
 import { part } from "../utils/part";
@@ -42,4 +43,40 @@ export function SidebarItem({ current, icon, count, asChild, children, className
   const props = { className: cx("at-sidebar__item", className), "aria-current": current ? ("page" as const) : undefined, ...rest };
   if (asChild) return <Slot {...props} wrap={body}>{children}</Slot>;
   return <a {...props}>{body(children)}</a>;
+}
+
+export interface SidebarToggleProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type"> {
+  /** Id of the sidebar this toggle controls. Default "at-nav". */
+  controls?: string;
+  /** Accessible label when expanded. Default "Thu gọn menu". */
+  collapseLabel?: string;
+  /** Accessible label when collapsed. Default "Mở rộng menu". */
+  expandLabel?: string;
+}
+/** Desktop collapse / expand button placed inside SidebarFooter. Hidden without JS and below 1200px. */
+export function SidebarToggle({
+  controls = "at-nav",
+  collapseLabel = "Thu gọn menu",
+  expandLabel = "Mở rộng menu",
+  children = "Thu gọn",
+  className,
+  ...rest
+}: SidebarToggleProps) {
+  return (
+    <button
+      className={cx("at-sidebar__toggle", className)}
+      type="button"
+      aria-controls={controls}
+      aria-expanded="true"
+      aria-label={collapseLabel}
+      data-at-label-collapse={collapseLabel}
+      data-at-label-expand={expandLabel}
+      data-at-js-only=""
+      hidden
+      {...rest}
+    >
+      <Icon name="layout-sidebar-left-collapse" size={20} />
+      {typeof children === "string" ? <SidebarLabel>{children}</SidebarLabel> : children}
+    </button>
+  );
 }

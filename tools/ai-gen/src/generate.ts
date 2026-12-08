@@ -153,12 +153,18 @@ function reactSection(c: ComponentMeta, r: AiInput["react"][string] | undefined,
   // The props table is for the component named after the folder (Pagination, not PaginationList), else the first export.
   const pascal = c.name.replace(/(^|-)(\w)/g, (_, __, ch: string) => ch.toUpperCase());
   const main = r.components.includes(pascal) ? pascal : r.components[0];
-  out.push("", `### Props of \`${main}\``, "");
-  if (r.props.length) {
-    out.push("| Prop | Type | Required | Description |", "|---|---|---|---|",
-      ...r.props.map((p) => `| \`${p.name}\` | \`${cell(p.type)}\` | ${p.required ? "yes" : "no"} | ${cell(p.description)} |`));
-  } else out.push("No own props.");
-  if (r.extends.length) out.push("", `Also accepts: ${r.extends.map((e) => `\`${e}\``).join(", ")} (passed to the underlying element).`);
+  const emitProps = (heading: string, props: ReactComponentApi["props"], ext: string[]) => {
+    out.push("", heading, "");
+    if (props.length) {
+      out.push("| Prop | Type | Required | Description |", "|---|---|---|---|",
+        ...props.map((p) => `| \`${p.name}\` | \`${cell(p.type)}\` | ${p.required ? "yes" : "no"} | ${cell(p.description)} |`));
+    } else out.push("No own props.");
+    if (ext.length) out.push("", `Also accepts: ${ext.map((e) => `\`${e}\``).join(", ")} (passed to the underlying element).`);
+  };
+  emitProps(`### Props of \`${main}\``, r.props, r.extends);
+  for (const comp of r.companions ?? []) {
+    emitProps(`### Props of \`${comp.name}\`${comp.client ? " (client component)" : ""}`, comp.props, comp.extends);
+  }
   return out;
 }
 
@@ -225,6 +231,7 @@ function componentsJson(input: AiInput) {
                 client: input.react[c.name].client,
                 props: input.react[c.name].props,
                 extends: input.react[c.name].extends,
+                companions: input.react[c.name].companions ?? [],
               }
             : null,
         },

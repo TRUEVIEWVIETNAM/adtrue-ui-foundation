@@ -54,7 +54,7 @@ if ($full) {
   $variables['title_suffix'] = array('#markup' => '<span data-test="title-suffix"></span>');
   $variables['page']['help'] = array('#markup' => '<p data-test="help">Trợ giúp.</p>');
   $variables['page']['highlighted'] = array('#markup' => '<p data-test="highlighted">Nổi bật.</p>');
-  $variables['page']['header'] = array('#markup' => '<span data-test="header">Đầu trang</span>');
+  $variables['page']['header'] = array('#markup' => '<span class="at-badge at-badge--info" data-test="header">Đầu trang</span>');
   $variables['page']['sidebar_first'] = array('#markup' => '<p data-test="sidebar-first">Cột 1.</p>');
   $variables['page']['sidebar_second'] = array('#markup' => '<p data-test="sidebar-second">Cột 2.</p>');
   $variables['page']['footer'] = array('#markup' => '<p data-test="footer">Chân trang.</p>');

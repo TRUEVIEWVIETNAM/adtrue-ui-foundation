@@ -95,6 +95,9 @@
   outline-offset: 2px;
 }
 @media (max-width: 599px) {
+  .at-topbar__crumb {
+    display: none;
+  }
   .at-topbar__search {
     justify-content: center;
     width: var(--at-size-control-sm);

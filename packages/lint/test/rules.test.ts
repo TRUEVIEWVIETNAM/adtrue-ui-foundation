@@ -179,10 +179,18 @@ describe("final review: renamed 1.0 names and variant checks everywhere", () => 
 
 describe("AT-ICON-01: Tabler icons, the sprite holds only the system's own", () => {
   it("a name removed in 1.4 says so and points to Tabler", () => {
-    const f = scanFile("x.html", '<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-logout"/></svg>');
+    const f = scanFile("x.html", '<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg>');
     expect(f.map((x) => x.ruleId)).toEqual(["AT-ICON-01"]);
     expect(f[0].fix).toContain("Removed from the AdTRUE sprite in 1.4");
     expect(f[0].fix).toContain("@tabler/icons-react");
+  });
+  it("logout and layout-sidebar-left-collapse are in the sprite", () => {
+    expect(scanFile("x.html", '<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-logout"/></svg>')).toEqual([]);
+    expect(scanFile("x.html", '<svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-sidebar-left-collapse"/></svg>')).toEqual([]);
+  });
+  it("decorative initials avatar with aria-hidden does not trigger AT-ARIA-01", () => {
+    expect(scanFile("x.html", '<span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span>')).toEqual([]);
+    expect(ids("x.html", '<span class="at-avatar at-avatar--sm">DK</span>')).toContain("AT-ARIA-01");
   });
   it("a project's own sprite prefix is not checked", () => {
     expect(scanFile("x.html", '<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/static/app-icons.svg#app-icon-key"/></svg>')).toEqual([]);
@@ -191,5 +199,38 @@ describe("AT-ICON-01: Tabler icons, the sprite holds only the system's own", () 
     const r = rules.find((x) => x.id === "AT-ICON-01")!;
     expect(r.statement).toContain("Tabler");
     expect(r.statement).toMatch(/adds them itself/);
+  });
+});
+
+describe("AT-TOPBAR-01: topbar anatomy (warn)", () => {
+  it("registers AT-TOPBAR-01 as warn", () => {
+    const r = rules.find((x) => x.id === "AT-TOPBAR-01");
+    expect(r).toBeDefined();
+    expect(r!.level).toBe("warn");
+  });
+
+  it("allows canonical topbars and valid product extensions without warning", () => {
+    const canonical = '<header class="at-topbar"><a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu">M</a><span class="at-topbar__crumb"><span class="at-topbar__title">Công ty ATT</span><span class="at-topbar__sep" aria-hidden="true">/</span><span class="at-topbar__current">Màn hình</span></span><span class="at-topbar__spacer"></span><a class="at-topbar__search" href="#" aria-label="Tìm nhanh">Tìm</a><details class="at-menu at-menu--end"><summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary><div class="at-menu__content" role="menu" aria-label="Tài khoản"><form method="post" action="/logout"><button class="at-menu__item" role="menuitem" type="submit">Đăng xuất</button></form></div></details></header>';
+    expect(scanFile("x.html", canonical)).toEqual([]);
+
+    // Review Focus #4: valid extension items (indicator, tooltip, badge, status, select, search form, icon-btn, popover).
+    const extended = '<header class="at-topbar"><span class="at-topbar__title">ATT</span><span class="at-badge at-badge--info">Staging</span><span class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">OK</span></span><span class="at-topbar__spacer"></span><form class="at-search" role="search" aria-label="Tìm"><input class="at-search__input" type="search" aria-label="Tìm"></form><div class="at-select"><select class="at-select__control" aria-label="Chi nhánh"><option>HN</option></select></div><span class="at-indicator"><a class="at-topbar__action" href="#" aria-label="Thông báo">B</a><span class="at-indicator__dot" aria-hidden="true"></span></span><button class="at-icon-btn" type="button" aria-label="Trợ giúp">?</button><details class="at-popover"><summary class="at-popover__trigger at-btn" aria-expanded="false">Info</summary><div class="at-popover__content" role="dialog" aria-label="Chi tiết">Chi tiết</div></details></header>';
+    expect(scanFile("partial.gohtml", extended)).toEqual([]);
+  });
+
+  it("warns when left context is missing", () => {
+    const f = scanFile("x.html", '<header class="at-topbar"><span class="at-topbar__spacer"></span><a class="at-topbar__action" href="#" aria-label="Tài khoản">A</a></header>');
+    expect(f.map((x) => x.ruleId)).toEqual(["AT-TOPBAR-01"]);
+    expect(f[0].level).toBe("warn");
+  });
+
+  it("warns on bare email, bare sign-out link/form, page CTA button, nav, or heading directly inside topbar", () => {
+    const bareHeader = '<header class="at-topbar"><span class="at-topbar__spacer"></span><span>khanh.bui@attvietnam.vn</span><form method="post" action="/logout"><button class="at-btn" type="submit">Đăng xuất</button></form></header>';
+    expect(ids("x.html", bareHeader).filter((id) => id === "AT-TOPBAR-01").length).toBeGreaterThanOrEqual(2);
+
+    expect(ids("x.html", '<header class="at-topbar"><span class="at-topbar__title">ATT</span><span class="at-topbar__spacer"></span><a href="/logout">Đăng xuất</a></header>')).toContain("AT-TOPBAR-01");
+    expect(ids("x.html", '<header class="at-topbar"><span class="at-topbar__title">ATT</span><span class="at-topbar__spacer"></span><button class="at-btn at-btn--filled" type="button">Thêm</button></header>')).toContain("AT-TOPBAR-01");
+    expect(ids("x.html", '<header class="at-topbar"><span class="at-topbar__title">ATT</span><nav aria-label="Phụ"></nav></header>')).toContain("AT-TOPBAR-01");
+    expect(ids("x.html", '<header class="at-topbar"><span class="at-topbar__title">ATT</span><h1>Tiêu đề</h1></header>')).toContain("AT-TOPBAR-01");
   });
 });

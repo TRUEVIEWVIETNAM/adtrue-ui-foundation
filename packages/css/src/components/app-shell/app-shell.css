@@ -166,7 +166,8 @@
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
-  .at-shell .at-sidebar__item {
+  .at-shell .at-sidebar__item,
+  .at-shell .at-sidebar__toggle {
     justify-content: center;
   }
   .at-shell .at-sidebar__logo {
@@ -176,12 +177,12 @@
   }
 }
 @media (min-width: 1200px) {
-  .at-shell {
+  .at-shell:not([data-collapsed="true"]) {
     grid-template-columns: 240px minmax(0, 1fr);
   }
-  .at-shell .at-sidebar__label,
-  .at-shell .at-sidebar__section,
-  .at-shell .at-sidebar__count {
+  .at-shell:not([data-collapsed="true"]) .at-sidebar__label,
+  .at-shell:not([data-collapsed="true"]) .at-sidebar__section,
+  .at-shell:not([data-collapsed="true"]) .at-sidebar__count {
     position: static;
     width: auto;
     height: auto;
@@ -189,11 +190,15 @@
     clip: auto;
     white-space: normal;
   }
-  .at-shell .at-sidebar__item {
+  .at-shell:not([data-collapsed="true"]) .at-sidebar__item,
+  .at-shell:not([data-collapsed="true"]) .at-sidebar__toggle {
     justify-content: flex-start;
   }
-  .at-shell .at-sidebar__logo {
+  .at-shell:not([data-collapsed="true"]) .at-sidebar__logo {
     width: auto;
+  }
+  .at-shell[data-collapsed="true"] .at-sidebar__toggle .at-icon {
+    transform: scaleX(-1);
   }
 }
 

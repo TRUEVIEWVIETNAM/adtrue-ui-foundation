@@ -43,7 +43,7 @@ export default defineComponent({
   ],
   "aria": [
     {
-      "selector": ".at-avatar:not(:has(img))",
+      "selector": ".at-avatar:not(:has(img)):not([aria-hidden=\"true\"])",
       "requires": [
         "aria-label|title"
       ],

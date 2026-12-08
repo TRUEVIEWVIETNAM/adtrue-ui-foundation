@@ -20,7 +20,7 @@ export const RENAMED_ICONS: Readonly<Record<string, string>> = {
 };
 
 /** Removed from the sprite in 1.4: the sprite keeps only the icons the system itself uses. */
-export const REMOVED_ICONS: ReadonlySet<string> = new Set(["affiliate", "apps", "arrow-down", "clock", "keyboard", "loader-2", "logout", "mail", "message", "minus", "moon", "network", "photo", "sun", "tag", "world"]);
+export const REMOVED_ICONS: ReadonlySet<string> = new Set(["affiliate", "apps", "arrow-down", "clock", "keyboard", "loader-2", "mail", "message", "minus", "moon", "network", "photo", "sun", "tag", "world"]);
 
 const INSTALL_TABLER =
   "Install Tabler Icons in the project (@tabler/icons-react, or SVG files from @tabler/icons) and use the icon with class at-icon; see ai/tokens.md (Icons).";

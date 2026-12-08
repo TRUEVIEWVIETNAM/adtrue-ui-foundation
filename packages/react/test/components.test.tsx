@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { AppShell, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction } from "../src";
+import { AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction } from "../src";
 import type { InputProps } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -272,6 +272,12 @@ describe("data display axes", () => {
     expect(renderToStaticMarkup(<Tag color="primary">Hà Nội</Tag>)).toMatch(/^<span class="at-tag at-tag--primary">/);
     expect(renderToStaticMarkup(<Tag variant="outline" color="danger">Lỗi</Tag>)).toMatch(/^<span class="at-tag at-tag--outline at-tag--danger">/);
   });
+  it("Avatar omits role=img when aria-hidden is true", () => {
+    const html = renderToStaticMarkup(<Avatar size="sm" aria-hidden="true">DK</Avatar>);
+    expect(html).toContain('aria-hidden="true"');
+    expect(html).not.toContain('role="img"');
+    expect(renderToStaticMarkup(<Avatar size="sm" name="Duy Khánh">DK</Avatar>)).toContain('role="img"');
+  });
 });
 
 describe("AppShell", () => {
@@ -280,6 +286,104 @@ describe("AppShell", () => {
     const plain = renderToStaticMarkup(<AppShell />);
     expect(plain).toContain('class="at-shell"');
     expect(plain).not.toContain("at-shell--fit");
+  });
+
+  it("supports collapsed, defaultCollapsed and persist props", () => {
+    expect(renderToStaticMarkup(<AppShell defaultCollapsed />)).toContain('data-collapsed="true"');
+    expect(renderToStaticMarkup(<AppShell collapsed={false} />)).toContain('data-collapsed="false"');
+    expect(renderToStaticMarkup(<AppShell />)).not.toContain("data-collapsed=");
+    expect(renderToStaticMarkup(<AppShell persist={false} />)).toContain('data-at-persist="false"');
+    expect(renderToStaticMarkup(<AppShell persist="my-nav" />)).toContain('data-at-persist="my-nav"');
+  });
+
+  it("renders SidebarToggle with ARIA and js-only hidden attributes", () => {
+    const html = renderToStaticMarkup(<SidebarToggle />);
+    expect(html).toContain('class="at-sidebar__toggle"');
+    expect(html).toContain('type="button"');
+    expect(html).toContain('aria-controls="at-nav"');
+    expect(html).toContain('aria-expanded="true"');
+    expect(html).toContain('aria-label="Thu gọn menu"');
+    expect(html).toContain('data-at-label-collapse="Thu gọn menu"');
+    expect(html).toContain('data-at-label-expand="Mở rộng menu"');
+    expect(html).toContain('data-at-js-only=""');
+    expect(html).toContain('hidden=""');
+    expect(html).toContain("at-icon-layout-sidebar-left-collapse");
+    expect(html).toContain('<span class="at-sidebar__label">Thu gọn</span>');
+  });
+
+  it("mounts SidebarToggle inside AppShell and enforces controlled collapsed prop", () => {
+    const onCollapsed = vi.fn();
+    const { el, root } = mount(
+      <AppShell collapsed={false} onCollapsedChange={onCollapsed}>
+        <AppShellSidebar>
+          <Sidebar id="at-nav" aria-label="Menu">
+            <SidebarFooter>
+              <SidebarToggle />
+            </SidebarFooter>
+          </Sidebar>
+        </AppShellSidebar>
+        <AppShellTopbar>
+          <Topbar><TopbarMenu label="Mở menu" /></Topbar>
+        </AppShellTopbar>
+        <AppShellMain id="content" />
+      </AppShell>,
+    );
+    const shell = el.querySelector<HTMLElement>("[data-at-shell]")!;
+    const toggle = el.querySelector<HTMLButtonElement>(".at-sidebar__toggle")!;
+    expect(toggle.hidden).toBe(false);
+    act(() => toggle.click());
+    expect(onCollapsed).toHaveBeenCalledWith(true);
+    expect(shell.getAttribute("data-collapsed")).toBe("false");
+    act(() => root.unmount());
+  });
+});
+
+describe("TopbarAccount", () => {
+  it("renders avatar trigger, label header and auto separator before children", () => {
+    const html = renderToStaticMarkup(
+      <TopbarAccount initials="DK" name="Duy Khánh" email="khanh.bui@attvietnam.vn">
+        <a className="at-menu__item" role="menuitem" href="/settings">Cài đặt tài khoản</a>
+      </TopbarAccount>,
+    );
+    expect(html).toContain('class="at-menu at-menu--end"');
+    expect(html).toContain('data-at-menu=""');
+    expect(html).toContain('class="at-menu__trigger at-topbar__action"');
+    expect(html).toContain('aria-haspopup="menu"');
+    expect(html).toContain('aria-label="Tài khoản"');
+    expect(html).toContain('<span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span>');
+    expect(html).toContain('<p class="at-menu__label">Duy Khánh<br/>khanh.bui@attvietnam.vn</p><hr class="at-menu__separator"/>');
+  });
+
+  it("falls back to user icon when no initials or src, and omits separator without header", () => {
+    const noAvatar = renderToStaticMarkup(<TopbarAccount />);
+    expect(noAvatar).toContain("at-icon-user");
+    expect(noAvatar).not.toContain("at-menu__label");
+    expect(noAvatar).not.toContain("at-menu__separator");
+
+    const onlyItems = renderToStaticMarkup(
+      <TopbarAccount>
+        <a className="at-menu__item" role="menuitem" href="/settings">Cài đặt</a>
+      </TopbarAccount>,
+    );
+    expect(onlyItems).not.toContain("at-menu__label");
+    expect(onlyItems).not.toContain("at-menu__separator");
+  });
+
+  it("mounts TopbarAccount and enforces controlled open prop", () => {
+    const onOpen = vi.fn();
+    const { el, root } = mount(
+      <TopbarAccount initials="DK" open={false} onOpenChange={onOpen}>
+        <a className="at-menu__item" role="menuitem" href="/settings">Cài đặt</a>
+      </TopbarAccount>,
+    );
+    const details = el.querySelector<HTMLDetailsElement>("details.at-menu")!;
+    act(() => {
+      details.open = true;
+      details.dispatchEvent(new Event("toggle"));
+    });
+    expect(onOpen).toHaveBeenCalledWith(true);
+    expect(details.open).toBe(false);
+    act(() => root.unmount());
   });
 });
 

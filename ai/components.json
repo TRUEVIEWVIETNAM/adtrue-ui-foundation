@@ -61,7 +61,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "app-shell": {
@@ -87,6 +88,14 @@
             "closed"
           ],
           "meaning": "Mobile drawer open (set by JS); without JS the sidebar opens via :target"
+        },
+        {
+          "attr": "data-collapsed",
+          "values": [
+            "true",
+            "false"
+          ],
+          "meaning": "Desktop sidebar collapsed to rail (set by JS and persisted in localStorage \"at-sidebar-collapsed\"; set by server from cookie to prevent flicker; control with data-at-persist)"
         }
       ],
       "aria": [
@@ -100,7 +109,7 @@
       ],
       "parents": [],
       "behavior": "shell",
-      "noJs": "Below 768px the menu link (href=\"#at-nav\") opens the sidebar via :target and the close link (href=\"#\") hides it.",
+      "noJs": "Below 768px the menu link (href=\"#at-nav\") opens the sidebar via :target and the close link (href=\"#\") hides it. The desktop collapse toggle carries data-at-js-only hidden so it stays hidden without JS; if the server renders data-collapsed=\"true\" from a cookie, the rail layout applies immediately without flicker.",
       "files": {
         "doc": "components/app-shell.md",
         "examples": [
@@ -132,6 +141,30 @@
             "description": ""
           },
           {
+            "name": "collapsed",
+            "type": "boolean",
+            "required": false,
+            "description": "Desktop sidebar collapsed state (controlled)."
+          },
+          {
+            "name": "defaultCollapsed",
+            "type": "boolean",
+            "required": false,
+            "description": "Desktop sidebar collapsed at first render (uncontrolled; overrides localStorage for SSR)."
+          },
+          {
+            "name": "onCollapsedChange",
+            "type": "(collapsed: boolean) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "persist",
+            "type": "string | boolean",
+            "required": false,
+            "description": "Persist collapsed state in localStorage (\"at-sidebar-collapsed\" by default, false to disable, or a custom key)."
+          },
+          {
             "name": "fit",
             "type": "boolean",
             "required": false,
@@ -146,7 +179,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "sidebar": {
@@ -163,6 +197,8 @@
         "label",
         "count",
         "footer",
+        "toggle",
+        "tooltip",
         "close"
       ],
       "freeElements": [],
@@ -197,6 +233,13 @@
             "alt"
           ],
           "message": "logo needs alt text"
+        },
+        {
+          "selector": ".at-sidebar__toggle",
+          "requires": [
+            "aria-label"
+          ],
+          "message": "sidebar toggle needs aria-label"
         }
       ],
       "parents": [],
@@ -222,7 +265,8 @@
           "SidebarCount",
           "SidebarFooter",
           "SidebarClose",
-          "SidebarItem"
+          "SidebarItem",
+          "SidebarToggle"
         ],
         "client": false,
         "props": [
@@ -235,7 +279,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "topbar": {
@@ -273,6 +318,7 @@
         "doc": "components/topbar.md",
         "examples": [
           "basic.html",
+          "account.html",
           "states.html",
           "longtext.html"
         ]
@@ -288,7 +334,8 @@
           "TopbarSpacer",
           "TopbarMenu",
           "TopbarAction",
-          "TopbarSearch"
+          "TopbarSearch",
+          "TopbarAccount"
         ],
         "client": false,
         "props": [
@@ -307,6 +354,71 @@
         ],
         "extends": [
           "AnchorHTMLAttributes<HTMLAnchorElement>"
+        ],
+        "companions": [
+          {
+            "name": "TopbarAccount",
+            "client": true,
+            "props": [
+              {
+                "name": "label",
+                "type": "string",
+                "required": false,
+                "description": "Accessible label for the trigger and menu. Default \"Tài khoản\"."
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "required": false,
+                "description": "Signed-in user's display name."
+              },
+              {
+                "name": "email",
+                "type": "string",
+                "required": false,
+                "description": "Signed-in user's email address."
+              },
+              {
+                "name": "initials",
+                "type": "string",
+                "required": false,
+                "description": "Initials shown inside the small avatar when no photo src is given."
+              },
+              {
+                "name": "src",
+                "type": "string",
+                "required": false,
+                "description": "Photo URL for the avatar."
+              },
+              {
+                "name": "open",
+                "type": "boolean",
+                "required": false,
+                "description": ""
+              },
+              {
+                "name": "defaultOpen",
+                "type": "boolean",
+                "required": false,
+                "description": ""
+              },
+              {
+                "name": "onOpenChange",
+                "type": "(open: boolean) => void",
+                "required": false,
+                "description": ""
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false,
+                "description": ""
+              }
+            ],
+            "extends": [
+              "Omit<HTMLAttributes<HTMLDetailsElement>, \"onToggle\">"
+            ]
+          }
         ]
       }
     },
@@ -385,7 +497,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "page-header": {
@@ -427,7 +540,8 @@
         ],
         "client": false,
         "props": [],
-        "extends": []
+        "extends": [],
+        "companions": []
       }
     },
     "container": {
@@ -469,7 +583,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "grid": {
@@ -523,7 +638,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "stack": {
@@ -605,7 +721,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "button": {
@@ -726,7 +843,8 @@
         ],
         "extends": [
           "Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"color\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "icon-button": {
@@ -814,7 +932,8 @@
         ],
         "extends": [
           "Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"color\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "button-group": {
@@ -863,7 +982,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "input": {
@@ -939,7 +1059,8 @@
       "react": {
         "import": "@adtrue/react",
         "components": [
-          "Input"
+          "Input",
+          "InputAction"
         ],
         "client": false,
         "props": [
@@ -982,6 +1103,35 @@
         ],
         "extends": [
           "Omit<InputHTMLAttributes<HTMLInputElement>, \"size\" | \"prefix\">"
+        ],
+        "companions": [
+          {
+            "name": "InputAction",
+            "client": true,
+            "props": [
+              {
+                "name": "\"aria-label\"",
+                "type": "string",
+                "required": true,
+                "description": "Icon-only button: the name is required."
+              },
+              {
+                "name": "copy",
+                "type": "string",
+                "required": false,
+                "description": "Id of the input whose value is copied."
+              },
+              {
+                "name": "reveal",
+                "type": "string",
+                "required": false,
+                "description": "Id of the input to show / mask (type password ↔ text)."
+              }
+            ],
+            "extends": [
+              "Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"type\" | \"children\">"
+            ]
+          }
         ]
       }
     },
@@ -1038,7 +1188,8 @@
         ],
         "extends": [
           "TextareaHTMLAttributes<HTMLTextAreaElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "select": {
@@ -1107,7 +1258,8 @@
         ],
         "extends": [
           "Omit<SelectHTMLAttributes<HTMLSelectElement>, \"size\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "checkbox": {
@@ -1188,7 +1340,8 @@
         ],
         "extends": [
           "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "radio": {
@@ -1255,7 +1408,8 @@
         ],
         "extends": [
           "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "switch": {
@@ -1316,7 +1470,8 @@
         ],
         "extends": [
           "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"role\" | \"size\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "slider": {
@@ -1355,7 +1510,8 @@
         ],
         "client": false,
         "props": [],
-        "extends": []
+        "extends": [],
+        "companions": []
       }
     },
     "form-field": {
@@ -1414,7 +1570,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "search": {
@@ -1478,7 +1635,8 @@
         ],
         "extends": [
           "Omit<FormHTMLAttributes<HTMLFormElement>, \"role\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "number-input": {
@@ -1542,7 +1700,8 @@
         ],
         "extends": [
           "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "password-input": {
@@ -1599,7 +1758,8 @@
         ],
         "extends": [
           "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "pin-input": {
@@ -1667,7 +1827,8 @@
         ],
         "extends": [
           "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\" | \"maxLength\" | \"value\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "tags-input": {
@@ -1736,7 +1897,8 @@
         ],
         "extends": [
           "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\" | \"value\" | \"defaultValue\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "chip": {
@@ -1822,7 +1984,8 @@
         ],
         "extends": [
           "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "fieldset": {
@@ -1873,7 +2036,8 @@
         ],
         "extends": [
           "FieldsetHTMLAttributes<HTMLFieldSetElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "range-slider": {
@@ -1985,7 +2149,8 @@
         ],
         "extends": [
           "Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, \"defaultValue\" | \"onChange\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "date-time-picker": {
@@ -2096,7 +2261,8 @@
         ],
         "extends": [
           "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"type\" | \"size\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "month-picker": {
@@ -2201,7 +2367,8 @@
         ],
         "extends": [
           "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"type\" | \"size\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "accordion": {
@@ -2252,7 +2419,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "indicator": {
@@ -2335,7 +2503,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLSpanElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "theme-icon": {
@@ -2411,7 +2580,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLSpanElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "ring-progress": {
@@ -2502,7 +2672,8 @@
         ],
         "extends": [
           "Omit<HTMLAttributes<HTMLDivElement>, \"role\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "kbd": {
@@ -2545,7 +2716,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "spoiler": {
@@ -2601,7 +2773,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDetailsElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "hover-card": {
@@ -2676,7 +2849,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLSpanElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "loading-overlay": {
@@ -2724,7 +2898,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "notification": {
@@ -2812,7 +2987,8 @@
         ],
         "extends": [
           "Omit<HTMLAttributes<HTMLDivElement>, \"title\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "card": {
@@ -2889,7 +3065,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "stat-strip": {
@@ -2943,7 +3120,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "list": {
@@ -3004,7 +3182,8 @@
         ],
         "client": false,
         "props": [],
-        "extends": []
+        "extends": [],
+        "companions": []
       }
     },
     "description-list": {
@@ -3042,7 +3221,8 @@
         ],
         "client": false,
         "props": [],
-        "extends": []
+        "extends": [],
+        "companions": []
       }
     },
     "badge": {
@@ -3106,7 +3286,8 @@
         ],
         "extends": [
           "Omit<HTMLAttributes<HTMLSpanElement>, \"color\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "status-dot": {
@@ -3175,7 +3356,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "tag": {
@@ -3259,7 +3441,8 @@
         ],
         "extends": [
           "Omit<HTMLAttributes<HTMLSpanElement>, \"color\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "avatar": {
@@ -3280,7 +3463,7 @@
       "states": [],
       "aria": [
         {
-          "selector": ".at-avatar:not(:has(img))",
+          "selector": ".at-avatar:not(:has(img)):not([aria-hidden=\"true\"])",
           "requires": [
             "aria-label|title"
           ],
@@ -3340,7 +3523,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLSpanElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "timeline": {
@@ -3394,7 +3578,8 @@
         ],
         "extends": [
           "LiHTMLAttributes<HTMLLIElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "media-thumb": {
@@ -3454,7 +3639,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "table": {
@@ -3580,7 +3766,8 @@
         ],
         "extends": [
           "TableHTMLAttributes<HTMLTableElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "alert": {
@@ -3674,7 +3861,8 @@
         ],
         "extends": [
           "Omit<HTMLAttributes<HTMLDivElement>, \"title\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "progress": {
@@ -3732,7 +3920,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "spinner": {
@@ -3789,7 +3978,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLSpanElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "skeleton": {
@@ -3846,7 +4036,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLSpanElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "empty-state": {
@@ -3908,7 +4099,8 @@
         ],
         "extends": [
           "Omit<HTMLAttributes<HTMLDivElement>, \"title\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "error-page": {
@@ -3977,7 +4169,8 @@
         ],
         "extends": [
           "Omit<HTMLAttributes<HTMLElement>, \"title\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "dropdown-menu": {
@@ -4090,7 +4283,8 @@
         ],
         "extends": [
           "Omit<HTMLAttributes<HTMLDetailsElement>, \"onToggle\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "popover": {
@@ -4181,7 +4375,8 @@
         ],
         "extends": [
           "Omit<HTMLAttributes<HTMLDetailsElement>, \"title\" | \"onToggle\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "tooltip": {
@@ -4244,7 +4439,8 @@
         ],
         "extends": [
           "Omit<HTMLAttributes<HTMLSpanElement>, \"content\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "dialog": {
@@ -4358,7 +4554,8 @@
         ],
         "extends": [
           "Omit<DialogHTMLAttributes<HTMLDialogElement>, \"title\" | \"open\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "confirm": {
@@ -4479,7 +4676,8 @@
         ],
         "extends": [
           "Omit<DialogHTMLAttributes<HTMLDialogElement>, \"title\" | \"open\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "drawer": {
@@ -4532,7 +4730,8 @@
         ],
         "client": true,
         "props": [],
-        "extends": []
+        "extends": [],
+        "companions": []
       }
     },
     "toast": {
@@ -4612,7 +4811,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "tabs": {
@@ -4704,7 +4904,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "segmented": {
@@ -4778,7 +4979,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "bottom-nav": {
@@ -4848,7 +5050,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "radio-card": {
@@ -4915,7 +5118,8 @@
         ],
         "extends": [
           "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"title\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "checkbox-card": {
@@ -4982,7 +5186,8 @@
         ],
         "extends": [
           "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"title\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "pagination": {
@@ -5084,7 +5289,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "stepper": {
@@ -5165,7 +5371,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLOListElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "tree": {
@@ -5221,7 +5428,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLUListElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "command-palette": {
@@ -5342,7 +5550,8 @@
             "description": "Hide the built-in trigger link when another control (such as TopbarSearch) opens the dialog."
           }
         ],
-        "extends": []
+        "extends": [],
+        "companions": []
       }
     },
     "combobox": {
@@ -5413,7 +5622,8 @@
         ],
         "extends": [
           "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "multi-select": {
@@ -5512,7 +5722,8 @@
             "description": ""
           }
         ],
-        "extends": []
+        "extends": [],
+        "companions": []
       }
     },
     "date-picker": {
@@ -5620,7 +5831,8 @@
         ],
         "extends": [
           "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"type\" | \"size\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "time-picker": {
@@ -5696,7 +5908,8 @@
         ],
         "extends": [
           "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"type\" | \"size\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "date-range-picker": {
@@ -5812,7 +6025,8 @@
         ],
         "extends": [
           "Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, \"defaultValue\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "file-upload": {
@@ -5933,7 +6147,8 @@
             "description": ""
           }
         ],
-        "extends": []
+        "extends": [],
+        "companions": []
       }
     },
     "chart": {
@@ -6054,7 +6269,8 @@
         ],
         "extends": [
           "Omit<HTMLAttributes<HTMLElement>, \"title\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "auth-layout": {
@@ -6130,7 +6346,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "message": {
@@ -6237,7 +6454,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "prose": {
@@ -6268,7 +6486,8 @@
         ],
         "client": false,
         "props": [],
-        "extends": []
+        "extends": [],
+        "companions": []
       }
     },
     "code-block": {
@@ -6345,7 +6564,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "tool-call": {
@@ -6451,7 +6671,8 @@
         ],
         "extends": [
           "Omit<HTMLAttributes<HTMLDetailsElement>, \"name\" | \"title\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "attachment": {
@@ -6560,7 +6781,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLLIElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "file-card": {
@@ -6654,7 +6876,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLDivElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "proposal": {
@@ -6769,7 +6992,8 @@
         ],
         "extends": [
           "Omit<HTMLAttributes<HTMLElement>, \"title\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "suggestions": {
@@ -6803,7 +7027,8 @@
         ],
         "client": false,
         "props": [],
-        "extends": []
+        "extends": [],
+        "companions": []
       }
     },
     "feedback": {
@@ -6909,7 +7134,8 @@
         ],
         "extends": [
           "Omit<HTMLAttributes<HTMLDivElement>, \"defaultValue\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "conversation-list": {
@@ -6980,7 +7206,8 @@
         ],
         "extends": [
           "HTMLAttributes<HTMLElement>"
-        ]
+        ],
+        "companions": []
       }
     },
     "composer": {
@@ -7135,7 +7362,8 @@
         ],
         "extends": [
           "Omit<FormHTMLAttributes<HTMLFormElement>, \"onSubmit\">"
-        ]
+        ],
+        "companions": []
       }
     },
     "chat": {
@@ -7225,7 +7453,8 @@
         ],
         "extends": [
           "Omit<HTMLAttributes<HTMLElement>, \"title\">"
-        ]
+        ],
+        "companions": []
       }
     }
   }

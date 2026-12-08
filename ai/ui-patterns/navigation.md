@@ -67,6 +67,47 @@ On phones the topbar menu link opens the sidebar as a drawer. It points at the s
 </header>
 ```
 
+### Topbar anatomy
+
+The 56px topbar is split by `at-topbar__spacer` into two calm zones — never left empty on the left and never filled with page CTAs or raw account rows:
+
+- **Left:** `at-topbar__menu` (phones only) + context (`at-topbar__title`, or `at-topbar__crumb` wrapping title + `at-topbar__sep` + `at-topbar__current`). Below 600px, `.at-topbar__crumb` hides automatically because the page header right below already shows the page title.
+- **Right:** global tools (`at-topbar__search`, `at-topbar__action` icon links) and the account menu (`details.at-menu.at-menu--end`, or `<TopbarAccount>` in React) holding user name/email in `.at-menu__label` and a `<form method="post">` sign-out button. Products may also add compact global status/switcher items (`at-indicator`, `at-tooltip`, `at-badge`, `at-status`, `at-select`, `at-combobox`, `at-segmented`, `at-search`, `at-popover`, `at-icon-btn`).
+- **Keep off the topbar:** primary/page action buttons (`at-btn` belongs in `.at-page-header__actions`), secondary `<nav>` bars, `<h1>`–`<h6>` headings, bare text/email spans, and bare sign-out links or forms (`AT-TOPBAR-01`).
+
+```html
+<!-- DO -->
+<!-- DO -->
+<header class="at-topbar">
+  <a class="at-topbar__menu" href="#nav-sidebar" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu-2"/></svg></a>
+  <span class="at-topbar__crumb"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__sep" aria-hidden="true">/</span><span class="at-topbar__current">Màn hình</span></span>
+  <span class="at-topbar__spacer"></span>
+  <a class="at-topbar__search" href="#" aria-label="Tìm nhanh"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span class="at-topbar__search-label">Tìm nhanh</span><kbd class="at-kbd">⌘K</kbd></a>
+  <a class="at-topbar__action" href="#" aria-label="Trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-robot"/></svg></a>
+  <details class="at-menu at-menu--end" data-at-menu>
+    <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary>
+    <div class="at-menu__content" role="menu" aria-label="Tài khoản">
+      <p class="at-menu__label">Duy Khánh<br>khanh.bui@attvietnam.vn</p>
+      <hr class="at-menu__separator">
+      <a class="at-menu__item" role="menuitem" href="#">Cài đặt tài khoản</a>
+      <form method="post" action="/logout">
+        <button class="at-menu__item at-menu__item--danger" role="menuitem" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-logout"/></svg>Đăng xuất</button>
+      </form>
+    </div>
+  </details>
+</header>
+```
+
+```html
+<!-- DON'T: Leaving the left side empty hides product context, and placing raw email and sign-out controls directly on the bar crowds narrow screens; keep company/breadcrumb on the left and put user info and sign-out inside an account menu (at-menu--end). Breaks: AT-TOPBAR-01 -->
+<!-- DON'T -->
+<header class="at-topbar">
+  <span class="at-topbar__spacer"></span>
+  <span>khanh.bui@attvietnam.vn</span>
+  <form method="post" action="/logout"><button class="at-btn" type="submit">Đăng xuất</button></form>
+</header>
+```
+
 For a product used mainly on phones, a bottom nav keeps the four most used destinations one tap away, and "Thêm" leads to the full menu page.
 
 ```html
@@ -159,6 +200,7 @@ Both can live together: with a bottom nav, the drawer is still there for the ful
 - **A second level inside a section** (for example settings with many pages): use link tabs or an `at-list` of links on the section's landing page. Do not nest a second sidebar or add sub-items under sidebar items; the sidebar has no tree mode.
 - **More than five phone destinations:** keep four in the bottom nav, put the rest on the "Thêm" page as an `at-list` of links grouped by the same sections as the sidebar (`at-sidebar__section` names).
 - **A badge on a destination** (new alerts, offline screens): use `at-sidebar__count` in the sidebar and `at-bottom-nav__badge` in the bottom nav; keep the number short ("99+").
+- **Collapsible desktop sidebar:** place `at-sidebar__toggle` inside `at-sidebar__footer` (with `data-at-js-only hidden`) so desktop users (`>=1200px`) can collapse to the 64px rail with floating tooltips and `localStorage` persistence; for SSR without flicker, set `data-collapsed="true|false"` on `.at-shell` from a cookie.
 - **Filters that look like tabs** ("Hôm nay", "Tuần này"): use `at-tabs--pills` or `at-segmented`, not the main tabs, because they filter one view rather than switch views.
 - Do not invent a top navigation bar, mega menu or floating action button: none exists in the foundation, and each would compete with the sidebar. If a product truly needs one, raise it with the design system team.
 

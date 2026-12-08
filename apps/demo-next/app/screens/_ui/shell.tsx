@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { Icon, ADTRUE_UI_BASE, type IconName } from "@adtrue/icons";
 import {
-  AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, CommandPalette,
+  AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, CommandPalette,
   PageHeader, PageHeaderActions, PageHeaderDescription, PageHeaderMain, PageHeaderTitle,
-  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLogo, SidebarNav, SidebarSection,
-  Topbar, TopbarAction, TopbarCrumb, TopbarCurrent, TopbarMenu, TopbarSearch, TopbarSep, TopbarSpacer, TopbarTitle,
+  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLogo, SidebarNav, SidebarSection, SidebarToggle,
+  Topbar, TopbarAccount, TopbarAction, TopbarCrumb, TopbarCurrent, TopbarMenu, TopbarSearch, TopbarSep, TopbarSpacer, TopbarTitle,
 } from "@adtrue/react";
 
 /** Pages of the demo (relative links, like the static screens). */
@@ -56,6 +56,7 @@ export function DemoShell({ current, crumb, children, after, fit }: { current: R
             </SidebarNav>
             <SidebarFooter>
               <SidebarItem href="settings" icon="settings" current={current === "settings"}>Cài đặt</SidebarItem>
+              <SidebarToggle />
             </SidebarFooter>
             <SidebarClose href="#">Đóng menu</SidebarClose>
           </Sidebar>
@@ -71,7 +72,15 @@ export function DemoShell({ current, crumb, children, after, fit }: { current: R
             <TopbarSpacer />
             <TopbarSearch href="list" target="at-cmd" label="Tìm nhanh" shortcut="⌘K" />
             <TopbarAction href="assistant" label="Trợ lý AI" icon="robot" />
-            <a className="at-topbar__action" href="login" aria-label="Tài khoản"><Avatar size="sm" name="Tài khoản" aria-hidden="true">DK</Avatar></a>
+            <TopbarAccount initials="DK" name="Duy Khánh" email="khanh.bui@attvietnam.vn">
+              <a className="at-menu__item" role="menuitem" href="settings">Cài đặt tài khoản</a>
+              <form method="get" action="login">
+                <button className="at-menu__item at-menu__item--danger" role="menuitem" type="submit">
+                  <Icon name="logout" size={16} />
+                  Đăng xuất
+                </button>
+              </form>
+            </TopbarAccount>
           </Topbar>
         </AppShellTopbar>
         <AppShellMain as="main" id="content">{children}</AppShellMain>

@@ -2,7 +2,7 @@ import { parseHTML } from "linkedom";
 import { allClasses, components, satisfies, type ComponentMeta } from "@adtrue/css/registry";
 
 export interface ComponentFinding {
-  ruleId: "AT-CLASS-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01";
+  ruleId: "AT-CLASS-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01" | "AT-TOPBAR-01";
   offset: number;
   message?: string;
   fix?: string;
@@ -91,6 +91,7 @@ export function checkStructure(text: string, opts: { nesting: boolean } = { nest
   }
   checkDates(document, text, pos, out);
   checkActions(document, pos, out);
+  checkTopbar(document, text, pos, out);
   if (!opts.nesting) return out;
   for (const el of document.querySelectorAll("[class*='at-']")) {
     for (const cls of [...el.classList].filter((x) => x.startsWith("at-"))) {
@@ -142,5 +143,48 @@ function checkActions(document: Document, pos: (el: Element) => number, out: Com
     if (btns.length >= 3)
       out.push({ ruleId: "AT-ACTIONS-01", offset: pos(box), message: `${btns.length} buttons in .${cls}: keep one primary action and move the rest into an at-menu ("Thao tác").` });
     if (filled >= 2) out.push({ ruleId: "AT-ACTIONS-01", offset: pos(box), message: `${filled} filled buttons in .${cls}: one primary action per area.` });
+  }
+}
+
+/** AT-TOPBAR-01: keep context on the left and avoid bare text, forms, page CTAs, nav or headings in .at-topbar. */
+function checkTopbar(document: Document, text: string, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const bar of document.querySelectorAll(".at-topbar")) {
+    if (TEMPLATE.test(rawTag(text, pos(bar)))) continue;
+    if (!bar.querySelector(".at-topbar__title, .at-topbar__crumb")) {
+      out.push({
+        ruleId: "AT-TOPBAR-01",
+        offset: pos(bar),
+        message: "Topbar has no left context: add .at-topbar__title or .at-topbar__crumb on the left.",
+      });
+    }
+    for (const child of bar.children) {
+      if (child.tagName === "SCRIPT" || child.tagName === "STYLE" || child.hasAttribute("hidden")) continue;
+      if (TEMPLATE.test(rawTag(text, pos(child)))) continue;
+      if (child.classList.contains("at-btn") && !child.matches(".at-menu__trigger, .at-popover__trigger")) {
+        out.push({
+          ruleId: "AT-TOPBAR-01",
+          offset: pos(child),
+          message: "Page action button (.at-btn) directly in .at-topbar: move page CTAs to .at-page-header__actions.",
+        });
+      } else if (child.tagName === "FORM" && !child.classList.contains("at-search")) {
+        out.push({
+          ruleId: "AT-TOPBAR-01",
+          offset: pos(child),
+          message: "Form directly in .at-topbar: move sign-out forms into the account menu (details.at-menu.at-menu--end).",
+        });
+      } else if (child.tagName === "NAV" || /^H[1-6]$/.test(child.tagName)) {
+        out.push({
+          ruleId: "AT-TOPBAR-01",
+          offset: pos(child),
+          message: `<${child.tagName.toLowerCase()}> directly in .at-topbar: main navigation belongs in .at-sidebar and page titles in .at-page-header.`,
+        });
+      } else if (/^(A|BUTTON|SPAN|P)$/.test(child.tagName) && ![...child.classList].some((c) => c.startsWith("at-"))) {
+        out.push({
+          ruleId: "AT-TOPBAR-01",
+          offset: pos(child),
+          message: `Bare <${child.tagName.toLowerCase()}> directly in .at-topbar: use topbar elements or move user info and sign-out into the account menu.`,
+        });
+      }
+    }
   }
 }

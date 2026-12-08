@@ -229,6 +229,20 @@ rules.push({
 ruleById.set("AT-ACTIONS-01", rules[rules.length - 1]);
 
 rules.push({
+  id: "AT-TOPBAR-01",
+  level: "warn",
+  category: "style",
+  title: "Keep context on the left and put account / sign-out in a menu",
+  statement: "`.at-topbar` SHOULD carry `.at-topbar__title` or `.at-topbar__crumb` on the left, and SHOULD NOT place page CTA buttons (`.at-btn`), sign-out forms (`<form>` other than `.at-search`), secondary `<nav>`, page headings (`<h1>`–`<h6>`), or bare text/links directly inside the bar; put account info and sign-out inside an `at-menu--end`.",
+  rationale: "Leaving the left empty or spreading email, sign-out and page buttons across the bar breaks visual hierarchy and overflows on narrow screens.",
+  bad: '<header class="at-topbar"><span class="at-topbar__spacer"></span><span>user@attvietnam.vn</span><form method="post" action="/logout"><button class="at-btn" type="submit">Đăng xuất</button></form></header>',
+  good: '<header class="at-topbar"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__spacer"></span><details class="at-menu at-menu--end" data-at-menu><summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary><div class="at-menu__content" role="menu" aria-label="Tài khoản"><p class="at-menu__label">user@attvietnam.vn</p><hr class="at-menu__separator"><form method="post" action="/logout"><button class="at-menu__item at-menu__item--danger" role="menuitem" type="submit">Đăng xuất</button></form></div></details></header>',
+  fix: "Add .at-topbar__title or .at-topbar__crumb on the left, move page actions to .at-page-header__actions, and move account / sign-out into details.at-menu.at-menu--end (see ui-patterns/navigation).",
+  exampleFile: "x.html",
+});
+ruleById.set("AT-TOPBAR-01", rules[rules.length - 1]);
+
+rules.push({
   id: "AT-MIGRATE-01",
   level: "error",
   category: "migrate",

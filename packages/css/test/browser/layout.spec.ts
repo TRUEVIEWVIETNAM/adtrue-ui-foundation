@@ -315,3 +315,120 @@ test("auth logo is 48px tall on the panel, 40px in the phone strip", async ({ pa
   await openAuth(page, 360);
   expect(Math.round((await page.locator(".at-auth__brand-logo").boundingBox())!.height)).toBe(40);
 });
+
+test("desktop sidebar collapses to 64px rail, persists in localStorage, and expands back to 240px", async ({ page }) => {
+  await open(page, 1280, true);
+  const toggle = page.locator(".at-sidebar__toggle");
+  await expect(toggle).toBeVisible();
+  expect((await page.locator(".at-shell__sidebar").boundingBox())!.width).toBe(240);
+
+  await toggle.click();
+  await expect(page.locator(".at-shell")).toHaveAttribute("data-collapsed", "true");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toHaveAttribute("aria-label", "Mở rộng menu");
+  expect((await page.locator(".at-shell__sidebar").boundingBox())!.width).toBe(64);
+  expect(await page.evaluate(() => localStorage.getItem("at-sidebar-collapsed"))).toBe("1");
+
+  await page.reload();
+  await page.waitForSelector("main[data-ready]", { state: "attached" });
+  await expect(page.locator(".at-shell")).toHaveAttribute("data-collapsed", "true");
+  expect((await page.locator(".at-shell__sidebar").boundingBox())!.width).toBe(64);
+
+  await page.locator(".at-sidebar__toggle").click();
+  await expect(page.locator(".at-shell")).toHaveAttribute("data-collapsed", "false");
+  await expect(page.locator(".at-sidebar__toggle")).toHaveAttribute("aria-expanded", "true");
+  expect((await page.locator(".at-shell__sidebar").boundingBox())!.width).toBe(240);
+  expect(await page.evaluate(() => localStorage.getItem("at-sidebar-collapsed"))).toBe("0");
+});
+
+test("SSR data-collapsed=\"false\" wins over localStorage=\"1\"", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("at-sidebar-collapsed", "1"));
+  await page.route("**/adtrue-ui/examples/app-shell/basic.html", async (route) => {
+    const res = await route.fetch();
+    const html = (await res.text()).replace('data-at-shell', 'data-at-shell data-collapsed="false"');
+    await route.fulfill({ response: res, body: html });
+  });
+  await open(page, 1280, true);
+  await expect(page.locator(".at-shell")).toHaveAttribute("data-collapsed", "false");
+  expect((await page.locator(".at-shell__sidebar").boundingBox())!.width).toBe(240);
+});
+
+test("without JS the sidebar toggle stays hidden", async ({ page }) => {
+  await open(page, 1280, false);
+  await expect(page.locator(".at-sidebar__toggle")).toBeHidden();
+});
+
+test("rail tooltip floats outside scrollable sidebar without clipping at 1280 collapsed and 1024 tablet", async ({ page }) => {
+  await open(page, 1280, true);
+  await page.evaluate(() => {
+    const nav = document.querySelector(".at-sidebar__nav")!;
+    for (let i = 0; i < 20; i++) {
+      const a = document.createElement("a");
+      a.className = "at-sidebar__item";
+      a.href = "#";
+      a.innerHTML = `<span class="at-sidebar__label">Mục ${i}</span>`;
+      nav.append(a);
+    }
+  });
+  await page.locator(".at-sidebar__toggle").click();
+  const isScrollable = await page.locator(".at-sidebar").evaluate((el) => el.scrollHeight > el.clientHeight);
+  expect(isScrollable).toBe(true);
+
+  const item = page.locator(".at-sidebar__item").first();
+  await item.focus();
+  const tip = page.locator(".at-sidebar__tooltip");
+  await expect(tip).toBeVisible();
+  await expect(tip).toHaveAttribute("data-at-placed", "");
+  await expect(tip).toHaveText("Tổng quan");
+  expect(await tip.evaluate((el) => getComputedStyle(el).position)).toBe("fixed");
+  const itemBox = (await item.boundingBox())!;
+  const tipBox = (await tip.boundingBox())!;
+  expect(tipBox.x).toBeGreaterThanOrEqual(itemBox.x + itemBox.width);
+  expect(tipBox.x + tipBox.width).toBeGreaterThan(64);
+
+  await page.keyboard.press("Escape");
+  await expect(tip).toBeHidden();
+
+  await open(page, 1024, true);
+  const tabletItem = page.locator(".at-sidebar__item").first();
+  await tabletItem.focus();
+  await expect(tip).toBeVisible();
+  await expect(tip).toHaveAttribute("data-at-placed", "");
+  const tabletItemBox = (await tabletItem.boundingBox())!;
+  const tabletTipBox = (await tip.boundingBox())!;
+  expect(tabletTipBox.x).toBeGreaterThanOrEqual(tabletItemBox.x + tabletItemBox.width);
+  expect(tabletTipBox.x + tabletTipBox.width).toBeGreaterThan(64);
+});
+
+test("topbar crumb hides under 600px and account menu submits logout form", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(harnessUrl("topbar", "account.html", { js: true, theme: "light" }));
+  await page.waitForSelector("main[data-ready]", { state: "attached" });
+
+  await expect(page.locator(".at-topbar__crumb")).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+
+  const trigger = page.locator("summary.at-topbar__action");
+  await trigger.click();
+  const content = page.locator(".at-menu__content");
+  await expect(content).toBeVisible();
+  await expect(content).toContainText("Duy Khánh");
+  await expect(content).toContainText("khanh.bui@attvietnam.vn");
+
+  await trigger.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(content.locator("a.at-menu__item")).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  const logoutBtn = content.locator('button[type="submit"]');
+  await expect(logoutBtn).toBeFocused();
+
+  await page.evaluate(() => {
+    (window as any).__submitted = false;
+    document.querySelector(".at-menu__content form")!.addEventListener("submit", (e) => {
+      e.preventDefault();
+      (window as any).__submitted = true;
+    });
+  });
+  await logoutBtn.click();
+  expect(await page.evaluate(() => (window as any).__submitted)).toBe(true);
+});

@@ -35,6 +35,7 @@ Page frame with the navy sidebar, a top bar and the content area. Collapses to a
   </nav>
   <div class="at-sidebar__footer">
     <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-settings"/></svg><span class="at-sidebar__label">Cài đặt</span></a>
+    <button class="at-sidebar__toggle" type="button" aria-controls="at-nav" aria-expanded="true" aria-label="Thu gọn menu" data-at-label-collapse="Thu gọn menu" data-at-label-expand="Mở rộng menu" data-at-js-only hidden><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-sidebar-left-collapse"/></svg><span class="at-sidebar__label">Thu gọn</span></button>
   </div>
   <a class="at-sidebar__close" href="#">Đóng menu</a>
 </aside>
@@ -79,6 +80,7 @@ Page frame with the navy sidebar, a top bar and the content area. Collapses to a
   </nav>
   <div class="at-sidebar__footer">
     <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-settings"/></svg><span class="at-sidebar__label">Cài đặt</span></a>
+    <button class="at-sidebar__toggle" type="button" aria-controls="at-nav" aria-expanded="true" aria-label="Thu gọn menu" data-at-label-collapse="Thu gọn menu" data-at-label-expand="Mở rộng menu" data-at-js-only hidden><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-sidebar-left-collapse"/></svg><span class="at-sidebar__label">Thu gọn</span></button>
   </div>
   <a class="at-sidebar__close" href="#">Đóng menu</a>
 </aside>
@@ -140,7 +142,7 @@ These are docs helpers, not part of @adtrue/react: copy the parts you need.
 import { ADTRUE_UI_BASE } from "@adtrue/icons";
 import {
   PageHeader, PageHeaderActions, PageHeaderDescription, PageHeaderLink, PageHeaderMain, PageHeaderTitle,
-  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLabel, SidebarLogo, SidebarNav, SidebarSection,
+  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLabel, SidebarLogo, SidebarNav, SidebarSection, SidebarToggle,
   Topbar, TopbarAction, TopbarMenu, TopbarSpacer, TopbarTitle,
 } from "@adtrue/react";
 
@@ -159,6 +161,7 @@ export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
       </SidebarNav>
       <SidebarFooter>
         <SidebarItem href="#" icon="settings">Cài đặt</SidebarItem>
+        <SidebarToggle controls={id} />
       </SidebarFooter>
       <SidebarClose href="#">Đóng menu</SidebarClose>
     </Sidebar>
@@ -197,6 +200,10 @@ export function DemoPageHeader({ title = "Màn hình" }: { title?: string }) {
 |---|---|---|---|
 | `defaultOpen` | `boolean` | no | Phone drawer open at first render. |
 | `onOpenChange` | `(open: boolean) => void` | no |  |
+| `collapsed` | `boolean` | no | Desktop sidebar collapsed state (controlled). |
+| `defaultCollapsed` | `boolean` | no | Desktop sidebar collapsed at first render (uncontrolled; overrides localStorage for SSR). |
+| `onCollapsedChange` | `(collapsed: boolean) => void` | no |  |
+| `persist` | `string \| boolean` | no | Persist collapsed state in localStorage ("at-sidebar-collapsed" by default, false to disable, or a custom key). |
 | `fit` | `boolean` | no | Fill the viewport: the page does not scroll, the last child of AppShellMain takes the remaining height (chat pages). |
 | `bottomNav` | `boolean` | no | The page has a BottomNav (phones): keeps the end of the page above the bar. |
 
@@ -210,16 +217,17 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 ## States
 
 - `data-state` = `open` / `closed`: Mobile drawer open (set by JS); without JS the sidebar opens via :target
+- `data-collapsed` = `true` / `false`: Desktop sidebar collapsed to rail (set by JS and persisted in localStorage "at-sidebar-collapsed"; set by server from cookie to prevent flicker; control with data-at-persist)
 
 ## Accessibility
 
 - The sidebar is an <aside> with aria-label; the menu link has an aria-label.
-- On tablets labels stay in the accessibility tree while visually hidden in the rail.
+- On tablets and collapsed desktop rails, labels stay in the accessibility tree while visually hidden; @adtrue/js shows floating tooltips on hover and keyboard focus.
 - MUST: `.at-shell__main` has `id` — main content needs an id for skip links (AT-ARIA-01)
 
 ## Without JavaScript
 
-Below 768px the menu link (href="#at-nav") opens the sidebar via :target and the close link (href="#") hides it.
+Below 768px the menu link (href="#at-nav") opens the sidebar via :target and the close link (href="#") hides it. The desktop collapse toggle carries data-at-js-only hidden so it stays hidden without JS; if the server renders data-collapsed="true" from a cookie, the rail layout applies immediately without flicker.
 
 ## Common mistakes
 

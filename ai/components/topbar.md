@@ -26,6 +26,29 @@ Class root: `at-topbar` · group: navigation
 </header>
 ```
 
+### Account menu
+
+```html
+<header class="at-topbar">
+  <a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu-2"/></svg></a>
+  <span class="at-topbar__crumb"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__sep" aria-hidden="true">/</span><span class="at-topbar__current">Màn hình</span></span>
+  <span class="at-topbar__spacer"></span>
+  <a class="at-topbar__search" href="#" aria-label="Tìm nhanh"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span class="at-topbar__search-label">Tìm nhanh</span><kbd class="at-kbd">⌘K</kbd></a>
+  <a class="at-topbar__action" href="#" aria-label="Trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-robot"/></svg></a>
+  <details class="at-menu at-menu--end" data-at-menu>
+    <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary>
+    <div class="at-menu__content" role="menu" aria-label="Tài khoản">
+      <p class="at-menu__label">Duy Khánh<br>khanh.bui@attvietnam.vn</p>
+      <hr class="at-menu__separator">
+      <a class="at-menu__item" role="menuitem" href="#">Cài đặt tài khoản</a>
+      <form method="post" action="/logout">
+        <button class="at-menu__item at-menu__item--danger" role="menuitem" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-logout"/></svg>Đăng xuất</button>
+      </form>
+    </div>
+  </details>
+</header>
+```
+
 ### States
 
 ```html
@@ -39,7 +62,7 @@ Class root: `at-topbar` · group: navigation
 
 ## React
 
-Import from `@adtrue/react`: `Topbar`, `TopbarTitle`, `TopbarCrumb`, `TopbarSep`, `TopbarCurrent`, `TopbarSpacer`, `TopbarMenu`, `TopbarAction`, `TopbarSearch`.
+Import from `@adtrue/react`: `Topbar`, `TopbarTitle`, `TopbarCrumb`, `TopbarSep`, `TopbarCurrent`, `TopbarSpacer`, `TopbarMenu`, `TopbarAction`, `TopbarSearch`, `TopbarAccount`.
 Server-safe: no hooks and no JavaScript; use it in React Server Components.
 
 ```tsx
@@ -47,6 +70,38 @@ import { DemoTopbar } from "../_shared/layout";
 
 export default function Example() {
   return <DemoTopbar />;
+}
+```
+
+### Account menu (React)
+
+```tsx
+import { Icon } from "@adtrue/icons";
+import { MenuItem, Topbar, TopbarAccount, TopbarAction, TopbarCrumb, TopbarCurrent, TopbarMenu, TopbarSearch, TopbarSep, TopbarSpacer, TopbarTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Topbar>
+      <TopbarMenu label="Mở menu" />
+      <TopbarCrumb>
+        <TopbarTitle>Công ty ATT Việt Nam</TopbarTitle>
+        <TopbarSep aria-hidden="true">/</TopbarSep>
+        <TopbarCurrent>Màn hình</TopbarCurrent>
+      </TopbarCrumb>
+      <TopbarSpacer />
+      <TopbarSearch href="#" label="Tìm nhanh" shortcut="⌘K" />
+      <TopbarAction href="#" label="Trợ lý AI" icon="robot" />
+      <TopbarAccount initials="DK" name="Duy Khánh" email="khanh.bui@attvietnam.vn">
+        <MenuItem href="#">Cài đặt tài khoản</MenuItem>
+        <form method="post" action="/logout">
+          <button className="at-menu__item at-menu__item--danger" role="menuitem" type="submit">
+            <Icon name="logout" size={16} />
+            Đăng xuất
+          </button>
+        </form>
+      </TopbarAccount>
+    </Topbar>
+  );
 }
 ```
 
@@ -68,7 +123,7 @@ These are docs helpers, not part of @adtrue/react: copy the parts you need.
 import { ADTRUE_UI_BASE } from "@adtrue/icons";
 import {
   PageHeader, PageHeaderActions, PageHeaderDescription, PageHeaderLink, PageHeaderMain, PageHeaderTitle,
-  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLabel, SidebarLogo, SidebarNav, SidebarSection,
+  Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLabel, SidebarLogo, SidebarNav, SidebarSection, SidebarToggle,
   Topbar, TopbarAction, TopbarMenu, TopbarSpacer, TopbarTitle,
 } from "@adtrue/react";
 
@@ -87,6 +142,7 @@ export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
       </SidebarNav>
       <SidebarFooter>
         <SidebarItem href="#" icon="settings">Cài đặt</SidebarItem>
+        <SidebarToggle controls={id} />
       </SidebarFooter>
       <SidebarClose href="#">Đóng menu</SidebarClose>
     </Sidebar>
@@ -128,6 +184,22 @@ export function DemoPageHeader({ title = "Màn hình" }: { title?: string }) {
 
 Also accepts: `AnchorHTMLAttributes<HTMLAnchorElement>` (passed to the underlying element).
 
+### Props of `TopbarAccount` (client component)
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | no | Accessible label for the trigger and menu. Default "Tài khoản". |
+| `name` | `string` | no | Signed-in user's display name. |
+| `email` | `string` | no | Signed-in user's email address. |
+| `initials` | `string` | no | Initials shown inside the small avatar when no photo src is given. |
+| `src` | `string` | no | Photo URL for the avatar. |
+| `open` | `boolean` | no |  |
+| `defaultOpen` | `boolean` | no |  |
+| `onOpenChange` | `(open: boolean) => void` | no |  |
+| `children` | `ReactNode` | no |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onToggle">` (passed to the underlying element).
+
 ## Variants
 
 - Modifiers: none
@@ -148,4 +220,9 @@ Fully static; the menu link targets #at-nav.
 
 ## Common mistakes
 
-- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+- Wrong: `<header class="at-topbar"><span class="at-topbar__spacer"></span><span>user@company.vn</span><form action="/logout"><button class="at-btn">Đăng xuất</button></form></header>`
+  Right: `<header class="at-topbar"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__spacer"></span><details class="at-menu at-menu--end" data-at-menu>…</details></header>`
+  Why: Always keep product/company context on the left and put user name, email and sign-out inside the account menu (AT-TOPBAR-01).
+- Wrong: `<header class="at-topbar"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__spacer"></span><a class="at-btn at-btn--filled" href="new">Thêm màn hình</a></header>`
+  Right: `<header class="at-topbar">…</header> <!-- Page CTAs go in .at-page-header__actions -->`
+  Why: Topbar holds global tools (search, assistant, account menu); page primary actions belong in the page header (AT-TOPBAR-01).

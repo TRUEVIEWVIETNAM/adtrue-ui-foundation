@@ -34,6 +34,18 @@ On phones the topbar menu link opens the sidebar as a drawer. It points at the s
 
 <!-- example: topbar-menu -->
 
+### Topbar anatomy
+
+The 56px topbar is split by `at-topbar__spacer` into two calm zones — never left empty on the left and never filled with page CTAs or raw account rows:
+
+- **Left:** `at-topbar__menu` (phones only) + context (`at-topbar__title`, or `at-topbar__crumb` wrapping title + `at-topbar__sep` + `at-topbar__current`). Below 600px, `.at-topbar__crumb` hides automatically because the page header right below already shows the page title.
+- **Right:** global tools (`at-topbar__search`, `at-topbar__action` icon links) and the account menu (`details.at-menu.at-menu--end`, or `<TopbarAccount>` in React) holding user name/email in `.at-menu__label` and a `<form method="post">` sign-out button. Products may also add compact global status/switcher items (`at-indicator`, `at-tooltip`, `at-badge`, `at-status`, `at-select`, `at-combobox`, `at-segmented`, `at-search`, `at-popover`, `at-icon-btn`).
+- **Keep off the topbar:** primary/page action buttons (`at-btn` belongs in `.at-page-header__actions`), secondary `<nav>` bars, `<h1>`–`<h6>` headings, bare text/email spans, and bare sign-out links or forms (`AT-TOPBAR-01`).
+
+<!-- example: topbar-account -->
+
+<!-- example: topbar-bare-logout -->
+
 For a product used mainly on phones, a bottom nav keeps the four most used destinations one tap away, and "Thêm" leads to the full menu page.
 
 <!-- example: bottom-nav -->
@@ -70,5 +82,6 @@ Both can live together: with a bottom nav, the drawer is still there for the ful
 - **A second level inside a section** (for example settings with many pages): use link tabs or an `at-list` of links on the section's landing page. Do not nest a second sidebar or add sub-items under sidebar items; the sidebar has no tree mode.
 - **More than five phone destinations:** keep four in the bottom nav, put the rest on the "Thêm" page as an `at-list` of links grouped by the same sections as the sidebar (`at-sidebar__section` names).
 - **A badge on a destination** (new alerts, offline screens): use `at-sidebar__count` in the sidebar and `at-bottom-nav__badge` in the bottom nav; keep the number short ("99+").
+- **Collapsible desktop sidebar:** place `at-sidebar__toggle` inside `at-sidebar__footer` (with `data-at-js-only hidden`) so desktop users (`>=1200px`) can collapse to the 64px rail with floating tooltips and `localStorage` persistence; for SSR without flicker, set `data-collapsed="true|false"` on `.at-shell` from a cookie.
 - **Filters that look like tabs** ("Hôm nay", "Tuần này"): use `at-tabs--pills` or `at-segmented`, not the main tabs, because they filter one view rather than switch views.
 - Do not invent a top navigation bar, mega menu or floating action button: none exists in the foundation, and each would compete with the sidebar. If a product truly needs one, raise it with the design system team.

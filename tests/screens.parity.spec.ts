@@ -63,7 +63,7 @@ for (const p of screenPages) {
 const ACTIONS: Record<string, (p: Page) => Promise<void>> = {
   list: (p) => p.locator("[data-at-select-row]").first().check({ force: true }),
   detail: (p) => p.locator(".at-tabs__tab").nth(1).click(),
-  report: (p) => p.locator(".at-menu__trigger").click(),
+  report: (p) => p.locator("main .at-menu__trigger").click(),
   "assistant-panel": (p) => p.locator(".at-chat__launcher").click(),
   // A new question and its (demo) answer render the same markup in both versions.
   assistant: async (p) => {
