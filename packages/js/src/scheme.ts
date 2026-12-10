@@ -11,9 +11,10 @@ export const isColorScheme = (v: unknown): v is ColorScheme => v === "light" || 
 /**
  * Inline script for <head> (before the stylesheet paints): applies the stored light / dark choice so the page
  * never flashes the other scheme. Shipped as adtrue-scheme.js; React: <ColorSchemeScript />.
- * "system" (or nothing stored) keeps whatever data-theme the server rendered.
+ * "system" (or nothing stored) keeps whatever data-theme the server rendered. It also marks <html> with
+ * data-at-scheme-script, so the toggle keeps its slot in the topbar (invisible) until adtrue.js reveals it.
  */
-export const colorSchemeScript = `(function(){try{var k="${COLOR_SCHEME_KEY}",v=null;try{v=localStorage.getItem(k)}catch(e){}if(!v){var m=document.cookie.match(/(?:^|; )${COLOR_SCHEME_KEY}=([^;]*)/);v=m&&m[1]}if(v==="light"||v==="dark")document.documentElement.setAttribute("data-theme",v)}catch(e){}})();`;
+export const colorSchemeScript = `(function(){try{var d=document.documentElement,k="${COLOR_SCHEME_KEY}",v=null;d.setAttribute("data-at-scheme-script","");try{v=localStorage.getItem(k)}catch(e){}if(!v){var m=document.cookie.match(/(?:^|; )${COLOR_SCHEME_KEY}=([^;]*)/);v=m&&m[1]}if(v==="light"||v==="dark")d.setAttribute("data-theme",v)}catch(e){}})();`;
 
 function readStorage(): string | null {
   try {

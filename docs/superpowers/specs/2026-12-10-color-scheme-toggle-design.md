@@ -47,4 +47,8 @@ Component `color-scheme` (title.en "Color scheme toggle"), nhóm `navigation`, r
 - Một listener `storage` chung cho cả trang (`watchColorScheme`, chạy khi nạp `@adtrue/js`): đồng bộ giữa các tab cả ở trang không có nút, phát `at:schemechange`, xử lý cả khi storage bị xoá.
 - Trang tự quản `data-theme` (site docs) đặt `data-at-scheme-manual` trên `<html>`: `@adtrue/js` không áp gì lên `<html>` đó. Docs: nút trong ví dụ chỉ đổi theme của khung ví dụ; ScreenDoc áp theme đang chọn mỗi lần iframe tải và cách ly iframe.
 - Recipe Go: ghi chú `Vary: Cookie` / `Cache-Control: private`, copy thêm license của chart.
-- Để sau: giữ chỗ cho nút trước khi JS chạy (topbar xê dịch), aria-label của nút kèm chế độ đang chọn.
+
+## Mục còn lại (2026-12-10, sau 1.14.0)
+
+- Topbar không xê dịch: script đầu trang đặt `data-at-scheme-script` trên `<html>`; khi đó nút (`data-at-js-only hidden`) giữ chỗ bằng `visibility: hidden` tới lúc `adtrue.js` hiện nó. Vẫn ẩn với mọi người (không thấy, không focus, không vào cây trợ năng); không hiện sớm để tránh nút chết khi `adtrue.js` không tải được. Rule nằm trong `base.css` cạnh `[hidden]` (ngoại lệ duy nhất).
+- `aria-label` của nút kèm chế độ đang chọn ("Giao diện: Tối"), lấy từ chữ của mục đang chọn; trả lại nhãn gốc khi destroy.

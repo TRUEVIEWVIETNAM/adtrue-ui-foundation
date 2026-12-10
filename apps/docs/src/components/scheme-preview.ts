@@ -7,7 +7,15 @@ export type Theme = "light" | "dark";
 export function markSchemes(root: ParentNode, value: string): void {
   root.querySelectorAll<HTMLElement>("[data-at-scheme]").forEach((t) => {
     t.setAttribute("data-scheme", value);
-    t.querySelectorAll("[data-at-scheme-value]").forEach((i) => i.setAttribute("aria-checked", String(i.getAttribute("data-at-scheme-value") === value)));
+    let current = "";
+    t.querySelectorAll("[data-at-scheme-value]").forEach((i) => {
+      const on = i.getAttribute("data-at-scheme-value") === value;
+      i.setAttribute("aria-checked", String(on));
+      if (on) current = i.textContent?.trim() ?? "";
+    });
+    // Same name as @adtrue/js gives the trigger: the menu's name plus the choice ("Giao diện: Tối").
+    const label = t.querySelector("[role=menu]")?.getAttribute("aria-label");
+    if (label) t.querySelector("summary")?.setAttribute("aria-label", current ? `${label}: ${current}` : label);
   });
 }
 

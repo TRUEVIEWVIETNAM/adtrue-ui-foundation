@@ -400,6 +400,31 @@ test("rail tooltip floats outside scrollable sidebar without clipping at 1280 co
   expect(tabletTipBox.x + tabletTipBox.width).toBeGreaterThan(64);
 });
 
+test("color scheme toggle keeps its place before adtrue.js runs (no topbar shift), invisible and unfocusable", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const searchX = async () => (await page.locator(".at-topbar__search").boundingBox())!.x;
+
+  await page.goto(harnessUrl("topbar", "account.html", { js: true, theme: "light" }));
+  await page.waitForSelector("main[data-ready]", { state: "attached" });
+  const withJs = await searchX();
+
+  // Head script ran, adtrue.js not yet (or not at all): the slot is kept but nothing shows.
+  await page.route("**/harness.html*", async (route) => {
+    const res = await route.fetch();
+    const html = (await res.text()).replace("<head>", '<head><script src="/adtrue-ui/adtrue-scheme.js"></script>');
+    await route.fulfill({ response: res, body: html });
+  });
+  await page.goto(harnessUrl("topbar", "account.html", { js: false, theme: "light" }));
+  await page.waitForSelector("main[data-ready]", { state: "attached" });
+  expect(await page.evaluate(() => document.documentElement.hasAttribute("data-at-scheme-script"))).toBe(true);
+  expect(await searchX()).toBeCloseTo(withJs, 0);
+  const toggle = page.locator(".at-scheme");
+  expect(await toggle.evaluate((el) => getComputedStyle(el).visibility)).toBe("hidden");
+  await expect(toggle).toBeHidden();
+  await page.keyboard.press("Tab");
+  expect(await page.evaluate(() => !!document.activeElement?.closest(".at-scheme"))).toBe(false);
+});
+
 test("color scheme toggle: keyboard picks Dark, trigger icon and data-theme follow, choice persists", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(harnessUrl("topbar", "account.html", { js: true, theme: "light" }));

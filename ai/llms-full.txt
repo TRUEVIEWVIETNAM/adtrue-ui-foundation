@@ -6195,12 +6195,12 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onChange" | "onToggle">
 ## Accessibility
 
 - Built on the dropdown menu: Arrow keys, Home/End and Esc work as in any menu.
-- Items are menuitemradio with aria-checked; the trigger has a visible icon and an aria-label ("Giao diện").
+- Items are menuitemradio with aria-checked; the trigger has a visible icon and an aria-label ("Giao diện") that JS extends with the current choice ("Giao diện: Tối"), taken from the checked item's text.
 - MUST: `[data-at-scheme-value]` has `role`, `aria-checked` — scheme items need role=menuitemradio and aria-checked (AT-ARIA-01)
 
 ## Without JavaScript
 
-The toggle carries data-at-js-only hidden: without JS it stays hidden and the page follows prefers-color-scheme (or the data-theme the server rendered from the at-color-scheme cookie). adtrue-scheme.js in <head> applies the stored choice before the first paint; with JS, picking an item sets data-theme on <html> (System removes it), stores it in localStorage and the at-color-scheme cookie (one year, Path=/, SameSite=Lax) and fires at:change { value } on the root and at:schemechange on document. Code can call setColorScheme("light" | "dark" | "system") and getColorScheme() from @adtrue/js (AdtrueUI.setColorScheme without a bundler). @adtrue/js also applies the stored choice if the head script is missing, renews the cookie, and follows choices made in other tabs (at:schemechange), with or without a toggle on the page. A page that drives data-theme itself (a docs site) puts data-at-scheme-manual on <html> so none of this touches it.
+The toggle carries data-at-js-only hidden: without JS it stays hidden and the page follows prefers-color-scheme (or the data-theme the server rendered from the at-color-scheme cookie). Once adtrue-scheme.js has run (it marks <html> with data-at-scheme-script), the hidden toggle keeps its slot (visibility: hidden) so the topbar does not shift when adtrue.js reveals it. adtrue-scheme.js in <head> applies the stored choice before the first paint; with JS, picking an item sets data-theme on <html> (System removes it), stores it in localStorage and the at-color-scheme cookie (one year, Path=/, SameSite=Lax) and fires at:change { value } on the root and at:schemechange on document. Code can call setColorScheme("light" | "dark" | "system") and getColorScheme() from @adtrue/js (AdtrueUI.setColorScheme without a bundler). @adtrue/js also applies the stored choice if the head script is missing, renews the cookie, and follows choices made in other tabs (at:schemechange), with or without a toggle on the page. A page that drives data-theme itself (a docs site) puts data-at-scheme-manual on <html> so none of this touches it.
 
 ## Common mistakes
 

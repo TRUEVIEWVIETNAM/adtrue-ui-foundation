@@ -10,6 +10,15 @@
 [hidden] {
   display: none !important;
 }
+/*
+ * One exception, still hidden for everyone (invisible, unfocusable, out of the accessibility tree): once the head
+ * script adtrue-scheme.js has run, the color scheme toggle keeps its slot until adtrue.js reveals it, so the
+ * topbar does not shift on load.
+ */
+:root[data-at-scheme-script] .at-scheme[data-at-js-only][hidden] {
+  display: inline-block !important;
+  visibility: hidden;
+}
 
 .at-root {
   font-family: var(--at-font-sans);

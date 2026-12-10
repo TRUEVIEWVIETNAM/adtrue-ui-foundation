@@ -12,13 +12,20 @@ export const scheme: Behavior = {
   attach(el) {
     const wasHidden = el.hidden;
     el.hidden = false; // data-at-js-only: usable once JS runs
+    // The trigger's name also says the current choice ("Giao diện: Tối"), which sighted users read off its icon.
+    const trigger = el.querySelector<HTMLElement>("summary");
+    const label = trigger?.getAttribute("aria-label") ?? null;
 
     const sync = () => {
       const value = getColorScheme();
       el.setAttribute("data-scheme", value);
+      let current = "";
       for (const item of el.querySelectorAll<HTMLElement>("[data-at-scheme-value]")) {
-        item.setAttribute("aria-checked", String(item.getAttribute("data-at-scheme-value") === value));
+        const on = item.getAttribute("data-at-scheme-value") === value;
+        item.setAttribute("aria-checked", String(on));
+        if (on) current = item.textContent?.trim() ?? "";
       }
+      if (trigger && label) trigger.setAttribute("aria-label", current ? `${label}: ${current}` : label);
     };
     const onClick = (e: Event) => {
       const item = (e.target as Element).closest<HTMLElement>("[data-at-scheme-value]");
@@ -39,6 +46,7 @@ export const scheme: Behavior = {
       el.removeEventListener("click", onClick);
       document.removeEventListener("at:schemechange", sync);
       el.removeAttribute("data-scheme");
+      if (trigger && label) trigger.setAttribute("aria-label", label);
       el.hidden = wasHidden;
     };
   },

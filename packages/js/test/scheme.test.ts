@@ -209,6 +209,17 @@ describe("scheme behavior", () => {
     expect(html.getAttribute("data-theme"), "other tab").toBe("light");
   });
 
+  it("names the trigger with the current choice for screen readers, and restores it on destroy", () => {
+    const root = renderToggle();
+    const summary = root.querySelector("summary")!;
+    init(document);
+    expect(summary.getAttribute("aria-label")).toBe("Giao diện: Theo hệ thống");
+    item(root, "dark").click();
+    expect(summary.getAttribute("aria-label")).toBe("Giao diện: Tối");
+    destroy(document);
+    expect(summary.getAttribute("aria-label")).toBe("Giao diện");
+  });
+
   it("hides the toggle again on destroy", () => {
     const root = renderToggle();
     init(document);
