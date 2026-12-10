@@ -236,7 +236,7 @@ import { Icon } from "@adtrue/icons";
 <Icon name="search" label="Search" />
 ```
 
-Available names: `layout-dashboard`, `robot`, `photo-video`, `playlist`, `calendar-month`, `inbox`, `device-desktop`, `devices`, `chart-bar`, `settings`, `user`, `users`, `building`, `history`, `search`, `plus`, `pencil`, `trash`, `download`, `upload`, `filter`, `dots-vertical`, `chevron-left`, `chevron-right`, `chevron-down`, `chevron-up`, `bell`, `x`, `check`, `info-circle`, `alert-triangle`, `alert-circle`, `circle-check`, `menu-2`, `eye`, `eye-off`, `send`, `player-stop`, `paperclip`, `copy`, `thumb-up`, `thumb-down`, `tool`, `file-text`, `table`, `file-type-pdf`, `file`, `dots`, `calendar-time`, `calendar-event`, `id`, `login-2`, `shield-check`, `mail`, `player-play`, `layout-sidebar-left-collapse`, `logout`.
+Available names: `layout-dashboard`, `robot`, `photo-video`, `playlist`, `calendar-month`, `inbox`, `device-desktop`, `devices`, `chart-bar`, `settings`, `user`, `users`, `building`, `history`, `search`, `plus`, `pencil`, `trash`, `download`, `upload`, `filter`, `dots-vertical`, `chevron-left`, `chevron-right`, `chevron-down`, `chevron-up`, `bell`, `x`, `check`, `info-circle`, `alert-triangle`, `alert-circle`, `circle-check`, `menu-2`, `eye`, `eye-off`, `send`, `player-stop`, `paperclip`, `copy`, `thumb-up`, `thumb-down`, `tool`, `file-text`, `table`, `file-type-pdf`, `file`, `dots`, `calendar-time`, `calendar-event`, `id`, `login-2`, `shield-check`, `mail`, `player-play`, `layout-sidebar-left-collapse`, `logout`, `sun`, `moon`.
 
 ## Primitive scales (do not use directly)
 

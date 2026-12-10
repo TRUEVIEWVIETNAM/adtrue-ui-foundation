@@ -179,10 +179,13 @@ describe("final review: renamed 1.0 names and variant checks everywhere", () => 
 
 describe("AT-ICON-01: Tabler icons, the sprite holds only the system's own", () => {
   it("a name removed in 1.4 says so and points to Tabler", () => {
-    const f = scanFile("x.html", '<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg>');
+    const f = scanFile("x.html", '<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-world"/></svg>');
     expect(f.map((x) => x.ruleId)).toEqual(["AT-ICON-01"]);
     expect(f[0].fix).toContain("Removed from the AdTRUE sprite in 1.4");
     expect(f[0].fix).toContain("@tabler/icons-react");
+  });
+  it("sun and moon are back in the sprite for the color scheme toggle (1.14)", () => {
+    for (const n of ["sun", "moon"]) expect(scanFile("x.html", `<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-${n}"/></svg>`), n).toEqual([]);
   });
   it("logout and layout-sidebar-left-collapse are in the sprite", () => {
     expect(scanFile("x.html", '<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-logout"/></svg>')).toEqual([]);

@@ -148,3 +148,44 @@ test("docs prose and headings use compact 14px body scale without shrinking demo
   expect(sizes.usage).toBe(14);
   expect(sizes.h1).toBe(28);
 });
+
+test("color scheme toggle in a docs example previews on the example, never on the docs site", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/components/color-scheme/");
+  await page.waitForLoadState("load");
+  const before = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
+  const ex = page.locator(".at-doc-example").first();
+  const toggle = ex.locator(".at-scheme");
+  await toggle.locator("summary").click();
+  await expect(toggle.locator(".at-menu__content[data-at-placed]")).toBeVisible();
+  await toggle.locator('[data-at-scheme-value="dark"]').click();
+
+  await expect(ex.locator(".at-doc-demo")).toHaveAttribute("data-theme", "dark");
+  await expect(ex.locator('[data-doc-theme="dark"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(toggle.locator('[data-at-scheme-value="dark"]')).toHaveAttribute("aria-checked", "true");
+  await expect(toggle.locator(".at-menu__content")).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.getAttribute("data-theme"))).toBe(before);
+  expect(await page.evaluate(() => localStorage.getItem("at-color-scheme"))).toBeNull();
+
+  await toggle.locator("summary").click();
+  await expect(toggle.locator(".at-menu__content[data-at-placed]")).toBeVisible();
+  await toggle.locator('[data-at-scheme-value="system"]').click();
+  expect(await page.evaluate(() => document.documentElement.getAttribute("data-theme"))).toBe(before);
+});
+
+test("demo screens show the theme pressed in the docs, not a stored choice", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/screens/dashboard/");
+  await page.evaluate(() => localStorage.setItem("at-color-scheme", "dark"));
+  await page.reload();
+  const frame = page.frameLocator(".at-doc-screen__frame iframe").first();
+  await expect(frame.locator("html")).toHaveAttribute("data-theme", "light");
+  await frame.locator(".at-scheme summary").click();
+  // Wait for @adtrue/js to place the menu (it stays transparent and moves until then).
+  await expect(frame.locator(".at-scheme .at-menu__content[data-at-placed]")).toBeVisible();
+  await frame.locator('[data-at-scheme-value="dark"]').click();
+  await expect(frame.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator('[data-screen-theme="dark"]').first()).toHaveAttribute("aria-pressed", "true");
+  expect(await page.evaluate(() => localStorage.getItem("at-color-scheme")), "unchanged by the preview").toBe("dark");
+  await page.evaluate(() => localStorage.removeItem("at-color-scheme"));
+});

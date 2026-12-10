@@ -53,6 +53,8 @@ const t =
   </section>
 )}
 <script>
+  import { markSchemes, previewSchemes, type Theme } from "./scheme-preview";
+
   // Desktop: render the page at 1280px and scale it to the column; Phone: a real 375px frame.
   const DESKTOP = 1280;
   const HEIGHT = 900;
@@ -79,11 +81,29 @@ const t =
         press("[data-screen-width]", b);
       }),
     );
+    // The screen shows the theme pressed here, not the visitor's stored choice; its toggle previews only.
+    let theme: Theme = "light";
+    const showTheme = (t: Theme) => {
+      theme = t;
+      const doc = frame.contentDocument;
+      doc?.documentElement.setAttribute("data-theme", t);
+      if (doc) markSchemes(doc, t);
+      sec.querySelectorAll("[data-screen-theme]").forEach((x) => x.setAttribute("aria-pressed", String(x.getAttribute("data-screen-theme") === t)));
+    };
+    // On every load (the screen's own head script has applied the stored choice by then): take the frame over.
+    const adopt = () => {
+      const doc = frame.contentDocument;
+      if (!doc) return;
+      if (!doc.documentElement.hasAttribute("data-at-scheme-manual")) {
+        doc.documentElement.setAttribute("data-at-scheme-manual", "");
+        previewSchemes(doc, showTheme);
+      }
+      showTheme(theme);
+    };
+    frame.addEventListener("load", adopt);
+    if (frame.contentDocument?.readyState === "complete" && frame.contentDocument.URL !== "about:blank") adopt();
     sec.querySelectorAll<HTMLButtonElement>("[data-screen-theme]").forEach((b) =>
-      b.addEventListener("click", () => {
-        frame.contentDocument?.documentElement.setAttribute("data-theme", b.dataset.screenTheme!);
-        press("[data-screen-theme]", b);
-      }),
+      b.addEventListener("click", () => showTheme(b.dataset.screenTheme as Theme)),
     );
   });
 </script>

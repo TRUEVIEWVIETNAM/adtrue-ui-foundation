@@ -148,7 +148,7 @@ describe("release pack", () => {
     const zip = unzipSync(readFileSync(join(out, runtimeZipName(v))));
     const root = `adtrue-ui-${v}/`;
     const names = Object.keys(zip).filter((n) => !n.endsWith("/")).map((n) => n.slice(root.length));
-    for (const f of ["adtrue.css", "adtrue.min.css", "adtrue.min.css.br", "adtrue.js", "adtrue-chart.js", "adtrue-chart.js.br", "adtrue-chart.LICENSE.txt", "icons/sprite.svg", "VERSION", "manifest.json", "LICENSE.txt"]) expect(names, f).toContain(f);
+    for (const f of ["adtrue.css", "adtrue.min.css", "adtrue.min.css.br", "adtrue.js", "adtrue-chart.js", "adtrue-chart.js.br", "adtrue-chart.LICENSE.txt", "adtrue-scheme.js", "icons/sprite.svg", "VERSION", "manifest.json", "LICENSE.txt"]) expect(names, f).toContain(f);
     expect(names.some((n) => n.startsWith("fonts/"))).toBe(true);
     expect(names.some((n) => n.startsWith("ai/") || n.startsWith("bin/"))).toBe(false);
     const manifest = JSON.parse(new TextDecoder().decode(zip[`${root}manifest.json`]));

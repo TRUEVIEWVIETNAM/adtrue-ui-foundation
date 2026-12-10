@@ -9,6 +9,7 @@ Copy the dist folder to `public/adtrue-ui/`.
 In the main layout (`resources/views/layouts/app.blade.php`):
 
 ```blade
+<script src="{{ asset('adtrue-ui/adtrue-scheme.js') }}"></script> {{-- light / dark choice before the first paint, no defer --}}
 <link rel="stylesheet" href="{{ asset('adtrue-ui/adtrue-reset.css') }}">
 <link rel="stylesheet" href="{{ asset('adtrue-ui/adtrue.min.css') }}">
 <script src="{{ asset('adtrue-ui/adtrue.js') }}" defer></script>

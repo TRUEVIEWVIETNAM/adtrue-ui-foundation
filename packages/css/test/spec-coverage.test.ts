@@ -15,6 +15,8 @@ const SPEC_6 = {
   designLanguage: ["bottom-nav"],
   // ATT MCP Hub feedback F5 (spec 2026-12-03-icons-table-choice-card-design.md).
   hubF5: ["radio-card", "checkbox-card"],
+  // Color scheme toggle (spec 2026-12-10-color-scheme-toggle-design.md).
+  colorScheme: ["color-scheme"],
   agent: ["message", "prose", "code-block", "tool-call", "attachment", "file-card", "proposal", "suggestions", "feedback", "composer", "conversation-list", "chat"],
 };
 

@@ -24,7 +24,7 @@ sed -n 's/^ *"\([^"]*\)": "sha256-\([0-9a-f]\{64\}\)",\{0,1\}$/\2  \1/p' "$SRC/m
 rm -rf "third_party/adtrue-ui-$V" web/static/adtrue-ui
 mkdir -p third_party web/static/adtrue-ui
 cp -R "$SRC" "third_party/adtrue-ui-$V"
-cp -R "$SRC"/adtrue*.css* "$SRC"/adtrue.js* "$SRC/VERSION" "$SRC/components" "$SRC/fonts" "$SRC/icons" "$SRC/brand" web/static/adtrue-ui/
+cp -R "$SRC"/adtrue*.css* "$SRC"/adtrue*.js* "$SRC"/adtrue-chart.LICENSE.txt "$SRC/VERSION" "$SRC/components" "$SRC/fonts" "$SRC/icons" "$SRC/brand" web/static/adtrue-ui/
 echo "AdTRUE UI $V installed in web/static/adtrue-ui and third_party/adtrue-ui-$V"
 SH
 ```
@@ -194,15 +194,16 @@ tmpl := template.Must(template.New("").Funcs(web.AdtrueFuncs()).ParseFS(template
 
 ## Load
 
-Everything static works without JavaScript; add `adtrue.js` only if you want the enhanced behaviors.
+Everything static works without JavaScript; add `adtrue.js` only if you want the enhanced behaviors. `adtrue-scheme.js` (tiny, no `defer`, before the stylesheets) applies the light / dark choice of the color scheme toggle before the first paint; load it on every page, sign-in pages included.
 
 ```gohtml
 <!doctype html>
-<html lang="vi">
+<html lang="vi"{{with .ColorScheme}} data-theme="{{.}}"{{end}}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{.Title}} · AdTRUE</title>
+<script src="{{atAsset "adtrue-scheme.js"}}"></script>
 <link rel="stylesheet" href="{{atAsset "adtrue-reset.css"}}">
 <link rel="stylesheet" href="{{atAsset "adtrue.min.css"}}">
 </head>
@@ -219,6 +220,20 @@ Everything static works without JavaScript; add `adtrue.js` only if you want the
 </body>
 </html>
 ```
+
+Light / dark from the server: the toggle stores the choice in the `at-color-scheme` cookie (`light`, `dark` or `system`). Render it on `<html>` so even the first byte has the right scheme:
+
+```go
+// "" (system or no cookie) leaves data-theme out: prefers-color-scheme decides.
+func colorScheme(r *http.Request) string {
+	if c, err := r.Cookie("at-color-scheme"); err == nil && (c.Value == "light" || c.Value == "dark") {
+		return c.Value
+	}
+	return ""
+}
+```
+
+The page then varies per user: if a cache sits in front (CDN, reverse proxy), send `Vary: Cookie` or `Cache-Control: private` on pages rendered this way, or a shared cache serves one user's scheme to others.
 
 ## Page shell
 

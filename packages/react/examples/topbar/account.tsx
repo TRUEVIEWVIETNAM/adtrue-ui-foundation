@@ -1,5 +1,5 @@
 import { Icon } from "@adtrue/icons";
-import { MenuItem, Topbar, TopbarAccount, TopbarAction, TopbarCrumb, TopbarCurrent, TopbarMenu, TopbarSearch, TopbarSep, TopbarSpacer, TopbarTitle } from "@adtrue/react";
+import { ColorSchemeToggle, MenuItem, Topbar, TopbarAccount, TopbarAction, TopbarCrumb, TopbarCurrent, TopbarMenu, TopbarSearch, TopbarSep, TopbarSpacer, TopbarTitle } from "@adtrue/react";
 
 export default function Example() {
   return (
@@ -13,6 +13,7 @@ export default function Example() {
       <TopbarSpacer />
       <TopbarSearch href="#" label="Tìm nhanh" shortcut="⌘K" />
       <TopbarAction href="#" label="Trợ lý AI" icon="robot" />
+      <ColorSchemeToggle />
       <TopbarAccount initials="DK" name="Duy Khánh" email="khanh.bui@attvietnam.vn">
         <MenuItem href="#">Cài đặt tài khoản</MenuItem>
         <form method="post" action="/logout">

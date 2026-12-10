@@ -9,6 +9,8 @@ export * from "./components/page-header";
 export * from "./components/breadcrumb";
 export * from "./components/topbar";
 export * from "./components/topbar-account";
+export * from "./components/color-scheme";
+export * from "./components/color-scheme-script";
 export * from "./components/sidebar";
 export * from "./components/app-shell";
 export { part, mods, type PartProps } from "./utils/part";

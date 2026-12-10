@@ -618,6 +618,7 @@ Everything static works without JavaScript. Interactive components (menus, dialo
 - After inserting markup (AJAX, client rendering) call `AdtrueUI.init(container)`; before removing or replacing markup call `AdtrueUI.destroy(container)`. Both are idempotent.
 - Toasts from code: `AdtrueUI.toast({ message, status: "success" | "warning" | "danger" | "info", action?, duration? })`.
 - The `hidden` attribute always hides an element, whatever component class it has (`[hidden] { display: none !important }` ships in adtrue.css). Toggle `hidden` instead of inline `display`.
+- Light / dark: put the color scheme toggle (`details.at-menu.at-scheme` with `data-at-scheme`, see components/color-scheme.md; React `<ColorSchemeToggle />`) in the topbar right before the account menu, and load `<script src="/adtrue-ui/adtrue-scheme.js"></script>` in `<head>` without `defer` on every page (React: `<ColorSchemeScript />`) so the stored choice applies before the first paint. The choice (`light` | `dark` | `system`) lives in localStorage and the `at-color-scheme` cookie; a server may render `data-theme` on `<html>` from that cookie. From code: `AdtrueUI.setColorScheme("dark")`, `AdtrueUI.getColorScheme()`. Never toggle `data-theme` by hand.
 - Charts: AdTRUE UI ships Chart.js 4 with its theme. Without a bundler load `adtrue-chart.js` next to `adtrue.js` and call `AdtrueChart.create(canvas, config)` (the canvas inside `at-chart__canvas`); with a bundler install `chart.js` and use `createChart(Chart, canvas, config)` from `@adtrue/js/chart`. Colours, font, numbers and light / dark follow the tokens, and the look is built in (options you set win). Status data: `atColor: "danger"` (or `"success" | "warning" | "info"`) on the dataset and `at-chart-status-*` in the legend, never series colours. Time axis: `type: "time"` works without a date library. Colours for other code: `AdtrueChart.color(name)`, `AdtrueChart.alpha(color, a)`. Never load another chart library or Chart.js from a CDN (AT-FONT-01).
 - Open / close events: dialogs, drawers, menus and popovers fire `at:openchange` with `detail.open`. When a dialog opens, `detail.trigger` is the element that opened it (the button with `data-at-dialog-open`, like Bootstrap's `relatedTarget`; `null` when opened from code): use it to fill the record name or the form action from one shared dialog.
 
@@ -906,7 +907,7 @@ import { Icon } from "@adtrue/icons";
 <Icon name="search" label="Search" />
 ```
 
-Available names: `layout-dashboard`, `robot`, `photo-video`, `playlist`, `calendar-month`, `inbox`, `device-desktop`, `devices`, `chart-bar`, `settings`, `user`, `users`, `building`, `history`, `search`, `plus`, `pencil`, `trash`, `download`, `upload`, `filter`, `dots-vertical`, `chevron-left`, `chevron-right`, `chevron-down`, `chevron-up`, `bell`, `x`, `check`, `info-circle`, `alert-triangle`, `alert-circle`, `circle-check`, `menu-2`, `eye`, `eye-off`, `send`, `player-stop`, `paperclip`, `copy`, `thumb-up`, `thumb-down`, `tool`, `file-text`, `table`, `file-type-pdf`, `file`, `dots`, `calendar-time`, `calendar-event`, `id`, `login-2`, `shield-check`, `mail`, `player-play`, `layout-sidebar-left-collapse`, `logout`.
+Available names: `layout-dashboard`, `robot`, `photo-video`, `playlist`, `calendar-month`, `inbox`, `device-desktop`, `devices`, `chart-bar`, `settings`, `user`, `users`, `building`, `history`, `search`, `plus`, `pencil`, `trash`, `download`, `upload`, `filter`, `dots-vertical`, `chevron-left`, `chevron-right`, `chevron-down`, `chevron-up`, `bell`, `x`, `check`, `info-circle`, `alert-triangle`, `alert-circle`, `circle-check`, `menu-2`, `eye`, `eye-off`, `send`, `player-stop`, `paperclip`, `copy`, `thumb-up`, `thumb-down`, `tool`, `file-text`, `table`, `file-type-pdf`, `file`, `dots`, `calendar-time`, `calendar-event`, `id`, `login-2`, `shield-check`, `mail`, `player-play`, `layout-sidebar-left-collapse`, `logout`, `sun`, `moon`.
 
 ## Primitive scales (do not use directly)
 
@@ -1606,6 +1607,7 @@ The 56px topbar is split by `at-topbar__spacer` into two calm zones — never le
 
 - **Left:** `at-topbar__menu` (phones only) + context (`at-topbar__title`, or `at-topbar__crumb` wrapping title + `at-topbar__sep` + `at-topbar__current`). Below 600px, `.at-topbar__crumb` hides automatically because the page header right below already shows the page title.
 - **Right:** global tools (`at-topbar__search`, `at-topbar__action` icon links) and the account menu (`details.at-menu.at-menu--end`, or `<TopbarAccount>` in React) holding user name/email in `.at-menu__label` and a `<form method="post">` sign-out button. Products may also add compact global status/switcher items (`at-indicator`, `at-tooltip`, `at-badge`, `at-status`, `at-select`, `at-combobox`, `at-segmented`, `at-search`, `at-popover`, `at-icon-btn`).
+- **Light / dark:** every app with a topbar places the Color scheme toggle (`details.at-menu.at-scheme` with `data-at-scheme`, or `<ColorSchemeToggle>` in React) right before the account menu. It offers Light / Dark / System and remembers the choice in `localStorage` and the at-color-scheme cookie. Every page, sign-in and error pages without a topbar included, loads `adtrue-scheme.js` in `<head>` (no `defer`; `<ColorSchemeScript />` in React) so the choice applies before the first paint, without a flash. Servers (Go, Next) may read the cookie to render `data-theme` on `<html>` up front.
 - **Keep off the topbar:** primary/page action buttons (`at-btn` belongs in `.at-page-header__actions`), secondary `<nav>` bars, `<h1>`–`<h6>` headings, bare text/email spans, and bare sign-out links or forms (`AT-TOPBAR-01`).
 
 ```html
@@ -1617,6 +1619,14 @@ The 56px topbar is split by `at-topbar__spacer` into two calm zones — never le
   <span class="at-topbar__spacer"></span>
   <a class="at-topbar__search" href="#" aria-label="Tìm nhanh"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span class="at-topbar__search-label">Tìm nhanh</span><kbd class="at-kbd">⌘K</kbd></a>
   <a class="at-topbar__action" href="#" aria-label="Trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-robot"/></svg></a>
+  <details class="at-menu at-menu--end at-scheme" data-at-menu data-at-scheme data-at-js-only hidden>
+    <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Giao diện"><svg class="at-icon at-scheme__icon at-scheme__icon--light" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-sun"/></svg><svg class="at-icon at-scheme__icon at-scheme__icon--dark" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg><svg class="at-icon at-scheme__icon at-scheme__icon--system" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg></summary>
+    <div class="at-menu__content" role="menu" aria-label="Giao diện">
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="light"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-sun"/></svg>Sáng<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="dark"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg>Tối<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="system"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg>Theo hệ thống<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+    </div>
+  </details>
   <details class="at-menu at-menu--end" data-at-menu>
     <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary>
     <div class="at-menu__content" role="menu" aria-label="Tài khoản">
@@ -4327,6 +4337,7 @@ Copy the dist folder to `public/adtrue-ui/`.
 In the main layout (`resources/views/layouts/app.blade.php`):
 
 ```blade
+<script src="{{ asset('adtrue-ui/adtrue-scheme.js') }}"></script> {{-- light / dark choice before the first paint, no defer --}}
 <link rel="stylesheet" href="{{ asset('adtrue-ui/adtrue-reset.css') }}">
 <link rel="stylesheet" href="{{ asset('adtrue-ui/adtrue.min.css') }}">
 <script src="{{ asset('adtrue-ui/adtrue.js') }}" defer></script>
@@ -4461,7 +4472,7 @@ sed -n 's/^ *"\([^"]*\)": "sha256-\([0-9a-f]\{64\}\)",\{0,1\}$/\2  \1/p' "$SRC/m
 rm -rf "third_party/adtrue-ui-$V" web/static/adtrue-ui
 mkdir -p third_party web/static/adtrue-ui
 cp -R "$SRC" "third_party/adtrue-ui-$V"
-cp -R "$SRC"/adtrue*.css* "$SRC"/adtrue.js* "$SRC/VERSION" "$SRC/components" "$SRC/fonts" "$SRC/icons" "$SRC/brand" web/static/adtrue-ui/
+cp -R "$SRC"/adtrue*.css* "$SRC"/adtrue*.js* "$SRC"/adtrue-chart.LICENSE.txt "$SRC/VERSION" "$SRC/components" "$SRC/fonts" "$SRC/icons" "$SRC/brand" web/static/adtrue-ui/
 echo "AdTRUE UI $V installed in web/static/adtrue-ui and third_party/adtrue-ui-$V"
 SH
 ```
@@ -4631,15 +4642,16 @@ tmpl := template.Must(template.New("").Funcs(web.AdtrueFuncs()).ParseFS(template
 
 ## Load
 
-Everything static works without JavaScript; add `adtrue.js` only if you want the enhanced behaviors.
+Everything static works without JavaScript; add `adtrue.js` only if you want the enhanced behaviors. `adtrue-scheme.js` (tiny, no `defer`, before the stylesheets) applies the light / dark choice of the color scheme toggle before the first paint; load it on every page, sign-in pages included.
 
 ```gohtml
 <!doctype html>
-<html lang="vi">
+<html lang="vi"{{with .ColorScheme}} data-theme="{{.}}"{{end}}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{.Title}} · AdTRUE</title>
+<script src="{{atAsset "adtrue-scheme.js"}}"></script>
 <link rel="stylesheet" href="{{atAsset "adtrue-reset.css"}}">
 <link rel="stylesheet" href="{{atAsset "adtrue.min.css"}}">
 </head>
@@ -4656,6 +4668,20 @@ Everything static works without JavaScript; add `adtrue.js` only if you want the
 </body>
 </html>
 ```
+
+Light / dark from the server: the toggle stores the choice in the `at-color-scheme` cookie (`light`, `dark` or `system`). Render it on `<html>` so even the first byte has the right scheme:
+
+```go
+// "" (system or no cookie) leaves data-theme out: prefers-color-scheme decides.
+func colorScheme(r *http.Request) string {
+	if c, err := r.Cookie("at-color-scheme"); err == nil && (c.Value == "light" || c.Value == "dark") {
+		return c.Value
+	}
+	return ""
+}
+```
+
+The page then varies per user: if a cache sits in front (CDN, reverse proxy), send `Vary: Cookie` or `Cache-Control: private` on pages rendered this way, or a shared cache serves one user's scheme to others.
 
 ## Page shell
 
@@ -5065,15 +5091,17 @@ Copy the CSS dist (from `adtrue-ui-dist-<version>.zip`) to `public/adtrue-ui/` (
 
 ## Load
 
-Load the reset and the components CSS in the root layout with `<link>` tags. Do not add the `adtrue.js` script: client components load `@adtrue/js` themselves. Put `at-root` on `<body>` so plain text and links use the tokens.
+Load the reset and the components CSS in the root layout with `<link>` tags. Do not add the `adtrue.js` script: client components load `@adtrue/js` themselves. Put `at-root` on `<body>` so plain text and links use the tokens. `<ColorSchemeScript />` applies the light / dark choice of `<ColorSchemeToggle />` (topbar, before the account menu) before the first paint; it sets `data-theme` on `<html>`, hence `suppressHydrationWarning`.
 
 ```tsx
 import type { ReactNode } from "react";
+import { ColorSchemeScript } from "@adtrue/react";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="vi">
+    <html lang="vi" suppressHydrationWarning>
       <head>
+        <ColorSchemeScript />
         <link rel="stylesheet" href={`${process.env.ADTRUE_UI_BASE}/adtrue-reset.css`} />
         <link rel="stylesheet" href={`${process.env.ADTRUE_UI_BASE}/adtrue.min.css`} />
       </head>
@@ -5252,6 +5280,7 @@ Copy the dist folder next to your pages as `adtrue-ui/`.
 ## Load
 
 ```html
+<script src="adtrue-ui/adtrue-scheme.js"></script> <!-- light / dark choice before the first paint, no defer -->
 <link rel="stylesheet" href="adtrue-ui/adtrue-reset.css">
 <link rel="stylesheet" href="adtrue-ui/adtrue.min.css">
 <script src="adtrue-ui/adtrue.js" defer></script>
@@ -5845,6 +5874,14 @@ Class root: `at-topbar` · group: navigation
   <span class="at-topbar__spacer"></span>
   <a class="at-topbar__search" href="#" aria-label="Tìm nhanh"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span class="at-topbar__search-label">Tìm nhanh</span><kbd class="at-kbd">⌘K</kbd></a>
   <a class="at-topbar__action" href="#" aria-label="Trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-robot"/></svg></a>
+  <details class="at-menu at-menu--end at-scheme" data-at-menu data-at-scheme data-at-js-only hidden>
+    <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Giao diện"><svg class="at-icon at-scheme__icon at-scheme__icon--light" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-sun"/></svg><svg class="at-icon at-scheme__icon at-scheme__icon--dark" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg><svg class="at-icon at-scheme__icon at-scheme__icon--system" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg></summary>
+    <div class="at-menu__content" role="menu" aria-label="Giao diện">
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="light"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-sun"/></svg>Sáng<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="dark"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg>Tối<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="system"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg>Theo hệ thống<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+    </div>
+  </details>
   <details class="at-menu at-menu--end" data-at-menu>
     <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary>
     <div class="at-menu__content" role="menu" aria-label="Tài khoản">
@@ -5887,7 +5924,7 @@ export default function Example() {
 
 ```tsx
 import { Icon } from "@adtrue/icons";
-import { MenuItem, Topbar, TopbarAccount, TopbarAction, TopbarCrumb, TopbarCurrent, TopbarMenu, TopbarSearch, TopbarSep, TopbarSpacer, TopbarTitle } from "@adtrue/react";
+import { ColorSchemeToggle, MenuItem, Topbar, TopbarAccount, TopbarAction, TopbarCrumb, TopbarCurrent, TopbarMenu, TopbarSearch, TopbarSep, TopbarSpacer, TopbarTitle } from "@adtrue/react";
 
 export default function Example() {
   return (
@@ -5901,6 +5938,7 @@ export default function Example() {
       <TopbarSpacer />
       <TopbarSearch href="#" label="Tìm nhanh" shortcut="⌘K" />
       <TopbarAction href="#" label="Trợ lý AI" icon="robot" />
+      <ColorSchemeToggle />
       <TopbarAccount initials="DK" name="Duy Khánh" email="khanh.bui@attvietnam.vn">
         <MenuItem href="#">Cài đặt tài khoản</MenuItem>
         <form method="post" action="/logout">
@@ -6036,6 +6074,142 @@ Fully static; the menu link targets #at-nav.
 - Wrong: `<header class="at-topbar"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__spacer"></span><a class="at-btn at-btn--filled" href="new">Thêm màn hình</a></header>`
   Right: `<header class="at-topbar">…</header> <!-- Page CTAs go in .at-page-header__actions -->`
   Why: Topbar holds global tools (search, assistant, account menu); page primary actions belong in the page header (AT-TOPBAR-01).
+
+# Color scheme toggle
+
+Class root: `at-scheme` · group: navigation · JS behavior: `data-at-scheme`
+
+Visual reference: Mantine [ColorSchemes](https://mantine.dev/theming/color-schemes/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+## Purpose
+
+Topbar button opening a Light / Dark / System menu; remembers the choice in localStorage and a cookie.
+
+## Use when
+
+- Every app with a topbar: place it right before the account menu
+- Load adtrue-scheme.js in <head> (no defer) on every page, sign-in pages included, so the page never flashes the other scheme
+
+## Do not use when
+
+- Hand-rolled data-theme buttons or a two-state Switch (loses the System option)
+- Burying it in a settings page instead of the topbar
+
+## HTML
+
+```html
+<header class="at-topbar">
+  <span class="at-topbar__title">Công ty ATT Việt Nam</span>
+  <span class="at-topbar__spacer"></span>
+  <details class="at-menu at-menu--end at-scheme" data-at-menu data-at-scheme data-at-js-only hidden>
+    <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Giao diện"><svg class="at-icon at-scheme__icon at-scheme__icon--light" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-sun"/></svg><svg class="at-icon at-scheme__icon at-scheme__icon--dark" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg><svg class="at-icon at-scheme__icon at-scheme__icon--system" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg></summary>
+    <div class="at-menu__content" role="menu" aria-label="Giao diện">
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="light"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-sun"/></svg>Sáng<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="dark"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg>Tối<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="system"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg>Theo hệ thống<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+    </div>
+  </details>
+  <a class="at-topbar__action" href="#" aria-label="Tài khoản"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-user"/></svg></a>
+</header>
+```
+
+### Menu open
+
+```html
+<header class="at-topbar">
+  <span class="at-topbar__title">Công ty ATT Việt Nam</span>
+  <span class="at-topbar__spacer"></span>
+  <details class="at-menu at-menu--end at-scheme" data-at-menu data-at-scheme data-at-js-only hidden open>
+    <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Giao diện"><svg class="at-icon at-scheme__icon at-scheme__icon--light" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-sun"/></svg><svg class="at-icon at-scheme__icon at-scheme__icon--dark" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg><svg class="at-icon at-scheme__icon at-scheme__icon--system" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg></summary>
+    <div class="at-menu__content" role="menu" aria-label="Giao diện">
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="light"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-sun"/></svg>Sáng<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="dark"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg>Tối<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="system"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg>Theo hệ thống<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+    </div>
+  </details>
+  <a class="at-topbar__action" href="#" aria-label="Tài khoản"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-user"/></svg></a>
+</header>
+```
+
+## React
+
+Import from `@adtrue/react`: `ColorSchemeToggle`.
+Client component (`"use client"`): it attaches the `scheme` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { ColorSchemeToggle, Topbar, TopbarAction, TopbarSpacer, TopbarTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Topbar>
+      <TopbarTitle>Công ty ATT Việt Nam</TopbarTitle>
+      <TopbarSpacer />
+      <ColorSchemeToggle />
+      <TopbarAction href="#" label="Tài khoản" icon="user" />
+    </Topbar>
+  );
+}
+```
+
+### Menu open (React)
+
+```tsx
+import { ColorSchemeToggle, Topbar, TopbarAction, TopbarSpacer, TopbarTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Topbar>
+      <TopbarTitle>Công ty ATT Việt Nam</TopbarTitle>
+      <TopbarSpacer />
+      <ColorSchemeToggle defaultOpen />
+      <TopbarAction href="#" label="Tài khoản" icon="user" />
+    </Topbar>
+  );
+}
+```
+
+### Props of `ColorSchemeToggle`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | no | Accessible name of the trigger and the menu. Default "Giao diện". |
+| `labels` | `Partial<Record<ColorScheme, string>>` | no | Item labels. Default "Sáng", "Tối", "Theo hệ thống". |
+| `open` | `boolean` | no |  |
+| `defaultOpen` | `boolean` | no |  |
+| `onOpenChange` | `(open: boolean) => void` | no |  |
+| `onChange` | `(value: ColorScheme) => void` | no | The user picked another scheme (already applied and stored). |
+
+Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onChange" | "onToggle">` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-scheme__icon`, `at-scheme__check`
+- Also: `at-scheme__icon--light`, `at-scheme__icon--dark`, `at-scheme__icon--system`
+
+## States
+
+- `data-scheme` = `light` / `dark` / `system`: Scheme the user picked, set on the root by JS; the trigger shows its icon
+- `aria-checked` = `true` / `false`: Set on each menuitemradio by JS
+
+## Accessibility
+
+- Built on the dropdown menu: Arrow keys, Home/End and Esc work as in any menu.
+- Items are menuitemradio with aria-checked; the trigger has a visible icon and an aria-label ("Giao diện").
+- MUST: `[data-at-scheme-value]` has `role`, `aria-checked` — scheme items need role=menuitemradio and aria-checked (AT-ARIA-01)
+
+## Without JavaScript
+
+The toggle carries data-at-js-only hidden: without JS it stays hidden and the page follows prefers-color-scheme (or the data-theme the server rendered from the at-color-scheme cookie). adtrue-scheme.js in <head> applies the stored choice before the first paint; with JS, picking an item sets data-theme on <html> (System removes it), stores it in localStorage and the at-color-scheme cookie (one year, Path=/, SameSite=Lax) and fires at:change { value } on the root and at:schemechange on document. Code can call setColorScheme("light" | "dark" | "system") and getColorScheme() from @adtrue/js (AdtrueUI.setColorScheme without a bundler). @adtrue/js also applies the stored choice if the head script is missing, renews the cookie, and follows choices made in other tabs (at:schemechange), with or without a toggle on the page. A page that drives data-theme itself (a docs site) puts data-at-scheme-manual on <html> so none of this touches it.
+
+## Common mistakes
+
+- Wrong: `<button class="at-topbar__action" onclick="document.documentElement.dataset.theme='dark'" aria-label="Tối">…</button>`
+  Right: `<details class="at-menu at-menu--end at-scheme" data-at-menu data-at-scheme data-at-js-only hidden>…</details>`
+  Why: A hand-rolled button forgets the choice, flashes on reload and drops the System option; the color scheme toggle stores it and syncs every tab.
+- Wrong: `<script src="/adtrue-ui/adtrue-scheme.js" defer></script>`
+  Right: `<script src="/adtrue-ui/adtrue-scheme.js"></script> <!-- in <head>, before the stylesheets paint -->`
+  Why: Deferred, the script runs after the first paint and the page flashes the other scheme.
 
 # Breadcrumb
 
@@ -15022,7 +15196,7 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `role` | `"user" \| "assistant" \| "system"` | yes |  |
+| `role` | `"user" \| "system" \| "assistant"` | yes |  |
 | `author` | `ReactNode` | no | Shown in the meta line ("Bạn", "Trợ lý"). |
 | `time` | `string` | no | Display time ("09:12") and its machine value (ISO). |
 | `dateTime` | `string` | no |  |

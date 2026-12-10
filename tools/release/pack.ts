@@ -79,7 +79,7 @@ function runtimeFiles(repo: string, version: string): Record<string, Uint8Array>
   const css = join(repo, "packages", "css", "dist");
   const files: Record<string, Uint8Array> = {};
   const add = (name: string, data: Uint8Array | string) => (files[name] = typeof data === "string" ? new TextEncoder().encode(data) : data);
-  for (const f of ["adtrue.css", "adtrue.min.css", "adtrue-reset.css", "adtrue.js", "adtrue.esm.js", "adtrue-chart.js", "adtrue-chart.LICENSE.txt"]) add(f, readFileSync(join(css, f)));
+  for (const f of ["adtrue.css", "adtrue.min.css", "adtrue-reset.css", "adtrue.js", "adtrue.esm.js", "adtrue-chart.js", "adtrue-chart.LICENSE.txt", "adtrue-scheme.js"]) add(f, readFileSync(join(css, f)));
   for (const d of ["fonts", "icons", "brand", "components"]) for (const f of walk(join(css, d))) add(`${d}/${f}`, readFileSync(join(css, d, f)));
   for (const f of ["tokens.json", "tokens.css", "tailwind.css"]) add(f, readFileSync(join(repo, "packages", "tokens", "dist", f)));
   for (const f of walk(join(repo, "ai"))) add(`ai/${f}`, readFileSync(join(repo, "ai", f)));

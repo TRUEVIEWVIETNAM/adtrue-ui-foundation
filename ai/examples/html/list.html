@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Màn hình · AdTRUE</title>
+<script src="../adtrue-ui/adtrue-scheme.js"></script>
 <link rel="stylesheet" href="../adtrue-ui/adtrue-reset.css">
 <link rel="stylesheet" href="../adtrue-ui/adtrue.min.css">
 <script src="../adtrue-ui/adtrue.js" defer></script>
@@ -39,6 +40,14 @@
       <span class="at-topbar__spacer"></span>
       <a class="at-topbar__search" href="list.html" aria-label="Tìm nhanh" data-at-command-open="at-cmd"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span class="at-topbar__search-label">Tìm nhanh</span><kbd class="at-kbd">⌘K</kbd></a>
       <a class="at-topbar__action" href="assistant.html" aria-label="Trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-robot"/></svg></a>
+      <details class="at-menu at-menu--end at-scheme" data-at-menu data-at-scheme data-at-js-only hidden>
+        <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Giao diện"><svg class="at-icon at-scheme__icon at-scheme__icon--light" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-sun"/></svg><svg class="at-icon at-scheme__icon at-scheme__icon--dark" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg><svg class="at-icon at-scheme__icon at-scheme__icon--system" width="20" height="20" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg></summary>
+        <div class="at-menu__content" role="menu" aria-label="Giao diện">
+          <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="light"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-sun"/></svg>Sáng<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+          <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="dark"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg>Tối<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+          <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="system"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg>Theo hệ thống<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="../adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+        </div>
+      </details>
       <details class="at-menu at-menu--end" data-at-menu>
         <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary>
         <div class="at-menu__content" role="menu" aria-label="Tài khoản">

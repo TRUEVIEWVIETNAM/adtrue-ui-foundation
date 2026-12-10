@@ -431,6 +431,111 @@
         ]
       }
     },
+    "color-scheme": {
+      "group": "navigation",
+      "title": "Color scheme toggle",
+      "root": "at-scheme",
+      "modifiers": [],
+      "elements": [
+        "icon",
+        "check"
+      ],
+      "freeElements": [],
+      "extraClasses": [
+        "at-scheme__icon--light",
+        "at-scheme__icon--dark",
+        "at-scheme__icon--system"
+      ],
+      "states": [
+        {
+          "attr": "data-scheme",
+          "values": [
+            "light",
+            "dark",
+            "system"
+          ],
+          "meaning": "Scheme the user picked, set on the root by JS; the trigger shows its icon"
+        },
+        {
+          "attr": "aria-checked",
+          "values": [
+            "true",
+            "false"
+          ],
+          "meaning": "Set on each menuitemradio by JS"
+        }
+      ],
+      "aria": [
+        {
+          "selector": "[data-at-scheme-value]",
+          "requires": [
+            "role",
+            "aria-checked"
+          ],
+          "message": "scheme items need role=menuitemradio and aria-checked"
+        }
+      ],
+      "parents": [],
+      "behavior": "scheme",
+      "noJs": "The toggle carries data-at-js-only hidden: without JS it stays hidden and the page follows prefers-color-scheme (or the data-theme the server rendered from the at-color-scheme cookie). adtrue-scheme.js in <head> applies the stored choice before the first paint; with JS, picking an item sets data-theme on <html> (System removes it), stores it in localStorage and the at-color-scheme cookie (one year, Path=/, SameSite=Lax) and fires at:change { value } on the root and at:schemechange on document. Code can call setColorScheme(\"light\" | \"dark\" | \"system\") and getColorScheme() from @adtrue/js (AdtrueUI.setColorScheme without a bundler). @adtrue/js also applies the stored choice if the head script is missing, renews the cookie, and follows choices made in other tabs (at:schemechange), with or without a toggle on the page. A page that drives data-theme itself (a docs site) puts data-at-scheme-manual on <html> so none of this touches it.",
+      "files": {
+        "doc": "components/color-scheme.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "ColorSchemeToggle"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": false,
+            "description": "Accessible name of the trigger and the menu. Default \"Giao diện\"."
+          },
+          {
+            "name": "labels",
+            "type": "Partial<Record<ColorScheme, string>>",
+            "required": false,
+            "description": "Item labels. Default \"Sáng\", \"Tối\", \"Theo hệ thống\"."
+          },
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultOpen",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onChange",
+            "type": "(value: ColorScheme) => void",
+            "required": false,
+            "description": "The user picked another scheme (already applied and stored)."
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDetailsElement>, \"onChange\" | \"onToggle\">"
+        ],
+        "companions": []
+      }
+    },
     "breadcrumb": {
       "group": "navigation",
       "title": "Breadcrumb",
@@ -6408,7 +6513,7 @@
         "props": [
           {
             "name": "role",
-            "type": "\"user\" | \"assistant\" | \"system\"",
+            "type": "\"user\" | \"system\" | \"assistant\"",
             "required": true,
             "description": ""
           },

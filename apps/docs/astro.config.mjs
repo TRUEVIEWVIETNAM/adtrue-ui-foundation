@@ -33,6 +33,8 @@ export default defineConfig({
       },
       head: [
         { tag: "link", attrs: { rel: "stylesheet", href: withBase("adtrue-ui/adtrue.css") } },
+        // The docs drive data-theme themselves (Starlight): @adtrue/js must not apply a stored color scheme here.
+        { tag: "script", content: 'document.documentElement.setAttribute("data-at-scheme-manual", "")' },
         { tag: "script", attrs: { src: withBase("adtrue-ui/adtrue.js"), defer: true } },
       ],
       // Look: Starlight Nova (MIT, no external assets), coloured with AdTRUE tokens in theme.css.

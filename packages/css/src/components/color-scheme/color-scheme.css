@@ -1,0 +1,22 @@
+/* Color scheme toggle (Sáng / Tối / Theo hệ thống): a dropdown menu in the topbar. @adtrue/js sets data-scheme
+   on the root and aria-checked on the items; the trigger shows the icon of the chosen scheme. */
+.at-scheme__icon {
+  display: none;
+}
+.at-scheme:not([data-scheme]) .at-scheme__icon--system,
+.at-scheme[data-scheme="system"] .at-scheme__icon--system,
+.at-scheme[data-scheme="light"] .at-scheme__icon--light,
+.at-scheme[data-scheme="dark"] .at-scheme__icon--dark {
+  display: inline-block;
+}
+.at-scheme__check {
+  margin-inline-start: auto;
+  visibility: hidden;
+}
+.at-scheme .at-menu__item[aria-checked="true"] {
+  font-weight: var(--at-font-weight-medium);
+}
+.at-scheme .at-menu__item[aria-checked="true"] .at-scheme__check {
+  visibility: visible;
+  color: var(--at-color-primary-light-text);
+}

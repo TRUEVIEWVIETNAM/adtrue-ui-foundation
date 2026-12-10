@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Icon, ADTRUE_UI_BASE, type IconName } from "@adtrue/icons";
 import {
-  AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, CommandPalette,
+  AppShell, AppShellMain, ColorSchemeToggle, AppShellSidebar, AppShellTopbar, CommandPalette,
   PageHeader, PageHeaderActions, PageHeaderDescription, PageHeaderMain, PageHeaderTitle,
   Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLogo, SidebarLogoMark, SidebarNav, SidebarSection, SidebarToggle,
   Topbar, TopbarAccount, TopbarAction, TopbarCrumb, TopbarCurrent, TopbarMenu, TopbarSearch, TopbarSep, TopbarSpacer, TopbarTitle,
@@ -72,6 +72,7 @@ export function DemoShell({ current, crumb, children, after, fit }: { current: R
             <TopbarSpacer />
             <TopbarSearch href="list" target="at-cmd" label="Tìm nhanh" shortcut="⌘K" />
             <TopbarAction href="assistant" label="Trợ lý AI" icon="robot" />
+            <ColorSchemeToggle />
             <TopbarAccount initials="DK" name="Duy Khánh" email="khanh.bui@attvietnam.vn">
               <a className="at-menu__item" role="menuitem" href="settings">Cài đặt tài khoản</a>
               <form method="get" action="login">

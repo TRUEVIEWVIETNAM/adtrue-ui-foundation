@@ -31,8 +31,12 @@ import { accordion } from "./behaviors/accordion";
 import { spoiler } from "./behaviors/spoiler";
 import { hovercard } from "./behaviors/hovercard";
 import { notification } from "./behaviors/notification";
+import { scheme } from "./behaviors/scheme";
+import { watchColorScheme } from "./scheme";
 
-for (const b of [shell, search, table, menu, popover, tooltip, dialog, dialogElement, toastBehavior, tabs, tree, command, combobox, multiselect, timepicker, datepicker, daterange, upload, chat, composer, feedback, copy, numberInput, passwordInput, reveal, pinInput, tagsInput, datetimepicker, monthpicker, rangeslider, accordion, spoiler, hovercard, notification]) define(b);
+for (const b of [shell, search, table, menu, popover, tooltip, dialog, dialogElement, toastBehavior, tabs, tree, command, combobox, multiselect, timepicker, datepicker, daterange, upload, chat, composer, feedback, copy, numberInput, passwordInput, reveal, pinInput, tagsInput, datetimepicker, monthpicker, rangeslider, accordion, spoiler, hovercard, notification, scheme]) define(b);
+// Light / dark chosen in another tab applies here too, with or without a toggle on the page.
+watchColorScheme();
 
 export { define, destroy, emit, init, setOpen, setValue } from "./core";
 export type { Behavior, Controller } from "./core";
@@ -40,4 +44,5 @@ export { focusable, restoreFocus, trapFocus } from "./focus";
 export { toast, type ToastOptions } from "./behaviors/toast";
 export { fold } from "./text";
 export { ringPath } from "./ring";
+export { COLOR_SCHEME_KEY, colorSchemeScript, getColorScheme, setColorScheme, type ColorScheme } from "./scheme";
 export const version = "1.13.0";

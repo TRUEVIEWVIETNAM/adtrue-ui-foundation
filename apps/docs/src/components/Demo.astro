@@ -32,16 +32,25 @@ const t = lang === "vi" ? { light: "Sáng", dark: "Tối", theme: "Chế độ m
   </Tabs>
 </section>
 <script>
+  import { markSchemes, previewSchemes, type Theme } from "./scheme-preview";
+
   document.querySelectorAll<HTMLElement>(".at-doc-example").forEach((ex) => {
     const demo = ex.querySelector<HTMLElement>(".at-doc-demo")!;
+    const pressTheme = (theme: Theme) => {
+      demo.dataset.theme = theme;
+      ex.querySelectorAll("[data-doc-theme]").forEach((x) => x.setAttribute("aria-pressed", String(x.getAttribute("data-doc-theme") === theme)));
+    };
+    // A color scheme toggle in the example previews on the example only.
+    previewSchemes(demo, pressTheme);
+    window.addEventListener("load", () => markSchemes(demo, demo.dataset.theme!));
     // Placeholder links in examples ("Quay lại", "Huỷ") must not jump the docs page to the top.
     demo.addEventListener("click", (e) => {
       if ((e.target as Element).closest('a[href="#"]')) e.preventDefault();
     });
     ex.querySelectorAll<HTMLButtonElement>("[data-doc-theme]").forEach((b) =>
       b.addEventListener("click", () => {
-        demo.dataset.theme = b.dataset.docTheme!;
-        ex.querySelectorAll("[data-doc-theme]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        pressTheme(b.dataset.docTheme as Theme);
+        markSchemes(demo, b.dataset.docTheme!);
       }),
     );
   });

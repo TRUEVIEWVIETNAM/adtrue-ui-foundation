@@ -17,15 +17,17 @@ Copy the CSS dist (from `adtrue-ui-dist-<version>.zip`) to `public/adtrue-ui/` (
 
 ## Load
 
-Load the reset and the components CSS in the root layout with `<link>` tags. Do not add the `adtrue.js` script: client components load `@adtrue/js` themselves. Put `at-root` on `<body>` so plain text and links use the tokens.
+Load the reset and the components CSS in the root layout with `<link>` tags. Do not add the `adtrue.js` script: client components load `@adtrue/js` themselves. Put `at-root` on `<body>` so plain text and links use the tokens. `<ColorSchemeScript />` applies the light / dark choice of `<ColorSchemeToggle />` (topbar, before the account menu) before the first paint; it sets `data-theme` on `<html>`, hence `suppressHydrationWarning`.
 
 ```tsx
 import type { ReactNode } from "react";
+import { ColorSchemeScript } from "@adtrue/react";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="vi">
+    <html lang="vi" suppressHydrationWarning>
       <head>
+        <ColorSchemeScript />
         <link rel="stylesheet" href={`${process.env.ADTRUE_UI_BASE}/adtrue-reset.css`} />
         <link rel="stylesheet" href={`${process.env.ADTRUE_UI_BASE}/adtrue.min.css`} />
       </head>

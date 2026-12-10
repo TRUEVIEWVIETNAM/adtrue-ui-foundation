@@ -50,7 +50,7 @@ cpSync(join(root, "brand"), join(dist, "brand"), { recursive: true });
 
 // Behaviors from @adtrue/js (optional at runtime).
 const jsDist = join(dirname(require.resolve("@adtrue/js/package.json")), "dist");
-for (const f of ["adtrue.js", "adtrue.esm.js", "adtrue-chart.js", "adtrue-chart.LICENSE.txt"]) {
+for (const f of ["adtrue.js", "adtrue.esm.js", "adtrue-chart.js", "adtrue-chart.LICENSE.txt", "adtrue-scheme.js"]) {
   if (existsSync(join(jsDist, f))) copyFileSync(join(jsDist, f), join(dist, f));
 }
 

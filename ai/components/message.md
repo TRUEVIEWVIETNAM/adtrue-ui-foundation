@@ -65,7 +65,7 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `role` | `"user" \| "assistant" \| "system"` | yes |  |
+| `role` | `"user" \| "system" \| "assistant"` | yes |  |
 | `author` | `ReactNode` | no | Shown in the meta line ("Bạn", "Trợ lý"). |
 | `time` | `string` | no | Display time ("09:12") and its machine value (ISO). |
 | `dateTime` | `string` | no |  |

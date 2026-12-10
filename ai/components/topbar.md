@@ -35,6 +35,14 @@ Class root: `at-topbar` · group: navigation
   <span class="at-topbar__spacer"></span>
   <a class="at-topbar__search" href="#" aria-label="Tìm nhanh"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span class="at-topbar__search-label">Tìm nhanh</span><kbd class="at-kbd">⌘K</kbd></a>
   <a class="at-topbar__action" href="#" aria-label="Trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-robot"/></svg></a>
+  <details class="at-menu at-menu--end at-scheme" data-at-menu data-at-scheme data-at-js-only hidden>
+    <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Giao diện"><svg class="at-icon at-scheme__icon at-scheme__icon--light" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-sun"/></svg><svg class="at-icon at-scheme__icon at-scheme__icon--dark" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg><svg class="at-icon at-scheme__icon at-scheme__icon--system" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg></summary>
+    <div class="at-menu__content" role="menu" aria-label="Giao diện">
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="light"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-sun"/></svg>Sáng<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="dark"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg>Tối<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="system"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg>Theo hệ thống<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+    </div>
+  </details>
   <details class="at-menu at-menu--end" data-at-menu>
     <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary>
     <div class="at-menu__content" role="menu" aria-label="Tài khoản">
@@ -77,7 +85,7 @@ export default function Example() {
 
 ```tsx
 import { Icon } from "@adtrue/icons";
-import { MenuItem, Topbar, TopbarAccount, TopbarAction, TopbarCrumb, TopbarCurrent, TopbarMenu, TopbarSearch, TopbarSep, TopbarSpacer, TopbarTitle } from "@adtrue/react";
+import { ColorSchemeToggle, MenuItem, Topbar, TopbarAccount, TopbarAction, TopbarCrumb, TopbarCurrent, TopbarMenu, TopbarSearch, TopbarSep, TopbarSpacer, TopbarTitle } from "@adtrue/react";
 
 export default function Example() {
   return (
@@ -91,6 +99,7 @@ export default function Example() {
       <TopbarSpacer />
       <TopbarSearch href="#" label="Tìm nhanh" shortcut="⌘K" />
       <TopbarAction href="#" label="Trợ lý AI" icon="robot" />
+      <ColorSchemeToggle />
       <TopbarAccount initials="DK" name="Duy Khánh" email="khanh.bui@attvietnam.vn">
         <MenuItem href="#">Cài đặt tài khoản</MenuItem>
         <form method="post" action="/logout">

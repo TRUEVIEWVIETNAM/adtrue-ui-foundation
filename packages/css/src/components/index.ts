@@ -56,6 +56,7 @@ import dividerMeta from "./divider/meta";
 import appShellMeta from "./app-shell/meta";
 import sidebarMeta from "./sidebar/meta";
 import topbarMeta from "./topbar/meta";
+import colorSchemeMeta from "./color-scheme/meta";
 import breadcrumbMeta from "./breadcrumb/meta";
 import pageHeaderMeta from "./page-header/meta";
 import containerMeta from "./container/meta";
@@ -98,6 +99,7 @@ export const components: ComponentMeta[] = [
   appShellMeta,
   sidebarMeta,
   topbarMeta,
+  colorSchemeMeta,
   breadcrumbMeta,
   pageHeaderMeta,
   containerMeta,

@@ -400,6 +400,42 @@ test("rail tooltip floats outside scrollable sidebar without clipping at 1280 co
   expect(tabletTipBox.x + tabletTipBox.width).toBeGreaterThan(64);
 });
 
+test("color scheme toggle: keyboard picks Dark, trigger icon and data-theme follow, choice persists", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(harnessUrl("topbar", "account.html", { js: true, theme: "light" }));
+  await page.waitForSelector("main[data-ready]", { state: "attached" });
+  await page.evaluate(() => {
+    localStorage.removeItem("at-color-scheme");
+    document.documentElement.removeAttribute("data-theme");
+  });
+
+  const toggle = page.locator(".at-scheme");
+  const trigger = toggle.locator("summary");
+  await expect(trigger).toBeVisible();
+  await expect(toggle.locator(".at-scheme__icon--system")).toBeVisible();
+  await expect(toggle.locator(".at-scheme__icon--dark")).toBeHidden();
+
+  await trigger.focus();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  const dark = toggle.locator('[data-at-scheme-value="dark"]');
+  await expect(dark).toBeFocused();
+  await page.keyboard.press("Enter");
+
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(dark).toHaveAttribute("aria-checked", "true");
+  await expect(toggle.locator(".at-scheme__icon--dark")).toBeVisible();
+  await expect(toggle.locator(".at-menu__content")).toBeHidden();
+  await expect(trigger).toBeFocused();
+  expect(await page.evaluate(() => [localStorage.getItem("at-color-scheme"), document.cookie.includes("at-color-scheme=dark")])).toEqual(["dark", true]);
+
+  await trigger.click();
+  await expect(toggle.locator(".at-menu__content[data-at-placed]")).toBeVisible();
+  await toggle.locator('[data-at-scheme-value="system"]').click();
+  await expect(page.locator("html")).not.toHaveAttribute("data-theme", /./);
+  await page.evaluate(() => localStorage.removeItem("at-color-scheme"));
+});
+
 test("topbar crumb hides under 600px and account menu submits logout form", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(harnessUrl("topbar", "account.html", { js: true, theme: "light" }));
@@ -408,9 +444,9 @@ test("topbar crumb hides under 600px and account menu submits logout form", asyn
   await expect(page.locator(".at-topbar__crumb")).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 
-  const trigger = page.locator("summary.at-topbar__action");
+  const trigger = page.locator('summary.at-topbar__action[aria-label="Tài khoản"]');
   await trigger.click();
-  const content = page.locator(".at-menu__content");
+  const content = page.locator('.at-menu__content[aria-label="Tài khoản"]');
   await expect(content).toBeVisible();
   await expect(content).toContainText("Duy Khánh");
   await expect(content).toContainText("khanh.bui@attvietnam.vn");
@@ -443,7 +479,7 @@ test("topbar account avatar is 32px and search expands with right-aligned shortc
   expect(avatarBox.width).toBeCloseTo(32, 0);
   expect(avatarBox.height).toBeCloseTo(32, 0);
   expect(await avatar.evaluate((el) => getComputedStyle(el).fontSize)).toBe("13px");
-  expect(await page.locator("summary.at-topbar__action").evaluate((el) => getComputedStyle(el).borderRadius)).toBe("9999px");
+  expect(await page.locator('summary.at-topbar__action[aria-label="Tài khoản"]').evaluate((el) => getComputedStyle(el).borderRadius)).toBe("9999px");
 
   const search = page.locator(".at-topbar__search");
   const searchBox = (await search.boundingBox())!;
