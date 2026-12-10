@@ -10,6 +10,25 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.14.0 (2026-12-10)
+
+Hệ thống có sẵn token sáng / tối nhưng chưa có nút nào để người dùng chọn, nên các app tích hợp đều thiếu nút chuyển chế độ. Bản này thêm Color scheme toggle dùng chung.
+
+- **Color scheme toggle (`color-scheme`, `at-scheme`, behavior `scheme`):**
+  - Nút trên topbar, đặt ngay trước menu tài khoản, mở menu ba lựa chọn **Sáng / Tối / Theo hệ thống** (`menuitemradio` + `aria-checked`). Bàn phím, đóng mở và định vị dùng lại dropdown menu (`data-at-menu`).
+  - "Sáng" / "Tối" đặt `data-theme` trên `<html>`, "Theo hệ thống" bỏ thuộc tính này để `prefers-color-scheme` quyết định. Icon trên nút (`sun`, `moon`, `device-desktop`) theo lựa chọn hiện tại.
+  - Lựa chọn lưu trong `localStorage` và cookie `at-color-scheme` (1 năm, `Path=/`, `SameSite=Lax`, `Secure` trên https), được gia hạn mỗi lần nút khởi tạo; server (Go, Next) có thể đọc cookie để render sẵn `data-theme`.
+  - Đồng bộ mọi nút trên trang và giữa các tab, kể cả trang không có nút; phát `at:change` `{ value }` trên nút và `at:schemechange` trên `document`.
+  - Không có JS: nút ẩn (`data-at-js-only hidden`), trang theo `prefers-color-scheme`.
+- **Chống chớp màu:** file mới `adtrue-scheme.js` (nạp trong `<head>`, không `defer`, ở mọi trang kể cả đăng nhập và trang lỗi) áp lựa chọn đã lưu trước khi trang hiện ra. Thiếu script này thì `adtrue.js` vẫn áp lựa chọn khi nút khởi tạo, để nút không báo sai.
+- **API `@adtrue/js`:** `setColorScheme("light" | "dark" | "system")`, `getColorScheme()`, `colorSchemeScript` (cũng ở entry mới `@adtrue/js/scheme`, an toàn khi SSR; `AdtrueUI.setColorScheme` khi không dùng bundler). Trang tự quản `data-theme` (như site docs) đặt `data-at-scheme-manual` trên `<html>` để `@adtrue/js` không động vào.
+- **React (`@adtrue/react`):** `ColorSchemeToggle` (`label`, `labels`, `onChange`, `open`, `onOpenChange`) và `ColorSchemeScript` (server component, có `nonce`; Next cần `suppressHydrationWarning` trên `<html>`).
+- **Icon:** `sun` và `moon` trở lại sprite (`adtrue-ui check` không còn báo chúng là icon đã gỡ).
+- **Docs, demo, recipe:** ví dụ Topbar "Account menu", guide Navigation, 15 màn demo HTML (13 màn có topbar có nút), demo Next; recipe Go (đọc cookie, ghi chú `Vary: Cookie`, copy `adtrue-scheme.js`, `adtrue-chart.js` và license), Next, static HTML, Laravel. Trên site docs, nút trong ví dụ và màn demo chỉ xem trước, không đổi theme của site.
+- **Thay đổi giao diện:**
+  - topbar của các màn demo và ví dụ "Account menu" có thêm nút giao diện (icon màn hình khi theo hệ thống) trước avatar;
+  - sản phẩm muốn có nút cần tự thêm markup / `<ColorSchemeToggle />` và `adtrue-scheme.js`; trang hiện có không đổi gì nếu không thêm.
+
 ## 1.13.0 (2026-12-08)
 
 Góp ý từ Transcoder về logo Sidebar v1.12.1: tăng kích thước, căn giữa thẳng hàng với topbar và bổ sung logo ngắn cho chế độ rail.
