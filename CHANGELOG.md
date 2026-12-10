@@ -10,6 +10,13 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.14.1 (2026-12-10)
+
+Hoàn thiện Color scheme toggle của 1.14.0.
+
+- **Topbar không xê dịch khi tải trang (`adtrue-scheme.js`, `base.css`):** script đầu trang đặt `data-at-scheme-script` trên `<html>`; khi đó nút (`data-at-js-only hidden`) giữ chỗ trên topbar bằng `visibility: hidden` cho tới lúc `adtrue.js` hiện nó, nên ô tìm nhanh và các nút bên trái không còn nhảy sang trái khoảng 36–40px. Nút vẫn ẩn với mọi người (không thấy, không focus, không vào cây trợ năng); nếu `adtrue.js` không tải được thì chỉ còn một khoảng trống, không có nút bấm vô tác dụng. Sản phẩm đã nạp `adtrue-scheme.js` tự nhận thay đổi, không cần sửa markup.
+- **Tên đọc của nút (`adtrue.js`):** `aria-label` của nút kèm chế độ đang chọn ("Giao diện: Tối", lấy từ chữ của mục đang chọn), để người dùng trình đọc màn hình biết chế độ hiện tại mà không cần mở menu; trả lại nhãn gốc khi destroy.
+
 ## 1.14.0 (2026-12-10)
 
 Hệ thống có sẵn token sáng / tối nhưng chưa có nút nào để người dùng chọn, nên các app tích hợp đều thiếu nút chuyển chế độ. Bản này thêm Color scheme toggle dùng chung.
