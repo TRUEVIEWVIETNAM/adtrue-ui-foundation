@@ -3,6 +3,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: var(--at-space-1);
   margin: var(--at-space-4) 0 0;
   font-family: var(--at-font-sans);

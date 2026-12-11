@@ -9,7 +9,7 @@ Từ trên xuống, trong `at-stack at-stack--gap-4`:
 1. **Page header** có tiêu đề, một dòng đếm ("43 màn hình · 39 đang online") và tối đa một hành động chính ("Thêm màn hình").
 2. **Hàng lọc**: [Search](/components/search/) đứng đầu, sau đó là các bộ lọc `at-select` hoặc `at-multiselect` có nhãn trong `at-field`, đặt trong `at-stack at-stack--row at-stack--wrap at-stack--align-end`. Bộ lọc là form GET, nên URL giữ được nó.
 3. **Bảng** ([Table](/components/table/)) trong `at-table-wrap` có `data-at-table`: thanh thao tác hàng loạt (`at-table__bulk`), cột chọn (`at-table__select`), tiêu đề sắp xếp được (`at-table__sort`, `aria-sort`), số canh phải (`at-table__num`), thao tác theo hàng ở cuối (`at-table__actions`).
-4. **Phân trang** ([Pagination](/components/pagination/)) dưới bảng, mọi link giữ nguyên bộ lọc hiện tại.
+4. **Phân trang** ([Pagination](/components/pagination/)) dưới bảng, căn phải (mặc định), mọi link giữ nguyên bộ lọc hiện tại.
 
 Khi không có kết quả, bảng được thay bằng trạng thái trống có lối ra (xem [Empty states](/ui-patterns/empty-states/)).
 

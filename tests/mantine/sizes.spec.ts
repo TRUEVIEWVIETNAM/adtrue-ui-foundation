@@ -149,6 +149,14 @@ test("pagination sizes 28/32/36", async ({ page }) => {
   expect([(await box(page, "#ps")).height, (await box(page, "#pm")).height, (await box(page, "#pl")).height]).toEqual([28, 32, 36]);
 });
 
+test("pagination sits at the right edge of its container by default (under tables)", async ({ page }) => {
+  await render(page, '<div style="width:800px"><nav class="at-pagination" aria-label="p"><ol class="at-pagination__list"><li><a class="at-pagination__page" href="#">1</a></li><li><a class="at-pagination__page" href="#">2</a></li></ol></nav></div>');
+  const [nav, list] = await Promise.all([".at-pagination", ".at-pagination__list"].map((s) => page.locator(s).evaluate((el) => el.getBoundingClientRect().toJSON())));
+  expect(nav.width).toBe(800);
+  expect(Math.round(list.right)).toBe(Math.round(nav.right));
+  expect(list.left).toBeGreaterThan(nav.left + 600);
+});
+
 test("topbar height 56px; sidebar item ≥ 36px with radius 8px and 3px active accent bar", async ({ page }) => {
   await render(page, '<header class="at-topbar"><span class="at-topbar__title">ATT</span></header><aside class="at-sidebar" aria-label="m"><nav class="at-sidebar__nav" aria-label="n"><a class="at-sidebar__item" href="#" aria-current="page"><span class="at-sidebar__label">Màn hình</span></a></nav></aside>');
   expect((await box(page, ".at-topbar")).height).toBe(56);
