@@ -29,7 +29,8 @@ Sửa nhóm lỗi từ góp ý migrate AdTRUE Cloud (Drupal 7).
   - từ 768px `at-table-wrap` luôn cuộn ngang, bảng rộng không còn đẩy cả trang tràn ngang;
   - riêng bảng chỉ có `--sticky-header` không cuộn trong khung, để tiêu đề vẫn dính theo trang; bảng `--no-stack` vẫn cuộn ở mọi độ rộng, kể cả điện thoại;
   - khung cuộn chừa `--at-space-1` (4px) bên dưới cho bóng của bảng; tooltip ở cột thao tác mở về phía bảng để không bị khung cắt;
-  - tiêu đề cột được xuống dòng, trừ cột số, cột chọn, cột thao tác và bảng `--sticky-first-col`;
+  - tiêu đề cột được xuống dòng, trừ cột số, cột chọn, cột thao tác và bảng `--sticky-first-col` / `--sticky-last-col`;
+  - thêm `at-table--sticky-last-col` (React `<Table stickyLastCol>`): từ 768px cột cuối (cột thao tác) đứng yên ở mép phải khi bảng cuộn ngang, có vạch ngăn bên trái, theo màu nền của hàng (hover, đang chọn); dùng cùng `--sticky-header` thì khung cuộn bên trong (cao tối đa 70vh); ô chỉ xuống dòng giữa các từ nên ngày và số tiền không bị bẻ; điện thoại vẫn xếp thẻ. Ví dụ mới "Sticky actions column" trong trang Data table;
   - `at-field__hint` / `at-field__error` là một đoạn chữ, chỉ thành hàng flex khi có icon;
   - legend của nhóm radio-card, checkbox-card, radio, checkbox có `float: none`, nên reboot của Bootstrap / Tabler không đẩy thẻ đầu sang cột 2;
   - `.at-menu__trigger` có con trỏ tay.

@@ -214,6 +214,7 @@ test("a wide scrolling table with an sr-only header does not widen the page", as
   for (const [name, wrapAttrs, tableCls] of [
     ["no-stack", "", "at-table--no-stack"],
     ["sticky-first-col", "", "at-table--sticky-first-col"],
+    ["sticky-last-col", "", "at-table--sticky-last-col"],
     ["product overflow-x", ' style="overflow-x:auto"', ""],
   ] as const) {
     const r = await page.evaluate(
@@ -230,4 +231,42 @@ test("a wide scrolling table with an sr-only header does not widen the page", as
     );
     expect(r.scroll, name).toBeLessThanOrEqual(r.inner);
   }
+});
+
+// Sticky last column: the actions column stays at the right edge while a wide table scrolls sideways.
+const loadStickyLast = async (page: import("@playwright/test").Page, width = 800) => {
+  await page.setViewportSize({ width, height: 700 });
+  await page.goto(harnessUrl("table", "sticky-last-col.html", { js: false, theme: "light" }));
+  await page.waitForSelector("main[data-ready]", { state: "attached" });
+};
+const cellRight = (page: import("@playwright/test").Page, sel: string) => page.locator(sel).evaluate((e) => e.getBoundingClientRect().right);
+
+test("sticky last col: the actions column stays at the right edge while the table scrolls sideways", async ({ page }) => {
+  await loadStickyLast(page);
+  const wrap = page.locator(".at-table-wrap");
+  const max = await wrap.evaluate((w) => w.scrollWidth - w.clientWidth);
+  expect(max).toBeGreaterThan(150);
+  const wrapRight = await wrap.evaluate((w) => w.getBoundingClientRect().left + w.clientWidth);
+  const last = "tbody tr:first-child > :last-child";
+  // pinned to the visible right edge before scrolling (within the table's 1px border)
+  expect(Math.abs((await cellRight(page, last)) - wrapRight)).toBeLessThanOrEqual(1);
+  expect(Math.abs((await cellRight(page, "thead tr > :last-child")) - wrapRight)).toBeLessThanOrEqual(1);
+  const second0 = await cellX(page, "tbody tr:first-child > :nth-child(2)");
+  await wrap.evaluate((w) => (w.scrollLeft = 150));
+  expect(Math.abs((await cellRight(page, last)) - wrapRight)).toBeLessThanOrEqual(1);
+  expect(Math.abs((await cellX(page, "tbody tr:first-child > :nth-child(2)")) - (second0 - 150))).toBeLessThanOrEqual(1);
+  // the actions cell covers the cells scrolling under it and has a divider on its left
+  const box = (await page.locator(last).boundingBox())!;
+  const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest("td")?.className, [box.x + 4, box.y + box.height / 2]);
+  expect(hit).toContain("at-table__actions");
+  expect(await page.locator(last).evaluate((e) => getComputedStyle(e).borderLeftWidth)).toBe("1px");
+  expect(await page.locator(last).evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe("rgba(0, 0, 0, 0)");
+  // the table scrolls instead of breaking a date in the middle: one line, like the header
+  const dateCell = page.locator("tbody tr:first-child td[data-label='Bắt đầu']");
+  expect(await dateCell.evaluate((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getClientRects().length; })).toBe(1);
+});
+
+test("sticky last col: phones (360px) stack the table as cards, nothing sticky", async ({ page }) => {
+  await loadStickyLast(page, 360);
+  expect(await page.locator("tbody tr:first-child > :last-child").evaluate((e) => getComputedStyle(e).position)).not.toBe("sticky");
 });

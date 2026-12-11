@@ -35,7 +35,8 @@ export default defineComponent({
     "striped",
     "bordered",
     "sticky-header",
-    "sticky-first-col"
+    "sticky-first-col",
+    "sticky-last-col"
   ],
   "elements": [
     "toolbar",
@@ -102,6 +103,11 @@ export default defineComponent({
       "bad": "at-table--sticky-first-col on a table whose first data column can be hidden with a column toggle",
       "good": "Keep the first column always visible; with at-table--sticky-header the wrapper becomes a scroll area at most 70vh tall",
       "why": "The sticky column follows the markup, not the visible columns; a horizontally scrolling wrapper cannot let the header stick to the page, so it scrolls inside its own area."
+    },
+    {
+      "bad": "Pinning the actions column with a product style (position: sticky; right: 0) on a plain at-table",
+      "good": "<table class=\"at-table at-table--sticky-last-col\"> with the at-table__actions cell last in every row",
+      "why": "The modifier also turns the wrapper into a sideways scroller, gives the pinned cell the row background (hover, selected) and a divider, and leaves phones stacking rows as cards."
     }
   ],
   "parents": [],
@@ -146,6 +152,14 @@ export default defineComponent({
         "en": "Sticky first column (roles × permissions)"
       },
       "file": "sticky-first-col.html"
+    },
+    {
+      "id": "sticky-last-col",
+      "title": {
+        "vi": "Cột thao tác ghim bên phải",
+        "en": "Sticky actions column"
+      },
+      "file": "sticky-last-col.html"
     }
   ]
 });

@@ -79,6 +79,10 @@ describe("component behaviour", () => {
   });
 
 
+  it("Table stickyLastCol adds at-table--sticky-last-col", () => {
+    expect(renderToStaticMarkup(<Table stickyLastCol />)).toContain("at-table--sticky-last-col");
+  });
+
   it("Table sort header without JS keeps the href", () => {
     const html = renderToStaticMarkup(<TableHeaderCell column="name" sort="none" sortHref="?sort=name">Tên</TableHeaderCell>);
     expect(html).toContain('href="?sort=name"');

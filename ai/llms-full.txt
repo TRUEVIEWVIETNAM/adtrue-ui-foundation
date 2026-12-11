@@ -11672,6 +11672,25 @@ Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; b
 </div>
 ```
 
+### Sticky actions column
+
+```html
+<div class="at-table-wrap">
+<table class="at-table at-table--sticky-last-col">
+<caption class="at-sr-only">Chiến dịch quảng cáo</caption>
+<thead><tr><th scope="col">Chiến dịch</th><th scope="col">Khách hàng</th><th scope="col">Trạng thái</th><th scope="col">Bắt đầu</th><th scope="col">Kết thúc</th><th scope="col" class="at-table__num">Màn hình</th><th scope="col" class="at-table__num">Lượt phát</th><th scope="col" class="at-table__num">Ngân sách (đ)</th><th scope="col" class="at-table__num">Đã chi (đ)</th><th scope="col" class="at-table__actions"><span class="at-sr-only">Thao tác</span></th></tr></thead>
+<tbody>
+<tr><td data-label="Chiến dịch">Tết 2027 · Vinamilk</td><td data-label="Khách hàng">Vinamilk</td><td data-label="Trạng thái"><span class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Đang chạy</span></span></td><td data-label="Bắt đầu">01/01/2027</td><td data-label="Kết thúc">15/02/2027</td><td class="at-table__num" data-label="Màn hình">128</td><td class="at-table__num" data-label="Lượt phát">412.380</td><td class="at-table__num" data-label="Ngân sách (đ)">350.000.000</td><td class="at-table__num" data-label="Đã chi (đ)">182.400.000</td><td class="at-table__actions" data-label="Thao tác"><a href="#" aria-label="Sửa Tết 2027 · Vinamilk">Sửa</a> · <a href="#" aria-label="Báo cáo Tết 2027 · Vinamilk">Báo cáo</a></td></tr>
+<tr><td data-label="Chiến dịch">Back to school</td><td data-label="Khách hàng">Thiên Long</td><td data-label="Trạng thái"><span class="at-status at-status--warning"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Chờ duyệt</span></span></td><td data-label="Bắt đầu">15/08/2027</td><td data-label="Kết thúc">15/09/2027</td><td class="at-table__num" data-label="Màn hình">64</td><td class="at-table__num" data-label="Lượt phát">0</td><td class="at-table__num" data-label="Ngân sách (đ)">120.000.000</td><td class="at-table__num" data-label="Đã chi (đ)">0</td><td class="at-table__actions" data-label="Thao tác"><a href="#" aria-label="Sửa Back to school">Sửa</a> · <a href="#" aria-label="Báo cáo Back to school">Báo cáo</a></td></tr>
+<tr><td data-label="Chiến dịch">Khai trương Aeon Huế</td><td data-label="Khách hàng">Aeon Việt Nam</td><td data-label="Trạng thái"><span class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Đang chạy</span></span></td><td data-label="Bắt đầu">20/11/2026</td><td data-label="Kết thúc">31/12/2026</td><td class="at-table__num" data-label="Màn hình">42</td><td class="at-table__num" data-label="Lượt phát">96.210</td><td class="at-table__num" data-label="Ngân sách (đ)">80.000.000</td><td class="at-table__num" data-label="Đã chi (đ)">51.700.000</td><td class="at-table__actions" data-label="Thao tác"><a href="#" aria-label="Sửa Khai trương Aeon Huế">Sửa</a> · <a href="#" aria-label="Báo cáo Khai trương Aeon Huế">Báo cáo</a></td></tr>
+<tr><td data-label="Chiến dịch">Black Friday 2026</td><td data-label="Khách hàng">Thế Giới Di Động</td><td data-label="Trạng thái"><span class="at-status at-status--neutral"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Đã kết thúc</span></span></td><td data-label="Bắt đầu">25/11/2026</td><td data-label="Kết thúc">30/11/2026</td><td class="at-table__num" data-label="Màn hình">210</td><td class="at-table__num" data-label="Lượt phát">1.204.880</td><td class="at-table__num" data-label="Ngân sách (đ)">500.000.000</td><td class="at-table__num" data-label="Đã chi (đ)">498.600.000</td><td class="at-table__actions" data-label="Thao tác"><a href="#" aria-label="Sửa Black Friday 2026">Sửa</a> · <a href="#" aria-label="Báo cáo Black Friday 2026">Báo cáo</a></td></tr>
+<tr><td data-label="Chiến dịch">Ra mắt iPhone 18</td><td data-label="Khách hàng">FPT Shop</td><td data-label="Trạng thái"><span class="at-status at-status--danger"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Tạm dừng</span></span></td><td data-label="Bắt đầu">05/10/2026</td><td data-label="Kết thúc">05/11/2026</td><td class="at-table__num" data-label="Màn hình">96</td><td class="at-table__num" data-label="Lượt phát">233.540</td><td class="at-table__num" data-label="Ngân sách (đ)">260.000.000</td><td class="at-table__num" data-label="Đã chi (đ)">140.250.000</td><td class="at-table__actions" data-label="Thao tác"><a href="#" aria-label="Sửa Ra mắt iPhone 18">Sửa</a> · <a href="#" aria-label="Báo cáo Ra mắt iPhone 18">Báo cáo</a></td></tr>
+<tr><td data-label="Chiến dịch">Giáng sinh an lành</td><td data-label="Khách hàng">Highlands Coffee</td><td data-label="Trạng thái"><span class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Đang chạy</span></span></td><td data-label="Bắt đầu">10/12/2026</td><td data-label="Kết thúc">26/12/2026</td><td class="at-table__num" data-label="Màn hình">58</td><td class="at-table__num" data-label="Lượt phát">38.900</td><td class="at-table__num" data-label="Ngân sách (đ)">60.000.000</td><td class="at-table__num" data-label="Đã chi (đ)">12.300.000</td><td class="at-table__actions" data-label="Thao tác"><a href="#" aria-label="Sửa Giáng sinh an lành">Sửa</a> · <a href="#" aria-label="Báo cáo Giáng sinh an lành">Báo cáo</a></td></tr>
+</tbody>
+</table>
+</div>
+```
+
 ## React
 
 Import from `@adtrue/react`: `DataTable`, `Table`, `TableCaption`, `TableHead`, `TableBody`, `TableRow`, `TableToolbar`, `TableBulkCount`, `TableBulk`, `TableColumns`, `TableColumnToggle`, `TableHeaderCell`, `TableCell`, `TableSelectAll`, `TableSelectRow`, `TableSub`.
@@ -11862,6 +11881,56 @@ export default function Example() {
 }
 ```
 
+### Sticky actions column (React)
+
+```tsx
+import { Table } from "@adtrue/react";
+
+type Tone = "success" | "warning" | "danger" | "neutral";
+const cols = ["Khách hàng", "Trạng thái", "Bắt đầu", "Kết thúc", "Màn hình", "Lượt phát", "Ngân sách (đ)", "Đã chi (đ)"];
+const rows: [string, string, Tone, string, string, string, string, string, string, string][] = [
+  ["Tết 2027 · Vinamilk", "Vinamilk", "success", "Đang chạy", "01/01/2027", "15/02/2027", "128", "412.380", "350.000.000", "182.400.000"],
+  ["Back to school", "Thiên Long", "warning", "Chờ duyệt", "15/08/2027", "15/09/2027", "64", "0", "120.000.000", "0"],
+  ["Khai trương Aeon Huế", "Aeon Việt Nam", "success", "Đang chạy", "20/11/2026", "31/12/2026", "42", "96.210", "80.000.000", "51.700.000"],
+  ["Black Friday 2026", "Thế Giới Di Động", "neutral", "Đã kết thúc", "25/11/2026", "30/11/2026", "210", "1.204.880", "500.000.000", "498.600.000"],
+  ["Ra mắt iPhone 18", "FPT Shop", "danger", "Tạm dừng", "05/10/2026", "05/11/2026", "96", "233.540", "260.000.000", "140.250.000"],
+  ["Giáng sinh an lành", "Highlands Coffee", "success", "Đang chạy", "10/12/2026", "26/12/2026", "58", "38.900", "60.000.000", "12.300.000"],
+];
+
+export default function Example() {
+  return (
+    <div className="at-table-wrap">
+      <Table stickyLastCol>
+        <caption className="at-sr-only">Chiến dịch quảng cáo</caption>
+        <thead>
+          <tr>
+            <th scope="col">Chiến dịch</th>
+            {cols.map((c, i) => <th key={c} scope="col" className={i >= 4 ? "at-table__num" : undefined}>{c}</th>)}
+            <th scope="col" className="at-table__actions"><span className="at-sr-only">Thao tác</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([name, customer, tone, status, start, end, screens, plays, budget, spent]) => (
+            <tr key={name}>
+              <td data-label="Chiến dịch">{name}</td>
+              <td data-label="Khách hàng">{customer}</td>
+              <td data-label="Trạng thái"><span className={`at-status at-status--${tone}`}><span className="at-status__dot" aria-hidden="true"></span><span className="at-status__text">{status}</span></span></td>
+              <td data-label="Bắt đầu">{start}</td>
+              <td data-label="Kết thúc">{end}</td>
+              <td className="at-table__num" data-label="Màn hình">{screens}</td>
+              <td className="at-table__num" data-label="Lượt phát">{plays}</td>
+              <td className="at-table__num" data-label="Ngân sách (đ)">{budget}</td>
+              <td className="at-table__num" data-label="Đã chi (đ)">{spent}</td>
+              <td className="at-table__actions" data-label="Thao tác"><a href="#" aria-label={`Sửa ${name}`}>Sửa</a> · <a href="#" aria-label={`Báo cáo ${name}`}>Báo cáo</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+    </div>
+  );
+}
+```
+
 ### Props of `Table`
 
 | Prop | Type | Required | Description |
@@ -11870,12 +11939,13 @@ export default function Example() {
 | `noStack` | `boolean` | no | Keep the table layout on phones (scrolls) instead of stacking rows into cards. |
 | `stickyHeader` | `boolean` | no | Header row stays at the top while the table scrolls. |
 | `stickyFirstCol` | `boolean` | no | First column (and the select column before it) stays while the table scrolls sideways (768px and up). |
+| `stickyLastCol` | `boolean` | no | Last column (usually the actions column) stays at the right edge while the table scrolls sideways (768px and up). |
 
 Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-table--compact`, `at-table--no-stack`, `at-table--striped`, `at-table--bordered`, `at-table--sticky-header`, `at-table--sticky-first-col`
+- Modifiers: `at-table--compact`, `at-table--no-stack`, `at-table--striped`, `at-table--bordered`, `at-table--sticky-header`, `at-table--sticky-first-col`, `at-table--sticky-last-col`
 - Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`, `at-table__sub`
 - Also: `at-table-wrap`
 
@@ -11904,6 +11974,9 @@ Sort headers are links (?sort=…) the server handles, with or without JS. data-
 - Wrong: `at-table--sticky-first-col on a table whose first data column can be hidden with a column toggle`
   Right: `Keep the first column always visible; with at-table--sticky-header the wrapper becomes a scroll area at most 70vh tall`
   Why: The sticky column follows the markup, not the visible columns; a horizontally scrolling wrapper cannot let the header stick to the page, so it scrolls inside its own area.
+- Wrong: `Pinning the actions column with a product style (position: sticky; right: 0) on a plain at-table`
+  Right: `<table class="at-table at-table--sticky-last-col"> with the at-table__actions cell last in every row`
+  Why: The modifier also turns the wrapper into a sideways scroller, gives the pinned cell the row background (hover, selected) and a divider, and leaves phones stacking rows as cards.
 
 # Alert
 

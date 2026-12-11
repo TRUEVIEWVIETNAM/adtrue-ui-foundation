@@ -3877,7 +3877,8 @@
         "striped",
         "bordered",
         "sticky-header",
-        "sticky-first-col"
+        "sticky-first-col",
+        "sticky-last-col"
       ],
       "elements": [
         "toolbar",
@@ -3938,7 +3939,8 @@
           "in-card.html",
           "states.html",
           "longtext.html",
-          "sticky-first-col.html"
+          "sticky-first-col.html",
+          "sticky-last-col.html"
         ]
       },
       "react": {
@@ -3986,6 +3988,12 @@
             "type": "boolean",
             "required": false,
             "description": "First column (and the select column before it) stays while the table scrolls sideways (768px and up)."
+          },
+          {
+            "name": "stickyLastCol",
+            "type": "boolean",
+            "required": false,
+            "description": "Last column (usually the actions column) stays at the right edge while the table scrolls sideways (768px and up)."
           }
         ],
         "extends": [
