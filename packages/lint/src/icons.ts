@@ -15,7 +15,7 @@ export const RENAMED_ICONS: Readonly<Record<string, string>> = Object.fromEntrie
 export const REMOVED_ICONS: ReadonlySet<string> = new Set(["affiliate", "apps", "arrow-down", "clock", "keyboard", "loader-2", "mail", "message", "minus", "network", "photo", "tag", "world"]);
 
 const INSTALL_TABLER =
-  "Install Tabler Icons in the project (@tabler/icons-react, or SVG files from @tabler/icons) and use the icon with class at-icon; see ai/tokens.md (Icons).";
+  "Install Tabler Icons in the project (@tabler/icons-react, SVG files from @tabler/icons, or a project sprite: adtrue-ui icons build --names <name> --out project-icons.svg) and use the icon with class at-icon; see ai/tokens.md (Icons).";
 
 /** Fix text for an icon name that is not in the sprite. */
 export function iconFix(name: string): string {

@@ -10,6 +10,8 @@ import { markupOf } from "./template-literal";
 import { projectContext } from "./context";
 import { scanFile, type Finding } from "./scan";
 import { runOutdated, runUpgrade } from "./upgrade-cli";
+import { runIconsBuild } from "./icons-build";
+import { runFix } from "./fix-tokens";
 
 // .ts / .js / .mjs / .cjs / .mts / .cts: only HTML in template literals is checked (see template-literal.ts).
 const EXTENSIONS = [".css", ".scss", ".html", ".htm", ".tpl.php", ".php", ".inc", ".module", ".install", ".theme", ".blade.php", ".tmpl", ".gohtml", ".jsx", ".tsx", ".ts", ".js", ".mjs", ".cjs", ".mts", ".cts"];
@@ -59,7 +61,7 @@ function* walk(path: string, ignored: (relPath: string, isDir: boolean) => boole
 }
 
 const USAGE =
-  "usage: adtrue-ui check <path...> [--format text|json] [--migrate] [--ignore <glob>]\n       adtrue-ui init [--ai-dir <path>] [--only agents,claude,cursor]\n       adtrue-ui outdated [--format text|json]\n       adtrue-ui upgrade [--to <version>] [--no-install]\n";
+  "usage: adtrue-ui check <path...> [--format text|json] [--migrate] [--ignore <glob>]\n       adtrue-ui init [--ai-dir <path>] [--only agents,claude,cursor]\n       adtrue-ui outdated [--format text|json]\n       adtrue-ui upgrade [--to <version>] [--no-install]\n       adtrue-ui icons build (--names a,b,c | --scan <path...>) --out <file.svg>\n       adtrue-ui fix --tokens <path...> [--write]\n";
 
 /** ai/ shipped next to this CLI: release zip (bin/../ai), package (dist/../ai), or the repo while developing. */
 function shippedAiDir(): string | undefined {
@@ -108,6 +110,8 @@ function runInit(rest: string[]): number {
 function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
   if (cmd === "init") return runInit(rest);
+  if (cmd === "icons") return runIconsBuild(rest, process.cwd());
+  if (cmd === "fix") return runFix(rest, process.cwd());
   if (cmd !== "check" || rest.length === 0) {
     process.stderr.write(USAGE);
     return 2;

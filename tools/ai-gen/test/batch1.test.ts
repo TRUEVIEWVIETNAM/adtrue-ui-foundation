@@ -98,8 +98,12 @@ describe("charts: Chart.js ships with AdTRUE UI (Transcoder feedback #4)", () =>
 });
 
 describe("project icons: the project adds them itself", () => {
-  it("tokens.md and AT-ICON-01 say AdTRUE UI ships no tool for project icons", () => {
+  it("tokens.md and AT-ICON-01 point to adtrue-ui icons build for project icons (E1)", () => {
     expect(files["tokens.md"]).toContain("adds the Tabler icons it needs itself");
+    expect(files["tokens.md"]).toContain("adtrue-ui icons build");
+    expect(files["tokens.md"]).not.toContain("ships no command");
     expect(ruleById.get("AT-ICON-01")!.statement).toContain("the project adds them itself");
+    expect(ruleById.get("AT-ICON-01")!.statement).toContain("adtrue-ui icons build");
+    expect(ruleById.get("AT-ICON-01")!.statement).not.toContain("ships no tool");
   });
 });

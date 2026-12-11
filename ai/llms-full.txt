@@ -507,7 +507,7 @@ Good:
 
 **Level:** error
 
-Icons MUST be Tabler Icons (outline, stroke 1.5); never another icon set and never a CDN. The AdTRUE sprite holds only the icons the system itself uses: `#at-icon-<name>` (HTML) and `<Icon name>` (React) MUST use a name listed in ai/tokens.md (Icons). For any other Tabler icon the project adds them itself (`@tabler/icons-react`, or SVG files from `@tabler/icons`; AdTRUE UI ships no tool for project icons) and gives the svg the class `at-icon`.
+Icons MUST be Tabler Icons (outline, stroke 1.5); never another icon set and never a CDN. The AdTRUE sprite holds only the icons the system itself uses: `#at-icon-<name>` (HTML) and `<Icon name>` (React) MUST use a name listed in ai/tokens.md (Icons). For any other Tabler icon the project adds them itself (`@tabler/icons-react`, SVG files from `@tabler/icons`, or a project sprite built with `adtrue-ui icons build` under a file name other than sprite.svg) and gives the svg the class `at-icon`. Only references to the AdTRUE sprite (sprite.svg, or #at-icon-<name> in the same page) are checked.
 
 *Why:* A name missing from the sprite renders nothing; since 1.0 the sprite uses Tabler Icons names, not Material Symbols.
 
@@ -934,10 +934,11 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 
 Tabler Icons (outline, stroke 1.5, MIT). The vendored sprite holds only the icons the system itself uses (components, examples, demo screens); `#at-icon-<name>` works only for the names listed below (AT-ICON-01). Decorative icons get `aria-hidden="true"`; meaningful ones get `role="img"` and `aria-label`.
 
-Any other icon: the project adds the Tabler icons it needs itself, in the way that suits its stack; AdTRUE UI ships no command or package for project icons. Never another icon set or a CDN, and give the svg the class `at-icon` so it takes the AdTRUE size, colour and 1.5 stroke.
+Any other icon: the project adds the Tabler icons it needs itself, in the way that suits its stack. Never another icon set or a CDN, and give the svg the class `at-icon` so it takes the AdTRUE size, colour and 1.5 stroke.
 
 - Next.js / React: `pnpm add @tabler/icons-react`, then `import { IconKey } from "@tabler/icons-react"` and `<IconKey className="at-icon" size={20} stroke={1.5} aria-hidden />` (the bundler keeps only the icons you import).
 - Server-rendered (Go, Drupal, Laravel, static HTML): add `@tabler/icons` as a dev dependency and copy the outline SVG files you need (`@tabler/icons/icons/outline/<name>.svg` inside the package) unchanged into the project's static files, then inline them with `class="at-icon"`, `aria-hidden="true"` and the size. `.at-icon` sets `stroke-width: 1.5`, which overrides the files' `stroke-width="2"`, so no editing is needed. The Go recipe's `atIcon` does this for files in `web/static/icons/`. The checker does not check these.
+- A project sprite: with `@tabler/icons` installed, `adtrue-ui icons build --names a,b | --scan <paths> --out web/static/project-icons.svg` writes `#at-icon-<name>` symbols at stroke 1.5 (`--scan` collects `#at-icon-…` references and the Tabler names `check --migrate` gives for legacy icons). Never name it `sprite.svg`; load it after the AdTRUE sprite. AT-ICON-01 checks only references to `sprite.svg`.
 ```html
 <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg>
 ```
