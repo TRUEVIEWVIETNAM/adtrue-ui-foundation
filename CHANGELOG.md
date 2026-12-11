@@ -10,6 +10,15 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.15.1 (2026-12-11)
+
+Logo và nút Thu gọn của thanh bên không còn trôi khỏi màn hình khi menu dài.
+
+- **Sidebar ghim đầu và cuối (`sidebar.css`, `app-shell.css`):** thanh bên luôn cao full màn hình, kể cả khi trang cuộn. Chỉ phần menu (`.at-sidebar__nav`) cuộn, có `overscroll-behavior: contain` để không kéo theo trang. Logo (`.at-sidebar__brand`) ghim ở đầu, footer có nút Thu gọn ghim ở cuối. Trước đây cả thanh bên cuộn nên logo và nút Thu gọn trôi đi.
+- **Màn rất thấp:** khi không đủ chỗ cho chiều cao tối thiểu của menu (`128px`), cả thanh bên cuộn để footer và link đóng của drawer trên điện thoại vẫn bấm được, kể cả khi không có JS.
+- **Chế độ rail `64px`:** menu cuộn với thanh cuộn ẩn, để icon không lệch khỏi trục của logo và footer. Sidebar đầy đủ dùng thanh cuộn mảnh.
+- Viền focus của mục menu không bị khung cuộn cắt: menu tràn ra sát hai mép thanh bên và giữ nguyên lề bên trong. Sản phẩm không cần sửa markup.
+
 ## 1.15.0 (2026-12-11)
 
 Phân trang nằm đúng chỗ người dùng quen tìm dưới bảng dữ liệu.
