@@ -320,3 +320,137 @@ describe("Drupal 7 samples", () => {
   });
 });
 
+
+describe("Drupal 7 recipe, Cloud feedback batch 2 group F", () => {
+  const doc = (html: string) => parseHTML(`<!doctype html><html><body>${html}</body></html>`).document;
+  const clean = (html: string) => {
+    expect(scanFile("f.html", html)).toEqual([]);
+    expect(legacyFindings("f.html", html)).toEqual([]);
+  };
+
+  it("F1: password, file, collapsible fieldsets and form actions render AdTRUE markup", () => {
+    const html = php("render-f.php", "form");
+    clean(html);
+    expect(html).not.toMatch(/onerror/);
+    const d = doc(html);
+    const pass = d.querySelector("#edit-pass")!;
+    expect(pass.getAttribute("type")).toBe("password");
+    expect(pass.closest(".at-password-input[data-at-password-input]")).toBeTruthy();
+    expect(pass.className.split(" ")).toEqual(expect.arrayContaining(["at-input", "at-password-input__control"]));
+    expect(pass.getAttribute("aria-describedby")).toContain("edit-pass-h");
+    expect(pass.hasAttribute("required")).toBe(true);
+    const file = d.querySelector('input[type="file"]')!;
+    expect(file.getAttribute("name")).toBe("files[media]");
+    expect(file.className).toBe("at-upload__input");
+    const upload = file.closest(".at-upload[data-at-upload]")!;
+    expect(upload.querySelector(`label.at-upload__zone[for="${file.id}"]`)).toBeTruthy();
+    expect(upload.querySelector(".at-upload__list")).toBeTruthy();
+    const items = [...d.querySelectorAll(".at-accordion > details.at-accordion__item")];
+    expect(items.length).toBe(2);
+    expect(items[0].hasAttribute("open")).toBe(false);
+    expect(items[1].hasAttribute("open")).toBe(true);
+    expect(items[0].querySelector("summary.at-accordion__control")!.textContent).toContain("Nâng cao");
+    expect(items[0].querySelector(".at-accordion__panel #edit-advanced-code")).toBeTruthy();
+    const actions = d.querySelector(".at-form-actions")!;
+    expect(actions.classList.contains("form-actions")).toBe(true);
+    expect(actions.querySelectorAll("button").length).toBe(2);
+    // A plain container keeps core's markup and its own classes.
+    expect(d.querySelector("#edit-wrap-inside")!.closest("div.my-wrap.at-stack.form-wrapper")).toBeTruthy();
+  });
+
+  it("F1: forms not opted in keep core markup for the new hooks", () => {
+    const html = php("render-f.php", "form-off");
+    expect(html).not.toContain("at-password-input");
+    expect(html).not.toContain("at-upload");
+    expect(html).not.toContain("at-accordion");
+    expect(html).not.toContain("at-form-actions");
+  });
+
+  it("F1: table renders at-table with scope, data-label (header text), caption, sort links; cell HTML is kept as core does", () => {
+    const html = php("render-f.php", "table");
+    clean(html);
+    const d = doc(html);
+    const table = d.querySelector(".at-table-wrap > table.at-table#screens-table")!;
+    expect(table.querySelector("caption")!.textContent).toBe("Danh sách màn hình");
+    for (const th of table.querySelectorAll("thead th")) expect(th.getAttribute("scope")).toBe("col");
+    const sort = table.querySelector("thead th a.at-table__sort")!;
+    expect(sort.closest("th")!.getAttribute("aria-sort")).toBe("ascending");
+    expect(table.querySelectorAll("thead th")[2].getAttribute("aria-sort")).toBe("none");
+    expect(sort.getAttribute("href")).toContain("status=online");
+    expect(sort.getAttribute("href")).toContain("sort=desc");
+    const first = table.querySelectorAll("tbody tr")[0];
+    expect(first.classList.contains("draggable")).toBe(true);
+    expect([...first.querySelectorAll("td")].map((c) => c.getAttribute("data-label"))).toEqual(["Tên", "Trạng thái", "Lượt phát"]);
+    expect(first.querySelectorAll("td")[2].classList.contains("num")).toBe(true);
+    expect(table.querySelectorAll("tbody tr")[1].querySelector('td[data-label="Tên"] a[href="/screens/2"]')).toBeTruthy();
+    const rowHead = table.querySelectorAll("tbody tr")[2].querySelector("th")!;
+    expect(rowHead.getAttribute("scope")).toBe("row");
+    const empty = d.querySelectorAll("table.at-table")[1].querySelector("tbody td")!;
+    expect(empty.getAttribute("colspan")).toBe("2");
+    expect(empty.textContent).toBe("Chưa có màn hình.");
+  });
+
+  it("F1: tables not opted in keep the base theme / core markup", () => {
+    expect(php("render-f.php", "table-off")).toContain("core-table");
+  });
+
+  it("F1: pager renders at-pagination, keeps the query, marks the current page; one page prints nothing", () => {
+    const html = php("render-f.php", "pager");
+    clean(html);
+    const d = doc(html);
+    const nav = d.querySelector("nav.at-pagination")!;
+    expect(nav.getAttribute("aria-label")).toBeTruthy();
+    const current = nav.querySelector('[aria-current="page"]')!;
+    expect(current.textContent).toBe("5");
+    const pages = [...nav.querySelectorAll("a.at-pagination__page")];
+    for (const a of pages) expect(a.getAttribute("href")).toContain("status=online");
+    expect(nav.querySelector("a.at-pagination__prev")!.getAttribute("href")).toContain("page=3");
+    expect(nav.querySelector("a.at-pagination__next")!.getAttribute("href")).toContain("page=5");
+    expect(nav.querySelector(".at-pagination__ellipsis")).toBeTruthy();
+    expect(nav.querySelector(".at-pagination__summary")!.textContent).toContain("12");
+    expect(d.querySelector('[data-test="single"]')!.innerHTML).toBe("");
+  });
+
+  it("F1: adtrue_ui.js turns core's tabledrag handle into at-drag-handle", () => {
+    const js = readFileSync(join(samples, "adtrue_ui.js"), "utf8");
+    const { window, document } = parseHTML('<!doctype html><html><body><table class="at-table"><tbody><tr class="draggable"><td data-label="Tên"><a href="#" class="tabledrag-handle" title="Drag to re-order"><div class="handle">&nbsp;</div></a>LED 01</td></tr></tbody></table></body></html>');
+    const Drupal = { behaviors: {} as Record<string, { attach: (c: unknown, s: unknown) => void }>, settings: {} };
+    const jQuery = Object.assign(() => ({}), { fn: {} });
+    new Function("Drupal", "jQuery", "document", "window", js)(Drupal, jQuery, document, window);
+    for (const b of Object.values(Drupal.behaviors)) b.attach(document, { adtrueUi: { sprite: "/t/sprite.svg" } });
+    const handle = document.querySelector("a.tabledrag-handle")!;
+    expect(handle.classList.contains("at-drag-handle")).toBe(true);
+    expect(handle.getAttribute("aria-label")).toContain("LED 01");
+    expect(handle.querySelector("use")!.getAttribute("href")).toBe("/t/sprite.svg#at-icon-grip-vertical");
+    handle.dispatchEvent(new window.Event("mousedown", { bubbles: true }));
+    expect(handle.closest("tr")!.hasAttribute("data-dragging")).toBe(true);
+    document.dispatchEvent(new window.Event("mouseup", { bubbles: true }));
+    expect(handle.closest("tr")!.hasAttribute("data-dragging")).toBe(false);
+  });
+
+  it("F2: a 3-level menu tree becomes sections, groups and subitems; active by path and query; counts by hook", () => {
+    const html = php("render-f.php", "menu");
+    clean(html);
+    expect(html).not.toContain("<b>");
+    const d = doc(html);
+    const nav = d.querySelector(".at-sidebar__nav")!;
+    expect([...nav.querySelectorAll(".at-sidebar__section")].map((s) => s.textContent)).toEqual(["Nội dung", "Thiết bị"]);
+    const group = nav.querySelector("details.at-sidebar__group")!;
+    expect(group.hasAttribute("open")).toBe(true);
+    expect(group.querySelector("summary.at-sidebar__item .at-sidebar__label")!.textContent).toBe("Thư viện media");
+    const subs = [...group.querySelectorAll("a.at-sidebar__subitem")];
+    expect(subs.map((a) => a.textContent)).toEqual(["Tất cả", "Video", "Ảnh"]);
+    expect(subs.filter((a) => a.getAttribute("aria-current") === "page").map((a) => a.textContent)).toEqual(["Video"]);
+    expect(subs[1].getAttribute("href")).toBe("/media?type=video");
+    const playlists = [...nav.querySelectorAll("a.at-sidebar__item")].find((a) => a.textContent!.includes("Playlists"))!;
+    expect(playlists.querySelector(".at-sidebar__count")!.textContent).toBe("12");
+    expect(nav.textContent).not.toContain("Ẩn");
+    expect(nav.querySelectorAll('[aria-current="page"]').length).toBe(1);
+  });
+
+  it("F2: without adtrue_ui_menu the flat main menu still renders", () => {
+    const d = doc(php("render-f.php", "menu-flat"));
+    expect(d.querySelector(".at-sidebar__nav a.at-sidebar__item .at-sidebar__label")!.textContent).toBe("Phẳng");
+    expect(d.querySelector(".at-sidebar__section")).toBeNull();
+  });
+});

@@ -325,7 +325,7 @@
    "kind": "class",
    "source": "drupal7",
    "to": null,
-   "note": "Drupal wrapper: the migration recipe keeps it on the at-field wrapper of radios / checkboxes (misc/states.js finds it); check does not report it there."
+   "note": "Drupal wrapper: the migration recipe keeps it on the at-field wrapper of radios / checkboxes and on the at-stack of form containers (misc/states.js finds it); check does not report it there."
   },
   {
    "from": "form-textarea-wrapper",

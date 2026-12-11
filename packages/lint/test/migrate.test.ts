@@ -220,6 +220,11 @@ describe("project classes, Drupal core classes and migration rules", () => {
     expect(all("p.tpl.php", '<div class="at-field form-item form-type-textfield form-item-name form-wrapper"></div>')).toEqual([]);
   });
 
+  it("form-wrapper kept on the at-stack of a Drupal form container is not reported; alone it is (F1)", () => {
+    expect(all("p.tpl.php", '<div class="at-stack at-stack--gap-4 form-wrapper"></div>')).toEqual([]);
+    expect(legacyFindings("p.tpl.php", '<div class="form-wrapper"></div>')).toHaveLength(1);
+  });
+
   it("AT-FONT-01 documents the Tabler coexistence window", () => {
     expect(ruleById.get("AT-FONT-01")!.statement).toContain("recipes/migrate-from-tabler-bootstrap.md");
   });

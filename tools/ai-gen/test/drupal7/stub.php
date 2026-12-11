@@ -8,7 +8,7 @@
  * #after_build callbacks, then theming.
  */
 
-$GLOBALS['adtrue_stub'] = array('theme' => 'ADTRUE_THEME', 'errors' => array(), 'variables' => array(), 'messages' => array(), 'path' => 'screens');
+$GLOBALS['adtrue_stub'] = array('theme' => 'ADTRUE_THEME', 'errors' => array(), 'variables' => array(), 'messages' => array(), 'path' => 'screens', 'query' => array(), 'hooks' => array(), 'menu_tree' => array());
 // Active theme machine name, as core sets it.
 $GLOBALS['theme'] = 'adtrue_demo';
 
@@ -20,14 +20,18 @@ function filter_xss_admin($string) {
   $string = preg_replace('#\s+on[a-z]+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)#i', '', $string);
   return preg_replace('#(href|src)\s*=\s*(["\']?)\s*javascript:#i', '$1=$2', $string);
 }
-function t($string) { return $string; }
+function t($string, $args = array()) { return strtr($string, $args); }
+function drupal_add_js($data = NULL, $options = NULL) {}
+function drupal_is_front_page() { return !empty($GLOBALS['adtrue_stub']['front']); }
 function url($path, $options = array()) {
   $base = !empty($options['absolute']) ? 'http://adtrue.test/' : '/';
-  return $path === '<front>' ? $base : $base . ltrim($path, '/');
+  $q = !empty($options['query']) ? '?' . http_build_query($options['query'], '', '&') : '';
+  return ($path === '<front>' ? $base : $base . ltrim($path, '/')) . $q;
 }
 function l($text, $path, $options = array()) {
   $text = !empty($options['html']) ? $text : check_plain($text);
-  return '<a href="' . check_plain(url($path, $options)) . '">' . $text . '</a>';
+  $attributes = isset($options['attributes']) ? $options['attributes'] : array();
+  return '<a href="' . check_plain(url($path, $options)) . '"' . drupal_attributes($attributes) . '>' . $text . '</a>';
 }
 function current_path() { return $GLOBALS['adtrue_stub']['path']; }
 function base_path() { return '/'; }
@@ -161,6 +165,54 @@ function theme_status_messages($variables) {
   foreach (drupal_get_messages() as $type => $messages) foreach ($messages as $m) $out .= '<div class="messages ' . $type . '">' . $m . '</div>';
   return $out;
 }
+function theme_password($variables) {
+  $e = $variables['element'];
+  element_set_attributes($e, array('id', 'name'));
+  return '<input type="password" class="form-text"' . drupal_attributes($e['#attributes']) . '>';
+}
+function theme_file($variables) {
+  $e = $variables['element'];
+  element_set_attributes($e, array('id', 'name'));
+  return '<input type="file" class="form-file"' . drupal_attributes($e['#attributes']) . '>';
+}
+function theme_container($variables) {
+  $e = $variables['element'];
+  return '<div' . drupal_attributes($e['#attributes']) . '>' . $e['#children'] . '</div>';
+}
+function theme_table($variables) { return '<table class="core-table"></table>'; }
+function theme_pager($variables) { return '<ul class="pager"></ul>'; }
+function drupal_get_query_parameters($query = NULL, $exclude = array('q')) {
+  $query = $query === NULL ? $GLOBALS['adtrue_stub']['query'] : $query;
+  return array_diff_key($query, array_flip($exclude));
+}
+/** hook implementations: $GLOBALS['adtrue_stub']['hooks'][$hook] lists the functions. */
+function module_invoke_all($hook) {
+  $args = array_slice(func_get_args(), 1);
+  $out = array();
+  $hooks = isset($GLOBALS['adtrue_stub']['hooks'][$hook]) ? $GLOBALS['adtrue_stub']['hooks'][$hook] : array();
+  foreach ($hooks as $f) {
+    $r = call_user_func_array($f, $args);
+    if (isset($r) && is_array($r)) $out = array_merge_recursive($out, $r);
+    elseif (isset($r)) $out[] = $r;
+  }
+  return $out;
+}
+function menu_tree_page_data($menu_name) { return $GLOBALS['adtrue_stub']['menu_tree'][$menu_name]; }
+/** Like core: the active sort column from ?order, else the header's default. */
+function tablesort_init($header) {
+  $q = drupal_get_query_parameters();
+  return array('name' => isset($q['order']) ? $q['order'] : '', 'sort' => isset($q['sort']) ? $q['sort'] : 'asc', 'query' => array_diff_key($q, array('order' => 1, 'sort' => 1)));
+}
+function tablesort_header($cell, $header, $ts) {
+  if (is_array($cell) && isset($cell['field'])) {
+    $active = $cell['data'] === $ts['name'];
+    $sort = $active && $ts['sort'] === 'asc' ? 'desc' : 'asc';
+    if ($active) $cell['class'][] = 'active';
+    $cell['data'] = l($cell['data'], current_path(), array('attributes' => array('class' => array('sort')), 'query' => array_merge($ts['query'], array('sort' => $sort, 'order' => $cell['data']))));
+    unset($cell['field'], $cell['sort']);
+  }
+  return $cell;
+}
 function theme_fieldset($variables) { return '<fieldset class="form-wrapper">' . $variables['element']['#children'] . '</fieldset>'; }
 function theme_breadcrumb($variables) {
   return empty($variables['breadcrumb']) ? '' : '<h2 class="element-invisible">You are here</h2><div class="breadcrumb">' . implode(' » ', $variables['breadcrumb']) . '</div>';
@@ -229,7 +281,15 @@ function stub_build_element($e, $parents) {
       $e[$value] = array('#type' => 'checkbox', '#title' => $label, '#return_value' => $value, '#value' => $checked ? $value : 0, '#checked' => $checked, '#name' => $e['#name'] . '[' . $value . ']', '#id' => $e['#id'] . '-' . $value, '#attributes' => $e['#attributes'], '#parents' => array_merge($e['#parents'], array($value)));
     }
   }
-  if ($type === 'fieldset') {
+  // form_process_file(): the input is named files[<key>].
+  if ($type === 'file') {
+    $e['#name'] = 'files[' . $key . ']';
+  }
+  // #type actions: a container with the form-actions class (element_info('actions')).
+  if ($type === 'actions') {
+    $e['#attributes']['class'][] = 'form-actions';
+  }
+  if (in_array($type, array('fieldset', 'container', 'actions'), TRUE)) {
     foreach (element_children($e) as $k) $e[$k] = stub_build_element($e[$k], array_merge($parents, array($k)));
   }
   return $e;
@@ -246,6 +306,12 @@ function stub_render_element($e) {
   }
   if ($type === 'submit' || $type === 'button') {
     return theme('button', array('element' => $e));
+  }
+  if ($type === 'container' || $type === 'actions') {
+    $children = '';
+    foreach (element_children($e) as $k) $children .= stub_render_element($e[$k]);
+    $e['#children'] = $children;
+    return theme('container', array('element' => $e));
   }
   if ($type === 'radios' || $type === 'checkboxes') {
     $children = '';

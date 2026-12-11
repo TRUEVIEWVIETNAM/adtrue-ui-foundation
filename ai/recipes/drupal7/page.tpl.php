@@ -2,7 +2,7 @@
 /**
  * @file
  * AdTRUE UI app shell for Drupal 7 (navy sidebar, topbar, main content).
- * Needs ADTRUE_THEME_preprocess_page() from template.php ($adtrue_menu, $adtrue_sprite)
+ * Needs ADTRUE_THEME_preprocess_page() from template.php ($adtrue_nav, $adtrue_sprite)
  * and its breadcrumb / menu_local_task(s) / menu_local_action functions ($breadcrumb, $tabs, $action_links).
  * Regions: header (topbar), highlighted, help, content, sidebar_first, sidebar_second, footer.
  */
@@ -15,8 +15,21 @@ $adtrue_site = check_plain(strip_tags($site_name));
     <aside class="at-sidebar" id="at-nav" aria-label="<?php print t('Main navigation'); ?>">
       <?php if ($logo): ?><div class="at-sidebar__brand"><img class="at-sidebar__logo" src="<?php print check_plain($logo); ?>" alt="<?php print $adtrue_site; ?>"></div><?php endif; ?>
       <nav class="at-sidebar__nav" aria-label="<?php print t('Menu'); ?>">
-        <?php foreach ($adtrue_menu as $item): ?>
-          <a class="at-sidebar__item" href="<?php print check_plain($item['href']); ?>"<?php print $item['current'] ? ' aria-current="page"' : ''; ?>><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="<?php print check_plain($adtrue_sprite); ?>#at-icon-<?php print check_plain($item['icon']); ?>"/></svg><span class="at-sidebar__label"><?php print $item['title']; ?></span></a>
+        <?php foreach ($adtrue_nav as $item): ?>
+          <?php if ($item['type'] === 'section'): ?>
+          <p class="at-sidebar__section"><?php print $item['title']; ?></p>
+          <?php elseif ($item['type'] === 'group'): ?>
+          <details class="at-sidebar__group"<?php print $item['open'] ? ' open' : ''; ?>>
+            <summary class="at-sidebar__item"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="<?php print check_plain($adtrue_sprite); ?>#at-icon-<?php print check_plain($item['icon']); ?>"/></svg><span class="at-sidebar__label"><?php print $item['title']; ?></span><svg class="at-icon at-sidebar__chevron" width="16" height="16" aria-hidden="true" focusable="false"><use href="<?php print check_plain($adtrue_sprite); ?>#at-icon-chevron-down"/></svg></summary>
+            <ul class="at-sidebar__sub">
+              <?php foreach ($item['children'] as $sub): ?>
+              <li><a class="at-sidebar__subitem" href="<?php print check_plain($sub['href']); ?>"<?php print $sub['current'] ? ' aria-current="page"' : ''; ?>><?php print $sub['title']; ?></a></li>
+              <?php endforeach; ?>
+            </ul>
+          </details>
+          <?php else: ?>
+          <a class="at-sidebar__item" href="<?php print check_plain($item['href']); ?>"<?php print $item['current'] ? ' aria-current="page"' : ''; ?>><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="<?php print check_plain($adtrue_sprite); ?>#at-icon-<?php print check_plain($item['icon']); ?>"/></svg><span class="at-sidebar__label"><?php print $item['title']; ?></span><?php if ($item['count'] !== NULL): ?><span class="at-sidebar__count"><?php print (int) $item['count']; ?></span><?php endif; ?></a>
+          <?php endif; ?>
         <?php endforeach; ?>
       </nav>
       <a class="at-sidebar__close" href="#"><?php print t('Close menu'); ?></a>

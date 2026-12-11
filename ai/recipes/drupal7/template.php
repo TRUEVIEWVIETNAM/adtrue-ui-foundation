@@ -409,12 +409,18 @@ function ADTRUE_THEME_at_sprite() {
 }
 
 /**
- * Fieldset as a titled card (at-card).
+ * Fieldset as a titled card (at-card); a #collapsible fieldset as an accordion item (at-accordion).
  */
 function ADTRUE_THEME_fieldset($variables) {
   $element = $variables['element'];
   if (empty($element['#adtrue_ui'])) {
     return ADTRUE_THEME_at_fallback('fieldset', $variables);
+  }
+  // #collapsible: an accordion item (a native <details>, no collapse.js needed); open unless #collapsed, or when a field inside has an error.
+  if (!empty($element['#collapsible'])) {
+    $open = empty($element['#collapsed']) || strpos($element['#children'], 'aria-invalid="true"') !== FALSE ? ' open' : '';
+    $title = isset($element['#title']) ? ADTRUE_THEME_at_title($element) : '';
+    return '<div class="at-accordion"><details class="at-accordion__item" id="' . $element['#id'] . '"' . $open . '><summary class="at-accordion__control">' . $title . ADTRUE_THEME_at_icon('chevron-down', 16) . '</summary><div class="at-accordion__panel at-stack at-stack--gap-4">' . $element['#children'] . '</div></details></div>';
   }
   $body = '<div class="at-card__body at-stack at-stack--gap-4">' . $element['#children'] . '</div>';
   if (!isset($element['#title']) || $element['#title'] === '') {
@@ -422,6 +428,235 @@ function ADTRUE_THEME_fieldset($variables) {
   }
   $id = $element['#id'] . '-t';
   return '<section class="at-card" aria-labelledby="' . $id . '"><header class="at-card__header"><h2 class="at-card__title" id="' . $id . '">' . ADTRUE_THEME_at_title($element) . '</h2></header>' . $body . '</section>';
+}
+
+/**
+ * Password field (at-password-input: the show / hide button comes from adtrue.js).
+ */
+function ADTRUE_THEME_password($variables) {
+  $element = $variables['element'];
+  if (empty($element['#adtrue_ui'])) {
+    return ADTRUE_THEME_at_fallback('password', $variables);
+  }
+  $attributes = ADTRUE_THEME_at_control_attributes($element, array('at-input', 'at-password-input__control'));
+  // Like core: a password is never printed back.
+  unset($attributes['value']);
+  $attributes['type'] = 'password';
+  return '<div class="at-password-input" data-at-password-input><input' . drupal_attributes($attributes) . '></div>';
+}
+
+/**
+ * File field (at-upload): a drop zone around core's input, which keeps its name (files[<key>]) for file_save_upload().
+ */
+function ADTRUE_THEME_file($variables) {
+  $element = $variables['element'];
+  if (empty($element['#adtrue_ui'])) {
+    return ADTRUE_THEME_at_fallback('file', $variables);
+  }
+  element_set_attributes($element, array('id', 'name', 'size'));
+  $attributes = ADTRUE_THEME_at_classes($element['#attributes'], array('at-upload__input'));
+  $attributes['type'] = 'file';
+  if (!empty($element['#required'])) {
+    $attributes['required'] = 'required';
+  }
+  $id = $element['#id'];
+  $attributes = ADTRUE_THEME_at_state_attributes($element, $attributes);
+  // The upload's own message (file too large, wrong type) comes from adtrue.js.
+  $attributes['aria-describedby'] = trim((isset($attributes['aria-describedby']) ? $attributes['aria-describedby'] : '') . ' ' . $id . '-u');
+  return '<div class="at-upload" data-at-upload>'
+    . '<label class="at-upload__zone" for="' . $id . '">' . ADTRUE_THEME_at_icon('upload', 24) . '<span class="at-upload__text">' . t('Drop a file here or') . ' <span class="at-upload__browse">' . t('choose a file') . '</span></span></label>'
+    . '<input' . drupal_attributes($attributes) . '>'
+    . '<p class="at-upload__error" id="' . $id . '-u" role="alert" hidden></p>'
+    . '<ul class="at-upload__list" aria-label="' . t('Selected files') . '"></ul>'
+    . '</div>';
+}
+
+/**
+ * Container: the form's actions (#type 'actions', class form-actions) become at-form-actions; other containers
+ * an at-stack that keeps core's form-wrapper class.
+ */
+function ADTRUE_THEME_container($variables) {
+  $element = $variables['element'];
+  if (empty($element['#adtrue_ui'])) {
+    return ADTRUE_THEME_at_fallback('container', $variables);
+  }
+  $attributes = isset($element['#attributes']) ? $element['#attributes'] : array();
+  if (!isset($attributes['id']) && isset($element['#id'])) {
+    $attributes['id'] = $element['#id'];
+  }
+  $classes = isset($attributes['class']) ? (array) $attributes['class'] : array();
+  // form-actions and form-wrapper stay: core JS and #states look for them. Other containers stack their fields.
+  if (in_array('form-actions', $classes, TRUE)) {
+    $attributes = ADTRUE_THEME_at_classes($attributes, array('at-form-actions'));
+  }
+  else {
+    $attributes = ADTRUE_THEME_at_classes($attributes, array('at-stack', 'at-stack--gap-4'));
+    $attributes['class'][] = trim(ADTRUE_THEME_at_core_classes(array(), TRUE));
+  }
+  return '<div' . drupal_attributes($attributes) . '>' . $element['#children'] . '</div>';
+}
+
+/**
+ * TRUE when a table or pager asked for AdTRUE markup: 'adtrue_ui' => TRUE in theme('table' | 'pager', ...),
+ * or variable_set('adtrue_ui_tables', TRUE) for the whole site.
+ */
+function ADTRUE_THEME_at_list_enabled($variables) {
+  return !empty($variables['adtrue_ui']) || variable_get('adtrue_ui_tables', FALSE);
+}
+
+/**
+ * A table cell as (data, attributes): a string, or an array with 'data' and attributes like core.
+ */
+function ADTRUE_THEME_at_cell($cell) {
+  if (!is_array($cell)) {
+    return array($cell, array());
+  }
+  $data = isset($cell['data']) ? $cell['data'] : '';
+  unset($cell['data'], $cell['field'], $cell['sort']);
+  return array($data, $cell);
+}
+
+/**
+ * Table (at-table): th scope, data-label on every cell from its column header (rows stack as cards on phones),
+ * sort links (at-table__sort, aria-sort) with the query core's tablesort keeps. Cell data is printed as given, like core: escape it where you build the rows.
+ * Rows of a tabledrag table keep their 'draggable' class; adtrue_ui.js styles core's handle as at-drag-handle.
+ */
+function ADTRUE_THEME_table($variables) {
+  if (!ADTRUE_THEME_at_list_enabled($variables)) {
+    return ADTRUE_THEME_at_fallback('table', $variables);
+  }
+  $header = isset($variables['header']) ? (array) $variables['header'] : array();
+  $rows = isset($variables['rows']) ? (array) $variables['rows'] : array();
+  $attributes = ADTRUE_THEME_at_classes(isset($variables['attributes']) ? $variables['attributes'] : array(), array('at-table'));
+  $ts = array();
+  foreach ($header as $cell) {
+    if (is_array($cell) && isset($cell['field'])) {
+      $ts = tablesort_init($header);
+      break;
+    }
+  }
+  $labels = array();
+  $head = '';
+  foreach ($header as $cell) {
+    list($text, $cell_attributes) = ADTRUE_THEME_at_cell($cell);
+    $data = $text;
+    // A sortable column (core's 'field'): an at-table__sort link with the query tablesort keeps, and aria-sort.
+    if ($ts && is_array($cell) && isset($cell['field'])) {
+      $active = $text === $ts['name'];
+      $sort = $active && $ts['sort'] === 'asc' ? 'desc' : 'asc';
+      $cell_attributes['aria-sort'] = $active ? ($ts['sort'] === 'asc' ? 'ascending' : 'descending') : 'none';
+      $href = url(current_path(), array('query' => array_merge($ts['query'], array('sort' => $sort, 'order' => $text))));
+      $data = '<a class="at-table__sort" href="' . check_plain($href) . '">' . $text . ADTRUE_THEME_at_icon('chevron-down', 16) . '</a>';
+    }
+    $span = isset($cell_attributes['colspan']) ? max(1, (int) $cell_attributes['colspan']) : 1;
+    for ($i = 0; $i < $span; $i++) {
+      $labels[] = trim(strip_tags($text));
+    }
+    $cell_attributes['scope'] = 'col';
+    $head .= '<th' . drupal_attributes($cell_attributes) . '>' . $data . '</th>';
+  }
+  $body = '';
+  foreach ($rows as $row) {
+    $row_attributes = array();
+    if (isset($row['data'])) {
+      $cells = $row['data'];
+      $row_attributes = $row;
+      unset($row_attributes['data'], $row_attributes['no_striping']);
+    }
+    else {
+      $cells = $row;
+    }
+    $body .= '<tr' . drupal_attributes($row_attributes) . '>';
+    $column = 0;
+    foreach ($cells as $cell) {
+      list($data, $cell_attributes) = ADTRUE_THEME_at_cell($cell);
+      $span = isset($cell_attributes['colspan']) ? max(1, (int) $cell_attributes['colspan']) : 1;
+      if (!empty($cell_attributes['header'])) {
+        unset($cell_attributes['header']);
+        $cell_attributes['scope'] = 'row';
+        $body .= '<th' . drupal_attributes($cell_attributes) . '>' . $data . '</th>';
+      }
+      else {
+        $cell_attributes['data-label'] = isset($labels[$column]) ? $labels[$column] : '';
+        $body .= '<td' . drupal_attributes($cell_attributes) . '>' . $data . '</td>';
+      }
+      $column += $span;
+    }
+    $body .= '</tr>';
+  }
+  if (!$rows && isset($variables['empty']) && $variables['empty'] !== '') {
+    $body = '<tr><td colspan="' . max(1, count($labels)) . '" data-label="">' . $variables['empty'] . '</td></tr>';
+  }
+  $caption = isset($variables['caption']) && $variables['caption'] !== '' ? '<caption>' . $variables['caption'] . '</caption>' : '';
+  return '<div class="at-table-wrap"><table' . drupal_attributes($attributes) . '>' . $caption
+    . ($head !== '' ? '<thead><tr>' . $head . '</tr></thead>' : '')
+    . '<tbody>' . $body . '</tbody></table></div>';
+}
+
+/**
+ * Pager (at-pagination): previous / next, the first and last page, a window around the current one,
+ * and the current query string kept on every link (filters survive paging).
+ */
+function ADTRUE_THEME_pager($variables) {
+  if (!ADTRUE_THEME_at_list_enabled($variables)) {
+    return ADTRUE_THEME_at_fallback('pager', $variables);
+  }
+  global $pager_page_array, $pager_total;
+  $element = isset($variables['element']) ? (int) $variables['element'] : 0;
+  $quantity = isset($variables['quantity']) ? max(3, (int) $variables['quantity']) : 9;
+  $parameters = isset($variables['parameters']) ? (array) $variables['parameters'] : array();
+  if (empty($pager_total[$element]) || $pager_total[$element] <= 1) {
+    return '';
+  }
+  $total = (int) $pager_total[$element];
+  $current = isset($pager_page_array[$element]) ? (int) $pager_page_array[$element] : 0;
+  $first = max(0, min($current - (int) floor(($quantity - 1) / 2), $total - $quantity));
+  $last = min($total - 1, $first + $quantity - 1);
+  $items = '';
+  if ($first > 0) {
+    $items .= '<li><a class="at-pagination__page" href="' . check_plain(ADTRUE_THEME_at_pager_url(0, $element, $parameters)) . '">1</a></li>';
+    if ($first > 1) {
+      $items .= '<li><span class="at-pagination__ellipsis" aria-hidden="true">…</span></li>';
+    }
+  }
+  for ($page = $first; $page <= $last; $page++) {
+    $current_attr = $page === $current ? ' aria-current="page"' : '';
+    $items .= '<li><a class="at-pagination__page" href="' . check_plain(ADTRUE_THEME_at_pager_url($page, $element, $parameters)) . '"' . $current_attr . '>' . ($page + 1) . '</a></li>';
+  }
+  if ($last < $total - 1) {
+    if ($last < $total - 2) {
+      $items .= '<li><span class="at-pagination__ellipsis" aria-hidden="true">…</span></li>';
+    }
+    $items .= '<li><a class="at-pagination__page" href="' . check_plain(ADTRUE_THEME_at_pager_url($total - 1, $element, $parameters)) . '">' . $total . '</a></li>';
+  }
+  $prev_icon = ADTRUE_THEME_at_icon('chevron-left', 16);
+  $next_icon = ADTRUE_THEME_at_icon('chevron-right', 16);
+  $prev = $current > 0
+    ? '<a class="at-pagination__prev" href="' . check_plain(ADTRUE_THEME_at_pager_url($current - 1, $element, $parameters)) . '" aria-label="' . t('Previous page') . '">' . $prev_icon . '</a>'
+    : '<span class="at-pagination__prev" aria-hidden="true">' . $prev_icon . '</span>';
+  $next = $current < $total - 1
+    ? '<a class="at-pagination__next" href="' . check_plain(ADTRUE_THEME_at_pager_url($current + 1, $element, $parameters)) . '" aria-label="' . t('Next page') . '">' . $next_icon . '</a>'
+    : '<span class="at-pagination__next" aria-hidden="true">' . $next_icon . '</span>';
+  return '<nav class="at-pagination" aria-label="' . t('Pages') . '">' . $prev . '<ol class="at-pagination__list">' . $items . '</ol>'
+    . '<span class="at-pagination__summary">' . t('Page @current of @total', array('@current' => $current + 1, '@total' => $total)) . '</span>' . $next . '</nav>';
+}
+
+/**
+ * URL of one page of pager $element: the current path and query (filters, sort) with ?page set as core sets it
+ * (a comma list when a page has several pagers; left out on the first page).
+ */
+function ADTRUE_THEME_at_pager_url($page, $element, $parameters) {
+  global $pager_page_array;
+  $query = array_merge(drupal_get_query_parameters(NULL, array('q', 'page')), $parameters);
+  $pages = array();
+  $max = max(array_merge(array($element), array_keys((array) $pager_page_array)));
+  for ($i = 0; $i <= $max; $i++) {
+    $pages[$i] = $i === $element ? $page : (isset($pager_page_array[$i]) ? (int) $pager_page_array[$i] : 0);
+  }
+  if (array_filter($pages)) {
+    $query['page'] = implode(',', $pages);
+  }
+  return url(current_path(), array('query' => $query));
 }
 
 /**
@@ -434,8 +669,10 @@ function ADTRUE_THEME_preprocess(&$variables, $hook) {
 }
 
 /**
- * Implements template_preprocess_page(): sidebar items for page.tpl.php, and the page's primary local action.
+ * Implements template_preprocess_page(): sidebar entries for page.tpl.php ($adtrue_nav), and the page's primary local action.
  *
+ * With variable_set('adtrue_ui_menu', '<menu name>') the sidebar is built from that menu's tree
+ * (menu_tree_page_data(), see ADTRUE_THEME_at_menu_tree()); without it, from the flat $main_menu as before.
  * Menu links set their icon with the 'data-icon' attribute (an icon name from
  * ai/tokens.md, Icons). Links that still carry a Font Awesome name ('data-fa')
  * are mapped by the pairs in ADTRUE_THEME_at_menu_icon() below (fa-* icon names are not
@@ -443,16 +680,26 @@ function ADTRUE_THEME_preprocess(&$variables, $hook) {
  * 'title' is escaped here; page.tpl.php escapes 'href' and 'icon'.
  */
 function ADTRUE_THEME_preprocess_page(&$variables) {
-  $items = array();
-  foreach ($variables['main_menu'] as $link) {
-    $items[] = array(
-      'title' => check_plain($link['title']),
-      'href' => url($link['href']),
-      'icon' => ADTRUE_THEME_at_menu_icon($link),
-      'current' => $link['href'] === current_path(),
-    );
+  $menu = variable_get('adtrue_ui_menu', '');
+  if ($menu !== '') {
+    $variables['adtrue_nav'] = ADTRUE_THEME_at_menu_tree(menu_tree_page_data($menu));
   }
-  $variables['adtrue_menu'] = $items;
+  else {
+    $items = array();
+    foreach ($variables['main_menu'] as $link) {
+      $items[] = array(
+        'type' => 'item',
+        'title' => check_plain($link['title']),
+        'href' => url($link['href']),
+        'icon' => ADTRUE_THEME_at_menu_icon($link),
+        'current' => $link['href'] === current_path(),
+        'count' => NULL,
+      );
+    }
+    $variables['adtrue_nav'] = $items;
+  }
+  // adtrue_ui.js draws the tabledrag handle with the theme's sprite.
+  drupal_add_js(array('adtrueUi' => array('sprite' => ADTRUE_THEME_at_sprite())), 'setting');
   // The page's primary action: the first local action shown (ordered by #weight, as drupal_render() does) is a
   // filled button (see ADTRUE_THEME_menu_local_action()).
   if (!empty($variables['action_links'])) {
@@ -463,6 +710,122 @@ function ADTRUE_THEME_preprocess_page(&$variables) {
       break;
     }
   }
+}
+
+/**
+ * Sidebar entries from a menu tree (menu_tree_page_data()), up to three levels:
+ *   - a top-level link with children is a section heading (at-sidebar__section) followed by its children;
+ *   - a second-level link with children is a group (at-sidebar__group, open when it holds the current page)
+ *     whose children are subitems (at-sidebar__subitem); a group's own path is not a link, so repeat it as
+ *     its first child ("All media");
+ *   - other links are items (at-sidebar__item), with a count from hook_adtrue_ui_menu_count($link) when a
+ *     module returns one (an int; NULL for none).
+ * Hidden links are left out. One link is current: see ADTRUE_THEME_at_menu_active().
+ */
+function ADTRUE_THEME_at_menu_tree($tree) {
+  $active = ADTRUE_THEME_at_menu_active($tree);
+  $nav = array();
+  foreach (ADTRUE_THEME_at_menu_visible($tree) as $branch) {
+    $below = ADTRUE_THEME_at_menu_visible($branch['below']);
+    if ($below) {
+      $nav[] = array('type' => 'section', 'title' => check_plain($branch['link']['title']));
+      foreach ($below as $child) {
+        $nav[] = ADTRUE_THEME_at_menu_entry($child, $active);
+      }
+    }
+    elseif ($branch['link']['href'] !== '<nolink>') {
+      $nav[] = ADTRUE_THEME_at_menu_entry($branch, $active);
+    }
+  }
+  return $nav;
+}
+
+/**
+ * The visible branches of a tree level (hidden links left out).
+ */
+function ADTRUE_THEME_at_menu_visible($branches) {
+  $out = array();
+  foreach ((array) $branches as $branch) {
+    if (empty($branch['link']['hidden'])) {
+      $out[] = $branch;
+    }
+  }
+  return $out;
+}
+
+/**
+ * One item or group of the sidebar.
+ */
+function ADTRUE_THEME_at_menu_entry($branch, $active) {
+  $link = $branch['link'];
+  $options = isset($link['options']) ? $link['options'] : array();
+  $entry = array(
+    'type' => 'item',
+    'title' => check_plain($link['title']),
+    'href' => ADTRUE_THEME_at_menu_href($link),
+    'icon' => ADTRUE_THEME_at_menu_icon(array('attributes' => isset($options['attributes']) ? $options['attributes'] : array())),
+    'current' => $link['mlid'] === $active,
+    'count' => NULL,
+  );
+  $counts = module_invoke_all('adtrue_ui_menu_count', $link);
+  if ($counts) {
+    $entry['count'] = (int) reset($counts);
+  }
+  $below = ADTRUE_THEME_at_menu_visible($branch['below']);
+  if ($below) {
+    $entry['type'] = 'group';
+    $entry['open'] = FALSE;
+    $entry['children'] = array();
+    foreach ($below as $child) {
+      $current = $child['link']['mlid'] === $active;
+      $entry['open'] = $entry['open'] || $current;
+      $entry['children'][] = array('title' => check_plain($child['link']['title']), 'href' => ADTRUE_THEME_at_menu_href($child['link']), 'current' => $current);
+    }
+  }
+  return $entry;
+}
+
+/**
+ * URL of a menu link, with the query of its options (?type=video).
+ */
+function ADTRUE_THEME_at_menu_href($link) {
+  $query = isset($link['options']['query']) ? $link['options']['query'] : array();
+  return url($link['href'], array('query' => $query));
+}
+
+/**
+ * The mlid of the current link: among links to the current path, the one whose query equals the current
+ * query wins, else one without a query. Several links to one path with different queries
+ * (media?type=video, media?type=image) thus mark only the one shown.
+ */
+function ADTRUE_THEME_at_menu_active($tree) {
+  $query = drupal_get_query_parameters();
+  ksort($query);
+  $exact = NULL;
+  $plain = NULL;
+  $stack = (array) $tree;
+  while ($stack) {
+    $branch = array_shift($stack);
+    $link = $branch['link'];
+    if (!empty($link['hidden'])) {
+      continue;
+    }
+    $here = $link['href'] === '<front>' ? drupal_is_front_page() : $link['href'] === current_path();
+    if ($here) {
+      $own = isset($link['options']['query']) ? (array) $link['options']['query'] : array();
+      ksort($own);
+      if ($own && $own == $query && $exact === NULL) {
+        $exact = $link['mlid'];
+      }
+      elseif (!$own && $plain === NULL) {
+        $plain = $link['mlid'];
+      }
+    }
+    if (!empty($branch['below'])) {
+      $stack = array_merge($stack, (array) $branch['below']);
+    }
+  }
+  return $exact !== NULL ? $exact : $plain;
 }
 
 /**

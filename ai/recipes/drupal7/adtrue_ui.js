@@ -13,4 +13,52 @@
       if (trigger === "unload" && window.AdtrueUI) window.AdtrueUI.destroy(context);
     }
   };
+
+  /**
+   * Core's tabledrag.js adds a.tabledrag-handle to each draggable row once the page loads: give it the
+   * at-drag-handle look (grip icon from the theme's sprite, Drupal.settings.adtrueUi.sprite), a name
+   * for screen readers, and data-dragging on the row while it moves.
+   */
+  var dropListening = false;
+  Drupal.behaviors.adtrueTabledrag = {
+    attach: function (context, settings) {
+      var sprite = settings && settings.adtrueUi && settings.adtrueUi.sprite;
+      if (!sprite || !context.querySelectorAll) return;
+      var t = Drupal.t || function (text, args) { return text.replace("@name", args["@name"]); };
+      var handles = context.querySelectorAll("a.tabledrag-handle:not(.at-drag-handle)");
+      Array.prototype.forEach.call(handles, function (handle) {
+        var name = (handle.parentNode.textContent || "").replace(/\s+/g, " ").trim();
+        handle.classList.add("at-drag-handle");
+        handle.setAttribute("aria-label", t("Drag to reorder: @name", { "@name": name }));
+        var ns = "http" + "://www.w3.org/2000/svg";
+        var svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("class", "at-icon");
+        svg.setAttribute("width", "16");
+        svg.setAttribute("height", "16");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("focusable", "false");
+        var use = document.createElementNS(ns, "use");
+        use.setAttribute("href", sprite + "#at-icon-grip-vertical");
+        svg.appendChild(use);
+        while (handle.firstChild) handle.removeChild(handle.firstChild);
+        handle.appendChild(svg);
+        var start = function () {
+          var row = handle.closest("tr");
+          if (row) row.setAttribute("data-dragging", "");
+        };
+        handle.addEventListener("mousedown", start);
+        handle.addEventListener("touchstart", start);
+      });
+      if (!dropListening) {
+        dropListening = true;
+        var end = function () {
+          Array.prototype.forEach.call(document.querySelectorAll("tr[data-dragging]"), function (row) {
+            row.removeAttribute("data-dragging");
+          });
+        };
+        document.addEventListener("mouseup", end);
+        document.addEventListener("touchend", end);
+      }
+    }
+  };
 })(Drupal);
