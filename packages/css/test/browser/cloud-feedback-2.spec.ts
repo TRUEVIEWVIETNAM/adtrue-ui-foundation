@@ -387,3 +387,29 @@ test.describe("form actions", () => {
     expect(r.bar).toBeGreaterThan(r.main - 40);
   });
 });
+
+test.describe("forced colors: selected and focused stay distinct", () => {
+  const ring = (page: Page, sel: string) =>
+    page.locator(sel).first().evaluate((e) => {
+      const s = getComputedStyle(e);
+      return `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor} ${s.outlineOffset}`;
+    });
+  const cases: [string, string, string, string][] = [
+    ["tabs", "toolbar.html", '.at-tabs__tab[aria-pressed="true"]', '.at-tabs__tab[aria-pressed="false"]'],
+    ["chip", "filter-buttons.html", '.at-chip__label[aria-pressed="true"]', '.at-chip__label[aria-pressed="false"]:not(:disabled)'],
+    ["segmented", "links.html", '.at-segmented__label[aria-current="page"]', ".at-segmented__label:not([aria-current])"],
+  ];
+  for (const [component, file, on, off] of cases) {
+    test(`${component}: the selected item has an outline the others lack, and focus changes it`, async ({ page }) => {
+      await page.emulateMedia({ forcedColors: "active" });
+      await open(page, component, file);
+      const selected = await ring(page, on);
+      expect(selected).not.toBe(await ring(page, off));
+      await page.locator(on).first().focus();
+      await page.keyboard.press("Shift+Tab");
+      await page.keyboard.press("Tab");
+      expect(await page.locator(on).first().evaluate((e) => e.matches(":focus-visible"))).toBe(true);
+      expect(await ring(page, on)).not.toBe(selected);
+    });
+  }
+});

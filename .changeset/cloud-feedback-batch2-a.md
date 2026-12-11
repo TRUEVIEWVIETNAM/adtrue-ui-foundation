@@ -13,6 +13,7 @@ Góp ý migrate AdTRUE Cloud, đợt 2 (nhóm A): component và recipe Drupal 7.
   - ví dụ "Tabs in a toolbar".
 - **Chip:** `at-chip__label` dùng được trên `<button aria-pressed>` và `<a aria-current="page">` (React `ChipButton`, `ChipLink`); ví dụ "Filter buttons".
 - **Segmented:** `nav.at-segmented` gồm các link `aria-current="page"` để đổi view qua URL (React: mọi option có `href`); ví dụ "View links".
+- **Chế độ tương phản cao (`forced-colors`):** mục đang chọn của segmented có outline; tab, chip và segmented khi được focus có outline `Highlight` dày 3px, khác outline của mục đang chọn.
 - **Grid:** `at-grid--main-aside` và `at-grid--aside-main` (2 : 1 từ 1024px; React `layout`).
 - **Select trong hàng lọc:** field có select trong `at-stack--row` rộng tối đa 16rem.
 - **Component mới `at-skip-link`** (React `SkipLink`): ẩn tới khi được focus. `AppShell` của React tự in skip link tới `#content` (`skipLink`, `mainId`).

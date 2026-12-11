@@ -54,6 +54,19 @@
   outline: 2px solid var(--at-color-focus-ring);
   outline-offset: 2px;
 }
+@media (forced-colors: active) {
+  /* Backgrounds and shadows are dropped: an outline marks the selected item, a thicker highlight one the focus. */
+  .at-segmented__input:checked + .at-segmented__label,
+  .at-segmented__label[aria-current="page"] {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
+  .at-segmented__input:focus-visible + .at-segmented__label,
+  .at-segmented__label:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+}
 .at-segmented__input:disabled + .at-segmented__label {
   color: var(--at-color-text-subtle);
   cursor: not-allowed;

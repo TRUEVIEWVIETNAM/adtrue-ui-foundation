@@ -146,6 +146,12 @@
     outline: 2px solid CanvasText;
     outline-offset: 2px;
   }
+  /* Focus must not look like the selected outline: thicker, in the system highlight colour. */
+  .at-chip__input:focus-visible + .at-chip__label,
+  .at-chip__label:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 @media (pointer: coarse) {
   .at-chip__label {
