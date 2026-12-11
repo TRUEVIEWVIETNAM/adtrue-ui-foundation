@@ -170,6 +170,13 @@
   .at-shell .at-sidebar__toggle {
     justify-content: center;
   }
+  /* The rail is too narrow for a classic scrollbar: it would push the nav icons off the brand and footer axis. */
+  .at-shell .at-sidebar__nav {
+    scrollbar-width: none;
+  }
+  .at-shell .at-sidebar__nav::-webkit-scrollbar {
+    display: none;
+  }
   .at-shell .at-sidebar__brand {
     padding-inline: 0;
   }
@@ -203,6 +210,12 @@
   .at-shell:not([data-collapsed="true"]) .at-sidebar__item,
   .at-shell:not([data-collapsed="true"]) .at-sidebar__toggle {
     justify-content: flex-start;
+  }
+  .at-shell:not([data-collapsed="true"]) .at-sidebar__nav {
+    scrollbar-width: thin;
+  }
+  .at-shell:not([data-collapsed="true"]) .at-sidebar__nav::-webkit-scrollbar {
+    display: block;
   }
   .at-shell:not([data-collapsed="true"]) .at-sidebar__brand {
     padding-inline: var(--at-space-2);

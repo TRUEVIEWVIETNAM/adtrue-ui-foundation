@@ -43,7 +43,7 @@ describe("1.12 shell, sidebar and topbar metadata & styles", () => {
     expect(sidebar.aria.some((a) => a.selector.includes(".at-sidebar__logo-mark") && a.requires.includes("alt"))).toBe(true);
 
     const sidebarCss = readFileSync("packages/css/src/components/sidebar/sidebar.css", "utf8");
-    expect(sidebarCss).toMatch(/\.at-sidebar__brand\s*\{[\s\S]*flex:\s*none;[\s\S]*align-items:\s*center;[\s\S]*justify-content:\s*center;[\s\S]*min-height:\s*56px;[\s\S]*margin:\s*calc\(-1 \* var\(--at-space-3\)\) 0 var\(--at-space-3\);/);
+    expect(sidebarCss).toMatch(/\.at-sidebar__brand\s*\{[\s\S]*flex:\s*none;[\s\S]*align-items:\s*center;[\s\S]*justify-content:\s*center;[\s\S]*min-height:\s*56px;[\s\S]*margin:\s*calc\(-1 \* var\(--at-space-3\)\) 0 var\(--at-space-2\);/);
     expect(sidebarCss).toMatch(/\.at-sidebar__logo\s*\{[\s\S]*height:\s*44px;/);
     expect(sidebarCss).toMatch(/\.at-sidebar__logo-mark\s*\{[\s\S]*display:\s*none;[\s\S]*width:\s*var\(--at-space-8\);[\s\S]*height:\s*var\(--at-space-8\);/);
 

@@ -371,7 +371,7 @@ test("rail tooltip floats outside scrollable sidebar without clipping at 1280 co
     }
   });
   await page.locator(".at-sidebar__toggle").click();
-  const isScrollable = await page.locator(".at-sidebar").evaluate((el) => el.scrollHeight > el.clientHeight);
+  const isScrollable = await page.locator(".at-sidebar__nav").evaluate((el) => el.scrollHeight > el.clientHeight);
   expect(isScrollable).toBe(true);
 
   const item = page.locator(".at-sidebar__item").first();
@@ -593,4 +593,66 @@ test("sidebar shows 44px centered logo when expanded and 32px centered logo-mark
   const phoneLogoBox = (await logo.boundingBox())!;
   expect(Math.abs(phoneLogoBox.height - 44)).toBeLessThanOrEqual(1);
   expect(Math.abs(phoneLogoBox.x + phoneLogoBox.width / 2 - (phoneBrandBox.x + phoneBrandBox.width / 2))).toBeLessThanOrEqual(1);
+});
+
+test("short viewport: only the nav scrolls, the brand and the collapse toggle stay pinned", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 360 });
+  await page.goto(harnessUrl("app-shell", "basic.html", { js: true, theme: "light" }));
+  await page.waitForSelector("main[data-ready]", { state: "attached" });
+  const nav = page.locator(".at-sidebar__nav");
+  const scrolls = await nav.evaluate((el) => el.scrollHeight > el.clientHeight);
+  expect(scrolls).toBe(true);
+  await nav.hover();
+  await page.mouse.wheel(0, 2000);
+  await expect.poll(() => nav.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+  expect(await page.locator(".at-sidebar").evaluate((el) => el.scrollTop)).toBe(0);
+  const brand = (await page.locator(".at-sidebar__brand").boundingBox())!;
+  const toggle = (await page.locator(".at-sidebar__toggle").boundingBox())!;
+  expect(brand.y).toBeGreaterThanOrEqual(0);
+  expect(toggle.y + toggle.height).toBeLessThanOrEqual(360);
+  // The sidebar always fills the viewport height, even after the page itself scrolls.
+  await page.evaluate(() => { document.querySelector<HTMLElement>(".at-shell__main")!.style.minHeight = "3000px"; window.scrollTo(0, 1000); });
+  const panel = (await page.locator(".at-sidebar").boundingBox())!;
+  expect(panel.y).toBe(0);
+  expect(panel.height).toBe(360);
+});
+
+test("very short viewport: the whole sidebar scrolls so the footer stays reachable", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 220 });
+  await page.goto(harnessUrl("app-shell", "basic.html", { js: true, theme: "light" }));
+  await page.waitForSelector("main[data-ready]", { state: "attached" });
+  const sidebar = page.locator(".at-sidebar");
+  expect(await sidebar.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  await page.locator(".at-sidebar__brand").hover();
+  await page.mouse.wheel(0, 2000);
+  await expect.poll(() => sidebar.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+  const toggle = (await page.locator(".at-sidebar__toggle").boundingBox())!;
+  expect(toggle.y + toggle.height).toBeLessThanOrEqual(220);
+});
+
+test("rail at 1024: nav scrolls with a hidden scrollbar, brand and footer stay pinned", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 250 });
+  await page.goto(harnessUrl("app-shell", "basic.html", { js: true, theme: "light" }));
+  await page.waitForSelector("main[data-ready]", { state: "attached" });
+  const nav = page.locator(".at-sidebar__nav");
+  expect(await nav.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  expect(await nav.evaluate((el) => getComputedStyle(el).scrollbarWidth)).toBe("none");
+  expect(await nav.evaluate((el) => el.offsetWidth - el.clientWidth)).toBe(0);
+  expect(await page.locator(".at-sidebar").evaluate((el) => el.scrollTop)).toBe(0);
+  const footer = (await page.locator(".at-sidebar__footer .at-sidebar__item").boundingBox())!;
+  expect(footer.y + footer.height).toBeLessThanOrEqual(250);
+});
+
+test("short phone drawer: the close link stays reachable without JS", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 140 });
+  await page.goto(harnessUrl("app-shell", "basic.html", { js: false, theme: "light" }));
+  await page.waitForSelector("main[data-ready]", { state: "attached" });
+  await page.locator(".at-topbar__menu").click();
+  await expect(page.locator(".at-shell__sidebar")).toBeVisible();
+  await page.locator(".at-sidebar__brand").hover();
+  await page.mouse.wheel(0, 2000);
+  const close = page.locator(".at-sidebar__close");
+  await expect.poll(async () => { const b = (await close.boundingBox())!; return b.y + b.height; }).toBeLessThanOrEqual(140);
+  await close.click();
+  await expect(page.locator(".at-shell__sidebar")).toBeHidden();
 });

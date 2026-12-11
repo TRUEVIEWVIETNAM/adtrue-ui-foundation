@@ -4,7 +4,13 @@
   flex-direction: column;
   height: 100%;
   margin: 0;
-  padding: var(--at-space-3) var(--at-space-2);
+  --at-sidebar-pad-x: var(--at-space-2);
+  padding: var(--at-space-3) var(--at-sidebar-pad-x);
+  /*
+   * The nav scrolls on its own so the brand and the footer (collapse toggle) stay pinned.
+   * Only when even the nav's minimum height does not fit (very short screens) does the whole
+   * sidebar scroll, so the footer and the close link are never cut off.
+   */
   overflow-y: auto;
   border-right: 1px solid color-mix(in srgb, var(--at-color-sidebar-active-bg) 70%, transparent);
   background-color: var(--at-color-sidebar-bg);
@@ -20,7 +26,8 @@
   align-items: center;
   justify-content: center;
   min-height: 56px;
-  margin: calc(-1 * var(--at-space-3)) 0 var(--at-space-3);
+  /* The nav's own top padding (space-1) completes the space-3 gap under the brand. */
+  margin: calc(-1 * var(--at-space-3)) 0 var(--at-space-2);
   padding: var(--at-space-1) var(--at-space-2);
 }
 .at-sidebar__logo {
@@ -36,10 +43,16 @@
 }
 .at-sidebar__nav {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: var(--at-space-1);
-  margin: 0;
-  padding: 0;
+  min-height: calc(2 * var(--at-space-16));
+  /* Bleed to the sidebar edges so the scroll box does not clip the focus outline (2px + 2px offset). */
+  margin: 0 calc(-1 * var(--at-sidebar-pad-x));
+  padding: var(--at-space-1) var(--at-sidebar-pad-x);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
 .at-sidebar__section {
   margin: var(--at-space-4) 0 var(--at-space-1);
@@ -113,6 +126,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--at-space-1);
+  flex: none;
   margin: auto 0 0;
   padding: var(--at-space-3) 0 0;
   border-top: 1px solid var(--at-color-sidebar-active-bg);
