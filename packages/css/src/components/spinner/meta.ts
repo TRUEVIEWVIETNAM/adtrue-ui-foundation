@@ -37,7 +37,7 @@ export default defineComponent({
   ],
   "aria": [
     {
-      "selector": ".at-spinner",
+      "selector": ".at-spinner:not([aria-hidden=\"true\"])",
       "requires": [
         "role"
       ],

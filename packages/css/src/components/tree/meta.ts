@@ -31,14 +31,20 @@ export default defineComponent({
   "mantine": "core/tree",
   "noJs": "<details>/<summary> expand and collapse; leaves are links.",
   "a11y": [
-    "With JS: role=tree/treeitem/group, aria-expanded, aria-level; Arrow keys move, Right/Left expand/collapse."
+    "With JS: role=tree/treeitem/group, aria-expanded, aria-level; Arrow keys move, Right/Left expand/collapse.",
+    "data-at-tree-check: rows carry aria-checked (true / false / mixed), Space ticks the focused row; the checkboxes leave the tab order and the accessibility tree (the tree is one tab stop). Put a group's checkbox before its <details>, not inside the summary, and give it an aria-label.",
+    "data-at-tree-select=\"single\": rows with data-value carry aria-selected; click, Enter or Space picks one and at:change reports its data-value.",
+    "Row actions (at-tree__actions) show on hover and keyboard focus, and always on touch screens; each icon button needs an aria-label that names the row."
   ],
   "elements": [
     "item",
     "group",
     "label",
     "children",
-    "leaf"
+    "leaf",
+    "check",
+    "count",
+    "actions"
   ],
   "aria": [
     {
@@ -79,6 +85,22 @@ export default defineComponent({
       },
       "file": "longtext.html",
       "longText": true
+    },
+    {
+      "id": "check",
+      "title": {
+        "vi": "Chọn nhiều, thao tác trên hàng",
+        "en": "Checks and row actions"
+      },
+      "file": "check.html"
+    },
+    {
+      "id": "select",
+      "title": {
+        "vi": "Chọn một nút",
+        "en": "Single select"
+      },
+      "file": "select.html"
     }
   ]
 });

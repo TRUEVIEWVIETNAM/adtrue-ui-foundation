@@ -170,6 +170,11 @@
   .at-shell .at-sidebar__toggle {
     justify-content: center;
   }
+  /* Rail: a group shows its subitems only as the flyout. */
+  .at-shell .at-sidebar__group:not([data-at-flyout]) > .at-sidebar__sub,
+  .at-shell .at-sidebar__chevron {
+    display: none;
+  }
   /* The rail is too narrow for a classic scrollbar: it would push the nav icons off the brand and footer axis. */
   .at-shell .at-sidebar__nav {
     scrollbar-width: none;
@@ -210,6 +215,12 @@
   .at-shell:not([data-collapsed="true"]) .at-sidebar__item,
   .at-shell:not([data-collapsed="true"]) .at-sidebar__toggle {
     justify-content: flex-start;
+  }
+  .at-shell:not([data-collapsed="true"]) .at-sidebar__group:not([data-at-flyout]) > .at-sidebar__sub {
+    display: flex;
+  }
+  .at-shell:not([data-collapsed="true"]) .at-sidebar__chevron {
+    display: block;
   }
   .at-shell:not([data-collapsed="true"]) .at-sidebar__nav {
     scrollbar-width: thin;

@@ -603,3 +603,13 @@ describe("Enterprise polish React parts (TableSub, Topbar*, CommandPalette hideT
     expect(html).toContain('<img class="at-sidebar__logo-mark" src="/adtrue-ui/brand/logo-mark.png" alt="AdTRUE"/>');
   });
 });
+
+describe("TimePicker seconds (C4)", () => {
+  it("seconds sets data-seconds and the HH:mm:ss placeholder", async () => {
+    const { TimePicker } = await import("../src");
+    const html = renderToStaticMarkup(<TimePicker aria-label="Giờ" seconds defaultValue="08:00:30" />);
+    expect(html).toContain("data-seconds=\"\"");
+    expect(html).toContain('placeholder="HH:mm:ss"');
+    expect(renderToStaticMarkup(<TimePicker aria-label="Giờ" />)).not.toContain("data-seconds");
+  });
+});

@@ -108,6 +108,100 @@
   outline: 2px solid var(--at-color-sidebar-focus-ring);
   outline-offset: 2px;
 }
+/*
+ * A group of subitems: <details class="at-sidebar__group"> with a summary.at-sidebar__item and ul.at-sidebar__sub.
+ * The server prints `open` on the group that holds the current page. In the rail (collapsed sidebar) the shell
+ * shows the subitems as a flyout on hover / focus ([data-at-flyout], placed like the tooltip).
+ */
+.at-sidebar__group {
+  margin: 0;
+}
+.at-sidebar__group > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.at-sidebar__group > summary::-webkit-details-marker {
+  display: none;
+}
+.at-sidebar__group:has([aria-current="page"]) > summary {
+  color: var(--at-color-sidebar-active-text);
+}
+.at-sidebar__chevron {
+  flex: none;
+  transition: transform var(--at-duration-fast) var(--at-easing-standard);
+}
+.at-sidebar__group[open] > summary .at-sidebar__chevron {
+  transform: rotate(180deg);
+}
+.at-sidebar__sub {
+  display: flex;
+  flex-direction: column;
+  gap: var(--at-space-1);
+  margin: var(--at-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* Subitem text lines up with the group label: item padding + 20px icon + gap. */
+.at-sidebar__subitem {
+  box-sizing: border-box;
+  display: block;
+  min-height: 32px;
+  margin: 0;
+  padding: var(--at-space-1) var(--at-space-3) var(--at-space-1) calc(2 * var(--at-space-3) + var(--at-space-5));
+  border-radius: var(--at-radius-md);
+  color: inherit;
+  font-size: var(--at-font-size-sm);
+  line-height: var(--at-line-height-sm);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color var(--at-duration-fast) var(--at-easing-standard);
+}
+.at-sidebar__subitem:hover {
+  background-color: color-mix(in srgb, var(--at-color-sidebar-active-bg) 60%, transparent);
+  color: var(--at-color-sidebar-active-text);
+}
+.at-sidebar__subitem[aria-current="page"] {
+  background-color: var(--at-color-sidebar-active-bg);
+  color: var(--at-color-sidebar-active-text);
+  font-weight: var(--at-font-weight-medium);
+}
+.at-sidebar__subitem:focus-visible {
+  outline: 2px solid var(--at-color-sidebar-focus-ring);
+  outline-offset: 2px;
+}
+/* Flyout of a group in the rail: the shell sets data-at-flyout and places the list (position: fixed). */
+.at-sidebar__group[data-at-flyout] > .at-sidebar__sub {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: var(--at-z-toast);
+  min-width: 200px;
+  max-width: min(280px, calc(100vw - var(--at-space-8)));
+  /* Placed 4px from the item; the start margin clears the rest of the rail's padding. */
+  margin: 0 0 0 var(--at-space-2);
+  padding: var(--at-space-2);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-sidebar-bg);
+  box-shadow: var(--at-shadow-md);
+}
+.at-sidebar__group[data-at-flyout] > .at-sidebar__sub:not([data-at-placed]) {
+  opacity: 0;
+}
+.at-sidebar__group[data-at-flyout] > .at-sidebar__sub::before {
+  content: attr(data-at-label);
+  padding: var(--at-space-1) var(--at-space-3);
+  color: var(--at-color-sidebar-text-muted);
+  font-size: var(--at-font-size-xs);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-xs);
+}
+.at-sidebar__group[data-at-flyout] .at-sidebar__subitem {
+  padding-left: var(--at-space-3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-sidebar__chevron {
+    transition: none;
+  }
+}
 .at-sidebar__label {
   flex: 1;
   min-width: 0;
@@ -192,7 +286,8 @@
   font-size: var(--at-font-size-sm);
 }
 @media (pointer: coarse) {
-  .at-sidebar__item {
+  .at-sidebar__item,
+  .at-sidebar__subitem {
     min-height: var(--at-size-control-touch);
   }
 }

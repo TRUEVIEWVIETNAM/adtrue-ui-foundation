@@ -1,12 +1,17 @@
-import { controllers, emit, setInputValue, type Behavior } from "../core";
-import { listbox } from "../listbox";
+import { controllers, emit, generated, setInputValue, type Behavior } from "../core";
+import { listbox, type ListItem } from "../listbox";
 import { fold } from "../text";
+
+/** Options rendered at once: past this a last row asks for more letters (lists of thousands stay fast). */
+const LIMIT = 100;
 
 /** Combobox: replaces the native <datalist> with a filtered, keyboard-driven listbox. */
 export const combobox: Behavior = {
   name: "combobox",
   selector: "[data-at-combobox]",
   attach(el) {
+    const native = el.querySelector<HTMLSelectElement>("select.at-combobox__native");
+    if (native) return attachSelect(el, native);
     const input = el.querySelector<HTMLInputElement>(".at-combobox__input");
     // Native path: <input list> + <datalist>. Adopt path (React): a <datalist> without the list attribute.
     const datalist = input?.list ?? el.querySelector("datalist");
@@ -46,3 +51,87 @@ export const combobox: Behavior = {
     };
   },
 };
+
+/**
+ * Single value from a <select class="at-combobox__native">: the select stays in the form (hidden) and
+ * submits the option's value; a text input searches option text and optgroup labels (diacritics folded).
+ * Text that is not an option goes back to the selected option on blur.
+ */
+function attachSelect(el: HTMLElement, native: HTMLSelectElement) {
+  const label = native.getAttribute("aria-label");
+  const adopted = el.querySelector<HTMLInputElement>(":scope > .at-combobox__input");
+  const input = adopted ?? generated(document.createElement("input"));
+  if (!adopted) {
+    input.className = "at-input at-combobox__input";
+    input.type = "text";
+    input.autocomplete = "off";
+    if (native.disabled) input.disabled = true;
+    const placeholder = [...native.options].find((o) => o.value === "")?.text;
+    if (placeholder) input.placeholder = placeholder;
+    native.after(input);
+  }
+  // The label's for= now names the text input: the id moves there, the select keeps it with "-native".
+  const ownId = native.id;
+  if (ownId && !adopted) {
+    native.id = `${ownId}-native`;
+    input.id = ownId;
+  } else if (!ownId && label && !input.hasAttribute("aria-label")) input.setAttribute("aria-label", label);
+  native.hidden = true;
+  const vi = document.documentElement.lang.startsWith("vi");
+  const moreLabel = el.getAttribute("data-at-more-label") || (vi ? "Gõ thêm để thu hẹp ({n} kết quả nữa)" : "Type more to narrow down ({n} more)");
+
+  const items = (): ListItem[] =>
+    [...native.options]
+      .filter((o) => o.value !== "" && !o.disabled)
+      .map((o) => ({ value: o.value, label: o.text, group: o.parentElement instanceof HTMLOptGroupElement ? o.parentElement.label : undefined }));
+  const selectedText = () => (native.value === "" ? "" : (native.selectedOptions[0]?.text ?? ""));
+  const sync = () => (input.value = selectedText());
+  sync();
+
+  const choose = (value: string) => {
+    const changed = native.value !== value;
+    native.value = value;
+    sync();
+    if (!changed) return;
+    native.dispatchEvent(new Event("change", { bubbles: true }));
+    emit(el, "at:change", { value });
+  };
+  const lb = listbox({
+    root: "at-combobox",
+    input,
+    container: el,
+    highlight: true,
+    limit: LIMIT,
+    moreLabel,
+    // An unchanged input (it shows the selected option) lists everything.
+    items: (q) => {
+      const query = fold(q.trim());
+      if (!query || q === selectedText()) return items();
+      return items().filter((it) => fold(`${it.group ?? ""} ${it.label}`).includes(query));
+    },
+    isSelected: (v) => v === native.value,
+    onPick: choose,
+  });
+  const onClick = () => lb.open(input.value);
+  const onBlur = () => {
+    if (input.value.trim() === "" && [...native.options].some((o) => o.value === "")) choose("");
+    else sync();
+  };
+  const onNativeChange = () => sync();
+  input.addEventListener("click", onClick);
+  input.addEventListener("blur", onBlur);
+  native.addEventListener("change", onNativeChange);
+  controllers.set(el, { setValue: (v) => ((native.value = String(v ?? "")), sync()) });
+  return () => {
+    controllers.delete(el);
+    lb.destroy();
+    input.removeEventListener("click", onClick);
+    input.removeEventListener("blur", onBlur);
+    native.removeEventListener("change", onNativeChange);
+    native.hidden = false;
+    if (!adopted) {
+      input.remove();
+      if (ownId) native.id = ownId;
+    }
+  };
+}

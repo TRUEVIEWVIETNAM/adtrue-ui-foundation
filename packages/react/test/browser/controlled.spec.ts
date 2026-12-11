@@ -264,3 +264,18 @@ test("Chat keeps the reader's position while React appends streamed text", async
   expect(await log.evaluate((el) => el.scrollTop)).toBe(100);
   await expect(page.locator(".at-chat__jump")).toBeVisible();
 });
+
+test("Combobox with value options: a pick sets the select's value and reports it (C3)", async ({ page }) => {
+  await page.goto(reactHarnessUrl("combobox", "select.html", { theme: "light" }));
+  await ready(page);
+  const input = page.locator(".at-combobox__input");
+  await expect(page.locator("select[name=location]")).toBeHidden();
+  await expect(input).toHaveAccessibleName("Vị trí phát");
+  await input.click();
+  await input.fill("da nang");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(input).toHaveValue("Big C Đà Nẵng · LCD 12");
+  expect(await page.locator("select[name=location]").inputValue()).toBe("dn-1");
+  await expect(page.locator(".at-combobox__listbox")).toBeHidden();
+});

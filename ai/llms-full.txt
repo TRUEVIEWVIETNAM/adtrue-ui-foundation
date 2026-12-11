@@ -641,6 +641,7 @@ Everything static works without JavaScript. Interactive components (menus, dialo
 - Put `data-at-manual` on `<html>` to skip auto-init and call `AdtrueUI.init()` yourself.
 - After inserting markup (AJAX, client rendering) call `AdtrueUI.init(container)`; before removing or replacing markup call `AdtrueUI.destroy(container)`. Both are idempotent.
 - Toasts from code: `AdtrueUI.toast({ message, status: "success" | "warning" | "danger" | "info", action?, duration? })`.
+- Confirm from code: `if (await AdtrueUI.confirm({ title, text?, danger?, ok?, cancel? })) { … }` builds an `at-confirm` dialog, opens it modal, keeps focus inside and returns it afterwards; resolves `true` for OK, `false` for Cancel or Esc. `danger: true` makes OK a danger button and puts the first focus on Cancel. Use it instead of `window.confirm()` (Drupal `Drupal.behaviors`, jQuery handlers); React has `<Confirm>`.
 - The `hidden` attribute always hides an element, whatever component class it has (`[hidden] { display: none !important }` ships in adtrue.css). Toggle `hidden` instead of inline `display`.
 - Light / dark: put the color scheme toggle (`details.at-menu.at-scheme` with `data-at-scheme`, see components/color-scheme.md; React `<ColorSchemeToggle />`) in the topbar right before the account menu, and load `<script src="/adtrue-ui/adtrue-scheme.js"></script>` in `<head>` without `defer` on every page (React: `<ColorSchemeScript />`) so the stored choice applies before the first paint. The choice (`light` | `dark` | `system`) lives in localStorage and the `at-color-scheme` cookie; a server may render `data-theme` on `<html>` from that cookie. From code: `AdtrueUI.setColorScheme("dark")`, `AdtrueUI.getColorScheme()`. Never toggle `data-theme` by hand.
 - Charts: AdTRUE UI ships Chart.js 4 with its theme. Without a bundler load `adtrue-chart.js` next to `adtrue.js` and call `AdtrueChart.create(canvas, config)` (the canvas inside `at-chart__canvas`); with a bundler install `chart.js` and use `createChart(Chart, canvas, config)` from `@adtrue/js/chart`. Colours, font, numbers and light / dark follow the tokens, and the look is built in (options you set win). Status data: `atColor: "danger"` (or `"success" | "warning" | "info"`) on the dataset and `at-chart-status-*` in the legend, never series colours. Time axis: `type: "time"` works without a date library. Colours for other code: `AdtrueChart.color(name)`, `AdtrueChart.alpha(color, a)`. Never load another chart library or Chart.js from a CDN (AT-FONT-01).
@@ -939,7 +940,14 @@ import { Icon } from "@adtrue/icons";
 <Icon name="search" label="Search" />
 ```
 
-Available names: `layout-dashboard`, `robot`, `photo-video`, `playlist`, `calendar-month`, `inbox`, `device-desktop`, `devices`, `chart-bar`, `settings`, `user`, `users`, `building`, `history`, `search`, `plus`, `pencil`, `trash`, `download`, `upload`, `filter`, `dots-vertical`, `chevron-left`, `chevron-right`, `chevron-down`, `chevron-up`, `bell`, `x`, `check`, `info-circle`, `alert-triangle`, `alert-circle`, `circle-check`, `menu-2`, `eye`, `eye-off`, `send`, `player-stop`, `paperclip`, `copy`, `thumb-up`, `thumb-down`, `tool`, `file-text`, `table`, `file-type-pdf`, `file`, `dots`, `calendar-time`, `calendar-event`, `id`, `login-2`, `shield-check`, `mail`, `player-play`, `layout-sidebar-left-collapse`, `logout`, `sun`, `moon`.
+Where an `<svg>` cannot go (labels whose markup a CMS filters, `::before` icons), load `adtrue-icons.css` (a separate file, not in `adtrue.css`): every sprite icon as `--at-icon-<name>` (a data URI); `.at-icon-mask` (in `adtrue.css`) paints `var(--at-icon)` in `currentColor` at `--at-icon-size` (default 20px). Keep the sprite wherever an `<svg>` can go.
+
+```html
+<link rel="stylesheet" href="/adtrue-ui/adtrue-icons.css">
+<span class="at-icon-mask" style="--at-icon: var(--at-icon-pencil)" aria-hidden="true"></span>
+```
+
+Available names: `layout-dashboard`, `robot`, `photo-video`, `playlist`, `calendar-month`, `inbox`, `device-desktop`, `devices`, `chart-bar`, `settings`, `user`, `users`, `building`, `history`, `search`, `plus`, `pencil`, `trash`, `download`, `upload`, `filter`, `dots-vertical`, `chevron-left`, `chevron-right`, `chevron-down`, `chevron-up`, `bell`, `x`, `check`, `info-circle`, `alert-triangle`, `alert-circle`, `circle-check`, `menu-2`, `eye`, `eye-off`, `send`, `player-stop`, `paperclip`, `copy`, `thumb-up`, `thumb-down`, `tool`, `file-text`, `table`, `file-type-pdf`, `file`, `dots`, `calendar-time`, `calendar-event`, `id`, `login-2`, `shield-check`, `mail`, `player-play`, `layout-sidebar-left-collapse`, `logout`, `sun`, `moon`, `grip-vertical`.
 
 ## Primitive scales (do not use directly)
 
@@ -6189,9 +6197,34 @@ The navy main navigation that carries the AdTRUE identity.
 </aside>
 ```
 
+### Groups
+
+```html
+<aside class="at-sidebar" aria-label="Điều hướng chính">
+  <nav class="at-sidebar__nav" aria-label="Menu">
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-dashboard"/></svg><span class="at-sidebar__label">Tổng quan</span></a>
+    <details class="at-sidebar__group" open>
+      <summary class="at-sidebar__item"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg><span class="at-sidebar__label">Thiết bị</span><svg class="at-icon at-sidebar__chevron" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-down"/></svg></summary>
+      <ul class="at-sidebar__sub">
+        <li><a class="at-sidebar__subitem" href="#" aria-current="page">Màn hình</a></li>
+        <li><a class="at-sidebar__subitem" href="#">Nhóm màn hình</a></li>
+        <li><a class="at-sidebar__subitem" href="#">Lịch bảo trì</a></li>
+      </ul>
+    </details>
+    <details class="at-sidebar__group">
+      <summary class="at-sidebar__item"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chart-bar"/></svg><span class="at-sidebar__label">Báo cáo</span><svg class="at-icon at-sidebar__chevron" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-down"/></svg></summary>
+      <ul class="at-sidebar__sub">
+        <li><a class="at-sidebar__subitem" href="#">Lượt phát</a></li>
+        <li><a class="at-sidebar__subitem" href="#">Doanh thu</a></li>
+      </ul>
+    </details>
+  </nav>
+</aside>
+```
+
 ## React
 
-Import from `@adtrue/react`: `Sidebar`, `SidebarBrand`, `SidebarLogo`, `SidebarLogoMark`, `SidebarNav`, `SidebarSection`, `SidebarLabel`, `SidebarCount`, `SidebarFooter`, `SidebarClose`, `SidebarItem`, `SidebarToggle`.
+Import from `@adtrue/react`: `Sidebar`, `SidebarBrand`, `SidebarLogo`, `SidebarLogoMark`, `SidebarNav`, `SidebarSection`, `SidebarLabel`, `SidebarCount`, `SidebarFooter`, `SidebarClose`, `SidebarItem`, `SidebarGroup`, `SidebarSubitem`, `SidebarToggle`.
 Server-safe: no hooks and no JavaScript; use it in React Server Components.
 
 ```tsx
@@ -6209,6 +6242,31 @@ import { DemoSidebar } from "../_shared/layout";
 
 export default function Example() {
   return <DemoSidebar id="at-nav-2" />;
+}
+```
+
+### Groups (React)
+
+```tsx
+import { Sidebar, SidebarGroup, SidebarItem, SidebarNav, SidebarSubitem } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Sidebar aria-label="Điều hướng chính">
+      <SidebarNav aria-label="Menu">
+        <SidebarItem href="#" icon="layout-dashboard">Tổng quan</SidebarItem>
+        <SidebarGroup label="Thiết bị" icon="device-desktop" defaultOpen>
+          <SidebarSubitem href="#" current>Màn hình</SidebarSubitem>
+          <SidebarSubitem href="#">Nhóm màn hình</SidebarSubitem>
+          <SidebarSubitem href="#">Lịch bảo trì</SidebarSubitem>
+        </SidebarGroup>
+        <SidebarGroup label="Báo cáo" icon="chart-bar">
+          <SidebarSubitem href="#">Lượt phát</SidebarSubitem>
+          <SidebarSubitem href="#">Doanh thu</SidebarSubitem>
+        </SidebarGroup>
+      </SidebarNav>
+    </Sidebar>
+  );
 }
 ```
 
@@ -6283,7 +6341,7 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 ## Variants
 
 - Modifiers: none
-- Elements: `at-sidebar__brand`, `at-sidebar__logo`, `at-sidebar__logo-mark`, `at-sidebar__nav`, `at-sidebar__section`, `at-sidebar__item`, `at-sidebar__label`, `at-sidebar__count`, `at-sidebar__footer`, `at-sidebar__toggle`, `at-sidebar__tooltip`, `at-sidebar__close`
+- Elements: `at-sidebar__brand`, `at-sidebar__logo`, `at-sidebar__logo-mark`, `at-sidebar__nav`, `at-sidebar__section`, `at-sidebar__item`, `at-sidebar__label`, `at-sidebar__count`, `at-sidebar__group`, `at-sidebar__chevron`, `at-sidebar__sub`, `at-sidebar__subitem`, `at-sidebar__footer`, `at-sidebar__toggle`, `at-sidebar__tooltip`, `at-sidebar__close`
 
 ## States
 
@@ -6294,6 +6352,8 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 - Mark the active item with aria-current="page".
 - Section titles are plain text, not headings, so the nav stays one list for screen readers.
 - Focus ring uses color-sidebar-focus-ring for contrast on navy.
+- Groups are native <details>: the summary is keyboard-operable and announces expanded / collapsed. Mark the current subitem with aria-current="page" and print `open` on its group.
+- In the rail (collapsed sidebar) a group opens as a flyout on hover or focus; Esc closes it and returns focus to the group.
 - MUST: `.at-sidebar` has `aria-label` or `aria-labelledby` — sidebar needs an accessible name (AT-ARIA-01)
 - MUST: `.at-sidebar__nav` has `aria-label` or `aria-labelledby` — sidebar nav needs an accessible name (AT-ARIA-01)
 - MUST: `.at-sidebar__logo` has `alt` — logo needs alt text (AT-ARIA-01)
@@ -6309,6 +6369,9 @@ Fully static; on phones it opens through the app shell's :target link.
 - Wrong: `<a class="at-sidebar__item at-sidebar__item--active">`
   Right: `<a class="at-sidebar__item" aria-current="page">`
   Why: State lives in ARIA, not in classes.
+- Wrong: `A group as a button that toggles a hidden <div> with JavaScript`
+  Right: `<details class="at-sidebar__group" open><summary class="at-sidebar__item">…</summary><ul class="at-sidebar__sub">…</ul></details>`
+  Why: details works without JS, keeps its state on reload when the server prints open, and the shell turns it into a flyout in the rail.
 
 # Top bar
 
@@ -10375,6 +10438,151 @@ Fully static.
   Right: `<div class="at-form-actions at-form-actions--sticky"> as the last child of the form`
   Why: Sticky stays inside the form and its scroll area (also at-shell--fit), never covers the next content and needs no padding hack.
 
+# Drag handle
+
+Class root: `at-drag-handle` · group: data
+
+## Purpose
+
+A grip button to reorder rows of a table, list or tree.
+
+## Use when
+
+- Reordering playlists, menus, weights (Drupal tabledrag)
+- Moving an item into another group of a tree
+
+## Do not use when
+
+- Drag and drop as the only way to reorder (always offer the keyboard or Up / Down buttons)
+
+## HTML
+
+```html
+<ul class="at-list" aria-label="Thứ tự phát">
+  <li class="at-list__item"><button class="at-drag-handle" type="button" aria-label="Kéo để đổi thứ tự: Khuyến mãi Tết"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-grip-vertical"/></svg></button><div class="at-list__body"><span class="at-list__title">Khuyến mãi Tết</span><span class="at-list__meta">00:15</span></div></li>
+  <li class="at-list__item"><button class="at-drag-handle" type="button" aria-label="Kéo để đổi thứ tự: Thông báo nội bộ"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-grip-vertical"/></svg></button><div class="at-list__body"><span class="at-list__title">Thông báo nội bộ</span><span class="at-list__meta">00:30</span></div></li>
+</ul>
+```
+
+### Drag states
+
+```html
+<div class="at-stack">
+<div class="at-table-wrap">
+<table class="at-table">
+<caption class="at-sr-only">Thứ tự phát</caption>
+<thead><tr><th scope="col"><span class="at-sr-only">Kéo</span></th><th scope="col">Nội dung</th><th scope="col">Thời lượng</th></tr></thead>
+<tbody>
+<tr data-dragging><td data-label="Kéo"><button class="at-drag-handle" type="button" aria-label="Kéo để đổi thứ tự: Khuyến mãi Tết"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-grip-vertical"/></svg></button></td><td data-label="Nội dung">Khuyến mãi Tết</td><td data-label="Thời lượng">00:15</td></tr>
+<tr data-drop-target data-drop="before"><td data-label="Kéo"><button class="at-drag-handle" type="button" aria-label="Kéo để đổi thứ tự: Thông báo nội bộ"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-grip-vertical"/></svg></button></td><td data-label="Nội dung">Thông báo nội bộ</td><td data-label="Thời lượng">00:30</td></tr>
+<tr><td data-label="Kéo"><button class="at-drag-handle" type="button" aria-label="Kéo để đổi thứ tự: Giới thiệu sản phẩm"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-grip-vertical"/></svg></button></td><td data-label="Nội dung">Giới thiệu sản phẩm</td><td data-label="Thời lượng">01:00</td></tr>
+</tbody>
+</table>
+</div>
+<ul class="at-list" aria-label="Playlist">
+  <li class="at-list__item" data-dragging><button class="at-drag-handle" type="button" aria-label="Kéo để đổi thứ tự: Sáng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-grip-vertical"/></svg></button><div class="at-list__body"><span class="at-list__title">Sáng</span></div></li>
+  <li class="at-list__item" data-drop-target data-drop="after"><button class="at-drag-handle" type="button" aria-label="Kéo để đổi thứ tự: Trưa"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-grip-vertical"/></svg></button><div class="at-list__body"><span class="at-list__title">Trưa</span></div></li>
+</ul>
+<ul class="at-tree" aria-label="Thư mục">
+  <li class="at-tree__item" data-drop-target data-drop="inside"><details class="at-tree__group" open><summary class="at-tree__label">Chiến dịch Tết</summary>
+    <ul class="at-tree__children"><li class="at-tree__item"><span class="at-tree__leaf"><button class="at-drag-handle" type="button" aria-label="Kéo để chuyển: Banner 1"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-grip-vertical"/></svg></button>Banner 1</span></li></ul></details></li>
+</ul>
+</div>
+```
+
+## React
+
+Import from `@adtrue/react`: `DragHandle`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { DragHandle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <ul className="at-list" aria-label="Thứ tự phát">
+      <li className="at-list__item"><DragHandle label="Kéo để đổi thứ tự: Khuyến mãi Tết" /><div className="at-list__body"><span className="at-list__title">Khuyến mãi Tết</span><span className="at-list__meta">00:15</span></div></li>
+      <li className="at-list__item"><DragHandle label="Kéo để đổi thứ tự: Thông báo nội bộ" /><div className="at-list__body"><span className="at-list__title">Thông báo nội bộ</span><span className="at-list__meta">00:30</span></div></li>
+    </ul>
+  );
+}
+```
+
+### Drag states (React)
+
+```tsx
+import { DragHandle } from "@adtrue/react";
+
+const row = (name: string, time: string, attrs: Record<string, string> = {}) => (
+  <tr {...attrs}>
+    <td data-label="Kéo"><DragHandle label={`Kéo để đổi thứ tự: ${name}`} /></td>
+    <td data-label="Nội dung">{name}</td>
+    <td data-label="Thời lượng">{time}</td>
+  </tr>
+);
+
+export default function Example() {
+  return (
+    <div className="at-stack">
+      <div className="at-table-wrap">
+        <table className="at-table">
+          <caption className="at-sr-only">Thứ tự phát</caption>
+          <thead><tr><th scope="col"><span className="at-sr-only">Kéo</span></th><th scope="col">Nội dung</th><th scope="col">Thời lượng</th></tr></thead>
+          <tbody>
+            {row("Khuyến mãi Tết", "00:15", { "data-dragging": "" })}
+            {row("Thông báo nội bộ", "00:30", { "data-drop-target": "", "data-drop": "before" })}
+            {row("Giới thiệu sản phẩm", "01:00")}
+          </tbody>
+        </table>
+      </div>
+      <ul className="at-list" aria-label="Playlist">
+        <li className="at-list__item" data-dragging=""><DragHandle label="Kéo để đổi thứ tự: Sáng" /><div className="at-list__body"><span className="at-list__title">Sáng</span></div></li>
+        <li className="at-list__item" data-drop-target="" data-drop="after"><DragHandle label="Kéo để đổi thứ tự: Trưa" /><div className="at-list__body"><span className="at-list__title">Trưa</span></div></li>
+      </ul>
+      <ul className="at-tree" aria-label="Thư mục">
+        <li className="at-tree__item" data-drop-target="" data-drop="inside"><details className="at-tree__group" open><summary className="at-tree__label">Chiến dịch Tết</summary>
+          <ul className="at-tree__children"><li className="at-tree__item"><span className="at-tree__leaf"><DragHandle label="Kéo để chuyển: Banner 1" />Banner 1</span></li></ul></details></li>
+      </ul>
+    </div>
+  );
+}
+```
+
+### Props of `DragHandle`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | yes | Accessible name that names the row, e.g. "Kéo để đổi thứ tự: Khuyến mãi Tết". |
+
+Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type">` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: none
+- Elements: none
+
+## States
+
+- `data-dragging` = ``: On the row being dragged (table tr, at-list__item, at-tree__item): lifted with --at-shadow-md
+- `data-drop` = `before` / `after` / `inside`: With data-drop-target on the row under the pointer: a 2px primary line above or below, or a tinted row for inside
+
+## Accessibility
+
+- The handle is a <button> with an aria-label that names the row ("Kéo để đổi thứ tự: Khuyến mãi Tết").
+- Drag and drop cannot be the only way: keep weight fields, Up / Down buttons or keyboard moves (Drupal's "Show row weights").
+- Your script sets the states: data-dragging on the row being moved, data-drop-target with data-drop="before|after|inside" on the row under the pointer (at-table rows, at-list__item, at-tree__item).
+- MUST: `.at-drag-handle` has `aria-label` or `aria-labelledby` — drag handle needs an aria-label that names the row (AT-ARIA-01)
+
+## Without JavaScript
+
+A styled button; the drag itself comes from the page's script (Drupal tabledrag, SortableJS…). AdTRUE only styles the states.
+
+## Common mistakes
+
+- Wrong: `<span class="at-drag-handle">⋮⋮</span>`
+  Right: `<button class="at-drag-handle" type="button" aria-label="Kéo để đổi thứ tự: Khuyến mãi Tết"><svg class="at-icon">…grip-vertical…</svg></button>`
+  Why: A span cannot take focus and has no name; the Tabler grip icon keeps the look consistent.
+
 # Spoiler
 
 Class root: `at-spoiler` · group: data · JS behavior: `data-at-spoiler`
@@ -11841,9 +12049,20 @@ Video or image preview in 16:9, square or portrait.
 <div class="at-grid at-grid--cols-3"><figure class="at-media at-media--square"><div class="at-media__frame"><img class="at-media__image" src="/adtrue-ui/brand/logo.png" alt="Ảnh xem trước"><span class="at-media__badge">00:15</span></div><figcaption class="at-media__title" data-at-longtext>Khuyến mãi Tết 2027.mp4</figcaption></figure><figure class="at-media at-media--portrait"><div class="at-media__frame"><img class="at-media__image" src="/adtrue-ui/brand/logo.png" alt="Ảnh xem trước"><span class="at-media__badge">00:15</span></div><figcaption class="at-media__title" data-at-longtext>Khuyến mãi Tết 2027.mp4</figcaption></figure></div>
 ```
 
+### Video, audio and status
+
+```html
+<div class="at-grid at-grid--cols-3">
+  <figure class="at-media"><div class="at-media__frame"><video class="at-media__image" aria-label="Xem trước Khuyến mãi Tết 2027.mp4" poster="/adtrue-ui/brand/logo.png" controls preload="none"></video></div><figcaption class="at-media__title">Khuyến mãi Tết 2027.mp4</figcaption></figure>
+  <figure class="at-media at-media--audio"><div class="at-media__frame"><audio class="at-media__image" aria-label="Nghe thử Nhạc nền sảnh.mp3" controls preload="none"></audio></div><figcaption class="at-media__title">Nhạc nền sảnh.mp3</figcaption></figure>
+  <figure class="at-media at-media--processing"><div class="at-media__frame"><span class="at-media__status" role="status"><span class="at-spinner" aria-hidden="true"></span>Đang transcode</span></div><figcaption class="at-media__title">Video sự kiện.mov</figcaption></figure>
+  <figure class="at-media at-media--error"><div class="at-media__frame"><span class="at-media__status" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg>Không transcode được</span></div><figcaption class="at-media__title">Clip lỗi.avi</figcaption></figure>
+</div>
+```
+
 ## React
 
-Import from `@adtrue/react`: `MediaThumb`, `MediaFrame`, `MediaImage`, `MediaBadge`, `MediaTitle`.
+Import from `@adtrue/react`: `MediaThumb`, `MediaFrame`, `MediaImage`, `MediaVideo`, `MediaAudio`, `MediaBadge`, `MediaTitle`, `MediaStatus`.
 Server-safe: no hooks and no JavaScript; use it in React Server Components.
 
 ```tsx
@@ -11884,18 +12103,49 @@ export default function Example() {
 }
 ```
 
+### Video, audio and status (React)
+
+```tsx
+import { ADTRUE_UI_BASE } from "@adtrue/icons";
+import { Grid, MediaAudio, MediaFrame, MediaStatus, MediaThumb, MediaTitle, MediaVideo } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Grid cols={3}>
+      <MediaThumb>
+        <MediaFrame><MediaVideo aria-label="Xem trước Khuyến mãi Tết 2027.mp4" poster={`${ADTRUE_UI_BASE}/brand/logo.png`} controls preload="none" /></MediaFrame>
+        <MediaTitle>Khuyến mãi Tết 2027.mp4</MediaTitle>
+      </MediaThumb>
+      <MediaThumb shape="audio">
+        <MediaFrame><MediaAudio aria-label="Nghe thử Nhạc nền sảnh.mp3" controls preload="none" /></MediaFrame>
+        <MediaTitle>Nhạc nền sảnh.mp3</MediaTitle>
+      </MediaThumb>
+      <MediaThumb status="processing">
+        <MediaFrame><MediaStatus /></MediaFrame>
+        <MediaTitle>Video sự kiện.mov</MediaTitle>
+      </MediaThumb>
+      <MediaThumb status="error">
+        <MediaFrame><MediaStatus status="error" /></MediaFrame>
+        <MediaTitle>Clip lỗi.avi</MediaTitle>
+      </MediaThumb>
+    </Grid>
+  );
+}
+```
+
 ### Props of `MediaThumb`
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `shape` | `"square" \| "portrait"` | no |  |
+| `shape` | `"square" \| "portrait" \| "audio"` | no | Frame shape. "audio" drops the ratio for an <audio> player. |
+| `status` | `"processing" \| "error"` | no | Processing (transcode) or error: pair it with MediaStatus inside the frame. |
 
 Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-media--square`, `at-media--portrait`
-- Elements: `at-media__frame`, `at-media__image`, `at-media__badge`, `at-media__title`
+- Modifiers: `at-media--square`, `at-media--portrait`, `at-media--audio`, `at-media--processing`, `at-media--error`
+- Elements: `at-media__frame`, `at-media__image`, `at-media__badge`, `at-media__status`, `at-media__title`
 
 ## States
 
@@ -11903,7 +12153,10 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Accessibility
 
-- MUST: `.at-media__image` has `alt` — thumbnail needs alt (AT-ARIA-01)
+- A <video> or <audio> preview takes aria-label (or aria-labelledby pointing at the title), not alt.
+- The status layer (at-media__status) has role="status" so screen readers hear "Đang transcode" or the error; its spinner is aria-hidden.
+- MUST: `.at-media__image:not(video, audio)` has `alt` — thumbnail needs alt (AT-ARIA-01)
+- MUST: `.at-media__image:is(video, audio)` has `aria-label` or `aria-labelledby` — video and audio need aria-label or aria-labelledby (alt does not apply) (AT-ARIA-01)
 
 ## Without JavaScript
 
@@ -11911,7 +12164,9 @@ Fully static.
 
 ## Common mistakes
 
-- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+- Wrong: `<video class="at-media__image" alt="Xem trước">`
+  Right: `<video class="at-media__image" aria-label="Xem trước" controls preload="metadata">`
+  Why: alt is ignored on video and audio; the name comes from aria-label.
 
 # Data table
 
@@ -12616,7 +12871,7 @@ Also accepts: `HTMLAttributes<HTMLSpanElement>` (passed to the underlying elemen
 
 ## Accessibility
 
-- MUST: `.at-spinner` has `role` — spinner needs role=status and hidden text (AT-ARIA-01)
+- MUST: `.at-spinner:not([aria-hidden="true"])` has `role` — spinner needs role=status and hidden text (AT-ARIA-01)
 
 ## Without JavaScript
 
@@ -13479,6 +13734,7 @@ Also accepts: `Omit<DialogHTMLAttributes<HTMLDialogElement>, "title" | "open">` 
 ## Accessibility
 
 - role="alertdialog"; put autofocus on the Cancel button.
+- From code (no markup on the page): await AdtrueUI.confirm({ title, text, danger: true, ok: "Xoá" }) builds this dialog, traps focus, returns focus afterwards and resolves true / false; it replaces window.confirm().
 - MUST: `.at-confirm` has `role`, `aria-labelledby`, `aria-describedby` — confirm needs role=alertdialog, a title and a description (AT-ARIA-01)
 
 ## Without JavaScript
@@ -14752,6 +15008,39 @@ Expandable hierarchy built on <details>.
 </ul>
 ```
 
+### Checks and row actions
+
+```html
+<ul class="at-tree" id="tc" aria-label="Chọn màn hình" data-at-tree data-at-tree-check>
+  <li class="at-tree__item"><input class="at-tree__check" type="checkbox" aria-label="Hà Nội"><details class="at-tree__group" open><summary class="at-tree__label">Hà Nội<span class="at-tree__count">2</span></summary>
+    <ul class="at-tree__children">
+      <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="screens[]" value="vincom">Vincom Bà Triệu · LED 01<span class="at-tree__actions"><button class="at-icon-btn at-icon-btn--subtle at-icon-btn--xs" type="button" aria-label="Sửa Vincom Bà Triệu"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-pencil"/></svg></button><button class="at-icon-btn at-icon-btn--subtle at-icon-btn--xs" type="button" aria-label="Xoá Vincom Bà Triệu"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-trash"/></svg></button></span></label></li>
+      <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="screens[]" value="royal" checked>Royal City · LCD 04<span class="at-tree__actions"><button class="at-icon-btn at-icon-btn--subtle at-icon-btn--xs" type="button" aria-label="Sửa Royal City"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-pencil"/></svg></button><button class="at-icon-btn at-icon-btn--subtle at-icon-btn--xs" type="button" aria-label="Xoá Royal City"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-trash"/></svg></button></span></label></li>
+    </ul></details></li>
+  <li class="at-tree__item"><input class="at-tree__check" type="checkbox" aria-label="TP.HCM"><details class="at-tree__group" open><summary class="at-tree__label">TP.HCM<span class="at-tree__count">2</span></summary>
+    <ul class="at-tree__children">
+      <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="screens[]" value="aeon">Aeon Tân Phú · Kiosk 03</label></li>
+      <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="screens[]" value="landmark">Landmark 81 · LED 02</label></li>
+    </ul></details></li>
+</ul>
+```
+
+### Single select
+
+```html
+<ul class="at-tree" id="ts" aria-label="Phát trên" data-at-tree data-at-tree-select="single">
+  <li class="at-tree__item"><details class="at-tree__group" open><summary class="at-tree__label" data-value="hn">Hà Nội</summary>
+    <ul class="at-tree__children">
+      <li class="at-tree__item"><span class="at-tree__leaf" data-value="vincom">Vincom Bà Triệu · LED 01</span></li>
+      <li class="at-tree__item"><span class="at-tree__leaf" data-value="royal" data-selected>Royal City · LCD 04</span></li>
+    </ul></details></li>
+  <li class="at-tree__item"><details class="at-tree__group"><summary class="at-tree__label" data-value="hcm">TP.HCM</summary>
+    <ul class="at-tree__children">
+      <li class="at-tree__item"><span class="at-tree__leaf" data-value="aeon">Aeon Tân Phú · Kiosk 03</span></li>
+    </ul></details></li>
+</ul>
+```
+
 ## React
 
 Import from `@adtrue/react`: `Tree`, `TreeGroup`, `TreeLeaf`.
@@ -14795,18 +15084,69 @@ export default function Example() {
 }
 ```
 
+### Checks and row actions (React)
+
+```tsx
+import { IconButton, Tree, TreeGroup, TreeLeaf } from "@adtrue/react";
+
+const actions = (name: string) => (
+  <>
+    <IconButton icon="pencil" variant="subtle" size="xs" label={`Sửa ${name}`} />
+    <IconButton icon="trash" variant="subtle" size="xs" label={`Xoá ${name}`} />
+  </>
+);
+
+export default function Example() {
+  return (
+    <Tree id="tc" aria-label="Chọn màn hình" check>
+      <TreeGroup label="Hà Nội" checkbox count={2} defaultOpen>
+        <TreeLeaf check={{ name: "screens[]", value: "vincom" }} actions={actions("Vincom Bà Triệu")}>Vincom Bà Triệu · LED 01</TreeLeaf>
+        <TreeLeaf check={{ name: "screens[]", value: "royal", defaultChecked: true }} actions={actions("Royal City")}>Royal City · LCD 04</TreeLeaf>
+      </TreeGroup>
+      <TreeGroup label="TP.HCM" checkbox count={2} defaultOpen>
+        <TreeLeaf check={{ name: "screens[]", value: "aeon" }}>Aeon Tân Phú · Kiosk 03</TreeLeaf>
+        <TreeLeaf check={{ name: "screens[]", value: "landmark" }}>Landmark 81 · LED 02</TreeLeaf>
+      </TreeGroup>
+    </Tree>
+  );
+}
+```
+
+### Single select (React)
+
+```tsx
+import { Tree, TreeGroup, TreeLeaf } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tree id="ts" aria-label="Phát trên" select="single">
+      <TreeGroup label="Hà Nội" value="hn" defaultOpen>
+        <TreeLeaf value="vincom">Vincom Bà Triệu · LED 01</TreeLeaf>
+        <TreeLeaf value="royal" selected>Royal City · LCD 04</TreeLeaf>
+      </TreeGroup>
+      <TreeGroup label="TP.HCM" value="hcm">
+        <TreeLeaf value="aeon">Aeon Tân Phú · Kiosk 03</TreeLeaf>
+      </TreeGroup>
+    </Tree>
+  );
+}
+```
+
 ### Props of `Tree`
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `"aria-label"` | `string` | yes | Defines a string value that labels the current element. |
+| `check` | `boolean` | no | Checkboxes tick whole branches; partial branches show indeterminate (data-at-tree-check). |
+| `select` | `"single"` | no | "single": rows with a value are options; one is selected (data-at-tree-select). |
+| `onValueChange` | `(value: string[] \| string) => void` | no | check: the ticked leaf values; select: the picked value. |
 
 Also accepts: `HTMLAttributes<HTMLUListElement>` (passed to the underlying element).
 
 ## Variants
 
 - Modifiers: none
-- Elements: `at-tree__item`, `at-tree__group`, `at-tree__label`, `at-tree__children`, `at-tree__leaf`
+- Elements: `at-tree__item`, `at-tree__group`, `at-tree__label`, `at-tree__children`, `at-tree__leaf`, `at-tree__check`, `at-tree__count`, `at-tree__actions`
 
 ## States
 
@@ -14815,6 +15155,9 @@ Also accepts: `HTMLAttributes<HTMLUListElement>` (passed to the underlying eleme
 ## Accessibility
 
 - With JS: role=tree/treeitem/group, aria-expanded, aria-level; Arrow keys move, Right/Left expand/collapse.
+- data-at-tree-check: rows carry aria-checked (true / false / mixed), Space ticks the focused row; the checkboxes leave the tab order and the accessibility tree (the tree is one tab stop). Put a group's checkbox before its <details>, not inside the summary, and give it an aria-label.
+- data-at-tree-select="single": rows with data-value carry aria-selected; click, Enter or Space picks one and at:change reports its data-value.
+- Row actions (at-tree__actions) show on hover and keyboard focus, and always on touch screens; each icon button needs an aria-label that names the row.
 - MUST: `.at-tree` has `aria-label` or `aria-labelledby` — tree needs a name (AT-ARIA-01)
 
 ## Without JavaScript
@@ -14989,6 +15332,17 @@ Type to filter suggestions; diacritic-insensitive.
 </div>
 ```
 
+### Single value from a select
+
+```html
+<div class="at-field">
+<label class="at-field__label" for="cb-sel">Vị trí phát</label>
+<div class="at-combobox" data-at-combobox>
+  <select class="at-input at-combobox__native" id="cb-sel" name="location"><option value="" selected>Gõ để tìm vị trí…</option><optgroup label="Hà Nội"><option value="hn-1">Vincom Bà Triệu · LED 01</option><option value="hn-2">Royal City · LCD 04</option></optgroup><optgroup label="TP.HCM"><option value="hcm-1">Aeon Tân Phú · Kiosk 03</option></optgroup><optgroup label="Đà Nẵng"><option value="dn-1">Big C Đà Nẵng · LCD 12</option></optgroup></select>
+</div>
+</div>
+```
+
 ## React
 
 Import from `@adtrue/react`: `Combobox`.
@@ -15026,11 +15380,33 @@ export default function Example() {
 }
 ```
 
+### Single value from a select (React)
+
+```tsx
+import { Combobox } from "@adtrue/react";
+
+const options = [
+  { value: "hn-1", label: "Vincom Bà Triệu · LED 01", group: "Hà Nội" },
+  { value: "hn-2", label: "Royal City · LCD 04", group: "Hà Nội" },
+  { value: "hcm-1", label: "Aeon Tân Phú · Kiosk 03", group: "TP.HCM" },
+  { value: "dn-1", label: "Big C Đà Nẵng · LCD 12", group: "Đà Nẵng" },
+];
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="cb-sel">Vị trí phát</label>
+      <Combobox id="cb-sel" name="location" options={options} placeholder="Gõ để tìm vị trí…" />
+    </div>
+  );
+}
+```
+
 ### Props of `Combobox`
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `options` | `string[]` | yes |  |
+| `options` | `string[] \| ComboboxOption[]` | yes | Strings: free text with suggestions (a <datalist>). Objects: one value from the list (a hidden <select> submits `value` under `name`; text that is not an option is reverted). |
 | `value` | `string` | no |  |
 | `defaultValue` | `string` | no |  |
 | `onValueChange` | `(value: string) => void` | no |  |
@@ -15040,7 +15416,7 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 ## Variants
 
 - Modifiers: none
-- Elements: `at-combobox__input`, `at-combobox__listbox`, `at-combobox__option`, `at-combobox__match`
+- Elements: `at-combobox__input`, `at-combobox__native`, `at-combobox__listbox`, `at-combobox__group`, `at-combobox__option`, `at-combobox__more`, `at-combobox__match`
 
 ## States
 
@@ -15049,11 +15425,12 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 ## Accessibility
 
 - With JS: role=combobox, aria-expanded, aria-controls, aria-activedescendant; options role=option.
+- Single value (select.at-combobox__native): the built input takes the label text as aria-label; optgroup headings and the "type more" row are role=presentation and the keyboard skips them.
 - MUST: `.at-combobox__input` has `id` or `aria-label` or `aria-labelledby` — combobox input needs a label (AT-ARIA-01)
 
 ## Without JavaScript
 
-<input list> with a <datalist> gives native suggestions.
+<input list> with a <datalist> gives native suggestions. A select.at-combobox__native stays a plain <select> and submits the same value.
 
 ## Common mistakes
 
@@ -15363,6 +15740,7 @@ export default function Example() {
 |---|---|---|---|
 | `size` | `"sm" \| "md" \| "lg" \| "xs" \| "xl"` | no | Input height xs–xl (28–52px). |
 | `step` | `number` | no | Minutes between options (default 15). |
+| `seconds` | `boolean` | no | HH:mm:ss: the list stays in minutes (step), seconds are typed. |
 | `value` | `string` | no |  |
 | `defaultValue` | `string` | no |  |
 | `onValueChange` | `(value: string) => void` | no |  |
@@ -15381,6 +15759,7 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 ## Accessibility
 
 - With JS: role=combobox with a listbox of times; data-step sets minutes.
+- Always 24-hour: the behavior turns <input type=time> into a text input, because type=time follows the OS clock format (AM/PM on some machines). data-seconds gives HH:mm:ss; typed times are padded on blur (8:5 → 08:05).
 - MUST: `.at-timepicker__input` has `id` or `aria-label` or `aria-labelledby` — time input needs a label (AT-ARIA-01)
 
 ## Without JavaScript
@@ -16440,11 +16819,11 @@ export default function Example() {
 |---|---|---|---|
 | `name` | `string` | yes | Tool name (monospace). |
 | `title` | `string` | no | Readable step name ("Tìm màn hình"); the tool name then shows muted beside it. |
-| `status` | `"running" \| "done" \| "error"` | yes |  |
+| `status` | `"error" \| "running" \| "done"` | yes |  |
 | `time` | `ReactNode` | no | Duration ("0,4 giây"). |
 | `io` | `string` | no | Input/output shown when expanded (plain text, monospace). Use children for richer content. |
 | `label` | `string` | no | Visually hidden lead-in so the step reads as a sentence. |
-| `statusLabels` | `Partial<Record<"running" \| "done" \| "error", string>>` | no |  |
+| `statusLabels` | `Partial<Record<"error" \| "running" \| "done", string>>` | no |  |
 | `nameProps` | `HTMLAttributes<HTMLSpanElement>` | no |  |
 
 Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "name" | "title">` (passed to the underlying element).

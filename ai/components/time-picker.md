@@ -78,6 +78,7 @@ export default function Example() {
 |---|---|---|---|
 | `size` | `"sm" \| "md" \| "lg" \| "xs" \| "xl"` | no | Input height xs–xl (28–52px). |
 | `step` | `number` | no | Minutes between options (default 15). |
+| `seconds` | `boolean` | no | HH:mm:ss: the list stays in minutes (step), seconds are typed. |
 | `value` | `string` | no |  |
 | `defaultValue` | `string` | no |  |
 | `onValueChange` | `(value: string) => void` | no |  |
@@ -96,6 +97,7 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 ## Accessibility
 
 - With JS: role=combobox with a listbox of times; data-step sets minutes.
+- Always 24-hour: the behavior turns <input type=time> into a text input, because type=time follows the OS clock format (AM/PM on some machines). data-seconds gives HH:mm:ss; typed times are padded on blur (8:5 → 08:05).
 - MUST: `.at-timepicker__input` has `id` or `aria-label` or `aria-labelledby` — time input needs a label (AT-ARIA-01)
 
 ## Without JavaScript

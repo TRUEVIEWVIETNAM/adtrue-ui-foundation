@@ -80,7 +80,7 @@ Also accepts: `HTMLAttributes<HTMLSpanElement>` (passed to the underlying elemen
 
 ## Accessibility
 
-- MUST: `.at-spinner` has `role` — spinner needs role=status and hidden text (AT-ARIA-01)
+- MUST: `.at-spinner:not([aria-hidden="true"])` has `role` — spinner needs role=status and hidden text (AT-ARIA-01)
 
 ## Without JavaScript
 

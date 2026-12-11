@@ -8,22 +8,24 @@ export interface TimePickerProps extends Omit<InputHTMLAttributes<HTMLInputEleme
   size?: "xs" | "sm" | "md" | "lg" | "xl";
   /** Minutes between options (default 15). */
   step?: number;
+  /** HH:mm:ss: the list stays in minutes (step), seconds are typed. */
+  seconds?: boolean;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
 }
-/** HH:mm input with a stepped list. */
-export function TimePicker({ size, step = 15, value, defaultValue, onValueChange, className, ...rest }: TimePickerProps) {
+/** 24-hour HH:mm (or HH:mm:ss) text input with a stepped list; not <input type=time>, which follows the OS clock. */
+export function TimePicker({ size, step = 15, seconds, value, defaultValue, onValueChange, className, ...rest }: TimePickerProps) {
   const listId = useId();
   const { ref, node, rev } = useBehaviorNode<HTMLDivElement>({ onChange: (v) => onValueChange?.(v as string) });
   useControlledValue(node, value, rev);
   return (
-    <div ref={ref} className="at-timepicker" data-at-timepicker="" data-step={step}>
+    <div ref={ref} className="at-timepicker" data-at-timepicker="" data-step={step} data-seconds={seconds ? "" : undefined}>
       <input
         className={cx("at-input", size && size !== "md" && `at-input--${size}`, "at-timepicker__input", className)}
         type="text"
         inputMode="numeric"
-        placeholder="HH:mm"
+        placeholder={seconds ? "HH:mm:ss" : "HH:mm"}
         role="combobox"
         aria-autocomplete="list"
         aria-controls={listId}

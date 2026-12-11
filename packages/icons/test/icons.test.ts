@@ -37,3 +37,25 @@ describe("icon sprite (Tabler Icons outline)", () => {
     expect(() => buildSprite(["not-a-real-icon"], source)).toThrow("not-a-real-icon");
   });
 });
+
+describe("icons as CSS (C7)", async () => {
+  const { buildIconsCss } = await import("../scripts/sprite");
+  const css = buildIconsCss(names, source);
+
+  it("one --at-icon-<name> data URI per sprite icon", () => {
+    for (const n of names) expect(css.match(new RegExp(`--at-icon-${n}: url\\("data:image/svg\\+xml,`, "g")), n).toHaveLength(1);
+  });
+
+  it("no external URL, not even the SVG namespace in clear", () => {
+    expect(css).not.toMatch(/https?:\/\//);
+  });
+
+  it("holds only variables (the .at-icon-mask class lives in adtrue.css)", () => {
+    expect(css).not.toMatch(/\.at-icon-mask\s*\{/);
+  });
+
+  it("names the Tabler license", () => {
+    expect(css.startsWith("/*!")).toBe(true);
+    expect(css).toContain("Tabler Icons");
+  });
+});

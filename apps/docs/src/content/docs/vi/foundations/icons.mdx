@@ -27,4 +27,25 @@ import { Icon } from "@adtrue/icons";
 <Icon name="search" label="Tìm" />
 ```
 
+## Icon trong CSS
+
+Ở chỗ không đặt được `<svg>` (nhãn bị CMS lọc mất thẻ, icon trong `::before`), nạp thêm `adtrue-icons.css`. File này nằm riêng, không có trong `adtrue.css`: mỗi icon của sprite là một biến `--at-icon-<tên>` (data URI, không tải gì từ ngoài), dùng cùng class `.at-icon-mask` (có sẵn trong `adtrue.css`) để tô icon bằng `currentColor`.
+
+```html
+<link rel="stylesheet" href="/adtrue-ui/adtrue-icons.css">
+<span class="at-icon-mask" style="--at-icon: var(--at-icon-pencil)" aria-hidden="true"></span>
+```
+
+```css
+.menu-link::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  mask: var(--at-icon-pencil) center / contain no-repeat;
+}
+```
+
+Đổi cỡ bằng `--at-icon-size` (mặc định 20px). Có chỗ đặt được `<svg>` thì vẫn dùng sprite: file CSS này nặng hơn và chỉ có những icon trong sprite.
+
 <IconGrid />

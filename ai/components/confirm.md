@@ -115,6 +115,7 @@ Also accepts: `Omit<DialogHTMLAttributes<HTMLDialogElement>, "title" | "open">` 
 ## Accessibility
 
 - role="alertdialog"; put autofocus on the Cancel button.
+- From code (no markup on the page): await AdtrueUI.confirm({ title, text, danger: true, ok: "Xoá" }) builds this dialog, traps focus, returns focus afterwards and resolves true / false; it replaces window.confirm().
 - MUST: `.at-confirm` has `role`, `aria-labelledby`, `aria-describedby` — confirm needs role=alertdialog, a title and a description (AT-ARIA-01)
 
 ## Without JavaScript

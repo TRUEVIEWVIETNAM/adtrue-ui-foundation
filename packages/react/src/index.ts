@@ -101,3 +101,4 @@ export * from "./components/feedback";
 export * from "./components/composer";
 export * from "./components/conversation-list";
 export * from "./components/chat";
+export * from "./components/drag-handle";

@@ -28,6 +28,42 @@
   height: 100%;
   object-fit: contain;
 }
+/* <video> takes the image class as is. An <audio> player has no picture: at-media--audio drops the ratio. */
+.at-media--audio .at-media__frame {
+  aspect-ratio: auto;
+  padding: var(--at-space-2);
+}
+.at-media--audio .at-media__image {
+  height: auto;
+}
+/* Processing (transcode) and error: a status layer over the whole frame. */
+.at-media__status {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--at-space-2);
+  padding: var(--at-space-3);
+  background-color: var(--at-color-surface-subtle);
+  color: var(--at-color-text);
+  font-size: var(--at-font-size-sm);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-sm);
+  text-align: center;
+}
+.at-media--processing .at-media__frame {
+  border-style: dashed;
+}
+.at-media--error .at-media__frame {
+  border-color: var(--at-color-danger);
+}
+.at-media--error .at-media__status {
+  background-color: var(--at-color-danger-light);
+  color: var(--at-color-danger-light-text);
+}
 .at-media__badge {
   position: absolute;
   right: var(--at-space-2);

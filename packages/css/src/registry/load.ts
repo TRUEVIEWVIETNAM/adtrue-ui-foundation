@@ -2,7 +2,7 @@ import postcss from "postcss";
 import type { ComponentMeta } from "./types";
 
 /** Utility classes shared by all components (not owned by one root). */
-export const UTILITY_CLASSES = ["at-root", "at-icon", "at-sr-only"];
+export const UTILITY_CLASSES = ["at-root", "at-icon", "at-sr-only", "at-icon-mask"];
 
 /** Every valid AdTRUE class: roots, root--mod, root__el, extra classes and utilities. */
 export function allClasses(components: ComponentMeta[]): Set<string> {

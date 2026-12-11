@@ -30,12 +30,16 @@ export default defineComponent({
   "root": "at-combobox",
   "mantine": "core/autocomplete",
   "a11y": [
-    "With JS: role=combobox, aria-expanded, aria-controls, aria-activedescendant; options role=option."
+    "With JS: role=combobox, aria-expanded, aria-controls, aria-activedescendant; options role=option.",
+    "Single value (select.at-combobox__native): the built input takes the label text as aria-label; optgroup headings and the \"type more\" row are role=presentation and the keyboard skips them."
   ],
   "elements": [
     "input",
+    "native",
     "listbox",
+    "group",
     "option",
+    "more",
     "match"
   ],
   "aria": [
@@ -48,7 +52,7 @@ export default defineComponent({
     }
   ],
   "behavior": "combobox",
-  "noJs": "<input list> with a <datalist> gives native suggestions.",
+  "noJs": "<input list> with a <datalist> gives native suggestions. A select.at-combobox__native stays a plain <select> and submits the same value.",
   "modifiers": [],
   "states": [],
   "parents": [],
@@ -78,6 +82,14 @@ export default defineComponent({
       },
       "file": "longtext.html",
       "longText": true
+    },
+    {
+      "id": "select",
+      "title": {
+        "vi": "Một giá trị từ select",
+        "en": "Single value from a select"
+      },
+      "file": "select.html"
     }
   ]
 });

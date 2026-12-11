@@ -99,7 +99,8 @@ export const shell: Behavior = {
     };
 
     const showTip = (target: HTMLElement) => {
-      if (!isRail()) return;
+      // A group's summary shows its flyout instead (the flyout carries the group name).
+      if (!isRail() || target.closest(".at-sidebar__group")) return;
       const labelText = target.querySelector(".at-sidebar__label")?.textContent?.trim() ?? "";
       const text = target.matches(".at-sidebar__toggle") ? target.getAttribute("aria-label") || labelText : labelText;
       if (!text) return;
@@ -142,6 +143,76 @@ export const shell: Behavior = {
       if (activeTarget === target) hideTip();
     };
 
+    // Rail flyouts for sidebar groups (details.at-sidebar__group): hover / focus opens, leaving / Esc closes.
+    let flyout: { group: HTMLDetailsElement; wasOpen: boolean; stop: () => void } | null = null;
+    let flyoutTimer: number | undefined;
+    // Focus returned to the summary by Esc must not reopen the flyout.
+    let returning = false;
+    const groupOf = (node: EventTarget | null) => (node instanceof Element ? node.closest<HTMLDetailsElement>(".at-sidebar__group") : null);
+    const hideFlyout = (focusSummary = false) => {
+      window.clearTimeout(flyoutTimer);
+      if (!flyout) return;
+      const { group, wasOpen, stop } = flyout;
+      flyout = null;
+      stop();
+      group.removeAttribute("data-at-flyout");
+      group.querySelector<HTMLElement>(".at-sidebar__sub")?.removeAttribute("style");
+      group.open = wasOpen;
+      if (focusSummary) {
+        returning = true;
+        group.querySelector<HTMLElement>("summary")?.focus();
+        returning = false;
+      }
+    };
+    const showFlyout = (group: HTMLDetailsElement) => {
+      window.clearTimeout(flyoutTimer);
+      if (!isRail() || flyout?.group === group) return;
+      hideFlyout();
+      const summary = group.querySelector<HTMLElement>("summary");
+      const sub = group.querySelector<HTMLElement>(".at-sidebar__sub");
+      if (!summary || !sub) return;
+      hideTip();
+      const wasOpen = group.open;
+      group.open = true;
+      group.setAttribute("data-at-flyout", "");
+      sub.setAttribute("data-at-label", summary.querySelector(".at-sidebar__label")?.textContent?.trim() ?? "");
+      flyout = { group, wasOpen, stop: float(summary, sub, "right-start") };
+    };
+    const onGroupOver = (e: MouseEvent) => {
+      const group = groupOf(e.target);
+      if (group) showFlyout(group);
+    };
+    const onGroupOut = (e: MouseEvent) => {
+      const group = groupOf(e.target);
+      if (!group || flyout?.group !== group || (e.relatedTarget instanceof Node && group.contains(e.relatedTarget))) return;
+      if (group.contains(document.activeElement)) return;
+      flyoutTimer = window.setTimeout(() => hideFlyout(), 150);
+    };
+    const onGroupFocusIn = (e: FocusEvent) => {
+      const group = groupOf(e.target);
+      if (group && !returning) showFlyout(group);
+    };
+    const onGroupFocusOut = (e: FocusEvent) => {
+      const group = groupOf(e.target);
+      if (!group || flyout?.group !== group || (e.relatedTarget instanceof Node && group.contains(e.relatedTarget))) return;
+      hideFlyout();
+    };
+    const onGroupClick = (e: MouseEvent) => {
+      // In the rail the summary opens the flyout, it does not unfold the group inside the narrow bar.
+      const summary = e.target instanceof Element ? e.target.closest("summary") : null;
+      const group = groupOf(summary);
+      if (!summary || !group || !isRail()) return;
+      e.preventDefault();
+      if (flyout?.group === group) hideFlyout();
+      else showFlyout(group);
+    };
+    const onGroupKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && flyout && flyout.group.contains(e.target as Node)) {
+        e.stopPropagation();
+        hideFlyout(true);
+      }
+    };
+
     const onMenu = (e: Event) => {
       e.preventDefault();
       setOpen(el.getAttribute("data-state") !== "open");
@@ -177,8 +248,21 @@ export const shell: Behavior = {
     panel.addEventListener("focusin", onFocusIn);
     panel.addEventListener("focusout", onFocusOut);
     panel.addEventListener("click", hideTip);
+    panel.addEventListener("mouseover", onGroupOver);
+    panel.addEventListener("mouseout", onGroupOut);
+    panel.addEventListener("focusin", onGroupFocusIn);
+    panel.addEventListener("focusout", onGroupFocusOut);
+    panel.addEventListener("click", onGroupClick);
+    panel.addEventListener("keydown", onGroupKey);
     document.addEventListener("keydown", onKey);
     return () => {
+      hideFlyout();
+      panel.removeEventListener("mouseover", onGroupOver);
+      panel.removeEventListener("mouseout", onGroupOut);
+      panel.removeEventListener("focusin", onGroupFocusIn);
+      panel.removeEventListener("focusout", onGroupFocusOut);
+      panel.removeEventListener("click", onGroupClick);
+      panel.removeEventListener("keydown", onGroupKey);
       controllers.delete(el);
       hideTip();
       tip.remove();

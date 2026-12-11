@@ -29,29 +29,49 @@ export default defineComponent({
   },
   "root": "at-media",
   "noJs": "Fully static.",
-  "a11y": [],
+  "a11y": [
+    "A <video> or <audio> preview takes aria-label (or aria-labelledby pointing at the title), not alt.",
+    "The status layer (at-media__status) has role=\"status\" so screen readers hear \"Đang transcode\" or the error; its spinner is aria-hidden."
+  ],
   "modifiers": [
     "square",
-    "portrait"
+    "portrait",
+    "audio",
+    "processing",
+    "error"
   ],
   "elements": [
     "frame",
     "image",
     "badge",
+    "status",
     "title"
   ],
   "aria": [
     {
-      "selector": ".at-media__image",
+      "selector": ".at-media__image:not(video, audio)",
       "requires": [
         "alt"
       ],
       "message": "thumbnail needs alt"
+    },
+    {
+      "selector": ".at-media__image:is(video, audio)",
+      "requires": [
+        "aria-label|aria-labelledby"
+      ],
+      "message": "video and audio need aria-label or aria-labelledby (alt does not apply)"
     }
   ],
   "states": [],
   "parents": [],
-  "mistakes": [],
+  "mistakes": [
+    {
+      "bad": "<video class=\"at-media__image\" alt=\"Xem trước\">",
+      "good": "<video class=\"at-media__image\" aria-label=\"Xem trước\" controls preload=\"metadata\">",
+      "why": "alt is ignored on video and audio; the name comes from aria-label."
+    }
+  ],
   "examples": [
     {
       "id": "basic",
@@ -77,6 +97,14 @@ export default defineComponent({
       },
       "file": "longtext.html",
       "longText": true
+    },
+    {
+      "id": "video",
+      "title": {
+        "vi": "Video, audio và trạng thái",
+        "en": "Video, audio and status"
+      },
+      "file": "video.html"
     }
   ]
 });

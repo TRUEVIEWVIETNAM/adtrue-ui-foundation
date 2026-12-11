@@ -90,6 +90,7 @@ import ringProgressMeta from "./ring-progress/meta";
 import kbdMeta from "./kbd/meta";
 import skipLinkMeta from "./skip-link/meta";
 import formActionsMeta from "./form-actions/meta";
+import dragHandleMeta from "./drag-handle/meta";
 import spoilerMeta from "./spoiler/meta";
 import hoverCardMeta from "./hover-card/meta";
 import loadingOverlayMeta from "./loading-overlay/meta";
@@ -135,6 +136,7 @@ export const components: ComponentMeta[] = [
   kbdMeta,
   skipLinkMeta,
   formActionsMeta,
+  dragHandleMeta,
   spoilerMeta,
   hoverCardMeta,
   loadingOverlayMeta,

@@ -1,6 +1,13 @@
-import type { Behavior } from "../core";
+import { emit, type Behavior } from "../core";
 
-/** Tree: ARIA tree semantics and arrow-key navigation over a <details>-based hierarchy. */
+const ROW = ".at-tree__label, .at-tree__leaf";
+
+/**
+ * Tree: ARIA tree semantics and arrow-key navigation over a <details>-based hierarchy.
+ * data-at-tree-check: checkboxes (.at-tree__check) in rows tick whole branches and show indeterminate for partial ones;
+ * Space on a row ticks it. data-at-tree-select="single": rows with data-value are options (aria-selected), click /
+ * Enter / Space picks one. Both report through at:change.
+ */
 export const tree: Behavior = {
   name: "tree",
   selector: "[data-at-tree]",
@@ -25,6 +32,80 @@ export const tree: Behavior = {
         if (d) it.setAttribute("aria-expanded", String(d.open));
       });
     };
+    const checkMode = root.hasAttribute("data-at-tree-check");
+    const selectMode = root.getAttribute("data-at-tree-select") === "single";
+    // A leaf holds its checkbox; a group's checkbox sits before its <details> (not inside the summary).
+    const checkOf = (row: Element | null) =>
+      (row?.matches(".at-tree__label") ? row.parentElement?.parentElement : row)?.querySelector<HTMLInputElement>(":scope > .at-tree__check") ?? null;
+    /** Rows of the direct child items of a group. */
+    const childRows = (group: HTMLDetailsElement) =>
+      [...group.querySelectorAll<HTMLElement>(":scope > .at-tree__children > .at-tree__item")].map((li) => li.querySelector<HTMLElement>(":scope > .at-tree__group > .at-tree__label, :scope > .at-tree__leaf"));
+    const markRow = (row: HTMLElement, c: HTMLInputElement) => row.setAttribute("aria-checked", c.indeterminate ? "mixed" : String(c.checked));
+    /** Groups from the deepest up: each takes its state from its children. */
+    const rollUp = () => {
+      for (const group of [...root.querySelectorAll<HTMLDetailsElement>(".at-tree__group")].reverse()) {
+        const row = group.querySelector<HTMLElement>(":scope > .at-tree__label");
+        const own = checkOf(row);
+        const kids = childRows(group).map(checkOf).filter((c): c is HTMLInputElement => !!c);
+        if (!row || !own || !kids.length) continue;
+        const on = kids.filter((c) => c.checked && !c.indeterminate).length;
+        const mixed = kids.some((c) => c.indeterminate);
+        own.checked = on === kids.length;
+        own.indeterminate = mixed || (on > 0 && on < kids.length);
+      }
+      root.querySelectorAll<HTMLElement>(ROW).forEach((row) => {
+        const c = checkOf(row);
+        if (c) markRow(row, c);
+      });
+    };
+    const checkedValues = () => [...root.querySelectorAll<HTMLInputElement>(".at-tree__leaf > .at-tree__check:checked")].map((c) => c.value);
+    const onCheck = (e: Event) => {
+      const c = e.target as HTMLInputElement;
+      if (!checkMode || !c.matches?.(".at-tree__check")) return;
+      const group = c.parentElement?.matches(".at-tree__item") ? c.parentElement.querySelector(":scope > .at-tree__group") : null;
+      if (group) {
+        group.querySelectorAll<HTMLInputElement>(":scope > .at-tree__children .at-tree__check").forEach((x) => {
+          x.checked = c.checked;
+          x.indeterminate = false;
+        });
+      }
+      c.indeterminate = false;
+      rollUp();
+      emit(root, "at:change", { value: checkedValues() });
+    };
+    const select = (row: HTMLElement) => {
+      if (!row.hasAttribute("data-value")) return;
+      root.querySelectorAll<HTMLElement>(".at-tree__label[data-value], .at-tree__leaf[data-value]").forEach((r) => {
+        r.setAttribute("aria-selected", String(r === row));
+        r.toggleAttribute("data-selected", r === row);
+      });
+      emit(root, "at:change", { value: row.getAttribute("data-value") });
+    };
+    const onClick = (e: MouseEvent) => {
+      if (!selectMode) return;
+      const t = e.target as Element;
+      // Checkboxes and action buttons keep their own click.
+      if (t.closest(".at-tree__check, .at-tree__actions")) return;
+      const row = t.closest<HTMLElement>(ROW);
+      if (!row || !root.contains(row)) return;
+      if (row.matches("a.at-tree__leaf")) e.preventDefault();
+      select(row);
+    };
+    if (checkMode) {
+      // The row (treeitem) carries aria-checked: the boxes are for the mouse only, out of the tab order and the a11y tree.
+      root.querySelectorAll<HTMLInputElement>(".at-tree__check").forEach((c) => {
+        c.tabIndex = -1;
+        c.setAttribute("aria-hidden", "true");
+      });
+      rollUp();
+    }
+    if (selectMode) {
+      root.setAttribute("aria-multiselectable", "false");
+      root.querySelectorAll<HTMLElement>(ROW).forEach((r) => {
+        // The server marks the first choice with data-selected (aria-selected is only valid once the row is a treeitem).
+        if (r.hasAttribute("data-value")) r.setAttribute("aria-selected", String(r.hasAttribute("data-selected")));
+      });
+    }
     sync();
     const all = items();
     all.forEach((it, i) => (it.tabIndex = i === 0 ? 0 : -1));
@@ -39,7 +120,12 @@ export const tree: Behavior = {
       const vis = visible();
       const i = vis.indexOf(cur);
       const d = detailsOf(cur);
-      if (e.key === "ArrowDown") move(vis[i + 1]);
+      if (e.key === " " && checkMode && checkOf(cur)) checkOf(cur)!.click();
+      else if ((e.key === "Enter" || e.key === " ") && selectMode && cur.hasAttribute("data-value")) {
+        select(cur);
+        // Enter on a group row still opens / closes it.
+        if (e.key === "Enter" && d) return;
+      } else if (e.key === "ArrowDown") move(vis[i + 1]);
       else if (e.key === "ArrowUp") move(vis[i - 1]);
       else if (e.key === "Home") move(vis[0]);
       else if (e.key === "End") move(vis[vis.length - 1]);
@@ -54,9 +140,13 @@ export const tree: Behavior = {
     };
     root.addEventListener("keydown", onKey);
     root.addEventListener("toggle", sync, true);
+    root.addEventListener("change", onCheck);
+    root.addEventListener("click", onClick);
     return () => {
       root.removeEventListener("keydown", onKey);
       root.removeEventListener("toggle", sync, true);
+      root.removeEventListener("change", onCheck);
+      root.removeEventListener("click", onClick);
     };
   },
 };

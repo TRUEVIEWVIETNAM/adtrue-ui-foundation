@@ -30,7 +30,8 @@ export default defineComponent({
   "root": "at-confirm",
   "mantine": "x/modals",
   "a11y": [
-    "role=\"alertdialog\"; put autofocus on the Cancel button."
+    "role=\"alertdialog\"; put autofocus on the Cancel button.",
+    "From code (no markup on the page): await AdtrueUI.confirm({ title, text, danger: true, ok: \"Xoá\" }) builds this dialog, traps focus, returns focus afterwards and resolves true / false; it replaces window.confirm()."
   ],
   "elements": [
     "icon",

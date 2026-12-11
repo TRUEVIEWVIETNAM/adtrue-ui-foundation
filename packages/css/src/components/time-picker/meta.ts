@@ -30,7 +30,8 @@ export default defineComponent({
   "root": "at-timepicker",
   "mantine": "dates/time-picker",
   "a11y": [
-    "With JS: role=combobox with a listbox of times; data-step sets minutes."
+    "With JS: role=combobox with a listbox of times; data-step sets minutes.",
+    "Always 24-hour: the behavior turns <input type=time> into a text input, because type=time follows the OS clock format (AM/PM on some machines). data-seconds gives HH:mm:ss; typed times are padded on blur (8:5 → 08:05)."
   ],
   "elements": [
     "input",

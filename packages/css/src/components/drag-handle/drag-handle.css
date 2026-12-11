@@ -1,0 +1,41 @@
+/* A grip to reorder rows (table, list, tree). The page's own script (e.g. Drupal tabledrag) does the moving. */
+.at-drag-handle {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--at-size-control-xs);
+  height: var(--at-size-control-xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--at-radius-sm);
+  background-color: transparent;
+  color: var(--at-color-text-muted);
+  cursor: grab;
+  touch-action: none;
+  transition: background-color var(--at-duration-fast) var(--at-easing-standard);
+}
+.at-drag-handle:hover {
+  background-color: var(--at-color-surface-hover);
+  color: var(--at-color-text);
+}
+.at-drag-handle:active {
+  cursor: grabbing;
+}
+.at-drag-handle:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .at-drag-handle {
+    width: var(--at-size-control-touch);
+    height: var(--at-size-control-touch);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-drag-handle {
+    transition: none;
+  }
+}

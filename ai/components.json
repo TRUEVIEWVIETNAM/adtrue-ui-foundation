@@ -209,6 +209,10 @@
         "item",
         "label",
         "count",
+        "group",
+        "chevron",
+        "sub",
+        "subitem",
         "footer",
         "toggle",
         "tooltip",
@@ -270,7 +274,8 @@
         "examples": [
           "basic.html",
           "states.html",
-          "longtext.html"
+          "longtext.html",
+          "groups.html"
         ]
       },
       "react": {
@@ -287,6 +292,8 @@
           "SidebarFooter",
           "SidebarClose",
           "SidebarItem",
+          "SidebarGroup",
+          "SidebarSubitem",
           "SidebarToggle"
         ],
         "client": false,
@@ -2942,6 +2949,72 @@
         "companions": []
       }
     },
+    "drag-handle": {
+      "group": "data",
+      "title": "Drag handle",
+      "root": "at-drag-handle",
+      "modifiers": [],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "data-dragging",
+          "values": [
+            ""
+          ],
+          "meaning": "On the row being dragged (table tr, at-list__item, at-tree__item): lifted with --at-shadow-md"
+        },
+        {
+          "attr": "data-drop",
+          "values": [
+            "before",
+            "after",
+            "inside"
+          ],
+          "meaning": "With data-drop-target on the row under the pointer: a 2px primary line above or below, or a tinted row for inside"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-drag-handle",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "drag handle needs an aria-label that names the row"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "A styled button; the drag itself comes from the page's script (Drupal tabledrag, SortableJS…). AdTRUE only styles the states.",
+      "files": {
+        "doc": "components/drag-handle.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "DragHandle"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Accessible name that names the row, e.g. \"Kéo để đổi thứ tự: Khuyến mãi Tết\"."
+          }
+        ],
+        "extends": [
+          "Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"type\">"
+        ],
+        "companions": []
+      }
+    },
     "spoiler": {
       "group": "data",
       "title": "Spoiler",
@@ -3812,12 +3885,16 @@
       "root": "at-media",
       "modifiers": [
         "square",
-        "portrait"
+        "portrait",
+        "audio",
+        "processing",
+        "error"
       ],
       "elements": [
         "frame",
         "image",
         "badge",
+        "status",
         "title"
       ],
       "freeElements": [],
@@ -3825,11 +3902,18 @@
       "states": [],
       "aria": [
         {
-          "selector": ".at-media__image",
+          "selector": ".at-media__image:not(video, audio)",
           "requires": [
             "alt"
           ],
           "message": "thumbnail needs alt"
+        },
+        {
+          "selector": ".at-media__image:is(video, audio)",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "video and audio need aria-label or aria-labelledby (alt does not apply)"
         }
       ],
       "parents": [],
@@ -3840,7 +3924,8 @@
         "examples": [
           "basic.html",
           "states.html",
-          "longtext.html"
+          "longtext.html",
+          "video.html"
         ]
       },
       "react": {
@@ -3849,16 +3934,25 @@
           "MediaThumb",
           "MediaFrame",
           "MediaImage",
+          "MediaVideo",
+          "MediaAudio",
           "MediaBadge",
-          "MediaTitle"
+          "MediaTitle",
+          "MediaStatus"
         ],
         "client": false,
         "props": [
           {
             "name": "shape",
-            "type": "\"square\" | \"portrait\"",
+            "type": "\"square\" | \"portrait\" | \"audio\"",
             "required": false,
-            "description": ""
+            "description": "Frame shape. \"audio\" drops the ratio for an <audio> player."
+          },
+          {
+            "name": "status",
+            "type": "\"processing\" | \"error\"",
+            "required": false,
+            "description": "Processing (transcode) or error: pair it with MediaStatus inside the frame."
           }
         ],
         "extends": [
@@ -4181,7 +4275,7 @@
       "states": [],
       "aria": [
         {
-          "selector": ".at-spinner",
+          "selector": ".at-spinner:not([aria-hidden=\"true\"])",
           "requires": [
             "role"
           ],
@@ -5644,7 +5738,10 @@
         "group",
         "label",
         "children",
-        "leaf"
+        "leaf",
+        "check",
+        "count",
+        "actions"
       ],
       "freeElements": [],
       "extraClasses": [],
@@ -5666,7 +5763,9 @@
         "examples": [
           "basic.html",
           "states.html",
-          "longtext.html"
+          "longtext.html",
+          "check.html",
+          "select.html"
         ]
       },
       "react": {
@@ -5683,6 +5782,24 @@
             "type": "string",
             "required": true,
             "description": "Defines a string value that labels the current element."
+          },
+          {
+            "name": "check",
+            "type": "boolean",
+            "required": false,
+            "description": "Checkboxes tick whole branches; partial branches show indeterminate (data-at-tree-check)."
+          },
+          {
+            "name": "select",
+            "type": "\"single\"",
+            "required": false,
+            "description": "\"single\": rows with a value are options; one is selected (data-at-tree-select)."
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: string[] | string) => void",
+            "required": false,
+            "description": "check: the ticked leaf values; select: the picked value."
           }
         ],
         "extends": [
@@ -5820,8 +5937,11 @@
       "modifiers": [],
       "elements": [
         "input",
+        "native",
         "listbox",
+        "group",
         "option",
+        "more",
         "match"
       ],
       "freeElements": [],
@@ -5838,13 +5958,14 @@
       ],
       "parents": [],
       "behavior": "combobox",
-      "noJs": "<input list> with a <datalist> gives native suggestions.",
+      "noJs": "<input list> with a <datalist> gives native suggestions. A select.at-combobox__native stays a plain <select> and submits the same value.",
       "files": {
         "doc": "components/combobox.md",
         "examples": [
           "basic.html",
           "states.html",
-          "longtext.html"
+          "longtext.html",
+          "select.html"
         ]
       },
       "react": {
@@ -5856,9 +5977,9 @@
         "props": [
           {
             "name": "options",
-            "type": "string[]",
+            "type": "string[] | ComboboxOption[]",
             "required": true,
-            "description": ""
+            "description": "Strings: free text with suggestions (a <datalist>). Objects: one value from the list (a hidden <select> submits `value` under `name`; text that is not an option is reverted)."
           },
           {
             "name": "value",
@@ -6145,6 +6266,12 @@
             "type": "number",
             "required": false,
             "description": "Minutes between options (default 15)."
+          },
+          {
+            "name": "seconds",
+            "type": "boolean",
+            "required": false,
+            "description": "HH:mm:ss: the list stays in minutes (step), seconds are typed."
           },
           {
             "name": "value",
@@ -6893,7 +7020,7 @@
           },
           {
             "name": "status",
-            "type": "\"running\" | \"done\" | \"error\"",
+            "type": "\"error\" | \"running\" | \"done\"",
             "required": true,
             "description": ""
           },
@@ -6917,7 +7044,7 @@
           },
           {
             "name": "statusLabels",
-            "type": "Partial<Record<\"running\" | \"done\" | \"error\", string>>",
+            "type": "Partial<Record<\"error\" | \"running\" | \"done\", string>>",
             "required": false,
             "description": ""
           },

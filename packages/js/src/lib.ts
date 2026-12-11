@@ -42,6 +42,7 @@ export { define, destroy, emit, init, setOpen, setValue } from "./core";
 export type { Behavior, Controller } from "./core";
 export { focusable, restoreFocus, trapFocus } from "./focus";
 export { toast, type ToastOptions } from "./behaviors/toast";
+export { confirm, type ConfirmOptions } from "./confirm";
 export { fold } from "./text";
 export { ringPath } from "./ring";
 export { COLOR_SCHEME_KEY, colorSchemeScript, getColorScheme, setColorScheme, type ColorScheme } from "./scheme";

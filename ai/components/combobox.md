@@ -41,6 +41,17 @@ Type to filter suggestions; diacritic-insensitive.
 </div>
 ```
 
+### Single value from a select
+
+```html
+<div class="at-field">
+<label class="at-field__label" for="cb-sel">Vị trí phát</label>
+<div class="at-combobox" data-at-combobox>
+  <select class="at-input at-combobox__native" id="cb-sel" name="location"><option value="" selected>Gõ để tìm vị trí…</option><optgroup label="Hà Nội"><option value="hn-1">Vincom Bà Triệu · LED 01</option><option value="hn-2">Royal City · LCD 04</option></optgroup><optgroup label="TP.HCM"><option value="hcm-1">Aeon Tân Phú · Kiosk 03</option></optgroup><optgroup label="Đà Nẵng"><option value="dn-1">Big C Đà Nẵng · LCD 12</option></optgroup></select>
+</div>
+</div>
+```
+
 ## React
 
 Import from `@adtrue/react`: `Combobox`.
@@ -78,11 +89,33 @@ export default function Example() {
 }
 ```
 
+### Single value from a select (React)
+
+```tsx
+import { Combobox } from "@adtrue/react";
+
+const options = [
+  { value: "hn-1", label: "Vincom Bà Triệu · LED 01", group: "Hà Nội" },
+  { value: "hn-2", label: "Royal City · LCD 04", group: "Hà Nội" },
+  { value: "hcm-1", label: "Aeon Tân Phú · Kiosk 03", group: "TP.HCM" },
+  { value: "dn-1", label: "Big C Đà Nẵng · LCD 12", group: "Đà Nẵng" },
+];
+
+export default function Example() {
+  return (
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="cb-sel">Vị trí phát</label>
+      <Combobox id="cb-sel" name="location" options={options} placeholder="Gõ để tìm vị trí…" />
+    </div>
+  );
+}
+```
+
 ### Props of `Combobox`
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `options` | `string[]` | yes |  |
+| `options` | `string[] \| ComboboxOption[]` | yes | Strings: free text with suggestions (a <datalist>). Objects: one value from the list (a hidden <select> submits `value` under `name`; text that is not an option is reverted). |
 | `value` | `string` | no |  |
 | `defaultValue` | `string` | no |  |
 | `onValueChange` | `(value: string) => void` | no |  |
@@ -92,7 +125,7 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 ## Variants
 
 - Modifiers: none
-- Elements: `at-combobox__input`, `at-combobox__listbox`, `at-combobox__option`, `at-combobox__match`
+- Elements: `at-combobox__input`, `at-combobox__native`, `at-combobox__listbox`, `at-combobox__group`, `at-combobox__option`, `at-combobox__more`, `at-combobox__match`
 
 ## States
 
@@ -101,11 +134,12 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 ## Accessibility
 
 - With JS: role=combobox, aria-expanded, aria-controls, aria-activedescendant; options role=option.
+- Single value (select.at-combobox__native): the built input takes the label text as aria-label; optgroup headings and the "type more" row are role=presentation and the keyboard skips them.
 - MUST: `.at-combobox__input` has `id` or `aria-label` or `aria-labelledby` — combobox input needs a label (AT-ARIA-01)
 
 ## Without JavaScript
 
-<input list> with a <datalist> gives native suggestions.
+<input list> with a <datalist> gives native suggestions. A select.at-combobox__native stays a plain <select> and submits the same value.
 
 ## Common mistakes
 

@@ -87,3 +87,21 @@
   color: var(--at-color-link);
   font-size: var(--at-font-size-sm);
 }
+/* Drag and drop (at-drag-handle): the page's script sets the states on items. */
+.at-list__item[data-dragging] {
+  position: relative;
+  z-index: 1;
+  background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-md);
+  opacity: 0.86;
+}
+.at-list__item[data-drop-target]:not([data-drop]),
+.at-list__item[data-drop="before"] {
+  box-shadow: inset 0 2px 0 var(--at-color-primary);
+}
+.at-list__item[data-drop="after"] {
+  box-shadow: inset 0 -2px 0 var(--at-color-primary);
+}
+.at-list__item[data-drop="inside"] {
+  background-color: var(--at-color-primary-light);
+}

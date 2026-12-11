@@ -1,15 +1,39 @@
-import type { HTMLAttributes } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
+import { Icon } from "@adtrue/icons";
 import { cx } from "../utils/cx";
 import { part } from "../utils/part";
 
 export interface MediaThumbProps extends HTMLAttributes<HTMLElement> {
-  shape?: "square" | "portrait";
+  /** Frame shape. "audio" drops the ratio for an <audio> player. */
+  shape?: "square" | "portrait" | "audio";
+  /** Processing (transcode) or error: pair it with MediaStatus inside the frame. */
+  status?: "processing" | "error";
 }
 /** Video or image preview (16:9 by default) in a <figure>. */
-export function MediaThumb({ shape, className, ...rest }: MediaThumbProps) {
-  return <figure className={cx("at-media", shape && `at-media--${shape}`, className)} {...rest} />;
+export function MediaThumb({ shape, status, className, ...rest }: MediaThumbProps) {
+  return <figure className={cx("at-media", shape && `at-media--${shape}`, status && `at-media--${status}`, className)} {...rest} />;
 }
 export const MediaFrame = part("at-media__frame", "div", "MediaFrame");
 export const MediaImage = part("at-media__image", "img", "MediaImage");
+/** A <video> preview: give it aria-label (alt does not apply). */
+export const MediaVideo = part("at-media__image", "video", "MediaVideo");
+/** An <audio> player: use it with shape="audio" and give it aria-label. */
+export const MediaAudio = part("at-media__image", "audio", "MediaAudio");
 export const MediaBadge = part("at-media__badge", "span", "MediaBadge");
 export const MediaTitle = part("at-media__title", "figcaption", "MediaTitle");
+
+export interface MediaStatusProps extends HTMLAttributes<HTMLSpanElement> {
+  /** Spinner for processing, warning icon for error. Default "processing". */
+  status?: "processing" | "error";
+  /** Default "Đang transcode" / "Không transcode được". */
+  children?: ReactNode;
+}
+/** The status layer over the frame (role="status"). */
+export function MediaStatus({ status = "processing", children, className, ...rest }: MediaStatusProps) {
+  return (
+    <span className={cx("at-media__status", className)} role="status" {...rest}>
+      {status === "error" ? <Icon name="alert-triangle" size={20} /> : <span className="at-spinner" aria-hidden="true" />}
+      {children ?? (status === "error" ? "Không transcode được" : "Đang transcode")}
+    </span>
+  );
+}

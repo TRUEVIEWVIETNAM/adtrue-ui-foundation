@@ -27,6 +27,8 @@ describe("@adtrue/css dist", () => {
   it("font urls are relative and exist", () => {
     for (const f of cssFiles()) {
       for (const m of read(f).matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) {
+        // Inline data (icon masks) is not a file.
+        if (m[1].startsWith("data:")) continue;
         expect(existsSync(resolve(dirname(join(dist, f)), m[1])), `${f}: ${m[1]}`).toBe(true);
       }
     }

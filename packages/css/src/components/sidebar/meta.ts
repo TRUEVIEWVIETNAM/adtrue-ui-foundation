@@ -37,6 +37,10 @@ export default defineComponent({
     "item",
     "label",
     "count",
+    "group",
+    "chevron",
+    "sub",
+    "subitem",
     "footer",
     "toggle",
     "tooltip",
@@ -93,13 +97,20 @@ export default defineComponent({
   "a11y": [
     "Mark the active item with aria-current=\"page\".",
     "Section titles are plain text, not headings, so the nav stays one list for screen readers.",
-    "Focus ring uses color-sidebar-focus-ring for contrast on navy."
+    "Focus ring uses color-sidebar-focus-ring for contrast on navy.",
+    "Groups are native <details>: the summary is keyboard-operable and announces expanded / collapsed. Mark the current subitem with aria-current=\"page\" and print `open` on its group.",
+    "In the rail (collapsed sidebar) a group opens as a flyout on hover or focus; Esc closes it and returns focus to the group."
   ],
   "mistakes": [
     {
       "bad": "<a class=\"at-sidebar__item at-sidebar__item--active\">",
       "good": "<a class=\"at-sidebar__item\" aria-current=\"page\">",
       "why": "State lives in ARIA, not in classes."
+    },
+    {
+      "bad": "A group as a button that toggles a hidden <div> with JavaScript",
+      "good": "<details class=\"at-sidebar__group\" open><summary class=\"at-sidebar__item\">…</summary><ul class=\"at-sidebar__sub\">…</ul></details>",
+      "why": "details works without JS, keeps its state on reload when the server prints open, and the shell turns it into a flyout in the rail."
     }
   ],
   "modifiers": [],
@@ -128,6 +139,14 @@ export default defineComponent({
       },
       "file": "longtext.html",
       "longText": true
+    },
+    {
+      "id": "groups",
+      "title": {
+        "vi": "Nhóm nhiều cấp",
+        "en": "Groups"
+      },
+      "file": "groups.html"
     }
   ]
 });

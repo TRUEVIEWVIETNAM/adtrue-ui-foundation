@@ -60,6 +60,8 @@ try {
   if (existsSync(sprite)) {
     mkdirSync(join(dist, "icons"), { recursive: true });
     copyFileSync(sprite, join(dist, "icons", "sprite.svg"));
+    // Icons as CSS variables + .at-icon-mask: a separate file, not part of adtrue.css.
+    if (existsSync(join(dirname(sprite), "adtrue-icons.css"))) copyFileSync(join(dirname(sprite), "adtrue-icons.css"), join(dist, "adtrue-icons.css"));
     // Tabler Icons license (MIT) next to the sprite.
     copyFileSync(join(dirname(sprite), "LICENSE"), join(dist, "icons", "LICENSE"));
   }

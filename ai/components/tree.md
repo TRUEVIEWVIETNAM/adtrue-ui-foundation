@@ -49,6 +49,39 @@ Expandable hierarchy built on <details>.
 </ul>
 ```
 
+### Checks and row actions
+
+```html
+<ul class="at-tree" id="tc" aria-label="Chọn màn hình" data-at-tree data-at-tree-check>
+  <li class="at-tree__item"><input class="at-tree__check" type="checkbox" aria-label="Hà Nội"><details class="at-tree__group" open><summary class="at-tree__label">Hà Nội<span class="at-tree__count">2</span></summary>
+    <ul class="at-tree__children">
+      <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="screens[]" value="vincom">Vincom Bà Triệu · LED 01<span class="at-tree__actions"><button class="at-icon-btn at-icon-btn--subtle at-icon-btn--xs" type="button" aria-label="Sửa Vincom Bà Triệu"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-pencil"/></svg></button><button class="at-icon-btn at-icon-btn--subtle at-icon-btn--xs" type="button" aria-label="Xoá Vincom Bà Triệu"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-trash"/></svg></button></span></label></li>
+      <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="screens[]" value="royal" checked>Royal City · LCD 04<span class="at-tree__actions"><button class="at-icon-btn at-icon-btn--subtle at-icon-btn--xs" type="button" aria-label="Sửa Royal City"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-pencil"/></svg></button><button class="at-icon-btn at-icon-btn--subtle at-icon-btn--xs" type="button" aria-label="Xoá Royal City"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-trash"/></svg></button></span></label></li>
+    </ul></details></li>
+  <li class="at-tree__item"><input class="at-tree__check" type="checkbox" aria-label="TP.HCM"><details class="at-tree__group" open><summary class="at-tree__label">TP.HCM<span class="at-tree__count">2</span></summary>
+    <ul class="at-tree__children">
+      <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="screens[]" value="aeon">Aeon Tân Phú · Kiosk 03</label></li>
+      <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="screens[]" value="landmark">Landmark 81 · LED 02</label></li>
+    </ul></details></li>
+</ul>
+```
+
+### Single select
+
+```html
+<ul class="at-tree" id="ts" aria-label="Phát trên" data-at-tree data-at-tree-select="single">
+  <li class="at-tree__item"><details class="at-tree__group" open><summary class="at-tree__label" data-value="hn">Hà Nội</summary>
+    <ul class="at-tree__children">
+      <li class="at-tree__item"><span class="at-tree__leaf" data-value="vincom">Vincom Bà Triệu · LED 01</span></li>
+      <li class="at-tree__item"><span class="at-tree__leaf" data-value="royal" data-selected>Royal City · LCD 04</span></li>
+    </ul></details></li>
+  <li class="at-tree__item"><details class="at-tree__group"><summary class="at-tree__label" data-value="hcm">TP.HCM</summary>
+    <ul class="at-tree__children">
+      <li class="at-tree__item"><span class="at-tree__leaf" data-value="aeon">Aeon Tân Phú · Kiosk 03</span></li>
+    </ul></details></li>
+</ul>
+```
+
 ## React
 
 Import from `@adtrue/react`: `Tree`, `TreeGroup`, `TreeLeaf`.
@@ -92,18 +125,69 @@ export default function Example() {
 }
 ```
 
+### Checks and row actions (React)
+
+```tsx
+import { IconButton, Tree, TreeGroup, TreeLeaf } from "@adtrue/react";
+
+const actions = (name: string) => (
+  <>
+    <IconButton icon="pencil" variant="subtle" size="xs" label={`Sửa ${name}`} />
+    <IconButton icon="trash" variant="subtle" size="xs" label={`Xoá ${name}`} />
+  </>
+);
+
+export default function Example() {
+  return (
+    <Tree id="tc" aria-label="Chọn màn hình" check>
+      <TreeGroup label="Hà Nội" checkbox count={2} defaultOpen>
+        <TreeLeaf check={{ name: "screens[]", value: "vincom" }} actions={actions("Vincom Bà Triệu")}>Vincom Bà Triệu · LED 01</TreeLeaf>
+        <TreeLeaf check={{ name: "screens[]", value: "royal", defaultChecked: true }} actions={actions("Royal City")}>Royal City · LCD 04</TreeLeaf>
+      </TreeGroup>
+      <TreeGroup label="TP.HCM" checkbox count={2} defaultOpen>
+        <TreeLeaf check={{ name: "screens[]", value: "aeon" }}>Aeon Tân Phú · Kiosk 03</TreeLeaf>
+        <TreeLeaf check={{ name: "screens[]", value: "landmark" }}>Landmark 81 · LED 02</TreeLeaf>
+      </TreeGroup>
+    </Tree>
+  );
+}
+```
+
+### Single select (React)
+
+```tsx
+import { Tree, TreeGroup, TreeLeaf } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Tree id="ts" aria-label="Phát trên" select="single">
+      <TreeGroup label="Hà Nội" value="hn" defaultOpen>
+        <TreeLeaf value="vincom">Vincom Bà Triệu · LED 01</TreeLeaf>
+        <TreeLeaf value="royal" selected>Royal City · LCD 04</TreeLeaf>
+      </TreeGroup>
+      <TreeGroup label="TP.HCM" value="hcm">
+        <TreeLeaf value="aeon">Aeon Tân Phú · Kiosk 03</TreeLeaf>
+      </TreeGroup>
+    </Tree>
+  );
+}
+```
+
 ### Props of `Tree`
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `"aria-label"` | `string` | yes | Defines a string value that labels the current element. |
+| `check` | `boolean` | no | Checkboxes tick whole branches; partial branches show indeterminate (data-at-tree-check). |
+| `select` | `"single"` | no | "single": rows with a value are options; one is selected (data-at-tree-select). |
+| `onValueChange` | `(value: string[] \| string) => void` | no | check: the ticked leaf values; select: the picked value. |
 
 Also accepts: `HTMLAttributes<HTMLUListElement>` (passed to the underlying element).
 
 ## Variants
 
 - Modifiers: none
-- Elements: `at-tree__item`, `at-tree__group`, `at-tree__label`, `at-tree__children`, `at-tree__leaf`
+- Elements: `at-tree__item`, `at-tree__group`, `at-tree__label`, `at-tree__children`, `at-tree__leaf`, `at-tree__check`, `at-tree__count`, `at-tree__actions`
 
 ## States
 
@@ -112,6 +196,9 @@ Also accepts: `HTMLAttributes<HTMLUListElement>` (passed to the underlying eleme
 ## Accessibility
 
 - With JS: role=tree/treeitem/group, aria-expanded, aria-level; Arrow keys move, Right/Left expand/collapse.
+- data-at-tree-check: rows carry aria-checked (true / false / mixed), Space ticks the focused row; the checkboxes leave the tab order and the accessibility tree (the tree is one tab stop). Put a group's checkbox before its <details>, not inside the summary, and give it an aria-label.
+- data-at-tree-select="single": rows with data-value carry aria-selected; click, Enter or Space picks one and at:change reports its data-value.
+- Row actions (at-tree__actions) show on hover and keyboard focus, and always on touch screens; each icon button needs an aria-label that names the row.
 - MUST: `.at-tree` has `aria-label` or `aria-labelledby` — tree needs a name (AT-ARIA-01)
 
 ## Without JavaScript

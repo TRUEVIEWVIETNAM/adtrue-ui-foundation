@@ -73,3 +73,89 @@
     min-height: 44px;
   }
 }
+/* Checkbox in a row (data-at-tree-check ticks branches); count badge and row actions at the end. */
+.at-tree__check {
+  flex: none;
+  width: var(--at-space-4);
+  height: var(--at-space-4);
+  margin: 0 var(--at-space-1) 0 0;
+  accent-color: var(--at-color-primary);
+  cursor: pointer;
+}
+/* A group's checkbox sits before its <details> (a checkbox inside <summary> would be nested interactive content). */
+.at-tree__item:has(> .at-tree__check) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+.at-tree__item > .at-tree__check {
+  margin: var(--at-space-2) 0 0 var(--at-space-2);
+}
+.at-tree__count {
+  flex: none;
+  margin: 0 0 0 auto;
+  padding: 0 var(--at-space-2);
+  border-radius: var(--at-radius-full);
+  background-color: var(--at-color-surface-subtle);
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-xs);
+}
+.at-tree__actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--at-space-1);
+  margin: calc(-1 * var(--at-space-1)) 0 calc(-1 * var(--at-space-1)) auto;
+  opacity: 0;
+  transition: opacity var(--at-duration-fast) var(--at-easing-standard);
+}
+.at-tree__count + .at-tree__actions {
+  margin-left: var(--at-space-1);
+}
+.at-tree__label:hover > .at-tree__actions,
+.at-tree__leaf:hover > .at-tree__actions,
+.at-tree__label:focus-within > .at-tree__actions,
+.at-tree__leaf:focus-within > .at-tree__actions {
+  opacity: 1;
+}
+/* Touch screens have no hover: actions stay visible. */
+@media (hover: none) {
+  .at-tree__actions {
+    opacity: 1;
+  }
+}
+.at-tree__label[aria-selected="true"],
+.at-tree__leaf[aria-selected="true"],
+.at-tree__label[data-selected],
+.at-tree__leaf[data-selected] {
+  background-color: var(--at-color-surface-selected);
+  font-weight: var(--at-font-weight-medium);
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-tree__actions {
+    transition: none;
+  }
+}
+/* Drag and drop (at-drag-handle): the page's script sets the states on at-tree__item. */
+.at-tree__item[data-dragging] > .at-tree__leaf,
+.at-tree__item[data-dragging] > .at-tree__group > .at-tree__label {
+  background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-md);
+  opacity: 0.86;
+}
+.at-tree__item[data-drop-target]:not([data-drop]) > .at-tree__leaf,
+.at-tree__item[data-drop-target]:not([data-drop]) > .at-tree__group > .at-tree__label,
+.at-tree__item[data-drop="before"] > .at-tree__leaf,
+.at-tree__item[data-drop="before"] > .at-tree__group > .at-tree__label {
+  box-shadow: inset 0 2px 0 var(--at-color-primary);
+}
+.at-tree__item[data-drop="after"] > .at-tree__leaf,
+.at-tree__item[data-drop="after"] > .at-tree__group > .at-tree__label {
+  box-shadow: inset 0 -2px 0 var(--at-color-primary);
+}
+.at-tree__item[data-drop="inside"] > .at-tree__leaf,
+.at-tree__item[data-drop="inside"] > .at-tree__group > .at-tree__label {
+  background-color: var(--at-color-primary-light);
+}

@@ -9,6 +9,13 @@
 .at-combobox__input {
   padding-right: var(--at-space-3);
 }
+/* Single value from a <select>: shown as is without JS; the behavior hides it and builds the text input. */
+.at-combobox__native {
+  width: 100%;
+}
+.at-combobox__native[hidden] {
+  display: none;
+}
 .at-combobox__listbox {
   box-sizing: border-box;
   position: absolute;
@@ -65,4 +72,26 @@
 }
 .at-combobox__option[data-active] {
   box-shadow: inset 0 0 0 2px var(--at-color-focus-ring);
+}
+/* optgroup heading and the "type more" row: not options, the keyboard skips them. */
+.at-combobox__group {
+  margin: var(--at-space-1) 0 0;
+  padding: var(--at-space-1) var(--at-space-2) 0;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.at-combobox__group:first-child {
+  margin-top: 0;
+}
+.at-combobox__more {
+  margin: var(--at-space-1) 0 0;
+  padding: var(--at-space-2);
+  border-top: 1px solid var(--at-color-border);
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+  line-height: var(--at-line-height-sm);
 }

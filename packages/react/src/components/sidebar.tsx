@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, DetailsHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { Icon } from "@adtrue/icons";
 import { renderIcon, type IconSource } from "../utils/icon";
 import { cx } from "../utils/cx";
@@ -44,6 +44,48 @@ export function SidebarItem({ current, icon, count, asChild, children, className
   const props = { className: cx("at-sidebar__item", className), "aria-current": current ? ("page" as const) : undefined, ...rest };
   if (asChild) return <Slot {...props} wrap={body}>{children}</Slot>;
   return <a {...props}>{body(children)}</a>;
+}
+
+export interface SidebarGroupProps extends Omit<DetailsHTMLAttributes<HTMLDetailsElement>, "open"> {
+  /** The group label shown on its summary row. */
+  label: ReactNode;
+  /** Sprite name, or an icon element. */
+  icon?: IconSource;
+  /** Badge count after the label. */
+  count?: ReactNode;
+  /** Open on first render: set it on the group that holds the current page. */
+  defaultOpen?: boolean;
+  /** SidebarSubitem elements. */
+  children?: ReactNode;
+}
+/**
+ * A group of subitems (native <details>). In the rail (collapsed sidebar) the shell behavior shows the
+ * subitems as a flyout on hover / focus; Esc closes it.
+ */
+export function SidebarGroup({ label, icon, count, defaultOpen, children, className, ...rest }: SidebarGroupProps) {
+  return (
+    <details className={cx("at-sidebar__group", className)} open={defaultOpen || undefined} {...rest}>
+      <summary className="at-sidebar__item">
+        {renderIcon(icon, 20)}
+        {typeof label === "string" ? <SidebarLabel>{label}</SidebarLabel> : label}
+        {count != null && <SidebarCount>{count}</SidebarCount>}
+        <Icon name="chevron-down" size={16} className="at-sidebar__chevron" />
+      </summary>
+      <ul className="at-sidebar__sub">{children}</ul>
+    </details>
+  );
+}
+
+export interface SidebarSubitemProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  /** Marks the active page (aria-current="page"). */
+  current?: boolean;
+  /** Render the item on your own link element (e.g. next/link). */
+  asChild?: boolean;
+}
+/** A link inside SidebarGroup, rendered in its own list item. */
+export function SidebarSubitem({ current, asChild, children, className, ...rest }: SidebarSubitemProps) {
+  const props = { className: cx("at-sidebar__subitem", className), "aria-current": current ? ("page" as const) : undefined, ...rest };
+  return <li>{asChild ? <Slot {...props}>{children}</Slot> : <a {...props}>{children}</a>}</li>;
 }
 
 export interface SidebarToggleProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type"> {

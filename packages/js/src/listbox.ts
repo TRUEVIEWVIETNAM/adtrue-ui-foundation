@@ -5,14 +5,24 @@ import { fold } from "./text";
 let uid = 0;
 export const nextId = (p: string) => `${p}-${++uid}`;
 
+/** An option with a value apart from its text, and an optional group heading (optgroup label). */
+export interface ListItem {
+  value: string;
+  label: string;
+  group?: string;
+}
+
 export interface ListboxOptions {
   /** Called after the user picks an option (already applied). */
   onChange?: (value: string) => void;
   root: string;
   input: HTMLInputElement | HTMLTextAreaElement;
   container: HTMLElement;
-  /** Options for the current query. */
-  items: (query: string) => string[];
+  /** Options for the current query: plain strings (value = text) or items with a value and a group. */
+  items: (query: string) => Array<string | ListItem>;
+  /** Render at most this many options; a last row then says `moreLabel`. */
+  limit?: number;
+  moreLabel?: string;
   isSelected?: (value: string) => boolean;
   onPick: (value: string) => void;
   multiselectable?: boolean;
@@ -57,22 +67,40 @@ export function listbox(o: ListboxOptions) {
   const render = (query: string) => {
     list.innerHTML = "";
     const q = fold(query.trim());
-    o.items(query).forEach((value, i) => {
+    const all = o.items(query).map((x) => (typeof x === "string" ? { value: x, label: x } : x));
+    const shown = o.limit != null ? all.slice(0, o.limit) : all;
+    let group: string | undefined;
+    shown.forEach(({ value, label, group: g }, i) => {
+      if (g && g !== group) {
+        const head = document.createElement("li");
+        head.className = `${o.root}__group`;
+        head.setAttribute("role", "presentation");
+        head.textContent = g;
+        list.append(head);
+      }
+      group = g;
       const li = document.createElement("li");
       li.className = `${o.root}__option`;
       li.id = `${list.id}-${i}`;
       li.setAttribute("role", "option");
       li.dataset.value = value;
       li.setAttribute("aria-selected", String(o.isSelected?.(value) ?? false));
-      const at = q ? fold(value).indexOf(q) : -1;
+      const at = q ? fold(label).indexOf(q) : -1;
       if (o.highlight && at >= 0) {
         const mark = document.createElement("mark");
         mark.className = `${o.root}__match`;
-        mark.textContent = value.slice(at, at + q.length);
-        li.append(value.slice(0, at), mark, value.slice(at + q.length));
-      } else li.textContent = value;
+        mark.textContent = label.slice(at, at + q.length);
+        li.append(label.slice(0, at), mark, label.slice(at + q.length));
+      } else li.textContent = label;
       list.append(li);
     });
+    if (shown.length < all.length && o.moreLabel) {
+      const more = document.createElement("li");
+      more.className = `${o.root}__more`;
+      more.setAttribute("role", "presentation");
+      more.textContent = o.moreLabel.replace("{n}", String(all.length - shown.length));
+      list.append(more);
+    }
     active = -1;
     o.input.removeAttribute("aria-activedescendant");
   };

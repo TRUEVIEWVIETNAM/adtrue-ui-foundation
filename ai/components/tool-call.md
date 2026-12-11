@@ -67,11 +67,11 @@ export default function Example() {
 |---|---|---|---|
 | `name` | `string` | yes | Tool name (monospace). |
 | `title` | `string` | no | Readable step name ("Tìm màn hình"); the tool name then shows muted beside it. |
-| `status` | `"running" \| "done" \| "error"` | yes |  |
+| `status` | `"error" \| "running" \| "done"` | yes |  |
 | `time` | `ReactNode` | no | Duration ("0,4 giây"). |
 | `io` | `string` | no | Input/output shown when expanded (plain text, monospace). Use children for richer content. |
 | `label` | `string` | no | Visually hidden lead-in so the step reads as a sentence. |
-| `statusLabels` | `Partial<Record<"running" \| "done" \| "error", string>>` | no |  |
+| `statusLabels` | `Partial<Record<"error" \| "running" \| "done", string>>` | no |  |
 | `nameProps` | `HTMLAttributes<HTMLSpanElement>` | no |  |
 
 Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "name" | "title">` (passed to the underlying element).

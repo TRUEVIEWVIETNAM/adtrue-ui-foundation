@@ -162,3 +162,27 @@ describe("input actions", () => {
     expect(scanFile("a.html", html)).toEqual([]);
   });
 });
+
+describe("media video and audio (C2)", () => {
+  const frame = (inner: string) => `<figure class="at-media"><div class="at-media__frame">${inner}</div><figcaption class="at-media__title">a.mp4</figcaption></figure>`;
+  it("video and audio need aria-label or aria-labelledby, not alt", () => {
+    expect(find("a.html", frame('<video class="at-media__image" src="a.mp4" controls></video>'), "AT-ARIA-01")).toHaveLength(1);
+    expect(find("a.html", frame('<audio class="at-media__image" src="a.mp3" controls></audio>'), "AT-ARIA-01")).toHaveLength(1);
+    expect(find("a.html", frame('<video class="at-media__image" src="a.mp4" controls aria-label="Xem trước"></video>'), "AT-ARIA-01")).toEqual([]);
+    expect(find("a.html", frame('<video class="at-media__image" src="a.mp4" controls aria-labelledby="t"></video>'), "AT-ARIA-01")).toEqual([]);
+    expect(find("a.html", frame('<img class="at-media__image" src="a.png">'), "AT-ARIA-01")).toHaveLength(1);
+  });
+  it("the status overlay and its states are known classes", () => {
+    const html = `<figure class="at-media at-media--processing"><div class="at-media__frame"><img class="at-media__image" src="a.png" alt=""><span class="at-media__status" role="status">Đang transcode</span></div><figcaption class="at-media__title">a.mp4</figcaption></figure>`;
+    expect(find("a.html", html, "AT-CLASS-01")).toEqual([]);
+    expect(find("a.html", html.replace("--processing", "--error"), "AT-CLASS-01")).toEqual([]);
+    expect(find("a.html", html.replace("--processing", "--audio"), "AT-CLASS-01")).toEqual([]);
+  });
+});
+
+describe("decorative spinner (C2)", () => {
+  it("an aria-hidden spinner inside a status needs no role", () => {
+    expect(find("a.html", '<span role="status"><span class="at-spinner" aria-hidden="true"></span>Đang tải</span>', "AT-ARIA-01")).toEqual([]);
+    expect(find("a.html", '<span class="at-spinner"></span>', "AT-ARIA-01")).toHaveLength(1);
+  });
+});

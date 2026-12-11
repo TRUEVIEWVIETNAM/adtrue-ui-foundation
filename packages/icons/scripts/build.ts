@@ -2,7 +2,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildSprite } from "./sprite";
+import { buildIconsCss, buildSprite } from "./sprite";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
@@ -12,6 +12,7 @@ const names: string[] = JSON.parse(readFileSync(join(root, "icons.json"), "utf8"
 
 mkdirSync(join(root, "dist"), { recursive: true });
 writeFileSync(join(root, "dist", "sprite.svg"), buildSprite(names, source));
+writeFileSync(join(root, "dist", "adtrue-icons.css"), buildIconsCss(names, source));
 // Tabler Icons are MIT licensed: the license travels with the sprite.
 copyFileSync(join(source, "..", "..", "LICENSE"), join(root, "dist", "LICENSE"));
 writeFileSync(

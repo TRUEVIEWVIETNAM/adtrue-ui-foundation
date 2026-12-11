@@ -244,7 +244,14 @@ import { Icon } from "@adtrue/icons";
 <Icon name="search" label="Search" />
 ```
 
-Available names: `layout-dashboard`, `robot`, `photo-video`, `playlist`, `calendar-month`, `inbox`, `device-desktop`, `devices`, `chart-bar`, `settings`, `user`, `users`, `building`, `history`, `search`, `plus`, `pencil`, `trash`, `download`, `upload`, `filter`, `dots-vertical`, `chevron-left`, `chevron-right`, `chevron-down`, `chevron-up`, `bell`, `x`, `check`, `info-circle`, `alert-triangle`, `alert-circle`, `circle-check`, `menu-2`, `eye`, `eye-off`, `send`, `player-stop`, `paperclip`, `copy`, `thumb-up`, `thumb-down`, `tool`, `file-text`, `table`, `file-type-pdf`, `file`, `dots`, `calendar-time`, `calendar-event`, `id`, `login-2`, `shield-check`, `mail`, `player-play`, `layout-sidebar-left-collapse`, `logout`, `sun`, `moon`.
+Where an `<svg>` cannot go (labels whose markup a CMS filters, `::before` icons), load `adtrue-icons.css` (a separate file, not in `adtrue.css`): every sprite icon as `--at-icon-<name>` (a data URI); `.at-icon-mask` (in `adtrue.css`) paints `var(--at-icon)` in `currentColor` at `--at-icon-size` (default 20px). Keep the sprite wherever an `<svg>` can go.
+
+```html
+<link rel="stylesheet" href="/adtrue-ui/adtrue-icons.css">
+<span class="at-icon-mask" style="--at-icon: var(--at-icon-pencil)" aria-hidden="true"></span>
+```
+
+Available names: `layout-dashboard`, `robot`, `photo-video`, `playlist`, `calendar-month`, `inbox`, `device-desktop`, `devices`, `chart-bar`, `settings`, `user`, `users`, `building`, `history`, `search`, `plus`, `pencil`, `trash`, `download`, `upload`, `filter`, `dots-vertical`, `chevron-left`, `chevron-right`, `chevron-down`, `chevron-up`, `bell`, `x`, `check`, `info-circle`, `alert-triangle`, `alert-circle`, `circle-check`, `menu-2`, `eye`, `eye-off`, `send`, `player-stop`, `paperclip`, `copy`, `thumb-up`, `thumb-down`, `tool`, `file-text`, `table`, `file-type-pdf`, `file`, `dots`, `calendar-time`, `calendar-event`, `id`, `login-2`, `shield-check`, `mail`, `player-play`, `layout-sidebar-left-collapse`, `logout`, `sun`, `moon`, `grip-vertical`.
 
 ## Primitive scales (do not use directly)
 

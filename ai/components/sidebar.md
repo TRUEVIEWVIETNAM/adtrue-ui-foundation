@@ -57,9 +57,34 @@ The navy main navigation that carries the AdTRUE identity.
 </aside>
 ```
 
+### Groups
+
+```html
+<aside class="at-sidebar" aria-label="Điều hướng chính">
+  <nav class="at-sidebar__nav" aria-label="Menu">
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-dashboard"/></svg><span class="at-sidebar__label">Tổng quan</span></a>
+    <details class="at-sidebar__group" open>
+      <summary class="at-sidebar__item"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg><span class="at-sidebar__label">Thiết bị</span><svg class="at-icon at-sidebar__chevron" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-down"/></svg></summary>
+      <ul class="at-sidebar__sub">
+        <li><a class="at-sidebar__subitem" href="#" aria-current="page">Màn hình</a></li>
+        <li><a class="at-sidebar__subitem" href="#">Nhóm màn hình</a></li>
+        <li><a class="at-sidebar__subitem" href="#">Lịch bảo trì</a></li>
+      </ul>
+    </details>
+    <details class="at-sidebar__group">
+      <summary class="at-sidebar__item"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chart-bar"/></svg><span class="at-sidebar__label">Báo cáo</span><svg class="at-icon at-sidebar__chevron" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-down"/></svg></summary>
+      <ul class="at-sidebar__sub">
+        <li><a class="at-sidebar__subitem" href="#">Lượt phát</a></li>
+        <li><a class="at-sidebar__subitem" href="#">Doanh thu</a></li>
+      </ul>
+    </details>
+  </nav>
+</aside>
+```
+
 ## React
 
-Import from `@adtrue/react`: `Sidebar`, `SidebarBrand`, `SidebarLogo`, `SidebarLogoMark`, `SidebarNav`, `SidebarSection`, `SidebarLabel`, `SidebarCount`, `SidebarFooter`, `SidebarClose`, `SidebarItem`, `SidebarToggle`.
+Import from `@adtrue/react`: `Sidebar`, `SidebarBrand`, `SidebarLogo`, `SidebarLogoMark`, `SidebarNav`, `SidebarSection`, `SidebarLabel`, `SidebarCount`, `SidebarFooter`, `SidebarClose`, `SidebarItem`, `SidebarGroup`, `SidebarSubitem`, `SidebarToggle`.
 Server-safe: no hooks and no JavaScript; use it in React Server Components.
 
 ```tsx
@@ -77,6 +102,31 @@ import { DemoSidebar } from "../_shared/layout";
 
 export default function Example() {
   return <DemoSidebar id="at-nav-2" />;
+}
+```
+
+### Groups (React)
+
+```tsx
+import { Sidebar, SidebarGroup, SidebarItem, SidebarNav, SidebarSubitem } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Sidebar aria-label="Điều hướng chính">
+      <SidebarNav aria-label="Menu">
+        <SidebarItem href="#" icon="layout-dashboard">Tổng quan</SidebarItem>
+        <SidebarGroup label="Thiết bị" icon="device-desktop" defaultOpen>
+          <SidebarSubitem href="#" current>Màn hình</SidebarSubitem>
+          <SidebarSubitem href="#">Nhóm màn hình</SidebarSubitem>
+          <SidebarSubitem href="#">Lịch bảo trì</SidebarSubitem>
+        </SidebarGroup>
+        <SidebarGroup label="Báo cáo" icon="chart-bar">
+          <SidebarSubitem href="#">Lượt phát</SidebarSubitem>
+          <SidebarSubitem href="#">Doanh thu</SidebarSubitem>
+        </SidebarGroup>
+      </SidebarNav>
+    </Sidebar>
+  );
 }
 ```
 
@@ -151,7 +201,7 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 ## Variants
 
 - Modifiers: none
-- Elements: `at-sidebar__brand`, `at-sidebar__logo`, `at-sidebar__logo-mark`, `at-sidebar__nav`, `at-sidebar__section`, `at-sidebar__item`, `at-sidebar__label`, `at-sidebar__count`, `at-sidebar__footer`, `at-sidebar__toggle`, `at-sidebar__tooltip`, `at-sidebar__close`
+- Elements: `at-sidebar__brand`, `at-sidebar__logo`, `at-sidebar__logo-mark`, `at-sidebar__nav`, `at-sidebar__section`, `at-sidebar__item`, `at-sidebar__label`, `at-sidebar__count`, `at-sidebar__group`, `at-sidebar__chevron`, `at-sidebar__sub`, `at-sidebar__subitem`, `at-sidebar__footer`, `at-sidebar__toggle`, `at-sidebar__tooltip`, `at-sidebar__close`
 
 ## States
 
@@ -162,6 +212,8 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 - Mark the active item with aria-current="page".
 - Section titles are plain text, not headings, so the nav stays one list for screen readers.
 - Focus ring uses color-sidebar-focus-ring for contrast on navy.
+- Groups are native <details>: the summary is keyboard-operable and announces expanded / collapsed. Mark the current subitem with aria-current="page" and print `open` on its group.
+- In the rail (collapsed sidebar) a group opens as a flyout on hover or focus; Esc closes it and returns focus to the group.
 - MUST: `.at-sidebar` has `aria-label` or `aria-labelledby` — sidebar needs an accessible name (AT-ARIA-01)
 - MUST: `.at-sidebar__nav` has `aria-label` or `aria-labelledby` — sidebar nav needs an accessible name (AT-ARIA-01)
 - MUST: `.at-sidebar__logo` has `alt` — logo needs alt text (AT-ARIA-01)
@@ -177,3 +229,6 @@ Fully static; on phones it opens through the app shell's :target link.
 - Wrong: `<a class="at-sidebar__item at-sidebar__item--active">`
   Right: `<a class="at-sidebar__item" aria-current="page">`
   Why: State lives in ARIA, not in classes.
+- Wrong: `A group as a button that toggles a hidden <div> with JavaScript`
+  Right: `<details class="at-sidebar__group" open><summary class="at-sidebar__item">…</summary><ul class="at-sidebar__sub">…</ul></details>`
+  Why: details works without JS, keeps its state on reload when the server prints open, and the shell turns it into a flyout in the rail.

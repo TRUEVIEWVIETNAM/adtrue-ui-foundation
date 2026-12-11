@@ -27,9 +27,20 @@ Video or image preview in 16:9, square or portrait.
 <div class="at-grid at-grid--cols-3"><figure class="at-media at-media--square"><div class="at-media__frame"><img class="at-media__image" src="/adtrue-ui/brand/logo.png" alt="Ảnh xem trước"><span class="at-media__badge">00:15</span></div><figcaption class="at-media__title" data-at-longtext>Khuyến mãi Tết 2027.mp4</figcaption></figure><figure class="at-media at-media--portrait"><div class="at-media__frame"><img class="at-media__image" src="/adtrue-ui/brand/logo.png" alt="Ảnh xem trước"><span class="at-media__badge">00:15</span></div><figcaption class="at-media__title" data-at-longtext>Khuyến mãi Tết 2027.mp4</figcaption></figure></div>
 ```
 
+### Video, audio and status
+
+```html
+<div class="at-grid at-grid--cols-3">
+  <figure class="at-media"><div class="at-media__frame"><video class="at-media__image" aria-label="Xem trước Khuyến mãi Tết 2027.mp4" poster="/adtrue-ui/brand/logo.png" controls preload="none"></video></div><figcaption class="at-media__title">Khuyến mãi Tết 2027.mp4</figcaption></figure>
+  <figure class="at-media at-media--audio"><div class="at-media__frame"><audio class="at-media__image" aria-label="Nghe thử Nhạc nền sảnh.mp3" controls preload="none"></audio></div><figcaption class="at-media__title">Nhạc nền sảnh.mp3</figcaption></figure>
+  <figure class="at-media at-media--processing"><div class="at-media__frame"><span class="at-media__status" role="status"><span class="at-spinner" aria-hidden="true"></span>Đang transcode</span></div><figcaption class="at-media__title">Video sự kiện.mov</figcaption></figure>
+  <figure class="at-media at-media--error"><div class="at-media__frame"><span class="at-media__status" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg>Không transcode được</span></div><figcaption class="at-media__title">Clip lỗi.avi</figcaption></figure>
+</div>
+```
+
 ## React
 
-Import from `@adtrue/react`: `MediaThumb`, `MediaFrame`, `MediaImage`, `MediaBadge`, `MediaTitle`.
+Import from `@adtrue/react`: `MediaThumb`, `MediaFrame`, `MediaImage`, `MediaVideo`, `MediaAudio`, `MediaBadge`, `MediaTitle`, `MediaStatus`.
 Server-safe: no hooks and no JavaScript; use it in React Server Components.
 
 ```tsx
@@ -70,18 +81,49 @@ export default function Example() {
 }
 ```
 
+### Video, audio and status (React)
+
+```tsx
+import { ADTRUE_UI_BASE } from "@adtrue/icons";
+import { Grid, MediaAudio, MediaFrame, MediaStatus, MediaThumb, MediaTitle, MediaVideo } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Grid cols={3}>
+      <MediaThumb>
+        <MediaFrame><MediaVideo aria-label="Xem trước Khuyến mãi Tết 2027.mp4" poster={`${ADTRUE_UI_BASE}/brand/logo.png`} controls preload="none" /></MediaFrame>
+        <MediaTitle>Khuyến mãi Tết 2027.mp4</MediaTitle>
+      </MediaThumb>
+      <MediaThumb shape="audio">
+        <MediaFrame><MediaAudio aria-label="Nghe thử Nhạc nền sảnh.mp3" controls preload="none" /></MediaFrame>
+        <MediaTitle>Nhạc nền sảnh.mp3</MediaTitle>
+      </MediaThumb>
+      <MediaThumb status="processing">
+        <MediaFrame><MediaStatus /></MediaFrame>
+        <MediaTitle>Video sự kiện.mov</MediaTitle>
+      </MediaThumb>
+      <MediaThumb status="error">
+        <MediaFrame><MediaStatus status="error" /></MediaFrame>
+        <MediaTitle>Clip lỗi.avi</MediaTitle>
+      </MediaThumb>
+    </Grid>
+  );
+}
+```
+
 ### Props of `MediaThumb`
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `shape` | `"square" \| "portrait"` | no |  |
+| `shape` | `"square" \| "portrait" \| "audio"` | no | Frame shape. "audio" drops the ratio for an <audio> player. |
+| `status` | `"processing" \| "error"` | no | Processing (transcode) or error: pair it with MediaStatus inside the frame. |
 
 Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-media--square`, `at-media--portrait`
-- Elements: `at-media__frame`, `at-media__image`, `at-media__badge`, `at-media__title`
+- Modifiers: `at-media--square`, `at-media--portrait`, `at-media--audio`, `at-media--processing`, `at-media--error`
+- Elements: `at-media__frame`, `at-media__image`, `at-media__badge`, `at-media__status`, `at-media__title`
 
 ## States
 
@@ -89,7 +131,10 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Accessibility
 
-- MUST: `.at-media__image` has `alt` — thumbnail needs alt (AT-ARIA-01)
+- A <video> or <audio> preview takes aria-label (or aria-labelledby pointing at the title), not alt.
+- The status layer (at-media__status) has role="status" so screen readers hear "Đang transcode" or the error; its spinner is aria-hidden.
+- MUST: `.at-media__image:not(video, audio)` has `alt` — thumbnail needs alt (AT-ARIA-01)
+- MUST: `.at-media__image:is(video, audio)` has `aria-label` or `aria-labelledby` — video and audio need aria-label or aria-labelledby (alt does not apply) (AT-ARIA-01)
 
 ## Without JavaScript
 
@@ -97,4 +142,6 @@ Fully static.
 
 ## Common mistakes
 
-- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+- Wrong: `<video class="at-media__image" alt="Xem trước">`
+  Right: `<video class="at-media__image" aria-label="Xem trước" controls preload="metadata">`
+  Why: alt is ignored on video and audio; the name comes from aria-label.
