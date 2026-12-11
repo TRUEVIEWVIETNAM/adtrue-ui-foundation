@@ -243,6 +243,19 @@ rules.push({
 ruleById.set("AT-TOPBAR-01", rules[rules.length - 1]);
 
 rules.push({
+  id: "AT-IGNORE-01",
+  level: "warn",
+  category: "style",
+  title: "Ignore comments name real rule IDs",
+  statement: "An `adtrue-ui-ignore-next-line` comment SHOULD name only rule IDs the checker has (or none, to skip every rule on the next line); it MUST stay next to code that has a reason to keep the finding (code that removes legacy classes, a vendor snippet), never to silence a real fix.",
+  rationale: "A misspelt ID skips nothing and hides that the comment is stale.",
+  bad: "/* adtrue-ui-ignore-next-line AT-COLOUR-01 */\n.x { color: var(--at-color-text); }",
+  good: "/* adtrue-ui-ignore-next-line AT-COLOR-01 */\n.x { color: var(--at-color-text); }",
+  fix: "Use a rule ID listed in ai/rules.md, or no ID to skip every rule on the next line.",
+});
+ruleById.set("AT-IGNORE-01", rules[rules.length - 1]);
+
+rules.push({
   id: "AT-MIGRATE-01",
   level: "error",
   category: "migrate",

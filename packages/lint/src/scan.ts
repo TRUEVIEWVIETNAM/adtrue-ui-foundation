@@ -4,6 +4,7 @@ import postcssScss from "postcss-scss";
 import { checkClasses, checkStructure } from "./components";
 import { ICON_NAMES, iconFix } from "./icons";
 import { codeClassGroups, renamedFindings } from "./migrate";
+import { applyIgnoreComments, unknownIgnoreRules } from "./ignore-comments";
 import { ruleById } from "./rules";
 
 export interface Finding {
@@ -284,5 +285,5 @@ export function scanFile(path: string, raw: string): Finding[] {
   const renamed = renamedFindings(path, content);
   const names = new Set(renamed.map((f) => /"([^"]+)"/.exec(f.message)?.[1]));
   const kept = found.filter((f) => !(f.ruleId === "AT-CLASS-01" && [...names].some((n) => n && f.message.includes(`"${n}"`))));
-  return [...kept, ...renamed].sort((a, b) => a.line - b.line || a.column - b.column);
+  return applyIgnoreComments(raw, [...kept, ...renamed, ...unknownIgnoreRules(path, raw)]).sort((a, b) => a.line - b.line || a.column - b.column);
 }

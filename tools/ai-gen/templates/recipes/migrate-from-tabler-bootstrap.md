@@ -32,9 +32,24 @@ node vendor/adtrue-ui-{{VERSION}}/bin/adtrue-ui.mjs check sites/all/themes/<them
 
 A page is done when its files are clean (0 errors) in that output.
 
-Drupal's PHP files (`.inc`, `.module`, `.install`, `.theme`) are read like `.php`. Minified files (`*.min.css`, `*.min.js`) and `libraries/` folders (Tabler, other vendored code) are skipped. Skip more with `--ignore <glob>` (repeatable) or a `.adtrue-uiignore` file in the folder you run from, one glob per line, `#` for comments. A file you name on the command line is always checked.
+Drupal's PHP files (`.inc`, `.module`, `.install`, `.theme`) are read like `.php`. Minified files (`*.min.css`, `*.min.js`) and `libraries/` folders (Tabler, other vendored code) are skipped. Stylesheets and scripts whose first 1 KB holds a license header (`/*!`, `@license`, `@preserve`) are vendor libraries and are skipped too; the run ends with "skipped N vendor file(s) (license header)". Skip more with `--ignore <glob>` (repeatable) or a `.adtrue-uiignore` file in the folder you run from, one glob per line, `#` for comments. A file you name on the command line is always checked.
 
-It reads: `class="…"` attributes (also around inline PHP and escaped in PHP strings, `"<div class=\"card\">"`), FAPI and preprocess arrays (`'class' => array(…)`, `['class'][] = '…'`, `$variables['classes_array'][] = '…'`), jQuery `addClass` / `removeClass` / `toggleClass` / `hasClass` and `classList` calls, selectors in CSS files and in `<style>` blocks of templates, `var(--adtrue-…)`, HTML strings and class calls in `.js` files, and names built from a variable in a legacy family (`bg-<?php print $tone; ?>`, `'btn-' . $variant`, also `text-`, `badge-`, `alert-`).
+```text
+# .adtrue-uiignore
+sites/all/modules/custom/*/assets/vendor/
+sites/all/modules/custom/playlist_management/assets/lib/
+
+[legacy]
+# Files kept only for the old theme (Drupal's fallback theme) while pages move.
+sites/all/modules/custom/upload_content/css/content_form.css
+sites/all/modules/custom/upload_content/templates/upload-*.tpl.php
+```
+
+Files only the old theme loads cannot use `--at-*` tokens. Mark them under `[legacy]`, or put the comment `adtrue-ui: legacy-theme` in their first 20 lines: `--migrate` counts them apart ("legacy theme: N files, M findings", not errors, not in the clean ratio) and `check` skips them. Remove the mark when the old theme goes (section 5).
+
+Code that has a reason to keep a legacy name (it removes old classes, for example `array_diff($own, array('btn', 'btn-primary'))`) takes a comment on the line before it: `// adtrue-ui-ignore-next-line AT-MIGRATE-01`. Any comment form works (`//`, `/* */`, `<!-- -->`, `{# #}`, `<?php // ?>`); without a rule ID every rule is skipped on that one line. A rule ID the checker does not have is reported (AT-IGNORE-01).
+
+It reads: `class="…"` attributes (also around inline PHP and escaped in PHP strings, `"<div class=\"card\">"`), FAPI and preprocess arrays (`'class' => array(…)`, `['class'][] = '…'`, `$variables['classes_array'][] = '…'`), jQuery `addClass` / `removeClass` / `toggleClass` / `hasClass` and `classList` calls, selectors in CSS files and in `<style>` blocks of templates, `var(--adtrue-…)`, HTML strings and class calls in `.js` files, and names built from a variable in a legacy family (`bg-<?php print $tone; ?>`, `'btn-' . $variant`, also `text-`, `badge-`, `alert-`). Material icon fonts (`<span class="material-symbols-outlined">edit</span>`, also `material-icons*`) are reported at the class with the Tabler name of the icon (`pencil`); Font Awesome 4 names map the same way (`recipes/migrate-map.json`).
 
 ### What --migrate does not catch
 
@@ -63,7 +78,7 @@ drupal_add_js(path_to_theme() . '/adtrue-ui/adtrue-scheme.js', array('scope' => 
 ```
 
 3. Move `.at-root` from the shell to `<body>` in `html.tpl.php`, so sign-in and error pages also use the AdTRUE font and colors.
-4. Remove the bridge CSS your theme kept for mixed pages (overrides of Tabler variables, `.page-wrapper` fixes) and any `color-scheme` / `data-bs-theme` handling: AdTRUE sets `color-scheme` from `prefers-color-scheme` or `data-theme` on `<html>` (see the color-scheme component).
+4. Delete the files marked `adtrue-ui: legacy-theme` or listed under `[legacy]` in `.adtrue-uiignore` (or convert them), then remove the `[legacy]` section. Remove the bridge CSS your theme kept for mixed pages (overrides of Tabler variables, `.page-wrapper` fixes) and any `color-scheme` / `data-bs-theme` handling: AdTRUE sets `color-scheme` from `prefers-color-scheme` or `data-theme` on `<html>` (see the color-scheme component).
 5. Check each page at 360px, in dark mode and with the keyboard (the checklist below), and run `adtrue-ui check` without `--migrate` on the whole theme: it must report 0 errors.
 
 ## Checklist after each page

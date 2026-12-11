@@ -476,6 +476,30 @@ Good:
 
 **Fix:** Add .at-topbar__title or .at-topbar__crumb on the left, move page actions to .at-page-header__actions, and move account / sign-out into details.at-menu.at-menu--end (see ui-patterns/navigation).
 
+### AT-IGNORE-01: Ignore comments name real rule IDs
+
+**Level:** warn
+
+An `adtrue-ui-ignore-next-line` comment SHOULD name only rule IDs the checker has (or none, to skip every rule on the next line); it MUST stay next to code that has a reason to keep the finding (code that removes legacy classes, a vendor snippet), never to silence a real fix.
+
+*Why:* A misspelt ID skips nothing and hides that the comment is stale.
+
+Bad:
+
+```css
+/* adtrue-ui-ignore-next-line AT-COLOUR-01 */
+.x { color: var(--at-color-text); }
+```
+
+Good:
+
+```css
+/* adtrue-ui-ignore-next-line AT-COLOR-01 */
+.x { color: var(--at-color-text); }
+```
+
+**Fix:** Use a rule ID listed in ai/rules.md, or no ID to skip every rule on the next line.
+
 ## Icon
 
 ### AT-ICON-01: Icons are Tabler Icons; #at-icon names must be in the AdTRUE sprite
@@ -4761,9 +4785,24 @@ node vendor/adtrue-ui-1.15.1/bin/adtrue-ui.mjs check sites/all/themes/<theme> si
 
 A page is done when its files are clean (0 errors) in that output.
 
-Drupal's PHP files (`.inc`, `.module`, `.install`, `.theme`) are read like `.php`. Minified files (`*.min.css`, `*.min.js`) and `libraries/` folders (Tabler, other vendored code) are skipped. Skip more with `--ignore <glob>` (repeatable) or a `.adtrue-uiignore` file in the folder you run from, one glob per line, `#` for comments. A file you name on the command line is always checked.
+Drupal's PHP files (`.inc`, `.module`, `.install`, `.theme`) are read like `.php`. Minified files (`*.min.css`, `*.min.js`) and `libraries/` folders (Tabler, other vendored code) are skipped. Stylesheets and scripts whose first 1 KB holds a license header (`/*!`, `@license`, `@preserve`) are vendor libraries and are skipped too; the run ends with "skipped N vendor file(s) (license header)". Skip more with `--ignore <glob>` (repeatable) or a `.adtrue-uiignore` file in the folder you run from, one glob per line, `#` for comments. A file you name on the command line is always checked.
 
-It reads: `class="…"` attributes (also around inline PHP and escaped in PHP strings, `"<div class=\"card\">"`), FAPI and preprocess arrays (`'class' => array(…)`, `['class'][] = '…'`, `$variables['classes_array'][] = '…'`), jQuery `addClass` / `removeClass` / `toggleClass` / `hasClass` and `classList` calls, selectors in CSS files and in `<style>` blocks of templates, `var(--adtrue-…)`, HTML strings and class calls in `.js` files, and names built from a variable in a legacy family (`bg-<?php print $tone; ?>`, `'btn-' . $variant`, also `text-`, `badge-`, `alert-`).
+```text
+# .adtrue-uiignore
+sites/all/modules/custom/*/assets/vendor/
+sites/all/modules/custom/playlist_management/assets/lib/
+
+[legacy]
+# Files kept only for the old theme (Drupal's fallback theme) while pages move.
+sites/all/modules/custom/upload_content/css/content_form.css
+sites/all/modules/custom/upload_content/templates/upload-*.tpl.php
+```
+
+Files only the old theme loads cannot use `--at-*` tokens. Mark them under `[legacy]`, or put the comment `adtrue-ui: legacy-theme` in their first 20 lines: `--migrate` counts them apart ("legacy theme: N files, M findings", not errors, not in the clean ratio) and `check` skips them. Remove the mark when the old theme goes (section 5).
+
+Code that has a reason to keep a legacy name (it removes old classes, for example `array_diff($own, array('btn', 'btn-primary'))`) takes a comment on the line before it: `// adtrue-ui-ignore-next-line AT-MIGRATE-01`. Any comment form works (`//`, `/* */`, `<!-- -->`, `{# #}`, `<?php // ?>`); without a rule ID every rule is skipped on that one line. A rule ID the checker does not have is reported (AT-IGNORE-01).
+
+It reads: `class="…"` attributes (also around inline PHP and escaped in PHP strings, `"<div class=\"card\">"`), FAPI and preprocess arrays (`'class' => array(…)`, `['class'][] = '…'`, `$variables['classes_array'][] = '…'`), jQuery `addClass` / `removeClass` / `toggleClass` / `hasClass` and `classList` calls, selectors in CSS files and in `<style>` blocks of templates, `var(--adtrue-…)`, HTML strings and class calls in `.js` files, and names built from a variable in a legacy family (`bg-<?php print $tone; ?>`, `'btn-' . $variant`, also `text-`, `badge-`, `alert-`). Material icon fonts (`<span class="material-symbols-outlined">edit</span>`, also `material-icons*`) are reported at the class with the Tabler name of the icon (`pencil`); Font Awesome 4 names map the same way (`recipes/migrate-map.json`).
 
 ### What --migrate does not catch
 
@@ -4792,7 +4831,7 @@ drupal_add_js(path_to_theme() . '/adtrue-ui/adtrue-scheme.js', array('scope' => 
 ```
 
 3. Move `.at-root` from the shell to `<body>` in `html.tpl.php`, so sign-in and error pages also use the AdTRUE font and colors.
-4. Remove the bridge CSS your theme kept for mixed pages (overrides of Tabler variables, `.page-wrapper` fixes) and any `color-scheme` / `data-bs-theme` handling: AdTRUE sets `color-scheme` from `prefers-color-scheme` or `data-theme` on `<html>` (see the color-scheme component).
+4. Delete the files marked `adtrue-ui: legacy-theme` or listed under `[legacy]` in `.adtrue-uiignore` (or convert them), then remove the `[legacy]` section. Remove the bridge CSS your theme kept for mixed pages (overrides of Tabler variables, `.page-wrapper` fixes) and any `color-scheme` / `data-bs-theme` handling: AdTRUE sets `color-scheme` from `prefers-color-scheme` or `data-theme` on `<html>` (see the color-scheme component).
 5. Check each page at 360px, in dark mode and with the keyboard (the checklist below), and run `adtrue-ui check` without `--migrate` on the whole theme: it must report 0 errors.
 
 ## Checklist after each page
@@ -5060,12 +5099,12 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `--adtrue-cat-7` | var | adtrue_tabler | `--at-color-chart-7` | Or the at-chart-series-N classes. |
 | `--adtrue-cat-8` | var | adtrue_tabler | `--at-color-chart-8` | Or the at-chart-series-N classes. |
 | `--adtrue-gradient` | var | adtrue_tabler |  | Gradients are only allowed inside the logo image; remove it. |
-| `--adtrue-cyan` | var | adtrue_tabler |  | Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N. |
-| `--adtrue-orange` | var | adtrue_tabler |  | Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N. |
-| `--adtrue-pink` | var | adtrue_tabler |  | Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N. |
-| `--adtrue-flat-fill` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards use subtle contact shadow --at-shadow-xs by default (opt out via at-card--flat; stronger lift --at-shadow-sm via at-card--shadow), overlays use --at-shadow-md and up. |
-| `--adtrue-flat-fill-hover` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards use subtle contact shadow --at-shadow-xs by default (opt out via at-card--flat; stronger lift --at-shadow-sm via at-card--shadow), overlays use --at-shadow-md and up. |
-| `--adtrue-flat-shadow` | var | adtrue_tabler |  | Surfaces use --at-color-surface / --at-color-surface-hover; cards use subtle contact shadow --at-shadow-xs by default (opt out via at-card--flat; stronger lift --at-shadow-sm via at-card--shadow), overlays use --at-shadow-md and up. |
+| `--adtrue-cyan` | var | adtrue_tabler | `--at-color-chart-3` | Accent colors are chart-only (old value #6fd8f5): use it for a chart series or category, not for text or UI chrome. |
+| `--adtrue-orange` | var | adtrue_tabler | `--at-color-chart-5` | Accent colors are chart-only (old value #eb6a47): use it for a chart series or category, not for text or UI chrome. |
+| `--adtrue-pink` | var | adtrue_tabler | `--at-color-chart-6` | Accent colors are chart-only (old value #d6336c): use it for a chart series or category, not for text or UI chrome. |
+| `--adtrue-flat-fill` | var | adtrue_tabler | `--at-color-surface-subtle` | Muted panel background (old value #f1f2f7). |
+| `--adtrue-flat-fill-hover` | var | adtrue_tabler | `--at-color-surface-hover` | Hover background (old value #e5e7ef). |
+| `--adtrue-flat-shadow` | var | adtrue_tabler | `--at-shadow-xs` | Cards use the contact shadow --at-shadow-xs. The old value was a large lift (0 12px 32px): for a floating panel use --at-shadow-md. |
 | `fa` | icon | fa4 |  | Font Awesome is replaced by the Tabler Icons sprite: <svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href=".../sprite.svg#at-icon-NAME"/></svg>. |
 | `fa-chevron-left` | icon | fa4 | `chevron-left` |  |
 | `fa-chevron-right` | icon | fa4 | `chevron-right` |  |
@@ -5087,7 +5126,7 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `fa-bars` | icon | fa4 | `menu-2` |  |
 | `fa-calendar` | icon | fa4 | `calendar-month` |  |
 | `fa-filter` | icon | fa4 | `filter` |  |
-| `fa-tags` | icon | fa4 | `tag` | Not in the AdTRUE sprite: install Tabler Icons in the project (@tabler/icons-react, or SVG files from @tabler/icons) and use "tag" with class at-icon. |
+| `fa-tags` | icon | fa4 | `tags` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
 | `bg-green-lt` | class | tabler |  | Tinted page or card backgrounds are not allowed; show state with a light at-badge (at-badge--success …) or at-status (dot + text). |
 | `bg-yellow-lt` | class | tabler |  | Tinted page or card backgrounds are not allowed; show state with a light at-badge (at-badge--success …) or at-status (dot + text). |
 | `card-table` | class | tabler | `at-card--flush` | On the at-card that holds the table; put the at-table-wrap directly inside (no at-card__body). |
@@ -5175,6 +5214,329 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `adtrue-timeline-day` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
 | `adtrue-track` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
 | `adtrue-user-card` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `fa-angle-left` | icon | fa4 | `chevron-left` |  |
+| `fa-arrow-circle-right` | icon | fa4 | `circle-arrow-right` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-bolt` | icon | fa4 | `bolt` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-building-o` | icon | fa4 | `building` |  |
+| `fa-cloud-upload` | icon | fa4 | `cloud-upload` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-cogs` | icon | fa4 | `settings` |  |
+| `fa-database` | icon | fa4 | `database` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-diamond` | icon | fa4 | `diamond` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-edit` | icon | fa4 | `pencil` |  |
+| `fa-external-link` | icon | fa4 | `external-link` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-eye` | icon | fa4 | `eye` |  |
+| `fa-handshake-o` | icon | fa4 | `heart-handshake` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-home` | icon | fa4 | `home` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-list` | icon | fa4 | `list` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-power-off` | icon | fa4 | `power` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-refresh` | icon | fa4 | `refresh` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-reply` | icon | fa4 | `arrow-back-up` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-rss` | icon | fa4 | `rss` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-sitemap` | icon | fa4 | `sitemap` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-spinner` | icon | fa4 | `loader-2` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-tv` | icon | fa4 | `device-tv` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-television` | icon | fa4 | `device-tv` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-desktop` | icon | fa4 | `device-desktop` |  |
+| `fa-film` | icon | fa4 | `movie` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-music` | icon | fa4 | `music` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-bar-chart` | icon | fa4 | `chart-bar` |  |
+| `fa-users` | icon | fa4 | `users` |  |
+| `fa-undo` | icon | fa4 | `arrow-back-up` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-star` | icon | fa4 | `star` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-plug` | icon | fa4 | `plug` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-magic` | icon | fa4 | `wand` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-history` | icon | fa4 | `history` |  |
+| `fa-bullhorn` | icon | fa4 | `speakerphone` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-cloud-download` | icon | fa4 | `cloud-download` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-cut` | icon | fa4 | `scissors` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-file-video-o` | icon | fa4 | `movie` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-image` | icon | fa4 | `photo` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-check-circle-o` | icon | fa4 | `circle-check` |  |
+| `fa-exclamation-triangle` | icon | fa4 | `alert-triangle` |  |
+| `fa-calendar-check-o` | icon | fa4 | `calendar-check` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-calendar-times-o` | icon | fa4 | `calendar-x` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-files-o` | icon | fa4 | `copy` |  |
+| `fa-copy` | icon | fa4 | `copy` |  |
+| `fa-play-circle-o` | icon | fa4 | `player-play` |  |
+| `fa-file-excel-o` | icon | fa4 | `file-spreadsheet` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-map-marker` | icon | fa4 | `map-pin` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-lock` | icon | fa4 | `lock` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-dashboard` | icon | fa4 | `layout-dashboard` |  |
+| `fa-angle-double-left` | icon | fa4 | `chevrons-left` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-angle-double-right` | icon | fa4 | `chevrons-right` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-angle-right` | icon | fa4 | `chevron-right` |  |
+| `fa-arrow-left` | icon | fa4 | `arrow-left` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-arrow-right` | icon | fa4 | `arrow-right` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-ban` | icon | fa4 | `ban` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-building` | icon | fa4 | `building` |  |
+| `fa-calendar-o` | icon | fa4 | `calendar` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-chain-broken` | icon | fa4 | `unlink` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-check-circle` | icon | fa4 | `circle-check` |  |
+| `fa-check-square-o` | icon | fa4 | `square-check` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-circle-o` | icon | fa4 | `circle` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-clock-o` | icon | fa4 | `clock` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-cloud` | icon | fa4 | `cloud` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-code` | icon | fa4 | `code` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-envelope` | icon | fa4 | `mail` |  |
+| `fa-envelope-o` | icon | fa4 | `mail` |  |
+| `fa-exchange` | icon | fa4 | `arrows-exchange` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-file-o` | icon | fa4 | `file` |  |
+| `fa-file-pdf-o` | icon | fa4 | `file-type-pdf` |  |
+| `fa-flag-o` | icon | fa4 | `flag` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-floppy-o` | icon | fa4 | `device-floppy` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-folder` | icon | fa4 | `folder` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-folder-o` | icon | fa4 | `folder` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-folder-open-o` | icon | fa4 | `folder-open` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-gear` | icon | fa4 | `settings` |  |
+| `fa-key` | icon | fa4 | `key` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-line-chart` | icon | fa4 | `chart-line` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-link` | icon | fa4 | `link` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-map` | icon | fa4 | `map` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-map-o` | icon | fa4 | `map` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-mobile` | icon | fa4 | `device-mobile` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-mobile-phone` | icon | fa4 | `device-mobile` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-picture-o` | icon | fa4 | `photo` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-pie-chart` | icon | fa4 | `chart-pie` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-play` | icon | fa4 | `player-play` |  |
+| `fa-print` | icon | fa4 | `printer` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-question-circle` | icon | fa4 | `help-circle` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-save` | icon | fa4 | `device-floppy` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-server` | icon | fa4 | `server` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-shopping-bag` | icon | fa4 | `shopping-bag` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-sign-in` | icon | fa4 | `login-2` |  |
+| `fa-sign-out` | icon | fa4 | `logout` |  |
+| `fa-sliders` | icon | fa4 | `adjustments-horizontal` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-square-o` | icon | fa4 | `square` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-star-o` | icon | fa4 | `star` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-table` | icon | fa4 | `table` |  |
+| `fa-tachometer` | icon | fa4 | `gauge` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-tag` | icon | fa4 | `tag` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-th-large` | icon | fa4 | `layout-grid` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-unlock` | icon | fa4 | `lock-open` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-video-camera` | icon | fa4 | `video` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-volume-up` | icon | fa4 | `volume` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-wifi` | icon | fa4 | `wifi` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-x-admin` | icon | fa4 | `shield-lock` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-x-ai` | icon | fa4 | `sparkles` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-x-archive` | icon | fa4 | `archive` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-x-audio` | icon | fa4 | `music` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-x-dashboard` | icon | fa4 | `layout-dashboard` |  |
+| `fa-x-groups` | icon | fa4 | `stack-2` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-x-help` | icon | fa4 | `help-circle` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-x-live` | icon | fa4 | `broadcast` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-x-manage-accounts` | icon | fa4 | `user-cog` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-x-media` | icon | fa4 | `photo-video` |  |
+| `fa-x-monitor` | icon | fa4 | `heart-rate-monitor` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-x-person` | icon | fa4 | `user` |  |
+| `fa-x-playlist` | icon | fa4 | `playlist` |  |
+| `fa-x-screen-status` | icon | fa4 | `device-tv` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-x-supervisor` | icon | fa4 | `users-group` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-x-switch-account` | icon | fa4 | `user-share` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-x-transcode` | icon | fa4 | `transform` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fa-x-web` | icon | fa4 | `world` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `account_tree` | icon | material | `sitemap` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `add` | icon | material | `plus` |  |
+| `add_comment` | icon | material | `message-plus` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `add_photo_alternate` | icon | material | `photo-plus` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `android` | icon | material | `brand-android` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `apartment` | icon | material | `building` |  |
+| `apps` | icon | material | `apps` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `arrow_back` | icon | material | `arrow-left` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `arrow_downward` | icon | material | `arrow-down` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `arrow_forward` | icon | material | `arrow-right` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `arrow_upward` | icon | material | `arrow-up` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `aspect_ratio` | icon | material | `aspect-ratio` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `attach_file` | icon | material | `paperclip` |  |
+| `auto_awesome` | icon | material | `sparkles` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `auto_fix_high` | icon | material | `wand` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `badge` | icon | material | `id-badge-2` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `bar_chart` | icon | material | `chart-bar` |  |
+| `block` | icon | material | `ban` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `bolt` | icon | material | `bolt` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `bug_report` | icon | material | `bug` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `build` | icon | material | `tool` |  |
+| `cached` | icon | material | `refresh` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `calendar_month` | icon | material | `calendar-month` |  |
+| `calendar_today` | icon | material | `calendar` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `campaign` | icon | material | `speakerphone` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `cancel` | icon | material | `circle-x` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `chat` | icon | material | `message` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `check` | icon | material | `check` |  |
+| `check_circle` | icon | material | `circle-check` |  |
+| `chevron_left` | icon | material | `chevron-left` |  |
+| `chevron_right` | icon | material | `chevron-right` |  |
+| `close` | icon | material | `x` |  |
+| `cloud` | icon | material | `cloud` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `cloud_download` | icon | material | `cloud-download` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `cloud_off` | icon | material | `cloud-off` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `cloud_upload` | icon | material | `cloud-upload` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `content_copy` | icon | material | `copy` |  |
+| `content_paste` | icon | material | `clipboard` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `dark_mode` | icon | material | `moon` |  |
+| `dashboard` | icon | material | `layout-dashboard` |  |
+| `data_object` | icon | material | `braces` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `date_range` | icon | material | `calendar-event` |  |
+| `delete` | icon | material | `trash` |  |
+| `description` | icon | material | `file-text` |  |
+| `devices` | icon | material | `devices` |  |
+| `devices_other` | icon | material | `devices` |  |
+| `domain` | icon | material | `building` |  |
+| `download` | icon | material | `download` |  |
+| `download_done` | icon | material | `download` |  |
+| `draft` | icon | material | `file` |  |
+| `drag_indicator` | icon | material | `grip-vertical` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `drive_file_move` | icon | material | `folder-share` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `drive_file_rename_outline` | icon | material | `pencil` |  |
+| `edit` | icon | material | `pencil` |  |
+| `edit_calendar` | icon | material | `calendar-cog` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `electrical_services` | icon | material | `plug` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `error` | icon | material | `alert-circle` |  |
+| `event` | icon | material | `calendar-event` |  |
+| `event_available` | icon | material | `calendar-check` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `event_busy` | icon | material | `calendar-x` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `event_note` | icon | material | `calendar-event` |  |
+| `event_upcoming` | icon | material | `calendar-time` |  |
+| `expand_more` | icon | material | `chevron-down` |  |
+| `fact_check` | icon | material | `list-check` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `fiber_new` | icon | material | `new-section` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `filter_alt` | icon | material | `filter` |  |
+| `filter_list` | icon | material | `filter` |  |
+| `flag` | icon | material | `flag` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `folder` | icon | material | `folder` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `functions` | icon | material | `math-function` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `graphic_eq` | icon | material | `wave-sine` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `grid_view` | icon | material | `layout-grid` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `group` | icon | material | `users` |  |
+| `help` | icon | material | `help-circle` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `history` | icon | material | `history` |  |
+| `home` | icon | material | `home` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `hourglass_disabled` | icon | material | `hourglass-off` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `hourglass_empty` | icon | material | `hourglass-empty` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `hourglass_top` | icon | material | `hourglass-high` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `hub` | icon | material | `affiliate` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `image` | icon | material | `photo` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `image_not_supported` | icon | material | `photo-off` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `inbox` | icon | material | `inbox` |  |
+| `info` | icon | material | `info-circle` |  |
+| `insights` | icon | material | `chart-line` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `key` | icon | material | `key` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `keyboard_arrow_down` | icon | material | `chevron-down` |  |
+| `label` | icon | material | `tag` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `lan` | icon | material | `network` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `language` | icon | material | `world` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `light_mode` | icon | material | `sun` |  |
+| `link` | icon | material | `link` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `link_off` | icon | material | `unlink` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `list` | icon | material | `list` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `list_alt` | icon | material | `list-details` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `live_tv` | icon | material | `broadcast` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `location_off` | icon | material | `map-pin-off` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `location_on` | icon | material | `map-pin` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `lock` | icon | material | `lock` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `lock_open` | icon | material | `lock-open` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `lock_reset` | icon | material | `lock-open` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `login` | icon | material | `login-2` |  |
+| `logout` | icon | material | `logout` |  |
+| `mail` | icon | material | `mail` |  |
+| `map` | icon | material | `map` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `memory` | icon | material | `cpu` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `menu` | icon | material | `menu-2` |  |
+| `merge` | icon | material | `git-merge` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `monitor` | icon | material | `device-desktop` |  |
+| `monitor_heart` | icon | material | `heart-rate-monitor` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `monitoring` | icon | material | `chart-line` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `more_horiz` | icon | material | `dots` |  |
+| `more_vert` | icon | material | `dots-vertical` |  |
+| `move_down` | icon | material | `arrow-down-bar` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `movie` | icon | material | `movie` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `music_note` | icon | material | `music` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `new_releases` | icon | material | `rosette-discount-check` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `notifications` | icon | material | `bell` |  |
+| `notifications_active` | icon | material | `bell-ringing` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `open_in_full` | icon | material | `arrows-maximize` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `open_in_new` | icon | material | `external-link` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `password` | icon | material | `password` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `pause_circle` | icon | material | `player-pause` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `payments` | icon | material | `cash` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `pending_actions` | icon | material | `clock-exclamation` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `perm_media` | icon | material | `photo-video` |  |
+| `person` | icon | material | `user` |  |
+| `person_add` | icon | material | `user-plus` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `person_remove` | icon | material | `user-minus` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `photo_camera` | icon | material | `camera` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `photo_library` | icon | material | `photo` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `picture_as_pdf` | icon | material | `file-type-pdf` |  |
+| `pie_chart` | icon | material | `chart-pie` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `play_arrow` | icon | material | `player-play` |  |
+| `play_circle` | icon | material | `player-play` |  |
+| `playlist_add` | icon | material | `playlist-add` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `playlist_play` | icon | material | `playlist` |  |
+| `playlist_remove` | icon | material | `playlist-x` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `power` | icon | material | `plug` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `power_off` | icon | material | `plug-off` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `power_settings_new` | icon | material | `power` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `public` | icon | material | `world` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `queue_music` | icon | material | `playlist` |  |
+| `radio_button_unchecked` | icon | material | `circle` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `receipt_long` | icon | material | `receipt` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `refresh` | icon | material | `refresh` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `remove_circle` | icon | material | `circle-minus` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `restart_alt` | icon | material | `restore` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `save` | icon | material | `device-floppy` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `schedule` | icon | material | `clock` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `screen_rotation` | icon | material | `rotate-clockwise` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `sd_card_alert` | icon | material | `device-sd-card` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `search` | icon | material | `search` |  |
+| `search_off` | icon | material | `search-off` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `sell` | icon | material | `tag` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `send` | icon | material | `send` |  |
+| `settings` | icon | material | `settings` |  |
+| `share` | icon | material | `share` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `shield` | icon | material | `shield` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `shield_person` | icon | material | `shield-check` |  |
+| `smart_display` | icon | material | `device-tv` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `smart_toy` | icon | material | `robot` |  |
+| `star` | icon | material | `star` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `stop` | icon | material | `player-stop` |  |
+| `store` | icon | material | `building-store` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `storefront` | icon | material | `building-store` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `support_agent` | icon | material | `headset` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `swap_horiz` | icon | material | `arrows-left-right` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `swap_vert` | icon | material | `arrows-up-down` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `switch_account` | icon | material | `user-share` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `sync` | icon | material | `refresh` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `sync_problem` | icon | material | `refresh-alert` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `table_chart` | icon | material | `table` |  |
+| `table_view` | icon | material | `table` |  |
+| `task_alt` | icon | material | `circle-check` |  |
+| `terminal` | icon | material | `terminal-2` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `thumb_down` | icon | material | `thumb-down` |  |
+| `thumb_up` | icon | material | `thumb-up` |  |
+| `timeline` | icon | material | `timeline` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `timer` | icon | material | `clock-hour-4` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `touch_app` | icon | material | `hand-finger` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `trending_down` | icon | material | `trending-down` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `troubleshoot` | icon | material | `stethoscope` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `tune` | icon | material | `adjustments` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `tv` | icon | material | `device-tv` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `tv_off` | icon | material | `device-tv-off` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `undo` | icon | material | `arrow-back-up` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `unfold_less` | icon | material | `fold` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `unfold_more` | icon | material | `selector` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `upload` | icon | material | `upload` |  |
+| `upload_file` | icon | material | `file-upload` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `verified` | icon | material | `rosette-discount-check` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `verified_user` | icon | material | `shield-check` |  |
+| `video_settings` | icon | material | `video` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `view_list` | icon | material | `list` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `view_timeline` | icon | material | `timeline` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `visibility` | icon | material | `eye` |  |
+| `visibility_off` | icon | material | `eye-off` |  |
+| `warning` | icon | material | `alert-triangle` |  |
+| `web` | icon | material | `app-window` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `wifi` | icon | material | `wifi` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `wifi_off` | icon | material | `wifi-off` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `workspaces` | icon | material | `apps` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
 
 Prefix rules for names not listed: `fa-*` → Replace with an at-icon from the Tabler Icons sprite (ai/tokens.md, Icons); if none fits, ask the AdTRUE UI maintainers to add its Tabler name (tabler-icons.io). `adtrue-ai-*` → AI assistant UI: rebuild with the Agent kit (chat, message, prose, tool-call, file-card, proposal, composer…); see patterns/assistant.md. `adtrue-auth-*` → Sign-in page: rebuild with auth-layout; see patterns/auth.md. `--adtrue-*` → Theme variable: use the matching semantic --at-* token (ai/tokens.md).
 

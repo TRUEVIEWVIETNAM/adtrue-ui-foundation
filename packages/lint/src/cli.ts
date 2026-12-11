@@ -1,9 +1,10 @@
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadIgnore } from "./ignore";
+import { hasLegacyMark, loadIgnore, loadLegacy } from "./ignore";
 import { init, type InitTarget } from "./init";
 import { legacyFindings } from "./migrate";
+import { applyIgnoreComments } from "./ignore-comments";
 import { tailwindFindings } from "./tailwind";
 import { markupOf } from "./template-literal";
 import { projectContext } from "./context";
@@ -18,12 +19,33 @@ const SKIP_DIRS = new Set(["node_modules", "vendor", "dist", ".git"]);
 const isVendoredDist = (dir: string) =>
   existsSync(join(dir, "adtrue.css")) && existsSync(join(dir, "fonts")) && existsSync(join(dir, "icons", "sprite.svg"));
 
+/** A vendored library: a stylesheet or script whose first 1 KB holds a license header (`/*!`, `@license`, `@preserve`). */
+function hasLicenseHeader(path: string): boolean {
+  if (!/\.(?:css|js|mjs|cjs)$/i.test(path)) return false;
+  const fd = openSync(path, "r");
+  try {
+    const buf = Buffer.alloc(1024);
+    const n = readSync(fd, buf, 0, 1024, 0);
+    return /\/\*!|@license|@preserve/.test(buf.subarray(0, n).toString("utf8"));
+  } finally {
+    closeSync(fd);
+  }
+}
+
+/** Vendor files skipped by their license header in this run (printed at the end). */
+let vendorSkipped = 0;
+
 function* walk(path: string, ignored: (relPath: string, isDir: boolean) => boolean, isRoot = true): Generator<string> {
   const st = statSync(path);
   // A path named on the command line is always checked; patterns only prune what the walk finds.
   if (!isRoot && ignored(relative(process.cwd(), path), st.isDirectory())) return;
   if (st.isFile()) {
-    if (EXTENSIONS.some((e) => path.toLowerCase().endsWith(e))) yield path;
+    if (!EXTENSIONS.some((e) => path.toLowerCase().endsWith(e))) return;
+    if (!isRoot && hasLicenseHeader(path)) {
+      vendorSkipped++;
+      return;
+    }
+    yield path;
     return;
   }
   if (!isRoot && isVendoredDist(path)) {
@@ -111,18 +133,30 @@ function main(argv: string[]): number {
   // --migrate: what kind of project this is (Tailwind? on the AdTRUE theme?) decides labels and advice.
   const ctx = migrate ? projectContext(process.cwd()) : undefined;
   const ignored = loadIgnore(process.cwd(), ignore);
+  const legacyGlob = loadLegacy(process.cwd());
   let files = 0;
   let clean = 0;
+  // Legacy-theme files (marked in the file or under [legacy] in .adtrue-uiignore): counted apart, never errors.
+  const legacyTheme = { files: 0, findings: 0 };
   for (const p of paths) {
     for (const file of walk(p, ignored)) {
       const name = relative(process.cwd(), file) || file;
       const text = readFileSync(file, "utf8");
+      if (legacyGlob(name) || hasLegacyMark(text)) {
+        if (migrate) {
+          const markup = markupOf(name, text);
+          const legacySource = /\.(?:js|mjs|cjs|ts)$/i.test(name) ? text : markup;
+          legacyTheme.files++;
+          legacyTheme.findings += scanFile(name, text).length + applyIgnoreComments(text, [...legacyFindings(name, legacySource, ctx), ...tailwindFindings(name, markup, ctx)]).length;
+        }
+        continue;
+      }
       findings.push(...scanFile(name, text));
       if (migrate) {
         const markup = markupOf(name, text);
         // Scripts: legacy classes hide in jQuery HTML strings and addClass / classList calls, not only template literals.
         const legacySource = /\.(?:js|mjs|cjs|ts)$/i.test(name) ? text : markup;
-        const legacy = [...legacyFindings(name, legacySource, ctx), ...tailwindFindings(name, markup, ctx)];
+        const legacy = applyIgnoreComments(text, [...legacyFindings(name, legacySource, ctx), ...tailwindFindings(name, markup, ctx)]);
         findings.push(...legacy);
         files++;
         if (legacy.length === 0) clean++;
@@ -130,15 +164,19 @@ function main(argv: string[]): number {
     }
   }
   const errors = findings.filter((f) => f.level === "error").length;
-  const progress = () => `adtrue-ui check --migrate: ${clean}/${files} files clean (${files ? Math.round((clean / files) * 100) : 100}%)\n`;
+  const progress = () =>
+    `adtrue-ui check --migrate: ${clean}/${files} files clean (${files ? Math.round((clean / files) * 100) : 100}%)\n` +
+    (legacyTheme.files ? `adtrue-ui check --migrate: legacy theme: ${legacyTheme.files} files, ${legacyTheme.findings} findings (not counted)\n` : "");
   if (format === "json") {
-    process.stdout.write(JSON.stringify(migrate ? { findings, progress: { files, clean } } : findings, null, 2) + "\n");
+    process.stdout.write(JSON.stringify(migrate ? { findings, progress: { files, clean, ...(legacyTheme.files ? { legacyTheme } : {}) } } : findings, null, 2) + "\n");
     if (migrate) process.stderr.write(progress());
+    if (vendorSkipped) process.stderr.write(`adtrue-ui check: skipped ${vendorSkipped} vendor file(s) (license header)\n`);
   } else {
     for (const f of findings) {
       process.stdout.write(`${f.file}:${f.line}:${f.column}  ${f.level}  ${f.ruleId}  ${f.message}\n    fix: ${f.fix}\n`);
     }
     process.stderr.write(`adtrue-ui check: ${errors} error(s), ${findings.length - errors} warning(s)\n`);
+    if (vendorSkipped) process.stderr.write(`adtrue-ui check: skipped ${vendorSkipped} vendor file(s) (license header)\n`);
     if (migrate) process.stderr.write(progress());
   }
   return errors > 0 ? 1 : 0;

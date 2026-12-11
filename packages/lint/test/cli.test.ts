@@ -53,6 +53,39 @@ describe("adtrue-ui check", () => {
     expect(r.status).toBe(0);
   });
 
+  it("vendor files with a license header are skipped unless named (B2)", () => {
+    const dir = mkdtempSync(join(tmpdir(), "at-lib-"));
+    mkdirSync(join(dir, "assets", "lib"), { recursive: true });
+    const css = join(dir, "assets", "lib", "select2.css");
+    writeFileSync(css, "/*! Select2 4.0.13 | https://github.com/select2/select2/blob/master/LICENSE.md */\n.btn { color: #333; }\n");
+    writeFileSync(join(dir, "assets", "lib", "video.js"), "/**\n * @license\n * Video.js 7\n */\nel.style.color = '#fff';\n");
+    writeFileSync(join(dir, "assets", "own.css"), "/* our styles */\n.x { padding: var(--at-space-2); }\n");
+    const r = run("check", dir, "--migrate");
+    expect(r.status).toBe(0);
+    expect(r.stderr).toContain("skipped 2 vendor file(s) (license header)");
+    expect(r.stderr).toContain("1/1 files clean");
+    const named = run("check", css, "--migrate");
+    expect(named.status).toBe(1);
+  });
+
+  it("legacy-theme files are counted apart in --migrate and skipped by check (B4)", () => {
+    const dir = mkdtempSync(join(tmpdir(), "at-legacy-"));
+    mkdirSync(join(dir, "css"));
+    mkdirSync(join(dir, "templates"));
+    writeFileSync(join(dir, "css", "old.css"), "/* adtrue-ui: legacy-theme */\n.box { color: #333; padding: 13px; }\n");
+    writeFileSync(join(dir, "templates", "upload-slide.tpl.php"), '<div class="btn btn-primary">x</div>\n');
+    writeFileSync(join(dir, "templates", "page.tpl.php"), '<div class="at-card"></div>\n');
+    writeFileSync(join(dir, ".adtrue-uiignore"), "[legacy]\ntemplates/upload-*.tpl.php\n");
+    const m = spawnSync("node", [cli, "check", ".", "--migrate"], { cwd: dir, encoding: "utf8" });
+    expect(m.status).toBe(0);
+    expect(m.stdout).not.toContain("old.css");
+    expect(m.stderr).toContain("1/1 files clean");
+    expect(m.stderr).toMatch(/legacy theme: 2 files, [1-9]\d* findings/);
+    const plain = spawnSync("node", [cli, "check", "."], { cwd: dir, encoding: "utf8" });
+    expect(plain.status).toBe(0);
+    expect(plain.stdout).toBe("");
+  });
+
   it("missing path prints usage and exits 2", () => {
     const r = run("check", join(tmpdir(), "does-not-exist-at"));
     expect(r.status).toBe(2);

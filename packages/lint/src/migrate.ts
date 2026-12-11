@@ -199,7 +199,40 @@ export function legacyFindings(file: string, raw: string, ctx?: MigrateContext):
     cssSelectors(text, 0);
   }
   for (const m of text.matchAll(/var\(\s*(--[A-Za-z][\w-]*)/g)) report(m[1], m.index! + m[0].indexOf(m[1]), "var");
+  if (!isCss) out.push(...materialFindings(file, text, starts, seen));
   return out.sort((a, b) => a.line - b.line || a.column - b.column);
+}
+
+/** Material Symbols / Material Icons font classes: the icon name is the element's text. */
+const MATERIAL = /^material-(?:symbols-(?:outlined|rounded|sharp)|icons(?:-outlined|-round|-sharp|-two-tone)?)$/;
+const MATERIAL_ADVICE =
+  "Material icons are replaced by the Tabler Icons sprite: <svg class=\"at-icon\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\"><use href=\".../sprite.svg#at-icon-NAME\"/></svg>.";
+
+/** Elements carrying a Material font class (AT-MIGRATE-01 at the class), with the Tabler name when the text is a known icon name. */
+function materialFindings(file: string, text: string, starts: number[], seen: Set<number>): Finding[] {
+  const out: Finding[] = [];
+  for (const m of text.matchAll(/\bclass\s*=\s*(\\?["'])([^"'<>]*)\1[^>]*>/g)) {
+    const valueAt = m.index! + m[0].indexOf(m[2], m[0].indexOf("=") + 1);
+    for (const w of m[2].matchAll(/[A-Za-z][\w-]*/g)) {
+      if (!MATERIAL.test(w[0])) continue;
+      const offset = valueAt + w.index!;
+      if (seen.has(offset)) continue;
+      seen.add(offset);
+      const after = m.index! + m[0].length;
+      const content = /^([^<]*)/.exec(text.slice(after, after + 200))![1].trim();
+      const to = /^[a-z0-9_]+$/.test(content) ? lookup("icon", content) : undefined;
+      const tabler = to?.source === "material" ? to.to : null;
+      out.push({
+        file,
+        ...position(starts, offset),
+        ruleId: "AT-MIGRATE-01",
+        level: "error",
+        message: `Legacy icon font class "${w[0]}" (material)${content && /^[a-z0-9_]+$/.test(content) ? ` with icon "${content}"` : ""}.`,
+        fix: tabler ? `Use the at-icon "${tabler}" (Tabler Icons name). ${MATERIAL_ADVICE}` : `Pick the Tabler Icons name for this icon (recipes/migrate-map.json lists the Material names). ${MATERIAL_ADVICE}`,
+      });
+    }
+  }
+  return out;
 }
 
 /** Names renamed by AdTRUE UI 1.0 itself (map source "adtrue_ui_0"): reported by the default check too, with the new name. */

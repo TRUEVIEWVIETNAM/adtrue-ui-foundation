@@ -364,6 +364,30 @@ Good:
 
 **Fix:** Add .at-topbar__title or .at-topbar__crumb on the left, move page actions to .at-page-header__actions, and move account / sign-out into details.at-menu.at-menu--end (see ui-patterns/navigation).
 
+### AT-IGNORE-01: Ignore comments name real rule IDs
+
+**Level:** warn
+
+An `adtrue-ui-ignore-next-line` comment SHOULD name only rule IDs the checker has (or none, to skip every rule on the next line); it MUST stay next to code that has a reason to keep the finding (code that removes legacy classes, a vendor snippet), never to silence a real fix.
+
+*Why:* A misspelt ID skips nothing and hides that the comment is stale.
+
+Bad:
+
+```css
+/* adtrue-ui-ignore-next-line AT-COLOUR-01 */
+.x { color: var(--at-color-text); }
+```
+
+Good:
+
+```css
+/* adtrue-ui-ignore-next-line AT-COLOR-01 */
+.x { color: var(--at-color-text); }
+```
+
+**Fix:** Use a rule ID listed in ai/rules.md, or no ID to skip every rule on the next line.
+
 ## Icon
 
 ### AT-ICON-01: Icons are Tabler Icons; #at-icon names must be in the AdTRUE sprite

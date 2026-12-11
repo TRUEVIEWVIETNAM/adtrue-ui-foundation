@@ -1755,43 +1755,43 @@
    "from": "--adtrue-cyan",
    "kind": "var",
    "source": "adtrue_tabler",
-   "to": null,
-   "note": "Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N."
+   "to": "--at-color-chart-3",
+   "note": "Accent colors are chart-only (old value #6fd8f5): use it for a chart series or category, not for text or UI chrome."
   },
   {
    "from": "--adtrue-orange",
    "kind": "var",
    "source": "adtrue_tabler",
-   "to": null,
-   "note": "Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N."
+   "to": "--at-color-chart-5",
+   "note": "Accent colors are chart-only (old value #eb6a47): use it for a chart series or category, not for text or UI chrome."
   },
   {
    "from": "--adtrue-pink",
    "kind": "var",
    "source": "adtrue_tabler",
-   "to": null,
-   "note": "Accent colors are chart-only: use --at-color-chart-N or at-chart-series-N."
+   "to": "--at-color-chart-6",
+   "note": "Accent colors are chart-only (old value #d6336c): use it for a chart series or category, not for text or UI chrome."
   },
   {
    "from": "--adtrue-flat-fill",
    "kind": "var",
    "source": "adtrue_tabler",
-   "to": null,
-   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; cards use subtle contact shadow --at-shadow-xs by default (opt out via at-card--flat; stronger lift --at-shadow-sm via at-card--shadow), overlays use --at-shadow-md and up."
+   "to": "--at-color-surface-subtle",
+   "note": "Muted panel background (old value #f1f2f7)."
   },
   {
    "from": "--adtrue-flat-fill-hover",
    "kind": "var",
    "source": "adtrue_tabler",
-   "to": null,
-   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; cards use subtle contact shadow --at-shadow-xs by default (opt out via at-card--flat; stronger lift --at-shadow-sm via at-card--shadow), overlays use --at-shadow-md and up."
+   "to": "--at-color-surface-hover",
+   "note": "Hover background (old value #e5e7ef)."
   },
   {
    "from": "--adtrue-flat-shadow",
    "kind": "var",
    "source": "adtrue_tabler",
-   "to": null,
-   "note": "Surfaces use --at-color-surface / --at-color-surface-hover; cards use subtle contact shadow --at-shadow-xs by default (opt out via at-card--flat; stronger lift --at-shadow-sm via at-card--shadow), overlays use --at-shadow-md and up."
+   "to": "--at-shadow-xs",
+   "note": "Cards use the contact shadow --at-shadow-xs. The old value was a large lift (0 12px 32px): for a floating panel use --at-shadow-md."
   },
   {
    "from": "fa",
@@ -1944,8 +1944,8 @@
    "from": "fa-tags",
    "kind": "icon",
    "source": "fa4",
-   "to": "tag",
-   "note": "Not in the AdTRUE sprite: install Tabler Icons in the project (@tabler/icons-react, or SVG files from @tabler/icons) and use \"tag\" with class at-icon."
+   "to": "tags",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
   },
   {
    "from": "bg-green-lt",
@@ -2555,6 +2555,2267 @@
    "source": "adtrue_tabler",
    "to": null,
    "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "fa-angle-left",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "chevron-left",
+   "note": ""
+  },
+  {
+   "from": "fa-arrow-circle-right",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "circle-arrow-right",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-bolt",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "bolt",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-building-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "building",
+   "note": ""
+  },
+  {
+   "from": "fa-cloud-upload",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "cloud-upload",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-cogs",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "settings",
+   "note": ""
+  },
+  {
+   "from": "fa-database",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "database",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-diamond",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "diamond",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-edit",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "pencil",
+   "note": ""
+  },
+  {
+   "from": "fa-external-link",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "external-link",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-eye",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "eye",
+   "note": ""
+  },
+  {
+   "from": "fa-handshake-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "heart-handshake",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-home",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "home",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-list",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "list",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-power-off",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "power",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-refresh",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "refresh",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-reply",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "arrow-back-up",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-rss",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "rss",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-sitemap",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "sitemap",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-spinner",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "loader-2",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-tv",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "device-tv",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-television",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "device-tv",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-desktop",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "device-desktop",
+   "note": ""
+  },
+  {
+   "from": "fa-film",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "movie",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-music",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "music",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-bar-chart",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "chart-bar",
+   "note": ""
+  },
+  {
+   "from": "fa-users",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "users",
+   "note": ""
+  },
+  {
+   "from": "fa-undo",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "arrow-back-up",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-star",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "star",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-plug",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "plug",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-magic",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "wand",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-history",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "history",
+   "note": ""
+  },
+  {
+   "from": "fa-bullhorn",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "speakerphone",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-cloud-download",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "cloud-download",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-cut",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "scissors",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-file-video-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "movie",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-image",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "photo",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-check-circle-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "circle-check",
+   "note": ""
+  },
+  {
+   "from": "fa-exclamation-triangle",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "alert-triangle",
+   "note": ""
+  },
+  {
+   "from": "fa-calendar-check-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "calendar-check",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-calendar-times-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "calendar-x",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-files-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "copy",
+   "note": ""
+  },
+  {
+   "from": "fa-copy",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "copy",
+   "note": ""
+  },
+  {
+   "from": "fa-play-circle-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "player-play",
+   "note": ""
+  },
+  {
+   "from": "fa-file-excel-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "file-spreadsheet",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-map-marker",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "map-pin",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-lock",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "lock",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-dashboard",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "layout-dashboard",
+   "note": ""
+  },
+  {
+   "from": "fa-angle-double-left",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "chevrons-left",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-angle-double-right",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "chevrons-right",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-angle-right",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "chevron-right",
+   "note": ""
+  },
+  {
+   "from": "fa-arrow-left",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "arrow-left",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-arrow-right",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "arrow-right",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-ban",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "ban",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-building",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "building",
+   "note": ""
+  },
+  {
+   "from": "fa-calendar-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "calendar",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-chain-broken",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "unlink",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-check-circle",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "circle-check",
+   "note": ""
+  },
+  {
+   "from": "fa-check-square-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "square-check",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-circle-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "circle",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-clock-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "clock",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-cloud",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "cloud",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-code",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "code",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-envelope",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "mail",
+   "note": ""
+  },
+  {
+   "from": "fa-envelope-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "mail",
+   "note": ""
+  },
+  {
+   "from": "fa-exchange",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "arrows-exchange",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-file-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "file",
+   "note": ""
+  },
+  {
+   "from": "fa-file-pdf-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "file-type-pdf",
+   "note": ""
+  },
+  {
+   "from": "fa-flag-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "flag",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-floppy-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "device-floppy",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-folder",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "folder",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-folder-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "folder",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-folder-open-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "folder-open",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-gear",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "settings",
+   "note": ""
+  },
+  {
+   "from": "fa-key",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "key",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-line-chart",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "chart-line",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-link",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "link",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-map",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "map",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-map-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "map",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-mobile",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "device-mobile",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-mobile-phone",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "device-mobile",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-picture-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "photo",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-pie-chart",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "chart-pie",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-play",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "player-play",
+   "note": ""
+  },
+  {
+   "from": "fa-print",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "printer",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-question-circle",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "help-circle",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-save",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "device-floppy",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-server",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "server",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-shopping-bag",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "shopping-bag",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-sign-in",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "login-2",
+   "note": ""
+  },
+  {
+   "from": "fa-sign-out",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "logout",
+   "note": ""
+  },
+  {
+   "from": "fa-sliders",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "adjustments-horizontal",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-square-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "square",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-star-o",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "star",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-table",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "table",
+   "note": ""
+  },
+  {
+   "from": "fa-tachometer",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "gauge",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-tag",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "tag",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-th-large",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "layout-grid",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-unlock",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "lock-open",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-video-camera",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "video",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-volume-up",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "volume",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-wifi",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "wifi",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-x-admin",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "shield-lock",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-x-ai",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "sparkles",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-x-archive",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "archive",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-x-audio",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "music",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-x-dashboard",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "layout-dashboard",
+   "note": ""
+  },
+  {
+   "from": "fa-x-groups",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "stack-2",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-x-help",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "help-circle",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-x-live",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "broadcast",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-x-manage-accounts",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "user-cog",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-x-media",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "photo-video",
+   "note": ""
+  },
+  {
+   "from": "fa-x-monitor",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "heart-rate-monitor",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-x-person",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "user",
+   "note": ""
+  },
+  {
+   "from": "fa-x-playlist",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "playlist",
+   "note": ""
+  },
+  {
+   "from": "fa-x-screen-status",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "device-tv",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-x-supervisor",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "users-group",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-x-switch-account",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "user-share",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-x-transcode",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "transform",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fa-x-web",
+   "kind": "icon",
+   "source": "fa4",
+   "to": "world",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "account_tree",
+   "kind": "icon",
+   "source": "material",
+   "to": "sitemap",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "add",
+   "kind": "icon",
+   "source": "material",
+   "to": "plus",
+   "note": ""
+  },
+  {
+   "from": "add_comment",
+   "kind": "icon",
+   "source": "material",
+   "to": "message-plus",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "add_photo_alternate",
+   "kind": "icon",
+   "source": "material",
+   "to": "photo-plus",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "android",
+   "kind": "icon",
+   "source": "material",
+   "to": "brand-android",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "apartment",
+   "kind": "icon",
+   "source": "material",
+   "to": "building",
+   "note": ""
+  },
+  {
+   "from": "apps",
+   "kind": "icon",
+   "source": "material",
+   "to": "apps",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "arrow_back",
+   "kind": "icon",
+   "source": "material",
+   "to": "arrow-left",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "arrow_downward",
+   "kind": "icon",
+   "source": "material",
+   "to": "arrow-down",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "arrow_forward",
+   "kind": "icon",
+   "source": "material",
+   "to": "arrow-right",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "arrow_upward",
+   "kind": "icon",
+   "source": "material",
+   "to": "arrow-up",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "aspect_ratio",
+   "kind": "icon",
+   "source": "material",
+   "to": "aspect-ratio",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "attach_file",
+   "kind": "icon",
+   "source": "material",
+   "to": "paperclip",
+   "note": ""
+  },
+  {
+   "from": "auto_awesome",
+   "kind": "icon",
+   "source": "material",
+   "to": "sparkles",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "auto_fix_high",
+   "kind": "icon",
+   "source": "material",
+   "to": "wand",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "badge",
+   "kind": "icon",
+   "source": "material",
+   "to": "id-badge-2",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "bar_chart",
+   "kind": "icon",
+   "source": "material",
+   "to": "chart-bar",
+   "note": ""
+  },
+  {
+   "from": "block",
+   "kind": "icon",
+   "source": "material",
+   "to": "ban",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "bolt",
+   "kind": "icon",
+   "source": "material",
+   "to": "bolt",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "bug_report",
+   "kind": "icon",
+   "source": "material",
+   "to": "bug",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "build",
+   "kind": "icon",
+   "source": "material",
+   "to": "tool",
+   "note": ""
+  },
+  {
+   "from": "cached",
+   "kind": "icon",
+   "source": "material",
+   "to": "refresh",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "calendar_month",
+   "kind": "icon",
+   "source": "material",
+   "to": "calendar-month",
+   "note": ""
+  },
+  {
+   "from": "calendar_today",
+   "kind": "icon",
+   "source": "material",
+   "to": "calendar",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "campaign",
+   "kind": "icon",
+   "source": "material",
+   "to": "speakerphone",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "cancel",
+   "kind": "icon",
+   "source": "material",
+   "to": "circle-x",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "chat",
+   "kind": "icon",
+   "source": "material",
+   "to": "message",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "check",
+   "kind": "icon",
+   "source": "material",
+   "to": "check",
+   "note": ""
+  },
+  {
+   "from": "check_circle",
+   "kind": "icon",
+   "source": "material",
+   "to": "circle-check",
+   "note": ""
+  },
+  {
+   "from": "chevron_left",
+   "kind": "icon",
+   "source": "material",
+   "to": "chevron-left",
+   "note": ""
+  },
+  {
+   "from": "chevron_right",
+   "kind": "icon",
+   "source": "material",
+   "to": "chevron-right",
+   "note": ""
+  },
+  {
+   "from": "close",
+   "kind": "icon",
+   "source": "material",
+   "to": "x",
+   "note": ""
+  },
+  {
+   "from": "cloud",
+   "kind": "icon",
+   "source": "material",
+   "to": "cloud",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "cloud_download",
+   "kind": "icon",
+   "source": "material",
+   "to": "cloud-download",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "cloud_off",
+   "kind": "icon",
+   "source": "material",
+   "to": "cloud-off",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "cloud_upload",
+   "kind": "icon",
+   "source": "material",
+   "to": "cloud-upload",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "content_copy",
+   "kind": "icon",
+   "source": "material",
+   "to": "copy",
+   "note": ""
+  },
+  {
+   "from": "content_paste",
+   "kind": "icon",
+   "source": "material",
+   "to": "clipboard",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "dark_mode",
+   "kind": "icon",
+   "source": "material",
+   "to": "moon",
+   "note": ""
+  },
+  {
+   "from": "dashboard",
+   "kind": "icon",
+   "source": "material",
+   "to": "layout-dashboard",
+   "note": ""
+  },
+  {
+   "from": "data_object",
+   "kind": "icon",
+   "source": "material",
+   "to": "braces",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "date_range",
+   "kind": "icon",
+   "source": "material",
+   "to": "calendar-event",
+   "note": ""
+  },
+  {
+   "from": "delete",
+   "kind": "icon",
+   "source": "material",
+   "to": "trash",
+   "note": ""
+  },
+  {
+   "from": "description",
+   "kind": "icon",
+   "source": "material",
+   "to": "file-text",
+   "note": ""
+  },
+  {
+   "from": "devices",
+   "kind": "icon",
+   "source": "material",
+   "to": "devices",
+   "note": ""
+  },
+  {
+   "from": "devices_other",
+   "kind": "icon",
+   "source": "material",
+   "to": "devices",
+   "note": ""
+  },
+  {
+   "from": "domain",
+   "kind": "icon",
+   "source": "material",
+   "to": "building",
+   "note": ""
+  },
+  {
+   "from": "download",
+   "kind": "icon",
+   "source": "material",
+   "to": "download",
+   "note": ""
+  },
+  {
+   "from": "download_done",
+   "kind": "icon",
+   "source": "material",
+   "to": "download",
+   "note": ""
+  },
+  {
+   "from": "draft",
+   "kind": "icon",
+   "source": "material",
+   "to": "file",
+   "note": ""
+  },
+  {
+   "from": "drag_indicator",
+   "kind": "icon",
+   "source": "material",
+   "to": "grip-vertical",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "drive_file_move",
+   "kind": "icon",
+   "source": "material",
+   "to": "folder-share",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "drive_file_rename_outline",
+   "kind": "icon",
+   "source": "material",
+   "to": "pencil",
+   "note": ""
+  },
+  {
+   "from": "edit",
+   "kind": "icon",
+   "source": "material",
+   "to": "pencil",
+   "note": ""
+  },
+  {
+   "from": "edit_calendar",
+   "kind": "icon",
+   "source": "material",
+   "to": "calendar-cog",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "electrical_services",
+   "kind": "icon",
+   "source": "material",
+   "to": "plug",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "error",
+   "kind": "icon",
+   "source": "material",
+   "to": "alert-circle",
+   "note": ""
+  },
+  {
+   "from": "event",
+   "kind": "icon",
+   "source": "material",
+   "to": "calendar-event",
+   "note": ""
+  },
+  {
+   "from": "event_available",
+   "kind": "icon",
+   "source": "material",
+   "to": "calendar-check",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "event_busy",
+   "kind": "icon",
+   "source": "material",
+   "to": "calendar-x",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "event_note",
+   "kind": "icon",
+   "source": "material",
+   "to": "calendar-event",
+   "note": ""
+  },
+  {
+   "from": "event_upcoming",
+   "kind": "icon",
+   "source": "material",
+   "to": "calendar-time",
+   "note": ""
+  },
+  {
+   "from": "expand_more",
+   "kind": "icon",
+   "source": "material",
+   "to": "chevron-down",
+   "note": ""
+  },
+  {
+   "from": "fact_check",
+   "kind": "icon",
+   "source": "material",
+   "to": "list-check",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "fiber_new",
+   "kind": "icon",
+   "source": "material",
+   "to": "new-section",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "filter_alt",
+   "kind": "icon",
+   "source": "material",
+   "to": "filter",
+   "note": ""
+  },
+  {
+   "from": "filter_list",
+   "kind": "icon",
+   "source": "material",
+   "to": "filter",
+   "note": ""
+  },
+  {
+   "from": "flag",
+   "kind": "icon",
+   "source": "material",
+   "to": "flag",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "folder",
+   "kind": "icon",
+   "source": "material",
+   "to": "folder",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "functions",
+   "kind": "icon",
+   "source": "material",
+   "to": "math-function",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "graphic_eq",
+   "kind": "icon",
+   "source": "material",
+   "to": "wave-sine",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "grid_view",
+   "kind": "icon",
+   "source": "material",
+   "to": "layout-grid",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "group",
+   "kind": "icon",
+   "source": "material",
+   "to": "users",
+   "note": ""
+  },
+  {
+   "from": "help",
+   "kind": "icon",
+   "source": "material",
+   "to": "help-circle",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "history",
+   "kind": "icon",
+   "source": "material",
+   "to": "history",
+   "note": ""
+  },
+  {
+   "from": "home",
+   "kind": "icon",
+   "source": "material",
+   "to": "home",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "hourglass_disabled",
+   "kind": "icon",
+   "source": "material",
+   "to": "hourglass-off",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "hourglass_empty",
+   "kind": "icon",
+   "source": "material",
+   "to": "hourglass-empty",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "hourglass_top",
+   "kind": "icon",
+   "source": "material",
+   "to": "hourglass-high",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "hub",
+   "kind": "icon",
+   "source": "material",
+   "to": "affiliate",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "image",
+   "kind": "icon",
+   "source": "material",
+   "to": "photo",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "image_not_supported",
+   "kind": "icon",
+   "source": "material",
+   "to": "photo-off",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "inbox",
+   "kind": "icon",
+   "source": "material",
+   "to": "inbox",
+   "note": ""
+  },
+  {
+   "from": "info",
+   "kind": "icon",
+   "source": "material",
+   "to": "info-circle",
+   "note": ""
+  },
+  {
+   "from": "insights",
+   "kind": "icon",
+   "source": "material",
+   "to": "chart-line",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "key",
+   "kind": "icon",
+   "source": "material",
+   "to": "key",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "keyboard_arrow_down",
+   "kind": "icon",
+   "source": "material",
+   "to": "chevron-down",
+   "note": ""
+  },
+  {
+   "from": "label",
+   "kind": "icon",
+   "source": "material",
+   "to": "tag",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "lan",
+   "kind": "icon",
+   "source": "material",
+   "to": "network",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "language",
+   "kind": "icon",
+   "source": "material",
+   "to": "world",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "light_mode",
+   "kind": "icon",
+   "source": "material",
+   "to": "sun",
+   "note": ""
+  },
+  {
+   "from": "link",
+   "kind": "icon",
+   "source": "material",
+   "to": "link",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "link_off",
+   "kind": "icon",
+   "source": "material",
+   "to": "unlink",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "list",
+   "kind": "icon",
+   "source": "material",
+   "to": "list",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "list_alt",
+   "kind": "icon",
+   "source": "material",
+   "to": "list-details",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "live_tv",
+   "kind": "icon",
+   "source": "material",
+   "to": "broadcast",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "location_off",
+   "kind": "icon",
+   "source": "material",
+   "to": "map-pin-off",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "location_on",
+   "kind": "icon",
+   "source": "material",
+   "to": "map-pin",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "lock",
+   "kind": "icon",
+   "source": "material",
+   "to": "lock",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "lock_open",
+   "kind": "icon",
+   "source": "material",
+   "to": "lock-open",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "lock_reset",
+   "kind": "icon",
+   "source": "material",
+   "to": "lock-open",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "login",
+   "kind": "icon",
+   "source": "material",
+   "to": "login-2",
+   "note": ""
+  },
+  {
+   "from": "logout",
+   "kind": "icon",
+   "source": "material",
+   "to": "logout",
+   "note": ""
+  },
+  {
+   "from": "mail",
+   "kind": "icon",
+   "source": "material",
+   "to": "mail",
+   "note": ""
+  },
+  {
+   "from": "map",
+   "kind": "icon",
+   "source": "material",
+   "to": "map",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "memory",
+   "kind": "icon",
+   "source": "material",
+   "to": "cpu",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "menu",
+   "kind": "icon",
+   "source": "material",
+   "to": "menu-2",
+   "note": ""
+  },
+  {
+   "from": "merge",
+   "kind": "icon",
+   "source": "material",
+   "to": "git-merge",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "monitor",
+   "kind": "icon",
+   "source": "material",
+   "to": "device-desktop",
+   "note": ""
+  },
+  {
+   "from": "monitor_heart",
+   "kind": "icon",
+   "source": "material",
+   "to": "heart-rate-monitor",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "monitoring",
+   "kind": "icon",
+   "source": "material",
+   "to": "chart-line",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "more_horiz",
+   "kind": "icon",
+   "source": "material",
+   "to": "dots",
+   "note": ""
+  },
+  {
+   "from": "more_vert",
+   "kind": "icon",
+   "source": "material",
+   "to": "dots-vertical",
+   "note": ""
+  },
+  {
+   "from": "move_down",
+   "kind": "icon",
+   "source": "material",
+   "to": "arrow-down-bar",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "movie",
+   "kind": "icon",
+   "source": "material",
+   "to": "movie",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "music_note",
+   "kind": "icon",
+   "source": "material",
+   "to": "music",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "new_releases",
+   "kind": "icon",
+   "source": "material",
+   "to": "rosette-discount-check",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "notifications",
+   "kind": "icon",
+   "source": "material",
+   "to": "bell",
+   "note": ""
+  },
+  {
+   "from": "notifications_active",
+   "kind": "icon",
+   "source": "material",
+   "to": "bell-ringing",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "open_in_full",
+   "kind": "icon",
+   "source": "material",
+   "to": "arrows-maximize",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "open_in_new",
+   "kind": "icon",
+   "source": "material",
+   "to": "external-link",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "password",
+   "kind": "icon",
+   "source": "material",
+   "to": "password",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "pause_circle",
+   "kind": "icon",
+   "source": "material",
+   "to": "player-pause",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "payments",
+   "kind": "icon",
+   "source": "material",
+   "to": "cash",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "pending_actions",
+   "kind": "icon",
+   "source": "material",
+   "to": "clock-exclamation",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "perm_media",
+   "kind": "icon",
+   "source": "material",
+   "to": "photo-video",
+   "note": ""
+  },
+  {
+   "from": "person",
+   "kind": "icon",
+   "source": "material",
+   "to": "user",
+   "note": ""
+  },
+  {
+   "from": "person_add",
+   "kind": "icon",
+   "source": "material",
+   "to": "user-plus",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "person_remove",
+   "kind": "icon",
+   "source": "material",
+   "to": "user-minus",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "photo_camera",
+   "kind": "icon",
+   "source": "material",
+   "to": "camera",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "photo_library",
+   "kind": "icon",
+   "source": "material",
+   "to": "photo",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "picture_as_pdf",
+   "kind": "icon",
+   "source": "material",
+   "to": "file-type-pdf",
+   "note": ""
+  },
+  {
+   "from": "pie_chart",
+   "kind": "icon",
+   "source": "material",
+   "to": "chart-pie",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "play_arrow",
+   "kind": "icon",
+   "source": "material",
+   "to": "player-play",
+   "note": ""
+  },
+  {
+   "from": "play_circle",
+   "kind": "icon",
+   "source": "material",
+   "to": "player-play",
+   "note": ""
+  },
+  {
+   "from": "playlist_add",
+   "kind": "icon",
+   "source": "material",
+   "to": "playlist-add",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "playlist_play",
+   "kind": "icon",
+   "source": "material",
+   "to": "playlist",
+   "note": ""
+  },
+  {
+   "from": "playlist_remove",
+   "kind": "icon",
+   "source": "material",
+   "to": "playlist-x",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "power",
+   "kind": "icon",
+   "source": "material",
+   "to": "plug",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "power_off",
+   "kind": "icon",
+   "source": "material",
+   "to": "plug-off",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "power_settings_new",
+   "kind": "icon",
+   "source": "material",
+   "to": "power",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "public",
+   "kind": "icon",
+   "source": "material",
+   "to": "world",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "queue_music",
+   "kind": "icon",
+   "source": "material",
+   "to": "playlist",
+   "note": ""
+  },
+  {
+   "from": "radio_button_unchecked",
+   "kind": "icon",
+   "source": "material",
+   "to": "circle",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "receipt_long",
+   "kind": "icon",
+   "source": "material",
+   "to": "receipt",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "refresh",
+   "kind": "icon",
+   "source": "material",
+   "to": "refresh",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "remove_circle",
+   "kind": "icon",
+   "source": "material",
+   "to": "circle-minus",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "restart_alt",
+   "kind": "icon",
+   "source": "material",
+   "to": "restore",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "save",
+   "kind": "icon",
+   "source": "material",
+   "to": "device-floppy",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "schedule",
+   "kind": "icon",
+   "source": "material",
+   "to": "clock",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "screen_rotation",
+   "kind": "icon",
+   "source": "material",
+   "to": "rotate-clockwise",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "sd_card_alert",
+   "kind": "icon",
+   "source": "material",
+   "to": "device-sd-card",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "search",
+   "kind": "icon",
+   "source": "material",
+   "to": "search",
+   "note": ""
+  },
+  {
+   "from": "search_off",
+   "kind": "icon",
+   "source": "material",
+   "to": "search-off",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "sell",
+   "kind": "icon",
+   "source": "material",
+   "to": "tag",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "send",
+   "kind": "icon",
+   "source": "material",
+   "to": "send",
+   "note": ""
+  },
+  {
+   "from": "settings",
+   "kind": "icon",
+   "source": "material",
+   "to": "settings",
+   "note": ""
+  },
+  {
+   "from": "share",
+   "kind": "icon",
+   "source": "material",
+   "to": "share",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "shield",
+   "kind": "icon",
+   "source": "material",
+   "to": "shield",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "shield_person",
+   "kind": "icon",
+   "source": "material",
+   "to": "shield-check",
+   "note": ""
+  },
+  {
+   "from": "smart_display",
+   "kind": "icon",
+   "source": "material",
+   "to": "device-tv",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "smart_toy",
+   "kind": "icon",
+   "source": "material",
+   "to": "robot",
+   "note": ""
+  },
+  {
+   "from": "star",
+   "kind": "icon",
+   "source": "material",
+   "to": "star",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "stop",
+   "kind": "icon",
+   "source": "material",
+   "to": "player-stop",
+   "note": ""
+  },
+  {
+   "from": "store",
+   "kind": "icon",
+   "source": "material",
+   "to": "building-store",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "storefront",
+   "kind": "icon",
+   "source": "material",
+   "to": "building-store",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "support_agent",
+   "kind": "icon",
+   "source": "material",
+   "to": "headset",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "swap_horiz",
+   "kind": "icon",
+   "source": "material",
+   "to": "arrows-left-right",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "swap_vert",
+   "kind": "icon",
+   "source": "material",
+   "to": "arrows-up-down",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "switch_account",
+   "kind": "icon",
+   "source": "material",
+   "to": "user-share",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "sync",
+   "kind": "icon",
+   "source": "material",
+   "to": "refresh",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "sync_problem",
+   "kind": "icon",
+   "source": "material",
+   "to": "refresh-alert",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "table_chart",
+   "kind": "icon",
+   "source": "material",
+   "to": "table",
+   "note": ""
+  },
+  {
+   "from": "table_view",
+   "kind": "icon",
+   "source": "material",
+   "to": "table",
+   "note": ""
+  },
+  {
+   "from": "task_alt",
+   "kind": "icon",
+   "source": "material",
+   "to": "circle-check",
+   "note": ""
+  },
+  {
+   "from": "terminal",
+   "kind": "icon",
+   "source": "material",
+   "to": "terminal-2",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "thumb_down",
+   "kind": "icon",
+   "source": "material",
+   "to": "thumb-down",
+   "note": ""
+  },
+  {
+   "from": "thumb_up",
+   "kind": "icon",
+   "source": "material",
+   "to": "thumb-up",
+   "note": ""
+  },
+  {
+   "from": "timeline",
+   "kind": "icon",
+   "source": "material",
+   "to": "timeline",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "timer",
+   "kind": "icon",
+   "source": "material",
+   "to": "clock-hour-4",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "touch_app",
+   "kind": "icon",
+   "source": "material",
+   "to": "hand-finger",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "trending_down",
+   "kind": "icon",
+   "source": "material",
+   "to": "trending-down",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "troubleshoot",
+   "kind": "icon",
+   "source": "material",
+   "to": "stethoscope",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "tune",
+   "kind": "icon",
+   "source": "material",
+   "to": "adjustments",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "tv",
+   "kind": "icon",
+   "source": "material",
+   "to": "device-tv",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "tv_off",
+   "kind": "icon",
+   "source": "material",
+   "to": "device-tv-off",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "undo",
+   "kind": "icon",
+   "source": "material",
+   "to": "arrow-back-up",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "unfold_less",
+   "kind": "icon",
+   "source": "material",
+   "to": "fold",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "unfold_more",
+   "kind": "icon",
+   "source": "material",
+   "to": "selector",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "upload",
+   "kind": "icon",
+   "source": "material",
+   "to": "upload",
+   "note": ""
+  },
+  {
+   "from": "upload_file",
+   "kind": "icon",
+   "source": "material",
+   "to": "file-upload",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "verified",
+   "kind": "icon",
+   "source": "material",
+   "to": "rosette-discount-check",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "verified_user",
+   "kind": "icon",
+   "source": "material",
+   "to": "shield-check",
+   "note": ""
+  },
+  {
+   "from": "video_settings",
+   "kind": "icon",
+   "source": "material",
+   "to": "video",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "view_list",
+   "kind": "icon",
+   "source": "material",
+   "to": "list",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "view_timeline",
+   "kind": "icon",
+   "source": "material",
+   "to": "timeline",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "visibility",
+   "kind": "icon",
+   "source": "material",
+   "to": "eye",
+   "note": ""
+  },
+  {
+   "from": "visibility_off",
+   "kind": "icon",
+   "source": "material",
+   "to": "eye-off",
+   "note": ""
+  },
+  {
+   "from": "warning",
+   "kind": "icon",
+   "source": "material",
+   "to": "alert-triangle",
+   "note": ""
+  },
+  {
+   "from": "web",
+   "kind": "icon",
+   "source": "material",
+   "to": "app-window",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "wifi",
+   "kind": "icon",
+   "source": "material",
+   "to": "wifi",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "wifi_off",
+   "kind": "icon",
+   "source": "material",
+   "to": "wifi-off",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "workspaces",
+   "kind": "icon",
+   "source": "material",
+   "to": "apps",
+   "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
   }
  ],
  "prefixes": [

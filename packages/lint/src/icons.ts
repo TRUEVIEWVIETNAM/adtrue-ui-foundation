@@ -1,23 +1,15 @@
 import iconList from "../../icons/icons.json" with { type: "json" };
+import map from "./migrate-map.json" with { type: "json" };
 
 /** Icons in the AdTRUE sprite (Tabler Icons names, packages/icons/icons.json). */
 export const ICON_NAMES: ReadonlySet<string> = new Set(iconList as string[]);
 
-/** Material Symbols names used before 1.0 → the Tabler Icons name that replaced them. */
-export const RENAMED_ICONS: Readonly<Record<string, string>> = {
-  dashboard: "layout-dashboard", smart_toy: "robot", perm_media: "photo-video", queue_music: "playlist",
-  calendar_month: "calendar-month", inbox: "inbox", monitor: "device-desktop", hub: "affiliate", devices: "devices",
-  lan: "network", bar_chart: "chart-bar", settings: "settings", person: "user", group: "users", apartment: "building",
-  apps: "apps", mail: "mail", history: "history", logout: "logout", search: "search", add: "plus", edit: "pencil",
-  delete: "trash", download: "download", upload: "upload", filter_list: "filter", more_vert: "dots-vertical",
-  chevron_left: "chevron-left", chevron_right: "chevron-right", keyboard_arrow_down: "chevron-down", close: "x",
-  check: "check", info: "info-circle", warning: "alert-triangle", error: "alert-circle", check_circle: "circle-check",
-  menu: "menu-2", dark_mode: "moon", light_mode: "sun", language: "world", visibility: "eye", visibility_off: "eye-off",
-  chat: "message", send: "send", stop: "player-stop", attach_file: "paperclip", content_copy: "copy",
-  thumb_up: "thumb-up", thumb_down: "thumb-down", build: "tool", description: "file-text", table_chart: "table",
-  picture_as_pdf: "file-type-pdf", draft: "file", image: "photo", arrow_downward: "arrow-down", schedule: "clock",
-  more_horiz: "dots",
-};
+/** Material Symbols names (AdTRUE UI before 1.0, and products moving off Material) → their Tabler Icons name: the map's material entries. */
+export const RENAMED_ICONS: Readonly<Record<string, string>> = Object.fromEntries(
+  (map.entries as { kind: string; source: string; from: string; to: string | null }[])
+    .filter((e) => e.kind === "icon" && e.source === "material" && e.to)
+    .map((e) => [e.from, e.to as string]),
+);
 
 /** Removed from the sprite in 1.4: the sprite keeps only the icons the system itself uses. */
 export const REMOVED_ICONS: ReadonlySet<string> = new Set(["affiliate", "apps", "arrow-down", "clock", "keyboard", "loader-2", "mail", "message", "minus", "network", "photo", "tag", "world"]);

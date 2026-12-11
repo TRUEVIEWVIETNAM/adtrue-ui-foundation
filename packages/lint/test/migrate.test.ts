@@ -228,3 +228,56 @@ describe("project classes, Drupal core classes and migration rules", () => {
     expect(ruleById.get("AT-MIGRATE-01")!.statement).toContain("own prefix");
   });
 });
+
+describe("check --migrate: Material icons (B1)", () => {
+  const fix = (html: string, file = "page.tpl.php") => legacyFindings(file, html).filter((f) => f.ruleId === "AT-MIGRATE-01");
+  it("a Material span names its Tabler icon, reported at the class", () => {
+    const f = fix('<p><span class="material-symbols-outlined" aria-hidden="true">edit</span></p>');
+    expect(f).toHaveLength(1);
+    expect(f[0].column).toBe('<p><span class="'.length + 1);
+    expect(f[0].fix).toContain('"pencil"');
+  });
+  it("every Material class variant is caught, also in a .js HTML string", () => {
+    for (const c of ["material-symbols-rounded", "material-symbols-sharp", "material-icons", "material-icons-outlined", "material-icons-round", "material-icons-sharp", "material-icons-two-tone"]) {
+      expect(fix(`<i class="${c}">delete</i>`)[0]?.fix, c).toContain('"trash"');
+    }
+    expect(fix(`$('.x').append('<span class="material-symbols-outlined">close</span>');`, "app.js")[0].fix).toContain('"x"');
+  });
+  it("an unknown name, PHP content or an empty span gets the general advice", () => {
+    for (const html of ['<span class="material-symbols-outlined">zzz_unknown</span>', '<span class="material-symbols-outlined"><?php print $icon; ?></span>', '<span class="material-symbols-outlined"></span>']) {
+      const f = fix(html);
+      expect(f, html).toHaveLength(1);
+      expect(f[0].fix, html).toMatch(/Tabler/);
+      expect(f[0].fix, html).not.toMatch(/Use the at-icon/);
+    }
+  });
+  it("Material names never shadow Bootstrap classes", () => {
+    expect(fix('<span class="badge">3</span>')[0].fix).toContain("at-badge");
+    for (const n of ["description", "close", "check", "badge"]) expect(lookup("class", n)?.source, n).not.toBe("material");
+  });
+  it("RENAMED_ICONS comes from the map and keeps the old pairs", async () => {
+    const { RENAMED_ICONS } = await import("../src/icons");
+    expect(RENAMED_ICONS.edit).toBe("pencil");
+    expect(RENAMED_ICONS.tv).toBe("device-tv");
+    expect(RENAMED_ICONS.dashboard).toBe("layout-dashboard");
+    const materials = (map.entries as { kind: string; source: string; from: string }[]).filter((e) => e.kind === "icon" && e.source === "material");
+    expect(Object.keys(RENAMED_ICONS).sort()).toEqual(materials.map((e) => e.from).sort());
+  });
+  it("Font Awesome 4 names from the pilot table, and fa-tags is tags", () => {
+    expect(lookup("icon", "fa-tags")!.to).toBe("tags");
+    expect(lookup("icon", "fa-home")!.to).toBeTruthy();
+  });
+});
+
+describe("--adtrue-* accent and surface variables (B5)", () => {
+  it("each maps to a token", () => {
+    const to = (v: string) => lookup("var", v)?.to;
+    expect(to("--adtrue-cyan")).toBe("--at-color-chart-3");
+    expect(to("--adtrue-orange")).toBe("--at-color-chart-5");
+    expect(to("--adtrue-pink")).toBe("--at-color-chart-6");
+    expect(to("--adtrue-flat-fill")).toBe("--at-color-surface-subtle");
+    expect(to("--adtrue-flat-fill-hover")).toBe("--at-color-surface-hover");
+    expect(to("--adtrue-flat-shadow")).toBe("--at-shadow-xs");
+    expect(lookup("var", "--adtrue-flat-shadow")!.note).toContain("--at-shadow-md");
+  });
+});
