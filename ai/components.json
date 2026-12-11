@@ -186,7 +186,7 @@
             "name": "mainId",
             "type": "string",
             "required": false,
-            "description": "Id of AppShellMain, the skip link target (default \"content\"). AppShellMain takes it unless it has its own id."
+            "description": "Id of AppShellMain, the skip link target (default \"content\"). AppShellMain takes it unless it has its own id. No other element of the page may use it: pass another mainId if the host page already has an id=\"content\"."
           }
         ],
         "extends": [

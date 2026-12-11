@@ -413,3 +413,41 @@ test.describe("forced colors: selected and focused stay distinct", () => {
     });
   }
 });
+
+test.describe("host-classed links on dark surfaces", () => {
+  const regions: [string, string][] = [
+    ["sidebar", '<aside class="at-sidebar" aria-label="Menu"><p><a class="active" href="#">Trợ giúp</a></p></aside>'],
+    ["filled alert", '<div class="at-alert at-alert--filled at-alert--danger" role="alert"><div class="at-alert__body"><p class="at-alert__text">Lỗi. <a class="active" href="#">Xem log</a></p></div></div>'],
+    ["tooltip", '<div class="at-tooltip" role="tooltip" style="position:static;opacity:1;visibility:visible"><a class="active" href="#">Chi tiết</a></div>'],
+    ["auth brand", '<div class="at-auth__brand"><a class="active" href="#">AdTRUE</a></div>'],
+  ];
+  for (const theme of ["light", "dark"] as const) {
+    for (const [name, html] of regions) {
+      test(`${name} (${theme}): the link reaches 4.5:1 on its background`, async ({ page }) => {
+        await open(page, "stack", "basic.html");
+        await page.evaluate((t) => document.documentElement.setAttribute("data-theme", t), theme);
+        await page.locator("main").evaluate((m, h) => (m.innerHTML = h), html);
+        const [fg, bg] = await page.locator("a.active").evaluate((a) => {
+          let e: Element | null = a;
+          let bg = "rgba(0, 0, 0, 0)";
+          while (e && (bg === "rgba(0, 0, 0, 0)" || bg === "transparent")) {
+            bg = getComputedStyle(e).backgroundColor;
+            e = e.parentElement;
+          }
+          return [getComputedStyle(a).color, bg];
+        });
+        const hex = (rgb: string) => "#" + rgb.match(/\d+/g)!.slice(0, 3).map((n) => Number(n).toString(16).padStart(2, "0")).join("");
+        expect(contrastRatio(hex(fg), hex(bg)), `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+  }
+});
+
+test("list: hovering a selected linked row keeps the selection colour", async ({ page }) => {
+  await open(page, "list", "linked.html");
+  const item = page.locator(".at-list__item").first();
+  await item.evaluate((e) => e.setAttribute("aria-selected", "true"));
+  const selected = await item.evaluate((e) => getComputedStyle(e).backgroundColor);
+  await item.locator(".at-list__body").hover();
+  expect(await item.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(selected);
+});

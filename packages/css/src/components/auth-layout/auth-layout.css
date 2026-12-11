@@ -251,3 +251,8 @@
     padding: var(--at-space-8);
   }
 }
+/* Plain and host-classed links on the navy brand bar take its text colour. */
+.at-auth__brand a:not([class^="at-"], [class*=" at-"]) {
+  color: inherit;
+  text-decoration: underline;
+}

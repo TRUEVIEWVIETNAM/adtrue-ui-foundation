@@ -196,3 +196,8 @@
     min-height: var(--at-size-control-touch);
   }
 }
+/* Plain and host-classed links on the navy sidebar take its text colour (the link token is too dark there). */
+.at-sidebar a:not([class^="at-"], [class*=" at-"]) {
+  color: inherit;
+  text-decoration: underline;
+}

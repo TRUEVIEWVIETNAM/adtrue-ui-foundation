@@ -101,3 +101,8 @@
   border-bottom-color: var(--at-color-border);
   border-radius: 0;
 }
+/* Plain and host-classed links on a filled alert take its text colour (the link token fails on the tone). */
+.at-alert--filled a:not([class^="at-"], [class*=" at-"]) {
+  color: inherit;
+  text-decoration: underline;
+}

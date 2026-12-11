@@ -22,7 +22,8 @@ export interface AppShellProps extends HTMLAttributes<HTMLDivElement> {
   bottomNav?: boolean;
   /** Label of the skip link printed first ("Bỏ qua tới nội dung"), or false to leave it out. */
   skipLink?: string | false;
-  /** Id of AppShellMain, the skip link target (default "content"). AppShellMain takes it unless it has its own id. */
+  /** Id of AppShellMain, the skip link target (default "content"). AppShellMain takes it unless it has its own id.
+   * No other element of the page may use it: pass another mainId if the host page already has an id="content". */
   mainId?: string;
 }
 const MainIdContext = createContext("content");

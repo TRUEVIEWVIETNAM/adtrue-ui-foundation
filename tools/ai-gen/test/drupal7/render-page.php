@@ -50,6 +50,10 @@ if ($full) {
     array('#theme' => 'menu_local_action', '#link' => array('title' => 'Thêm màn hình', 'href' => 'screens/add', 'localized_options' => array())),
     array('#theme' => 'menu_local_action', '#link' => array('title' => 'Xuất báo cáo', 'href' => 'screens/export', 'localized_options' => array())),
   );
+  if (in_array('weight', $argv, TRUE)) {
+    // drupal_render() orders children by #weight: "Xuất báo cáo" comes first.
+    $variables['action_links'][1]['#weight'] = -10;
+  }
   if (in_array('secondary', $argv, TRUE)) {
     $variables['action_links'][0]['#adtrue_secondary'] = TRUE;
   }

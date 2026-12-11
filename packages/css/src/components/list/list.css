@@ -55,7 +55,7 @@
   outline: 2px solid var(--at-color-focus-ring);
   outline-offset: -2px;
 }
-.at-list__item:has(> .at-list__body[href]:hover) {
+.at-list__item:not([aria-selected="true"]):has(> .at-list__body[href]:hover) {
   background-color: var(--at-color-surface-hover);
 }
 /* Where :has() works the ring goes around the whole row (actions included); elsewhere it stays on the link. */

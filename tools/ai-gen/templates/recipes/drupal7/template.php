@@ -453,9 +453,10 @@ function ADTRUE_THEME_preprocess_page(&$variables) {
     );
   }
   $variables['adtrue_menu'] = $items;
-  // The page's primary action: the first local action is a filled button (see ADTRUE_THEME_menu_local_action()).
+  // The page's primary action: the first local action shown (ordered by #weight, as drupal_render() does) is a
+  // filled button (see ADTRUE_THEME_menu_local_action()).
   if (!empty($variables['action_links'])) {
-    foreach (element_children($variables['action_links']) as $key) {
+    foreach (element_children($variables['action_links'], TRUE) as $key) {
       if (empty($variables['action_links'][$key]['#adtrue_secondary'])) {
         $variables['action_links'][$key]['#adtrue_primary'] = TRUE;
       }

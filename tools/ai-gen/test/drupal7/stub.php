@@ -52,10 +52,19 @@ function drupal_get_messages($type = NULL) {
   $GLOBALS['adtrue_stub']['messages'] = array();
   return $m;
 }
-function element_children($element) {
+function element_children($element, $sort = FALSE) {
   $out = array();
   foreach ($element as $key => $value) {
     if (is_int($key) || $key === '' || $key[0] !== '#') $out[] = $key;
+  }
+  if ($sort) {
+    // Like core: stable sort by #weight.
+    $pos = array_flip($out);
+    usort($out, function ($a, $b) use ($element, $pos) {
+      $wa = isset($element[$a]['#weight']) ? $element[$a]['#weight'] : 0;
+      $wb = isset($element[$b]['#weight']) ? $element[$b]['#weight'] : 0;
+      return $wa == $wb ? $pos[$a] - $pos[$b] : ($wa < $wb ? -1 : 1);
+    });
   }
   return $out;
 }
@@ -104,7 +113,7 @@ function render($element) {
   }
   else {
     $out = '';
-    foreach (element_children($element) as $k) $out .= render($element[$k]);
+    foreach (element_children($element, TRUE) as $k) $out .= render($element[$k]);
   }
   if ($out === '') return '';
   return (isset($element['#prefix']) ? $element['#prefix'] : '') . $out . (isset($element['#suffix']) ? $element['#suffix'] : '');

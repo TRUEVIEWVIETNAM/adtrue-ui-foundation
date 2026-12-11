@@ -150,6 +150,12 @@ describe("Drupal 7 samples", () => {
     expect(sec.map((a) => a.className)).toEqual(["at-page-header__link", "at-page-header__link"]);
   });
 
+  it("the primary local action is the first one shown, after sorting by #weight", () => {
+    const acts = [...parseHTML(php("render-page.php", "full", "weight")).document.querySelectorAll(".at-page-header__actions a")];
+    expect(acts.map((a) => a.textContent)).toEqual(["Xuất báo cáo", "Thêm màn hình"]);
+    expect(acts.map((a) => a.className)).toEqual(["at-btn at-btn--filled", "at-page-header__link"]);
+  });
+
   it("a local action rendered by a block before the page does not take the page's primary button", () => {
     const document = parseHTML(php("render-page.php", "full", "block")).document;
     expect(document.querySelector('[data-test="sidebar-first"] a')!.className).toBe("at-page-header__link");

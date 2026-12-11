@@ -209,7 +209,7 @@ export function DemoPageHeader({ title = "Màn hình" }: { title?: string }) {
 | `fit` | `boolean` | no | Fill the viewport: the page does not scroll, the last child of AppShellMain takes the remaining height (chat pages). |
 | `bottomNav` | `boolean` | no | The page has a BottomNav (phones): keeps the end of the page above the bar. |
 | `skipLink` | `string \| false` | no | Label of the skip link printed first ("Bỏ qua tới nội dung"), or false to leave it out. |
-| `mainId` | `string` | no | Id of AppShellMain, the skip link target (default "content"). AppShellMain takes it unless it has its own id. |
+| `mainId` | `string` | no | Id of AppShellMain, the skip link target (default "content"). AppShellMain takes it unless it has its own id. No other element of the page may use it: pass another mainId if the host page already has an id="content". |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
