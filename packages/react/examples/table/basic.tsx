@@ -3,7 +3,7 @@ import { Button, DataTable, StatusDot, Table, TableBody, TableBulk, TableBulkCou
 export default function Example() {
   return (
     <DataTable>
-      <TableToolbar>
+      <TableToolbar hidden data-at-js-only="">
         <TableColumns legend="Hiện cột"><TableColumnToggle column="plays" label="Lượt phát" /></TableColumns>
       </TableToolbar>
       <TableBulk><span>Đã chọn <TableBulkCount>0</TableBulkCount></span><Button size="sm" variant="filled" color="danger">Xoá</Button></TableBulk>

@@ -59,6 +59,54 @@ describe("adtrue-ui check", () => {
     expect(r.stderr).toContain("not found");
   });
 
+  describe("file selection", () => {
+    const runIn = (cwd: string, ...args: string[]) => spawnSync("node", [cli, ...args], { encoding: "utf8", cwd });
+    const project = (files: Record<string, string>) => {
+      const dir = mkdtempSync(join(tmpdir(), "at-sel-"));
+      for (const [path, text] of Object.entries(files)) {
+        mkdirSync(join(dir, path, ".."), { recursive: true });
+        writeFileSync(join(dir, path), text);
+      }
+      return dir;
+    };
+    const bad = "<div style=\"color:#f00\"></div>";
+
+    it("skips *.min.css and libraries/ by default", () => {
+      const dir = project({ "libraries/tabler/x.css": ".x{color:#f00}", "a.min.css": ".x{color:#f00}", "ok.css": ".x{color:var(--at-color-text)}" });
+      const r = runIn(dir, "check", ".");
+      expect(r.stdout + r.stderr).not.toContain("libraries");
+      expect(r.stdout + r.stderr).not.toContain("a.min.css");
+      expect(r.status).toBe(0);
+    });
+
+    it("an explicitly passed ignored file is still scanned", () => {
+      const dir = project({ "a.min.css": ".x{color:#f00}" });
+      const r = runIn(dir, "check", "a.min.css");
+      expect(r.status).toBe(1);
+      expect(r.stdout).toContain("AT-COLOR-01");
+    });
+
+    it("--ignore and .adtrue-uiignore add patterns", () => {
+      const dir = project({ ".adtrue-uiignore": "# chú thích\n\nlegacy/\n", "legacy/a.css": ".x{color:#f00}", "x/old-b.css": ".x{color:#f00}", "x/new.css": ".x{color:#f00}" });
+      const r = runIn(dir, "check", ".", "--ignore", "**/old-*.css", "--format", "json");
+      const files = JSON.parse(r.stdout).map((f: { file: string }) => f.file);
+      expect(files).toEqual(["x/new.css"]);
+    });
+
+    it("empty .adtrue-uiignore is fine", () => {
+      const dir = project({ ".adtrue-uiignore": "", "ok.css": ".x{color:var(--at-color-text)}" });
+      const r = runIn(dir, "check", ".");
+      expect(r.status, r.stderr).toBe(0);
+    });
+
+    it("reads .inc, .module, .install and .theme as PHP", () => {
+      const dir = project({ "a.inc": bad, "b.module": bad, "c.install": bad, "d.theme": bad });
+      const r = runIn(dir, "check", ".", "--format", "json");
+      const files = [...new Set(JSON.parse(r.stdout).map((f: { file: string }) => f.file))].sort();
+      expect(files).toEqual(["a.inc", "b.module", "c.install", "d.theme"]);
+    });
+  });
+
   it("text output names the rule", () => {
     const r = run("check", join(__dirname, "fixtures", "bad"));
     expect(r.stdout).toMatch(/app\.css:1:\d+ +error +AT-COLOR-01/);

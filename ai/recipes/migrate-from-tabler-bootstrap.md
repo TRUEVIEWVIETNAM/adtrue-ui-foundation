@@ -8,7 +8,8 @@ Move an app that runs Tabler, Bootstrap 5 or AdminLTE (such as AdTRUE Cloud on D
 - Copy the dist folder into the theme (`sites/all/themes/<theme>/adtrue-ui/`) and add `adtrue-ui/adtrue.min.css` and `adtrue-ui/adtrue.js` after Tabler in the theme `.info` (see [drupal7-tabler.md](./drupal7-tabler.md)).
 - Every AdTRUE rule is a single `at-` class, so Tabler pages are not affected; a test loads both stylesheets to prove it.
 - Put `.at-root` on `<body>` (in `html.tpl.php`) once the pages using that template are AdTRUE; while a page is mixed, put it on the converted region instead (for example the `.at-shell`). It sets the font, text color, background and link color for that region.
-- Your theme may keep its own classes (no `at-` prefix) for page-specific layout; style them with tokens only (`var(--at-*)`) and never restyle `at-` classes.
+- Your theme may keep its own classes for page-specific layout under its own prefix (for example `cloud-`; not `at-`, and not a class name of the old theme). Style them with tokens only (`var(--at-*)`) and never restyle `at-` classes. `check --migrate` reports only the old theme's real class names, so new `adtrue-*` classes are not flagged, but a project prefix keeps old and new apart (AT-MIGRATE-01).
+- Tabler stays loaded while pages move, which AT-FONT-01 allows only for this window: `check` keeps reporting the Tabler tag until the last page is converted and the theme stops loading it.
 
 ## 2. Convert each page in this fixed order
 
@@ -32,7 +33,9 @@ node vendor/adtrue-ui-1.15.1/bin/adtrue-ui.mjs check sites/all/themes/<theme> si
 
 A page is done when its files are clean (0 errors) in that output.
 
-It reads: `class="…"` attributes (also around inline PHP and escaped in PHP strings, `"<div class=\"card\">"`), FAPI and preprocess arrays (`'class' => array(…)`, `['class'][] = '…'`, `$variables['classes_array'][] = '…'`), jQuery `addClass` / `removeClass` / `toggleClass` / `hasClass` and `classList` calls, selectors in CSS files and in `<style>` blocks of templates, `var(--adtrue-…)`, and names built from a variable in a legacy family (`bg-<?php print $tone; ?>`, `'btn-' . $variant`, also `text-`, `badge-`, `alert-`).
+Drupal's PHP files (`.inc`, `.module`, `.install`, `.theme`) are read like `.php`. Minified files (`*.min.css`, `*.min.js`) and `libraries/` folders (Tabler, other vendored code) are skipped. Skip more with `--ignore <glob>` (repeatable) or a `.adtrue-uiignore` file in the folder you run from, one glob per line, `#` for comments. A file you name on the command line is always checked.
+
+It reads: `class="…"` attributes (also around inline PHP and escaped in PHP strings, `"<div class=\"card\">"`), FAPI and preprocess arrays (`'class' => array(…)`, `['class'][] = '…'`, `$variables['classes_array'][] = '…'`), jQuery `addClass` / `removeClass` / `toggleClass` / `hasClass` and `classList` calls, selectors in CSS files and in `<style>` blocks of templates, `var(--adtrue-…)`, HTML strings and class calls in `.js` files, and names built from a variable in a legacy family (`bg-<?php print $tone; ?>`, `'btn-' . $variant`, also `text-`, `badge-`, `alert-`).
 
 ### What --migrate does not catch
 
@@ -40,7 +43,7 @@ Check these by hand on each page:
 
 - SCSS parent selectors: `.btn { &-primary { … } }` builds `btn-primary`, but only `.btn` is reported.
 - Class names put together in other ways (`implode()`, `sprintf()`, a variable holding the whole name) and jQuery selectors (`$('.btn-primary')`).
-- `.js` files: the CLI walks templates, PHP and CSS only. jQuery calls are found in `<script>` blocks and PHP strings; run a search (`grep -rn "addClass\|classList" js/`) on the theme's scripts.
+- HTML that scripts build without a `class="…"` attribute or a class call (`$('<div>').attr('class', name)`, `el.className = …`). `--migrate` reads `class="…"` in jQuery HTML strings and `addClass` / `classList` calls in `.js` files; search the rest by hand (`grep -rn "className\|attr('class'" js/`).
 - Generic names such as `active`, `row`, `container` or `title` are reported because Bootstrap uses them, but they may be your theme's own class. If it is your own class styled with tokens, rename it (no `at-` prefix) so the report stays clean; state comes from attributes (`aria-current`, `aria-selected`) in AdTRUE.
 
 ## Checklist after each page
@@ -91,7 +94,7 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `form-switch` | class | bootstrap5 | `at-switch` | Use input role="switch" inside label.at-switch. |
 | `form-hint` | class | tabler | `at-field__hint` | Link it with aria-describedby. |
 | `form-custom-input` | class | adtrue_tabler |  | Theme-specific input wrapper: use at-input (or at-input__wrap with prefix/suffix). |
-| `form-item` | class | drupal7 | `at-field` | Comes from Drupal FAPI: switch the form on in template.php (see recipes/migrate-from-tabler-bootstrap.md) instead of editing markup. |
+| `form-item` | class | drupal7 | `at-field` | Comes from Drupal FAPI: switch the form on in template.php (see recipes/migrate-from-tabler-bootstrap.md) instead of editing markup. The recipe keeps form-item next to at-field (misc/states.js finds fields by it); check does not report it there. |
 | `form-text` | class | drupal7 | `at-input` | Drupal textfield class (FAPI). |
 | `form-textarea` | class | drupal7 | `at-textarea` | Drupal textarea class (FAPI). |
 | `form-select` | class | drupal7 | `at-select__control` | Drupal select class (FAPI); wrap in at-select. |
@@ -103,7 +106,7 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `description` | class | drupal7 | `at-field__hint` | Drupal field description; link with aria-describedby. |
 | `field-prefix` | class | drupal7 | `at-input__prefix` | Inside at-input__wrap. |
 | `field-suffix` | class | drupal7 | `at-input__suffix` | Inside at-input__wrap. |
-| `form-wrapper` | class | drupal7 |  | Drupal wrapper: the FAPI theme functions in the migration recipe drop it. |
+| `form-wrapper` | class | drupal7 |  | Drupal wrapper: the migration recipe keeps it on the at-field wrapper of radios / checkboxes (misc/states.js finds it); check does not report it there. |
 | `form-textarea-wrapper` | class | drupal7 |  | Drupal wrapper: the FAPI theme functions in the migration recipe drop it. |
 | `form-disabled` | class | drupal7 |  | Use the disabled attribute; the components style :disabled. |
 | `form-button-disabled` | class | drupal7 |  | Use the disabled attribute; the components style :disabled. |
@@ -359,5 +362,69 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `at-btn--ghost` | class | adtrue_ui_0 | `at-btn--subtle at-btn--gray` | Renamed in 1.0 (Mantine-style variants). |
 | `at-icon-btn--secondary` | class | adtrue_ui_0 | `at-icon-btn--default` | Renamed in 1.0. |
 | `at-badge--neutral` | class | adtrue_ui_0 | `at-badge` | Removed in 1.0: a badge with no color modifier is gray. |
+| `adtrue-ai` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-axis-x` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-axis-y` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-bc-parent` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-bignum` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-brand-bar` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-brand-divider` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-brand-link` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-calendar-table` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-col` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-cols` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-dash-toast` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-drawer-backdrop` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-drawer-close` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-drawer-logo` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-drawer-open` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-feed` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-feed-text` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-flyout-title` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-form` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-form-actions` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-hbar-label` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-hbars` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-head` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-head-btn` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-head-caret` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-heat` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-heat-cell` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-heat-row` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-heat-wrap` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-keylist` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-lang-head` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-lang-items` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-list-foot` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-live` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-logo-mark` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-mark` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-menu-badge` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-mobile-actions` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-nav-footer` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-nav-platform` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-pager-status` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-pills` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-pills-sep` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-sidebar-blocks` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-ss-option` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-ss-panel` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-ss-toggle` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-stack` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-stackbar` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-stat-meter` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-stat-spark` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-sub-icon` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-tab-count` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-tabler` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-tile` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-tile-hint` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-tile-label` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-tile-value` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-tiles` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-tiles-row` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-timeline-day` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-track` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
+| `adtrue-user-card` | class | adtrue_tabler |  | Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. |
 
-Prefix rules for names not listed: `fa-*` → Replace with an at-icon from the Tabler Icons sprite (ai/tokens.md, Icons); if none fits, ask the AdTRUE UI maintainers to add its Tabler name (tabler-icons.io). `adtrue-ai-*` → AI assistant UI: rebuild with the Agent kit (chat, message, prose, tool-call, file-card, proposal, composer…); see patterns/assistant.md. `adtrue-auth-*` → Sign-in page: rebuild with auth-layout; see patterns/auth.md. `adtrue-*` → Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class. `--adtrue-*` → Theme variable: use the matching semantic --at-* token (ai/tokens.md).
+Prefix rules for names not listed: `fa-*` → Replace with an at-icon from the Tabler Icons sprite (ai/tokens.md, Icons); if none fits, ask the AdTRUE UI maintainers to add its Tabler name (tabler-icons.io). `adtrue-ai-*` → AI assistant UI: rebuild with the Agent kit (chat, message, prose, tool-call, file-card, proposal, composer…); see patterns/assistant.md. `adtrue-auth-*` → Sign-in page: rebuild with auth-layout; see patterns/auth.md. `--adtrue-*` → Theme variable: use the matching semantic --at-* token (ai/tokens.md).

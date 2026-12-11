@@ -6,6 +6,7 @@
 }
 .at-menu__trigger {
   list-style: none;
+  cursor: pointer;
 }
 .at-menu__trigger::-webkit-details-marker {
   display: none;

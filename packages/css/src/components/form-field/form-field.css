@@ -21,14 +21,19 @@
 .at-field__control {
   min-width: 0;
 }
+/* Text flows as one paragraph (Drupal descriptions hold <em>, <strong>, links); an icon sits beside it in a row. */
 .at-field__hint,
 .at-field__error {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--at-space-1);
+  display: block;
   margin: 0;
   font-size: var(--at-font-size-xs);
   line-height: var(--at-line-height-xs);
+}
+.at-field__hint:has(> .at-icon),
+.at-field__error:has(> .at-icon) {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--at-space-1);
 }
 .at-field__hint {
   color: var(--at-color-text-muted);

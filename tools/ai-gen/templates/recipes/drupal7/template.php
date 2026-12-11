@@ -163,6 +163,24 @@ function ADTRUE_THEME_at_label($element) {
 /**
  * Field wrapper: label, control, hint, error (at-field). Radios and checkboxes are a fieldset with a legend.
  */
+/**
+ * Drupal core's field classes, kept next to at-field: misc/states.js (#states) and autocomplete find fields by them.
+ * With $group, the class core puts on a radios / checkboxes wrapper.
+ */
+function ADTRUE_THEME_at_core_classes($element, $group = FALSE) {
+  if ($group) {
+    return ' form-wrapper';
+  }
+  $classes = ' form-item';
+  if (!empty($element['#type'])) {
+    $classes .= ' form-type-' . strtr($element['#type'], '_', '-');
+  }
+  if (!empty($element['#name'])) {
+    $classes .= ' form-item-' . strtr($element['#name'], array(' ' => '-', '_' => '-', '[' => '-', ']' => ''));
+  }
+  return check_plain($classes);
+}
+
 function ADTRUE_THEME_form_element($variables) {
   $element = $variables['element'];
   if (empty($element['#adtrue_ui'])) {
@@ -182,17 +200,18 @@ function ADTRUE_THEME_form_element($variables) {
   }
   $error = form_get_error($element);
   $error = $error ? '<p class="at-field__error" id="' . $id . '-e">' . $error . '</p>' : '';
-  $class = 'at-field' . (!empty($element['#required']) ? ' at-field--required' : '');
+  $class = 'at-field' . (!empty($element['#required']) ? ' at-field--required' : '') . ADTRUE_THEME_at_core_classes($element);
   // A single checkbox or radio carries its own label (at-checkbox / at-radio).
   if ($type === 'checkbox' || $type === 'radio') {
-    return '<div class="at-field">' . $children . $hint . $error . '</div>';
+    return '<div class="at-field' . ADTRUE_THEME_at_core_classes($element) . '">' . $children . $hint . $error . '</div>';
   }
   if ($type === 'radios' || $type === 'checkboxes') {
     $legend = '';
     if (isset($element['#title']) && $element['#title'] !== '' && $display !== 'none') {
       $legend = '<legend class="at-radio__legend at-field__label' . ($display === 'invisible' ? ' at-sr-only' : '') . '">' . ADTRUE_THEME_at_title($element) . '</legend>';
     }
-    return '<div class="' . $class . '"><fieldset class="at-radio__group" id="' . $id . '">' . $legend . $children . '</fieldset>' . $hint . $error . '</div>';
+    // form-wrapper: Drupal's group class, which #states also looks for.
+    return '<div class="' . $class . ADTRUE_THEME_at_core_classes(array(), TRUE) . '"><fieldset class="at-radio__group" id="' . $id . '">' . $legend . $children . '</fieldset>' . $hint . $error . '</div>';
   }
   // Text fields print #field_prefix / #field_suffix inside at-input__wrap; other controls get them as text.
   $prefix = '';

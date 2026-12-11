@@ -25,7 +25,7 @@ When nothing matches, the table is replaced by an empty state with a way out (se
 
 - **Give every `td` a `data-label` with its column name.** Below 768px rows turn into labelled cards; without `data-label` the values lose their meaning.
 - **Put filters in a GET form above the table, search first.** The URL then holds the view, so it can be shared, bookmarked and paged without losing the filter, and it works without JavaScript.
-- **Make sortable headers links (`?sort=…`) with `aria-sort` on the `th`.** The server sorts without JavaScript, and screen readers announce the current order.
+- **Make sortable headers links (`?sort=…`) with `aria-sort` on the `th`.** The server sorts, with or without JavaScript (the right result when the table is paged), and screen readers announce the current order. Only when every row is on the page, add `data-at-sort="client"` to `at-table-wrap` to sort in place (`clientSort` on `DataTable`); a framework that owns the rows uses `data-at-sort="external"` and listens for `at:sort`.
 - **Right-align numbers with `at-table__num` and format them `1.234.567`.** Aligned digits can be compared down a column at a glance.
 - **Show status as `at-status` (dot plus text) or a light badge, never by colouring the row.** Coloured rows fight each other and say nothing to people who cannot see the colour.
 - **Keep row actions quiet: a text link for the main one, a dropdown menu for the rest.** Filled buttons repeated on every row drown the page's primary action.

@@ -72,6 +72,12 @@ describe("component behaviour", () => {
     expect(spy).toHaveBeenLastCalledWith(["r2"]);
   });
 
+  it("DataTable clientSort sets data-at-sort=client; onSortChange wins", () => {
+    expect(renderToStaticMarkup(<DataTable clientSort />)).toContain('data-at-sort="client"');
+    expect(renderToStaticMarkup(<DataTable clientSort onSortChange={() => {}} />)).toContain('data-at-sort="external"');
+    expect(renderToStaticMarkup(<DataTable />)).not.toContain("data-at-sort");
+  });
+
   it("Table sort header without JS keeps the href", () => {
     const html = renderToStaticMarkup(<TableHeaderCell column="name" sort="none" sortHref="?sort=name">Tên</TableHeaderCell>);
     expect(html).toContain('href="?sort=name"');

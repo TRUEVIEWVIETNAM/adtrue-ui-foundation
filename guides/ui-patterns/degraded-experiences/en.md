@@ -17,7 +17,7 @@ The order is always the same: build the screen so it works with HTML and a serve
 ## Rules
 
 - **Build every flow to work without JavaScript first.** JavaScript fails to load more often than teams think (slow networks, blocked scripts, errors in one bundle), and an HTML-first screen keeps working when it does.
-- **Mark controls that only work with JavaScript with `data-at-js-only` and `hidden`.** The framework reveals them once it runs, so people without JavaScript never see a button that does nothing.
+- **Mark controls that only work with JavaScript with `data-at-js-only` and `hidden`.** Each behavior reveals its own controls when it runs: the table toolbar and column chooser (table), the color-scheme toggle (scheme), copy buttons (copy), reveal buttons (reveal), the sidebar collapse toggle (shell), the password show button and the notification close button. The bulk bar stays hidden until a row is selected. People without JavaScript never see a button that does nothing.
 - **Give every view state a URL.** Tabs, filters, sort and dialogs as links (`?tab=…`, `?sort=…`, a dialog route) work without JavaScript, survive a reload and can be shared.
 - **Keep what loaded when one part fails.** One failed request should cost one widget, not the whole page; show the error where the data would be, with a retry.
 - **Tell people they lack permission instead of hiding it as emptiness.** An empty list makes people think the data is gone; a 403 page says the data exists and who can grant access.

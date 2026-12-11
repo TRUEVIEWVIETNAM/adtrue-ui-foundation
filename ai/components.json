@@ -3820,7 +3820,7 @@
       ],
       "parents": [],
       "behavior": "table",
-      "noJs": "Sort headers are links (?sort=…) the server handles; selection checkboxes submit with the form; the bulk bar and column toggles need JS.",
+      "noJs": "Sort headers are links (?sort=…) the server handles, with or without JS. data-at-sort=\"client\" on the wrapper sorts the rows on the page instead (only when every row is there, no pagination); data-at-sort=\"external\" reports at:sort to the framework that owns the rows. Selection checkboxes submit with the form; the bulk bar and the column chooser (data-at-js-only hidden) need JS, and the table behavior reveals the chooser.",
       "files": {
         "doc": "components/table.md",
         "examples": [

@@ -39,7 +39,20 @@ describe("Drupal 7 samples", () => {
     expect(document.querySelector("label.at-checkbox > input.at-checkbox__input")).toBeTruthy();
     expect(document.querySelector("fieldset.at-radio__group > legend.at-radio__legend")).toBeTruthy();
     expect(document.querySelector('input[type="submit"].at-btn.at-btn--filled')).toBeTruthy();
-    expect(document.querySelector(".form-item")).toBeNull();
+    // Core class names stay on the at-field wrapper: misc/states.js and autocomplete find fields by them.
+    expect(document.querySelector("#edit-name")!.closest(".at-field.form-item.form-type-textfield.form-item-name")).toBeTruthy();
+    expect(document.querySelector("#edit-orientation")!.closest(".at-field.form-item.form-type-radios.form-item-orientation.form-wrapper")).toBeTruthy();
+  });
+
+  it("the shipped Drupal 7 samples pass check --migrate", () => {
+    for (const f of ["template.php", "page.tpl.php", "adtrue_ui.js"]) {
+      const src = readFileSync(join(samples, f), "utf8");
+      expect(legacyFindings(f, src).map((x) => `${f}:${x.line} ${x.message}`), f).toEqual([]);
+    }
+  });
+
+  it("opted-in form passes check --migrate", () => {
+    expect(legacyFindings("form.html", php("render-form.php", "property"))).toEqual([]);
   });
 
   const dom = (html: string) => parseHTML(`<!doctype html><html><body>${html}</body></html>`).document;
@@ -168,7 +181,7 @@ describe("Drupal 7 samples", () => {
   it("opt-in by form_id via adtrue_ui_forms works too", () => {
     const html = php("render-form.php", "variable");
     expect(html).toContain("at-field");
-    expect(html).not.toContain("form-item");
+    expect(html).toMatch(/class="at-field[^"]*\bform-item\b/);
   });
 
   it("page.tpl.php renders an app shell that passes adtrue-ui check, with aria-current on the active menu item", () => {

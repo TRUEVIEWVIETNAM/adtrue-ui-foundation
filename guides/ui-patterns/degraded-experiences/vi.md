@@ -17,7 +17,7 @@ Thứ tự luôn như nhau: dựng màn hình chạy được chỉ với HTML v
 ## Quy tắc
 
 - **Mọi luồng phải chạy được khi không có JavaScript trước.** JavaScript không tải được thường xuyên hơn các nhóm nghĩ (mạng chậm, script bị chặn, lỗi trong một bundle), và màn hình dựng từ HTML vẫn chạy khi điều đó xảy ra.
-- **Đánh dấu control chỉ chạy với JavaScript bằng `data-at-js-only` và `hidden`.** Framework hiện chúng khi đã chạy, nên người không có JavaScript không bao giờ thấy một nút bấm không làm gì.
+- **Đánh dấu control chỉ chạy với JavaScript bằng `data-at-js-only` và `hidden`.** Mỗi behavior tự hiện control của nó khi chạy: thanh công cụ và ô chọn cột của bảng (table), nút đổi chế độ sáng / tối (scheme), nút sao chép (copy), nút hiện nội dung (reveal), nút thu gọn thanh bên (shell), nút hiện mật khẩu và nút đóng thông báo. Thanh thao tác hàng loạt giữ ẩn cho tới khi có dòng được chọn. Người không có JavaScript không bao giờ thấy một nút bấm không làm gì.
 - **Mỗi trạng thái hiển thị phải có URL.** Tab, bộ lọc, sắp xếp và dialog là link (`?tab=…`, `?sort=…`, route của dialog) chạy được không cần JavaScript, giữ nguyên khi tải lại và chia sẻ được.
 - **Giữ những gì đã tải khi một phần lỗi.** Một yêu cầu lỗi chỉ nên mất một widget, không phải cả trang; hiện lỗi ở chỗ dữ liệu, kèm thử lại.
 - **Nói rõ là thiếu quyền, không giấu thành trống.** Danh sách trống khiến người dùng tưởng dữ liệu đã mất; trang 403 nói rằng dữ liệu có, và ai cấp được quyền.

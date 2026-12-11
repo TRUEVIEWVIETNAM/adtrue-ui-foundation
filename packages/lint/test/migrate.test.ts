@@ -7,6 +7,8 @@ import { allClasses, components } from "@adtrue/css/registry";
 import map from "../src/migrate-map.json";
 import { legacyFindings, lookup } from "../src/migrate";
 import { scanFile } from "../src/scan";
+import { ruleById } from "../src/rules";
+import { tailwindFindings } from "../src/tailwind";
 
 const repo = join(__dirname, "..", "..", "..");
 const fixture = readFileSync(join(__dirname, "fixtures", "adtrue-tabler-classes.txt"), "utf8").split("\n").filter((l) => l && !l.startsWith("#"));
@@ -145,6 +147,30 @@ describe("adtrue-ui check --migrate (CLI)", () => {
     expect(out.progress).toEqual({ files: 2, clean: 1 });
     expect(out.findings.length).toBe(2);
   });
+
+  it("jQuery HTML strings and addClass in a .js file are reported with --migrate", () => {
+    const dir = mkdtempSync(join(tmpdir(), "at-mig-js-"));
+    writeFileSync(join(dir, "a.js"), "var x = $('<div class=\"btn btn-primary\">');\n$(el).addClass('btn-primary');\n");
+    const r = run("check", dir, "--migrate", "--format", "json");
+    const lines = JSON.parse(r.stdout).findings.filter((f: { ruleId: string }) => f.ruleId === "AT-MIGRATE-01").map((f: { line: number }) => f.line);
+    expect(lines).toContain(1);
+    expect(lines).toContain(2);
+  });
+});
+
+describe("PHP inside class and style values", () => {
+  const all = (file: string, src: string) => [...legacyFindings(file, src), ...tailwindFindings(file, src)];
+
+  it("PHP variables inside a class string are not classes", () => {
+    const src = `<?php $o = '<a class="seg' . ($active ? ' is-now' : '') . '">x</a>'; ?>\n<div class="x <?php print $row; ?>">y</div>`;
+    const msgs = all("p.tpl.php", src).map((f) => f.message);
+    expect(msgs.filter((m) => m.includes('"active"') || m.includes('"row"'))).toEqual([]);
+  });
+
+  it("PHP in a style custom property is not a bad declaration", () => {
+    expect(scanFile("p.tpl.php", '<div style="--x: <?php print $x; ?>"></div>').map((f) => f.ruleId)).not.toContain("AT-STYLE-01");
+    expect(scanFile("p.tpl.php", '<div style="color: <?php print $c; ?>"></div>').map((f) => f.ruleId)).toContain("AT-STYLE-01");
+  });
 });
 
 describe("tokens renamed for the Mantine-style 1.0", () => {
@@ -175,5 +201,30 @@ describe("--migrate in a Tailwind project (G2 from the Hub feedback)", () => {
   });
   it("without a Tailwind context the Bootstrap label stays", () => {
     expect(legacyFindings("x.html", html).map((x) => x.message).join("\n")).toContain("bootstrap5");
+  });
+});
+
+describe("project classes, Drupal core classes and migration rules", () => {
+  const all = (file: string, src: string) => [...legacyFindings(file, src), ...tailwindFindings(file, src)];
+
+  it("a project class with the adtrue- prefix that the old theme never had is not reported", () => {
+    expect(legacyFindings("p.tpl.php", '<div class="adtrue-my-new-block"></div>')).toEqual([]);
+  });
+
+  it("real old adtrue_tabler classes are still reported", () => {
+    expect(legacyFindings("p.tpl.php", '<div class="adtrue-heat-cell"></div>')).toHaveLength(1);
+    expect(legacyFindings("p.tpl.php", '<div class="adtrue-stat"></div>')).toHaveLength(1);
+  });
+
+  it("form-item classes kept next to at-field are not reported", () => {
+    expect(all("p.tpl.php", '<div class="at-field form-item form-type-textfield form-item-name form-wrapper"></div>')).toEqual([]);
+  });
+
+  it("AT-FONT-01 documents the Tabler coexistence window", () => {
+    expect(ruleById.get("AT-FONT-01")!.statement).toContain("recipes/migrate-from-tabler-bootstrap.md");
+  });
+
+  it("AT-MIGRATE-01 says projects may use their own prefix", () => {
+    expect(ruleById.get("AT-MIGRATE-01")!.statement).toContain("own prefix");
   });
 });

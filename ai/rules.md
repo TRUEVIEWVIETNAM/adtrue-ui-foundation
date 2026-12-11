@@ -394,7 +394,7 @@ Good:
 
 **Level:** error
 
-Pages MUST NOT load a replacement for something AdTRUE UI ships: another web font (Google Fonts…), icon set (Font Awesome, Material Icons / Symbols, Bootstrap Icons…), UI framework (Bootstrap, Tabler), UI behaviour library (Bootstrap JS, Popper, Tippy, Flatpickr, Select2, Tom Select, Choices.js) or Chart.js. Load from outside (CDN or another library) only what AdTRUE UI does not have, such as a video player, hls.js or maps: that is the project's call.
+Pages MUST NOT load a replacement for something AdTRUE UI ships: another web font (Google Fonts…), icon set (Font Awesome, Material Icons / Symbols, Bootstrap Icons…), UI framework (Bootstrap, Tabler), UI behaviour library (Bootstrap JS, Popper, Tippy, Flatpickr, Select2, Tom Select, Choices.js) or Chart.js. Load from outside (CDN or another library) only what AdTRUE UI does not have, such as a video player, hls.js or maps: that is the project's call. While a page set moves from Tabler / Bootstrap by `recipes/migrate-from-tabler-bootstrap.md`, Tabler may load next to AdTRUE UI; the recipe's last step removes it, and `check` keeps reporting the tag until then.
 
 *Why:* Two systems for the same job drift apart and double the weight; the AdTRUE UI files are self-hosted in the dist and work under a 'self' Content Security Policy. A project with a strict CSP must also allow the outside sources it chooses.
 
@@ -442,7 +442,7 @@ Good:
 
 **Level:** error
 
-Pages being moved to AdTRUE UI MUST NOT keep classes, CSS variables or icons from Tabler, Bootstrap 5, AdminLTE, Font Awesome 4 or the old adtrue_tabler theme; replace each with the target in `recipes/migrate-map.json` (or rebuild the block with the component its note names).
+Pages being moved to AdTRUE UI MUST NOT keep classes, CSS variables or icons from Tabler, Bootstrap 5, AdminLTE, Font Awesome 4 or the old adtrue_tabler theme; replace each with the target in `recipes/migrate-map.json` (or rebuild the block with the component its note names). Classes a project writes for its own layout use the project's own prefix (for example `cloud-`), styled with tokens; only the old theme's real class names are reported.
 
 *Why:* Mixed markup renders two design systems on one page and keeps the old CSS alive.
 

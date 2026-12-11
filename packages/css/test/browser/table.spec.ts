@@ -27,6 +27,7 @@ test("no-JS sort is a link", async ({ page }) => {
 
 test("sort toggles aria-sort asc→desc and reorders rows", async ({ page }) => {
   await load(page, true);
+  await page.locator("[data-at-table]").evaluate((w) => w.setAttribute("data-at-sort", "client"));
   const th = page.locator("th[data-col='name']");
   const before = await names(page);
   await th.locator(".at-table__sort").click();
@@ -35,6 +36,27 @@ test("sort toggles aria-sort asc→desc and reorders rows", async ({ page }) => 
   await th.locator(".at-table__sort").click();
   await expect(th).toHaveAttribute("aria-sort", "descending");
   expect(await names(page)).toEqual([...before].sort((a, b) => b.localeCompare(a, "vi")));
+});
+
+test("default sort follows the link", async ({ page }) => {
+  await load(page, true);
+  await page.locator("th[data-col='name'] .at-table__sort").click();
+  await expect(page).toHaveURL(/[?&]sort=name/);
+});
+
+test("client sort without data-col follows the link", async ({ page }) => {
+  await load(page, true);
+  await page.locator("[data-at-table]").evaluate((w) => w.setAttribute("data-at-sort", "client"));
+  await page.locator("th[data-col='name']").evaluate((th) => th.removeAttribute("data-col"));
+  await page.locator(".at-table__sort").first().click();
+  await expect(page).toHaveURL(/[?&]sort=name/);
+});
+
+test("column chooser marked data-at-js-only shows once JS runs", async ({ page }) => {
+  await load(page, true);
+  await expect(page.locator(".at-table__columns")).toBeVisible();
+  await load(page, false);
+  await expect(page.locator(".at-table__toolbar")).toBeHidden();
 });
 
 test("select all sets indeterminate when partially selected; bulk bar appears", async ({ page }) => {

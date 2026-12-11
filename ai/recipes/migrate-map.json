@@ -241,7 +241,7 @@
    "kind": "class",
    "source": "drupal7",
    "to": "at-field",
-   "note": "Comes from Drupal FAPI: switch the form on in template.php (see recipes/migrate-from-tabler-bootstrap.md) instead of editing markup."
+   "note": "Comes from Drupal FAPI: switch the form on in template.php (see recipes/migrate-from-tabler-bootstrap.md) instead of editing markup. The recipe keeps form-item next to at-field (misc/states.js finds fields by it); check does not report it there."
   },
   {
    "from": "form-text",
@@ -325,7 +325,7 @@
    "kind": "class",
    "source": "drupal7",
    "to": null,
-   "note": "Drupal wrapper: the FAPI theme functions in the migration recipe drop it."
+   "note": "Drupal wrapper: the migration recipe keeps it on the at-field wrapper of radios / checkboxes (misc/states.js finds it); check does not report it there."
   },
   {
    "from": "form-textarea-wrapper",
@@ -2111,6 +2111,454 @@
    "source": "adtrue_ui_0",
    "to": "at-badge",
    "note": "Removed in 1.0: a badge with no color modifier is gray."
+  },
+  {
+   "from": "adtrue-ai",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-axis-x",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-axis-y",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-bc-parent",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-bignum",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-brand-bar",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-brand-divider",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-brand-link",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-calendar-table",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-col",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-cols",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-dash-toast",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-drawer-backdrop",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-drawer-close",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-drawer-logo",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-drawer-open",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-feed",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-feed-text",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-flyout-title",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-form",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-form-actions",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-hbar-label",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-hbars",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-head",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-head-btn",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-head-caret",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-heat",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-heat-cell",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-heat-row",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-heat-wrap",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-keylist",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-lang-head",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-lang-items",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-list-foot",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-live",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-logo-mark",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-mark",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-menu-badge",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-mobile-actions",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-nav-footer",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-nav-platform",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-pager-status",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-pills",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-pills-sep",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-sidebar-blocks",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-ss-option",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-ss-panel",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-ss-toggle",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-stack",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-stackbar",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-stat-meter",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-stat-spark",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-sub-icon",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-tab-count",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-tabler",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-tile",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-tile-hint",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-tile-label",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-tile-value",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-tiles",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-tiles-row",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-timeline-day",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-track",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
+  },
+  {
+   "from": "adtrue-user-card",
+   "kind": "class",
+   "source": "adtrue_tabler",
+   "to": null,
+   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
   }
  ],
  "prefixes": [
@@ -2131,12 +2579,6 @@
    "kind": "class",
    "source": "adtrue_tabler",
    "note": "Sign-in page: rebuild with auth-layout; see patterns/auth.md."
-  },
-  {
-   "from": "adtrue-",
-   "kind": "class",
-   "source": "adtrue_tabler",
-   "note": "Custom theme class with no 1:1 equivalent: rebuild the block with the matching component (decision-tree.md) and remove the class."
   },
   {
    "from": "--adtrue-",

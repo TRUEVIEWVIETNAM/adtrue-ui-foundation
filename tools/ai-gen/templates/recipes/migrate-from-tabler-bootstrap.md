@@ -7,7 +7,8 @@ Move an app that runs Tabler, Bootstrap 5 or AdminLTE (such as AdTRUE Cloud on D
 - Copy the dist folder into the theme (`sites/all/themes/<theme>/adtrue-ui/`) and add `adtrue-ui/adtrue.min.css` and `adtrue-ui/adtrue.js` after Tabler in the theme `.info` (see [drupal7-tabler.md](./drupal7-tabler.md)).
 - Every AdTRUE rule is a single `at-` class, so Tabler pages are not affected; a test loads both stylesheets to prove it.
 - Put `.at-root` on `<body>` (in `html.tpl.php`) once the pages using that template are AdTRUE; while a page is mixed, put it on the converted region instead (for example the `.at-shell`). It sets the font, text color, background and link color for that region.
-- Your theme may keep its own classes (no `at-` prefix) for page-specific layout; style them with tokens only (`var(--at-*)`) and never restyle `at-` classes.
+- Your theme may keep its own classes for page-specific layout under its own prefix (for example `cloud-`; not `at-`, and not a class name of the old theme). Style them with tokens only (`var(--at-*)`) and never restyle `at-` classes. `check --migrate` reports only the old theme's real class names, so new `adtrue-*` classes are not flagged, but a project prefix keeps old and new apart (AT-MIGRATE-01).
+- Tabler stays loaded while pages move, which AT-FONT-01 allows only for this window: `check` keeps reporting the Tabler tag until the last page is converted and the theme stops loading it.
 
 ## 2. Convert each page in this fixed order
 
@@ -31,7 +32,9 @@ node vendor/adtrue-ui-{{VERSION}}/bin/adtrue-ui.mjs check sites/all/themes/<them
 
 A page is done when its files are clean (0 errors) in that output.
 
-It reads: `class="…"` attributes (also around inline PHP and escaped in PHP strings, `"<div class=\"card\">"`), FAPI and preprocess arrays (`'class' => array(…)`, `['class'][] = '…'`, `$variables['classes_array'][] = '…'`), jQuery `addClass` / `removeClass` / `toggleClass` / `hasClass` and `classList` calls, selectors in CSS files and in `<style>` blocks of templates, `var(--adtrue-…)`, and names built from a variable in a legacy family (`bg-<?php print $tone; ?>`, `'btn-' . $variant`, also `text-`, `badge-`, `alert-`).
+Drupal's PHP files (`.inc`, `.module`, `.install`, `.theme`) are read like `.php`. Minified files (`*.min.css`, `*.min.js`) and `libraries/` folders (Tabler, other vendored code) are skipped. Skip more with `--ignore <glob>` (repeatable) or a `.adtrue-uiignore` file in the folder you run from, one glob per line, `#` for comments. A file you name on the command line is always checked.
+
+It reads: `class="…"` attributes (also around inline PHP and escaped in PHP strings, `"<div class=\"card\">"`), FAPI and preprocess arrays (`'class' => array(…)`, `['class'][] = '…'`, `$variables['classes_array'][] = '…'`), jQuery `addClass` / `removeClass` / `toggleClass` / `hasClass` and `classList` calls, selectors in CSS files and in `<style>` blocks of templates, `var(--adtrue-…)`, HTML strings and class calls in `.js` files, and names built from a variable in a legacy family (`bg-<?php print $tone; ?>`, `'btn-' . $variant`, also `text-`, `badge-`, `alert-`).
 
 ### What --migrate does not catch
 
@@ -39,7 +42,7 @@ Check these by hand on each page:
 
 - SCSS parent selectors: `.btn { &-primary { … } }` builds `btn-primary`, but only `.btn` is reported.
 - Class names put together in other ways (`implode()`, `sprintf()`, a variable holding the whole name) and jQuery selectors (`$('.btn-primary')`).
-- `.js` files: the CLI walks templates, PHP and CSS only. jQuery calls are found in `<script>` blocks and PHP strings; run a search (`grep -rn "addClass\|classList" js/`) on the theme's scripts.
+- HTML that scripts build without a `class="…"` attribute or a class call (`$('<div>').attr('class', name)`, `el.className = …`). `--migrate` reads `class="…"` in jQuery HTML strings and `addClass` / `classList` calls in `.js` files; search the rest by hand (`grep -rn "className\|attr('class'" js/`).
 - Generic names such as `active`, `row`, `container` or `title` are reported because Bootstrap uses them, but they may be your theme's own class. If it is your own class styled with tokens, rename it (no `at-` prefix) so the report stays clean; state comes from attributes (`aria-current`, `aria-selected`) in AdTRUE.
 
 ## Checklist after each page

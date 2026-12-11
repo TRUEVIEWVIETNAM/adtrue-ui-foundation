@@ -100,6 +100,7 @@
   border: 0;
 }
 .at-checkbox-card__legend {
+  float: none; /* a host reboot (Bootstrap, Tabler) floats legends, which turns them into grid items */
   margin: 0;
   padding: 0 0 var(--at-space-2);
   color: var(--at-color-text);

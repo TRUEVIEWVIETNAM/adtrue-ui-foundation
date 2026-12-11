@@ -42,6 +42,12 @@
   line-height: var(--at-line-height-xs);
   letter-spacing: 0.035em;
   text-transform: uppercase;
+}
+/* Long headers (Vietnamese, Japanese) wrap; numbers, the select box and the actions column stay on one line, and so do
+   the headers of a sticky-first-col matrix, which is built to scroll sideways. */
+.at-table thead th.at-table__num,
+.at-table thead th.at-table__select,
+.at-table--sticky-first-col thead th {
   white-space: nowrap;
 }
 .at-table thead th:first-child {
@@ -172,9 +178,31 @@
   background-color: var(--at-color-surface-selected);
   font-size: var(--at-font-size-sm);
 }
-/* Tablets and up: no-stack tables scroll inside the wrapper. */
+/* No-stack tables keep their columns at every width, so they scroll inside the wrapper, phones included. */
 .at-table-wrap:has(.at-table--no-stack) {
   overflow-x: auto;
+}
+/*
+ * Tablets and up: a table wider than its column (more columns switched on, long values) scrolls inside the
+ * wrapper instead of pushing the page sideways. Phones stack rows as cards (below).
+ * A sticky header alone sticks to the page, which a scrolling wrapper would stop (it becomes the scroller in both
+ * axes); with a sticky first column the wrapper is its own 70vh scroller (below).
+ * The space-1 bottom padding, cancelled by the same negative margin, leaves room for the table's contact shadow
+ * (--at-shadow-xs, 1px down with a 2px blur) so the scroller does not cut it, and keeps the layout where it was.
+ */
+@media (min-width: 768px) {
+  .at-table-wrap:not(:has(.at-table--sticky-header)),
+  .at-table-wrap:has(.at-table--no-stack, .at-table--sticky-first-col) {
+    overflow-x: auto;
+    margin-bottom: calc(-1 * var(--at-space-1));
+    padding-bottom: var(--at-space-1);
+  }
+  /* Tooltips on the last (actions) column open toward the table, so they stay inside the scroller. */
+  .at-table-wrap .at-table__actions .at-tooltip__content {
+    right: 0;
+    left: auto;
+    transform: none;
+  }
 }
 /* Phones: each row becomes a card; cells show their data-label. */
 @media (max-width: 767px) {
@@ -253,9 +281,6 @@
  * The first column must not be hidden by a column toggle.
  */
 @media (min-width: 768px) {
-  .at-table-wrap:has(.at-table--sticky-first-col) {
-    overflow-x: auto;
-  }
   .at-table-wrap:has(.at-table--sticky-first-col.at-table--sticky-header) {
     max-height: 70vh;
     overflow: auto;

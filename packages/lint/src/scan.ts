@@ -194,7 +194,8 @@ function scanMarkup(file: string, raw: string): Finding[] {
   });
 
   for (const m of text.matchAll(/\bstyle\s*=\s*(["'])([\s\S]*?)\1/g)) {
-    const decls = inlineDeclarations(m[2]);
+    // Inline PHP in a value (`--x: <?php print $x; ?>`) is the value, not more declarations: its `;` must not split.
+    const decls = inlineDeclarations(m[2].replace(/<\?(?:php|=)?[\s\S]*?\?>/g, "0"));
     const ids = decls.flatMap(([p, v]) => checkDeclaration(p, v));
     if (decls.some(([p]) => !p.startsWith("--"))) ids.push("AT-STYLE-01");
     push([...new Set(ids)], m.index!);

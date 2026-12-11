@@ -17,7 +17,7 @@ Khi không có kết quả, bảng được thay bằng trạng thái trống c�
 
 - **Mọi `td` có `data-label` mang tên cột.** Dưới 768px mỗi hàng thành một thẻ có nhãn; thiếu `data-label` thì giá trị mất nghĩa.
 - **Đặt bộ lọc trong form GET phía trên bảng, ô tìm kiếm đứng đầu.** URL khi đó giữ nguyên góc nhìn, nên chia sẻ, lưu dấu và chuyển trang được mà không mất bộ lọc, và chạy không cần JavaScript.
-- **Tiêu đề cột sắp xếp được là link (`?sort=…`), `th` mang `aria-sort`.** Server sắp xếp được khi không có JavaScript, và trình đọc màn hình đọc ra thứ tự hiện tại.
+- **Tiêu đề cột sắp xếp được là link (`?sort=…`), `th` mang `aria-sort`.** Server sắp xếp, dù có hay không có JavaScript (đúng cả khi bảng phân trang), và trình đọc màn hình đọc ra thứ tự hiện tại. Chỉ khi mọi dòng đã có trên trang mới thêm `data-at-sort="client"` vào `at-table-wrap` để sắp xếp tại chỗ (`clientSort` trên `DataTable`); framework tự giữ dữ liệu thì dùng `data-at-sort="external"` và nghe `at:sort`.
 - **Canh phải số bằng `at-table__num` và định dạng `1.234.567`.** Các chữ số thẳng hàng thì so sánh dọc cột được trong một cái liếc.
 - **Thể hiện trạng thái bằng `at-status` (chấm kèm chữ) hoặc badge nền nhạt, không tô màu cả hàng.** Hàng tô màu tranh nhau, và chẳng nói gì với người không nhìn thấy màu.
 - **Giữ thao tác theo hàng nhẹ nhàng: một link chữ cho thao tác chính, phần còn lại vào dropdown menu.** Nút tô đậm lặp lại ở mỗi hàng át mất hành động chính của trang.

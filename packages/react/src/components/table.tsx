@@ -14,11 +14,16 @@ export interface DataTableProps extends HTMLAttributes<HTMLDivElement> {
    * Use it whenever rows come from React state (otherwise the DOM sort reorders nodes React owns).
    */
   onSortChange?: (sort: { column: string; direction: "ascending" | "descending" }) => void;
+  /**
+   * Sort the rows on the page when a header is clicked (data-at-sort="client"). Only when every row is rendered
+   * (no pagination) and React does not own the rows; otherwise headers follow their sortHref (the default).
+   */
+  clientSort?: boolean;
 }
 /** Wrapper with sort, row selection, bulk bar and column toggles (@adtrue/js "table"). */
-export function DataTable({ onSelectionChange, onSortChange, className, ...rest }: DataTableProps) {
+export function DataTable({ onSelectionChange, onSortChange, clientSort, className, ...rest }: DataTableProps) {
   const ref = useBehavior<HTMLDivElement>({ onChange: (v) => onSelectionChange?.(v as string[]), onSort: (s) => onSortChange?.(s) });
-  return <div ref={ref} className={cx("at-table-wrap", className)} data-at-table="" data-at-sort={onSortChange ? "external" : undefined} {...rest} />;
+  return <div ref={ref} className={cx("at-table-wrap", className)} data-at-table="" data-at-sort={onSortChange ? "external" : clientSort ? "client" : undefined} {...rest} />;
 }
 
 export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadIgnore } from "./ignore";
 import { init, type InitTarget } from "./init";
 import { legacyFindings } from "./migrate";
 import { tailwindFindings } from "./tailwind";
@@ -10,15 +11,17 @@ import { scanFile, type Finding } from "./scan";
 import { runOutdated, runUpgrade } from "./upgrade-cli";
 
 // .ts / .js / .mjs / .cjs / .mts / .cts: only HTML in template literals is checked (see template-literal.ts).
-const EXTENSIONS = [".css", ".scss", ".html", ".htm", ".tpl.php", ".php", ".blade.php", ".tmpl", ".gohtml", ".jsx", ".tsx", ".ts", ".js", ".mjs", ".cjs", ".mts", ".cts"];
+const EXTENSIONS = [".css", ".scss", ".html", ".htm", ".tpl.php", ".php", ".inc", ".module", ".install", ".theme", ".blade.php", ".tmpl", ".gohtml", ".jsx", ".tsx", ".ts", ".js", ".mjs", ".cjs", ".mts", ".cts"];
 const SKIP_DIRS = new Set(["node_modules", "vendor", "dist", ".git"]);
 
 /** A vendored AdTRUE UI dist folder (not the project's own code). */
 const isVendoredDist = (dir: string) =>
   existsSync(join(dir, "adtrue.css")) && existsSync(join(dir, "fonts")) && existsSync(join(dir, "icons", "sprite.svg"));
 
-function* walk(path: string, isRoot = true): Generator<string> {
+function* walk(path: string, ignored: (relPath: string, isDir: boolean) => boolean, isRoot = true): Generator<string> {
   const st = statSync(path);
+  // A path named on the command line is always checked; patterns only prune what the walk finds.
+  if (!isRoot && ignored(relative(process.cwd(), path), st.isDirectory())) return;
   if (st.isFile()) {
     if (EXTENSIONS.some((e) => path.toLowerCase().endsWith(e))) yield path;
     return;
@@ -29,12 +32,12 @@ function* walk(path: string, isRoot = true): Generator<string> {
   }
   for (const entry of readdirSync(path)) {
     if (SKIP_DIRS.has(entry)) continue;
-    yield* walk(join(path, entry), false);
+    yield* walk(join(path, entry), ignored, false);
   }
 }
 
 const USAGE =
-  "usage: adtrue-ui check <path...> [--format text|json] [--migrate]\n       adtrue-ui init [--ai-dir <path>] [--only agents,claude,cursor]\n       adtrue-ui outdated [--format text|json]\n       adtrue-ui upgrade [--to <version>] [--no-install]\n";
+  "usage: adtrue-ui check <path...> [--format text|json] [--migrate] [--ignore <glob>]\n       adtrue-ui init [--ai-dir <path>] [--only agents,claude,cursor]\n       adtrue-ui outdated [--format text|json]\n       adtrue-ui upgrade [--to <version>] [--no-install]\n";
 
 /** ai/ shipped next to this CLI: release zip (bin/../ai), package (dist/../ai), or the repo while developing. */
 function shippedAiDir(): string | undefined {
@@ -90,30 +93,36 @@ function main(argv: string[]): number {
   let format = "text";
   let migrate = false;
   const paths: string[] = [];
+  const ignore: string[] = [];
   for (let i = 0; i < rest.length; i++) {
     if (rest[i] === "--migrate") migrate = true;
+    else if (rest[i] === "--ignore") ignore.push(rest[++i] ?? "");
+    else if (rest[i].startsWith("--ignore=")) ignore.push(rest[i].slice("--ignore=".length));
     else if (rest[i] === "--format") format = rest[++i] ?? "text";
     else if (rest[i].startsWith("--format=")) format = rest[i].slice("--format=".length);
     else paths.push(rest[i]);
   }
   const missing = paths.filter((p) => !existsSync(p));
   if (missing.length) {
-    process.stderr.write(`adtrue-ui check: path not found: ${missing.join(", ")}\nusage: adtrue-ui check <path...> [--format text|json] [--migrate]\n`);
+    process.stderr.write(`adtrue-ui check: path not found: ${missing.join(", ")}\nusage: adtrue-ui check <path...> [--format text|json] [--migrate] [--ignore <glob>]\n`);
     return 2;
   }
   const findings: Finding[] = [];
   // --migrate: what kind of project this is (Tailwind? on the AdTRUE theme?) decides labels and advice.
   const ctx = migrate ? projectContext(process.cwd()) : undefined;
+  const ignored = loadIgnore(process.cwd(), ignore);
   let files = 0;
   let clean = 0;
   for (const p of paths) {
-    for (const file of walk(p)) {
+    for (const file of walk(p, ignored)) {
       const name = relative(process.cwd(), file) || file;
       const text = readFileSync(file, "utf8");
       findings.push(...scanFile(name, text));
       if (migrate) {
         const markup = markupOf(name, text);
-        const legacy = [...legacyFindings(name, markup, ctx), ...tailwindFindings(name, markup, ctx)];
+        // Scripts: legacy classes hide in jQuery HTML strings and addClass / classList calls, not only template literals.
+        const legacySource = /\.(?:js|mjs|cjs|ts)$/i.test(name) ? text : markup;
+        const legacy = [...legacyFindings(name, legacySource, ctx), ...tailwindFindings(name, markup, ctx)];
         findings.push(...legacy);
         files++;
         if (legacy.length === 0) clean++;

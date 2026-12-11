@@ -92,6 +92,9 @@ const FAMILIES: MigrateEntry[] = [
 ];
 const family = (name: string) => FAMILIES.find((f) => name.startsWith(f.from.slice(0, -1)));
 
+/** Drupal core field classes the migration recipe keeps on the at-field wrapper. */
+const DRUPAL_FIELD_CLASSES = new Set(["form-item", "form-wrapper"]);
+
 /** Blank out template expressions (PHP, Blade, Go, JSX) so their contents are never read as classes. */
 const blankExpr = (s: string) => s.replace(/<\?(?:php|=)?[\s\S]*?\?>|\{\{[\s\S]*?\}\}|\{[^{}]*\}/g, (m) => " ".repeat(m.length));
 /** Blank out PHP variables interpolated in a string literal ("btn-$type", "{$x}"). */
@@ -154,7 +157,10 @@ export function legacyFindings(file: string, raw: string, ctx?: MigrateContext):
     out.push(finding(file, starts, offset, e, ctx));
   };
   const tokens = (value: string, offset: number) => {
-    for (const m of blankExpr(value).matchAll(/[A-Za-z][\w-]*/g)) report(m[0], offset + m.index!);
+    const words = [...blankExpr(value).matchAll(/[A-Za-z][\w-]*/g)];
+    // Drupal's own field classes stay next to at-field: misc/states.js and autocomplete find fields by them.
+    const field = words.some((m) => m[0] === "at-field");
+    for (const m of words) if (!(field && DRUPAL_FIELD_CLASSES.has(m[0]))) report(m[0], offset + m.index!);
   };
   const literalTokens = (from: number, to: number) => {
     for (const s of literals(text, from, to)) tokens(blankVars(s.value), s.offset);
@@ -169,7 +175,8 @@ export function legacyFindings(file: string, raw: string, ctx?: MigrateContext):
 
   if (!isCss) {
     // class="…" / className="…" (values may hold inline PHP), also escaped in PHP strings: class=\"…\"
-    for (const m of text.matchAll(/\bclass(?:Name)?\s*=\s*(\\?["'])((?:(?!\1)[^<]|<\?[\s\S]*?\?>)*)\1/g)) tokens(m[2], m.index! + m[0].length - m[1].length - m[2].length);
+    // PHP variables in a class string built by concatenation ('<a class="seg' . ($active ? …) . '"') are not classes.
+    for (const m of text.matchAll(/\bclass(?:Name)?\s*=\s*(\\?["'])((?:(?!\1)[^<]|<\?[\s\S]*?\?>)*)\1/g)) tokens(blankVars(blankExpr(m[2])), m.index! + m[0].length - m[1].length - m[2].length);
     // FAPI / preprocess: 'class' => array(…) | […] | 'a b', ['class'] = …, ['classes_array'] = array(…)
     for (const m of text.matchAll(/(?:['"](?:class|classes_array)['"]\s*=>|\[\s*['"](?:class|classes_array)['"]\s*\]\s*=(?![=>]))\s*(array\s*\(|\[|['"])/g)) {
       const open = m.index! + m[0].length - 1;

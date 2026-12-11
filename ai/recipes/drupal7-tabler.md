@@ -7,7 +7,7 @@ Copy the dist folder of the release zip into the theme, e.g. `sites/all/themes/<
 
 ## Load
 
-In `<theme>.info`, after Tabler so AdTRUE wins where both apply:
+In `<theme>.info`, after Tabler so AdTRUE wins where both apply. Loading Tabler next to AdTRUE UI is allowed only while pages move (AT-FONT-01); remove it when the last page is converted:
 
 ```text
 stylesheets[all][] = adtrue-ui/adtrue.min.css
@@ -41,6 +41,8 @@ The sample `page.tpl.php` also prints `$breadcrumb` (as `at-breadcrumb`), `$tabs
 ## Forms
 
 FAPI forms keep their PHP; the theme functions in [recipes/drupal7/template.php](./drupal7/template.php) make FAPI print AdTRUE markup for forms you switch on (`$form['#adtrue_ui'] = TRUE` or the `adtrue_ui_forms` variable), so forms not yet converted keep Tabler markup.
+
+The field wrapper keeps Drupal's own classes next to `at-field` (`form-item form-type-<type> form-item-<name>`, plus `form-wrapper` on radios and checkboxes): `misc/states.js` (`#states`) and autocomplete find fields by them, so a hidden field hides with its label. `check --migrate` does not report them there.
 
 - The form is marked in an `#after_build` callback, after `#process` has created the options of radios and checkboxes, so every option gets AdTRUE markup too.
 - Forms not switched on are rendered by the base theme's function when it has one (`$GLOBALS['base_theme_info']`), else by core's `theme_*()`.

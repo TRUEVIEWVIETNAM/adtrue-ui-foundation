@@ -21,7 +21,7 @@ Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; b
 
 ```html
 <div class="at-table-wrap" data-at-table>
-<div class="at-table__toolbar">
+<div class="at-table__toolbar" hidden data-at-js-only>
   <fieldset class="at-table__columns"><legend class="at-sr-only">Hiện cột</legend>
     <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked data-at-col-toggle="plays"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Lượt phát</span></label>
   </fieldset>
@@ -131,7 +131,7 @@ import { Button, DataTable, StatusDot, Table, TableBody, TableBulk, TableBulkCou
 export default function Example() {
   return (
     <DataTable>
-      <TableToolbar>
+      <TableToolbar hidden data-at-js-only="">
         <TableColumns legend="Hiện cột"><TableColumnToggle column="plays" label="Lượt phát" /></TableColumns>
       </TableToolbar>
       <TableBulk><span>Đã chọn <TableBulkCount>0</TableBulkCount></span><Button size="sm" variant="filled" color="danger">Xoá</Button></TableBulk>
@@ -342,7 +342,7 @@ Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying 
 
 ## Without JavaScript
 
-Sort headers are links (?sort=…) the server handles; selection checkboxes submit with the form; the bulk bar and column toggles need JS.
+Sort headers are links (?sort=…) the server handles, with or without JS. data-at-sort="client" on the wrapper sorts the rows on the page instead (only when every row is there, no pagination); data-at-sort="external" reports at:sort to the framework that owns the rows. Selection checkboxes submit with the form; the bulk bar and the column chooser (data-at-js-only hidden) need JS, and the table behavior reveals the chooser.
 
 ## Common mistakes
 

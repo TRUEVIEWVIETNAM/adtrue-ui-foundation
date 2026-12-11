@@ -35,6 +35,9 @@ export const table: Behavior = {
       tbody.append(...rows);
     };
 
+    // data-at-js-only controls that need this behavior: the column chooser (and a toolbar holding it).
+    wrap.querySelectorAll<HTMLElement>(".at-table__toolbar[data-at-js-only], .at-table__columns[data-at-js-only]").forEach((el) => (el.hidden = false));
+
     let initial = true;
     const syncSelection = () => {
       const boxes = rowBoxes();
@@ -62,11 +65,16 @@ export const table: Behavior = {
       tableEl.querySelectorAll<HTMLElement>(`[data-col="${col}"]`).forEach((c) => (c.hidden = !input.checked));
     };
 
+    // Sort headers are links the server handles (?sort=…) unless the page opts in: data-at-sort="client" sorts the rows
+    // on the page (every row is there, no pagination), "external" reports at:sort to the framework that owns them.
     const onClick = (e: Event) => {
       const sort = (e.target as Element).closest<HTMLElement>(".at-table__sort");
       if (!sort || !wrap.contains(sort)) return;
+      const mode = wrap.getAttribute("data-at-sort");
+      const th = sort.closest("th");
+      if ((mode !== "client" && mode !== "external") || !th?.hasAttribute("data-col")) return;
       e.preventDefault();
-      sortBy(sort.closest("th")!);
+      sortBy(th);
     };
     const onChange = (e: Event) => {
       const t = e.target as HTMLInputElement;
