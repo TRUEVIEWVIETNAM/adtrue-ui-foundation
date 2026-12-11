@@ -22,7 +22,7 @@ Góp ý migrate AdTRUE Cloud, đợt 2 (nhóm A): component và recipe Drupal 7.
 - **Recipe Drupal 7:**
   - `page.tpl.php` có skip link và bọc breadcrumb / messages / page header / tabs trong `at-stack`;
   - nút FAPI in `<button type="submit" name value>` với `at-btn__label`; `#adtrue_icon` thêm icon;
-  - local action đầu tiên là nút `at-btn--filled`, các action sau là `at-page-header__link`; `#adtrue_secondary` giữ một action là link chữ;
+  - local action đầu tiên của trang (`ADTRUE_THEME_preprocess_page()` đánh dấu `#adtrue_primary`) là nút `at-btn--filled`, các action sau và action do block in ra là `at-page-header__link`; `#adtrue_secondary` giữ action đầu là link chữ;
   - `migrate-from-tabler-bootstrap.md` có mục "5. Remove Tabler" (nạp `adtrue-reset.css`, `adtrue-scheme.js`).
 - **Thay đổi giao diện:**
   - link trong `.at-root` chỉ mang class của host (`active` của Drupal, `format-link`…) giờ dùng màu `--at-color-link` như link không class; link mang class `at-` giữ màu riêng;

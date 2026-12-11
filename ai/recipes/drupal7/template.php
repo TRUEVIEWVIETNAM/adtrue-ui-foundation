@@ -434,7 +434,7 @@ function ADTRUE_THEME_preprocess(&$variables, $hook) {
 }
 
 /**
- * Implements template_preprocess_page(): sidebar items for page.tpl.php.
+ * Implements template_preprocess_page(): sidebar items for page.tpl.php, and the page's primary local action.
  *
  * Menu links set their icon with the 'data-icon' attribute (an icon name from
  * ai/tokens.md, Icons). Links that still carry a Font Awesome name ('data-fa')
@@ -453,6 +453,15 @@ function ADTRUE_THEME_preprocess_page(&$variables) {
     );
   }
   $variables['adtrue_menu'] = $items;
+  // The page's primary action: the first local action is a filled button (see ADTRUE_THEME_menu_local_action()).
+  if (!empty($variables['action_links'])) {
+    foreach (element_children($variables['action_links']) as $key) {
+      if (empty($variables['action_links'][$key]['#adtrue_secondary'])) {
+        $variables['action_links'][$key]['#adtrue_primary'] = TRUE;
+      }
+      break;
+    }
+  }
 }
 
 /**
@@ -545,11 +554,10 @@ function ADTRUE_THEME_menu_local_task($variables) {
 function ADTRUE_THEME_menu_local_action($variables) {
   $element = $variables['element'];
   $link = ADTRUE_THEME_at_menu_link($element['#link']);
-  // The page's primary action (the first local action) is a filled button; the others are text links.
-  // Set '#adtrue_secondary' => TRUE on an action to keep it a text link.
-  $count = &drupal_static(__FUNCTION__, 0);
-  $count++;
-  if ($count === 1 && empty($element['#adtrue_secondary'])) {
+  // The page's primary action (the first local action, marked in ADTRUE_THEME_preprocess_page()) is a filled button;
+  // the others, and actions printed elsewhere (blocks), are text links. '#adtrue_secondary' => TRUE keeps the first
+  // one a text link too.
+  if (!empty($element['#adtrue_primary'])) {
     return '<a class="at-btn at-btn--filled" href="' . $link['href'] . '"><span class="at-btn__label">' . $link['text'] . '</span></a>';
   }
   return '<a class="at-page-header__link" href="' . $link['href'] . '">' . $link['text'] . '</a>';

@@ -19,7 +19,6 @@ if ($full) {
   $variables['main_menu'][] = array('title' => 'Lạ', 'href' => 'odd"><script>x()</script>', 'attributes' => array('data-icon' => 'x"><script>y()</script>'));
 }
 ADTRUE_THEME_preprocess($variables, 'page');
-ADTRUE_THEME_preprocess_page($variables);
 $GLOBALS['adtrue_stub']['messages'] = array('status' => array('Đã lưu màn hình.'));
 // template_preprocess_page() defines every region, empty when it holds no block.
 $regions = array('header' => array(), 'help' => array(), 'highlighted' => array(), 'content' => array('#markup' => '<p>Nội dung trang.</p>'), 'sidebar_first' => array(), 'sidebar_second' => array(), 'footer' => array());
@@ -56,12 +55,18 @@ if ($full) {
   }
   $variables['title_prefix'] = array('#markup' => '<span data-test="title-prefix"></span>');
   $variables['title_suffix'] = array('#markup' => '<span data-test="title-suffix"></span>');
+  $variables['page']['sidebar_first'] = array('#markup' => '<p data-test="sidebar-first">Cột 1.</p>');
   $variables['page']['help'] = array('#markup' => '<p data-test="help">Trợ giúp.</p>');
   $variables['page']['highlighted'] = array('#markup' => '<p data-test="highlighted">Nổi bật.</p>');
   $variables['page']['header'] = array('#markup' => '<span class="at-badge at-badge--info" data-test="header">Đầu trang</span>');
-  $variables['page']['sidebar_first'] = array('#markup' => '<p data-test="sidebar-first">Cột 1.</p>');
   $variables['page']['sidebar_second'] = array('#markup' => '<p data-test="sidebar-second">Cột 2.</p>');
   $variables['page']['footer'] = array('#markup' => '<p data-test="footer">Chân trang.</p>');
+  if (in_array('block', $argv, TRUE)) {
+    // A block that prints a local action of its own, rendered before page.tpl.php.
+    $variables['page']['sidebar_first'] = array('#markup' => '<p data-test="sidebar-first">' . theme('menu_local_action', array('element' => array('#link' => array('title' => 'Trong block', 'href' => 'block/add', 'localized_options' => array())))) . '</p>');
+  }
 }
+// As in Drupal: template_preprocess_page() sets $action_links before the theme's preprocess function runs.
+ADTRUE_THEME_preprocess_page($variables);
 extract($variables);
 include __DIR__ . '/../../templates/recipes/drupal7/page.tpl.php';

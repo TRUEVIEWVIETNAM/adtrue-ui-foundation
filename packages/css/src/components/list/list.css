@@ -52,14 +52,21 @@
   text-decoration: underline;
 }
 .at-list__body[href]:focus-visible {
-  outline: none;
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: -2px;
 }
 .at-list__item:has(> .at-list__body[href]:hover) {
   background-color: var(--at-color-surface-hover);
 }
-.at-list__item:has(> .at-list__body[href]:focus-visible) {
-  outline: 2px solid var(--at-color-focus-ring);
-  outline-offset: -2px;
+/* Where :has() works the ring goes around the whole row (actions included); elsewhere it stays on the link. */
+@supports selector(:has(*)) {
+  .at-list__body[href]:focus-visible {
+    outline: none;
+  }
+  .at-list__item:has(> .at-list__body[href]:focus-visible) {
+    outline: 2px solid var(--at-color-focus-ring);
+    outline-offset: -2px;
+  }
 }
 .at-list__title {
   font-weight: var(--at-font-weight-medium);
