@@ -1,0 +1,157 @@
+/*
+ * Playback schedule: lanes (one per screen or playlist) with blocks placed by minute of the day
+ * (--at-start / --at-end, 0–1440). Flat colours only: hour ticks and the pending hatch are masks.
+ */
+.at-schedule {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(6rem, max-content) minmax(36rem, 1fr);
+  gap: var(--at-space-2) var(--at-space-3);
+  align-items: center;
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-sm);
+  line-height: var(--at-line-height-sm);
+  color: var(--at-color-text);
+}
+.at-schedule__scale {
+  position: relative;
+  grid-column: 2;
+  height: var(--at-line-height-xs);
+  margin: 0;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  line-height: var(--at-line-height-xs);
+  font-feature-settings: "tnum" 1;
+}
+.at-schedule__hour {
+  position: absolute;
+  top: 0;
+  left: calc(var(--at-start) / 1440 * 100%);
+  white-space: nowrap;
+}
+/* A lane's label and track are cells of the schedule grid. */
+.at-schedule__lane {
+  display: contents;
+}
+.at-schedule__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: var(--at-font-weight-medium);
+}
+.at-schedule__track {
+  box-sizing: border-box;
+  position: relative;
+  min-height: var(--at-size-control-lg);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface-subtle);
+  list-style: none;
+}
+/* Hour ticks: a 1px line repeated every hour (data-ticks="1") or every 3 hours (data-ticks="3"). */
+.at-schedule[data-ticks] .at-schedule__track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--at-color-border);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%221%22%20height%3D%22100%25%22%2F%3E%3C%2Fsvg%3E") 0 0 / calc(100% / 24) 100% repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%221%22%20height%3D%22100%25%22%2F%3E%3C%2Fsvg%3E") 0 0 / calc(100% / 24) 100% repeat-x;
+  pointer-events: none;
+}
+.at-schedule[data-ticks="3"] .at-schedule__track::before {
+  -webkit-mask-size: 12.5% 100%;
+  mask-size: 12.5% 100%;
+}
+.at-schedule__block {
+  --at-schedule-block: var(--at-color-chart-1);
+  --at-schedule-block-on: var(--at-color-chart-1-on);
+  box-sizing: border-box;
+  position: absolute;
+  top: var(--at-space-1);
+  bottom: var(--at-space-1);
+  left: calc(var(--at-start) / 1440 * 100%);
+  width: calc((var(--at-end) - var(--at-start)) / 1440 * 100%);
+  display: flex;
+  align-items: center;
+  gap: var(--at-space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--at-space-2);
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--at-radius-sm);
+  background-color: var(--at-schedule-block);
+  color: var(--at-schedule-block-on);
+  font-size: var(--at-font-size-xs);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-xs);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.at-schedule__block[data-series="2"] {
+  --at-schedule-block: var(--at-color-chart-2);
+  --at-schedule-block-on: var(--at-color-chart-2-on);
+}
+.at-schedule__block[data-series="3"] {
+  --at-schedule-block: var(--at-color-chart-3);
+  --at-schedule-block-on: var(--at-color-chart-3-on);
+}
+.at-schedule__block[data-series="4"] {
+  --at-schedule-block: var(--at-color-chart-4);
+  --at-schedule-block-on: var(--at-color-chart-4-on);
+}
+.at-schedule__block[data-series="5"] {
+  --at-schedule-block: var(--at-color-chart-5);
+  --at-schedule-block-on: var(--at-color-chart-5-on);
+}
+.at-schedule__block[data-series="6"] {
+  --at-schedule-block: var(--at-color-chart-6);
+  --at-schedule-block-on: var(--at-color-chart-6-on);
+}
+.at-schedule__block[data-series="7"] {
+  --at-schedule-block: var(--at-color-chart-7);
+  --at-schedule-block-on: var(--at-color-chart-7-on);
+}
+.at-schedule__block[data-series="8"] {
+  --at-schedule-block: var(--at-color-chart-8);
+  --at-schedule-block-on: var(--at-color-chart-8-on);
+}
+.at-schedule__time {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  font-feature-settings: "tnum" 1;
+}
+.at-schedule__name {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Pending approval: the block colour with a hatch of its text colour (a mask, no gradient). */
+.at-schedule__block--pending::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--at-schedule-block-on);
+  opacity: 0.22;
+  -webkit-mask: var(--at-pattern-hatch) 0 0 / 8px 8px repeat;
+  mask: var(--at-pattern-hatch) 0 0 / 8px 8px repeat;
+  pointer-events: none;
+}
+/* The screen's default content (plays when nothing is scheduled): outlined, not filled. */
+.at-schedule__block--default {
+  border: 1px dashed var(--at-schedule-block);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text);
+}
+/* A gap: nothing plays. */
+.at-schedule__block--gap {
+  border: 1px dashed var(--at-color-border-strong);
+  background-color: transparent;
+  color: var(--at-color-text-muted);
+}

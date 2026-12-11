@@ -227,6 +227,12 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | z-sticky | `--at-z-sticky` | `1100` | `1100` |  |  |
 | z-toast | `--at-z-toast` | `1400` | `1400` |  |  |
 
+## Pattern (masks)
+
+| Token | CSS variable | Light | Dark | Use for | Avoid |
+|---|---|---|---|---|---|
+| pattern-hatch | `--at-pattern-hatch` | `url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%20viewBox%3D%220%200%208%208%22%3E%3Cpath%20d%3D%22M-2%202l4-4M0%208l8-8M6%2010l4-4%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E")` | `url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%20viewBox%3D%220%200%208%208%22%3E%3Cpath%20d%3D%22M-2%202l4-4M0%208l8-8M6%2010l4-4%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E")` | Diagonal hatch (8px tile) used as a mask over a flat colour: pending schedule blocks. Paint it with mask-image so the colour comes from a token; never as a background image. |  |
+
 ## Icons
 
 Tabler Icons (outline, stroke 1.5, MIT). The vendored sprite holds only the icons the system itself uses (components, examples, demo screens); `#at-icon-<name>` works only for the names listed below (AT-ICON-01). Decorative icons get `aria-hidden="true"`; meaningful ones get `role="img"` and `aria-label`.

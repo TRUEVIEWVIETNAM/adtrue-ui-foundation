@@ -21,6 +21,8 @@ const SPEC_6 = {
   cloudBatch2: ["skip-link", "form-actions"],
   // Same spec, group C (C6).
   cloudBatch2C: ["drag-handle"],
+  // Same spec, group D (D2).
+  cloudBatch2D: ["schedule"],
   agent: ["message", "prose", "code-block", "tool-call", "attachment", "file-card", "proposal", "suggestions", "feedback", "composer", "conversation-list", "chat"],
 };
 

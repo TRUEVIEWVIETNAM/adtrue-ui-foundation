@@ -36,9 +36,39 @@ Frame for charts: title, canvas, legend, empty state and the series palette 1–
 </section>
 ```
 
+### Heatmap
+
+```html
+<section class="at-chart at-chart--heatmap at-card" aria-labelledby="hm-t">
+  <header class="at-chart__header"><h2 class="at-chart__title" id="hm-t">Lượt phát theo giờ</h2><span class="at-chart__meta">Tuần này</span></header>
+  <div class="at-chart__cells" style="--at-chart-cols: 24" aria-hidden="true">
+    <span class="at-chart__axis"></span><span class="at-chart__axis">00</span><span class="at-chart__axis"></span><span class="at-chart__axis"></span><span class="at-chart__axis">03</span><span class="at-chart__axis"></span><span class="at-chart__axis"></span><span class="at-chart__axis">06</span><span class="at-chart__axis"></span><span class="at-chart__axis"></span><span class="at-chart__axis">09</span><span class="at-chart__axis"></span><span class="at-chart__axis"></span><span class="at-chart__axis">12</span><span class="at-chart__axis"></span><span class="at-chart__axis"></span><span class="at-chart__axis">15</span><span class="at-chart__axis"></span><span class="at-chart__axis"></span><span class="at-chart__axis">18</span><span class="at-chart__axis"></span><span class="at-chart__axis"></span><span class="at-chart__axis">21</span><span class="at-chart__axis"></span><span class="at-chart__axis"></span>
+    <span class="at-chart__axis">T2</span><span class="at-chart__cell" data-level="0" title="T2 00:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T2 01:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T2 02:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T2 03:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T2 04:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T2 05:00: 0 lượt"></span><span class="at-chart__cell" data-level="2" title="T2 06:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="T2 07:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="T2 08:00: 120 lượt"></span><span class="at-chart__cell" data-level="3" title="T2 09:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T2 10:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T2 11:00: 260 lượt"></span><span class="at-chart__cell" data-level="4" title="T2 12:00: 480 lượt"></span><span class="at-chart__cell" data-level="4" title="T2 13:00: 480 lượt"></span><span class="at-chart__cell" data-level="3" title="T2 14:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T2 15:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T2 16:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T2 17:00: 260 lượt"></span><span class="at-chart__cell" data-level="4" title="T2 18:00: 480 lượt"></span><span class="at-chart__cell" data-level="4" title="T2 19:00: 480 lượt"></span><span class="at-chart__cell" data-level="4" title="T2 20:00: 480 lượt"></span><span class="at-chart__cell" data-level="1" title="T2 21:00: 40 lượt"></span><span class="at-chart__cell" data-level="1" title="T2 22:00: 40 lượt"></span><span class="at-chart__cell" data-level="1" title="T2 23:00: 40 lượt"></span>
+    <span class="at-chart__axis">T3</span><span class="at-chart__cell" data-level="0" title="T3 00:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T3 01:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T3 02:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T3 03:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T3 04:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T3 05:00: 0 lượt"></span><span class="at-chart__cell" data-level="2" title="T3 06:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="T3 07:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="T3 08:00: 120 lượt"></span><span class="at-chart__cell" data-level="3" title="T3 09:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T3 10:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T3 11:00: 260 lượt"></span><span class="at-chart__cell" data-level="4" title="T3 12:00: 480 lượt"></span><span class="at-chart__cell" data-level="4" title="T3 13:00: 480 lượt"></span><span class="at-chart__cell" data-level="3" title="T3 14:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T3 15:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T3 16:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T3 17:00: 260 lượt"></span><span class="at-chart__cell" data-level="4" title="T3 18:00: 480 lượt"></span><span class="at-chart__cell" data-level="4" title="T3 19:00: 480 lượt"></span><span class="at-chart__cell" data-level="4" title="T3 20:00: 480 lượt"></span><span class="at-chart__cell" data-level="1" title="T3 21:00: 40 lượt"></span><span class="at-chart__cell" data-level="1" title="T3 22:00: 40 lượt"></span><span class="at-chart__cell" data-level="1" title="T3 23:00: 40 lượt"></span>
+    <span class="at-chart__axis">T4</span><span class="at-chart__cell" data-level="0" title="T4 00:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T4 01:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T4 02:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T4 03:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T4 04:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T4 05:00: 0 lượt"></span><span class="at-chart__cell" data-level="2" title="T4 06:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="T4 07:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="T4 08:00: 120 lượt"></span><span class="at-chart__cell" data-level="3" title="T4 09:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T4 10:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T4 11:00: 260 lượt"></span><span class="at-chart__cell" data-level="4" title="T4 12:00: 480 lượt"></span><span class="at-chart__cell" data-level="4" title="T4 13:00: 480 lượt"></span><span class="at-chart__cell" data-level="3" title="T4 14:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T4 15:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T4 16:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T4 17:00: 260 lượt"></span><span class="at-chart__cell" data-level="4" title="T4 18:00: 480 lượt"></span><span class="at-chart__cell" data-level="4" title="T4 19:00: 480 lượt"></span><span class="at-chart__cell" data-level="4" title="T4 20:00: 480 lượt"></span><span class="at-chart__cell" data-level="1" title="T4 21:00: 40 lượt"></span><span class="at-chart__cell" data-level="1" title="T4 22:00: 40 lượt"></span><span class="at-chart__cell" data-level="1" title="T4 23:00: 40 lượt"></span>
+    <span class="at-chart__axis">T5</span><span class="at-chart__cell" data-level="0" title="T5 00:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T5 01:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T5 02:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T5 03:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T5 04:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T5 05:00: 0 lượt"></span><span class="at-chart__cell" data-level="2" title="T5 06:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="T5 07:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="T5 08:00: 120 lượt"></span><span class="at-chart__cell" data-level="3" title="T5 09:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T5 10:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T5 11:00: 260 lượt"></span><span class="at-chart__cell" data-level="4" title="T5 12:00: 480 lượt"></span><span class="at-chart__cell" data-level="4" title="T5 13:00: 480 lượt"></span><span class="at-chart__cell" data-level="3" title="T5 14:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T5 15:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T5 16:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T5 17:00: 260 lượt"></span><span class="at-chart__cell" data-level="4" title="T5 18:00: 480 lượt"></span><span class="at-chart__cell" data-level="4" title="T5 19:00: 480 lượt"></span><span class="at-chart__cell" data-level="4" title="T5 20:00: 480 lượt"></span><span class="at-chart__cell" data-level="1" title="T5 21:00: 40 lượt"></span><span class="at-chart__cell" data-level="1" title="T5 22:00: 40 lượt"></span><span class="at-chart__cell" data-level="1" title="T5 23:00: 40 lượt"></span>
+    <span class="at-chart__axis">T6</span><span class="at-chart__cell" data-level="0" title="T6 00:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T6 01:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T6 02:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T6 03:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T6 04:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T6 05:00: 0 lượt"></span><span class="at-chart__cell" data-level="2" title="T6 06:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="T6 07:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="T6 08:00: 120 lượt"></span><span class="at-chart__cell" data-level="3" title="T6 09:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T6 10:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T6 11:00: 260 lượt"></span><span class="at-chart__cell" data-level="4" title="T6 12:00: 480 lượt"></span><span class="at-chart__cell" data-level="4" title="T6 13:00: 480 lượt"></span><span class="at-chart__cell" data-level="3" title="T6 14:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T6 15:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T6 16:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T6 17:00: 260 lượt"></span><span class="at-chart__cell" data-level="4" title="T6 18:00: 480 lượt"></span><span class="at-chart__cell" data-level="4" title="T6 19:00: 480 lượt"></span><span class="at-chart__cell" data-level="4" title="T6 20:00: 480 lượt"></span><span class="at-chart__cell" data-level="1" title="T6 21:00: 40 lượt"></span><span class="at-chart__cell" data-level="1" title="T6 22:00: 40 lượt"></span><span class="at-chart__cell" data-level="1" title="T6 23:00: 40 lượt"></span>
+    <span class="at-chart__axis">T7</span><span class="at-chart__cell" data-level="0" title="T7 00:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T7 01:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T7 02:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T7 03:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T7 04:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T7 05:00: 0 lượt"></span><span class="at-chart__cell" data-level="1" title="T7 06:00: 40 lượt"></span><span class="at-chart__cell" data-level="1" title="T7 07:00: 40 lượt"></span><span class="at-chart__cell" data-level="1" title="T7 08:00: 40 lượt"></span><span class="at-chart__cell" data-level="2" title="T7 09:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="T7 10:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="T7 11:00: 120 lượt"></span><span class="at-chart__cell" data-level="3" title="T7 12:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T7 13:00: 260 lượt"></span><span class="at-chart__cell" data-level="2" title="T7 14:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="T7 15:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="T7 16:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="T7 17:00: 120 lượt"></span><span class="at-chart__cell" data-level="3" title="T7 18:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T7 19:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="T7 20:00: 260 lượt"></span><span class="at-chart__cell" data-level="0" title="T7 21:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T7 22:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="T7 23:00: 0 lượt"></span>
+    <span class="at-chart__axis">CN</span><span class="at-chart__cell" data-level="0" title="CN 00:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="CN 01:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="CN 02:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="CN 03:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="CN 04:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="CN 05:00: 0 lượt"></span><span class="at-chart__cell" data-level="1" title="CN 06:00: 40 lượt"></span><span class="at-chart__cell" data-level="1" title="CN 07:00: 40 lượt"></span><span class="at-chart__cell" data-level="1" title="CN 08:00: 40 lượt"></span><span class="at-chart__cell" data-level="2" title="CN 09:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="CN 10:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="CN 11:00: 120 lượt"></span><span class="at-chart__cell" data-level="3" title="CN 12:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="CN 13:00: 260 lượt"></span><span class="at-chart__cell" data-level="2" title="CN 14:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="CN 15:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="CN 16:00: 120 lượt"></span><span class="at-chart__cell" data-level="2" title="CN 17:00: 120 lượt"></span><span class="at-chart__cell" data-level="3" title="CN 18:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="CN 19:00: 260 lượt"></span><span class="at-chart__cell" data-level="3" title="CN 20:00: 260 lượt"></span><span class="at-chart__cell" data-level="0" title="CN 21:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="CN 22:00: 0 lượt"></span><span class="at-chart__cell" data-level="0" title="CN 23:00: 0 lượt"></span>
+  </div>
+  <div class="at-sr-only"><table><caption>Lượt phát theo giờ, tuần này</caption><tbody><tr><th scope="col">Ngày</th><th scope="col">00:00</th><th scope="col">01:00</th><th scope="col">02:00</th><th scope="col">03:00</th><th scope="col">04:00</th><th scope="col">05:00</th><th scope="col">06:00</th><th scope="col">07:00</th><th scope="col">08:00</th><th scope="col">09:00</th><th scope="col">10:00</th><th scope="col">11:00</th><th scope="col">12:00</th><th scope="col">13:00</th><th scope="col">14:00</th><th scope="col">15:00</th><th scope="col">16:00</th><th scope="col">17:00</th><th scope="col">18:00</th><th scope="col">19:00</th><th scope="col">20:00</th><th scope="col">21:00</th><th scope="col">22:00</th><th scope="col">23:00</th></tr><tr><th scope="row">T2</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>120</td><td>120</td><td>120</td><td>260</td><td>260</td><td>260</td><td>480</td><td>480</td><td>260</td><td>260</td><td>260</td><td>260</td><td>480</td><td>480</td><td>480</td><td>40</td><td>40</td><td>40</td></tr><tr><th scope="row">T3</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>120</td><td>120</td><td>120</td><td>260</td><td>260</td><td>260</td><td>480</td><td>480</td><td>260</td><td>260</td><td>260</td><td>260</td><td>480</td><td>480</td><td>480</td><td>40</td><td>40</td><td>40</td></tr><tr><th scope="row">T4</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>120</td><td>120</td><td>120</td><td>260</td><td>260</td><td>260</td><td>480</td><td>480</td><td>260</td><td>260</td><td>260</td><td>260</td><td>480</td><td>480</td><td>480</td><td>40</td><td>40</td><td>40</td></tr><tr><th scope="row">T5</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>120</td><td>120</td><td>120</td><td>260</td><td>260</td><td>260</td><td>480</td><td>480</td><td>260</td><td>260</td><td>260</td><td>260</td><td>480</td><td>480</td><td>480</td><td>40</td><td>40</td><td>40</td></tr><tr><th scope="row">T6</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>120</td><td>120</td><td>120</td><td>260</td><td>260</td><td>260</td><td>480</td><td>480</td><td>260</td><td>260</td><td>260</td><td>260</td><td>480</td><td>480</td><td>480</td><td>40</td><td>40</td><td>40</td></tr><tr><th scope="row">T7</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>40</td><td>40</td><td>40</td><td>120</td><td>120</td><td>120</td><td>260</td><td>260</td><td>120</td><td>120</td><td>120</td><td>120</td><td>260</td><td>260</td><td>260</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">CN</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>40</td><td>40</td><td>40</td><td>120</td><td>120</td><td>120</td><td>260</td><td>260</td><td>120</td><td>120</td><td>120</td><td>120</td><td>260</td><td>260</td><td>260</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+  <ul class="at-chart__legend" aria-label="Chú thích"><li class="at-chart__legend-item" data-level="0"><span class="at-chart__swatch" aria-hidden="true"></span>0</li><li class="at-chart__legend-item" data-level="1"><span class="at-chart__swatch" aria-hidden="true"></span>1–99</li><li class="at-chart__legend-item" data-level="2"><span class="at-chart__swatch" aria-hidden="true"></span>100–199</li><li class="at-chart__legend-item" data-level="3"><span class="at-chart__swatch" aria-hidden="true"></span>200–399</li><li class="at-chart__legend-item" data-level="4"><span class="at-chart__swatch" aria-hidden="true"></span>400 trở lên</li></ul>
+</section>
+```
+
+### Tiles
+
+```html
+<section class="at-chart at-chart--tiles at-card" aria-labelledby="tl-t">
+  <header class="at-chart__header"><h2 class="at-chart__title" id="tl-t">Trạng thái màn hình</h2><span class="at-chart__meta">Cập nhật 09:42</span></header>
+  <div class="at-chart__cells"><a class="at-chart__cell at-chart-status-success" href="?screen=1" aria-label="LED 01: Đang phát" title="LED 01: Đang phát"></a><a class="at-chart__cell at-chart-status-success" href="?screen=2" aria-label="LED 02: Đang phát" title="LED 02: Đang phát"></a><a class="at-chart__cell at-chart-status-warning" href="?screen=3" aria-label="Kiosk 03: Mất tín hiệu 5 phút" title="Kiosk 03: Mất tín hiệu 5 phút"></a><a class="at-chart__cell at-chart-status-success" href="?screen=4" aria-label="LCD 04: Đang phát" title="LCD 04: Đang phát"></a><a class="at-chart__cell at-chart-status-danger" href="?screen=5" aria-label="LCD 05: Ngoại tuyến" title="LCD 05: Ngoại tuyến"></a><a class="at-chart__cell at-chart-status-success" href="?screen=6" aria-label="LED 06: Đang phát" title="LED 06: Đang phát"></a><a class="at-chart__cell at-chart-status-success" href="?screen=7" aria-label="LCD 07: Đang phát" title="LCD 07: Đang phát"></a><a class="at-chart__cell at-chart-status-danger" href="?screen=8" aria-label="Kiosk 08: Ngoại tuyến" title="Kiosk 08: Ngoại tuyến"></a><a class="at-chart__cell at-chart-status-success" href="?screen=9" aria-label="LED 09: Đang phát" title="LED 09: Đang phát"></a><a class="at-chart__cell at-chart-status-warning" href="?screen=10" aria-label="LCD 10: Lịch trống" title="LCD 10: Lịch trống"></a><a class="at-chart__cell at-chart-status-success" href="?screen=11" aria-label="LCD 11: Đang phát" title="LCD 11: Đang phát"></a><a class="at-chart__cell at-chart-status-success" href="?screen=12" aria-label="LED 12: Đang phát" title="LED 12: Đang phát"></a></div>
+  <ul class="at-chart__legend" aria-label="Chú thích"><li class="at-chart__legend-item at-chart-status-success"><span class="at-chart__swatch" aria-hidden="true"></span>Đang phát</li><li class="at-chart__legend-item at-chart-status-warning"><span class="at-chart__swatch" aria-hidden="true"></span>Cần kiểm tra</li><li class="at-chart__legend-item at-chart-status-danger"><span class="at-chart__swatch" aria-hidden="true"></span>Ngoại tuyến</li></ul>
+</section>
+```
+
 ## React
 
-Import from `@adtrue/react`: `Chart`.
+Import from `@adtrue/react`: `Chart`, `ChartCells`, `ChartCell`.
 Server-safe: no hooks and no JavaScript; use it in React Server Components.
 
 ```tsx
@@ -74,6 +104,106 @@ export default function Example() {
         </>
       }
     />
+  );
+}
+```
+
+### Heatmap (React)
+
+```tsx
+import { Chart, ChartCell, ChartCells } from "@adtrue/react";
+import type { CSSProperties } from "react";
+
+const days = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+const hours = Array.from({ length: 24 }, (_, h) => h);
+const pad = (n: number) => String(n).padStart(2, "0");
+/** Level 0–4 by hour of day, one step lower at the weekend. */
+const level = (d: number, h: number) => {
+  const base = h < 6 ? 0 : h < 9 ? 2 : h < 12 ? 3 : h < 14 ? 4 : h < 18 ? 3 : h < 21 ? 4 : 1;
+  return d >= 5 ? Math.max(0, base - 1) : base;
+};
+const plays = [0, 40, 120, 260, 480];
+
+export default function Example() {
+  return (
+    <Chart
+      type="heatmap"
+      title="Lượt phát theo giờ"
+      titleId="hm-t"
+      meta="Tuần này"
+      legend={[
+        { level: 0, label: "0" },
+        { level: 1, label: "1–99" },
+        { level: 2, label: "100–199" },
+        { level: 3, label: "200–399" },
+        { level: 4, label: "400 trở lên" },
+      ]}
+    >
+      <ChartCells style={{ "--at-chart-cols": 24 } as CSSProperties} aria-hidden="true">
+        <span className="at-chart__axis" />
+        {hours.map((h) => (
+          <span key={h} className="at-chart__axis">{h % 3 === 0 ? pad(h) : null}</span>
+        ))}
+        {days.map((day, d) => [
+          <span key={day} className="at-chart__axis">{day}</span>,
+          ...hours.map((h) => <ChartCell key={`${day}-${h}`} data-level={level(d, h)} title={`${day} ${pad(h)}:00: ${plays[level(d, h)]} lượt`} />),
+        ])}
+      </ChartCells>
+      <div className="at-sr-only">
+        <table>
+          <caption>Lượt phát theo giờ, tuần này</caption>
+          <tbody>
+            <tr><th scope="col">Ngày</th>{hours.map((h) => <th key={h} scope="col">{pad(h)}:00</th>)}</tr>
+            {days.map((day, d) => (
+              <tr key={day}><th scope="row">{day}</th>{hours.map((h) => <td key={h}>{plays[level(d, h)]}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Chart>
+  );
+}
+```
+
+### Tiles (React)
+
+```tsx
+import { Chart, ChartCell, ChartCells, statusClass, type ChartStatus } from "@adtrue/react";
+
+const tiles: Array<[string, ChartStatus, string]> = [
+  ["LED 01", "success", "Đang phát"],
+  ["LED 02", "success", "Đang phát"],
+  ["Kiosk 03", "warning", "Mất tín hiệu 5 phút"],
+  ["LCD 04", "success", "Đang phát"],
+  ["LCD 05", "danger", "Ngoại tuyến"],
+  ["LED 06", "success", "Đang phát"],
+  ["LCD 07", "success", "Đang phát"],
+  ["Kiosk 08", "danger", "Ngoại tuyến"],
+  ["LED 09", "success", "Đang phát"],
+  ["LCD 10", "warning", "Lịch trống"],
+  ["LCD 11", "success", "Đang phát"],
+  ["LED 12", "success", "Đang phát"],
+];
+
+export default function Example() {
+  return (
+    <Chart
+      type="tiles"
+      title="Trạng thái màn hình"
+      titleId="tl-t"
+      meta="Cập nhật 09:42"
+      legend={[
+        { status: "success", label: "Đang phát" },
+        { status: "warning", label: "Cần kiểm tra" },
+        { status: "danger", label: "Ngoại tuyến" },
+      ]}
+    >
+      <ChartCells>
+        {tiles.map(([name, status, text], i) => (
+          <ChartCell key={name} className={statusClass(status)} href={`?screen=${i + 1}`} aria-label={`${name}: ${text}`} title={`${name}: ${text}`} />
+        ))}
+      </ChartCells>
+    </Chart>
   );
 }
 ```
@@ -118,6 +248,7 @@ export function DemoBars() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
+| `type` | `"heatmap" \| "tiles"` | no | heatmap: a grid of data-level cells; tiles: status squares. Children are ChartCells (no canvas). |
 | `title` | `ReactNode` | yes |  |
 | `titleId` | `string` | yes | Id of the title (aria-labelledby). |
 | `meta` | `ReactNode` | no |  |
@@ -128,12 +259,12 @@ export function DemoBars() {
 | `empty` | `ReactNode` | no | Shown instead of the canvas when there is no data. |
 | `titleProps` | `HTMLAttributes<HTMLHeadingElement>` | no |  |
 
-Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underlying element).
+Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title" | "type">` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: none
-- Elements: `at-chart__header`, `at-chart__title`, `at-chart__meta`, `at-chart__canvas`, `at-chart__grid`, `at-chart__axis`, `at-chart__legend`, `at-chart__legend-item`, `at-chart__swatch`, `at-chart__empty`
+- Modifiers: `at-chart--heatmap`, `at-chart--tiles`
+- Elements: `at-chart__header`, `at-chart__title`, `at-chart__meta`, `at-chart__canvas`, `at-chart__grid`, `at-chart__axis`, `at-chart__legend`, `at-chart__legend-item`, `at-chart__swatch`, `at-chart__empty`, `at-chart__cells`, `at-chart__cell`
 - Also: `at-chart-series-1`, `at-chart-series-2`, `at-chart-series-3`, `at-chart-series-4`, `at-chart-series-5`, `at-chart-series-6`, `at-chart-series-7`, `at-chart-series-8`, `at-chart-status-success`, `at-chart-status-warning`, `at-chart-status-danger`, `at-chart-status-info`
 
 ## States
@@ -143,6 +274,8 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underl
 ## Accessibility
 
 - Give the canvas role="img" and an aria-label that states the key takeaway, or add a visually hidden data table.
+- Heatmap (at-chart--heatmap): put aria-hidden="true" on at-chart__cells (a title per cell helps the mouse) and add a table inside a div.at-sr-only (a table ignores the 1px width and would widen the page) with the numbers; 168 cells read one by one help nobody. Level 4 reaches 3:1 on the card and on level 0 in both modes; the steps between need the legend and the table.
+- Tiles (at-chart--tiles): each cell is a link or button with an aria-label that says the item and its state ("LCD 05: Ngoại tuyến"); colour is never the only carrier, the legend names each status.
 - MUST: `.at-chart__canvas` has `role`, `aria-label` or `aria-labelledby` — chart canvas needs role=img and a text summary (or a hidden data table) (AT-ARIA-01)
 
 ## Without JavaScript

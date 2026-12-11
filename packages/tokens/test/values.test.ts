@@ -42,6 +42,7 @@ export const SEMANTIC_NAMES = [
   "duration-fast", "duration-normal", "easing-standard",
   "breakpoint-sm", "breakpoint-md", "breakpoint-lg", "breakpoint-xl", "breakpoint-2xl",
   "z-dropdown", "z-sticky", "z-overlay", "z-toast",
+  "pattern-hatch",
 ];
 
 const MODES = ["light", "dark"] as const;
@@ -161,6 +162,14 @@ describe("AdTRUE token values", () => {
   it("backdrop is a translucent black", () => {
     expect(get("color-backdrop").light).toBe("rgb(0 0 0 / 0.4)");
     expect(get("color-backdrop").dark).toBe("rgb(0 0 0 / 0.6)");
+  });
+
+  it("pattern-hatch is an inline SVG for masks, the same in both modes, with no URL in clear (D2)", () => {
+    const t = get("pattern-hatch");
+    expect(t.type).toBe("image");
+    expect(t.light).toMatch(/^url\("data:image\/svg\+xml,%3Csvg/);
+    expect(t.light).not.toMatch(/https?:\/\//);
+    expect(t.dark).toBe(t.light);
   });
 
   it("spacing is multiple of 4", () => {

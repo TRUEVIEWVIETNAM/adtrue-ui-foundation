@@ -3015,6 +3015,113 @@
         "companions": []
       }
     },
+    "schedule": {
+      "group": "data",
+      "title": "Schedule",
+      "root": "at-schedule",
+      "modifiers": [],
+      "elements": [
+        "scale",
+        "hour",
+        "lane",
+        "label",
+        "track",
+        "block",
+        "time",
+        "name"
+      ],
+      "freeElements": [],
+      "extraClasses": [
+        "at-schedule__block--pending",
+        "at-schedule__block--default",
+        "at-schedule__block--gap"
+      ],
+      "states": [
+        {
+          "attr": "data-series",
+          "values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "meaning": "Block colour: chart-N fill, chart-N-on text"
+        },
+        {
+          "attr": "data-ticks",
+          "values": [
+            "1",
+            "3"
+          ],
+          "meaning": "On at-schedule: a tick every hour or every 3 hours"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-schedule",
+          "requires": [
+            "aria-label|aria-labelledby",
+            "tabindex"
+          ],
+          "message": "schedule is a scroll region: role=\"region\", aria-label and tabindex=\"0\""
+        },
+        {
+          "selector": ".at-schedule__track",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "schedule track needs a name (aria-labelledby the lane label)"
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static: positions come from --at-start / --at-end (minutes, 0–1440) in the style attribute.",
+      "files": {
+        "doc": "components/schedule.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Schedule",
+          "ScheduleLane",
+          "ScheduleBlock"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "ticks",
+            "type": "3 | 1",
+            "required": false,
+            "description": "Tick line every hour (1) or every 3 hours (3)."
+          },
+          {
+            "name": "scaleStep",
+            "type": "number",
+            "required": false,
+            "description": "Hours between labels on the scale (default 3)."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Name of the scroll region (aria-label), e.g. \"Lịch phát hôm nay\"."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
+        ],
+        "companions": []
+      }
+    },
     "spoiler": {
       "group": "data",
       "title": "Spoiler",
@@ -6541,7 +6648,10 @@
       "group": "data",
       "title": "Chart frame",
       "root": "at-chart",
-      "modifiers": [],
+      "modifiers": [
+        "heatmap",
+        "tiles"
+      ],
       "elements": [
         "header",
         "title",
@@ -6552,7 +6662,9 @@
         "legend",
         "legend-item",
         "swatch",
-        "empty"
+        "empty",
+        "cells",
+        "cell"
       ],
       "freeElements": [],
       "extraClasses": [
@@ -6588,16 +6700,26 @@
         "examples": [
           "basic.html",
           "states.html",
-          "longtext.html"
+          "longtext.html",
+          "heatmap.html",
+          "tiles.html"
         ]
       },
       "react": {
         "import": "@adtrue/react",
         "components": [
-          "Chart"
+          "Chart",
+          "ChartCells",
+          "ChartCell"
         ],
         "client": false,
         "props": [
+          {
+            "name": "type",
+            "type": "\"heatmap\" | \"tiles\"",
+            "required": false,
+            "description": "heatmap: a grid of data-level cells; tiles: status squares. Children are ChartCells (no canvas)."
+          },
           {
             "name": "title",
             "type": "ReactNode",
@@ -6654,7 +6776,7 @@
           }
         ],
         "extends": [
-          "Omit<HTMLAttributes<HTMLElement>, \"title\">"
+          "Omit<HTMLAttributes<HTMLElement>, \"title\" | \"type\">"
         ],
         "companions": []
       }

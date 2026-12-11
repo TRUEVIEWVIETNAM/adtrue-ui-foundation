@@ -51,6 +51,7 @@ Pick the pattern for the page you are building and follow its structure; each li
 - [patterns/empty-error.md](./patterns/empty-error.md)
 - [patterns/form.md](./patterns/form.md)
 - [patterns/list.md](./patterns/list.md)
+- [patterns/operations-dashboard.md](./patterns/operations-dashboard.md)
 - [patterns/report.md](./patterns/report.md)
 - [patterns/settings.md](./patterns/settings.md)
 - [examples/README.md](./examples/README.md): full source of every demo screen (HTML and Next.js)

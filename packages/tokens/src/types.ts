@@ -6,7 +6,8 @@ export type TokenType =
   | "number"
   | "duration"
   | "cubicBezier"
-  | "shadow";
+  | "shadow"
+  | "image";
 
 export type Tier = "primitive" | "semantic" | "component";
 

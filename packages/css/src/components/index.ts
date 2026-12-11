@@ -91,6 +91,7 @@ import kbdMeta from "./kbd/meta";
 import skipLinkMeta from "./skip-link/meta";
 import formActionsMeta from "./form-actions/meta";
 import dragHandleMeta from "./drag-handle/meta";
+import scheduleMeta from "./schedule/meta";
 import spoilerMeta from "./spoiler/meta";
 import hoverCardMeta from "./hover-card/meta";
 import loadingOverlayMeta from "./loading-overlay/meta";
@@ -137,6 +138,7 @@ export const components: ComponentMeta[] = [
   skipLinkMeta,
   formActionsMeta,
   dragHandleMeta,
+  scheduleMeta,
   spoilerMeta,
   hoverCardMeta,
   loadingOverlayMeta,

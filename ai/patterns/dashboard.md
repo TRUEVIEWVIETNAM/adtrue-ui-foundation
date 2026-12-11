@@ -7,6 +7,7 @@ components: [app-shell, page-header, stat-strip, chart, card, table, status-dot,
 ## Use when
 
 - The landing page after sign-in: the few numbers that matter, one trend, and what needs attention now.
+- Not for watching a network of screens or devices live (status tiles, heatmap, today's schedule): use [operations-dashboard.md](./operations-dashboard.md).
 
 ## Structure
 

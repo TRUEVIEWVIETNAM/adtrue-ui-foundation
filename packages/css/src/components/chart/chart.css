@@ -119,3 +119,72 @@
 .at-chart-status-info {
   --series-color: var(--at-color-info-filled);
 }
+/*
+ * Heatmap (at-chart--heatmap): a grid of cells, data-level 0–4 from surface to primary (flat color-mix steps,
+ * no gradient). The grid is aria-hidden; an at-sr-only table carries the numbers.
+ */
+.at-chart__cells {
+  display: grid;
+  min-width: 0;
+  gap: var(--at-space-1);
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  line-height: var(--at-line-height-xs);
+  font-feature-settings: "tnum" 1;
+}
+.at-chart--heatmap .at-chart__cells {
+  grid-template-columns: max-content repeat(var(--at-chart-cols, 24), minmax(var(--at-space-3), 1fr));
+  align-items: center;
+}
+.at-chart__cells .at-chart__axis {
+  white-space: nowrap;
+}
+.at-chart__cell {
+  box-sizing: border-box;
+  display: block;
+  min-width: 0;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--at-radius-xs);
+  background-color: var(--series-color, var(--at-color-surface-subtle));
+}
+.at-chart--heatmap [data-level="0"] {
+  --series-color: color-mix(in srgb, var(--at-color-primary) 8%, var(--at-color-surface));
+}
+.at-chart--heatmap [data-level="1"] {
+  --series-color: color-mix(in srgb, var(--at-color-primary) 28%, var(--at-color-surface));
+}
+.at-chart--heatmap [data-level="2"] {
+  --series-color: color-mix(in srgb, var(--at-color-primary) 50%, var(--at-color-surface));
+}
+.at-chart--heatmap [data-level="3"] {
+  --series-color: color-mix(in srgb, var(--at-color-primary) 75%, var(--at-color-surface));
+}
+.at-chart--heatmap [data-level="4"] {
+  --series-color: var(--at-color-primary);
+}
+/* Tiles (at-chart--tiles): one square link or button per item, coloured by status (at-chart-status-*). */
+.at-chart--tiles .at-chart__cells {
+  grid-template-columns: repeat(auto-fill, minmax(var(--at-space-8), 1fr));
+  overflow: visible;
+}
+.at-chart--tiles .at-chart__cell {
+  border-radius: var(--at-radius-sm);
+  cursor: pointer;
+}
+.at-chart--tiles .at-chart__cell:hover {
+  box-shadow: inset 0 0 0 2px var(--at-color-surface);
+}
+.at-chart--tiles .at-chart__cell:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+/* warning-filled is a fill for dark text, under 3:1 on the card: tiles take the status colour itself. */
+.at-chart--tiles .at-chart-status-warning {
+  --series-color: var(--at-color-warning);
+}

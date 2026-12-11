@@ -46,6 +46,20 @@ describe("ai/patterns", () => {
     }
   });
 
+  it("operations dashboard (D3): front matter, clean skeleton, tokens for spacing; dashboard points to it", () => {
+    const md = files["patterns/operations-dashboard.md"];
+    expect(md).toBeTruthy();
+    const fm = frontMatter(md);
+    expect(fm).toBeTruthy();
+    for (const name of fm![1].split(",").map((x) => x.trim()).filter(Boolean)) expect(json.components[name], name).toBeTruthy();
+    for (const n of ["schedule", "chart", "stat-strip"]) expect(fm![1]).toContain(n);
+    for (const f of fences(md)) expect(scanFile(`ops.${f.lang}`, f.code), f.lang).toEqual([]);
+    for (const w of ["at-chart--heatmap", "at-chart--tiles", "at-schedule"]) expect(md).toContain(w);
+    expect(section(md, "Structure")).toContain("--at-space-");
+    expect(section(md, "Structure")).not.toMatch(/\d+px/);
+    expect(files["patterns/dashboard.md"]).toContain("operations-dashboard.md");
+  });
+
   it("ai/examples mirror apps/demo-html and demo-next screens byte for byte", () => {
     const html = join(repo, "apps", "demo-html", "screens");
     for (const f of readdirSync(html).filter((x) => x.endsWith(".html"))) expect(files[`examples/html/${f}`], f).toBe(readFileSync(join(html, f), "utf8"));

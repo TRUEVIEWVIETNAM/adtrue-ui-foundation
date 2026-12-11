@@ -40,7 +40,9 @@ export default defineComponent({
     "legend",
     "legend-item",
     "swatch",
-    "empty"
+    "empty",
+    "cells",
+    "cell"
   ],
   "extraClasses": [
     "at-chart-series-1",
@@ -68,7 +70,9 @@ export default defineComponent({
   ],
   "noJs": "Without JavaScript the frame is static: draw simple charts as SVG inside __canvas with at-chart-series-n (fill: var(--series-color)). For drawn charts load adtrue-chart.js (Chart.js 4 with the AdTRUE theme, shipped in the dist) and put a <canvas> inside __canvas: AdtrueChart.create(canvas, { type: \"bar\", data: { labels, datasets: [{ label, data }] } }). Series colours (--at-color-chart-1…8), text, grid, tooltip, the Inter font and vi-VN numbers come from the tokens, and the chart recolours itself when light / dark changes; a colour you set on a dataset is kept. Charts animate smoothly on load (500ms easeOutQuart, disabled automatically under prefers-reduced-motion or options: { animation: false }). The look is built in (rounded gapped bars, no vertical grid, lines without points, rounded tooltip, one colour per doughnut slice); options you set win. Status data: atColor: \"success\" | \"warning\" | \"danger\" | \"info\" on the dataset (atColor: n for series n) and at-chart-status-* in the legend. Time axis: scales: { x: { type: \"time\" } } works without a date library (vi-VN labels). Area: fill: \"origin\" (16% of the series colour). Colours for other code: AdtrueChart.color(name), AdtrueChart.series(n), AdtrueChart.alpha(color, a). With a bundler: install chart.js and use createChart(Chart, canvas, config) from @adtrue/js/chart.",
   "a11y": [
-    "Give the canvas role=\"img\" and an aria-label that states the key takeaway, or add a visually hidden data table."
+    "Give the canvas role=\"img\" and an aria-label that states the key takeaway, or add a visually hidden data table.",
+    "Heatmap (at-chart--heatmap): put aria-hidden=\"true\" on at-chart__cells (a title per cell helps the mouse) and add a table inside a div.at-sr-only (a table ignores the 1px width and would widen the page) with the numbers; 168 cells read one by one help nobody. Level 4 reaches 3:1 on the card and on level 0 in both modes; the steps between need the legend and the table.",
+    "Tiles (at-chart--tiles): each cell is a link or button with an aria-label that says the item and its state (\"LCD 05: Ngoại tuyến\"); colour is never the only carrier, the legend names each status."
   ],
   "mistakes": [
     {
@@ -77,7 +81,10 @@ export default defineComponent({
       "why": "Series colors must follow light/dark tokens."
     }
   ],
-  "modifiers": [],
+  "modifiers": [
+    "heatmap",
+    "tiles"
+  ],
   "states": [],
   "parents": [],
   "examples": [
@@ -105,6 +112,22 @@ export default defineComponent({
       },
       "file": "longtext.html",
       "longText": true
+    },
+    {
+      "id": "heatmap",
+      "title": {
+        "vi": "Heatmap",
+        "en": "Heatmap"
+      },
+      "file": "heatmap.html"
+    },
+    {
+      "id": "tiles",
+      "title": {
+        "vi": "Ô trạng thái",
+        "en": "Tiles"
+      },
+      "file": "tiles.html"
     }
   ]
 });

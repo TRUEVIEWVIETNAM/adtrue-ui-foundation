@@ -277,6 +277,7 @@ const GROUPS: [string, (n: string) => boolean][] = [
   ["Motion", (n) => n.startsWith("duration-") || n.startsWith("easing-")],
   ["Breakpoints", (n) => n.startsWith("breakpoint-")],
   ["Z-index", (n) => n.startsWith("z-")],
+  ["Pattern (masks)", (n) => n.startsWith("pattern-")],
 ];
 
 const VISUAL_DIRECTION = [
