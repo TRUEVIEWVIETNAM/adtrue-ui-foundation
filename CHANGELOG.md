@@ -10,6 +10,15 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.15.0 (2026-12-11)
+
+Phân trang nằm đúng chỗ người dùng quen tìm dưới bảng dữ liệu.
+
+- **Pagination căn phải (`pagination.css`):** `.at-pagination` mặc định căn phải (`justify-content: flex-end`), như bảng dữ liệu của Ant Design, Polaris hay Stripe; trước đây cụm nút dồn về bên trái. Màn hẹp (dưới `600px`) vẫn giãn hai đầu như cũ. Hướng dẫn Data tables ghi rõ phân trang căn phải.
+- **Thay đổi giao diện:**
+  - phân trang dưới bảng ở các màn demo, ví dụ và sản phẩm đang dùng `.at-pagination` chuyển sang mép phải, không cần sửa markup;
+  - nơi nào muốn giữ căn trái thì đặt `justify-content: flex-start` trên `.at-pagination`.
+
 ## 1.14.1 (2026-12-10)
 
 Hoàn thiện Color scheme toggle của 1.14.0.

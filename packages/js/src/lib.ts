@@ -45,4 +45,4 @@ export { toast, type ToastOptions } from "./behaviors/toast";
 export { fold } from "./text";
 export { ringPath } from "./ring";
 export { COLOR_SCHEME_KEY, colorSchemeScript, getColorScheme, setColorScheme, type ColorScheme } from "./scheme";
-export const version = "1.14.1";
+export const version = "1.15.0";
