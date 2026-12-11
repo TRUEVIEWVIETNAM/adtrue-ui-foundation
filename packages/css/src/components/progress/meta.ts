@@ -51,7 +51,12 @@ export default defineComponent({
       "message": "progress needs role=progressbar, values and a name"
     }
   ],
-  "modifiers": [],
+  "modifiers": [
+    "success",
+    "warning",
+    "danger",
+    "info"
+  ],
   "states": [],
   "parents": [],
   "mistakes": [],

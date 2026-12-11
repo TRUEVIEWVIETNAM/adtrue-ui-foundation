@@ -49,7 +49,11 @@ if ($full) {
   );
   $variables['action_links'] = array(
     array('#theme' => 'menu_local_action', '#link' => array('title' => 'Thêm màn hình', 'href' => 'screens/add', 'localized_options' => array())),
+    array('#theme' => 'menu_local_action', '#link' => array('title' => 'Xuất báo cáo', 'href' => 'screens/export', 'localized_options' => array())),
   );
+  if (in_array('secondary', $argv, TRUE)) {
+    $variables['action_links'][0]['#adtrue_secondary'] = TRUE;
+  }
   $variables['title_prefix'] = array('#markup' => '<span data-test="title-prefix"></span>');
   $variables['title_suffix'] = array('#markup' => '<span data-test="title-suffix"></span>');
   $variables['page']['help'] = array('#markup' => '<p data-test="help">Trợ giúp.</p>');

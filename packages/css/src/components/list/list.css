@@ -41,6 +41,26 @@
   flex-direction: column;
   min-width: 0;
 }
+/* A whole row that opens a page: <a class="at-list__body"> next to (never around) at-list__actions. */
+.at-list__body[href] {
+  align-self: stretch;
+  justify-content: center;
+  color: inherit;
+  text-decoration: none;
+}
+.at-list__body[href]:hover .at-list__title {
+  text-decoration: underline;
+}
+.at-list__body[href]:focus-visible {
+  outline: none;
+}
+.at-list__item:has(> .at-list__body[href]:hover) {
+  background-color: var(--at-color-surface-hover);
+}
+.at-list__item:has(> .at-list__body[href]:focus-visible) {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: -2px;
+}
 .at-list__title {
   font-weight: var(--at-font-weight-medium);
   overflow-wrap: anywhere;

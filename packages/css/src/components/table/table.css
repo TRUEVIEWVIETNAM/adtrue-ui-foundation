@@ -94,20 +94,20 @@
 .at-table th.at-table__actions {
   text-align: right;
 }
-.at-table td:not(.at-table__actions) a:not([class]) {
+.at-table td:not(.at-table__actions) a:not([class^="at-"], [class*=" at-"]) {
   color: var(--at-color-text);
   font-weight: var(--at-font-weight-medium);
   text-decoration: none;
 }
-.at-table td:not(.at-table__actions) a:not([class]):hover {
+.at-table td:not(.at-table__actions) a:not([class^="at-"], [class*=" at-"]):hover {
   color: var(--at-color-link);
   text-decoration: underline;
 }
-.at-table td.at-table__actions a:not([class]) {
+.at-table td.at-table__actions a:not([class^="at-"], [class*=" at-"]) {
   color: var(--at-color-link);
   text-decoration: none;
 }
-.at-table td.at-table__actions a:not([class]):hover {
+.at-table td.at-table__actions a:not([class^="at-"], [class*=" at-"]):hover {
   text-decoration: underline;
 }
 .at-table__sub {

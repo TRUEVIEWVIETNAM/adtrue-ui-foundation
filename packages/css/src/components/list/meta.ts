@@ -60,7 +60,13 @@ export default defineComponent({
   ],
   "modifiers": [],
   "parents": [],
-  "mistakes": [],
+  "mistakes": [
+    {
+      "bad": "at-list__link (or a product class) wrapping the whole row",
+      "good": "<a class=\"at-list__body\" href> as the row body, at-list__actions beside it",
+      "why": "at-list__link is a small colored text link for actions; a linked body keeps the text color, highlights the whole row on hover and draws the focus ring on the row."
+    }
+  ],
   "examples": [
     {
       "id": "basic",
@@ -86,6 +92,14 @@ export default defineComponent({
       },
       "file": "longtext.html",
       "longText": true
+    },
+    {
+      "id": "linked",
+      "title": {
+        "vi": "Dòng là liên kết",
+        "en": "Linked rows"
+      },
+      "file": "linked.html"
     }
   ]
 });

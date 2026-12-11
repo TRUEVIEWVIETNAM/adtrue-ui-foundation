@@ -33,6 +33,7 @@ export default defineComponent({
   "group": "input",
   "noJs": "Fully static: a real checkbox or radio inside the label.",
   "a11y": [
+    "Filter chips that act at once are <button class=\"at-chip__label\" aria-pressed> inside span.at-chip; URL filters are <a class=\"at-chip__label\" aria-current=\"page\">. Group them in at-chip__list with role=\"group\" (or <nav>) and aria-label.",
     "The native input keeps keyboard and form behavior; wrap several chips in <fieldset class=\"at-chip__group\"> with a <legend>."
   ],
   "freeElements": [
@@ -88,6 +89,14 @@ export default defineComponent({
       },
       "file": "longtext.html",
       "longText": true
+    },
+    {
+      "id": "filter-buttons",
+      "title": {
+        "vi": "Nút lọc",
+        "en": "Filter buttons"
+      },
+      "file": "filter-buttons.html"
     }
   ]
 });

@@ -7,7 +7,7 @@ Most AdTRUE work happens in lists: screens, campaigns, playlists, media, compani
 Top to bottom, inside `at-stack at-stack--gap-4`:
 
 1. **Page header** with the title, a one-line count ("43 màn hình · 39 đang online") and at most one primary action ("Thêm màn hình").
-2. **Filter row**: [Search](/components/search/) first, then labelled `at-select` or `at-multiselect` filters in `at-field`, in `at-stack at-stack--row at-stack--wrap at-stack--align-end`. Filters are a GET form, so the URL holds them.
+2. **Filter row**: [Search](/components/search/) first, then labelled `at-select` or `at-multiselect` filters in `at-field`, in `at-stack at-stack--row at-stack--wrap at-stack--align-end`. Filters are a GET form, so the URL holds them. A select field in the row stops at 16rem, so a long option (a company name) does not stretch it.
 3. **Table** ([Table](/components/table/)) in `at-table-wrap` with `data-at-table`: bulk bar (`at-table__bulk`), select column (`at-table__select`), sortable headers (`at-table__sort`, `aria-sort`), numbers right-aligned (`at-table__num`), row actions last (`at-table__actions`).
 4. **Pagination** ([Pagination](/components/pagination/)) under the table, aligned right (the default), keeping the current filters in every link.
 

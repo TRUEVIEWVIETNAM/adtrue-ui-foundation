@@ -14,6 +14,13 @@ stylesheets[all][] = adtrue-ui/adtrue.min.css
 scripts[] = adtrue-ui/adtrue.js
 ```
 
+Once Tabler is gone ([migrate-from-tabler-bootstrap.md, section 5](./migrate-from-tabler-bootstrap.md#5-remove-tabler)), add the reset before the stylesheet and the scheme script in `<head>`; in `template.php` that is:
+
+```php
+drupal_add_css(path_to_theme() . '/adtrue-ui/adtrue-reset.css', array('group' => CSS_THEME, 'weight' => -100));
+drupal_add_js(path_to_theme() . '/adtrue-ui/adtrue-scheme.js', array('scope' => 'header', 'weight' => -100, 'group' => JS_LIBRARY));
+```
+
 `adtrue.js` initialises the page on load. For markup Drupal inserts later (AJAX), attach a behavior; see [migrate-from-tabler-bootstrap.md](./migrate-from-tabler-bootstrap.md) for the full `Drupal.behaviors` file.
 
 ## Page shell
@@ -36,7 +43,7 @@ Converted pages use the app shell in `page.tpl.php`. Full samples: [recipes/drup
 </div>
 ```
 
-The sample `page.tpl.php` also prints `$breadcrumb` (as `at-breadcrumb`), `$tabs` (link tabs, `at-tabs`), `$action_links` (in the page-header actions), `$title_prefix` / `$title_suffix`, and the regions `header`, `highlighted`, `help`, `content`, `sidebar_first`, `sidebar_second` and `footer`; the breadcrumb, tab and action markup comes from the `ADTRUE_THEME_breadcrumb()` and `ADTRUE_THEME_menu_local_*()` functions in `template.php`. URLs, icon names and the site name are escaped with `check_plain()`.
+The sample `page.tpl.php` starts with an `at-skip-link` to `#content` and wraps the page head (breadcrumb, messages, page header, tabs) in `at-stack`. It also prints `$breadcrumb` (as `at-breadcrumb`), `$tabs` (link tabs, `at-tabs`), `$action_links` (in the page-header actions: the first one is the primary action, a filled `at-btn`; the others are `at-page-header__link` text links; set `'#adtrue_secondary' => TRUE` to keep an action a text link), `$title_prefix` / `$title_suffix`, and the regions `header`, `highlighted`, `help`, `content`, `sidebar_first`, `sidebar_second` and `footer`; the breadcrumb, tab and action markup comes from the `ADTRUE_THEME_breadcrumb()` and `ADTRUE_THEME_menu_local_*()` functions in `template.php`. URLs, icon names and the site name are escaped with `check_plain()`.
 
 ## Forms
 
@@ -46,7 +53,7 @@ The field wrapper keeps Drupal's own classes next to `at-field` (`form-item form
 
 - The form is marked in an `#after_build` callback, after `#process` has created the options of radios and checkboxes, so every option gets AdTRUE markup too.
 - Forms not switched on are rendered by the base theme's function when it has one (`$GLOBALS['base_theme_info']`), else by core's `theme_*()`.
-- Titles go through `filter_xss_admin()`, like core's labels. Text fields keep `#autocomplete_path`, `#field_prefix` / `#field_suffix` (`at-input__wrap`), the classes in `#attributes` and `#title_display` (`invisible` uses `at-sr-only`). Buttons are always `type="submit"`, like core. Errors on a checkbox, radios or checkboxes show `at-field__error`, linked from every option with `aria-describedby`.
+- Titles go through `filter_xss_admin()`, like core's labels. Text fields keep `#autocomplete_path`, `#field_prefix` / `#field_suffix` (`at-input__wrap`), the classes in `#attributes` and `#title_display` (`invisible` uses `at-sr-only`). Buttons are `<button type="submit" name value>` (Drupal still finds the clicked one by name / value), with the label in `at-btn__label`; `#adtrue_icon` (a Tabler name) adds an icon before it. Errors on a checkbox, radios or checkboxes show `at-field__error`, linked from every option with `aria-describedby`.
 
 ## Behaviors / JavaScript
 

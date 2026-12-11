@@ -6,7 +6,7 @@ export default function Example() {
     <AppShell>
       <AppShellSidebar><DemoSidebar /></AppShellSidebar>
       <AppShellTopbar><DemoTopbar /></AppShellTopbar>
-      <AppShellMain id="content"><DemoPageHeader /></AppShellMain>
+      <AppShellMain><DemoPageHeader /></AppShellMain>
     </AppShell>
   );
 }

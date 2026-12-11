@@ -12,6 +12,7 @@ Visual reference: Mantine [SegmentedControl](https://mantine.dev/core/segmented-
 ## Use when
 
 - Switch views (Day / Week / Month)
+- Same page, different view or query (?range=): segmented links (a.at-segmented__label aria-current) or pills. Another page: tabs
 
 ## Do not use when
 
@@ -27,6 +28,12 @@ Visual reference: Mantine [SegmentedControl](https://mantine.dev/core/segmented-
 
 ```html
 <div class="at-segmented" role="radiogroup" aria-label="Khoảng thời gian"><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2"><span class="at-segmented__label">Bật</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2" checked><span class="at-segmented__label">Tắt</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2" disabled><span class="at-segmented__label">Khoá</span></label></div>
+```
+
+### View links
+
+```html
+<nav class="at-segmented" aria-label="Khoảng thời gian"><span class="at-segmented__item"><a class="at-segmented__label" href="?range=day" aria-current="page">Ngày</a></span><span class="at-segmented__item"><a class="at-segmented__label" href="?range=week">Tuần</a></span><span class="at-segmented__item"><a class="at-segmented__label" href="?range=month">Tháng</a></span></nav>
 ```
 
 ## React
@@ -66,12 +73,31 @@ export default function Example() {
 }
 ```
 
+### View links (React)
+
+```tsx
+import { SegmentedControl } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <SegmentedControl
+      label="Khoảng thời gian"
+      options={[
+        { label: "Ngày", href: "?range=day" },
+        { label: "Tuần", href: "?range=week" },
+        { label: "Tháng", href: "?range=month" },
+      ]}
+    />
+  );
+}
+```
+
 ### Props of `SegmentedControl`
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `label` | `string` | yes | Accessible name of the radio group. |
-| `name` | `string` | yes | Radio name. |
+| `name` | `string` | no | Radio name (not used by the link form). |
 | `options` | `SegmentedOption[]` | yes |  |
 | `defaultIndex` | `number` | no | Index of the option checked at first render. |
 
@@ -89,7 +115,8 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 ## Accessibility
 
 - Native radios: arrow keys move the selection.
-- MUST: `.at-segmented` has `role`, `aria-label` or `aria-labelledby` — segmented needs role=radiogroup and a name (AT-ARIA-01)
+- MUST: `.at-segmented:not(nav)` has `role`, `aria-label` or `aria-labelledby` — segmented needs role=radiogroup and a name (AT-ARIA-01)
+- MUST: `nav.at-segmented` has `aria-label` or `aria-labelledby` — segmented links (nav) need a name (AT-ARIA-01)
 
 ## Without JavaScript
 

@@ -35,9 +35,19 @@ Rows with a title, meta and actions.
 </ul>
 ```
 
+### Linked rows
+
+```html
+<ul class="at-list" aria-label="Sự kiện gần đây">
+  <li class="at-list__item"><a class="at-list__body" href="?screen=led-01"><span class="at-list__title">LED 01 · Vincom Bà Triệu mất kết nối</span><span class="at-list__meta">09:42 · 12 phút trước</span></a></li>
+  <li class="at-list__item"><a class="at-list__body" href="?screen=led-02"><span class="at-list__title">LED 02 · Aeon Long Biên phát sai lịch</span><span class="at-list__meta">09:15 · 39 phút trước</span></a><div class="at-list__actions"><a class="at-list__link" href="?log=led-02">Xem log</a></div></li>
+  <li class="at-list__item"><a class="at-list__body" href="?screen=kiosk-07"><span class="at-list__title">Kiosk 07 · Lotte Mart online trở lại</span><span class="at-list__meta">08:50 · 1 giờ trước</span></a></li>
+</ul>
+```
+
 ## React
 
-Import from `@adtrue/react`: `List`, `ListItem`, `ListBody`, `ListTitle`, `ListMeta`, `ListActions`, `ListLink`.
+Import from `@adtrue/react`: `List`, `ListItem`, `ListBody`, `ListBodyLink`, `ListTitle`, `ListMeta`, `ListActions`, `ListLink`.
 Server-safe: no hooks and no JavaScript; use it in React Server Components.
 
 ```tsx
@@ -73,6 +83,29 @@ export default function Example() {
 }
 ```
 
+### Linked rows (React)
+
+```tsx
+import { List, ListActions, ListBodyLink, ListItem, ListLink, ListMeta, ListTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <List aria-label="Sự kiện gần đây">
+      <ListItem>
+        <ListBodyLink href="?screen=led-01"><ListTitle>LED 01 · Vincom Bà Triệu mất kết nối</ListTitle><ListMeta>09:42 · 12 phút trước</ListMeta></ListBodyLink>
+      </ListItem>
+      <ListItem>
+        <ListBodyLink href="?screen=led-02"><ListTitle>LED 02 · Aeon Long Biên phát sai lịch</ListTitle><ListMeta>09:15 · 39 phút trước</ListMeta></ListBodyLink>
+        <ListActions><ListLink href="?log=led-02">Xem log</ListLink></ListActions>
+      </ListItem>
+      <ListItem>
+        <ListBodyLink href="?screen=kiosk-07"><ListTitle>Kiosk 07 · Lotte Mart online trở lại</ListTitle><ListMeta>08:50 · 1 giờ trước</ListMeta></ListBodyLink>
+      </ListItem>
+    </List>
+  );
+}
+```
+
 ### Props of `List`
 
 No own props.
@@ -96,4 +129,6 @@ Fully static.
 
 ## Common mistakes
 
-- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+- Wrong: `at-list__link (or a product class) wrapping the whole row`
+  Right: `<a class="at-list__body" href> as the row body, at-list__actions beside it`
+  Why: at-list__link is a small colored text link for actions; a linked body keeps the text color, highlights the whole row on hover and draws the focus ring on the row.

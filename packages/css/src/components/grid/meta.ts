@@ -33,7 +33,9 @@ export default defineComponent({
     "cols-2",
     "cols-3",
     "cols-4",
-    "dense"
+    "dense",
+    "main-aside",
+    "aside-main"
   ],
   "elements": [
     "cell"
@@ -71,6 +73,14 @@ export default defineComponent({
       },
       "file": "longtext.html",
       "longText": true
+    },
+    {
+      "id": "main-aside",
+      "title": {
+        "vi": "Cột chính và cột phụ",
+        "en": "Main and aside"
+      },
+      "file": "main-aside.html"
     }
   ]
 });

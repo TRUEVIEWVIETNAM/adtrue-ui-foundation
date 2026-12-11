@@ -32,8 +32,9 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Plain links (no component class) inside an AdTRUE region use the link token, not the browser's blue. */
-.at-root :where(a:not([class])) {
+/* Plain links inside an AdTRUE region use the link token, not the browser's blue: links without a class and links
+   with only host classes (Drupal's "active", a product's own class). Links carrying an at- class style themselves. */
+.at-root :where(a:not([class^="at-"], [class*=" at-"])) {
   color: var(--at-color-link);
 }
 

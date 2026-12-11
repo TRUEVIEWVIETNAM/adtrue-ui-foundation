@@ -59,7 +59,13 @@ export default defineComponent({
     }
   ],
   "parents": [],
-  "mistakes": [],
+  "mistakes": [
+    {
+      "bad": "A bare at-select in a filter row, or a product rule for its width",
+      "good": "Wrap it in at-field; in at-stack--row a select field stops at 16rem",
+      "why": "Outside a row the select is full width; in a row its field grows with the longest option, so the row caps it at 16rem."
+    }
+  ],
   "examples": [
     {
       "id": "basic",

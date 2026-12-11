@@ -3,7 +3,7 @@ import { AppShell, AppShellMain, BottomNav, BottomNavItem } from "@adtrue/react"
 export default function Example() {
   return (
     <AppShell bottomNav>
-      <AppShellMain id="content">
+      <AppShellMain>
         <div>Dòng nội dung 1 của trang.</div>
         <div>Dòng nội dung 2 của trang.</div>
         <div>Dòng nội dung 3 của trang.</div>

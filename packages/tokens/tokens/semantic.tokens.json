@@ -321,6 +321,17 @@
             }
           }
         },
+        "1-on": {
+          "$type": "color",
+          "$value": "{color.white}",
+          "$extensions": {
+            "at": {
+              "dark": "{color.neutral.950}",
+              "usage": "text and icons on chart-1 (category bars, labels inside charts)",
+              "avoid": "text on other backgrounds"
+            }
+          }
+        },
         "2": {
           "$type": "color",
           "$value": "#3b82f6",
@@ -329,6 +340,17 @@
               "dark": "#60a5fa",
               "usage": "data series 2 in charts, in order",
               "avoid": "UI chrome, text, status"
+            }
+          }
+        },
+        "2-on": {
+          "$type": "color",
+          "$value": "{color.neutral.950}",
+          "$extensions": {
+            "at": {
+              "dark": "{color.neutral.950}",
+              "usage": "text and icons on chart-2 (category bars, labels inside charts)",
+              "avoid": "text on other backgrounds"
             }
           }
         },
@@ -343,6 +365,17 @@
             }
           }
         },
+        "3-on": {
+          "$type": "color",
+          "$value": "{color.neutral.950}",
+          "$extensions": {
+            "at": {
+              "dark": "{color.neutral.950}",
+              "usage": "text and icons on chart-3 (category bars, labels inside charts)",
+              "avoid": "text on other backgrounds"
+            }
+          }
+        },
         "4": {
           "$type": "color",
           "$value": "#059669",
@@ -351,6 +384,17 @@
               "dark": "#34d399",
               "usage": "data series 4 in charts, in order",
               "avoid": "UI chrome, text, status"
+            }
+          }
+        },
+        "4-on": {
+          "$type": "color",
+          "$value": "{color.neutral.950}",
+          "$extensions": {
+            "at": {
+              "dark": "{color.neutral.950}",
+              "usage": "text and icons on chart-4 (category bars, labels inside charts)",
+              "avoid": "text on other backgrounds"
             }
           }
         },
@@ -365,6 +409,17 @@
             }
           }
         },
+        "5-on": {
+          "$type": "color",
+          "$value": "{color.neutral.950}",
+          "$extensions": {
+            "at": {
+              "dark": "{color.neutral.950}",
+              "usage": "text and icons on chart-5 (category bars, labels inside charts)",
+              "avoid": "text on other backgrounds"
+            }
+          }
+        },
         "6": {
           "$type": "color",
           "$value": "#e11d48",
@@ -373,6 +428,17 @@
               "dark": "#fb7185",
               "usage": "data series 6 in charts, in order",
               "avoid": "UI chrome, text, status"
+            }
+          }
+        },
+        "6-on": {
+          "$type": "color",
+          "$value": "{color.white}",
+          "$extensions": {
+            "at": {
+              "dark": "{color.neutral.950}",
+              "usage": "text and icons on chart-6 (category bars, labels inside charts)",
+              "avoid": "text on other backgrounds"
             }
           }
         },
@@ -387,6 +453,17 @@
             }
           }
         },
+        "7-on": {
+          "$type": "color",
+          "$value": "{color.white}",
+          "$extensions": {
+            "at": {
+              "dark": "{color.neutral.950}",
+              "usage": "text and icons on chart-7 (category bars, labels inside charts)",
+              "avoid": "text on other backgrounds"
+            }
+          }
+        },
         "8": {
           "$type": "color",
           "$value": "#64748b",
@@ -395,6 +472,17 @@
               "dark": "#94a3b8",
               "usage": "data series 8 in charts, in order",
               "avoid": "UI chrome, text, status"
+            }
+          }
+        },
+        "8-on": {
+          "$type": "color",
+          "$value": "{color.white}",
+          "$extensions": {
+            "at": {
+              "dark": "{color.neutral.950}",
+              "usage": "text and icons on chart-8 (category bars, labels inside charts)",
+              "avoid": "text on other backgrounds"
             }
           }
         }

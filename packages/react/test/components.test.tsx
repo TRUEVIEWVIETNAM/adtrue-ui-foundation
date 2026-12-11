@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, Chip, ChipGroup, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction } from "../src";
+import { AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction } from "../src";
 import type { InputProps } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -77,6 +77,7 @@ describe("component behaviour", () => {
     expect(renderToStaticMarkup(<DataTable clientSort onSortChange={() => {}} />)).toContain('data-at-sort="external"');
     expect(renderToStaticMarkup(<DataTable />)).not.toContain("data-at-sort");
   });
+
 
   it("Table sort header without JS keeps the href", () => {
     const html = renderToStaticMarkup(<TableHeaderCell column="name" sort="none" sortHref="?sort=name">Tên</TableHeaderCell>);
@@ -155,6 +156,25 @@ describe("date pickers work before JavaScript runs", () => {
 });
 
 describe("Chip, Fieldset, RangeSlider", () => {
+  it("ChipButton and ChipLink render a toggle button and a current link", () => {
+    const b = renderToStaticMarkup(<ChipButton pressed color="success">Online</ChipButton>);
+    expect(b).toMatch(/^<span class="at-chip at-chip--success"><button type="button" class="at-chip__label" aria-pressed="true">/);
+    expect(renderToStaticMarkup(<ChipButton>Offline</ChipButton>)).toContain('aria-pressed="false"');
+    const a = renderToStaticMarkup(<ChipLink href="?type=video" current variant="light">Video</ChipLink>);
+    expect(a).toMatch(/^<span class="at-chip at-chip--light"><a class="at-chip__label" href="\?type=video" aria-current="page">/);
+    expect(renderToStaticMarkup(<ChipLink href="?type=image">Ảnh</ChipLink>)).not.toContain("aria-current");
+  });
+
+  it("SegmentedControl with hrefs renders links, aria-current on defaultIndex", () => {
+    const html = renderToStaticMarkup(
+      <SegmentedControl label="Khoảng thời gian" defaultIndex={1} options={[{ label: "Ngày", href: "?range=day" }, { label: "Tuần", href: "?range=week" }]} />,
+    );
+    expect(html).toMatch(/^<nav class="at-segmented" aria-label="Khoảng thời gian">/);
+    expect(html).toContain('<a class="at-segmented__label" href="?range=week" aria-current="page">Tuần</a>');
+    expect(html).not.toContain("<input");
+    expect(html.match(/aria-current/g)).toHaveLength(1);
+  });
+
   it("Chip variant × color classes", () => {
     expect(renderToStaticMarkup(<Chip name="f" value="led">LED</Chip>)).toMatch(/^<label class="at-chip"><input class="at-chip__input" type="checkbox" name="f" value="led"\/><span class="at-chip__label">/);
     expect(renderToStaticMarkup(<Chip type="radio" variant="outline" color="success" size="lg" name="s" value="1">Bật</Chip>)).toMatch(/^<label class="at-chip at-chip--outline at-chip--success at-chip--lg"><input class="at-chip__input" type="radio"/);
@@ -260,6 +280,44 @@ describe("size on form controls", () => {
 });
 
 describe("navigation variants", () => {
+  it("Grid layout main-aside wins over cols", () => {
+    expect(renderToStaticMarkup(<Grid layout="main-aside" cols={3} />)).toBe('<div class="at-grid at-grid--main-aside"></div>');
+    expect(renderToStaticMarkup(<Grid layout="aside-main" dense />)).toBe('<div class="at-grid at-grid--aside-main"></div>');
+  });
+
+  it("AppShell prints a skip link to main first; mainId and skipLink={false}", () => {
+    const html = renderToStaticMarkup(<AppShell><AppShellMain /></AppShell>);
+    expect(html).toMatch(/^<div class="at-shell"[^>]*><a class="at-skip-link" href="#content">Bỏ qua tới nội dung<\/a><div class="at-shell__main" id="content"><\/div>/);
+    const custom = renderToStaticMarkup(<AppShell mainId="noi-dung" skipLink="Tới nội dung"><AppShellMain /></AppShell>);
+    expect(custom).toContain('<a class="at-skip-link" href="#noi-dung">Tới nội dung</a>');
+    expect(custom).toContain('<div class="at-shell__main" id="noi-dung">');
+    expect(renderToStaticMarkup(<AppShell skipLink={false}><AppShellMain id="x" /></AppShell>)).not.toContain("at-skip-link");
+    expect(renderToStaticMarkup(<AppShell><AppShellMain id="own" /></AppShell>)).toContain('<div class="at-shell__main" id="own">');
+  });
+
+  it("Progress color adds the status modifier", () => {
+    expect(renderToStaticMarkup(<Progress value={40} color="danger" aria-label="Lỗi" />)).toMatch(/^<div class="at-progress at-progress--danger"/);
+    expect(renderToStaticMarkup(<Progress value={40} aria-label="Xong" />)).toMatch(/^<div class="at-progress"/);
+  });
+
+  it("ListBodyLink renders a.at-list__body", () => {
+    expect(renderToStaticMarkup(<ListBodyLink href="/x">A</ListBodyLink>)).toBe('<a class="at-list__body" href="/x">A</a>');
+  });
+
+  it("AppShellMain keeps `as` and takes the shell's main id", () => {
+    const html = renderToStaticMarkup(<AppShell><AppShellMain as="main">x</AppShellMain></AppShell>);
+    expect(html).toContain('<main class="at-shell__main" id="content">x</main>');
+  });
+
+  it("FormActions sticky", () => {
+    expect(renderToStaticMarkup(<FormActions sticky />)).toBe('<div class="at-form-actions at-form-actions--sticky"></div>');
+    expect(renderToStaticMarkup(<FormActions />)).toBe('<div class="at-form-actions"></div>');
+  });
+
+  it("Tabs flush adds at-tabs--flush", () => {
+    expect(renderToStaticMarkup(<Tabs variant="pills" flush />)).toMatch(/class="at-tabs at-tabs--pills at-tabs--flush"/);
+  });
+
   it("Tabs variant pills and Pagination size", () => {
     expect(renderToStaticMarkup(<Tabs variant="pills" />)).toMatch(/class="at-tabs at-tabs--pills"/);
     expect(renderToStaticMarkup(<Pagination aria-label="p" page={1} count={3} size="lg" />)).toMatch(/class="at-pagination at-pagination--lg"/);

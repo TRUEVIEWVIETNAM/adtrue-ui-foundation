@@ -27,6 +27,7 @@ export const SEMANTIC_NAMES = [
   ...STATUSES.map((s) => `color-${s}`),
   ...COLORS.flatMap((c) => VARIANT_SUFFIXES.map((v) => `color-${c}-${v}`)),
   ...Array.from({ length: 8 }, (_, i) => `color-chart-${i + 1}`),
+  ...Array.from({ length: 8 }, (_, i) => `color-chart-${i + 1}-on`),
   "font-sans", "font-mono",
   ...SIZES.map((s) => `font-size-${s}`),
   ...SIZES.map((s) => `line-height-${s}`),
@@ -135,6 +136,21 @@ describe("AdTRUE token values", () => {
     const dark = ["#a48bff", "#60a5fa", "#22d3ee", "#34d399", "#fbbf24", "#fb7185", "#e879f9", "#94a3b8"];
     light.forEach((v, i) => expect(get(`color-chart-${i + 1}`).light).toBe(v));
     dark.forEach((v, i) => expect(get(`color-chart-${i + 1}`).dark).toBe(v));
+  });
+
+  it("chart-N-on reaches 4.5:1 on chart-N in light and dark", () => {
+    for (let n = 1; n <= 8; n++) {
+      for (const m of MODES) {
+        const ratio = contrastRatio(get(`color-chart-${n}-on`)[m], get(`color-chart-${n}`)[m]);
+        expect(ratio, `chart-${n} ${m}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("chart-N-on is white or neutral-950", () => {
+    for (let n = 1; n <= 8; n++) {
+      for (const m of MODES) expect(["#ffffff", "#0b0e14"], `chart-${n}-on ${m}`).toContain(get(`color-chart-${n}-on`)[m]);
+    }
   });
 
   it("border-input is Mantine-light (below 3:1 by design, 2026-12-02)", () => {

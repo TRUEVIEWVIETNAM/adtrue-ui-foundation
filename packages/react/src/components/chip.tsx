@@ -1,4 +1,4 @@
-import type { FieldsetHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, FieldsetHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
 import { Icon } from "@adtrue/icons";
 import type { ToneColor } from "./button";
 import { cx } from "../utils/cx";
@@ -25,6 +25,50 @@ export function Chip({ type = "checkbox", variant, color, size, className, child
         {children}
       </span>
     </label>
+  );
+}
+
+interface ChipLook {
+  /** Look when pressed / current: filled (default), light, outline. */
+  variant?: "filled" | "light" | "outline";
+  color?: ToneColor;
+  /** sm / md / lg: 28 / 32 / 36px. */
+  size?: "sm" | "md" | "lg";
+  children: ReactNode;
+}
+const chipRoot = ({ variant, color, size }: Omit<ChipLook, "children">) =>
+  cx("at-chip", toneClasses("at-chip", variant === "filled" ? undefined : variant, color, size));
+
+export interface ChipButtonProps extends ChipLook, Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "children"> {
+  /** On / off (aria-pressed). */
+  pressed?: boolean;
+}
+/** A filter that acts at once: a toggle button drawn as a chip. */
+export function ChipButton({ pressed = false, variant, color, size, className, children, type = "button", ...rest }: ChipButtonProps) {
+  return (
+    <span className={cx(chipRoot({ variant, color, size }), className)}>
+      <button type={type} className="at-chip__label" aria-pressed={pressed} {...rest}>
+        <Icon name="check" size={16} />
+        {children}
+      </button>
+    </span>
+  );
+}
+
+export interface ChipLinkProps extends ChipLook, Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "color" | "children"> {
+  href: string;
+  /** The filter of the current URL (aria-current="page"). */
+  current?: boolean;
+}
+/** A filter kept in the URL: a link drawn as a chip, aria-current on the active one. */
+export function ChipLink({ href, current, variant, color, size, className, children, ...rest }: ChipLinkProps) {
+  return (
+    <span className={cx(chipRoot({ variant, color, size }), className)}>
+      <a className="at-chip__label" href={href} aria-current={current ? "page" : undefined} {...rest}>
+        <Icon name="check" size={16} />
+        {children}
+      </a>
+    </span>
   );
 }
 

@@ -41,6 +41,23 @@ describe("which stylesheet pages load", () => {
 });
 
 describe("ai/recipes", () => {
+  it("migrate recipe ends with Remove Tabler; Drupal 7 recipe shows how to load reset and scheme", () => {
+    const md = recipe("migrate-from-tabler-bootstrap");
+    const heads = [...md.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+    const i = heads.indexOf("5. Remove Tabler");
+    expect(i, heads.join(" | ")).toBeGreaterThan(-1);
+    expect(heads[i + 1]).toBe("Checklist after each page");
+    const section = md.slice(md.indexOf("## 5. Remove Tabler"), md.indexOf("## Checklist after each page"));
+    for (const w of ["adtrue-reset.css", "adtrue-scheme.js", "AT-FONT-01", "color-scheme"]) expect(section, w).toContain(w);
+    const code = blocks(section).map((b) => b.code).join("\n");
+    expect(code.indexOf("adtrue-reset.css")).toBeGreaterThan(-1);
+    expect(code.indexOf("adtrue-reset.css")).toBeLessThan(code.indexOf("adtrue.min.css"));
+    const d7 = recipe("drupal7-tabler");
+    expect(d7).toMatch(/drupal_add_css\([^;]*adtrue-reset\.css[^;]*'weight'/);
+    expect(d7).toMatch(/drupal_add_js\([^;]*adtrue-scheme\.js[^;]*'scope' => 'header'/);
+    expect(d7).toContain("migrate-from-tabler-bootstrap.md#5-remove-tabler");
+  });
+
   it("every recipe has the fixed sections", () => {
     for (const s of STACKS) {
       expect(recipe(s), s).toBeTruthy();

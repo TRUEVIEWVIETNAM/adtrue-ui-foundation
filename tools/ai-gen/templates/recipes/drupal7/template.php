@@ -389,7 +389,23 @@ function ADTRUE_THEME_button($variables) {
   element_set_attributes($element, array('id', 'name', 'value'));
   $attributes = ADTRUE_THEME_at_classes($element['#attributes'], $classes);
   $attributes['type'] = 'submit';
-  return '<input' . drupal_attributes($attributes) . '>';
+  // A <button> (not <input>) can hold an icon and the label span; Drupal still finds the clicked button by name / value in $_POST.
+  $icon = !empty($element['#adtrue_icon']) ? ADTRUE_THEME_at_icon($element['#adtrue_icon'], 16) : '';
+  return '<button' . drupal_attributes($attributes) . '>' . $icon . '<span class="at-btn__label">' . check_plain($element['#value']) . '</span></button>';
+}
+
+/**
+ * A Tabler icon from the sprite of the active theme ($name is the Tabler name, e.g. 'upload').
+ */
+function ADTRUE_THEME_at_icon($name, $size = 20) {
+  return '<svg class="at-icon" width="' . (int) $size . '" height="' . (int) $size . '" aria-hidden="true" focusable="false"><use href="' . check_plain(ADTRUE_THEME_at_sprite()) . '#at-icon-' . check_plain($name) . '"/></svg>';
+}
+
+/**
+ * URL of the icon sprite: it ships with the active theme, also for templates that live in a module.
+ */
+function ADTRUE_THEME_at_sprite() {
+  return base_path() . drupal_get_path('theme', $GLOBALS['theme']) . '/adtrue-ui/icons/sprite.svg';
 }
 
 /**
@@ -414,7 +430,7 @@ function ADTRUE_THEME_fieldset($variables) {
  * The sprite ships with the active theme, also for templates that live in a module.
  */
 function ADTRUE_THEME_preprocess(&$variables, $hook) {
-  $variables['adtrue_sprite'] = base_path() . drupal_get_path('theme', $GLOBALS['theme']) . '/adtrue-ui/icons/sprite.svg';
+  $variables['adtrue_sprite'] = ADTRUE_THEME_at_sprite();
 }
 
 /**
@@ -523,9 +539,18 @@ function ADTRUE_THEME_menu_local_task($variables) {
 }
 
 /**
- * One local action ($action_links in page.tpl.php), shown in the page header actions.
+ * One local action ($action_links in page.tpl.php), shown in the page header actions: the first is the page's primary
+ * action (filled button), the rest text links (at-page-header__link).
  */
 function ADTRUE_THEME_menu_local_action($variables) {
-  $link = ADTRUE_THEME_at_menu_link($variables['element']['#link']);
+  $element = $variables['element'];
+  $link = ADTRUE_THEME_at_menu_link($element['#link']);
+  // The page's primary action (the first local action) is a filled button; the others are text links.
+  // Set '#adtrue_secondary' => TRUE on an action to keep it a text link.
+  $count = &drupal_static(__FUNCTION__, 0);
+  $count++;
+  if ($count === 1 && empty($element['#adtrue_secondary'])) {
+    return '<a class="at-btn at-btn--filled" href="' . $link['href'] . '"><span class="at-btn__label">' . $link['text'] . '</span></a>';
+  }
   return '<a class="at-page-header__link" href="' . $link['href'] . '">' . $link['text'] . '</a>';
 }

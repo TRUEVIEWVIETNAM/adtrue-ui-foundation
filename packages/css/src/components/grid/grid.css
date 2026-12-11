@@ -39,3 +39,12 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+/* Main + aside: a wide main column and a narrow side column (detail pages) from 1024px; stacked below, in markup order. */
+@media (min-width: 1024px) {
+  .at-grid--main-aside {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .at-grid--aside-main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}

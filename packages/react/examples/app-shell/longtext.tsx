@@ -3,10 +3,10 @@ import { DemoPageHeader, DemoSidebar, DemoTopbar } from "../_shared/layout";
 
 export default function Example() {
   return (
-    <AppShell>
+    <AppShell mainId="content3">
       <AppShellSidebar><DemoSidebar /></AppShellSidebar>
       <AppShellTopbar><DemoTopbar /></AppShellTopbar>
-      <AppShellMain id="content3"><DemoPageHeader /></AppShellMain>
+      <AppShellMain><DemoPageHeader /></AppShellMain>
     </AppShell>
   );
 }

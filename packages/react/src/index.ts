@@ -13,6 +13,8 @@ export * from "./components/color-scheme";
 export * from "./components/color-scheme-script";
 export * from "./components/sidebar";
 export * from "./components/app-shell";
+export * from "./components/skip-link";
+export * from "./components/form-actions";
 export { part, mods, type PartProps } from "./utils/part";
 export * from "./components/button";
 export * from "./components/icon-button";

@@ -22,6 +22,7 @@ Page frame with the navy sidebar, a top bar and the content area. Collapses to a
 
 ```html
 <div class="at-shell" data-at-shell>
+<a class="at-skip-link" href="#content">Bỏ qua tới nội dung</a>
 <div class="at-shell__sidebar">
 <aside class="at-sidebar" id="at-nav" aria-label="Điều hướng chính">
   <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"><img class="at-sidebar__logo-mark" src="/adtrue-ui/brand/logo-mark.png" alt="AdTRUE"></div>
@@ -67,6 +68,7 @@ Page frame with the navy sidebar, a top bar and the content area. Collapses to a
 
 ```html
 <div class="at-shell" data-at-shell data-state="open">
+<a class="at-skip-link" href="#content2">Bỏ qua tới nội dung</a>
 <div class="at-shell__sidebar">
 <aside class="at-sidebar" id="at-nav" aria-label="Điều hướng chính">
   <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"><img class="at-sidebar__logo-mark" src="/adtrue-ui/brand/logo-mark.png" alt="AdTRUE"></div>
@@ -111,7 +113,7 @@ export default function Example() {
     <AppShell>
       <AppShellSidebar><DemoSidebar /></AppShellSidebar>
       <AppShellTopbar><DemoTopbar /></AppShellTopbar>
-      <AppShellMain id="content"><DemoPageHeader /></AppShellMain>
+      <AppShellMain><DemoPageHeader /></AppShellMain>
     </AppShell>
   );
 }
@@ -125,10 +127,10 @@ import { DemoPageHeader, DemoSidebar, DemoTopbar } from "../_shared/layout";
 
 export default function Example() {
   return (
-    <AppShell defaultOpen>
+    <AppShell defaultOpen mainId="content2">
       <AppShellSidebar><DemoSidebar /></AppShellSidebar>
       <AppShellTopbar><DemoTopbar /></AppShellTopbar>
-      <AppShellMain id="content2"><p>Drawer đang mở (trên điện thoại).</p></AppShellMain>
+      <AppShellMain><p>Drawer đang mở (trên điện thoại).</p></AppShellMain>
     </AppShell>
   );
 }
@@ -206,6 +208,8 @@ export function DemoPageHeader({ title = "Màn hình" }: { title?: string }) {
 | `persist` | `string \| boolean` | no | Persist collapsed state in localStorage ("at-sidebar-collapsed" by default, false to disable, or a custom key). |
 | `fit` | `boolean` | no | Fill the viewport: the page does not scroll, the last child of AppShellMain takes the remaining height (chat pages). |
 | `bottomNav` | `boolean` | no | The page has a BottomNav (phones): keeps the end of the page above the bar. |
+| `skipLink` | `string \| false` | no | Label of the skip link printed first ("Bỏ qua tới nội dung"), or false to leave it out. |
+| `mainId` | `string` | no | Id of AppShellMain, the skip link target (default "content"). AppShellMain takes it unless it has its own id. |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 

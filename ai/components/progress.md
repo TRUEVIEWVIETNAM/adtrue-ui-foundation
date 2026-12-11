@@ -26,7 +26,7 @@ A 6px bar showing percentage complete.
 ### States
 
 ```html
-<div class="at-stack at-stack--gap-3"><div class="at-progress" role="progressbar" aria-label="Xong" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 100%"><span class="at-progress__bar"></span></div><div class="at-progress" role="progressbar" aria-label="Mới bắt đầu" aria-valuenow="5" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 5%"><span class="at-progress__bar"></span></div></div>
+<div class="at-stack at-stack--gap-3"><div class="at-progress" role="progressbar" aria-label="Xong" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 100%"><span class="at-progress__bar"></span></div><div class="at-progress" role="progressbar" aria-label="Mới bắt đầu" aria-valuenow="5" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 5%"><span class="at-progress__bar"></span></div><div class="at-progress at-progress--success" role="progressbar" aria-label="Tỉ lệ phát đúng lịch 98%" aria-valuenow="98" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 98%"><span class="at-progress__bar"></span></div><div class="at-progress at-progress--warning" role="progressbar" aria-label="Tỉ lệ phát đúng lịch 92%" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 92%"><span class="at-progress__bar"></span></div><div class="at-progress at-progress--danger" role="progressbar" aria-label="Lỗi mất kết nối 40%" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 40%"><span class="at-progress__bar"></span></div><div class="at-progress at-progress--info" role="progressbar" aria-label="Đang đồng bộ 60%" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 60%"><span class="at-progress__bar"></span></div></div>
 ```
 
 ## React
@@ -54,6 +54,10 @@ export default function Example() {
     <Stack gap={3}>
       <Progress value={100} aria-label="Xong" />
       <Progress value={5} aria-label="Mới bắt đầu" />
+      <Progress value={98} color="success" aria-label="Tỉ lệ phát đúng lịch 98%" />
+      <Progress value={92} color="warning" aria-label="Tỉ lệ phát đúng lịch 92%" />
+      <Progress value={40} color="danger" aria-label="Lỗi mất kết nối 40%" />
+      <Progress value={60} color="info" aria-label="Đang đồng bộ 60%" />
     </Stack>
   );
 }
@@ -64,12 +68,13 @@ export default function Example() {
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `value` | `number` | yes | 0–100. |
+| `color` | `"info" \| "success" \| "warning" \| "danger"` | no | Status color of the bar (primary when unset). |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: none
+- Modifiers: `at-progress--success`, `at-progress--warning`, `at-progress--danger`, `at-progress--info`
 - Elements: `at-progress__bar`, `at-progress__label`
 - May sit outside `at-progress`: `at-progress__label`
 

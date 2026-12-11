@@ -1,6 +1,8 @@
 /*
  * Chip (Mantine-style): a checkbox or radio drawn as a pill. Pure CSS: the label span after the input carries the look.
  * Variant when checked: filled (default), --light, --outline. Color: primary (default), --success … --gray. Size: --sm, (md), --lg.
+ * Filters that act at once: <button class="at-chip__label" aria-pressed> or <a class="at-chip__label" aria-current="page">
+ * inside span.at-chip, drawn like a checked / unchecked chip.
  */
 .at-chip {
   --at-tone-filled: var(--at-color-primary-filled);
@@ -97,7 +99,10 @@
   font-size: var(--at-font-size-sm);
   font-weight: var(--at-font-weight-medium);
   line-height: var(--at-line-height-sm);
+  text-align: start;
+  text-decoration: none;
   overflow-wrap: anywhere;
+  appearance: none;
   cursor: pointer;
   user-select: none;
   transition: background-color var(--at-duration-fast) var(--at-easing-standard), border-color var(--at-duration-fast) var(--at-easing-standard);
@@ -109,24 +114,38 @@
   display: none;
   flex: none;
 }
-.at-chip__input:checked + .at-chip__label {
+.at-chip__input:checked + .at-chip__label,
+.at-chip__label[aria-pressed="true"],
+.at-chip__label[aria-current="page"] {
   border-color: var(--at-chip-on-border);
   background-color: var(--at-chip-on-bg);
   color: var(--at-chip-on-fg);
   padding-left: var(--at-space-3);
 }
-.at-chip__input:checked + .at-chip__label > .at-icon {
+.at-chip__input:checked + .at-chip__label > .at-icon,
+.at-chip__label[aria-pressed="true"] > .at-icon,
+.at-chip__label[aria-current="page"] > .at-icon {
   display: inline-block;
 }
-.at-chip__input:focus-visible + .at-chip__label {
+.at-chip__input:focus-visible + .at-chip__label,
+.at-chip__label:focus-visible {
   outline: 2px solid var(--at-color-focus-ring);
   outline-offset: 2px;
 }
-.at-chip__input:disabled + .at-chip__label {
+.at-chip__input:disabled + .at-chip__label,
+.at-chip__label:disabled {
   border-color: var(--at-color-border);
   background-color: var(--at-color-surface-subtle);
   color: var(--at-color-text-subtle);
   cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .at-chip__input:checked + .at-chip__label,
+  .at-chip__label[aria-pressed="true"],
+  .at-chip__label[aria-current="page"] {
+    outline: 2px solid CanvasText;
+    outline-offset: 2px;
+  }
 }
 @media (pointer: coarse) {
   .at-chip__label {

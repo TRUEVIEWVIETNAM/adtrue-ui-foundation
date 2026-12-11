@@ -21,10 +21,12 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "Các bước tuần tự (dùng stepper)"
+      "Các bước tuần tự (dùng stepper)",
+      "Đổi view hoặc query trong cùng trang (?range=): dùng segmented hoặc tabs pills; tabs là để sang trang khác"
     ],
     "en": [
-      "Sequential steps (use stepper)"
+      "Sequential steps (use stepper)",
+      "A different view or query of the same page (?range=): use segmented or pills; tabs move to another page"
     ]
   },
   "root": "at-tabs",
@@ -66,10 +68,17 @@ export default defineComponent({
   ],
   "behavior": "tabs",
   "modifiers": [
-    "pills"
+    "pills",
+    "flush"
   ],
   "parents": [],
-  "mistakes": [],
+  "mistakes": [
+    {
+      "bad": "role=\"tab\" (or a tab panel) for filter buttons that change the data shown on the page",
+      "good": "<button type=\"button\" aria-pressed=\"true|false\"> in at-tabs--pills, list as role=\"group\" with aria-label, no panel; add at-tabs--flush in a toolbar row",
+      "why": "Filters change the data shown, they do not switch panels; a toggle button says that to screen readers, and flush drops the gap meant for a panel so the row lines up."
+    }
+  ],
   "examples": [
     {
       "id": "basic",
@@ -94,6 +103,14 @@ export default defineComponent({
         "en": "Pills"
       },
       "file": "pills.html"
+    },
+    {
+      "id": "toolbar",
+      "title": {
+        "vi": "Tabs trong thanh công cụ",
+        "en": "Tabs in a toolbar"
+      },
+      "file": "toolbar.html"
     },
     {
       "id": "longtext",

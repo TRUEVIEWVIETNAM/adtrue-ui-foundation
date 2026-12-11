@@ -14,6 +14,7 @@ Chữ chiếm phần lớn giao diện: nhãn, nút, thông báo, con số. Sả
 - **Chỉ dùng thời gian tương đối ("5 phút trước") trong 24 giờ gần nhất, quá mốc đó thì hiện ngày.** "3 tuần trước" bắt người đọc tự đếm lùi; qua một ngày thì ngày cụ thể hữu ích hơn.
 - **Viết hoa kiểu câu: chỉ viết hoa chữ đầu và tên riêng ("Tạo chiến dịch", "Thư viện media").** Viết Hoa Mọi Chữ là thói quen tiếng Anh, trong tiếng Việt trông như đang hét.
 - **Đặt khoảng trắng giữa số và đơn vị ("24,6 MB", "15 giây", "1920 × 1080"); dấu phần trăm viết liền số ("98,5%").** Cách này khớp đầu ra của `Intl` vi-VN và giữ mọi cột trong bảng thẳng hàng như nhau.
+- **Liên kết trong đoạn văn luôn gạch chân; trong bảng và danh sách chỉ gạch chân khi hover.** Chỉ màu thì không đủ để nhận ra liên kết (WCAG 1.4.1), còn bảng đầy gạch chân thì khó đọc lướt. Trong `.at-root`, mọi liên kết không mang class `at-`, kể cả liên kết chỉ có class của host (`active` của Drupal), dùng màu `--at-color-link`.
 
 ## Nên và không nên
 

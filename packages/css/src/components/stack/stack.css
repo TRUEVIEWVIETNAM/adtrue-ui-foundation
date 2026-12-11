@@ -28,6 +28,15 @@
 .at-stack--row > * > .at-field:last-child {
   margin-block-end: 0;
 }
+/* Filter row: a select field (or a bare select) stops at 16rem, so a long option does not stretch the row. */
+.at-stack--row > .at-field:has(.at-select),
+.at-stack--row > * > .at-field:last-child:has(.at-select) {
+  max-inline-size: 16rem;
+}
+.at-stack--row > .at-select {
+  width: auto;
+  max-inline-size: 16rem;
+}
 /* Bottom-aligned row: a field's hint or error hangs under the control, so every control keeps the same bottom edge,
    and the row reserves one line of it below (and between wrapped lines). */
 .at-stack--align-end > .at-field,

@@ -17,6 +17,8 @@ const SPEC_6 = {
   hubF5: ["radio-card", "checkbox-card"],
   // Color scheme toggle (spec 2026-12-10-color-scheme-toggle-design.md).
   colorScheme: ["color-scheme"],
+  // AdTRUE Cloud feedback batch 2 (spec 2026-12-11-cloud-feedback-batch2-design.md, group A).
+  cloudBatch2: ["skip-link", "form-actions"],
   agent: ["message", "prose", "code-block", "tool-call", "attachment", "file-card", "proposal", "suggestions", "feedback", "composer", "conversation-list", "chat"],
 };
 

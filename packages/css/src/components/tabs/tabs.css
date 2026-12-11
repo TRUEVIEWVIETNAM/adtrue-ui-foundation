@@ -39,7 +39,8 @@
   color: var(--at-color-text);
 }
 .at-tabs__tab[aria-current="page"],
-.at-tabs__tab[aria-selected="true"] {
+.at-tabs__tab[aria-selected="true"],
+.at-tabs__tab[aria-pressed="true"] {
   border-bottom-color: var(--at-color-primary);
   color: var(--at-color-text);
 }
@@ -76,7 +77,21 @@
   background-color: var(--at-color-surface-hover);
 }
 .at-tabs--pills .at-tabs__tab[aria-current="page"],
-.at-tabs--pills .at-tabs__tab[aria-selected="true"] {
+.at-tabs--pills .at-tabs__tab[aria-selected="true"],
+.at-tabs--pills .at-tabs__tab[aria-pressed="true"] {
   background-color: var(--at-color-primary-light);
   color: var(--at-color-primary-light-text);
+}
+/* Flush: no gap under the list, for tabs or filter pills that sit in a toolbar row without a panel. */
+.at-tabs--flush .at-tabs__list {
+  margin-bottom: 0;
+}
+/* Forced colors drop the selected background and underline color: outline the selected tab instead. */
+@media (forced-colors: active) {
+  .at-tabs__tab[aria-current="page"],
+  .at-tabs__tab[aria-selected="true"],
+  .at-tabs__tab[aria-pressed="true"] {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
 }

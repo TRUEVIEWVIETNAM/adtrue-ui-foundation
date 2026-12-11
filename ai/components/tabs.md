@@ -16,6 +16,7 @@ Switch between sections of one page; without JS each tab is a link.
 ## Do not use when
 
 - Sequential steps (use stepper)
+- A different view or query of the same page (?range=): use segmented or pills; tabs move to another page
 
 ## HTML
 
@@ -33,6 +34,12 @@ Switch between sections of one page; without JS each tab is a link.
 
 ```html
 <div class="at-tabs at-tabs--pills" data-at-tabs><nav class="at-tabs__list" aria-label="Khoảng thời gian"><a class="at-tabs__tab" href="?range=day" data-at-tab="tbp-0" aria-current="page">Hôm nay</a><a class="at-tabs__tab" href="?range=week" data-at-tab="tbp-1">Tuần này</a><a class="at-tabs__tab" href="?range=month" data-at-tab="tbp-2">Tháng này và các tháng trước đó</a></nav><section class="at-tabs__panel" id="tbp-0" aria-label="Hôm nay"><p>Số liệu hôm nay.</p></section><section class="at-tabs__panel" id="tbp-1" aria-label="Tuần này" hidden><p>Số liệu tuần này.</p></section><section class="at-tabs__panel" id="tbp-2" aria-label="Tháng này và các tháng trước đó" hidden><p>Số liệu tháng.</p></section></div>
+```
+
+### Tabs in a toolbar
+
+```html
+<div class="at-stack at-stack--row at-stack--wrap at-stack--align-end"><div class="at-tabs at-tabs--pills at-tabs--flush" data-at-tabs><div class="at-tabs__list" role="group" aria-label="Khoảng thời gian"><button class="at-tabs__tab" type="button" aria-pressed="true">7 ngày</button><button class="at-tabs__tab" type="button" aria-pressed="false">14 ngày</button><button class="at-tabs__tab" type="button" aria-pressed="false">30 ngày</button></div></div><div class="at-field"><label class="at-field__label" for="tbt-company">Công ty</label><div class="at-field__control"><div class="at-select"><select class="at-select__control" id="tbt-company"><option>Tất cả công ty</option><option>Vincom Retail</option><option>Aeon Việt Nam</option></select></div></div></div></div>
 ```
 
 ## React
@@ -99,6 +106,36 @@ export default function Example() {
 }
 ```
 
+### Tabs in a toolbar (React)
+
+```tsx
+import { FormField, FormFieldControl, FormFieldLabel, Select, Stack, Tabs } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack direction="row" wrap align="end">
+      <Tabs variant="pills" flush>
+        <div className="at-tabs__list" role="group" aria-label="Khoảng thời gian">
+          <button className="at-tabs__tab" type="button" aria-pressed="true">7 ngày</button>
+          <button className="at-tabs__tab" type="button" aria-pressed="false">14 ngày</button>
+          <button className="at-tabs__tab" type="button" aria-pressed="false">30 ngày</button>
+        </div>
+      </Tabs>
+      <FormField>
+        <FormFieldLabel htmlFor="tbt-company">Công ty</FormFieldLabel>
+        <FormFieldControl>
+          <Select id="tbt-company">
+            <option>Tất cả công ty</option>
+            <option>Vincom Retail</option>
+            <option>Aeon Việt Nam</option>
+          </Select>
+        </FormFieldControl>
+      </FormField>
+    </Stack>
+  );
+}
+```
+
 ### Props of `Tabs`
 
 | Prop | Type | Required | Description |
@@ -107,12 +144,13 @@ export default function Example() {
 | `defaultValue` | `string` | no |  |
 | `onValueChange` | `(value: string) => void` | no |  |
 | `variant` | `"default" \| "pills"` | no | default: underline; pills: the selected tab gets a light background. |
+| `flush` | `boolean` | no | No gap under the list: tabs or filter pills in a toolbar row, without a panel. |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-tabs--pills`
+- Modifiers: `at-tabs--pills`, `at-tabs--flush`
 - Elements: `at-tabs__list`, `at-tabs__tab`, `at-tabs__panel`
 
 ## States
@@ -131,4 +169,6 @@ Tabs are links (?tab=…); the server renders the active panel and marks the tab
 
 ## Common mistakes
 
-- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+- Wrong: `role="tab" (or a tab panel) for filter buttons that change the data shown on the page`
+  Right: `<button type="button" aria-pressed="true|false"> in at-tabs--pills, list as role="group" with aria-label, no panel; add at-tabs--flush in a toolbar row`
+  Why: Filters change the data shown, they do not switch panels; a toggle button says that to screen readers, and flush drops the gap meant for a panel so the row lines up.

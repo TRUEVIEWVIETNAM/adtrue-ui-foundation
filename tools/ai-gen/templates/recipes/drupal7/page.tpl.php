@@ -10,6 +10,7 @@ $adtrue_site = check_plain(strip_tags($site_name));
 ?>
 <?php /* at-root (body text and links use AdTRUE tokens) belongs on <body> in html.tpl.php; while other pages still use Tabler, keep it here on the shell. */ ?>
 <div class="at-shell at-root" data-at-shell>
+  <a class="at-skip-link" href="#content"><?php print t('Skip to content'); ?></a>
   <div class="at-shell__sidebar">
     <aside class="at-sidebar" id="at-nav" aria-label="<?php print t('Main navigation'); ?>">
       <?php if ($logo): ?><div class="at-sidebar__brand"><img class="at-sidebar__logo" src="<?php print check_plain($logo); ?>" alt="<?php print $adtrue_site; ?>"></div><?php endif; ?>
@@ -30,18 +31,21 @@ $adtrue_site = check_plain(strip_tags($site_name));
     </header>
   </div>
   <main class="at-shell__main" id="content">
-    <?php print $breadcrumb; ?>
-    <?php print render($page['highlighted']); ?>
-    <?php print $messages; ?>
-    <div class="at-page-header">
-      <div class="at-page-header__main">
-        <?php print render($title_prefix); ?>
-        <?php if ($title): ?><h1 class="at-page-header__title"><?php print $title; ?></h1><?php endif; ?>
-        <?php print render($title_suffix); ?>
+    <?php /* The page head (breadcrumb, messages, header, tabs) in one stack: components have no outer margin. */ ?>
+    <div class="at-stack">
+      <?php print $breadcrumb; ?>
+      <?php print render($page['highlighted']); ?>
+      <?php if ($messages): ?><div class="at-stack"><?php print $messages; ?></div><?php endif; ?>
+      <div class="at-page-header">
+        <div class="at-page-header__main">
+          <?php print render($title_prefix); ?>
+          <?php if ($title): ?><h1 class="at-page-header__title"><?php print $title; ?></h1><?php endif; ?>
+          <?php print render($title_suffix); ?>
+        </div>
+        <?php if ($action_links): ?><div class="at-page-header__actions"><?php print render($action_links); ?></div><?php endif; ?>
       </div>
-      <?php if ($action_links): ?><div class="at-page-header__actions"><?php print render($action_links); ?></div><?php endif; ?>
+      <?php print render($tabs); ?>
     </div>
-    <?php print render($tabs); ?>
     <?php print render($page['help']); ?>
     <?php print render($page['content']); ?>
     <?php if ($page['sidebar_first']): ?><aside aria-label="<?php print t('First sidebar'); ?>"><?php print render($page['sidebar_first']); ?></aside><?php endif; ?>

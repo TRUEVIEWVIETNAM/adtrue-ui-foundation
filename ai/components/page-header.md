@@ -149,4 +149,6 @@ Fully static.
 
 ## Common mistakes
 
-- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+- Wrong: `Every page action as at-page-header__link, or several filled buttons`
+  Right: `One primary action ("Thêm màn hình") as at-btn at-btn--filled; secondary actions ("Xuất báo cáo") as at-page-header__link`
+  Why: The page's main task must stand out; text links keep the rest quiet.

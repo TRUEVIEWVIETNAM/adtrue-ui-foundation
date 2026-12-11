@@ -38,7 +38,7 @@ describe("Drupal 7 samples", () => {
     expect(document.querySelector(".at-select > select.at-select__control")).toBeTruthy();
     expect(document.querySelector("label.at-checkbox > input.at-checkbox__input")).toBeTruthy();
     expect(document.querySelector("fieldset.at-radio__group > legend.at-radio__legend")).toBeTruthy();
-    expect(document.querySelector('input[type="submit"].at-btn.at-btn--filled')).toBeTruthy();
+    expect(document.querySelector('button[type="submit"].at-btn.at-btn--filled')).toBeTruthy();
     // Core class names stay on the at-field wrapper: misc/states.js and autocomplete find fields by them.
     expect(document.querySelector("#edit-name")!.closest(".at-field.form-item.form-type-textfield.form-item-name")).toBeTruthy();
     expect(document.querySelector("#edit-orientation")!.closest(".at-field.form-item.form-type-radios.form-item-orientation.form-wrapper")).toBeTruthy();
@@ -110,18 +110,44 @@ describe("Drupal 7 samples", () => {
 
   it("final review: pre-1.0 #adtrue_variant values map to variant × color", () => {
     const document = dom(php("render-form.php", "property", "more"));
-    const cls = (v: string) => document.querySelector(`input[value="${v}"]`)!.className;
+    const cls = (v: string) => document.querySelector(`button[value="${v}"]`)!.className;
     expect(cls("Cũ chính")).toBe("at-btn at-btn--filled");
     expect(cls("Cũ phụ")).toBe("at-btn");
     expect(cls("Cũ ghost")).toBe("at-btn at-btn--subtle at-btn--gray");
     expect(cls("Cũ xoá")).toBe("at-btn at-btn--filled at-btn--danger");
   });
 
-  it("review: every button is type=submit, as in core", () => {
+  it("review: every button is a <button type=submit> with name, value and a label span", () => {
     const document = dom(php("render-form.php", "property", "more"));
-    const del = document.querySelector('input[value="Xoá"]')!;
+    expect(document.querySelector('input[type="submit"]')).toBeNull();
+    const del = document.querySelector('button[value="Xoá"]')!;
     expect(del.getAttribute("type")).toBe("submit");
+    expect(del.getAttribute("name")).toBe("op");
     expect(del.className).toContain("at-btn");
+    expect(del.querySelector(".at-btn__label")!.textContent).toBe("Xoá");
+  });
+
+  it("button label is escaped", () => {
+    const html = php("render-form.php", "property", "more");
+    const b = dom(html).querySelector('button[value="Lưu <b>"]')!;
+    expect(b.querySelector(".at-btn__label")!.innerHTML).toBe("Lưu &lt;b&gt;");
+    expect(b.querySelector("b")).toBeNull();
+  });
+
+  it("#adtrue_icon prints a sprite icon before the label", () => {
+    const b = dom(php("render-form.php", "property", "more")).querySelector('button[value="Tải lên"]')!;
+    const icon = b.firstElementChild!;
+    expect(icon.getAttribute("class")).toBe("at-icon");
+    expect(icon.querySelector("use")!.getAttribute("href")).toMatch(/\/adtrue-ui\/icons\/sprite\.svg#at-icon-upload$/);
+    expect(icon.nextElementSibling!.className).toBe("at-btn__label");
+  });
+
+  it("first local action is a filled button, the rest text links; #adtrue_secondary forces a link", () => {
+    const acts = [...parseHTML(php("render-page.php", "full")).document.querySelectorAll(".at-page-header__actions a")];
+    expect(acts.map((a) => a.className)).toEqual(["at-btn at-btn--filled", "at-page-header__link"]);
+    expect(acts[0].querySelector(".at-btn__label")!.textContent).toBe("Thêm màn hình");
+    const sec = [...parseHTML(php("render-page.php", "full", "secondary")).document.querySelectorAll(".at-page-header__actions a")];
+    expect(sec.map((a) => a.className)).toEqual(["at-page-header__link", "at-page-header__link"]);
   });
 
   it("review: checkbox, radios and checkboxes show their error, link it, and mark required groups", () => {
@@ -170,6 +196,21 @@ describe("Drupal 7 samples", () => {
     expect(crumbs.map((a) => a.textContent)).toEqual(["Trang chủ", "Thiết bị"]);
     expect(document.querySelector(".at-sidebar__logo")!.getAttribute("src")).toBe('/logo.png" onerror="alert(1)');
     expect(document.querySelector(".at-topbar__title")!.textContent).toContain('ATT "Việt Nam"');
+  });
+
+  it("page.tpl.php starts with a skip link and wraps the page head in at-stack", () => {
+    const full = parseHTML(php("render-page.php", "full")).document;
+    const first = full.querySelector(".at-shell")!.firstElementChild!;
+    expect(first.className).toBe("at-skip-link");
+    expect(first.getAttribute("href")).toBe("#content");
+    const head = full.querySelector("main#content > .at-stack:first-child")!;
+    const order = [".at-breadcrumb", ".at-page-header", ".at-tabs"].map((sel) => [...head.children].findIndex((c) => c.matches(sel) || !!c.querySelector(sel)));
+    expect(order.every((i) => i >= 0)).toBe(true);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(head.textContent).toContain("Đã lưu màn hình.");
+    const bare = parseHTML(php("render-page.php")).document.querySelector("main#content > .at-stack:first-child")!;
+    expect([...bare.children].every((c) => c.textContent!.trim() !== "" || c.children.length > 0)).toBe(true);
+    expect(bare.querySelector(".at-breadcrumb, .at-tabs")).toBeNull();
   });
 
   it("form not opted in keeps Drupal's default markup", () => {

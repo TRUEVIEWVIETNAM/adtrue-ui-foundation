@@ -1,0 +1,19 @@
+/* Form actions: the row of buttons that ends a form, aligned to the end. Sticky: stays at the bottom of the screen
+   (or of at-shell__main in at-shell--fit) while a long form scrolls, so Save is always in reach on phones. */
+.at-form-actions {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--at-space-2);
+  margin: 0;
+}
+.at-form-actions--sticky {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--at-z-sticky);
+  padding: var(--at-space-3) 0;
+  border-top: 1px solid var(--at-color-border);
+  background-color: var(--at-color-surface);
+}

@@ -43,7 +43,13 @@ export default defineComponent({
   "modifiers": [],
   "states": [],
   "parents": [],
-  "mistakes": [],
+  "mistakes": [
+    {
+      "bad": "Every page action as at-page-header__link, or several filled buttons",
+      "good": "One primary action (\"Thêm màn hình\") as at-btn at-btn--filled; secondary actions (\"Xuất báo cáo\") as at-page-header__link",
+      "why": "The page's main task must stand out; text links keep the rest quiet."
+    }
+  ],
   "examples": [
     {
       "id": "basic",

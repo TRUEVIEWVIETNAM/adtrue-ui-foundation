@@ -32,6 +32,8 @@ if (in_array('more', $flags, TRUE)) {
   $form['legacy_secondary'] = array('#type' => 'submit', '#value' => 'Cũ phụ', '#adtrue_variant' => 'secondary');
   $form['legacy_ghost'] = array('#type' => 'submit', '#value' => 'Cũ ghost', '#adtrue_variant' => 'ghost');
   $form['legacy_danger'] = array('#type' => 'submit', '#value' => 'Cũ xoá', '#adtrue_variant' => 'danger');
+  $form['upload'] = array('#type' => 'submit', '#value' => 'Tải lên', '#adtrue_icon' => 'upload');
+  $form['escaped'] = array('#type' => 'submit', '#value' => 'Lưu <b>');
   $GLOBALS['adtrue_stub']['errors']['orientation'] = 'Chọn hướng màn hình.';
   $GLOBALS['adtrue_stub']['errors']['tags'] = 'Chọn ít nhất một nhãn.';
   $GLOBALS['adtrue_stub']['errors']['active'] = 'Phải bật màn hình.';

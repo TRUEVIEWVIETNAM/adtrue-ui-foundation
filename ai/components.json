@@ -175,6 +175,18 @@
             "type": "boolean",
             "required": false,
             "description": "The page has a BottomNav (phones): keeps the end of the page above the bar."
+          },
+          {
+            "name": "skipLink",
+            "type": "string | false",
+            "required": false,
+            "description": "Label of the skip link printed first (\"Bỏ qua tới nội dung\"), or false to leave it out."
+          },
+          {
+            "name": "mainId",
+            "type": "string",
+            "required": false,
+            "description": "Id of AppShellMain, the skip link target (default \"content\"). AppShellMain takes it unless it has its own id."
           }
         ],
         "extends": [
@@ -709,7 +721,9 @@
         "cols-2",
         "cols-3",
         "cols-4",
-        "dense"
+        "dense",
+        "main-aside",
+        "aside-main"
       ],
       "elements": [
         "cell"
@@ -726,7 +740,8 @@
         "examples": [
           "basic.html",
           "states.html",
-          "longtext.html"
+          "longtext.html",
+          "main-aside.html"
         ]
       },
       "react": {
@@ -748,6 +763,12 @@
             "type": "boolean",
             "required": false,
             "description": "Small tiles (thumbnails): 2 columns on phones, 3 from 768px, 4 from 1024px. Overrides cols."
+          },
+          {
+            "name": "layout",
+            "type": "\"main-aside\" | \"aside-main\"",
+            "required": false,
+            "description": "Wide main column + narrow side column (2fr 1fr) from 1024px, stacked below; aside-main puts the side column first. Overrides cols and dense."
           }
         ],
         "extends": [
@@ -2054,13 +2075,16 @@
         "examples": [
           "basic.html",
           "states.html",
-          "longtext.html"
+          "longtext.html",
+          "filter-buttons.html"
         ]
       },
       "react": {
         "import": "@adtrue/react",
         "components": [
           "Chip",
+          "ChipButton",
+          "ChipLink",
           "ChipGroup"
         ],
         "client": false,
@@ -2834,6 +2858,90 @@
         "companions": []
       }
     },
+    "skip-link": {
+      "group": "layout",
+      "title": "Skip link",
+      "root": "at-skip-link",
+      "modifiers": [],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/skip-link.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "SkipLink"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "href",
+            "type": "string",
+            "required": false,
+            "description": "Id of the main area, with \"#\"."
+          }
+        ],
+        "extends": [
+          "AnchorHTMLAttributes<HTMLAnchorElement>"
+        ],
+        "companions": []
+      }
+    },
+    "form-actions": {
+      "group": "input",
+      "title": "Form actions",
+      "root": "at-form-actions",
+      "modifiers": [
+        "sticky"
+      ],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/form-actions.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "FormActions"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "sticky",
+            "type": "boolean",
+            "required": false,
+            "description": "Stays at the bottom of the screen (or of AppShellMain with fit) while a long form scrolls."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
+        ],
+        "companions": []
+      }
+    },
     "spoiler": {
       "group": "data",
       "title": "Spoiler",
@@ -3280,7 +3388,8 @@
         "examples": [
           "basic.html",
           "states.html",
-          "longtext.html"
+          "longtext.html",
+          "linked.html"
         ]
       },
       "react": {
@@ -3289,6 +3398,7 @@
           "List",
           "ListItem",
           "ListBody",
+          "ListBodyLink",
           "ListTitle",
           "ListMeta",
           "ListActions",
@@ -3983,7 +4093,12 @@
       "group": "feedback",
       "title": "Progress",
       "root": "at-progress",
-      "modifiers": [],
+      "modifiers": [
+        "success",
+        "warning",
+        "danger",
+        "info"
+      ],
       "elements": [
         "bar",
         "label"
@@ -4030,6 +4145,12 @@
             "type": "number",
             "required": true,
             "description": "0–100."
+          },
+          {
+            "name": "color",
+            "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+            "required": false,
+            "description": "Status color of the bar (primary when unset)."
           }
         ],
         "extends": [
@@ -4934,7 +5055,8 @@
       "title": "Tabs",
       "root": "at-tabs",
       "modifiers": [
-        "pills"
+        "pills",
+        "flush"
       ],
       "elements": [
         "list",
@@ -4978,6 +5100,7 @@
           "basic.html",
           "states.html",
           "pills.html",
+          "toolbar.html",
           "longtext.html"
         ]
       },
@@ -5014,6 +5137,12 @@
             "type": "\"default\" | \"pills\"",
             "required": false,
             "description": "default: underline; pills: the selected tab gets a light background."
+          },
+          {
+            "name": "flush",
+            "type": "boolean",
+            "required": false,
+            "description": "No gap under the list: tabs or filter pills in a toolbar row, without a panel."
           }
         ],
         "extends": [
@@ -5040,12 +5169,19 @@
       "states": [],
       "aria": [
         {
-          "selector": ".at-segmented",
+          "selector": ".at-segmented:not(nav)",
           "requires": [
             "role",
             "aria-label|aria-labelledby"
           ],
           "message": "segmented needs role=radiogroup and a name"
+        },
+        {
+          "selector": "nav.at-segmented",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "segmented links (nav) need a name"
         }
       ],
       "parents": [],
@@ -5056,7 +5192,8 @@
         "examples": [
           "basic.html",
           "states.html",
-          "longtext.html"
+          "longtext.html",
+          "links.html"
         ]
       },
       "react": {
@@ -5075,8 +5212,8 @@
           {
             "name": "name",
             "type": "string",
-            "required": true,
-            "description": "Radio name."
+            "required": false,
+            "description": "Radio name (not used by the link form)."
           },
           {
             "name": "options",

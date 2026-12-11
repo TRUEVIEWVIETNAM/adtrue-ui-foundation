@@ -100,4 +100,6 @@ Fully static (native control).
 
 ## Common mistakes
 
-- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+- Wrong: `A bare at-select in a filter row, or a product rule for its width`
+  Right: `Wrap it in at-field; in at-stack--row a select field stops at 16rem`
+  Why: Outside a row the select is full width; in a row its field grows with the longest option, so the row caps it at 16rem.

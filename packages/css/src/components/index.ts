@@ -88,6 +88,8 @@ import indicatorMeta from "./indicator/meta";
 import themeIconMeta from "./theme-icon/meta";
 import ringProgressMeta from "./ring-progress/meta";
 import kbdMeta from "./kbd/meta";
+import skipLinkMeta from "./skip-link/meta";
+import formActionsMeta from "./form-actions/meta";
 import spoilerMeta from "./spoiler/meta";
 import hoverCardMeta from "./hover-card/meta";
 import loadingOverlayMeta from "./loading-overlay/meta";
@@ -131,6 +133,8 @@ export const components: ComponentMeta[] = [
   themeIconMeta,
   ringProgressMeta,
   kbdMeta,
+  skipLinkMeta,
+  formActionsMeta,
   spoilerMeta,
   hoverCardMeta,
   loadingOverlayMeta,

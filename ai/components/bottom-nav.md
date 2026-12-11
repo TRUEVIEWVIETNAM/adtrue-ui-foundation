@@ -34,6 +34,7 @@ Main navigation on phones: up to five links fixed to the bottom edge, hidden fro
 
 ```html
 <div class="at-shell at-shell--bottom-nav" data-at-shell>
+<a class="at-skip-link" href="#content">Bỏ qua tới nội dung</a>
 <div class="at-shell__main" id="content">
 <div>Dòng nội dung 1 của trang.</div>
 <div>Dòng nội dung 2 của trang.</div>
@@ -134,7 +135,7 @@ import { AppShell, AppShellMain, BottomNav, BottomNavItem } from "@adtrue/react"
 export default function Example() {
   return (
     <AppShell bottomNav>
-      <AppShellMain id="content">
+      <AppShellMain>
         <div>Dòng nội dung 1 của trang.</div>
         <div>Dòng nội dung 2 của trang.</div>
         <div>Dòng nội dung 3 của trang.</div>

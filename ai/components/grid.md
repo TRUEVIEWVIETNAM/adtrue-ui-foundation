@@ -43,6 +43,21 @@ A 2–4 column grid that becomes one column on phones.
 </div>
 ```
 
+### Main and aside
+
+```html
+<div class="at-stack">
+<div class="at-grid at-grid--main-aside">
+  <div class="at-grid__cell"><section class="at-card"><header class="at-card__header"><h2 class="at-card__title">Nội dung playlist</h2></header><div class="at-card__body"><p>12 video · tổng 18 phút 40 giây</p></div></section></div>
+  <div class="at-grid__cell"><section class="at-card"><header class="at-card__header"><h2 class="at-card__title">Thông tin</h2></header><div class="at-card__body"><p>Tạo ngày 02/12/2026 · đang phát trên 24 màn hình</p></div></section></div>
+</div>
+<div class="at-grid at-grid--aside-main">
+  <div class="at-grid__cell"><section class="at-card"><header class="at-card__header"><h2 class="at-card__title">Bộ lọc</h2></header><div class="at-card__body"><p>Khu vực, loại màn hình, trạng thái</p></div></section></div>
+  <div class="at-grid__cell"><section class="at-card"><header class="at-card__header"><h2 class="at-card__title">Danh sách màn hình</h2></header><div class="at-card__body"><p>43 màn hình · 39 đang online</p></div></section></div>
+</div>
+</div>
+```
+
 ## React
 
 Import from `@adtrue/react`: `Grid`, `GridCell`.
@@ -86,18 +101,40 @@ export default function Example() {
 }
 ```
 
+### Main and aside (React)
+
+```tsx
+import { Card, CardBody, CardHeader, CardTitle, Grid, GridCell, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack>
+      <Grid layout="main-aside">
+        <GridCell><Card><CardHeader><CardTitle>Nội dung playlist</CardTitle></CardHeader><CardBody><p>12 video · tổng 18 phút 40 giây</p></CardBody></Card></GridCell>
+        <GridCell><Card><CardHeader><CardTitle>Thông tin</CardTitle></CardHeader><CardBody><p>Tạo ngày 02/12/2026 · đang phát trên 24 màn hình</p></CardBody></Card></GridCell>
+      </Grid>
+      <Grid layout="aside-main">
+        <GridCell><Card><CardHeader><CardTitle>Bộ lọc</CardTitle></CardHeader><CardBody><p>Khu vực, loại màn hình, trạng thái</p></CardBody></Card></GridCell>
+        <GridCell><Card><CardHeader><CardTitle>Danh sách màn hình</CardTitle></CardHeader><CardBody><p>43 màn hình · 39 đang online</p></CardBody></Card></GridCell>
+      </Grid>
+    </Stack>
+  );
+}
+```
+
 ### Props of `Grid`
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `cols` | `2 \| 3 \| 4` | no | Columns from 1024px (2 from 768px, 1 on phones). |
 | `dense` | `boolean` | no | Small tiles (thumbnails): 2 columns on phones, 3 from 768px, 4 from 1024px. Overrides cols. |
+| `layout` | `"main-aside" \| "aside-main"` | no | Wide main column + narrow side column (2fr 1fr) from 1024px, stacked below; aside-main puts the side column first. Overrides cols and dense. |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-grid--cols-2`, `at-grid--cols-3`, `at-grid--cols-4`, `at-grid--dense`
+- Modifiers: `at-grid--cols-2`, `at-grid--cols-3`, `at-grid--cols-4`, `at-grid--dense`, `at-grid--main-aside`, `at-grid--aside-main`
 - Elements: `at-grid__cell`
 
 ## States

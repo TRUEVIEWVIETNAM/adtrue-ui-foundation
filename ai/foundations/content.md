@@ -22,6 +22,7 @@ Words are most of an interface: labels, buttons, messages, numbers. AdTRUE produ
 - **Use relative time ("5 phút trước") only within the last 24 hours, then the date.** "3 tuần trước" forces people to count back; after a day the exact date is more useful.
 - **Use sentence case: capitalise only the first word and proper names ("Tạo chiến dịch", "Thư viện media").** Title Case is an English habit that looks shouty in Vietnamese.
 - **Put a space between a number and its unit ("24,6 MB", "15 giây", "1920 × 1080"); percent sticks to the number ("98,5%").** It matches `Intl` vi-VN output and keeps every table column aligned the same way.
+- **Keep links in running text underlined; in tables and lists underline them only on hover.** Color alone does not mark a link (WCAG 1.4.1), while a table full of underlines is hard to scan. Inside `.at-root` every link without an `at-` class, including links that carry only a host class (Drupal's `active`), takes `--at-color-link`.
 
 ## Do and don't
 

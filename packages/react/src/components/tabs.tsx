@@ -12,15 +12,17 @@ export interface TabsProps extends HTMLAttributes<HTMLDivElement> {
   onValueChange?: (value: string) => void;
   /** default: underline; pills: the selected tab gets a light background. */
   variant?: "default" | "pills";
+  /** No gap under the list: tabs or filter pills in a toolbar row, without a panel. */
+  flush?: boolean;
 }
 /** Sibling sections of one page; tabs are links without JS (server picks the panel). */
-export function Tabs({ value, defaultValue, onValueChange, variant, className, ...rest }: TabsProps) {
+export function Tabs({ value, defaultValue, onValueChange, variant, flush, className, ...rest }: TabsProps) {
   const [initial] = useState(value ?? defaultValue);
   const { ref, node, rev } = useBehaviorNode<HTMLDivElement>({ onChange: (v) => onValueChange?.(v as string) });
   useControlledValue(node, value, rev);
   return (
     <TabsContext.Provider value={initial}>
-      <div ref={ref} className={cx("at-tabs", variant === "pills" && "at-tabs--pills", className)} data-at-tabs="" {...rest} />
+      <div ref={ref} className={cx("at-tabs", variant === "pills" && "at-tabs--pills", flush && "at-tabs--flush", className)} data-at-tabs="" {...rest} />
     </TabsContext.Provider>
   );
 }

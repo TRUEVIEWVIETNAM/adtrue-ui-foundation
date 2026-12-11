@@ -24,3 +24,17 @@
   font-size: var(--at-font-size-sm);
   line-height: var(--at-line-height-sm);
 }
+/* Status colors: the bar takes the filled color of the status (schedule below 95%: warning; errors: danger). */
+.at-progress--success .at-progress__bar {
+  background-color: var(--at-color-success-filled);
+}
+/* Not warning-filled: that amber is 2.05:1 on the track in light mode; the status token reaches 3:1 in both modes. */
+.at-progress--warning .at-progress__bar {
+  background-color: var(--at-color-warning);
+}
+.at-progress--danger .at-progress__bar {
+  background-color: var(--at-color-danger-filled);
+}
+.at-progress--info .at-progress__bar {
+  background-color: var(--at-color-info-filled);
+}

@@ -249,4 +249,9 @@ function stub_render_element($e) {
   return theme('form_element', array('element' => $e));
 }
 function drupal_valid_path($path) { return TRUE; }
+function &drupal_static($name, $default = NULL) {
+  static $data = array();
+  if (!array_key_exists($name, $data)) $data[$name] = $default;
+  return $data[$name];
+}
 function drupal_add_library($module, $name) {}

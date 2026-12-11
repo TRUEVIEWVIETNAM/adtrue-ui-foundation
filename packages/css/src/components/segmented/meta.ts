@@ -13,10 +13,12 @@ export default defineComponent({
   },
   "use": {
     "vi": [
-      "Đổi chế độ xem (Ngày / Tuần / Tháng)"
+      "Đổi chế độ xem (Ngày / Tuần / Tháng)",
+      "Cùng trang, đổi view hoặc query (?range=): dùng segmented dạng link (a.at-segmented__label aria-current) hoặc tabs pills. Sang trang khác: dùng tabs"
     ],
     "en": [
-      "Switch views (Day / Week / Month)"
+      "Switch views (Day / Week / Month)",
+      "Same page, different view or query (?range=): segmented links (a.at-segmented__label aria-current) or pills. Another page: tabs"
     ]
   },
   "avoid": {
@@ -40,12 +42,19 @@ export default defineComponent({
   ],
   "aria": [
     {
-      "selector": ".at-segmented",
+      "selector": ".at-segmented:not(nav)",
       "requires": [
         "role",
         "aria-label|aria-labelledby"
       ],
       "message": "segmented needs role=radiogroup and a name"
+    },
+    {
+      "selector": "nav.at-segmented",
+      "requires": [
+        "aria-label|aria-labelledby"
+      ],
+      "message": "segmented links (nav) need a name"
     }
   ],
   "modifiers": [
@@ -80,6 +89,14 @@ export default defineComponent({
       },
       "file": "longtext.html",
       "longText": true
+    },
+    {
+      "id": "links",
+      "title": {
+        "vi": "Đổi view qua URL",
+        "en": "View links"
+      },
+      "file": "links.html"
     }
   ]
 });

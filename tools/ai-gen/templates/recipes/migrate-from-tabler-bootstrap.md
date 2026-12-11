@@ -45,6 +45,27 @@ Check these by hand on each page:
 - HTML that scripts build without a `class="…"` attribute or a class call (`$('<div>').attr('class', name)`, `el.className = …`). `--migrate` reads `class="…"` in jQuery HTML strings and `addClass` / `classList` calls in `.js` files; search the rest by hand (`grep -rn "className\|attr('class'" js/`).
 - Generic names such as `active`, `row`, `container` or `title` are reported because Bootstrap uses them, but they may be your theme's own class. If it is your own class styled with tokens, rename it (no `at-` prefix) so the report stays clean; state comes from attributes (`aria-current`, `aria-selected`) in AdTRUE.
 
+## 5. Remove Tabler
+
+When `check --migrate` reports 0 errors for every template, the old theme can go. Do it in one change, then check every page once more:
+
+1. Delete Tabler (CSS, JS, fonts) and Bootstrap's JavaScript from the theme `.info` and from any `drupal_add_css()` / `drupal_add_js()` call. `check` stops reporting AT-FONT-01 once no stylesheet of the old theme is loaded.
+2. Load `adtrue-reset.css` before `adtrue.min.css`: while Tabler was loaded its reboot did this job, now the AdTRUE reset (in `@layer at.reset`) does. Load `adtrue-scheme.js` in `<head>`, without `defer`, so a stored light / dark choice applies before the first paint:
+
+```text
+stylesheets[all][] = adtrue-ui/adtrue-reset.css
+stylesheets[all][] = adtrue-ui/adtrue.min.css
+scripts[] = adtrue-ui/adtrue.js
+```
+
+```php
+drupal_add_js(path_to_theme() . '/adtrue-ui/adtrue-scheme.js', array('scope' => 'header', 'weight' => -100, 'group' => JS_LIBRARY));
+```
+
+3. Move `.at-root` from the shell to `<body>` in `html.tpl.php`, so sign-in and error pages also use the AdTRUE font and colors.
+4. Remove the bridge CSS your theme kept for mixed pages (overrides of Tabler variables, `.page-wrapper` fixes) and any `color-scheme` / `data-bs-theme` handling: AdTRUE sets `color-scheme` from `prefers-color-scheme` or `data-theme` on `<html>` (see the color-scheme component).
+5. Check each page at 360px, in dark mode and with the keyboard (the checklist below), and run `adtrue-ui check` without `--migrate` on the whole theme: it must report 0 errors.
+
 ## Checklist after each page
 
 - [ ] `adtrue-ui check --migrate` reports 0 errors for the page's templates and its form's module file.

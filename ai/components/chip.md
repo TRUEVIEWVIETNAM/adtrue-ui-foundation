@@ -33,9 +33,16 @@ Checkbox or radio drawn as a pill; fills when checked.
 <fieldset class="at-chip__group"><legend class="at-chip__legend">Chọn một</legend><div class="at-chip__list"><label class="at-chip at-chip--sm"><input class="at-chip__input" type="radio" name="one" value="day" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Ngày</span></label><label class="at-chip at-chip--sm"><input class="at-chip__input" type="radio" name="one" value="week"><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Tuần</span></label><label class="at-chip at-chip--sm"><input class="at-chip__input" type="radio" name="one" value="month"><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Tháng</span></label></div></fieldset>
 ```
 
+### Filter buttons
+
+```html
+<div class="at-chip__list" role="group" aria-label="Lọc theo trạng thái"><span class="at-chip"><button class="at-chip__label" type="button" aria-pressed="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Online</button></span><span class="at-chip"><button class="at-chip__label" type="button" aria-pressed="false"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Offline</button></span><span class="at-chip"><button class="at-chip__label" type="button" aria-pressed="false"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Lỗi</button></span><span class="at-chip"><button class="at-chip__label" type="button" aria-pressed="false" disabled><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Bảo trì</button></span></div>
+<nav class="at-chip__list" aria-label="Loại nội dung"><span class="at-chip at-chip--light"><a class="at-chip__label" href="?type=all" aria-current="page"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Tất cả</a></span><span class="at-chip at-chip--light"><a class="at-chip__label" href="?type=video"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Video</a></span><span class="at-chip at-chip--light"><a class="at-chip__label" href="?type=image"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Ảnh</a></span></nav>
+```
+
 ## React
 
-Import from `@adtrue/react`: `Chip`, `ChipGroup`.
+Import from `@adtrue/react`: `Chip`, `ChipButton`, `ChipLink`, `ChipGroup`.
 Server-safe: no hooks and no JavaScript; use it in React Server Components.
 
 ```tsx
@@ -79,6 +86,30 @@ export default function Example() {
 }
 ```
 
+### Filter buttons (React)
+
+```tsx
+import { ChipButton, ChipLink } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <div className="at-chip__list" role="group" aria-label="Lọc theo trạng thái">
+        <ChipButton pressed>Online</ChipButton>
+        <ChipButton>Offline</ChipButton>
+        <ChipButton>Lỗi</ChipButton>
+        <ChipButton disabled>Bảo trì</ChipButton>
+      </div>
+      <nav className="at-chip__list" aria-label="Loại nội dung">
+        <ChipLink variant="light" href="?type=all" current>Tất cả</ChipLink>
+        <ChipLink variant="light" href="?type=video">Video</ChipLink>
+        <ChipLink variant="light" href="?type=image">Ảnh</ChipLink>
+      </nav>
+    </>
+  );
+}
+```
+
 ### Props of `Chip`
 
 | Prop | Type | Required | Description |
@@ -103,6 +134,7 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## Accessibility
 
+- Filter chips that act at once are <button class="at-chip__label" aria-pressed> inside span.at-chip; URL filters are <a class="at-chip__label" aria-current="page">. Group them in at-chip__list with role="group" (or <nav>) and aria-label.
 - The native input keeps keyboard and form behavior; wrap several chips in <fieldset class="at-chip__group"> with a <legend>.
 
 ## Without JavaScript

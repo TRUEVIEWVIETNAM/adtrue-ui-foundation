@@ -5,12 +5,14 @@ import { part } from "../utils/part";
 export interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
   /** 0–100. */
   value: number;
+  /** Status color of the bar (primary when unset). */
+  color?: "success" | "warning" | "danger" | "info";
 }
 /** A 6px bar showing percentage complete. Give it aria-label or aria-labelledby. */
-export function Progress({ value, className, style, ...rest }: ProgressProps) {
+export function Progress({ value, color, className, style, ...rest }: ProgressProps) {
   return (
     <div
-      className={cx("at-progress", className)}
+      className={cx("at-progress", color && `at-progress--${color}`, className)}
       role="progressbar"
       aria-valuenow={value}
       aria-valuemin={0}
