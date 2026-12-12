@@ -20,7 +20,8 @@ function filter_xss_admin($string) {
   $string = preg_replace('#\s+on[a-z]+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)#i', '', $string);
   return preg_replace('#(href|src)\s*=\s*(["\']?)\s*javascript:#i', '$1=$2', $string);
 }
-function t($string, $args = array()) { return strtr($string, $args); }
+/** STUB_T_QUOTE=1: every translation carries a double quote, as a real one may (attributes must escape it). */
+function t($string, $args = array()) { return strtr($string, $args) . (getenv('STUB_T_QUOTE') ? ' "q"' : ''); }
 function drupal_add_js($data = NULL, $options = NULL) {}
 function drupal_is_front_page() { return !empty($GLOBALS['adtrue_stub']['front']); }
 function url($path, $options = array()) {

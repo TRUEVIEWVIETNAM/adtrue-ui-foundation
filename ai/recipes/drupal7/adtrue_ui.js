@@ -24,12 +24,13 @@
     attach: function (context, settings) {
       var sprite = settings && settings.adtrueUi && settings.adtrueUi.sprite;
       if (!sprite || !context.querySelectorAll) return;
-      var t = Drupal.t || function (text, args) { return text.replace("@name", args["@name"]); };
+      // "!name", not "@name": aria-label is set as text, so Drupal.t's HTML escaping would show "&amp;".
+      var t = Drupal.t || function (text, args) { return text.replace("!name", args["!name"]); };
       var handles = context.querySelectorAll("a.tabledrag-handle:not(.at-drag-handle)");
       Array.prototype.forEach.call(handles, function (handle) {
         var name = (handle.parentNode.textContent || "").replace(/\s+/g, " ").trim();
         handle.classList.add("at-drag-handle");
-        handle.setAttribute("aria-label", t("Drag to reorder: @name", { "@name": name }));
+        handle.setAttribute("aria-label", t("Drag to reorder: !name", { "!name": name }));
         var ns = "http" + "://www.w3.org/2000/svg";
         var svg = document.createElementNS(ns, "svg");
         svg.setAttribute("class", "at-icon");

@@ -417,6 +417,39 @@ describe("Drupal 7 recipe, Cloud feedback batch 2 group F", () => {
     expect(d.querySelector('[data-test="single"]')!.innerHTML).toBe("");
   });
 
+  it("F1 (review): the ellipsis never hides a single page", () => {
+    const pages = (at: string) => [...doc(php("render-f.php", "pager", at)).querySelectorAll("nav.at-pagination a.at-pagination__page")].map((a) => a.textContent);
+    // Page 5 of 12, 5 around it: 3..7; page 2 is shown instead of an ellipsis for it alone.
+    expect(pages("4")).toEqual(["1", "2", "3", "4", "5", "6", "7", "12"]);
+    // Page 8: 6..10; 11 is shown instead of an ellipsis for it alone.
+    expect(pages("7")).toEqual(["1", "6", "7", "8", "9", "10", "11", "12"]);
+  });
+
+  it("F1 (review): translated text in attributes is escaped", () => {
+    process.env.STUB_T_QUOTE = "1";
+    try {
+      const nav = doc(php("render-f.php", "pager")).querySelector("nav.at-pagination")!;
+      expect(nav.getAttribute("aria-label")).toBe('Pages "q"');
+      expect(nav.querySelector("a.at-pagination__next")!.getAttribute("aria-label")).toBe('Next page "q"');
+      const page = doc(php("render-page.php", "full"));
+      expect(page.querySelector("aside.at-sidebar")!.getAttribute("aria-label")).toBe('Main navigation "q"');
+      expect(page.querySelector(".at-topbar__menu")!.getAttribute("aria-label")).toBe('Open menu "q"');
+    } finally {
+      delete process.env.STUB_T_QUOTE;
+    }
+  });
+
+  it("F1 (review): the drag handle's name is plain text (Drupal.t's @ would escape it)", () => {
+    const js = readFileSync(join(samples, "adtrue_ui.js"), "utf8");
+    const { window, document } = parseHTML('<!doctype html><html><body><table class="at-table"><tbody><tr class="draggable"><td><a href="#" class="tabledrag-handle"></a>Tin &amp; tức</td></tr></tbody></table></body></html>');
+    const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const t = (text: string, args: Record<string, string>) => text.replace(/[@!%][a-z]+/g, (k) => (k[0] === "!" ? args[k] : esc(args[k])));
+    const Drupal = { t, behaviors: {} as Record<string, { attach: (c: unknown, s: unknown) => void }>, settings: {} };
+    new Function("Drupal", "jQuery", "document", "window", js)(Drupal, Object.assign(() => ({}), { fn: {} }), document, window);
+    for (const b of Object.values(Drupal.behaviors)) b.attach(document, { adtrueUi: { sprite: "/t/sprite.svg" } });
+    expect(document.querySelector("a.tabledrag-handle")!.getAttribute("aria-label")).toBe("Drag to reorder: Tin & tức");
+  });
+
   it("F1: adtrue_ui.js turns core's tabledrag handle into at-drag-handle", () => {
     const js = readFileSync(join(samples, "adtrue_ui.js"), "utf8");
     const { window, document } = parseHTML('<!doctype html><html><body><table class="at-table"><tbody><tr class="draggable"><td data-label="Tên"><a href="#" class="tabledrag-handle" title="Drag to re-order"><div class="handle">&nbsp;</div></a>LED 01</td></tr></tbody></table></body></html>');
@@ -452,6 +485,11 @@ describe("Drupal 7 recipe, Cloud feedback batch 2 group F", () => {
     expect(playlists.querySelector(".at-sidebar__count")!.textContent).toBe("12");
     expect(nav.textContent).not.toContain("Ẩn");
     expect(nav.querySelectorAll('[aria-current="page"]').length).toBe(1);
+  });
+
+  it("F2 (review): a group's count from the hook is shown on its row", () => {
+    const d = doc(php("render-f.php", "menu"));
+    expect(d.querySelector("details.at-sidebar__group > summary .at-sidebar__count")!.textContent).toBe("3");
   });
 
   it("F2 (review): sections show on every page, also outside their branch (the whole tree is loaded)", () => {

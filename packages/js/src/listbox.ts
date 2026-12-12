@@ -70,10 +70,12 @@ export function listbox(o: ListboxOptions) {
     const all = o.items(query).map((x) => (typeof x === "string" ? { value: x, label: x } : x));
     const shown = o.limit != null ? all.slice(0, o.limit) : all;
     let group: string | undefined;
+    let headId = "";
     shown.forEach(({ value, label, group: g }, i) => {
       if (g && g !== group) {
         const head = document.createElement("li");
         head.className = `${o.root}__group`;
+        head.id = headId = `${list.id}-g${i}`;
         head.setAttribute("role", "presentation");
         head.textContent = g;
         list.append(head);
@@ -85,6 +87,8 @@ export function listbox(o: ListboxOptions) {
       li.setAttribute("role", "option");
       li.dataset.value = value;
       li.setAttribute("aria-selected", String(o.isSelected?.(value) ?? false));
+      // The heading is not an option: screen readers hear the group as the option's description.
+      if (g) li.setAttribute("aria-describedby", headId);
       const at = q ? fold(label).indexOf(q) : -1;
       if (o.highlight && at >= 0) {
         const mark = document.createElement("mark");

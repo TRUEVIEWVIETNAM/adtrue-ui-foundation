@@ -50,7 +50,7 @@ if ($mode === 'table' || $mode === 'table-off') {
 if ($mode === 'pager') {
   $GLOBALS['adtrue_stub']['path'] = 'screens';
   $GLOBALS['adtrue_stub']['query'] = array('status' => 'online', 'page' => '4');
-  $GLOBALS['pager_page_array'] = array(4);
+  $GLOBALS['pager_page_array'] = array(isset($argv[2]) ? (int) $argv[2] : 4);
   $GLOBALS['pager_total'] = array(12);
   print theme('pager', array('adtrue_ui' => TRUE, 'quantity' => 5));
   // Second pager on the page, first page of 1: nothing to print.
@@ -84,6 +84,7 @@ if ($mode === 'menu' || $mode === 'menu-flat') {
   $GLOBALS['adtrue_stub']['query'] = $query;
   /** A project's count hook. */
   function screens_adtrue_ui_menu_count($link) {
+    if ($link['title'] === 'Thư viện media') return 3;
     return $link['href'] === 'playlists' ? 12 : NULL;
   }
   $GLOBALS['adtrue_stub']['hooks']['adtrue_ui_menu_count'] = array('screens_adtrue_ui_menu_count');

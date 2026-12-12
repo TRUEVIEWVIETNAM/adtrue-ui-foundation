@@ -25,6 +25,20 @@ export const multiselect: Behavior = {
       el.append(control);
     }
     native.hidden = true;
+    // A hidden select cannot show the browser's "please select" message, and the text input stays empty when tags
+    // are chosen: the input carries the select's validity instead (setCustomValidity), plus its error / hint links.
+    const wasRequired = native.required;
+    native.required = false;
+    if (wasRequired) input.setAttribute("aria-required", "true");
+    const mirrored = (["aria-describedby", "aria-invalid"] as const).filter((a) => native.hasAttribute(a) && !input.hasAttribute(a));
+    for (const a of mirrored) input.setAttribute(a, native.getAttribute(a)!);
+    const validate = () => {
+      if (!wasRequired) return;
+      native.required = true;
+      const message = native.validationMessage;
+      native.required = false;
+      input.setCustomValidity(message);
+    };
     const removeLabel = document.documentElement.lang.startsWith("vi") ? "Bỏ" : "Remove";
     const options = () => [...native.options];
     const renderTags = () => {
@@ -39,6 +53,7 @@ export const multiselect: Behavior = {
         btn.addEventListener("click", () => toggle(o.text));
         control.insertBefore(tag, input);
       }
+      validate();
     };
     const toggle = (text: string) => {
       const o = options().find((x) => x.text === text);
@@ -81,6 +96,10 @@ export const multiselect: Behavior = {
     return () => {
       controllers.delete(el);
       lb.destroy();
+      native.required = wasRequired;
+      input.setCustomValidity("");
+      if (wasRequired) input.removeAttribute("aria-required");
+      for (const a of mirrored) input.removeAttribute(a);
       input.removeEventListener("keydown", onKey);
       control.removeEventListener("click", onClick);
       control.querySelectorAll(".at-tag").forEach((t) => t.remove());

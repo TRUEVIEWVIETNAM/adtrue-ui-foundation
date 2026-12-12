@@ -12,6 +12,7 @@ export const tree: Behavior = {
   name: "tree",
   selector: "[data-at-tree]",
   attach(root) {
+    const ownRole = root.getAttribute("role");
     root.setAttribute("role", "tree");
     const items = () => [...root.querySelectorAll<HTMLElement>(".at-tree__label, .at-tree__leaf")];
     const visible = () => items().filter((it) => it.getClientRects().length > 0);
@@ -46,7 +47,9 @@ export const tree: Behavior = {
       for (const group of [...root.querySelectorAll<HTMLDetailsElement>(".at-tree__group")].reverse()) {
         const row = group.querySelector<HTMLElement>(":scope > .at-tree__label");
         const own = checkOf(row);
-        const kids = childRows(group).map(checkOf).filter((c): c is HTMLInputElement => !!c);
+        // Disabled boxes keep their state and do not count: a group is "all" when every box that can change is ticked.
+        const all = childRows(group).map(checkOf).filter((c): c is HTMLInputElement => !!c);
+        const kids = all.some((c) => !c.disabled) ? all.filter((c) => !c.disabled) : all;
         if (!row || !own || !kids.length) continue;
         const on = kids.filter((c) => c.checked && !c.indeterminate).length;
         const mixed = kids.some((c) => c.indeterminate);
@@ -65,6 +68,7 @@ export const tree: Behavior = {
       const group = c.parentElement?.matches(".at-tree__item") ? c.parentElement.querySelector(":scope > .at-tree__group") : null;
       if (group) {
         group.querySelectorAll<HTMLInputElement>(":scope > .at-tree__children .at-tree__check").forEach((x) => {
+          if (x.disabled) return;
           x.checked = c.checked;
           x.indeterminate = false;
         });
@@ -138,15 +142,33 @@ export const tree: Behavior = {
       } else return;
       e.preventDefault();
     };
+    // A form reset puts the boxes back after the event: roll the groups up once it is done.
+    const form = root.closest("form");
+    const onReset = () => setTimeout(() => checkMode && rollUp());
     root.addEventListener("keydown", onKey);
     root.addEventListener("toggle", sync, true);
     root.addEventListener("change", onCheck);
     root.addEventListener("click", onClick);
+    form?.addEventListener("reset", onReset);
     return () => {
       root.removeEventListener("keydown", onKey);
       root.removeEventListener("toggle", sync, true);
       root.removeEventListener("change", onCheck);
       root.removeEventListener("click", onClick);
+      form?.removeEventListener("reset", onReset);
+      // Give the markup back as the server wrote it (data-selected stays: it is the server's own mark).
+      root.removeAttribute("aria-multiselectable");
+      if (ownRole === null) root.removeAttribute("role");
+      else root.setAttribute("role", ownRole);
+      root.querySelectorAll(".at-tree__item, .at-tree__children, .at-tree__group").forEach((e) => e.removeAttribute("role"));
+      root.querySelectorAll<HTMLElement>(ROW).forEach((r) => {
+        for (const a of ["role", "aria-level", "aria-expanded", "aria-checked", "aria-selected", "tabindex"]) r.removeAttribute(a);
+      });
+      if (checkMode)
+        root.querySelectorAll<HTMLInputElement>(".at-tree__check").forEach((c) => {
+          c.removeAttribute("tabindex");
+          c.removeAttribute("aria-hidden");
+        });
     };
   },
 };

@@ -478,7 +478,7 @@ function ADTRUE_THEME_file($variables) {
     . '<label class="at-upload__zone" for="' . $id . '">' . ADTRUE_THEME_at_icon('upload', 24) . '<span class="at-upload__text">' . t('Drop a file here or') . ' <span class="at-upload__browse">' . t('choose a file') . '</span></span></label>'
     . '<input' . drupal_attributes($attributes) . '>'
     . '<p class="at-upload__error" id="' . $id . '-u" role="alert" hidden></p>'
-    . '<ul class="at-upload__list" aria-label="' . t('Selected files') . '"></ul>'
+    . '<ul class="at-upload__list" aria-label="' . check_plain(t('Selected files')) . '"></ul>'
     . '</div>';
 }
 
@@ -627,6 +627,13 @@ function ADTRUE_THEME_pager($variables) {
   $current = isset($pager_page_array[$element]) ? (int) $pager_page_array[$element] : 0;
   $first = max(0, min($current - (int) floor(($quantity - 1) / 2), $total - $quantity));
   $last = min($total - 1, $first + $quantity - 1);
+  // An ellipsis stands for two pages or more: next to a single hidden page, that page is shown instead.
+  if ($first === 2) {
+    $first = 1;
+  }
+  if ($last === $total - 3) {
+    $last = $total - 2;
+  }
   $items = '';
   if ($first > 0) {
     $items .= '<li><a class="at-pagination__page" href="' . check_plain(ADTRUE_THEME_at_pager_url(0, $element, $parameters)) . '">1</a></li>';
@@ -647,12 +654,12 @@ function ADTRUE_THEME_pager($variables) {
   $prev_icon = ADTRUE_THEME_at_icon('chevron-left', 16);
   $next_icon = ADTRUE_THEME_at_icon('chevron-right', 16);
   $prev = $current > 0
-    ? '<a class="at-pagination__prev" href="' . check_plain(ADTRUE_THEME_at_pager_url($current - 1, $element, $parameters)) . '" aria-label="' . t('Previous page') . '">' . $prev_icon . '</a>'
+    ? '<a class="at-pagination__prev" href="' . check_plain(ADTRUE_THEME_at_pager_url($current - 1, $element, $parameters)) . '" aria-label="' . check_plain(t('Previous page')) . '">' . $prev_icon . '</a>'
     : '<span class="at-pagination__prev" aria-hidden="true">' . $prev_icon . '</span>';
   $next = $current < $total - 1
-    ? '<a class="at-pagination__next" href="' . check_plain(ADTRUE_THEME_at_pager_url($current + 1, $element, $parameters)) . '" aria-label="' . t('Next page') . '">' . $next_icon . '</a>'
+    ? '<a class="at-pagination__next" href="' . check_plain(ADTRUE_THEME_at_pager_url($current + 1, $element, $parameters)) . '" aria-label="' . check_plain(t('Next page')) . '">' . $next_icon . '</a>'
     : '<span class="at-pagination__next" aria-hidden="true">' . $next_icon . '</span>';
-  return '<nav class="at-pagination" aria-label="' . t('Pages') . '">' . $prev . '<ol class="at-pagination__list">' . $items . '</ol>'
+  return '<nav class="at-pagination" aria-label="' . check_plain(t('Pages')) . '">' . $prev . '<ol class="at-pagination__list">' . $items . '</ol>'
     . '<span class="at-pagination__summary">' . t('Page @current of @total', array('@current' => $current + 1, '@total' => $total)) . '</span>' . $next . '</nav>';
 }
 
@@ -901,7 +908,7 @@ function ADTRUE_THEME_breadcrumb($variables) {
     }
     $items .= '<li class="at-breadcrumb__item">' . $link . '</li>';
   }
-  return '<nav class="at-breadcrumb" aria-label="' . t('You are here') . '"><ol class="at-breadcrumb__list">' . $items . '</ol></nav>';
+  return '<nav class="at-breadcrumb" aria-label="' . check_plain(t('You are here')) . '"><ol class="at-breadcrumb__list">' . $items . '</ol></nav>';
 }
 
 /**
