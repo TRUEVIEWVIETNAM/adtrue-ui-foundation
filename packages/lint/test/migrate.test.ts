@@ -220,8 +220,9 @@ describe("project classes, Drupal core classes and migration rules", () => {
     expect(all("p.tpl.php", '<div class="at-field form-item form-type-textfield form-item-name form-wrapper"></div>')).toEqual([]);
   });
 
-  it("form-wrapper kept on the at-stack of a Drupal form container is not reported; alone it is (F1)", () => {
+  it("form-wrapper kept next to an AdTRUE class (Drupal containers, fieldsets) is not reported; alone it is (F1)", () => {
     expect(all("p.tpl.php", '<div class="at-stack at-stack--gap-4 form-wrapper"></div>')).toEqual([]);
+    expect(all("p.tpl.php", '<details class="at-accordion__item form-wrapper"></details>')).toEqual([]);
     expect(legacyFindings("p.tpl.php", '<div class="form-wrapper"></div>')).toHaveLength(1);
   });
 

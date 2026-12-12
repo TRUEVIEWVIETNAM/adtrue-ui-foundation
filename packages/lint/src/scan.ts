@@ -240,7 +240,10 @@ function scanMarkup(file: string, raw: string): Finding[] {
   for (const m of icons) {
     if (ICON_NAMES.has(m[1])) continue;
     // A project sprite (adtrue-ui icons build) is another .svg file: its names are the project's own.
-    const url = /[^\s"'(=]*$/.exec(text.slice(Math.max(0, m.index! - 300), m.index!))![0];
+    // A cache-busting query (project-icons.svg?v=2) is not part of the file name.
+    const url = /[^\s"'(]*$/.exec(text.slice(Math.max(0, m.index! - 300), m.index!))![0]
+      .replace(/^[\w-]+=/, "")
+      .replace(/\?.*$/, "");
     if (/\.svg$/i.test(url) && !/(?:^|\/)sprite\.svg$/i.test(url)) continue;
     const { line, column } = position(text, m.index!);
     out.push(finding(file, "AT-ICON-01", line, column, `Icon "${m[1]}" is not in the AdTRUE sprite.`, iconFix(m[1])));

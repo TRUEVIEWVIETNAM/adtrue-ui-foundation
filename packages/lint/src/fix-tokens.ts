@@ -28,25 +28,52 @@ const VARS = new Map(
 
 const SPACING_PROP = /^(?:(?:margin|padding|inset|scroll-margin|scroll-padding)(?:-[a-z-]+)?|gap|row-gap|column-gap|top|right|bottom|left)$/;
 
-/** Apply `fn` to the parts of a value outside any parentheses (calc(), var(), url() stay as written). */
+/**
+ * Apply `fn` to the parts of a value outside parentheses, quoted strings and comments
+ * (calc(), var(), url(), quoted strings and CSS comments stay as written).
+ */
 function topLevel(value: string, fn: (part: string) => string): string {
   let out = "";
-  let depth = 0;
   let part = "";
-  for (const ch of value) {
-    if (depth === 0 && ch !== "(") part += ch;
-    else out += ch;
-    if (ch === "(") {
-      if (depth === 0) {
-        // The function name belongs with the parenthesis: leave it unchanged.
-        const name = /[\w-]*$/.exec(part)![0];
-        out = out.slice(0, -1) + fn(part.slice(0, part.length - name.length)) + name + "(";
-        part = "";
+  let i = 0;
+  const flush = () => {
+    out += fn(part);
+    part = "";
+  };
+  while (i < value.length) {
+    const ch = value[i];
+    if (ch === '"' || ch === "'") {
+      let j = i + 1;
+      while (j < value.length && value[j] !== ch) j += value[j] === "\\" ? 2 : 1;
+      flush();
+      out += value.slice(i, j + 1);
+      i = j + 1;
+    } else if (ch === "/" && value[i + 1] === "*") {
+      const j = value.indexOf("*/", i + 2);
+      const end = j === -1 ? value.length : j + 2;
+      flush();
+      out += value.slice(i, end);
+      i = end;
+    } else if (ch === "(") {
+      // The function name belongs with the parenthesis: leave it unchanged, with everything up to the matching ")".
+      const name = /[\w-]*$/.exec(part)![0];
+      part = part.slice(0, part.length - name.length);
+      flush();
+      let depth = 0;
+      let j = i;
+      for (; j < value.length; j++) {
+        if (value[j] === "(") depth++;
+        else if (value[j] === ")" && --depth === 0) break;
       }
-      depth++;
-    } else if (ch === ")") depth = Math.max(0, depth - 1);
+      out += name + value.slice(i, j + 1);
+      i = j + 1;
+    } else {
+      part += ch;
+      i++;
+    }
   }
-  return out + fn(part);
+  flush();
+  return out;
 }
 
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -72,11 +99,17 @@ function fixValue(decl: Declaration, notes: Note[]): string {
         const hit = scaleFor.find((t) => t.v === v);
         if (hit) return `${pre}var(${hit.cssVar})`;
         const near = [...scaleFor].sort((a, b) => Math.abs(a.v - v) - Math.abs(b.v - v) || a.v - b.v)[0];
+        // Under 2px: a hairline, not spacing; nothing useful to suggest.
+        if (near.v === 0) return m;
         notes.push({ line, text: `${prop}: ${n}px has no exact token; nearest ${near.cssVar} (${near.v}px), off by ${Math.abs(near.v - v)}px` });
         return m;
       });
     }
-    return p.replace(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi, (m) => {
+    return p.replace(/#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})\b/gi, (m) => {
+      if (m.length === 5 || m.length === 9) {
+        notes.push({ line, text: `${prop}: ${m} has alpha; not changed, use color-mix(in srgb, var(--at-color-…) N%, transparent)` });
+        return m;
+      }
       const h = hex6(m);
       const hits = COLORS.filter((c) => c.hex === h);
       if (hits.length === 1) return `var(${hits[0].cssVar})`;
@@ -96,10 +129,16 @@ export function fixTokens(text: string, file: string): { text: string; notes: No
   const notes: Note[] = [];
   const root = (/\.scss$/i.test(file) ? scss : postcss).parse(text, { from: file });
   root.walkDecls((decl) => {
-    // Token definitions (and overrides of them) stay as written.
-    if (decl.prop.startsWith("--at-")) return;
+    // Token definitions (and overrides of them) stay as written. Sass variables ($brand) feed Sass functions
+    // (darken(), mix()) that cannot take var(); interpolation (#{…}) is resolved by Sass: both stay as written.
+    if (decl.prop.startsWith("--at-") || decl.prop.startsWith("$") || decl.prop.startsWith("@") || decl.value.includes("#{")) return;
+    // A value with comments keeps them in raws.value.raw: rewrite that, so the comments survive.
+    const raw = (decl.raws as { value?: { value: string; raw: string } }).value;
     const next = fixValue(decl, notes);
-    if (next !== decl.value) decl.value = next;
+    if (next === decl.value) return;
+    const nextRaw = raw && raw.value === decl.value ? fixValue(Object.assign(decl.clone(), { value: raw.raw }), []) : undefined;
+    decl.value = next;
+    if (nextRaw !== undefined) (decl.raws as { value?: { value: string; raw: string } }).value = { value: next, raw: nextRaw };
   });
   return { text: root.toString(/\.scss$/i.test(file) ? scss.stringify : undefined), notes };
 }

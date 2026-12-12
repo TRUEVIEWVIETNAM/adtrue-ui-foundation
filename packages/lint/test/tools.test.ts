@@ -56,6 +56,8 @@ describe("adtrue-ui icons build (E1)", () => {
     const ids = (html: string) => scanFile("a.html", html).map((f) => f.ruleId);
     expect(ids('<svg class="at-icon" aria-hidden="true"><use href="/static/project-icons.svg#at-icon-brand-zalo"/></svg>')).not.toContain("AT-ICON-01");
     expect(ids('<svg class="at-icon" aria-hidden="true"><use href="/adtrue-ui/icons/sprite.svg#at-icon-brand-zalo"/></svg>')).toContain("AT-ICON-01");
+    expect(ids('<svg class="at-icon" aria-hidden="true"><use href="/static/project-icons.svg?v=2#at-icon-brand-zalo"/></svg>')).not.toContain("AT-ICON-01");
+    expect(ids('<svg class="at-icon" aria-hidden="true"><use href="/adtrue-ui/icons/sprite.svg?v=2#at-icon-brand-zalo"/></svg>')).toContain("AT-ICON-01");
     expect(ids('<svg class="at-icon" aria-hidden="true"><use href="#at-icon-brand-zalo"/></svg>')).toContain("AT-ICON-01");
   });
 
@@ -121,6 +123,36 @@ describe("adtrue-ui fix --tokens (E2)", () => {
     expect(r.stdout).toMatch(/6px.*--at-space-1.*2px/);
     expect(r.stdout).toMatch(/#5b3cc4.*--at-color-primary/);
     expect(r.stdout).toMatch(/#123456.*nearest/);
+  });
+
+  it("SCSS variables and interpolation, strings and comments survive (review)", () => {
+    const dir = tmp();
+    const src = `$brand: #f3f5f9;
+.a {
+  color: darken($brand, 10%);
+  margin: 8px /* note */ 16px;
+  content: "#f3f5f9";
+  padding: #{$gap} 8px;
+  border-color: #F3F5F9;
+}
+`;
+    writeFileSync(join(dir, "a.scss"), src);
+    const r = run(dir, "fix", "--tokens", dir, "--write");
+    expect(r.status).toBe(0);
+    const out = readFileSync(join(dir, "a.scss"), "utf8");
+    expect(out).toContain("$brand: #f3f5f9;");
+    expect(out).toContain("margin: var(--at-space-2) /* note */ var(--at-space-4);");
+    expect(out).toContain('content: "#f3f5f9";');
+    expect(out).toContain("padding: #{$gap} 8px;");
+    expect(out).toContain("border-color: var(--at-color-bg);");
+  });
+
+  it("8-digit hex and sub-pixel values: a note, no change", () => {
+    const dir = tmp();
+    writeFileSync(join(dir, "a.css"), ".a { color: #5b3cc480; padding: 1.5px; }\n");
+    const r = run(dir, "fix", "--tokens", dir);
+    expect(r.stdout).toMatch(/#5b3cc480.*alpha/);
+    expect(r.stdout).not.toMatch(/1\.5px.*--at-space-0/);
   });
 
   it("a second run changes nothing", () => {

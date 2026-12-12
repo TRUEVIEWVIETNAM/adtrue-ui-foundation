@@ -197,7 +197,23 @@ function module_invoke_all($hook) {
   }
   return $out;
 }
-function menu_tree_page_data($menu_name) { return $GLOBALS['adtrue_stub']['menu_tree'][$menu_name]; }
+/** Like core: every link, access checked. */
+function menu_tree_all_data($menu_name) { return $GLOBALS['adtrue_stub']['menu_tree'][$menu_name]; }
+/** Like core: children only for links in the active trail (or marked expanded), so other branches come back without 'below'. */
+function menu_tree_page_data($menu_name) { return stub_prune_tree($GLOBALS['adtrue_stub']['menu_tree'][$menu_name]); }
+function stub_prune_tree($tree) {
+  foreach ($tree as $k => $branch) {
+    $tree[$k]['below'] = stub_tree_has_path($branch['below']) ? stub_prune_tree($branch['below']) : array();
+  }
+  return $tree;
+}
+function stub_tree_has_path($tree) {
+  foreach ((array) $tree as $branch) {
+    if ($branch['link']['href'] === current_path() || stub_tree_has_path($branch['below'])) return TRUE;
+  }
+  return FALSE;
+}
+function decode_entities($text) { return html_entity_decode($text, ENT_QUOTES, 'UTF-8'); }
 /** Like core: the active sort column from ?order, else the header's default. */
 function tablesort_init($header) {
   $q = drupal_get_query_parameters();

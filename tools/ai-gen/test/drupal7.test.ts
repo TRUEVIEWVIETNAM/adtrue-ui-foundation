@@ -351,6 +351,10 @@ describe("Drupal 7 recipe, Cloud feedback batch 2 group F", () => {
     expect(items[1].hasAttribute("open")).toBe(true);
     expect(items[0].querySelector("summary.at-accordion__control")!.textContent).toContain("Nâng cao");
     expect(items[0].querySelector(".at-accordion__panel #edit-advanced-code")).toBeTruthy();
+    // #states toggles closest(".form-wrapper") of the fieldset's id: the item carries it, with the fieldset's own classes and description.
+    expect(items[0].id).toBe("edit-advanced");
+    expect([...items[0].classList]).toEqual(expect.arrayContaining(["form-wrapper", "my-adv"]));
+    expect(items[0].querySelector(".at-accordion__panel")!.textContent).toContain("Chỉ cho quản trị.");
     const actions = d.querySelector(".at-form-actions")!;
     expect(actions.classList.contains("form-actions")).toBe(true);
     expect(actions.querySelectorAll("button").length).toBe(2);
@@ -380,9 +384,11 @@ describe("Drupal 7 recipe, Cloud feedback batch 2 group F", () => {
     expect(sort.getAttribute("href")).toContain("sort=desc");
     const first = table.querySelectorAll("tbody tr")[0];
     expect(first.classList.contains("draggable")).toBe(true);
-    expect([...first.querySelectorAll("td")].map((c) => c.getAttribute("data-label"))).toEqual(["Tên", "Trạng thái", "Lượt phát"]);
+    expect([...first.querySelectorAll("td")].map((c) => c.getAttribute("data-label"))).toEqual(["Tên", "Trạng thái & lỗi", "Lượt phát"]);
     expect(first.querySelectorAll("td")[2].classList.contains("num")).toBe(true);
     expect(table.querySelectorAll("tbody tr")[1].querySelector('td[data-label="Tên"] a[href="/screens/2"]')).toBeTruthy();
+    // A cell whose data is a render array is rendered (core's _theme_table_cell).
+    expect(table.querySelector('td[data-label="Lượt phát"] [data-test="render-array"]')).toBeTruthy();
     const rowHead = table.querySelectorAll("tbody tr")[2].querySelector("th")!;
     expect(rowHead.getAttribute("scope")).toBe("row");
     const empty = d.querySelectorAll("table.at-table")[1].querySelector("tbody td")!;
@@ -446,6 +452,23 @@ describe("Drupal 7 recipe, Cloud feedback batch 2 group F", () => {
     expect(playlists.querySelector(".at-sidebar__count")!.textContent).toBe("12");
     expect(nav.textContent).not.toContain("Ẩn");
     expect(nav.querySelectorAll('[aria-current="page"]').length).toBe(1);
+  });
+
+  it("F2 (review): sections show on every page, also outside their branch (the whole tree is loaded)", () => {
+    const d = doc(php("render-f.php", "menu", "playlists", ""));
+    expect([...d.querySelectorAll(".at-sidebar__section")].map((s) => s.textContent)).toEqual(["Nội dung", "Thiết bị"]);
+    expect(d.querySelector("details.at-sidebar__group")).toBeTruthy();
+  });
+
+  it("F2 (review): extra query keys (paging, sorting, filters) keep the matching link current", () => {
+    const d = doc(php("render-f.php", "menu", "media", "type=video&page=2&sort=asc"));
+    expect([...d.querySelectorAll('[aria-current="page"]')].map((a) => a.textContent)).toEqual(["Video"]);
+  });
+
+  it("F2 (review): a detail page under a menu path marks that link and opens its group", () => {
+    const d = doc(php("render-f.php", "menu", "media/123", ""));
+    expect([...d.querySelectorAll('[aria-current="page"]')].map((a) => a.textContent)).toEqual(["Tất cả"]);
+    expect(d.querySelector("details.at-sidebar__group")!.hasAttribute("open")).toBe(true);
   });
 
   it("F2: without adtrue_ui_menu the flat main menu still renders", () => {

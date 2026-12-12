@@ -73,7 +73,7 @@ function ComboboxSelect({ options, value, defaultValue, onValueChange, className
   );
   return (
     <div ref={ref} className="at-combobox" data-at-combobox="">
-      <select className="at-input at-combobox__native" id={id ? `${id}-native` : undefined} name={name} required={required} disabled={disabled} form={form} defaultValue={value ?? defaultValue ?? ""}>
+      <select className="at-input at-combobox__native" id={id ? `${id}-native` : undefined} name={name} disabled={disabled} form={form} defaultValue={value ?? defaultValue ?? ""}>
         <option value="">{placeholder ?? ""}</option>
         {grouped(options).map((g, i) =>
           g.group ? (
@@ -92,6 +92,8 @@ function ComboboxSelect({ options, value, defaultValue, onValueChange, className
         autoComplete="off"
         placeholder={placeholder}
         disabled={disabled}
+        // The select is hidden: the browser shows "please fill in" on the visible input (empty when nothing is chosen).
+        required={required}
         role="combobox"
         aria-autocomplete="list"
         aria-controls={listId}

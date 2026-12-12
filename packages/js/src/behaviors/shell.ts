@@ -143,7 +143,7 @@ export const shell: Behavior = {
       if (activeTarget === target) hideTip();
     };
 
-    // Rail flyouts for sidebar groups (details.at-sidebar__group): hover / focus opens, leaving / Esc closes.
+    // Rail flyouts for sidebar groups (details.at-sidebar__group): hover / focus / click opens, leaving / Esc closes.
     let flyout: { group: HTMLDetailsElement; wasOpen: boolean; stop: () => void } | null = null;
     let flyoutTimer: number | undefined;
     // Focus returned to the summary by Esc must not reopen the flyout.
@@ -198,13 +198,14 @@ export const shell: Behavior = {
       hideFlyout();
     };
     const onGroupClick = (e: MouseEvent) => {
-      // In the rail the summary opens the flyout, it does not unfold the group inside the narrow bar.
+      // In the rail the summary opens the flyout, it does not unfold the group inside the narrow bar. A click only
+      // opens: the hover or focus just before it (mouse, tap, Tab then Enter) has opened it already, and a toggle
+      // would close it again. Leaving, focus moving out and Esc close it.
       const summary = e.target instanceof Element ? e.target.closest("summary") : null;
       const group = groupOf(summary);
       if (!summary || !group || !isRail()) return;
       e.preventDefault();
-      if (flyout?.group === group) hideFlyout();
-      else showFlyout(group);
+      showFlyout(group);
     };
     const onGroupKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && flyout && flyout.group.contains(e.target as Node)) {

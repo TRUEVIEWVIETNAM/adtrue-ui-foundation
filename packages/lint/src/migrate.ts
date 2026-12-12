@@ -159,8 +159,8 @@ export function legacyFindings(file: string, raw: string, ctx?: MigrateContext):
   const tokens = (value: string, offset: number) => {
     const words = [...blankExpr(value).matchAll(/[A-Za-z][\w-]*/g)];
     // Drupal's own field classes stay next to at-field: misc/states.js and autocomplete find fields by them.
-    // form-wrapper also stays on the at-stack the recipe makes of a form container.
-    const field = words.some((m) => m[0] === "at-field" || m[0] === "at-stack");
+    // form-wrapper also stays next to any AdTRUE class (the recipe's containers and fieldsets): #states finds it.
+    const field = words.some((m) => m[0].startsWith("at-"));
     for (const m of words) if (!(field && DRUPAL_FIELD_CLASSES.has(m[0]))) report(m[0], offset + m.index!);
   };
   const literalTokens = (from: number, to: number) => {

@@ -77,6 +77,15 @@ function attachSelect(el: HTMLElement, native: HTMLSelectElement) {
     input.id = ownId;
   } else if (!ownId && label && !input.hasAttribute("aria-label")) input.setAttribute("aria-label", label);
   native.hidden = true;
+  // A hidden control cannot show the browser's "please fill in" message: required (and the field's
+  // error / hint links) move to the visible input, which is empty exactly when nothing is chosen.
+  const wasRequired = native.required;
+  if (wasRequired) {
+    native.required = false;
+    input.required = true;
+  }
+  const mirrored = (["aria-describedby", "aria-invalid"] as const).filter((a) => native.hasAttribute(a) && !input.hasAttribute(a));
+  for (const a of mirrored) input.setAttribute(a, native.getAttribute(a)!);
   const vi = document.documentElement.lang.startsWith("vi");
   const moreLabel = el.getAttribute("data-at-more-label") || (vi ? "Gõ thêm để thu hẹp ({n} kết quả nữa)" : "Type more to narrow down ({n} more)");
 
@@ -129,6 +138,11 @@ function attachSelect(el: HTMLElement, native: HTMLSelectElement) {
     input.removeEventListener("blur", onBlur);
     native.removeEventListener("change", onNativeChange);
     native.hidden = false;
+    if (wasRequired) {
+      native.required = true;
+      input.required = false;
+    }
+    for (const a of mirrored) input.removeAttribute(a);
     if (!adopted) {
       input.remove();
       if (ownId) native.id = ownId;

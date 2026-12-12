@@ -2,6 +2,7 @@
 /**
  * Renders the theme functions added for Cloud feedback batch 2, group F.
  * Arg 1: form | form-off | table | table-off | pager | menu | menu-flat
+ * menu: arg 2 is the current path (default media), arg 3 the current query string (default type=video).
  */
 require __DIR__ . '/stub.php';
 require __DIR__ . '/../../templates/recipes/drupal7/template.php';
@@ -12,7 +13,7 @@ if ($mode === 'form' || $mode === 'form-off') {
   $form = array(
     'pass' => array('#type' => 'password', '#title' => 'Mật khẩu', '#required' => TRUE, '#description' => 'Ít nhất 8 ký tự.'),
     'media' => array('#type' => 'file', '#title' => 'File media', '#description' => 'MP4 hoặc PNG.'),
-    'advanced' => array('#type' => 'fieldset', '#title' => 'Nâng cao <img src=x onerror=alert(1)>', '#collapsible' => TRUE, '#collapsed' => TRUE,
+    'advanced' => array('#type' => 'fieldset', '#title' => 'Nâng cao <img src=x onerror=alert(1)>', '#collapsible' => TRUE, '#collapsed' => TRUE, '#description' => 'Chỉ cho quản trị.', '#attributes' => array('class' => array('my-adv')),
       'code' => array('#type' => 'textfield', '#title' => 'Mã nội bộ')),
     'open' => array('#type' => 'fieldset', '#title' => 'Lịch', '#collapsible' => TRUE,
       'from' => array('#type' => 'textfield', '#title' => 'Từ ngày')),
@@ -30,11 +31,11 @@ if ($mode === 'form' || $mode === 'form-off') {
 if ($mode === 'table' || $mode === 'table-off') {
   $GLOBALS['adtrue_stub']['query'] = array('status' => 'online', 'order' => 'Tên', 'sort' => 'asc');
   $vars = array(
-    'header' => array(array('data' => 'Tên', 'field' => 'name'), '<span>Trạng thái</span>', array('data' => 'Lượt phát', 'field' => 'plays')),
+    'header' => array(array('data' => 'Tên', 'field' => 'name'), '<span>Trạng thái &amp; lỗi</span>', array('data' => 'Lượt phát', 'field' => 'plays')),
     'rows' => array(
       array('data' => array('LED 01', 'Online', array('data' => '1.204', 'class' => array('num'))), 'class' => array('draggable')),
       array(l('LCD 02', 'screens/2'), 'Offline', '0'),
-      array(array('data' => 'Kiosk 03', 'header' => TRUE), 'Online', '87'),
+      array(array('data' => 'Kiosk 03', 'header' => TRUE), 'Online', array('data' => array('#markup' => '<span data-test="render-array">87</span>'))),
     ),
     'caption' => 'Danh sách màn hình',
     'attributes' => array('id' => 'screens-table'),
@@ -78,8 +79,9 @@ if ($mode === 'menu' || $mode === 'menu-flat') {
       array('link' => $link('Màn hình', 'screens', array('options' => array('attributes' => array('data-icon' => 'device-desktop')))), 'below' => array()),
     )),
   );
-  $GLOBALS['adtrue_stub']['path'] = 'media';
-  $GLOBALS['adtrue_stub']['query'] = array('type' => 'video');
+  $GLOBALS['adtrue_stub']['path'] = isset($argv[2]) ? $argv[2] : 'media';
+  parse_str(isset($argv[3]) ? $argv[3] : 'type=video', $query);
+  $GLOBALS['adtrue_stub']['query'] = $query;
   /** A project's count hook. */
   function screens_adtrue_ui_menu_count($link) {
     return $link['href'] === 'playlists' ? 12 : NULL;

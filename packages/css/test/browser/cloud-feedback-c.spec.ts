@@ -68,6 +68,32 @@ test.describe("sidebar groups (C1)", () => {
     await expect(page.locator(".at-sidebar__group > summary")).toBeFocused();
     expect(await page.locator(".at-sidebar__group").evaluate((e) => (e as HTMLDetailsElement).open)).toBe(false);
   });
+  test("rail: a click or tap on the summary opens the flyout (the hover before it does not make it close); Enter keeps it open", async ({ page }) => {
+    await open(page, "app-shell", "basic.html", 1000, true);
+    await page.locator(".at-sidebar__nav").evaluate((n, g) => n.insertAdjacentHTML("beforeend", g), GROUP);
+    const sub = page.locator(".at-sidebar__group .at-sidebar__sub");
+    await page.locator(".at-sidebar__group > summary").click();
+    await expect(sub).toBeVisible();
+    await page.waitForTimeout(400);
+    await expect(sub).toBeVisible();
+    // The click focused the summary: the flyout stays until focus leaves the group (a click elsewhere).
+    await page.mouse.click(600, 700);
+    await expect(sub).toBeHidden();
+    await page.locator(".at-sidebar__group > summary").focus();
+    await page.keyboard.press("Enter");
+    await expect(sub).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(sub).toBeHidden();
+  });
+
+  test("a flyout open when the shell leaves the rail closes", async ({ page }) => {
+    await open(page, "app-shell", "basic.html", 1000, true);
+    await page.locator(".at-sidebar__nav").evaluate((n, g) => n.insertAdjacentHTML("beforeend", g), GROUP);
+    await page.locator(".at-sidebar__group > summary").hover();
+    await expect(page.locator(".at-sidebar__group[data-at-flyout]")).toHaveCount(1);
+    await page.setViewportSize({ width: 1300, height: 800 });
+    await expect(page.locator(".at-sidebar__group[data-at-flyout]")).toHaveCount(0);
+  });
 });
 
 test.describe("media video, audio and status (C2)", () => {
@@ -105,6 +131,27 @@ test.describe("combobox from a <select> (C3)", () => {
     }, SELECT(n));
   };
   const input = (page: Page) => page.locator("#f .at-combobox__input");
+
+  test("a required select: the visible input carries required, so an empty choice blocks submit with a message on the input; destroy puts it back", async ({ page }) => {
+    await open(page, "combobox", "basic.html", 1280, true);
+    await page.evaluate(() => {
+      document.querySelector("main")!.insertAdjacentHTML(
+        "beforeend",
+        '<form id="r"><label for="req">Vị trí</label><div class="at-combobox" data-at-combobox><select class="at-input at-combobox__native" id="req" name="loc" required aria-describedby="req-e" aria-invalid="true"><option value="">Chọn</option><option value="a">A</option></select></div><p id="req-e">Chọn một vị trí.</p></form>',
+      );
+      (window as any).AdtrueUI.init(document.querySelector("#r"));
+    });
+    const inp = page.locator("#r .at-combobox__input");
+    await expect(inp).toHaveJSProperty("required", true);
+    await expect(inp).toHaveAttribute("aria-describedby", "req-e");
+    await expect(inp).toHaveAttribute("aria-invalid", "true");
+    expect(await page.locator("#r select").evaluate((s) => (s as HTMLSelectElement).required)).toBe(false);
+    expect(await page.evaluate(() => (document.querySelector("#r") as HTMLFormElement).checkValidity())).toBe(false);
+    // The browser's message goes to a control it can focus: the input.
+    expect(await inp.evaluate((i) => (i as HTMLInputElement).validity.valueMissing)).toBe(true);
+    await page.evaluate(() => (window as any).AdtrueUI.destroy(document.querySelector("#r")));
+    expect(await page.locator("#r select").evaluate((s) => (s as HTMLSelectElement).required)).toBe(true);
+  });
 
   test("builds a text input from the select; the select keeps the value and is submitted", async ({ page }) => {
     await mount(page);

@@ -417,17 +417,28 @@ function ADTRUE_THEME_fieldset($variables) {
     return ADTRUE_THEME_at_fallback('fieldset', $variables);
   }
   // #collapsible: an accordion item (a native <details>, no collapse.js needed); open unless #collapsed, or when a field inside has an error.
+  $description = !empty($element['#description']) ? '<p>' . $element['#description'] . '</p>' : '';
+  $children = $description . $element['#children'];
+  // The fieldset's id, its own classes and core's form-wrapper: #states (misc/states.js) toggles
+  // closest('.form-wrapper') of that id.
+  $own = isset($element['#attributes']) ? $element['#attributes'] : array();
+  $own['id'] = $element['#id'];
   if (!empty($element['#collapsible'])) {
+    $attributes = ADTRUE_THEME_at_classes($own, array('at-accordion__item'));
+    $attributes['class'][] = trim(ADTRUE_THEME_at_core_classes(array(), TRUE));
     $open = empty($element['#collapsed']) || strpos($element['#children'], 'aria-invalid="true"') !== FALSE ? ' open' : '';
     $title = isset($element['#title']) ? ADTRUE_THEME_at_title($element) : '';
-    return '<div class="at-accordion"><details class="at-accordion__item" id="' . $element['#id'] . '"' . $open . '><summary class="at-accordion__control">' . $title . ADTRUE_THEME_at_icon('chevron-down', 16) . '</summary><div class="at-accordion__panel at-stack at-stack--gap-4">' . $element['#children'] . '</div></details></div>';
+    return '<div class="at-accordion"><details' . drupal_attributes($attributes) . $open . '><summary class="at-accordion__control">' . $title . ADTRUE_THEME_at_icon('chevron-down', 16) . '</summary><div class="at-accordion__panel at-stack at-stack--gap-4">' . $children . '</div></details></div>';
   }
-  $body = '<div class="at-card__body at-stack at-stack--gap-4">' . $element['#children'] . '</div>';
+  $attributes = ADTRUE_THEME_at_classes($own, array('at-card'));
+  $attributes['class'][] = trim(ADTRUE_THEME_at_core_classes(array(), TRUE));
+  $body = '<div class="at-card__body at-stack at-stack--gap-4">' . $children . '</div>';
   if (!isset($element['#title']) || $element['#title'] === '') {
-    return '<section class="at-card">' . $body . '</section>';
+    return '<section' . drupal_attributes($attributes) . '>' . $body . '</section>';
   }
   $id = $element['#id'] . '-t';
-  return '<section class="at-card" aria-labelledby="' . $id . '"><header class="at-card__header"><h2 class="at-card__title" id="' . $id . '">' . ADTRUE_THEME_at_title($element) . '</h2></header>' . $body . '</section>';
+  $attributes['aria-labelledby'] = $id;
+  return '<section' . drupal_attributes($attributes) . '><header class="at-card__header"><h2 class="at-card__title" id="' . $id . '">' . ADTRUE_THEME_at_title($element) . '</h2></header>' . $body . '</section>';
 }
 
 /**
@@ -512,6 +523,10 @@ function ADTRUE_THEME_at_cell($cell) {
     return array($cell, array());
   }
   $data = isset($cell['data']) ? $cell['data'] : '';
+  // Like core's _theme_table_cell(): a render array (a weight select, operation links) is rendered.
+  if (is_array($data)) {
+    $data = drupal_render($data);
+  }
   unset($cell['data'], $cell['field'], $cell['sort']);
   return array($data, $cell);
 }
@@ -550,7 +565,7 @@ function ADTRUE_THEME_table($variables) {
     }
     $span = isset($cell_attributes['colspan']) ? max(1, (int) $cell_attributes['colspan']) : 1;
     for ($i = 0; $i < $span; $i++) {
-      $labels[] = trim(strip_tags($text));
+      $labels[] = trim(decode_entities(strip_tags($text)));
     }
     $cell_attributes['scope'] = 'col';
     $head .= '<th' . drupal_attributes($cell_attributes) . '>' . $data . '</th>';
@@ -671,8 +686,8 @@ function ADTRUE_THEME_preprocess(&$variables, $hook) {
 /**
  * Implements template_preprocess_page(): sidebar entries for page.tpl.php ($adtrue_nav), and the page's primary local action.
  *
- * With variable_set('adtrue_ui_menu', '<menu name>') the sidebar is built from that menu's tree
- * (menu_tree_page_data(), see ADTRUE_THEME_at_menu_tree()); without it, from the flat $main_menu as before.
+ * With variable_set('adtrue_ui_menu', '<menu name>') the sidebar is built from that menu's whole tree
+ * (menu_tree_all_data(), access checked; see ADTRUE_THEME_at_menu_tree()); without it, from the flat $main_menu as before.
  * Menu links set their icon with the 'data-icon' attribute (an icon name from
  * ai/tokens.md, Icons). Links that still carry a Font Awesome name ('data-fa')
  * are mapped by the pairs in ADTRUE_THEME_at_menu_icon() below (fa-* icon names are not
@@ -682,7 +697,9 @@ function ADTRUE_THEME_preprocess(&$variables, $hook) {
 function ADTRUE_THEME_preprocess_page(&$variables) {
   $menu = variable_get('adtrue_ui_menu', '');
   if ($menu !== '') {
-    $variables['adtrue_nav'] = ADTRUE_THEME_at_menu_tree(menu_tree_page_data($menu));
+    // menu_tree_all_data(), not menu_tree_page_data(): the latter loads children only along the active trail,
+    // so sections and groups would change shape from page to page.
+    $variables['adtrue_nav'] = ADTRUE_THEME_at_menu_tree(menu_tree_all_data($menu));
   }
   else {
     $items = array();
@@ -713,7 +730,7 @@ function ADTRUE_THEME_preprocess_page(&$variables) {
 }
 
 /**
- * Sidebar entries from a menu tree (menu_tree_page_data()), up to three levels:
+ * Sidebar entries from a menu tree (menu_tree_all_data()), up to three levels:
  *   - a top-level link with children is a section heading (at-sidebar__section) followed by its children;
  *   - a second-level link with children is a group (at-sidebar__group, open when it holds the current page)
  *     whose children are subitems (at-sidebar__subitem); a group's own path is not a link, so repeat it as
@@ -794,38 +811,47 @@ function ADTRUE_THEME_at_menu_href($link) {
 }
 
 /**
- * The mlid of the current link: among links to the current path, the one whose query equals the current
- * query wins, else one without a query. Several links to one path with different queries
- * (media?type=video, media?type=image) thus mark only the one shown.
+ * The mlid of the current link, one at most:
+ *   - a link to the current path whose query is part of the current query wins, the one with the most
+ *     matching keys first (media?type=video stays current on media?type=video&page=2&sort=asc, and
+ *     beats the query-less media link);
+ *   - else, on a page below a link's path (media/123 under media), the link with the longest path
+ *     and no query.
  */
 function ADTRUE_THEME_at_menu_active($tree) {
   $query = drupal_get_query_parameters();
-  ksort($query);
-  $exact = NULL;
-  $plain = NULL;
+  $path = current_path();
+  $best = NULL;
+  $score = -1;
   $stack = (array) $tree;
   while ($stack) {
     $branch = array_shift($stack);
     $link = $branch['link'];
-    if (!empty($link['hidden'])) {
-      continue;
-    }
-    $here = $link['href'] === '<front>' ? drupal_is_front_page() : $link['href'] === current_path();
-    if ($here) {
-      $own = isset($link['options']['query']) ? (array) $link['options']['query'] : array();
-      ksort($own);
-      if ($own && $own == $query && $exact === NULL) {
-        $exact = $link['mlid'];
-      }
-      elseif (!$own && $plain === NULL) {
-        $plain = $link['mlid'];
-      }
-    }
     if (!empty($branch['below'])) {
       $stack = array_merge($stack, (array) $branch['below']);
     }
+    if (!empty($link['hidden']) || $link['href'] === '<nolink>') {
+      continue;
+    }
+    $own = isset($link['options']['query']) ? (array) $link['options']['query'] : array();
+    $here = $link['href'] === '<front>' ? drupal_is_front_page() : $link['href'] === $path;
+    if ($here && array_intersect_assoc($own, $query) == $own) {
+      $s = 100000 + count($own);
+    }
+    elseif (!$own && $link['href'] !== '<front>' && strpos($path, $link['href'] . '/') === 0) {
+      $s = strlen($link['href']);
+    }
+    else {
+      continue;
+    }
+    // Ties go to the deeper link (the tree is walked level by level): a group's own path is repeated as its
+    // first child ("All media"), which is the link that is shown.
+    if ($s >= $score) {
+      $score = $s;
+      $best = $link['mlid'];
+    }
   }
-  return $exact !== NULL ? $exact : $plain;
+  return $best;
 }
 
 /**
