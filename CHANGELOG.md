@@ -34,6 +34,7 @@ Hai đợt góp ý từ việc migrate AdTRUE Cloud (Drupal 7) sang AdTRUE UI: c
 - **Biến `--adtrue-*`:** thêm ánh xạ cho `cyan`, `orange`, `pink`, `flat-fill`, `flat-fill-hover`, `flat-shadow`.
 - **Class Drupal được giữ:** không báo `form-item`, `form-wrapper` cạnh class `at-`, và `form-file` cạnh `at-upload__input`.
 - **AT-ICON-01:** chỉ kiểm tra tham chiếu tới `sprite.svg` của AdTRUE UI; sprite riêng của dự án (kể cả có `?v=…`) không bị báo.
+- **AT-FONT-01 khi migrate:** quy tắc ghi rõ Tabler được nạp cạnh AdTRUE UI trong lúc migrate theo `recipes/migrate-from-tabler-bootstrap.md`; bước cuối của recipe gỡ nó, và `check` vẫn báo thẻ nạp Tabler tới lúc đó (danh sách việc còn lại).
 
 **CLI mới**
 
@@ -62,7 +63,12 @@ Hai đợt góp ý từ việc migrate AdTRUE Cloud (Drupal 7) sang AdTRUE UI: c
   - List: `a.at-list__body` (cả dòng là link);
   - Grid: `--main-aside` / `--aside-main`;
   - chế độ tương phản cao có outline cho mục đang chọn và focus.
+- **Form:**
+  - legend của nhóm radio-card, checkbox-card, chip, radio, checkbox có `float: none`: reboot của Bootstrap / Tabler không còn biến legend thành một ô lưới, đẩy thẻ đầu sang cột 2;
+  - `at-field__hint` / `at-field__error` là một đoạn chữ, chỉ thành hàng flex khi có icon (`:has(> .at-icon)`), nên `<em>`, `<strong>`, link trong mô tả (như `%placeholder` của Drupal) không còn bị tách cột;
+  - trong hàng lọc (`at-stack--row`), field chứa select (hoặc select đứng riêng) rộng tối đa `16rem`; `select.md` ghi "trong hàng lọc luôn bọc `at-field`".
 - **Bảng:**
+  - JS của bảng tự hiện `.at-table__toolbar` và `.at-table__columns` mang `data-at-js-only` (trước đây chỉ nút thu gọn sidebar tự hiện);
   - tiêu đề sắp xếp mặc định theo link `?sort=…` (sắp xếp tại chỗ: `data-at-sort="client"` / `clientSort`);
   - từ 768px `at-table-wrap` cuộn ngang;
   - thêm `at-table--sticky-last-col` (React `stickyLastCol`);
@@ -76,7 +82,7 @@ Hai đợt góp ý từ việc migrate AdTRUE Cloud (Drupal 7) sang AdTRUE UI: c
 **Recipe Drupal 7 và tài liệu AI**
 
 - **Trang:**
-  - `page.tpl.php` có skip link;
+  - `page.tpl.php` có skip link, và bọc breadcrumb, messages, page header, tabs trong `at-stack` để các khối đầu trang có khoảng cách;
   - sidebar 3 cấp dựng từ toàn bộ cây menu (`menu_tree_all_data()`, biến `adtrue_ui_menu`), có số đếm qua `hook_adtrue_ui_menu_count()`;
   - mục đang chọn khớp khi query của link nằm trong query hiện tại, nếu không thì theo đường dẫn cha.
 - **Form:**
@@ -101,6 +107,7 @@ Hai đợt góp ý từ việc migrate AdTRUE Cloud (Drupal 7) sang AdTRUE UI: c
   - tiêu đề sắp xếp đi theo link; bảng nào đang sắp xếp tại chỗ thì cần thêm `data-at-sort="client"` hoặc `clientSort`.
 - Hàng đang kéo không còn mờ (đủ tương phản).
 - Nút mở menu hiện con trỏ tay.
+- Select trong hàng lọc rộng tối đa `16rem`; hint và error của field không còn là hàng flex khi không có icon.
 - `AppShell` của React có thêm skip link, tắt bằng `skipLink={false}`.
 - Recipe Drupal:
   - nút là `<button>` thay vì `<input>`: CSS hoặc JS của dự án nhắm `input[type=submit]` cần đổi;
