@@ -10,6 +10,105 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.16.0 (2026-12-12)
+
+Hai đợt góp ý từ việc migrate AdTRUE Cloud (Drupal 7) sang AdTRUE UI: checker chọn file và đọc class đúng hơn, thêm component cho màn vận hành, CLI dựng sprite icon và thay token, recipe Drupal 7 đầy đủ hơn.
+
+**Checker (`adtrue-ui check`)**
+
+- **Chọn file:**
+  - bỏ qua `*.min.css`, `*.min.js` và thư mục `libraries/`;
+  - bỏ qua file `.css` / `.js` có giấy phép vendor (`/*!`, `@license`, `@preserve` trong 1 KB đầu), cuối kết quả in số file đã bỏ qua;
+  - thêm `--ignore <glob>` (lặp được) và file `.adtrue-uiignore`;
+  - đọc `.inc`, `.module`, `.install`, `.theme` như `.php`;
+  - file truyền thẳng vẫn được quét.
+- **Đọc class:**
+  - `--migrate` quét chuỗi HTML của jQuery và `addClass` / `classList` trong `.js`;
+  - biến PHP nối trong chuỗi class không còn bị đọc thành class;
+  - `style="--x: <?php … ?>"` không bị báo AT-STYLE-01;
+  - chỉ báo class `adtrue-*` có thật của theme cũ.
+- **Icon cũ:** `--migrate` báo icon Material (`material-symbols-*`, `material-icons*`) kèm tên Tabler thay thế. `migrate-map.json` có thêm 203 tên Material và 120 tên Font Awesome 4.
+- **Bỏ qua có chủ đích:**
+  - comment `adtrue-ui-ignore-next-line [RULE-ID …]` bỏ finding ở dòng kế tiếp; rule mới `AT-IGNORE-01` báo rule ID không tồn tại;
+  - comment `adtrue-ui: legacy-theme` hoặc mục `[legacy]` trong `.adtrue-uiignore` đếm riêng code của theme cũ, không tính lỗi.
+- **Biến `--adtrue-*`:** thêm ánh xạ cho `cyan`, `orange`, `pink`, `flat-fill`, `flat-fill-hover`, `flat-shadow`.
+- **Class Drupal được giữ:** không báo `form-item`, `form-wrapper` cạnh class `at-`, và `form-file` cạnh `at-upload__input`.
+- **AT-ICON-01:** chỉ kiểm tra tham chiếu tới `sprite.svg` của AdTRUE UI; sprite riêng của dự án (kể cả có `?v=…`) không bị báo.
+
+**CLI mới**
+
+- `adtrue-ui icons build (--names a,b | --scan <paths>) --out <file>`: dựng sprite riêng của dự án (`#at-icon-<tên>`, nét 1.5) từ `@tabler/icons` mà dự án tự cài. `--scan` gom tên đang dùng và tên Tabler thay icon cũ; tên không có trong Tabler được báo rồi bỏ qua.
+- `adtrue-ui fix --tokens <paths> [--write]`: thay px, hex và `var(--adtrue-*)` khớp đúng một token trong CSS / SCSS. Biến Sass, `#{…}`, chuỗi và comment được giữ nguyên. Giá trị gần đúng, hex có alpha và màu trùng nhiều token chỉ được báo.
+
+**Component**
+
+- **Mới:**
+  - `at-skip-link` (React `SkipLink`; `AppShell` tự in skip link tới `#content`);
+  - `at-form-actions` (React `FormActions`, có `--sticky`);
+  - `drag-handle` (`at-drag-handle`, icon mới `grip-vertical`), với trạng thái `[data-dragging]`, `[data-drop-target]`, `[data-drop="before|after|inside"]` cho dòng bảng, `at-list__item`, `at-tree__item`;
+  - `schedule`: lịch phát 24 giờ theo làn (React `Schedule`, `ScheduleLane`, `ScheduleBlock`).
+- **Sidebar nhiều cấp:** `details.at-sidebar__group`, `at-sidebar__sub`, `at-sidebar__subitem`. Khi thu gọn (rail), hover, focus hoặc bấm mở flyout bên phải; Esc đóng và trả focus. React `SidebarGroup`, `SidebarSubitem`.
+- **Combobox một giá trị:** từ `select.at-combobox__native` (có `optgroup`); tìm bỏ dấu; tối đa 100 dòng; gõ đúng tên một lựa chọn rồi rời ô thì chọn nó; `required` và thông báo lỗi chuyển sang ô nhập; tên nhóm đọc kèm option. React `Combobox` nhận `{ value, label, group? }` và prop `mode`.
+- **Multiselect từ `<select required>`:** ô nhập báo lỗi khi chưa chọn.
+- **Tree:** chế độ tick (`data-at-tree-check`: tick cả nhánh, bỏ qua ô disable, cập nhật khi reset form), chế độ chọn một (`data-at-tree-select="single"`), `at-tree__count`, `at-tree__actions`.
+- **Chart:** `at-chart--heatmap` (bậc màu primary, bảng ẩn cho trình đọc màn hình) và `at-chart--tiles` (ô trạng thái). React `ChartCells`, `ChartCell`.
+- **Media:** `video` / `audio` trong khung, lớp trạng thái `--processing` / `--error`. React `MediaVideo`, `MediaAudio`, `MediaStatus`.
+- **Timepicker có giây:** `data-seconds` (React `seconds`); giờ gõ tay được chuẩn hoá khi rời ô.
+- **Khác:**
+  - Tabs: nút lọc `aria-pressed`, `at-tabs--flush`;
+  - Chip: dạng nút / link (`ChipButton`, `ChipLink`);
+  - Segmented: dạng link (`nav.at-segmented`);
+  - Progress: màu `--success | --warning | --danger | --info`;
+  - List: `a.at-list__body` (cả dòng là link);
+  - Grid: `--main-aside` / `--aside-main`;
+  - chế độ tương phản cao có outline cho mục đang chọn và focus.
+- **Bảng:**
+  - tiêu đề sắp xếp mặc định theo link `?sort=…` (sắp xếp tại chỗ: `data-at-sort="client"` / `clientSort`);
+  - từ 768px `at-table-wrap` cuộn ngang;
+  - thêm `at-table--sticky-last-col` (React `stickyLastCol`);
+  - tiêu đề cột được xuống dòng.
+- **JS:** `AdtrueUI.confirm({ title, text, danger, ok, cancel })` trả `Promise<boolean>`.
+- **Token và icon:**
+  - `--at-color-chart-1-on` … `-8-on` (chữ trên nền màu biểu đồ);
+  - `--at-pattern-hatch` (sọc);
+  - `adtrue-icons.css` riêng có `--at-icon-<tên>` cho mọi icon, cùng class `.at-icon-mask` trong `adtrue.css`.
+
+**Recipe Drupal 7 và tài liệu AI**
+
+- **Trang:**
+  - `page.tpl.php` có skip link;
+  - sidebar 3 cấp dựng từ toàn bộ cây menu (`menu_tree_all_data()`, biến `adtrue_ui_menu`), có số đếm qua `hook_adtrue_ui_menu_count()`;
+  - mục đang chọn khớp khi query của link nằm trong query hiện tại, nếu không thì theo đường dẫn cha.
+- **Form:**
+  - nút FAPI là `<button>`; local action đầu tiên là nút filled;
+  - theme function mới cho `password`, `file`, `container`, fieldset `#collapsible` (accordion);
+  - fieldset giữ id, class, `form-wrapper` và mô tả cho `#states`;
+  - wrapper `at-field` giữ class `form-item` của core.
+- **Bảng và phân trang:**
+  - `theme('table')` / `theme('pager')` opt-in ra `at-table` và `at-pagination`; ô bảng nhận render array;
+  - `adtrue_ui.js` đổi tay nắm tabledrag thành `at-drag-handle`.
+- **Tài liệu AI:**
+  - pattern AI mới `operations-dashboard`;
+  - recipe migrate có mục "Remove Tabler".
+
+**Thay đổi giao diện**
+
+- Link chỉ mang class của host (ví dụ `active` của Drupal) dùng màu `--at-color-link`.
+- Link trong sidebar, alert filled và vùng brand của trang đăng nhập dùng màu chữ của vùng đó, có gạch chân.
+- Bảng:
+  - từ 768px, bảng cuộn trong khung của nó;
+  - tiêu đề cột dài xuống dòng, nên độ rộng cột có thể đổi vài pixel;
+  - tiêu đề sắp xếp đi theo link; bảng nào đang sắp xếp tại chỗ thì cần thêm `data-at-sort="client"` hoặc `clientSort`.
+- Hàng đang kéo không còn mờ (đủ tương phản).
+- Nút mở menu hiện con trỏ tay.
+- `AppShell` của React có thêm skip link, tắt bằng `skipLink={false}`.
+- Recipe Drupal:
+  - nút là `<button>` thay vì `<input>`: CSS hoặc JS của dự án nhắm `input[type=submit]` cần đổi;
+  - local action đầu tiên của trang thành nút filled.
+- Checker:
+  - dự án dùng icon Material sẽ thấy thêm finding;
+  - dự án có thư viện vendor sẽ thấy bớt finding.
+
 ## 1.15.1 (2026-12-11)
 
 Logo và nút Thu gọn của thanh bên không còn trôi khỏi màn hình khi menu dài.
