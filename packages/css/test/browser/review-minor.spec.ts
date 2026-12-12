@@ -86,3 +86,22 @@ test("combobox options of an optgroup carry the group name as their description 
   await expect(page.locator("#g .at-combobox__option").first()).toHaveAccessibleDescription("Hà Nội");
   await expect(page.locator("#g .at-combobox__option").last()).toHaveAccessibleDescription("Đà Nẵng");
 });
+
+test("combobox from a select: typing an option's name (any case, no diacritics) and leaving picks it; other text reverts (review)", async ({ page }) => {
+  await open(page, "combobox", "basic.html");
+  await mount(
+    page,
+    '<form id="b"><label for="bl">Vị trí</label><div class="at-combobox" data-at-combobox><select class="at-input at-combobox__native" id="bl" name="loc"><option value="">Chọn</option><option value="a">Vincom Bà Triệu</option><option value="b">Big C</option></select></div><button type="button">x</button></form>',
+    "#b",
+  );
+  const input = page.locator("#b .at-combobox__input");
+  const value = () => page.evaluate(() => new FormData(document.querySelector("#b") as HTMLFormElement).get("loc"));
+  await input.fill("vincom ba trieu");
+  await page.locator("#b button").focus();
+  expect(await value()).toBe("a");
+  await expect(input).toHaveValue("Vincom Bà Triệu");
+  await input.fill("vincom");
+  await page.locator("#b button").focus();
+  expect(await value()).toBe("a");
+  await expect(input).toHaveValue("Vincom Bà Triệu");
+});

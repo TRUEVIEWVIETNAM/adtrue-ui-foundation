@@ -341,9 +341,13 @@ describe("Drupal 7 recipe, Cloud feedback batch 2 group F", () => {
     expect(pass.hasAttribute("required")).toBe(true);
     const file = d.querySelector('input[type="file"]')!;
     expect(file.getAttribute("name")).toBe("files[media]");
-    expect(file.className).toBe("at-upload__input");
+    // core's form-file stays: modules' scripts (file.js, ajax uploads) find the input by it.
+    expect(file.className).toBe("at-upload__input form-file");
     const upload = file.closest(".at-upload[data-at-upload]")!;
     expect(upload.querySelector(`label.at-upload__zone[for="${file.id}"]`)).toBeTruthy();
+    // One sentence for translators, the "choose" part as a placeholder.
+    expect(upload.querySelector(".at-upload__text")!.textContent).toBe("Drop a file here or choose a file");
+    expect(upload.querySelector(".at-upload__text > .at-upload__browse")!.textContent).toBe("choose a file");
     expect(upload.querySelector(".at-upload__list")).toBeTruthy();
     const items = [...d.querySelectorAll(".at-accordion > details.at-accordion__item")];
     expect(items.length).toBe(2);

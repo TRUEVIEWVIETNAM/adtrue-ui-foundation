@@ -136,7 +136,7 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `form-select` | class | drupal7 | `at-select__control` | Drupal select class (FAPI); wrap in at-select. |
 | `form-checkbox` | class | drupal7 | `at-checkbox__input` | Drupal checkbox class (FAPI). |
 | `form-radio` | class | drupal7 | `at-radio__input` | Drupal radio class (FAPI). |
-| `form-file` | class | drupal7 | `at-upload__input` | Use the file-upload component around it. |
+| `form-file` | class | drupal7 | `at-upload__input` | Use the file-upload component around it. The Drupal 7 recipe keeps form-file next to at-upload__input (file.js and AJAX uploads find the input by it); check does not report it there. |
 | `form-autocomplete` | class | drupal7 | `at-combobox__input` | Drupal autocomplete: use the combobox component. |
 | `form-required` | class | drupal7 | `at-field--required` | On the field wrapper, not on the label text. |
 | `description` | class | drupal7 | `at-field__hint` | Drupal field description; link with aria-describedby. |

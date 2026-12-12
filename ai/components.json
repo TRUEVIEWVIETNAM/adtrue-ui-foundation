@@ -6089,6 +6089,12 @@
             "description": "Strings: free text with suggestions (a <datalist>). Objects: one value from the list (a hidden <select> submits `value` under `name`; text that is not an option is reverted)."
           },
           {
+            "name": "mode",
+            "type": "\"text\" | \"select\"",
+            "required": false,
+            "description": "\"text\" or \"select\". Left out, it follows the first option, so an empty list (options still loading) gives the text form and the field changes form when they arrive: set it when the options can start empty."
+          },
+          {
             "name": "value",
             "type": "string",
             "required": false,

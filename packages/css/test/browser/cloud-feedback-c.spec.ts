@@ -310,7 +310,10 @@ test.describe("drag handle and drag states (C6)", () => {
   test("dragging rows are lifted; drop targets draw a primary line before or after", async ({ page }) => {
     await open(page, "drag-handle", "states.html");
     const primary = await token(page, "--at-color-primary");
-    expect(await css(page, ".at-table tr[data-dragging]", "opacity")).not.toBe("1");
+    // Lifted without opacity: muted text on a faded row would fall under 4.5:1 (review).
+    for (const sel of [".at-table tr[data-dragging]", ".at-list__item[data-dragging]", ".at-tree__item[data-dragging] > .at-tree__leaf, .at-tree__item[data-dragging] > .at-tree__group > .at-tree__label"])
+      if (await page.locator(sel).count()) expect(await css(page, sel, "opacity")).toBe("1");
+    expect(await css(page, ".at-table tr[data-dragging] > td", "background-color")).toBe(await token(page, "--at-color-bg"));
     expect(await css(page, '.at-table tr[data-drop="before"] > td', "box-shadow")).toContain(primary);
     expect(await css(page, '.at-table tr[data-drop="before"] > td', "box-shadow")).toContain("inset");
     expect(await css(page, '.at-list__item[data-drop="after"]', "box-shadow")).toContain(primary);

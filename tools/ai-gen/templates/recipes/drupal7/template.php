@@ -465,7 +465,8 @@ function ADTRUE_THEME_file($variables) {
     return ADTRUE_THEME_at_fallback('file', $variables);
   }
   element_set_attributes($element, array('id', 'name', 'size'));
-  $attributes = ADTRUE_THEME_at_classes($element['#attributes'], array('at-upload__input'));
+  // core's form-file stays: file.js and AJAX uploads find the input by it.
+  $attributes = ADTRUE_THEME_at_classes($element['#attributes'], array('at-upload__input', 'form-file'));
   $attributes['type'] = 'file';
   if (!empty($element['#required'])) {
     $attributes['required'] = 'required';
@@ -475,7 +476,7 @@ function ADTRUE_THEME_file($variables) {
   // The upload's own message (file too large, wrong type) comes from adtrue.js.
   $attributes['aria-describedby'] = trim((isset($attributes['aria-describedby']) ? $attributes['aria-describedby'] : '') . ' ' . $id . '-u');
   return '<div class="at-upload" data-at-upload>'
-    . '<label class="at-upload__zone" for="' . $id . '">' . ADTRUE_THEME_at_icon('upload', 24) . '<span class="at-upload__text">' . t('Drop a file here or') . ' <span class="at-upload__browse">' . t('choose a file') . '</span></span></label>'
+    . '<label class="at-upload__zone" for="' . $id . '">' . ADTRUE_THEME_at_icon('upload', 24) . '<span class="at-upload__text">' . t('Drop a file here or !choose', array('!choose' => '<span class="at-upload__browse">' . t('choose a file') . '</span>')) . '</span></label>'
     . '<input' . drupal_attributes($attributes) . '>'
     . '<p class="at-upload__error" id="' . $id . '-u" role="alert" hidden></p>'
     . '<ul class="at-upload__list" aria-label="' . check_plain(t('Selected files')) . '"></ul>'

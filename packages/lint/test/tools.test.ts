@@ -29,6 +29,16 @@ describe("adtrue-ui icons build (E1)", () => {
     expect(r.stdout).toContain("2 icon");
   });
 
+  it("--scan: an unknown name found in the files is a warning, the rest is built (review)", () => {
+    const dir = tmp();
+    writeFileSync(join(dir, "page.html"), '<svg class="at-icon"><use href="/i/sprite.svg#at-icon-pencil"/></svg><svg class="at-icon"><use href="/i/sprite.svg#at-icon-no-such-icon-xyz"/></svg>');
+    const out = join(dir, "p.svg");
+    const r = run(withTabler, "icons", "build", "--scan", dir, "--out", out);
+    expect(r.status).toBe(0);
+    expect(r.stderr).toContain("no-such-icon-xyz");
+    expect(readFileSync(out, "utf8")).toContain('id="at-icon-pencil"');
+  });
+
   it("an unknown name fails with the name", () => {
     const r = run(withTabler, "icons", "build", "--names", "home,no-such-icon-xyz", "--out", join(tmp(), "s.svg"));
     expect(r.status).toBe(1);
@@ -145,6 +155,18 @@ describe("adtrue-ui fix --tokens (E2)", () => {
     expect(out).toContain('content: "#f3f5f9";');
     expect(out).toContain("padding: #{$gap} 8px;");
     expect(out).toContain("border-color: var(--at-color-bg);");
+  });
+
+  it("a hex shared by many tokens: a short list, the ones that fit the property first (review)", () => {
+    const dir = tmp();
+    writeFileSync(join(dir, "a.css"), ".a { background: #fff; }\n.b { border-color: #fff; }\n");
+    const r = run(dir, "fix", "--tokens", dir);
+    const [bg, border] = r.stdout.split("\n").filter((l) => l.includes("#fff"));
+    expect(bg).toMatch(/several tokens \(--at-color-surface[,)]/);
+    expect(bg).toMatch(/\+\d+ more/);
+    expect(bg).not.toContain("chart-1-on");
+    // No border token is white: the surface (a gap ring) comes first.
+    expect(border).toMatch(/several tokens \(--at-color-surface[,)]/);
   });
 
   it("8-digit hex and sub-pixel values: a note, no change", () => {

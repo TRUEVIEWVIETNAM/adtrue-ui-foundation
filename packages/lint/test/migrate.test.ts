@@ -223,6 +223,8 @@ describe("project classes, Drupal core classes and migration rules", () => {
   it("form-wrapper kept next to an AdTRUE class (Drupal containers, fieldsets) is not reported; alone it is (F1)", () => {
     expect(all("p.tpl.php", '<div class="at-stack at-stack--gap-4 form-wrapper"></div>')).toEqual([]);
     expect(all("p.tpl.php", '<details class="at-accordion__item form-wrapper"></details>')).toEqual([]);
+    expect(all("p.tpl.php", '<input class="at-upload__input form-file" type="file">')).toEqual([]);
+    expect(all("p.tpl.php", '<input class="at-input form-file" type="file">').map((f) => f.message)).toEqual([expect.stringContaining("form-file")]);
     expect(legacyFindings("p.tpl.php", '<div class="form-wrapper"></div>')).toHaveLength(1);
   });
 

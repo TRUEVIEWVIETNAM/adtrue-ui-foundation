@@ -65,12 +65,18 @@ export function runIconsBuild(args: string[], cwd: string): number {
     process.stderr.write(`adtrue-ui icons build: path not found: ${missingPaths.join(", ")}\n`);
     return 2;
   }
-  const all = [...new Set([...(names ?? []), ...scanIconNames(scan.map((p) => resolve(cwd, p)))])].sort();
-  const unknown = all.filter((n) => !existsSync(join(source, `${n}.svg`)));
+  const known = (n: string) => existsSync(join(source, `${n}.svg`));
+  // A name given with --names must exist. A name found by --scan may be a typo or a project's own icon:
+  // it is reported and the sprite is built from the rest.
+  const unknown = (names ?? []).filter((n) => !known(n));
   if (unknown.length) {
     process.stderr.write(`adtrue-ui icons build: not a Tabler Icons outline name: ${unknown.join(", ")}\n`);
     return 1;
   }
+  const scanned = scanIconNames(scan.map((p) => resolve(cwd, p)));
+  const skipped = [...new Set(scanned.filter((n) => !known(n)))].sort();
+  if (skipped.length) process.stderr.write(`adtrue-ui icons build: warning: not a Tabler Icons outline name, left out: ${skipped.join(", ")}\n`);
+  const all = [...new Set([...(names ?? []), ...scanned.filter(known)])].sort();
   const file = resolve(cwd, out);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, buildSprite(all, source));

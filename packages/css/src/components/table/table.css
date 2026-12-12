@@ -358,12 +358,10 @@
     z-index: 2;
   }
 }
-/* Drag and drop (at-drag-handle): the page's script sets the states on rows. */
-.at-table tr[data-dragging] {
-  opacity: 0.72;
-}
+/* Drag and drop (at-drag-handle): the page's script sets the states on rows. The moving row is told apart by its
+   background, not opacity: faded muted text would fall under 4.5:1. */
 .at-table tr[data-dragging] > td {
-  background-color: var(--at-color-surface);
+  background-color: var(--at-color-bg);
 }
 .at-table tr[data-drop-target]:not([data-drop]) > td,
 .at-table tr[data-drop="before"] > td {

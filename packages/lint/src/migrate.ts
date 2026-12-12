@@ -92,8 +92,13 @@ const FAMILIES: MigrateEntry[] = [
 ];
 const family = (name: string) => FAMILIES.find((f) => name.startsWith(f.from.slice(0, -1)));
 
-/** Drupal core field classes the migration recipe keeps on the at-field wrapper. */
-const DRUPAL_FIELD_CLASSES = new Set(["form-item", "form-wrapper"]);
+/** Drupal core classes the migration recipe keeps, and the AdTRUE class each one may sit next to. */
+const DRUPAL_KEPT_CLASSES: Record<string, RegExp> = {
+  "form-item": /^at-/,
+  "form-wrapper": /^at-/,
+  // file.js and AJAX uploads find the input by it.
+  "form-file": /^at-upload__input$/,
+};
 
 /** Blank out template expressions (PHP, Blade, Go, JSX) so their contents are never read as classes. */
 const blankExpr = (s: string) => s.replace(/<\?(?:php|=)?[\s\S]*?\?>|\{\{[\s\S]*?\}\}|\{[^{}]*\}/g, (m) => " ".repeat(m.length));
@@ -160,8 +165,9 @@ export function legacyFindings(file: string, raw: string, ctx?: MigrateContext):
     const words = [...blankExpr(value).matchAll(/[A-Za-z][\w-]*/g)];
     // Drupal's own field classes stay next to at-field: misc/states.js and autocomplete find fields by them.
     // form-wrapper also stays next to any AdTRUE class (the recipe's containers and fieldsets): #states finds it.
-    const field = words.some((m) => m[0].startsWith("at-"));
-    for (const m of words) if (!(field && DRUPAL_FIELD_CLASSES.has(m[0]))) report(m[0], offset + m.index!);
+    // form-file stays on the at-upload__input the recipe makes of a file element.
+    const kept = (name: string) => DRUPAL_KEPT_CLASSES[name] && words.some((w) => DRUPAL_KEPT_CLASSES[name].test(w[0]));
+    for (const m of words) if (!kept(m[0])) report(m[0], offset + m.index!);
   };
   const literalTokens = (from: number, to: number) => {
     for (const s of literals(text, from, to)) tokens(blankVars(s.value), s.offset);

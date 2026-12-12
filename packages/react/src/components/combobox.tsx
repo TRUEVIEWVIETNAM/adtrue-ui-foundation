@@ -16,13 +16,19 @@ export interface ComboboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
    * Objects: one value from the list (a hidden <select> submits `value` under `name`; text that is not an option is reverted).
    */
   options: string[] | ComboboxOption[];
+  /**
+   * "text" or "select". Left out, it follows the first option, so an empty list (options still loading) gives the
+   * text form and the field changes form when they arrive: set it when the options can start empty.
+   */
+  mode?: "text" | "select";
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
 }
 /** Type to filter suggestions (diacritic-insensitive). Give it an id + <label for>, or aria-label. */
-export function Combobox({ options, ...rest }: ComboboxProps) {
-  return options.length && typeof options[0] === "object" ? <ComboboxSelect options={options as ComboboxOption[]} {...rest} /> : <ComboboxText options={options as string[]} {...rest} />;
+export function Combobox({ options, mode, ...rest }: ComboboxProps) {
+  const select = mode ? mode === "select" : options.length > 0 && typeof options[0] === "object";
+  return select ? <ComboboxSelect options={options as ComboboxOption[]} {...rest} /> : <ComboboxText options={options as string[]} {...rest} />;
 }
 
 function ComboboxText({ options, value, defaultValue, onValueChange, className, ...rest }: Omit<ComboboxProps, "options"> & { options: string[] }) {

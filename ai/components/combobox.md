@@ -116,6 +116,7 @@ export default function Example() {
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `options` | `string[] \| ComboboxOption[]` | yes | Strings: free text with suggestions (a <datalist>). Objects: one value from the list (a hidden <select> submits `value` under `name`; text that is not an option is reverted). |
+| `mode` | `"text" \| "select"` | no | "text" or "select". Left out, it follows the first option, so an empty list (options still loading) gives the text form and the field changes form when they arrive: set it when the options can start empty. |
 | `value` | `string` | no |  |
 | `defaultValue` | `string` | no |  |
 | `onValueChange` | `(value: string) => void` | no |  |

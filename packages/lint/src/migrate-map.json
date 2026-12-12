@@ -279,7 +279,7 @@
    "kind": "class",
    "source": "drupal7",
    "to": "at-upload__input",
-   "note": "Use the file-upload component around it."
+   "note": "Use the file-upload component around it. The Drupal 7 recipe keeps form-file next to at-upload__input (file.js and AJAX uploads find the input by it); check does not report it there."
   },
   {
    "from": "form-autocomplete",

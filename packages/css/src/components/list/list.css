@@ -93,7 +93,6 @@
   z-index: 1;
   background-color: var(--at-color-surface);
   box-shadow: var(--at-shadow-md);
-  opacity: 0.86;
 }
 .at-list__item[data-drop-target]:not([data-drop]),
 .at-list__item[data-drop="before"] {

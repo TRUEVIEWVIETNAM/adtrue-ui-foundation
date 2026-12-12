@@ -123,7 +123,11 @@ function attachSelect(el: HTMLElement, native: HTMLSelectElement) {
   });
   const onClick = () => lb.open(input.value);
   const onBlur = () => {
-    if (input.value.trim() === "" && [...native.options].some((o) => o.value === "")) choose("");
+    const text = fold(input.value.trim());
+    if (text === "" && [...native.options].some((o) => o.value === "")) return choose("");
+    // Text that names exactly one option (any case, with or without diacritics) picks it; anything else reverts.
+    const named = text ? items().filter((it) => fold(it.label) === text) : [];
+    if (named.length === 1) choose(named[0].value);
     else sync();
   };
   const onNativeChange = () => sync();

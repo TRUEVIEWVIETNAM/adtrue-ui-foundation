@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -41,6 +41,20 @@ describe("icon sprite (Tabler Icons outline)", () => {
 describe("icons as CSS (C7)", async () => {
   const { buildIconsCss } = await import("../scripts/sprite");
   const css = buildIconsCss(names, source);
+
+  it("no sprite name collides with a variable adtrue.css owns (--at-icon-size, --at-icon-btn-*) (review)", () => {
+    const src = join(__dirname, "..", "..", "css", "src");
+    const own = new Set<string>();
+    const walk = (dir: string) => {
+      for (const e of readdirSync(dir, { withFileTypes: true })) {
+        if (e.isDirectory()) walk(join(dir, e.name));
+        else if (e.name.endsWith(".css")) for (const m of readFileSync(join(dir, e.name), "utf8").replace(/\/\*[^]*?\*\//g, "").matchAll(/--at-icon-[\w-]+/g)) own.add(m[0]);
+      }
+    };
+    walk(src);
+    expect(own.has("--at-icon-size")).toBe(true);
+    expect(names.filter((n) => own.has(`--at-icon-${n}`))).toEqual([]);
+  });
 
   it("one --at-icon-<name> data URI per sprite icon", () => {
     for (const n of names) expect(css.match(new RegExp(`--at-icon-${n}: url\\("data:image/svg\\+xml,`, "g")), n).toHaveLength(1);

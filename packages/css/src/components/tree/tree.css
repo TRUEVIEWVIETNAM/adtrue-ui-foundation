@@ -143,7 +143,6 @@
 .at-tree__item[data-dragging] > .at-tree__group > .at-tree__label {
   background-color: var(--at-color-surface);
   box-shadow: var(--at-shadow-md);
-  opacity: 0.86;
 }
 .at-tree__item[data-drop-target]:not([data-drop]) > .at-tree__leaf,
 .at-tree__item[data-drop-target]:not([data-drop]) > .at-tree__group > .at-tree__label,

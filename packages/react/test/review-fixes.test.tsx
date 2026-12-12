@@ -3,11 +3,20 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { Button, CommandPalette, SidebarItem } from "../src";
+import { Button, Combobox, CommandPalette, SidebarItem } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 describe("review fixes", () => {
+  it("Combobox mode=\"select\" with no options yet renders the select form (options load later)", () => {
+    const html = renderToStaticMarkup(<Combobox mode="select" options={[]} id="loc" name="location" required />);
+    expect(html).toContain('<select class="at-input at-combobox__native"');
+    expect(html).toContain('name="location"');
+    expect(html).not.toContain("<datalist");
+    // And the reverse: plain strings never switch it to select.
+    expect(renderToStaticMarkup(<Combobox mode="text" options={[]} aria-label="Tìm" />)).toContain("<datalist");
+  });
+
   it("CommandPalette item JSON cannot close the script tag", () => {
     const html = renderToStaticMarkup(
       <CommandPalette id="cp" items={[{ label: "</script><img src=x onerror=alert(1)>", href: "/x" }]} />,
