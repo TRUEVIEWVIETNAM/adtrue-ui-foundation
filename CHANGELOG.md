@@ -10,6 +10,66 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.17.0 (2026-12-15)
+
+Đợt 3 góp ý từ việc migrate AdTRUE Cloud (mục 16, 42, 43, 51–82): sửa lỗi bố cục và overlay, thêm component cho màn danh sách và cài đặt (quick filter, section nav, swatch, metric), checker đọc được nhiều code Drupal hơn, tài liệu chỉ rõ khi nào dùng tabs, segmented hay quick filter.
+
+**Component mới**
+
+- `at-quick-filter` (React `QuickFilter`, `QuickFilterItem`, `QuickFilterMore`; behavior `quick-filter`): hàng chọn một bộ lọc của danh sách, mỗi mục có số đếm. Mục cao 36px (`--sm` 32px, điện thoại 44px); số đếm có tone dùng nền nhạt; mục bằng 0 có viền đứt; `--scroll` cuộn ngang trên điện thoại. Dùng thay `at-tabs--pills` khi lựa chọn có số đếm hoặc nhiều hơn 5. (70, 81)
+- `at-section-nav` (React `SectionNav`, `SectionNavLink`; behavior `section-nav`): mục lục cho trang cài đặt dài. Từ 1024px là cột dính bên trái, trên điện thoại là một hàng link; JS đánh dấu phần đang xem. (76)
+- `at-swatch` (React `SwatchPicker`): chọn một trong 8 màu phân loại bằng radio gốc, có vòng chọn, dấu check và tên màu cho trình đọc màn hình. (78)
+- `at-metric` (React `Metric`): một con số lớn kèm nhãn, tổng và mức thay đổi trong thân thẻ; `at-metric--display` cỡ 40px. Dùng thay `at-stats` một mục trong thẻ có padding.
+
+**Token, JS và bảng**
+
+- `--at-font-size-display` (40px), `--at-line-height-display` (1.2).
+- Màu phân loại `--at-color-category-1` … `-8` và `--at-color-category-on` (trắng): giống nhau ở chế độ sáng và tối, chữ trắng đạt 4.5:1 trên mọi màu, dành cho màu người dùng tự chọn (lưu chỉ số 1–8, không lưu mã màu).
+- `AdtrueUI.alert({ title, text, danger, ok })` thay `window.alert()`. Promise của `alert` và `confirm` resolve sau khi dialog đã đóng hẳn.
+- `AdtrueUI.init()` / `destroy()` nhận đối tượng jQuery, NodeList hoặc mảng; behavior mẫu Drupal 7 không còn chặn AJAX của Form API, tay nắm `tabledrag` được dựng lại sau AJAX. (64)
+- Bảng:
+  - `td.at-table__empty` (React `TableCell kind="empty"`) cho dòng "chưa có dữ liệu";
+  - `at-table__num--success | --warning | --danger` (React `TableCell tone`) tô màu con số;
+  - `at-pagination--start` (React `<Pagination align="start">`) canh trái ở mọi cỡ màn hình. (73)
+- Schedule: ví dụ khối theo màu phân loại.
+
+**Sửa lỗi**
+
+- Sidebar: flyout của nhóm khi thu gọn không còn bị nội dung trang đè; flyout dài cuộn bên trong. (67)
+- Link: luật màu link của AdTRUE UI có độ ưu tiên 0, nên luật của dự án luôn thắng; vùng nền tối vẫn giữ màu link đủ tương phản. (68, 43)
+- Bảng ghim cột: menu ⋮ đang mở nổi trên các dòng sau. (51) Bảng nhiều cột cuộn ngang thay vì bóp chữ thành từng ký tự. (16)
+- Trong `at-stack` và `at-grid`, gap là khoảng cách duy nhất: page header, breadcrumb, field (kể cả field là con duy nhất của `div.form-item`), pagination và tabs không có panel bỏ margin trên dưới. (71, 72)
+- Radio không còn tô màu theo `:indeterminate`. (74)
+- `at-table__sub` nhường `display` cho class đi cùng (`at-stack--row`). (75)
+- Menu, popover, listbox nằm trên sidebar và topbar; lịch khoảng ngày mở từ mép trái của trường. (77)
+- Mở menu ở dòng cuối của bảng cuộn không còn làm thanh cuộn nháy. (79)
+- Bấm nhãn của date picker, date range picker, time picker chỉ focus vào ô, không làm lịch đóng rồi mở lại. (80)
+
+**Checker (`adtrue-ui check`)**
+
+- `--migrate` nhận ra họ `box-*` của AdminLTE và lưới `col-*` của Bootstrap trong `#markup` / `#prefix`. (57)
+- AT-ARIA-01 đọc được thuộc tính đặt sau đoạn nối chuỗi PHP trong thẻ. (52)
+- Rule mới AT-MIGRATE-03 (cảnh báo, chỉ ở `--migrate`): class cũ trong mảng chuỗi, họ class nối chuỗi, thuộc tính class chỉ dựng từ biến. (60, 66)
+- Khối `adtrue-ui: legacy-start` … `legacy-end` được đếm riêng như theme cũ. (55)
+- `--migrate` có trường `scope` (tên hàm) và in 5 file nhiều finding nhất. (56)
+- Bỏ qua thư viện theo tên file (`select2.js`, `daterangepicker.css`…); mục `[foreign]` trong `.adtrue-uiignore`; mẫu thư mục khớp mọi file bên dưới. (53, 58)
+
+**Tài liệu và tài liệu AI**
+
+- Tabs: tabs không có panel cần `at-tabs--flush`. (54) Ví dụ "Tabs in a toolbar" là tabs các phần của một mục; khoảng thời gian (7 / 14 / 30 ngày) chuyển sang ví dụ mới "Range in a toolbar" của segmented. `ai/decision-tree.md`: khoảng thời gian hoặc kiểu xem dùng segmented, lọc danh sách có số đếm dùng quick filter, các phần của một mục dùng tabs, trang dài dùng section nav. (82)
+- Search: `aria-label` đặt trên khối `role="search"`. (59)
+- Principles: thanh công cụ chỉ có icon; button-group có ví dụ "Record pager"; React `DropdownMenu` có prop `icon`. (69)
+- Pattern settings: form dài một nút Lưu dùng section nav.
+- Recipe migrate: xoá nhánh theme cũ trước, rồi mới đổi class phần còn chạy. (56)
+
+**Thay đổi giao diện**
+
+- `--at-z-dropdown` đổi từ 1000 lên 1200 (trên sidebar và topbar 1100, dưới dialog 1300).
+- Khối trong `at-stack` / `at-grid` không còn cộng margin vào gap: khoảng cách giữa page header, breadcrumb, field, pagination và các khối khác có thể nhỏ đi.
+- Từ 768px ô bảng dùng `overflow-wrap: break-word`; chuỗi dài không khoảng trắng làm bảng cuộn ngang.
+- Link của AdTRUE UI giờ thua mọi luật link của dự án.
+- Bấm nhãn của ô ngày giờ không còn mở lịch.
+
 ## 1.16.0 (2026-12-12)
 
 Hai đợt góp ý từ việc migrate AdTRUE Cloud (Drupal 7) sang AdTRUE UI: checker chọn file và đọc class đúng hơn, thêm component cho màn vận hành, CLI dựng sprite icon và thay token, recipe Drupal 7 đầy đủ hơn.
