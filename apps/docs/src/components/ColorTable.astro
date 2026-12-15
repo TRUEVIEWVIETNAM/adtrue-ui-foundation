@@ -11,8 +11,8 @@ const rows = semantic(group);
     <tbody>
       {rows.map((t) => (
         <tr>
-          <td><span class="at-swatch" style={`--swatch: ${t.light}`} title={t.light}></span><code>{t.light}</code></td>
-          <td><span class="at-swatch" style={`--swatch: ${t.dark}`} title={t.dark}></span><code>{t.dark}</code></td>
+          <td><span class="at-doc-swatch" style={`--swatch: ${t.light}`} title={t.light}></span><code>{t.light}</code></td>
+          <td><span class="at-doc-swatch" style={`--swatch: ${t.dark}`} title={t.dark}></span><code>{t.dark}</code></td>
           <td><code>{t.cssVar}</code></td>
           <td>{t.usage}</td>
           <td>{t.avoid}</td>
