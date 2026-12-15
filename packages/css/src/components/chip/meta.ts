@@ -22,12 +22,14 @@ export default defineComponent({
     "vi": [
       "Danh sách dài (dùng multi-select)",
       "Bật / tắt một cài đặt (dùng switch)",
-      "Hàng chọn một bộ lọc của danh sách, có số đếm (dùng quick-filter)"
+      "Hàng chọn một bộ lọc của danh sách, có số đếm (dùng quick-filter)",
+      "Điền sẵn giá trị hay dùng cho ô của form (dùng preset)"
     ],
     "en": [
       "Long lists (use multi-select)",
       "Toggling a setting (use switch)",
-      "A row that picks one filter of a list, with counts (use quick-filter)"
+      "A row that picks one filter of a list, with counts (use quick-filter)",
+      "Filling form fields with a common value (use preset)"
     ]
   },
   "root": "at-chip",

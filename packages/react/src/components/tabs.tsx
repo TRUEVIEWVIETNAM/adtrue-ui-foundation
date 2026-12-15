@@ -10,7 +10,7 @@ export interface TabsProps extends HTMLAttributes<HTMLDivElement> {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
-  /** default: underline; pills: the selected tab gets a light background. */
+  /** default: underline. pills is deprecated since 1.18: use SegmentedControl, QuickFilter or Preset. */
   variant?: "default" | "pills";
   /** No gap under the list: tabs or filter pills in a toolbar row, without a panel. */
   flush?: boolean;

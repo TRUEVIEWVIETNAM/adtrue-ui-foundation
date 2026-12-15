@@ -2961,7 +2961,8 @@
         "label",
         "value",
         "total",
-        "delta"
+        "delta",
+        "hint"
       ],
       "freeElements": [],
       "extraClasses": [
@@ -2978,7 +2979,8 @@
         "examples": [
           "basic.html",
           "states.html",
-          "longtext.html"
+          "longtext.html",
+          "link.html"
         ]
       },
       "react": {
@@ -3013,6 +3015,12 @@
             "description": "Change line under the value (\"+8% so với hôm qua\"); say the direction in words or a sign, not only in colour."
           },
           {
+            "name": "hint",
+            "type": "ReactNode",
+            "required": false,
+            "description": "A neutral note under the value (\"0% · 1.472 mất kết nối\"): no direction, no colour."
+          },
+          {
             "name": "trend",
             "type": "\"up\" | \"down\"",
             "required": false,
@@ -3037,7 +3045,8 @@
       "root": "at-quick-filter",
       "modifiers": [
         "sm",
-        "scroll"
+        "scroll",
+        "wrap"
       ],
       "elements": [
         "list",
@@ -3086,7 +3095,7 @@
       ],
       "parents": [],
       "behavior": "quick-filter",
-      "noJs": "Links work as plain links (each filter is a query of the page). The button form needs your own script or @adtrue/js to move aria-pressed; --scroll does not bring the selected item into view.",
+      "noJs": "Links work as plain links (each filter is a query of the page). The button form needs your own script or @adtrue/js to move aria-pressed; on phones the swipeable row does not bring the selected item into view.",
       "files": {
         "doc": "components/quick-filter.md",
         "examples": [
@@ -3229,7 +3238,8 @@
           "basic.html",
           "states.html",
           "labelled.html",
-          "longtext.html"
+          "longtext.html",
+          "custom.html"
         ]
       },
       "react": {
@@ -3290,6 +3300,128 @@
         ],
         "extends": [
           "Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, \"onChange\" | \"defaultValue\">"
+        ],
+        "companions": []
+      }
+    },
+    "preset": {
+      "group": "input",
+      "title": "Preset",
+      "root": "at-preset",
+      "modifiers": [
+        "sm",
+        "tiles",
+        "inline"
+      ],
+      "elements": [
+        "label",
+        "list",
+        "item",
+        "body",
+        "hint",
+        "check"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "aria-pressed",
+          "values": [
+            "true",
+            "false"
+          ],
+          "meaning": "The fields hold this button's values (set by @adtrue/js)"
+        },
+        {
+          "attr": "disabled",
+          "values": [
+            ""
+          ],
+          "meaning": "Not available; the hint says why"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-preset",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "a preset group needs a name (aria-labelledby on its label)"
+        },
+        {
+          "selector": "button.at-preset__item",
+          "requires": [
+            "aria-pressed"
+          ],
+          "message": "a preset button needs aria-pressed"
+        }
+      ],
+      "parents": [],
+      "behavior": "preset",
+      "noJs": "Hidden without JS (data-at-js-only hidden): the buttons need a script to fill the fields, and the fields are still typed by hand. With @adtrue/js a click sets every field named in data-at-preset-values (through the picker when the field belongs to one), fires input and change on it, keeps focus on the button and emits at:apply { values }; aria-pressed follows whether the fields still hold the button's values.",
+      "files": {
+        "doc": "components/preset.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "tiles.html",
+          "inline.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Preset",
+          "PresetItem"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true,
+            "description": "Name of the group, shown above (or, with inline, before) the buttons (\"Chọn nhanh\")."
+          },
+          {
+            "name": "labelId",
+            "type": "string",
+            "required": false,
+            "description": "Id of the label (aria-labelledby); generated when omitted."
+          },
+          {
+            "name": "icon",
+            "type": "IconSource",
+            "required": false,
+            "description": "Icon before the label."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\"",
+            "required": false,
+            "description": "32px buttons instead of 36px."
+          },
+          {
+            "name": "tiles",
+            "type": "boolean",
+            "required": false,
+            "description": "A grid of cells with a second line (time slots, dates)."
+          },
+          {
+            "name": "inline",
+            "type": "boolean",
+            "required": false,
+            "description": "The label on the row of buttons (a short label such as \"Ngày:\")."
+          },
+          {
+            "name": "onApply",
+            "type": "(values: PresetValues) => void",
+            "required": false,
+            "description": "The values a button just put in the form (at:apply from"
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLDivElement>"
         ],
         "companions": []
       }
@@ -3805,7 +3937,13 @@
           },
           {
             "name": "as",
-            "type": "\"section\" | \"div\" | \"article\"",
+            "type": "\"section\" | \"div\" | \"article\" | \"a\"",
+            "required": false,
+            "description": "\"a\" makes the whole card a link (with href): not underlined, with a hover and focus ring."
+          },
+          {
+            "name": "href",
+            "type": "string",
             "required": false,
             "description": ""
           }
@@ -5665,7 +5803,6 @@
         "examples": [
           "basic.html",
           "states.html",
-          "pills.html",
           "toolbar.html",
           "longtext.html"
         ]
@@ -5702,7 +5839,7 @@
             "name": "variant",
             "type": "\"default\" | \"pills\"",
             "required": false,
-            "description": "default: underline; pills: the selected tab gets a light background."
+            "description": "default: underline. pills is deprecated since 1.18: use SegmentedControl, QuickFilter or Preset."
           },
           {
             "name": "flush",

@@ -94,6 +94,7 @@ import metricMeta from "./metric/meta";
 import quickFilterMeta from "./quick-filter/meta";
 import sectionNavMeta from "./section-nav/meta";
 import swatchMeta from "./swatch/meta";
+import presetMeta from "./preset/meta";
 import dragHandleMeta from "./drag-handle/meta";
 import scheduleMeta from "./schedule/meta";
 import spoilerMeta from "./spoiler/meta";
@@ -145,6 +146,7 @@ export const components: ComponentMeta[] = [
   quickFilterMeta,
   sectionNavMeta,
   swatchMeta,
+  presetMeta,
   dragHandleMeta,
   scheduleMeta,
   spoilerMeta,

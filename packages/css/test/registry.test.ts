@@ -104,6 +104,12 @@ describe("component registry", () => {
     }
   });
 
+  it("preset hints write a range with an en dash, never an arrow (screen readers say \"right arrow\")", () => {
+    const dir = join(__dirname, "..", "src", "components", "preset", "examples");
+    expect(existsSync(dir)).toBe(true);
+    for (const f of readdirSync(dir)) expect(readFileSync(join(dir, f), "utf8"), f).not.toContain("→");
+  });
+
   it("every component has basic, states and longtext examples", () => {
     for (const c of components) {
       const files = c.examples.map((e) => e.file);

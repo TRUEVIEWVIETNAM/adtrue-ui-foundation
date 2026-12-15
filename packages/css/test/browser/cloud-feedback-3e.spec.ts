@@ -275,9 +275,11 @@ test.describe("quick filter", () => {
     expect(await css(page, '.at-quick-filter--sm .at-quick-filter__item', "min-height")).toBe("32px");
   });
 
-  test("wraps on a phone: no sideways overflow, no scrollbar", async ({ page }) => {
+  // Since 1.18 (feedback 85) phones get one swipeable row by default; --wrap keeps the wrapping row.
+  test("--wrap wraps on a phone: no sideways overflow, no scrollbar", async ({ page }) => {
     await open(page, "quick-filter", "basic.html", 375);
     expect(await page.locator(".at-quick-filter__item").count()).toBeGreaterThanOrEqual(8);
+    await page.locator(".at-quick-filter").first().evaluate((e) => e.classList.add("at-quick-filter--wrap"));
     expect(await css(page, ".at-quick-filter__list", "flex-wrap")).toBe("wrap");
     expect(await css(page, ".at-quick-filter__list", "overflow-x")).toBe("visible");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

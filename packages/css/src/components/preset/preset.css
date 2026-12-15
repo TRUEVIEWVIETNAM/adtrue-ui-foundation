@@ -1,0 +1,147 @@
+/*
+ * Preset: a row of buttons that fill one or more form fields with a common value (7 ngày tới, Sáng, T2–T6).
+ * Unmatched items look like a default button; the item that matches the fields' current values is light primary
+ * with a tick, never filled (filled means "selected filter" in quick filter and segmented).
+ */
+.at-preset {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--at-space-2);
+  min-width: 0;
+  margin: 0;
+  font-family: var(--at-font-sans);
+}
+.at-preset[hidden] {
+  display: none;
+}
+.at-preset__label {
+  display: flex;
+  align-items: center;
+  gap: var(--at-space-2);
+  color: var(--at-color-text);
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-md);
+  overflow-wrap: anywhere;
+}
+.at-preset__label > .at-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--at-color-primary);
+}
+.at-preset__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--at-space-2);
+  margin: 0;
+  padding: 0;
+}
+.at-preset__item {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--at-space-2);
+  min-height: var(--at-size-control-md);
+  max-width: 100%;
+  margin: 0;
+  padding: var(--at-space-1) var(--at-space-3);
+  border: 1px solid var(--at-color-border-input);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text);
+  font: inherit;
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-sm);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    background-color var(--at-duration-fast) var(--at-easing-standard),
+    border-color var(--at-duration-fast) var(--at-easing-standard);
+}
+.at-preset__item:hover:not(:disabled) {
+  background-color: var(--at-color-surface-hover);
+}
+.at-preset__item:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+/* Like a disabled button; the hint keeps a readable colour because it says why (contract limit, past date). */
+.at-preset__item:disabled {
+  border-color: var(--at-color-border);
+  background-color: var(--at-color-surface-subtle);
+  color: var(--at-color-text-subtle);
+  cursor: not-allowed;
+}
+.at-preset__body {
+  display: grid;
+  min-width: 0;
+}
+.at-preset__hint {
+  display: block;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-xs);
+  font-variant-numeric: tabular-nums;
+}
+.at-preset__check {
+  display: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+/* Matches the fields' current values: light primary, a primary border and a tick (not colour alone). */
+.at-preset .at-preset__item[aria-pressed="true"] {
+  border-color: var(--at-color-primary);
+  background-color: var(--at-color-primary-light);
+  color: var(--at-color-primary-light-text);
+}
+.at-preset .at-preset__item[aria-pressed="true"] .at-preset__hint {
+  color: var(--at-color-primary-light-text);
+}
+.at-preset .at-preset__item[aria-pressed="true"] .at-preset__check {
+  display: inline-block;
+}
+.at-preset--sm .at-preset__item {
+  min-height: var(--at-size-control-sm);
+  padding: 0 var(--at-space-2);
+  border-radius: var(--at-radius-sm);
+  font-size: var(--at-font-size-sm);
+}
+.at-preset--sm .at-preset__label {
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+}
+/* Tiles: a grid of cells with a second line (hours, dates). */
+.at-preset--tiles .at-preset__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+}
+.at-preset--tiles .at-preset__item {
+  align-items: flex-start;
+  min-height: var(--at-size-control-xl);
+  padding: var(--at-space-2) var(--at-space-3);
+}
+/* Inline: the label on the row of buttons (a short label such as "Ngày:"). */
+.at-preset--inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--at-space-3);
+}
+@media (max-width: 767px) {
+  .at-preset .at-preset__item {
+    min-height: var(--at-size-control-touch);
+  }
+  .at-preset--tiles .at-preset__item {
+    min-height: var(--at-size-control-xl);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-preset__item {
+    transition: none;
+  }
+}

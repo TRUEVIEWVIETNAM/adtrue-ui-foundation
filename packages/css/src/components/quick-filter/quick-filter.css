@@ -1,7 +1,8 @@
 /*
  * Quick filter: one filter of a list at a time, each with its count ("Tất cả 22 · Mất kết nối 20 …").
  * Every item reads as a button (surface, border, semibold); the selected one is filled with primary.
- * Wraps by default: never a grey scrollbar. --scroll: one swipeable row on phones.
+ * Wraps from 768px. On phones one swipeable row (no scrollbar) by default; --wrap keeps wrapping. A row holding
+ * the more menu wraps (a scrolling row would cut the menu). --scroll is the phone default since 1.18.
  */
 .at-quick-filter {
   box-sizing: border-box;
@@ -132,17 +133,19 @@
     min-height: var(--at-size-control-touch);
   }
   /* One swipeable row, scrollbar hidden. No fade (no gradients): the last visible item is cut, which says there is more. */
-  .at-quick-filter--scroll .at-quick-filter__list {
+  .at-quick-filter:not(.at-quick-filter--wrap) .at-quick-filter__list:not(:has(.at-quick-filter__more)),
+  .at-quick-filter--scroll .at-quick-filter__list:not(:has(.at-quick-filter__more)) {
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
     overscroll-behavior-x: contain;
     padding-block: var(--at-space-1);
   }
-  .at-quick-filter--scroll .at-quick-filter__item {
+  .at-quick-filter:not(.at-quick-filter--wrap) .at-quick-filter__list:not(:has(.at-quick-filter__more)) .at-quick-filter__item,
+  .at-quick-filter--scroll .at-quick-filter__list:not(:has(.at-quick-filter__more)) .at-quick-filter__item {
     white-space: nowrap;
   }
-  .at-quick-filter--scroll .at-quick-filter__list::-webkit-scrollbar {
+  .at-quick-filter .at-quick-filter__list::-webkit-scrollbar {
     display: none;
   }
 }

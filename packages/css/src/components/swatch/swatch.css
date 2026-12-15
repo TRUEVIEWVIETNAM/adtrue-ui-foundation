@@ -61,7 +61,7 @@
   left: calc(var(--at-size-control-sm) / 2);
   width: 6px;
   height: 11px;
-  border: solid var(--at-color-category-on);
+  border: solid var(--at-swatch-on, var(--at-color-category-on));
   border-width: 0 2px 2px 0;
   transform: translate(-50%, -60%) rotate(45deg);
   pointer-events: none;

@@ -17,6 +17,7 @@ A row that picks one filter of a list, each item with its count (All 22 · Offli
 - Switching views, 2–5 options, no counts (use segmented)
 - Moving between sections of one item (use tabs)
 - Picking several values in a form (use chip)
+- Filling form fields with a common value (use preset)
 
 ## HTML
 
@@ -200,7 +201,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "onChange">` (passed to the und
 
 ## Variants
 
-- Modifiers: `at-quick-filter--sm`, `at-quick-filter--scroll`
+- Modifiers: `at-quick-filter--sm`, `at-quick-filter--scroll`, `at-quick-filter--wrap`
 - Elements: `at-quick-filter__list`, `at-quick-filter__item`, `at-quick-filter__count`, `at-quick-filter__more`
 - Also: `at-quick-filter__item--danger`, `at-quick-filter__item--warning`, `at-quick-filter__item--empty`
 
@@ -219,7 +220,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "onChange">` (passed to the und
 
 ## Without JavaScript
 
-Links work as plain links (each filter is a query of the page). The button form needs your own script or @adtrue/js to move aria-pressed; --scroll does not bring the selected item into view.
+Links work as plain links (each filter is a query of the page). The button form needs your own script or @adtrue/js to move aria-pressed; on phones the swipeable row does not bring the selected item into view.
 
 ## Common mistakes
 

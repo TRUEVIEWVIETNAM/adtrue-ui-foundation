@@ -39,7 +39,8 @@ export default defineComponent({
     "label",
     "value",
     "total",
-    "delta"
+    "delta",
+    "hint"
   ],
   "aria": [],
   "modifiers": [
@@ -83,6 +84,14 @@ export default defineComponent({
       },
       "file": "longtext.html",
       "longText": true
+    },
+    {
+      "id": "link",
+      "title": {
+        "vi": "Thẻ bấm được, có ghi chú",
+        "en": "Clickable metric with a note"
+      },
+      "file": "link.html"
     }
   ]
 });

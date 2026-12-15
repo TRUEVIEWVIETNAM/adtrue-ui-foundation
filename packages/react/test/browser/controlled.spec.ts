@@ -279,3 +279,13 @@ test("Combobox with value options: a pick sets the select's value and reports it
   expect(await page.locator("select[name=location]").inputValue()).toBe("dn-1");
   await expect(page.locator(".at-combobox__listbox")).toBeHidden();
 });
+
+test("Preset fills a controlled input through React state and reports onApply", async ({ page }) => {
+  await page.goto(fixture("preset-controlled"));
+  await ready(page);
+  await page.locator(".at-preset__item").click();
+  await expect(page.locator("#pc-state")).toHaveText("5000000");
+  await expect(page.locator("#pc-budget")).toHaveValue("5000000");
+  await expect(page.locator(".at-preset__item")).toHaveAttribute("aria-pressed", "true");
+  expect(await page.evaluate(() => window.__applied)).toEqual([{ budget: "5000000" }]);
+});

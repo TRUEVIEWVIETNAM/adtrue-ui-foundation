@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { SwatchPicker, SectionNav, SectionNavLink, QuickFilter, QuickFilterItem, QuickFilterMore, DropdownMenu, MenuItem, AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Metric, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction } from "../src";
+import { Preset, PresetItem, SwatchPicker, SectionNav, SectionNavLink, QuickFilter, QuickFilterItem, QuickFilterMore, DropdownMenu, MenuItem, AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Metric, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction } from "../src";
 import type { InputProps } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -699,5 +699,28 @@ describe("TimePicker seconds (C4)", () => {
     expect(html).toContain("data-seconds=\"\"");
     expect(html).toContain('placeholder="HH:mm:ss"');
     expect(renderToStaticMarkup(<TimePicker aria-label="Giờ" />)).not.toContain("data-seconds");
+  });
+});
+
+describe("Preset", () => {
+  it("renders the group, its label and buttons with their values, hint and tick", () => {
+    const html = renderToStaticMarkup(
+      <Preset label="Chọn nhanh" labelId="pr-x">
+        <PresetItem values={{ start: "2026-12-15", end: "2026-12-21" }} hint="15/12 – 21/12">7 ngày tới</PresetItem>
+        <PresetItem values={{ volume: "0" }} disabled>Tắt tiếng</PresetItem>
+      </Preset>,
+    );
+    expect(html).toContain('<div class="at-preset" role="group" aria-labelledby="pr-x" data-at-preset="" data-at-js-only="" hidden="">');
+    expect(html).toContain('<span class="at-preset__label" id="pr-x">Chọn nhanh</span><div class="at-preset__list">');
+    expect(html).toContain('data-at-preset-values="{&quot;start&quot;:&quot;2026-12-15&quot;,&quot;end&quot;:&quot;2026-12-21&quot;}"');
+    expect(html).toContain('<span class="at-preset__body">7 ngày tới<span class="at-preset__hint">15/12 – 21/12</span></span>');
+    expect(html).toContain('class="at-icon at-preset__check"');
+    expect(html).toMatch(/<button class="at-preset__item" type="button" aria-pressed="false"[^>]*disabled=""/);
+  });
+
+  it("size, tiles and inline set the modifiers", () => {
+    const html = renderToStaticMarkup(<Preset label="Ngày" size="sm" tiles inline><PresetItem values={{ days: ["6", "7"] }}>T7, CN</PresetItem></Preset>);
+    expect(html).toContain('class="at-preset at-preset--sm at-preset--tiles at-preset--inline"');
+    expect(html).toContain("&quot;days&quot;:[&quot;6&quot;,&quot;7&quot;]");
   });
 });

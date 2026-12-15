@@ -24,7 +24,7 @@ export const rules: Rule[] = [
     level: "error",
     category: "color",
     title: "Use color tokens, never color literals",
-    statement: "Colors MUST come from `var(--at-color-*)`; hex, rgb(), hsl(), oklch(), named colors (`red`, `white`…) and other color literals MUST NOT appear in styles, including as var() fallbacks and in custom properties. `transparent`, `currentColor` and `inherit` are allowed.",
+    statement: "Colors MUST come from `var(--at-color-*)`; hex, rgb(), hsl(), oklch(), named colors (`red`, `white`…) and other color literals MUST NOT appear in styles, including as var() fallbacks and in custom properties. `transparent`, `currentColor` and `inherit` are allowed. One exception: `--at-swatch` and `--at-swatch-on` on an `at-swatch__item`, which carry a colour stored in the user's data.",
     rationale: "Literals bypass dark mode and drift from the AdTRUE palette.",
     bad: ".panel { color: #6b3ff2; background: var(--at-color-surface, #fff); }",
     good: ".panel { color: var(--at-color-primary); background: var(--at-color-surface); }",
@@ -243,6 +243,20 @@ rules.push({
 ruleById.set("AT-TOPBAR-01", rules[rules.length - 1]);
 
 rules.push({
+  id: "AT-TABS-01",
+  level: "warn",
+  category: "style",
+  title: "Tabs move between sections, they are not filters or buttons",
+  statement: "`at-tabs` SHOULD only switch between sections or pages of one record. `at-tabs--pills` is deprecated since 1.18, and a tab with `aria-pressed` or tabs inside `role=\"group\"` are a filter or buttons in disguise: use `at-segmented` for a range or a view (7 / 14 / 30 ngày), `at-quick-filter` for a list filter, `at-preset` to fill form fields.",
+  rationale: "Pills read as plain grey text with no border: people cannot tell them from labels, and screen readers announce them as tabs.",
+  bad: '<div class="at-tabs at-tabs--pills"><div class="at-tabs__list" role="tablist"><a class="at-tabs__tab" href="?range=today" aria-current="page">Hôm nay</a><a class="at-tabs__tab" href="?range=week">Tuần</a></div></div>',
+  good: '<div class="at-segmented" role="group" aria-label="Khoảng thời gian"><a class="at-segmented__label" href="?range=today" aria-current="page">Hôm nay</a><a class="at-segmented__label" href="?range=week">Tuần</a></div>',
+  fix: "Use at-segmented for a range or view, at-quick-filter for a list filter, at-preset to fill form fields; keep at-tabs for the sections of one record.",
+  exampleFile: "x.html",
+});
+ruleById.set("AT-TABS-01", rules[rules.length - 1]);
+
+rules.push({
   id: "AT-IGNORE-01",
   level: "warn",
   category: "style",
@@ -291,11 +305,11 @@ rules.push({
   category: "migrate",
   mode: "migrate",
   title: "Legacy class names in string lists and class strings built by concatenation",
-  statement: "Legacy classes SHOULD NOT hide where `--migrate` cannot read them as classes: a list of strings passed to a helper (`array('btn', 'btn-primary')`), a family completed by concatenation (`'col-md-' . $width`) or a class attribute built only from variables (`class=\"' . $class . '\"`). Write the AdTRUE classes as static strings so the check can read them.",
+  statement: "Legacy classes SHOULD NOT hide where `--migrate` cannot read them as classes: a list of strings passed to a helper (`array('btn', 'btn-primary')`), a family completed by concatenation (`'col-md-' . $width`) or a class attribute built only from variables (`class=\"' . $class . '\"`). Write the AdTRUE classes as static strings so the check can read them. Clean ways to build a class: a static AdTRUE root next to the variable part (`class=\"at-badge at-badge--' . $tone . '\"`), a helper whose docblock carries `@adtrue-ui-classes` (its calls count as checked; the strings in its body are still checked), or `// adtrue-ui-ignore-next-line AT-MIGRATE-03` on a line checked by hand.",
   rationale: "A file can be reported clean while its markup still renders legacy classes; these patterns are where the pilot found them by hand.",
   bad: "<?php\n$link = upload_content_link_html($url, t('Huỷ'), array('btn', 'btn-primary'));",
   good: "<?php\n$link = upload_content_link_html($url, t('Huỷ'), array('at-btn', 'at-btn--filled'));",
-  fix: "Replace each legacy class with its AdTRUE class; turn concatenated class names into static ones (a map from the value to a full class name).",
+  fix: "Replace each legacy class with its AdTRUE class; turn concatenated class names into static ones (a map from the value to a full class name), or mark the helper that returns them with `@adtrue-ui-classes`.",
   exampleFile: "x.inc",
 });
 ruleById.set("AT-MIGRATE-03", rules[rules.length - 1]);

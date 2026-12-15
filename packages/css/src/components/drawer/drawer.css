@@ -69,6 +69,29 @@
   padding: var(--at-space-3) var(--at-space-5);
   border-top: 1px solid var(--at-color-border);
 }
+/* Open as a modal: a column whose body scrolls, so the header and footer (Huỷ / Áp dụng) stay in view. Also when a
+   form wraps the header, body and footer. */
+.at-drawer[open]:modal {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.at-drawer[open]:modal > form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+.at-drawer[open]:modal .at-drawer__header,
+.at-drawer[open]:modal .at-drawer__footer {
+  flex: none;
+}
+.at-drawer[open]:modal .at-drawer__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 /* Modal geometry does not depend on :modal, which is gone as soon as close() runs. */
 .at-drawer:not([open]:not(:modal)) {
   position: fixed;

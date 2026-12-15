@@ -37,6 +37,16 @@ One large figure with its label, total and change, placed in a card body.
 </div>
 ```
 
+### Clickable metric with a note
+
+```html
+<div class="at-grid at-grid--cols-3">
+<a class="at-card" href="?status=offline"><div class="at-metric"><p class="at-metric__label">Màn hình mất kết nối</p><p class="at-metric__value">0</p><p class="at-metric__hint">0% · 1.472 màn hình đang online</p></div></a>
+<a class="at-card" href="?status=pending"><div class="at-metric"><p class="at-metric__label">Khách hàng chờ duyệt</p><p class="at-metric__value">12</p><p class="at-metric__hint">Cần duyệt và gán công ty</p></div></a>
+<a class="at-card" href="?status=today"><div class="at-metric"><p class="at-metric__label">Lượt phát hôm nay</p><p class="at-metric__value">12.480</p><p class="at-metric__delta at-metric__delta--up">+8% so với hôm qua</p><p class="at-metric__hint">Cập nhật 5 phút trước</p></div></a>
+</div>
+```
+
 ## React
 
 Import from `@adtrue/react`: `Metric`.
@@ -73,6 +83,22 @@ export default function Example() {
 }
 ```
 
+### Clickable metric with a note (React)
+
+```tsx
+import { Card, Grid, Metric } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Grid cols={3}>
+      <Card as="a" href="?status=offline"><Metric label="Màn hình mất kết nối" value="0" hint="0% · 1.472 màn hình đang online" /></Card>
+      <Card as="a" href="?status=pending"><Metric label="Khách hàng chờ duyệt" value="12" hint="Cần duyệt và gán công ty" /></Card>
+      <Card as="a" href="?status=today"><Metric label="Lượt phát hôm nay" value="12.480" delta="+8% so với hôm qua" trend="up" hint="Cập nhật 5 phút trước" /></Card>
+    </Grid>
+  );
+}
+```
+
 ### Props of `Metric`
 
 | Prop | Type | Required | Description |
@@ -81,6 +107,7 @@ export default function Example() {
 | `value` | `ReactNode` | yes |  |
 | `total` | `ReactNode` | no | Printed after the value, muted ("/ 43"). |
 | `delta` | `ReactNode` | no | Change line under the value ("+8% so với hôm qua"); say the direction in words or a sign, not only in colour. |
+| `hint` | `ReactNode` | no | A neutral note under the value ("0% · 1.472 mất kết nối"): no direction, no colour. |
 | `trend` | `"up" \| "down"` | no | Colours the delta: up = success, down = danger. |
 | `display` | `boolean` | no | 40px value (--at-font-size-display) instead of 24px. |
 
@@ -89,7 +116,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "children">` (passed to the 
 ## Variants
 
 - Modifiers: `at-metric--display`
-- Elements: `at-metric__label`, `at-metric__value`, `at-metric__total`, `at-metric__delta`
+- Elements: `at-metric__label`, `at-metric__value`, `at-metric__total`, `at-metric__delta`, `at-metric__hint`
 - Also: `at-metric__delta--up`, `at-metric__delta--down`
 
 ## States

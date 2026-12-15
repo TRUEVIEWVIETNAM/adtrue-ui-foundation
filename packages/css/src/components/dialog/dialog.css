@@ -5,6 +5,7 @@
   margin: auto;
   padding: 0;
   overflow: auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--at-color-border);
   border-radius: var(--at-radius-lg);
   background-color: var(--at-color-surface);

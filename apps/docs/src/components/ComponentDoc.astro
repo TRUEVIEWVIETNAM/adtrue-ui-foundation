@@ -66,6 +66,14 @@ const mantine = c.mantine && { name: c.mantine.split("/").pop()!.split("-").map(
         {usedIn.map((g, i) => <>{i > 0 && ", "}<a href={href(lang, guidePath(g.meta.kind, g.meta.id))}>{g.meta.title}</a></>)}
       </p>
     )}
+    {(c.deprecated ?? []).map((d) => (
+      <div class="at-alert at-alert--warning not-content" role="note">
+        <div class="at-alert__body">
+          <p class="at-alert__title">{lang === "vi" ? `${c.root}--${d.modifier} không còn khuyên dùng từ ${d.since}` : `${c.root}--${d.modifier} is deprecated since ${d.since}`}</p>
+          <p class="at-alert__text">{lang === "vi" ? `Vẫn chạy với markup cũ; ${d.use.vi}.` : `It still works for existing markup; ${d.use.en}.`}</p>
+        </div>
+      </div>
+    ))}
     <div class="at-doc-usage not-content">
       <div><p class="at-doc-usage__title">{L.use}</p><ul>{c.use[lang].map((u) => <li>{u}</li>)}</ul></div>
       <div><p class="at-doc-usage__title">{L.avoid}</p><ul>{c.avoid[lang].map((u) => <li>{u}</li>)}</ul></div>

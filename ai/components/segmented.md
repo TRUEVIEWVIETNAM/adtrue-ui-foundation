@@ -12,12 +12,13 @@ Visual reference: Mantine [SegmentedControl](https://mantine.dev/core/segmented-
 ## Use when
 
 - Switch views (Day / Week / Month)
-- Same page, different view or query (?range=): segmented links (a.at-segmented__label aria-current) or pills. Another page: tabs
+- Same page, different view or query (?range=): segmented links (a.at-segmented__label aria-current). Another page: tabs
 
 ## Do not use when
 
 - Navigating between pages (use tabs)
 - A filter row with counts or more than 5 choices (use quick-filter)
+- Filling form fields with a common value (use preset)
 
 ## HTML
 

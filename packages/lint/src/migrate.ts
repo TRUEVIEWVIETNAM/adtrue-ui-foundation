@@ -1,4 +1,4 @@
-import type { MigrateContext } from "./context";
+import { classHelpersIn, type MigrateContext } from "./context";
 import map from "./migrate-map.json" with { type: "json" };
 import type { Finding } from "./scan";
 
@@ -209,7 +209,7 @@ export function legacyFindings(file: string, raw: string, ctx?: MigrateContext):
   }
   for (const m of text.matchAll(/var\(\s*(--[A-Za-z][\w-]*)/g)) report(m[1], m.index! + m[0].indexOf(m[1]), "var");
   if (!isCss) out.push(...materialFindings(file, text, starts, seen));
-  if (!isCss && !/\.(?:html?|twig|vue|svelte)$/i.test(file)) out.push(...stringListFindings(file, text, starts, seen));
+  if (!isCss && !/\.(?:html?|twig|vue|svelte)$/i.test(file)) out.push(...stringListFindings(file, text, starts, seen, new Set([...(ctx?.classHelpers ?? []), ...classHelpersIn(raw)])));
   return out.sort((a, b) => a.line - b.line || a.column - b.column);
 }
 
@@ -262,7 +262,9 @@ function expressionLiterals(text: string, from: number): { value: string; offset
     const c = text[i];
     if (c === "'" || c === '"') {
       const end = stringEnd(text, i);
-      out.push({ value: text.slice(i + 1, end), offset: i + 1 });
+      // A compared value ($choice === 'card') or an array key ('card' => …) is not a class.
+      const compared = /(?:[!=]==?|<>)\s*$/.test(text.slice(Math.max(from, i - 6), i)) || /^\s*(?:[!=]==?|<>|=>)/.test(text.slice(end + 1, end + 7));
+      if (!compared) out.push({ value: text.slice(i + 1, end), offset: i + 1 });
       i = end;
       continue;
     }
@@ -278,7 +280,7 @@ function expressionLiterals(text: string, from: number): { value: string; offset
  * (link_html($u, $t, array('btn', 'btn-primary'))), a legacy family completed by concatenation ('col-md-' . $w),
  * and class attributes built entirely by concatenation (class="' . $class . '").
  */
-function stringListFindings(file: string, text: string, starts: number[], seen: Set<number>): Finding[] {
+function stringListFindings(file: string, text: string, starts: number[], seen: Set<number>, helpers: Set<string>): Finding[] {
   const out: Finding[] = [];
   // Literal lists: array('a', 'b') / ['a', 'b'] whose items are all one-word strings.
   for (const m of text.matchAll(/\barray\s*\(|\[/g)) {
@@ -321,11 +323,28 @@ function stringListFindings(file: string, text: string, starts: number[], seen: 
     const at = m.index!;
     if (seen.has(at)) continue;
     seen.add(at);
-    let parts = expressionLiterals(text, at + m[0].length);
-    // class="' . $class . '": read the literals of the variable's last assignment above, when there is one.
-    if (!parts.length) parts = assignedLiterals(text, at, at + m[0].length);
+    const from = at + m[0].length;
+    // class="' . helper() . '": a helper marked @adtrue-ui-classes returns classes checked where it is defined.
+    const call = /^\s*([A-Za-z_]\w*)\s*\(/.exec(text.slice(from, from + 80));
+    if (call && helpers.has(call[1])) continue;
+    let parts = expressionLiterals(text, from);
+    // class="' . $class . '": read the literals of the variable's last assignment above, when there is one;
+    // also through one call that only escapes or joins it (check_plain($class), implode(' ', $classes)).
+    if (!parts.length) parts = assignedLiterals(text, at, from);
     if (!parts.length) {
-      out.push(warn(file, starts, at, "Class attribute built by concatenation: its classes cannot be checked.", "Build the class list from static strings (array('at-btn', 'at-btn--filled')) so `adtrue-ui check` can read it."));
+      const wrapped = /^\s*(?:check_plain|htmlspecialchars|esc_attr|trim|implode|join|drupal_attributes)\s*\(\s*(?:(['"])[^'"]*\1\s*,\s*)?(?=\$\w+\s*\))/.exec(text.slice(from, from + 80));
+      if (wrapped) parts = assignedLiterals(text, at, from + wrapped[0].length);
+    }
+    if (!parts.length) {
+      out.push(
+        warn(
+          file,
+          starts,
+          at,
+          "Class attribute built by concatenation: its classes cannot be checked.",
+          "Write a static AdTRUE root next to the variable part (class=\"at-badge ' . $tone . '\"), return the classes from a helper whose docblock carries @adtrue-ui-classes, or put // adtrue-ui-ignore-next-line AT-MIGRATE-03 above a line checked by hand.",
+        ),
+      );
       continue;
     }
     for (const lit of parts) {

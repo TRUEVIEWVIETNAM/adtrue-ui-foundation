@@ -44,6 +44,15 @@
   font-size: var(--at-font-size-xs);
   line-height: var(--at-line-height-xs);
 }
+/* A neutral note under the figure ("0% · 1.472 mất kết nối"): no direction, no tone. */
+.at-metric__hint {
+  margin: var(--at-space-1) 0 0;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  line-height: var(--at-line-height-xs);
+  font-feature-settings: "tnum" 1;
+  overflow-wrap: anywhere;
+}
 .at-metric__delta--up {
   color: var(--at-color-success-light-text);
 }

@@ -186,6 +186,7 @@ function componentMd(c: ComponentMeta, examples: Record<string, string>, version
   out.push("", "## React", "", ...reactSection(c, react, shared), "",
     "## Variants", "",
     `- Modifiers: ${c.modifiers.length ? c.modifiers.map((m) => `\`${c.root}--${m}\``).join(", ") : "none"}`,
+    ...(c.deprecated ?? []).map((d) => `- Deprecated: \`${c.root}--${d.modifier}\` since ${d.since}, kept for existing markup; ${d.use.en}.`),
     `- Elements: ${c.elements.length ? c.elements.map((e) => `\`${c.root}__${e}\``).join(", ") : "none"}`,
     ...(c.extraClasses?.length ? [`- Also: ${c.extraClasses.map((x) => `\`${x}\``).join(", ")}`] : []),
     ...(c.freeElements?.length ? [`- May sit outside \`${c.root}\`: ${c.freeElements.map((e) => `\`${c.root}__${e}\``).join(", ")}`] : []),

@@ -41,7 +41,8 @@ test("demo-next: dialog opens and closes", async ({ page }) => {
 test("demo-next: date picker picks a date", async ({ page }) => {
   await page.goto(BASE + "/interactive");
   await page.waitForLoadState("networkidle");
-  const dp = page.locator(".at-datepicker").first();
+  // The Date picker example, not the first date field of the page (Preset fills two of its own).
+  const dp = page.locator("#date-picker .at-datepicker").first();
   await dp.locator(".at-datepicker__toggle").click();
   await dp.locator('[data-date="2026-11-12"]').click();
   await expect(dp.locator(".at-datepicker__input")).toHaveValue("12/11/2026");

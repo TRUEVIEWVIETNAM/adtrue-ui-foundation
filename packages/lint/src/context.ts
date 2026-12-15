@@ -10,15 +10,24 @@ export interface MigrateContext {
   adtrueTailwind: boolean;
   /** Names declared with @utility <name> in the project's CSS. */
   projectUtilities: string[];
+  /** PHP / JS functions whose docblock carries @adtrue-ui-classes: they return checked AdTRUE classes. */
+  classHelpers?: string[];
+}
+
+/** Functions whose docblock carries `@adtrue-ui-classes` (the tag, then the end of the comment, then `function name(`). */
+export function classHelpersIn(text: string): string[] {
+  return [...text.matchAll(/@adtrue-ui-classes\b[^]*?\*\/\s*(?:(?:public|protected|private|static|export|async)\s+)*function\s*&?\s*([A-Za-z_]\w*)\s*\(/g)].map((m) => m[1]);
 }
 
 const SKIP = new Set(["node_modules", "dist", "vendor", ".git", ".next", "build", "coverage"]);
 const STYLE = /\.(css|scss|pcss)$/i;
+const CODE = /\.(php|inc|module|install|theme|engine|js|ts)$/i;
 const MAX_DEPTH = 6;
 
 export function projectContext(root: string): MigrateContext {
   const ctx: MigrateContext = { tailwind: false, adtrueTailwind: false, projectUtilities: [] };
   const utilities = new Set<string>();
+  const helpers = new Set<string>();
   const walk = (dir: string, depth: number) => {
     if (depth > MAX_DEPTH) return;
     let entries: string[];
@@ -42,6 +51,11 @@ export function projectContext(root: string): MigrateContext {
         continue;
       }
       if (/^tailwind\.config\.(js|cjs|mjs|ts)$/.test(name)) ctx.tailwind = true;
+      if (CODE.test(name)) {
+        const code = readFileSync(p, "utf8");
+        if (code.includes("@adtrue-ui-classes")) for (const h of classHelpersIn(code)) helpers.add(h);
+        continue;
+      }
       if (!STYLE.test(name)) continue;
       const css = readFileSync(p, "utf8");
       if (/@import\s+["']tailwindcss["']|@tailwind\s+(base|components|utilities)\b|@utility\s/.test(css)) ctx.tailwind = true;
@@ -51,5 +65,6 @@ export function projectContext(root: string): MigrateContext {
   };
   walk(root, 0);
   ctx.projectUtilities = [...utilities].sort();
+  ctx.classHelpers = [...helpers].sort();
   return ctx;
 }

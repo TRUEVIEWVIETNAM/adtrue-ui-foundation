@@ -145,7 +145,7 @@ The AdTRUE UI identity (font Inter, primary `#5b3cc4`) replaces the AdTRUE Platf
 
 **Level:** error
 
-Colors MUST come from `var(--at-color-*)`; hex, rgb(), hsl(), oklch(), named colors (`red`, `white`…) and other color literals MUST NOT appear in styles, including as var() fallbacks and in custom properties. `transparent`, `currentColor` and `inherit` are allowed.
+Colors MUST come from `var(--at-color-*)`; hex, rgb(), hsl(), oklch(), named colors (`red`, `white`…) and other color literals MUST NOT appear in styles, including as var() fallbacks and in custom properties. `transparent`, `currentColor` and `inherit` are allowed. One exception: `--at-swatch` and `--at-swatch-on` on an `at-swatch__item`, which carry a colour stored in the user's data.
 
 *Why:* Literals bypass dark mode and drift from the AdTRUE palette.
 
@@ -477,6 +477,28 @@ Good:
 
 **Fix:** Add .at-topbar__title or .at-topbar__crumb on the left, move page actions to .at-page-header__actions, and move account / sign-out into details.at-menu.at-menu--end (see ui-patterns/navigation).
 
+### AT-TABS-01: Tabs move between sections, they are not filters or buttons
+
+**Level:** warn
+
+`at-tabs` SHOULD only switch between sections or pages of one record. `at-tabs--pills` is deprecated since 1.18, and a tab with `aria-pressed` or tabs inside `role="group"` are a filter or buttons in disguise: use `at-segmented` for a range or a view (7 / 14 / 30 ngày), `at-quick-filter` for a list filter, `at-preset` to fill form fields.
+
+*Why:* Pills read as plain grey text with no border: people cannot tell them from labels, and screen readers announce them as tabs.
+
+Bad:
+
+```html
+<div class="at-tabs at-tabs--pills"><div class="at-tabs__list" role="tablist"><a class="at-tabs__tab" href="?range=today" aria-current="page">Hôm nay</a><a class="at-tabs__tab" href="?range=week">Tuần</a></div></div>
+```
+
+Good:
+
+```html
+<div class="at-segmented" role="group" aria-label="Khoảng thời gian"><a class="at-segmented__label" href="?range=today" aria-current="page">Hôm nay</a><a class="at-segmented__label" href="?range=week">Tuần</a></div>
+```
+
+**Fix:** Use at-segmented for a range or view, at-quick-filter for a list filter, at-preset to fill form fields; keep at-tabs for the sections of one record.
+
 ### AT-IGNORE-01: Ignore comments name real rule IDs
 
 **Level:** warn
@@ -623,7 +645,7 @@ Good:
 
 **Level:** warn
 
-Legacy classes SHOULD NOT hide where `--migrate` cannot read them as classes: a list of strings passed to a helper (`array('btn', 'btn-primary')`), a family completed by concatenation (`'col-md-' . $width`) or a class attribute built only from variables (`class="' . $class . '"`). Write the AdTRUE classes as static strings so the check can read them.
+Legacy classes SHOULD NOT hide where `--migrate` cannot read them as classes: a list of strings passed to a helper (`array('btn', 'btn-primary')`), a family completed by concatenation (`'col-md-' . $width`) or a class attribute built only from variables (`class="' . $class . '"`). Write the AdTRUE classes as static strings so the check can read them. Clean ways to build a class: a static AdTRUE root next to the variable part (`class="at-badge at-badge--' . $tone . '"`), a helper whose docblock carries `@adtrue-ui-classes` (its calls count as checked; the strings in its body are still checked), or `// adtrue-ui-ignore-next-line AT-MIGRATE-03` on a line checked by hand.
 
 *Why:* A file can be reported clean while its markup still renders legacy classes; these patterns are where the pilot found them by hand.
 
@@ -641,7 +663,7 @@ Good:
 $link = upload_content_link_html($url, t('Huỷ'), array('at-btn', 'at-btn--filled'));
 ```
 
-**Fix:** Replace each legacy class with its AdTRUE class; turn concatenated class names into static ones (a map from the value to a full class name).
+**Fix:** Replace each legacy class with its AdTRUE class; turn concatenated class names into static ones (a map from the value to a full class name), or mark the helper that returns them with `@adtrue-ui-classes`.
 
 ## Versioning
 
@@ -1011,7 +1033,8 @@ Answer the questions top to bottom; each leaf links to the component file.
 - Exactly one of 2–5 options, all visible → [radio](./components/radio.md); as a compact view switch → [segmented](./components/segmented.md)
 - Exactly one of 5–15 options → [select](./components/select.md)
 - Exactly one of many options, or the user needs to type to find it (Mantine: Autocomplete) → [combobox](./components/combobox.md)
-- A few short values picked in a form, shown as pills → [chip](./components/chip.md)
+- A few short values picked in a form, shown as rounded chips → [chip](./components/chip.md)
+- Fill one or two form fields with a common value (7 ngày tới, Sáng, T2–T6) → [preset](./components/preset.md); people can still edit the fields
 - Several independent on/off choices → [checkbox](./components/checkbox.md)
 - Several values from a long list → [multi-select](./components/multi-select.md)
 - An on/off setting that applies immediately → [switch](./components/switch.md)
@@ -1054,6 +1077,7 @@ Answer the questions top to bottom; each leaf links to the component file.
 - Sibling sections of one item → [tabs](./components/tabs.md); never for a range or a filter
 - A range or a view of the same data (7 / 14 / 30 ngày, Ngày / Tuần / Tháng) → [segmented](./components/segmented.md)
 - One filter of a list, each choice with its count (Tất cả 22 · Mất kết nối 20) → [quick-filter](./components/quick-filter.md)
+- Pick one slot of a schedule to view (06:00–12:00, 12:00–18:00): up to 5 → [segmented](./components/segmented.md), more → [quick-filter](./components/quick-filter.md) (one swipeable row on phones)
 - The sections of one long page or form (settings) → [section-nav](./components/section-nav.md)
 - Steps of a process → [stepper](./components/stepper.md)
 - Server-paged lists → [pagination](./components/pagination.md)
@@ -1983,6 +2007,7 @@ On a long form, a summary at the top links to each field in error.
 - **Options that need explaining:** when each option needs a line of description (roles, plans, notification channels), use [Radio card](../components/radio-card.md) or [Checkbox card](../components/checkbox-card.md) (`at-radio-card`, `at-checkbox-card`) instead of radios with loose helper text.
 - **A field the foundation has no control for** (for example a screen picker on a map): wrap your control in `at-field` with `at-field__label`, `at-field__hint` and `at-field__error`, give it an `id` the label points to, and set `aria-invalid` on it. The field frame is what makes it look and behave like AdTRUE.
 - **Pick the control by the data**: exact numbers use `at-number-input`, free keywords `at-tags-input`, a date with time `at-datetimepicker`, a few short options `at-chip` or `at-radio`. A plain `at-input` for everything makes people format data by hand.
+- **Common values of a field** ("7 ngày tới", "Sáng", "T2–T6"): put an `at-preset` row above or beside the fields ([Preset](../components/preset.md)). Each button says in its hint what it fills in (15/12 – 21/12), and people can still edit the fields afterwards; never build the row from `at-tabs--pills` or subtle buttons, which read as plain text.
 - **Inline edit of a single value** (renaming a playlist in a list): use a small `at-dialog` with one field and the same rules, rather than turning text into an input in place.
 - **Very long forms** (more than about three groups): split them into steps with `at-stepper`, one group per step, and keep the error summary per step.
 - Do not invent floating labels, labels to the left of inputs, or a custom required marker. None exists in the foundation, and each makes forms in different products look and read differently.
@@ -3537,11 +3562,11 @@ Filter and [Search](../scenarios/search.md) are different: filters pick from kno
 
 ## Extending
 
-- **Many filters:** keep the two or three most used in the row; put the rest in a [Drawer](../components/drawer.md) opened by an "Thêm bộ lọc" button, and show how many extra filters are set in its label ("Thêm bộ lọc (2)").
+- **Many filters:** the row holds the search and at most two filters, the most used ones. The rest go behind a "Bộ lọc khác" button that says how many of them are set ("Bộ lọc khác (2)"): a [Popover](../components/popover.md) for up to four fields, a [Drawer](../components/drawer.md) from five, with "Xoá lọc" and "Áp dụng" in its footer (the drawer keeps the footer in view while its body scrolls). Neither opens by itself when the page loads filtered.
 - **Several values of one attribute:** a [Multi-select](../components/multi-select.md) for long lists, checkbox chips for short ones. Both submit as repeated parameters.
 - **Date filters:** a [Date range picker](../components/date-range-picker.md) with presets ("7 ngày qua"), dates shown as `dd/mm/yyyy`.
 - **Applied-filter summary:** a plain sentence or light [Badge](../components/badge.md)s next to the count; do not build removable filter pills with custom classes. If removing a single filter matters, each badge can sit in a link that drops that one parameter.
-- **Saved views** ("Màn hình lỗi ở miền Bắc") are links to a filtered URL; list them in [Tabs](../components/tabs.md) or a menu.
+- **Saved views** ("Màn hình lỗi ở miền Bắc") are links to a filtered URL; list them in a [Quick filter](../components/quick-filter.md) or a menu.
 
 Do not invent a filter bar component, a coloured "active filter" style or a sidebar of checkboxes. The row is `at-stack at-stack--row at-stack--wrap at-stack--align-end at-stack--gap-3`, as in [Data tables & lists](../ui-patterns/data-tables.md).
 
@@ -4322,7 +4347,7 @@ Inside `<main class="at-shell__main">`, top to bottom:
 
 1. `at-page-header`: title (h1), a one-line count ("43 màn hình · 39 đang online"), and the primary action ("Thêm …", `at-btn--filled`, at most one).
 2. A `at-stack at-stack--gap-4` holding the rest, so blocks are `--at-space-4` apart:
-   1. Filter row: `at-stack at-stack--row at-stack--wrap at-stack--align-end at-stack--gap-3` (gap `--at-space-3`) with `at-search` first, then labelled `at-select` / `at-multiselect` in `at-field`. `at-stack--align-end` lines up the bottom edges, so the unlabelled search sits level with the labelled controls.
+   1. Filter row: `at-stack at-stack--row at-stack--wrap at-stack--align-end at-stack--gap-3` (gap `--at-space-3`) with `at-search` first, then at most two labelled `at-select` / `at-multiselect` in `at-field` (the most used filters). The rest go behind a "Bộ lọc khác" button whose label counts the ones set ("Bộ lọc khác (2)"): an `at-popover` for up to four fields, an `at-drawer` from five (a `form` with the fields in `at-drawer__body` and "Xoá lọc" / "Áp dụng" in `at-drawer__footer`, which stays in view while the body scrolls). Neither opens by itself when the page loads filtered. `at-stack--align-end` lines up the bottom edges, so the unlabelled search sits level with the labelled controls.
    2. `at-table-wrap` with `data-at-table`: toolbar (column toggles), bulk bar (`at-table__bulk`, `hidden data-at-js-only`), then the `at-table` with a visually hidden `<caption>`.
    3. `at-pagination` under the table.
 
@@ -4352,11 +4377,25 @@ Rows MUST carry an `id` (or `data-id`) so selection events report which rows are
 </div>
 ```
 
+### Filters in a drawer
+
+```html
+<button class="at-btn" type="button" data-at-dialog-open="flt" aria-haspopup="dialog">Bộ lọc khác <span class="at-badge at-badge--primary">2</span></button>
+<dialog class="at-drawer" id="flt" aria-labelledby="flt-t">
+  <form method="get">
+    <header class="at-drawer__header"><h2 class="at-drawer__title" id="flt-t">Bộ lọc khác</h2></header>
+    <div class="at-drawer__body"><div class="at-stack at-stack--gap-4"><!-- at-field … --></div></div>
+    <footer class="at-drawer__footer"><a class="at-btn" href="?">Xoá lọc</a><button class="at-btn at-btn--filled" type="submit">Áp dụng</button></footer>
+  </form>
+</dialog>
+```
+
 ## Mistakes
 
 - MUST NOT color whole rows or cells by status; use `at-status` (dot + text) or a light `at-badge`.
 - Quick filters with a few short options may be `at-chip` checkboxes in `at-chip__group` (they submit with the filter form); long option lists stay a `select` / `multi-select`.
 - MUST NOT build a custom filter bar or card list for phones; the table stacks itself.
+- MUST NOT line up more than the search and two filters in the row (six fields wrap to two or three lines on a laptop): move the rest behind "Bộ lọc khác (n)".
 - MUST NOT put more than one primary button on the page.
 
 ## Example
@@ -9342,6 +9381,7 @@ Checkbox or radio drawn as a pill; fills when checked.
 - Long lists (use multi-select)
 - Toggling a setting (use switch)
 - A row that picks one filter of a list, with counts (use quick-filter)
+- Filling form fields with a common value (use preset)
 
 ## HTML
 
@@ -10687,6 +10727,16 @@ One large figure with its label, total and change, placed in a card body.
 </div>
 ```
 
+### Clickable metric with a note
+
+```html
+<div class="at-grid at-grid--cols-3">
+<a class="at-card" href="?status=offline"><div class="at-metric"><p class="at-metric__label">Màn hình mất kết nối</p><p class="at-metric__value">0</p><p class="at-metric__hint">0% · 1.472 màn hình đang online</p></div></a>
+<a class="at-card" href="?status=pending"><div class="at-metric"><p class="at-metric__label">Khách hàng chờ duyệt</p><p class="at-metric__value">12</p><p class="at-metric__hint">Cần duyệt và gán công ty</p></div></a>
+<a class="at-card" href="?status=today"><div class="at-metric"><p class="at-metric__label">Lượt phát hôm nay</p><p class="at-metric__value">12.480</p><p class="at-metric__delta at-metric__delta--up">+8% so với hôm qua</p><p class="at-metric__hint">Cập nhật 5 phút trước</p></div></a>
+</div>
+```
+
 ## React
 
 Import from `@adtrue/react`: `Metric`.
@@ -10723,6 +10773,22 @@ export default function Example() {
 }
 ```
 
+### Clickable metric with a note (React)
+
+```tsx
+import { Card, Grid, Metric } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Grid cols={3}>
+      <Card as="a" href="?status=offline"><Metric label="Màn hình mất kết nối" value="0" hint="0% · 1.472 màn hình đang online" /></Card>
+      <Card as="a" href="?status=pending"><Metric label="Khách hàng chờ duyệt" value="12" hint="Cần duyệt và gán công ty" /></Card>
+      <Card as="a" href="?status=today"><Metric label="Lượt phát hôm nay" value="12.480" delta="+8% so với hôm qua" trend="up" hint="Cập nhật 5 phút trước" /></Card>
+    </Grid>
+  );
+}
+```
+
 ### Props of `Metric`
 
 | Prop | Type | Required | Description |
@@ -10731,6 +10797,7 @@ export default function Example() {
 | `value` | `ReactNode` | yes |  |
 | `total` | `ReactNode` | no | Printed after the value, muted ("/ 43"). |
 | `delta` | `ReactNode` | no | Change line under the value ("+8% so với hôm qua"); say the direction in words or a sign, not only in colour. |
+| `hint` | `ReactNode` | no | A neutral note under the value ("0% · 1.472 mất kết nối"): no direction, no colour. |
 | `trend` | `"up" \| "down"` | no | Colours the delta: up = success, down = danger. |
 | `display` | `boolean` | no | 40px value (--at-font-size-display) instead of 24px. |
 
@@ -10739,7 +10806,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "children">` (passed to the 
 ## Variants
 
 - Modifiers: `at-metric--display`
-- Elements: `at-metric__label`, `at-metric__value`, `at-metric__total`, `at-metric__delta`
+- Elements: `at-metric__label`, `at-metric__value`, `at-metric__total`, `at-metric__delta`, `at-metric__hint`
 - Also: `at-metric__delta--up`, `at-metric__delta--down`
 
 ## States
@@ -10779,6 +10846,7 @@ A row that picks one filter of a list, each item with its count (All 22 · Offli
 - Switching views, 2–5 options, no counts (use segmented)
 - Moving between sections of one item (use tabs)
 - Picking several values in a form (use chip)
+- Filling form fields with a common value (use preset)
 
 ## HTML
 
@@ -10962,7 +11030,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "onChange">` (passed to the und
 
 ## Variants
 
-- Modifiers: `at-quick-filter--sm`, `at-quick-filter--scroll`
+- Modifiers: `at-quick-filter--sm`, `at-quick-filter--scroll`, `at-quick-filter--wrap`
 - Elements: `at-quick-filter__list`, `at-quick-filter__item`, `at-quick-filter__count`, `at-quick-filter__more`
 - Also: `at-quick-filter__item--danger`, `at-quick-filter__item--warning`, `at-quick-filter__item--empty`
 
@@ -10981,7 +11049,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "onChange">` (passed to the und
 
 ## Without JavaScript
 
-Links work as plain links (each filter is a query of the page). The button form needs your own script or @adtrue/js to move aria-pressed; --scroll does not bring the selected item into view.
+Links work as plain links (each filter is a query of the page). The button form needs your own script or @adtrue/js to move aria-pressed; on phones the swipeable row does not bring the selected item into view.
 
 ## Common mistakes
 
@@ -11166,7 +11234,7 @@ Class root: `at-swatch` · group: input
 
 ## Purpose
 
-A row of round colour swatches that picks one of the eight category colours; native radios, each colour named for screen readers.
+A row of round colour swatches that picks one colour (the eight category colours, or the stored colours of older data); native radios, each colour named for screen readers.
 
 ## Use when
 
@@ -11174,7 +11242,7 @@ A row of round colour swatches that picks one of the eight category colours; nat
 
 ## Do not use when
 
-- Free colour input (hex codes, a full colour picker): not supported
+- Free colour input (typing a hex code, a full colour picker): not supported
 - Colour that is decoration only and carries no meaning
 
 ## HTML
@@ -11229,6 +11297,17 @@ A row of round colour swatches that picks one of the eight category colours; nat
 </fieldset>
 ```
 
+### Custom colours
+
+```html
+<fieldset class="at-swatch at-swatch--labelled">
+  <legend class="at-swatch__legend">Màu nhóm màn hình</legend>
+  <label class="at-swatch__item" style="--at-swatch: #6b3ff2"><input class="at-swatch__input" type="radio" name="sw-legacy" value="#6b3ff2" checked><span class="at-swatch__label">Tím</span></label>
+  <label class="at-swatch__item" style="--at-swatch: #f5c518; --at-swatch-on: #000"><input class="at-swatch__input" type="radio" name="sw-legacy" value="#f5c518"><span class="at-swatch__label">Vàng</span></label>
+  <label class="at-swatch__item" style="--at-swatch: #0e7c66"><input class="at-swatch__input" type="radio" name="sw-legacy" value="#0e7c66"><span class="at-swatch__label">Xanh ngọc</span></label>
+</fieldset>
+```
+
 ## React
 
 Import from `@adtrue/react`: `SwatchPicker`.
@@ -11276,6 +11355,22 @@ export default function Example() {
 }
 ```
 
+### Custom colours (React)
+
+```tsx
+import { SwatchPicker } from "@adtrue/react";
+
+const COLOURS = [
+  { value: "#6b3ff2", label: "Tím", color: "#6b3ff2" },
+  { value: "#f5c518", label: "Vàng", color: "#f5c518", on: "#000" },
+  { value: "#0e7c66", label: "Xanh ngọc", color: "#0e7c66" },
+];
+
+export default function Example() {
+  return <SwatchPicker legend="Màu nhóm màn hình" name="sw-legacy" defaultValue="#6b3ff2" labelled options={COLOURS} />;
+}
+```
+
 ### Props of `SwatchPicker`
 
 | Prop | Type | Required | Description |
@@ -11303,8 +11398,9 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "onChange" | "d
 ## Accessibility
 
 - A fieldset with a legend; every swatch has its colour name in at-swatch__label (hidden visually unless at-swatch--labelled), so screen readers say "Purple, radio, 1 of 8".
-- The checked swatch has a ring and a tick, not a colour change alone; the tick uses --at-color-category-on (3:1 or more on every category colour).
-- Store the category index (1–8), not a hex code: the colours follow the theme.
+- The checked swatch has a ring and a tick, not a colour change alone; the tick uses --at-swatch-on, by default --at-color-category-on (3:1 or more on every category colour).
+- --at-swatch takes any colour: data that already stores a hex code (#6b3ff2) keeps it. Check the tick against that colour (3:1) and set --at-swatch-on (var(--at-color-text) or #000) on a light one; the ring sits outside the swatch with a gap, so it does not depend on the colour.
+- For new data store the category index (1–8), not a hex code: the colours follow the theme. To move old data over, map each stored hex once, in a data migration, to the nearest category colour (smallest RGB distance to the light values of --at-color-category-1…8 in ai/tokens.md) and store its index.
 
 ## Without JavaScript
 
@@ -11315,9 +11411,261 @@ Fully static: native radios, arrow keys move the choice.
 - Wrong: `at-radio with the input restyled as a coloured dot and no colour name`
   Right: `<label class="at-swatch__item" style="--at-swatch: var(--at-color-category-3)"> with <span class="at-swatch__label">Teal</span>`
   Why: A dot without a name says nothing to a screen reader or to someone who cannot tell the colours apart.
-- Wrong: `style="--at-swatch: #0e7490"`
-  Right: `style="--at-swatch: var(--at-color-category-3)" and store 3`
-  Why: A hex code freezes the colour; the category token follows the theme and the rest of the product.
+- Wrong: `style="--at-swatch: #f5c518" with the default white tick`
+  Right: `style="--at-swatch: #f5c518; --at-swatch-on: #000"`
+  Why: A white tick on a light colour is under 3:1: the checked state cannot be seen.
+
+# Preset
+
+Class root: `at-preset` · group: input · JS behavior: `data-at-preset`
+
+## Purpose
+
+A row of buttons that fill one or more form fields with a common value ("7 ngày tới", "Sáng", "T2–T6").
+
+## Use when
+
+- Filling one or two form fields with a common value (a date range, a time slot, weekdays)
+- 2–6 familiar values that people can still edit after the click
+
+## Do not use when
+
+- Changing the range or view of a page (use segmented)
+- Filtering a list (use quick-filter)
+- A value that is saved as a choice (use radio, chip)
+
+## HTML
+
+```html
+<form class="at-stack at-stack--gap-4" action="#">
+  <div class="at-preset" role="group" aria-labelledby="pr-1-label" data-at-preset data-at-js-only hidden>
+    <span class="at-preset__label" id="pr-1-label">Chọn nhanh</span>
+    <div class="at-preset__list">
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"start":"2026-12-15","end":"2026-12-21"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">7 ngày tới<span class="at-preset__hint">15/12 – 21/12</span></span></button>
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"start":"2026-12-15","end":"2026-12-31"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">Hết tháng này<span class="at-preset__hint">15/12 – 31/12</span></span></button>
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"start":"2027-01-01","end":"2027-01-31"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">Tháng sau<span class="at-preset__hint">01/01 – 31/01</span></span></button>
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"start":"2026-12-15","end":"2027-01-13"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">30 ngày tới<span class="at-preset__hint">15/12 – 13/01</span></span></button>
+    </div>
+  </div>
+  <div class="at-stack at-stack--row at-stack--wrap">
+    <div class="at-field"><label class="at-field__label" for="pr-1-start">Từ ngày</label><div class="at-datepicker" data-at-datepicker><input class="at-input at-datepicker__input" id="pr-1-start" type="date" name="start" value="2026-12-15"></div></div>
+    <div class="at-field"><label class="at-field__label" for="pr-1-end">Đến hết ngày</label><div class="at-datepicker" data-at-datepicker><input class="at-input at-datepicker__input" id="pr-1-end" type="date" name="end" value="2026-12-21"></div></div>
+  </div>
+</form>
+```
+
+### Disabled, small
+
+```html
+<form class="at-stack at-stack--gap-4" action="#">
+  <div class="at-preset" role="group" aria-labelledby="pr-2-label" data-at-preset data-at-js-only hidden>
+    <span class="at-preset__label" id="pr-2-label">Thời hạn hợp đồng</span>
+    <div class="at-preset__list">
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"contract_end":"2027-06-30"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">6 tháng<span class="at-preset__hint">đến 30/06/2027</span></span></button>
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"contract_end":"2027-12-31"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">1 năm<span class="at-preset__hint">đến 31/12/2027</span></span></button>
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"contract_end":"2028-12-31"}' disabled><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">2 năm<span class="at-preset__hint">Vượt hạn mức của gói hiện tại</span></span></button>
+    </div>
+  </div>
+  <div class="at-field"><label class="at-field__label" for="pr-2-end">Ngày hết hạn</label><div class="at-datepicker" data-at-datepicker><input class="at-input at-datepicker__input" id="pr-2-end" type="date" name="contract_end" value="2027-06-30"></div></div>
+  <div class="at-preset at-preset--sm" role="group" aria-labelledby="pr-3-label" data-at-preset data-at-js-only hidden>
+    <span class="at-preset__label" id="pr-3-label">Mức âm lượng</span>
+    <div class="at-preset__list">
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"volume":"0"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">Tắt tiếng</span></button>
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"volume":"50"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">Vừa</span></button>
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"volume":"100"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">Tối đa</span></button>
+    </div>
+  </div>
+  <div class="at-field"><label class="at-field__label" for="pr-3-volume">Âm lượng (%)</label><input class="at-input" id="pr-3-volume" type="number" name="volume" min="0" max="100" value="50"></div>
+</form>
+```
+
+### Time slot tiles
+
+```html
+<form class="at-stack at-stack--gap-4" action="#">
+  <div class="at-preset at-preset--tiles" role="group" aria-labelledby="pr-4-label" data-at-preset data-at-js-only hidden>
+    <span class="at-preset__label" id="pr-4-label">Giờ phát</span>
+    <div class="at-preset__list">
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"from_time":"00:00","to_time":"23:59"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">Cả ngày<span class="at-preset__hint">00:00 – 23:59</span></span></button>
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"from_time":"06:00","to_time":"12:00"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">Sáng<span class="at-preset__hint">06:00 – 12:00</span></span></button>
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"from_time":"12:00","to_time":"18:00"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">Chiều<span class="at-preset__hint">12:00 – 18:00</span></span></button>
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"from_time":"18:00","to_time":"23:59"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">Tối<span class="at-preset__hint">18:00 – 23:59</span></span></button>
+    </div>
+  </div>
+  <div class="at-stack at-stack--row at-stack--wrap">
+    <div class="at-field"><label class="at-field__label" for="pr-4-from_time">Từ giờ</label><div class="at-timepicker" data-at-timepicker data-step="30"><input class="at-input at-timepicker__input" id="pr-4-from_time" type="time" name="from_time" value="00:00"></div></div>
+    <div class="at-field"><label class="at-field__label" for="pr-4-to_time">Đến giờ</label><div class="at-timepicker" data-at-timepicker data-step="30"><input class="at-input at-timepicker__input" id="pr-4-to_time" type="time" name="to_time" value="23:59"></div></div>
+  </div>
+</form>
+```
+
+### Inline label
+
+```html
+<form class="at-stack at-stack--gap-3" action="#">
+  <fieldset class="at-checkbox__group">
+    <legend class="at-checkbox__legend">Ngày mở cửa</legend>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="days" value="1" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label">Thứ hai</span></label>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="days" value="2" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label">Thứ ba</span></label>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="days" value="3" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label">Thứ tư</span></label>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="days" value="4" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label">Thứ năm</span></label>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="days" value="5" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label">Thứ sáu</span></label>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="days" value="6"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Thứ bảy</span></label>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="days" value="7"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Chủ nhật</span></label>
+  </fieldset>
+  <div class="at-preset at-preset--sm at-preset--inline" role="group" aria-labelledby="pr-5-label" data-at-preset data-at-js-only hidden>
+    <span class="at-preset__label" id="pr-5-label">Chọn nhanh:</span>
+    <div class="at-preset__list">
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"days":["1","2","3","4","5","6","7"]}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">Mọi ngày</span></button>
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"days":["1","2","3","4","5"]}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">T2–T6</span></button>
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"days":["6","7"]}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">T7, CN</span></button>
+    </div>
+  </div>
+</form>
+```
+
+## React
+
+Import from `@adtrue/react`: `Preset`, `PresetItem`.
+Client component (`"use client"`): it attaches the `preset` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { DatePicker, Preset, PresetItem } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <form className="at-stack at-stack--gap-4" action="#">
+      <Preset label="Chọn nhanh" labelId="pr-1-label">
+        <PresetItem values={{ start: "2026-12-15", end: "2026-12-21" }} hint="15/12 – 21/12">7 ngày tới</PresetItem>
+        <PresetItem values={{ start: "2026-12-15", end: "2026-12-31" }} hint="15/12 – 31/12">Hết tháng này</PresetItem>
+        <PresetItem values={{ start: "2027-01-01", end: "2027-01-31" }} hint="01/01 – 31/01">Tháng sau</PresetItem>
+        <PresetItem values={{ start: "2026-12-15", end: "2027-01-13" }} hint="15/12 – 13/01">30 ngày tới</PresetItem>
+      </Preset>
+      <div className="at-stack at-stack--row at-stack--wrap">
+        <div className="at-field"><label className="at-field__label" htmlFor="pr-1-start">Từ ngày</label><DatePicker id="pr-1-start" name="start" defaultValue="2026-12-15" /></div>
+        <div className="at-field"><label className="at-field__label" htmlFor="pr-1-end">Đến hết ngày</label><DatePicker id="pr-1-end" name="end" defaultValue="2026-12-21" /></div>
+      </div>
+    </form>
+  );
+}
+```
+
+### Disabled, small (React)
+
+```tsx
+import { DatePicker, Input, Preset, PresetItem } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <form className="at-stack at-stack--gap-4" action="#">
+      <Preset label="Thời hạn hợp đồng" labelId="pr-2-label">
+        <PresetItem values={{ contract_end: "2027-06-30" }} hint="đến 30/06/2027">6 tháng</PresetItem>
+        <PresetItem values={{ contract_end: "2027-12-31" }} hint="đến 31/12/2027">1 năm</PresetItem>
+        <PresetItem values={{ contract_end: "2028-12-31" }} hint="Vượt hạn mức của gói hiện tại" disabled>2 năm</PresetItem>
+      </Preset>
+      <div className="at-field"><label className="at-field__label" htmlFor="pr-2-end">Ngày hết hạn</label><DatePicker id="pr-2-end" name="contract_end" defaultValue="2027-06-30" /></div>
+      <Preset label="Mức âm lượng" labelId="pr-3-label" size="sm">
+        <PresetItem values={{ volume: "0" }}>Tắt tiếng</PresetItem>
+        <PresetItem values={{ volume: "50" }}>Vừa</PresetItem>
+        <PresetItem values={{ volume: "100" }}>Tối đa</PresetItem>
+      </Preset>
+      <div className="at-field"><label className="at-field__label" htmlFor="pr-3-volume">Âm lượng (%)</label><Input id="pr-3-volume" type="number" name="volume" min={0} max={100} defaultValue={50} /></div>
+    </form>
+  );
+}
+```
+
+### Time slot tiles (React)
+
+```tsx
+import { Preset, PresetItem, TimePicker } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <form className="at-stack at-stack--gap-4" action="#">
+      <Preset label="Giờ phát" labelId="pr-4-label" tiles>
+        <PresetItem values={{ from_time: "00:00", to_time: "23:59" }} hint="00:00 – 23:59">Cả ngày</PresetItem>
+        <PresetItem values={{ from_time: "06:00", to_time: "12:00" }} hint="06:00 – 12:00">Sáng</PresetItem>
+        <PresetItem values={{ from_time: "12:00", to_time: "18:00" }} hint="12:00 – 18:00">Chiều</PresetItem>
+        <PresetItem values={{ from_time: "18:00", to_time: "23:59" }} hint="18:00 – 23:59">Tối</PresetItem>
+      </Preset>
+      <div className="at-stack at-stack--row at-stack--wrap">
+        <div className="at-field"><label className="at-field__label" htmlFor="pr-4-from_time">Từ giờ</label><TimePicker id="pr-4-from_time" name="from_time" step={30} defaultValue="00:00" /></div>
+        <div className="at-field"><label className="at-field__label" htmlFor="pr-4-to_time">Đến giờ</label><TimePicker id="pr-4-to_time" name="to_time" step={30} defaultValue="23:59" /></div>
+      </div>
+    </form>
+  );
+}
+```
+
+### Inline label (React)
+
+```tsx
+import { Checkbox, CheckboxGroup, Preset, PresetItem } from "@adtrue/react";
+
+const DAYS = ["Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy", "Chủ nhật"];
+
+export default function Example() {
+  return (
+    <form className="at-stack at-stack--gap-3" action="#">
+      <CheckboxGroup legend="Ngày mở cửa">
+        {DAYS.map((d, i) => <Checkbox key={d} label={d} name="days" value={String(i + 1)} defaultChecked={i < 5} />)}
+      </CheckboxGroup>
+      <Preset label="Chọn nhanh:" labelId="pr-5-label" size="sm" inline>
+        <PresetItem values={{ days: ["1", "2", "3", "4", "5", "6", "7"] }}>Mọi ngày</PresetItem>
+        <PresetItem values={{ days: ["1", "2", "3", "4", "5"] }}>T2–T6</PresetItem>
+        <PresetItem values={{ days: ["6", "7"] }}>T7, CN</PresetItem>
+      </Preset>
+    </form>
+  );
+}
+```
+
+### Props of `Preset`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | yes | Name of the group, shown above (or, with inline, before) the buttons ("Chọn nhanh"). |
+| `labelId` | `string` | no | Id of the label (aria-labelledby); generated when omitted. |
+| `icon` | `IconSource` | no | Icon before the label. |
+| `size` | `"sm"` | no | 32px buttons instead of 36px. |
+| `tiles` | `boolean` | no | A grid of cells with a second line (time slots, dates). |
+| `inline` | `boolean` | no | The label on the row of buttons (a short label such as "Ngày:"). |
+| `onApply` | `(values: PresetValues) => void` | no | The values a button just put in the form (at:apply from |
+
+Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: `at-preset--sm`, `at-preset--tiles`, `at-preset--inline`
+- Elements: `at-preset__label`, `at-preset__list`, `at-preset__item`, `at-preset__body`, `at-preset__hint`, `at-preset__check`
+
+## States
+
+- `aria-pressed` = `true` / `false`: The fields hold this button's values (set by @adtrue/js)
+- `disabled` = ``: Not available; the hint says why
+
+## Accessibility
+
+- role="group" named by the label (aria-labelledby); every item is a real <button type="button"> with aria-pressed, never a tab.
+- The hint is part of the button's name ("Tháng sau 01/01 – 31/01"): write ranges with an en dash, not an arrow, which screen readers read as "right arrow".
+- A disabled item says why in its hint (title is not shown on phones and many screen readers skip it).
+- Items are 36px high (32px with --sm, 52px as tiles), 44px on phones; the matching item has a tick, not colour alone.
+- MUST: `.at-preset` has `aria-label` or `aria-labelledby` — a preset group needs a name (aria-labelledby on its label) (AT-ARIA-01)
+- MUST: `button.at-preset__item` has `aria-pressed` — a preset button needs aria-pressed (AT-ARIA-01)
+
+## Without JavaScript
+
+Hidden without JS (data-at-js-only hidden): the buttons need a script to fill the fields, and the fields are still typed by hand. With @adtrue/js a click sets every field named in data-at-preset-values (through the picker when the field belongs to one), fires input and change on it, keeps focus on the button and emits at:apply { values }; aria-pressed follows whether the fields still hold the button's values.
+
+## Common mistakes
+
+- Wrong: `at-tabs--pills or at-btn--subtle as fill buttons above a date field`
+  Right: `<div class="at-preset" role="group" aria-labelledby="…" data-at-preset> with button.at-preset__item and data-at-preset-values`
+  Why: Pills and subtle buttons read as plain grey text, cannot show which value the fields hold, and a screen reader calls a pill a tab.
+- Wrong: `A hint with an arrow (15/12 → 21/12)`
+  Right: `An en dash (15/12 – 21/12)`
+  Why: The hint is part of the button's name; screen readers read the arrow as "right arrow".
 
 # Drag handle
 
@@ -12181,7 +12529,8 @@ export default function Example() {
 | `flush` | `boolean` | no | No padding (for a table inside). |
 | `shadow` | `boolean` | no | Stronger elevation (--at-shadow-sm). |
 | `flat` | `boolean` | no | Disable the default resting contact shadow (--at-shadow-xs). |
-| `as` | `"section" \| "div" \| "article"` | no |  |
+| `as` | `"section" \| "div" \| "article" \| "a"` | no | "a" makes the whole card a link (with href): not underlined, with a hover and focus ring. |
+| `href` | `string` | no |  |
 
 Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
@@ -15117,8 +15466,9 @@ Switch between sections of one page; without JS each tab is a link.
 ## Do not use when
 
 - Sequential steps (use stepper)
-- A different view or query of the same page (?range=): use segmented or pills; tabs move to another page
+- A different range or view of the same page (?range=): use segmented; tabs move to another page
 - A filter row with counts or more than 5 choices (use quick-filter)
+- Filling form fields with a common value (use preset)
 
 ## HTML
 
@@ -15130,12 +15480,6 @@ Switch between sections of one page; without JS each tab is a link.
 
 ```html
 <div class="at-tabs" data-at-tabs><nav class="at-tabs__list" aria-label="Chi tiết màn hình"><a class="at-tabs__tab" href="?tab=0" data-at-tab="tb2-0" aria-current="page">Một</a><a class="at-tabs__tab" href="?tab=1" data-at-tab="tb2-1">Hai</a></nav><section class="at-tabs__panel" id="tb2-0" aria-label="Một"><p>Nội dung tab Một.</p></section><section class="at-tabs__panel" id="tb2-1" aria-label="Hai" hidden><p>Nội dung tab Hai.</p></section></div>
-```
-
-### Pills
-
-```html
-<div class="at-tabs at-tabs--pills" data-at-tabs><nav class="at-tabs__list" aria-label="Khoảng thời gian"><a class="at-tabs__tab" href="?range=day" data-at-tab="tbp-0" aria-current="page">Hôm nay</a><a class="at-tabs__tab" href="?range=week" data-at-tab="tbp-1">Tuần này</a><a class="at-tabs__tab" href="?range=month" data-at-tab="tbp-2">Tháng này và các tháng trước đó</a></nav><section class="at-tabs__panel" id="tbp-0" aria-label="Hôm nay"><p>Số liệu hôm nay.</p></section><section class="at-tabs__panel" id="tbp-1" aria-label="Tuần này" hidden><p>Số liệu tuần này.</p></section><section class="at-tabs__panel" id="tbp-2" aria-label="Tháng này và các tháng trước đó" hidden><p>Số liệu tháng.</p></section></div>
 ```
 
 ### Tabs in a toolbar
@@ -15187,27 +15531,6 @@ export default function Example() {
 }
 ```
 
-### Pills (React)
-
-```tsx
-import { Tab, TabList, TabPanel, Tabs } from "@adtrue/react";
-
-export default function Example() {
-  return (
-    <Tabs variant="pills" defaultValue="tbp-0">
-      <TabList aria-label="Khoảng thời gian">
-        <Tab value="tbp-0" href="?range=day">Hôm nay</Tab>
-        <Tab value="tbp-1" href="?range=week">Tuần này</Tab>
-        <Tab value="tbp-2" href="?range=month">Tháng này và các tháng trước đó</Tab>
-      </TabList>
-      <TabPanel value="tbp-0" aria-label="Hôm nay"><p>Số liệu hôm nay.</p></TabPanel>
-      <TabPanel value="tbp-1" aria-label="Tuần này"><p>Số liệu tuần này.</p></TabPanel>
-      <TabPanel value="tbp-2" aria-label="Tháng này và các tháng trước đó"><p>Số liệu tháng.</p></TabPanel>
-    </Tabs>
-  );
-}
-```
-
 ### Tabs in a toolbar (React)
 
 ```tsx
@@ -15237,7 +15560,7 @@ export default function Example() {
 | `value` | `string` | no | Id of the selected panel (controlled). |
 | `defaultValue` | `string` | no |  |
 | `onValueChange` | `(value: string) => void` | no |  |
-| `variant` | `"default" \| "pills"` | no | default: underline; pills: the selected tab gets a light background. |
+| `variant` | `"default" \| "pills"` | no | default: underline. pills is deprecated since 1.18: use SegmentedControl, QuickFilter or Preset. |
 | `flush` | `boolean` | no | No gap under the list: tabs or filter pills in a toolbar row, without a panel. |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
@@ -15245,6 +15568,7 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 ## Variants
 
 - Modifiers: `at-tabs--pills`, `at-tabs--flush`
+- Deprecated: `at-tabs--pills` since 1.18, kept for existing markup; use segmented for a range or view, quick-filter for a list filter, preset to fill form fields.
 - Elements: `at-tabs__list`, `at-tabs__tab`, `at-tabs__panel`
 
 ## States
@@ -15266,7 +15590,7 @@ Tabs are links (?tab=…); the server renders the active panel and marks the tab
 - Wrong: `Tabs with no at-tabs__panel in a toolbar row that is not an at-stack, without a modifier`
   Right: `Add at-tabs--flush when panel-less tabs sit in a toolbar row of your own; directly inside an at-stack or at-grid the gap already replaces the list's margin`
   Why: The list keeps a 16px gap for its panel; in a row of your own that gap pushes the tabs off the line. An at-stack drops it by itself.
-- Wrong: `Tabs or pills for a range or a filter (7 / 14 / 30 ngày, Tất cả 22 · Mất kết nối 20)`
+- Wrong: `Tabs for a range or a filter (7 / 14 / 30 ngày, Tất cả 22 · Mất kết nối 20)`
   Right: `A range or a view (7 / 14 / 30 ngày, Ngày / Tuần / Tháng): at-segmented. A list filter with counts: at-quick-filter. Tabs only for sections of one item`
   Why: A range and a filter change the data shown, they do not move between sections; segmented and quick filter say that, look the same across the product, and read as controls.
 
@@ -15283,12 +15607,13 @@ Visual reference: Mantine [SegmentedControl](https://mantine.dev/core/segmented-
 ## Use when
 
 - Switch views (Day / Week / Month)
-- Same page, different view or query (?range=): segmented links (a.at-segmented__label aria-current) or pills. Another page: tabs
+- Same page, different view or query (?range=): segmented links (a.at-segmented__label aria-current). Another page: tabs
 
 ## Do not use when
 
 - Navigating between pages (use tabs)
 - A filter row with counts or more than 5 choices (use quick-filter)
+- Filling form fields with a common value (use preset)
 
 ## HTML
 

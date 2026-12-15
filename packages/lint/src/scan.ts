@@ -111,7 +111,8 @@ export function checkDeclaration(prop: string, value: string): string[] {
   const out: string[] = [];
   const literal = COLOR_LITERAL.test(v.replace(/url\([^)]*\)/g, "").replace(/(["'])[\s\S]*?\1/g, ""));
   const named = COLOR_PROPS.test(p) && bareWords(v).some((w) => NAMED_COLORS.has(w) && !ALLOWED_KEYWORDS.has(w));
-  if (literal || named) out.push("AT-COLOR-01");
+  // --at-swatch / --at-swatch-on carry a colour the user chose and stored (#6b3ff2): data, not a style choice.
+  if ((literal || named) && !/^--at-swatch(?:-on)?$/.test(p)) out.push("AT-COLOR-01");
   if (GRADIENT.test(v)) out.push("AT-COLOR-04");
   if (PRIMITIVE_VAR.test(v)) out.push("AT-COLOR-03");
   if (p === "font-family" && !/^(?:var\(--at-font-(?:sans|mono)\)|inherit)$/.test(v)) out.push("AT-TYPE-01");

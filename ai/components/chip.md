@@ -18,6 +18,7 @@ Checkbox or radio drawn as a pill; fills when checked.
 - Long lists (use multi-select)
 - Toggling a setting (use switch)
 - A row that picks one filter of a list, with counts (use quick-filter)
+- Filling form fields with a common value (use preset)
 
 ## HTML
 

@@ -39,6 +39,15 @@
   color: var(--at-color-link);
 }
 
+/*
+ * While an AdTRUE dialog or drawer is open as a modal, the page behind does not scroll (showModal() does not stop
+ * it). The gutter stays, so a page with a classic scrollbar (Windows) does not shift sideways.
+ */
+:root:has(.at-dialog:modal, .at-drawer:modal) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 /* Visually hidden, still read by screen readers. */
 .at-sr-only {
   position: absolute;

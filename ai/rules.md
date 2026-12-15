@@ -32,7 +32,7 @@ The AdTRUE UI identity (font Inter, primary `#5b3cc4`) replaces the AdTRUE Platf
 
 **Level:** error
 
-Colors MUST come from `var(--at-color-*)`; hex, rgb(), hsl(), oklch(), named colors (`red`, `white`…) and other color literals MUST NOT appear in styles, including as var() fallbacks and in custom properties. `transparent`, `currentColor` and `inherit` are allowed.
+Colors MUST come from `var(--at-color-*)`; hex, rgb(), hsl(), oklch(), named colors (`red`, `white`…) and other color literals MUST NOT appear in styles, including as var() fallbacks and in custom properties. `transparent`, `currentColor` and `inherit` are allowed. One exception: `--at-swatch` and `--at-swatch-on` on an `at-swatch__item`, which carry a colour stored in the user's data.
 
 *Why:* Literals bypass dark mode and drift from the AdTRUE palette.
 
@@ -364,6 +364,28 @@ Good:
 
 **Fix:** Add .at-topbar__title or .at-topbar__crumb on the left, move page actions to .at-page-header__actions, and move account / sign-out into details.at-menu.at-menu--end (see ui-patterns/navigation).
 
+### AT-TABS-01: Tabs move between sections, they are not filters or buttons
+
+**Level:** warn
+
+`at-tabs` SHOULD only switch between sections or pages of one record. `at-tabs--pills` is deprecated since 1.18, and a tab with `aria-pressed` or tabs inside `role="group"` are a filter or buttons in disguise: use `at-segmented` for a range or a view (7 / 14 / 30 ngày), `at-quick-filter` for a list filter, `at-preset` to fill form fields.
+
+*Why:* Pills read as plain grey text with no border: people cannot tell them from labels, and screen readers announce them as tabs.
+
+Bad:
+
+```html
+<div class="at-tabs at-tabs--pills"><div class="at-tabs__list" role="tablist"><a class="at-tabs__tab" href="?range=today" aria-current="page">Hôm nay</a><a class="at-tabs__tab" href="?range=week">Tuần</a></div></div>
+```
+
+Good:
+
+```html
+<div class="at-segmented" role="group" aria-label="Khoảng thời gian"><a class="at-segmented__label" href="?range=today" aria-current="page">Hôm nay</a><a class="at-segmented__label" href="?range=week">Tuần</a></div>
+```
+
+**Fix:** Use at-segmented for a range or view, at-quick-filter for a list filter, at-preset to fill form fields; keep at-tabs for the sections of one record.
+
 ### AT-IGNORE-01: Ignore comments name real rule IDs
 
 **Level:** warn
@@ -510,7 +532,7 @@ Good:
 
 **Level:** warn
 
-Legacy classes SHOULD NOT hide where `--migrate` cannot read them as classes: a list of strings passed to a helper (`array('btn', 'btn-primary')`), a family completed by concatenation (`'col-md-' . $width`) or a class attribute built only from variables (`class="' . $class . '"`). Write the AdTRUE classes as static strings so the check can read them.
+Legacy classes SHOULD NOT hide where `--migrate` cannot read them as classes: a list of strings passed to a helper (`array('btn', 'btn-primary')`), a family completed by concatenation (`'col-md-' . $width`) or a class attribute built only from variables (`class="' . $class . '"`). Write the AdTRUE classes as static strings so the check can read them. Clean ways to build a class: a static AdTRUE root next to the variable part (`class="at-badge at-badge--' . $tone . '"`), a helper whose docblock carries `@adtrue-ui-classes` (its calls count as checked; the strings in its body are still checked), or `// adtrue-ui-ignore-next-line AT-MIGRATE-03` on a line checked by hand.
 
 *Why:* A file can be reported clean while its markup still renders legacy classes; these patterns are where the pilot found them by hand.
 
@@ -528,7 +550,7 @@ Good:
 $link = upload_content_link_html($url, t('Huỷ'), array('at-btn', 'at-btn--filled'));
 ```
 
-**Fix:** Replace each legacy class with its AdTRUE class; turn concatenated class names into static ones (a map from the value to a full class name).
+**Fix:** Replace each legacy class with its AdTRUE class; turn concatenated class names into static ones (a map from the value to a full class name), or mark the helper that returns them with `@adtrue-ui-classes`.
 
 ## Versioning
 

@@ -16,8 +16,9 @@ Switch between sections of one page; without JS each tab is a link.
 ## Do not use when
 
 - Sequential steps (use stepper)
-- A different view or query of the same page (?range=): use segmented or pills; tabs move to another page
+- A different range or view of the same page (?range=): use segmented; tabs move to another page
 - A filter row with counts or more than 5 choices (use quick-filter)
+- Filling form fields with a common value (use preset)
 
 ## HTML
 
@@ -29,12 +30,6 @@ Switch between sections of one page; without JS each tab is a link.
 
 ```html
 <div class="at-tabs" data-at-tabs><nav class="at-tabs__list" aria-label="Chi tiết màn hình"><a class="at-tabs__tab" href="?tab=0" data-at-tab="tb2-0" aria-current="page">Một</a><a class="at-tabs__tab" href="?tab=1" data-at-tab="tb2-1">Hai</a></nav><section class="at-tabs__panel" id="tb2-0" aria-label="Một"><p>Nội dung tab Một.</p></section><section class="at-tabs__panel" id="tb2-1" aria-label="Hai" hidden><p>Nội dung tab Hai.</p></section></div>
-```
-
-### Pills
-
-```html
-<div class="at-tabs at-tabs--pills" data-at-tabs><nav class="at-tabs__list" aria-label="Khoảng thời gian"><a class="at-tabs__tab" href="?range=day" data-at-tab="tbp-0" aria-current="page">Hôm nay</a><a class="at-tabs__tab" href="?range=week" data-at-tab="tbp-1">Tuần này</a><a class="at-tabs__tab" href="?range=month" data-at-tab="tbp-2">Tháng này và các tháng trước đó</a></nav><section class="at-tabs__panel" id="tbp-0" aria-label="Hôm nay"><p>Số liệu hôm nay.</p></section><section class="at-tabs__panel" id="tbp-1" aria-label="Tuần này" hidden><p>Số liệu tuần này.</p></section><section class="at-tabs__panel" id="tbp-2" aria-label="Tháng này và các tháng trước đó" hidden><p>Số liệu tháng.</p></section></div>
 ```
 
 ### Tabs in a toolbar
@@ -86,27 +81,6 @@ export default function Example() {
 }
 ```
 
-### Pills (React)
-
-```tsx
-import { Tab, TabList, TabPanel, Tabs } from "@adtrue/react";
-
-export default function Example() {
-  return (
-    <Tabs variant="pills" defaultValue="tbp-0">
-      <TabList aria-label="Khoảng thời gian">
-        <Tab value="tbp-0" href="?range=day">Hôm nay</Tab>
-        <Tab value="tbp-1" href="?range=week">Tuần này</Tab>
-        <Tab value="tbp-2" href="?range=month">Tháng này và các tháng trước đó</Tab>
-      </TabList>
-      <TabPanel value="tbp-0" aria-label="Hôm nay"><p>Số liệu hôm nay.</p></TabPanel>
-      <TabPanel value="tbp-1" aria-label="Tuần này"><p>Số liệu tuần này.</p></TabPanel>
-      <TabPanel value="tbp-2" aria-label="Tháng này và các tháng trước đó"><p>Số liệu tháng.</p></TabPanel>
-    </Tabs>
-  );
-}
-```
-
 ### Tabs in a toolbar (React)
 
 ```tsx
@@ -136,7 +110,7 @@ export default function Example() {
 | `value` | `string` | no | Id of the selected panel (controlled). |
 | `defaultValue` | `string` | no |  |
 | `onValueChange` | `(value: string) => void` | no |  |
-| `variant` | `"default" \| "pills"` | no | default: underline; pills: the selected tab gets a light background. |
+| `variant` | `"default" \| "pills"` | no | default: underline. pills is deprecated since 1.18: use SegmentedControl, QuickFilter or Preset. |
 | `flush` | `boolean` | no | No gap under the list: tabs or filter pills in a toolbar row, without a panel. |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
@@ -144,6 +118,7 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 ## Variants
 
 - Modifiers: `at-tabs--pills`, `at-tabs--flush`
+- Deprecated: `at-tabs--pills` since 1.18, kept for existing markup; use segmented for a range or view, quick-filter for a list filter, preset to fill form fields.
 - Elements: `at-tabs__list`, `at-tabs__tab`, `at-tabs__panel`
 
 ## States
@@ -165,6 +140,6 @@ Tabs are links (?tab=…); the server renders the active panel and marks the tab
 - Wrong: `Tabs with no at-tabs__panel in a toolbar row that is not an at-stack, without a modifier`
   Right: `Add at-tabs--flush when panel-less tabs sit in a toolbar row of your own; directly inside an at-stack or at-grid the gap already replaces the list's margin`
   Why: The list keeps a 16px gap for its panel; in a row of your own that gap pushes the tabs off the line. An at-stack drops it by itself.
-- Wrong: `Tabs or pills for a range or a filter (7 / 14 / 30 ngày, Tất cả 22 · Mất kết nối 20)`
+- Wrong: `Tabs for a range or a filter (7 / 14 / 30 ngày, Tất cả 22 · Mất kết nối 20)`
   Right: `A range or a view (7 / 14 / 30 ngày, Ngày / Tuần / Tháng): at-segmented. A list filter with counts: at-quick-filter. Tabs only for sections of one item`
   Why: A range and a filter change the data shown, they do not move between sections; segmented and quick filter say that, look the same across the product, and read as controls.

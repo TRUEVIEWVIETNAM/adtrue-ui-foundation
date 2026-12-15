@@ -12,7 +12,8 @@ Answer the questions top to bottom; each leaf links to the component file.
 - Exactly one of 2–5 options, all visible → [radio](./components/radio.md); as a compact view switch → [segmented](./components/segmented.md)
 - Exactly one of 5–15 options → [select](./components/select.md)
 - Exactly one of many options, or the user needs to type to find it (Mantine: Autocomplete) → [combobox](./components/combobox.md)
-- A few short values picked in a form, shown as pills → [chip](./components/chip.md)
+- A few short values picked in a form, shown as rounded chips → [chip](./components/chip.md)
+- Fill one or two form fields with a common value (7 ngày tới, Sáng, T2–T6) → [preset](./components/preset.md); people can still edit the fields
 - Several independent on/off choices → [checkbox](./components/checkbox.md)
 - Several values from a long list → [multi-select](./components/multi-select.md)
 - An on/off setting that applies immediately → [switch](./components/switch.md)
@@ -55,6 +56,7 @@ Answer the questions top to bottom; each leaf links to the component file.
 - Sibling sections of one item → [tabs](./components/tabs.md); never for a range or a filter
 - A range or a view of the same data (7 / 14 / 30 ngày, Ngày / Tuần / Tháng) → [segmented](./components/segmented.md)
 - One filter of a list, each choice with its count (Tất cả 22 · Mất kết nối 20) → [quick-filter](./components/quick-filter.md)
+- Pick one slot of a schedule to view (06:00–12:00, 12:00–18:00): up to 5 → [segmented](./components/segmented.md), more → [quick-filter](./components/quick-filter.md) (one swipeable row on phones)
 - The sections of one long page or form (settings) → [section-nav](./components/section-nav.md)
 - Steps of a process → [stepper](./components/stepper.md)
 - Server-paged lists → [pagination](./components/pagination.md)

@@ -14,6 +14,25 @@
   line-height: var(--at-line-height-md);
   color: var(--at-color-text);
 }
+/* A card that is a link (a.at-card href): its content is not underlined; hover and focus say it can be opened. */
+.at-card:any-link {
+  color: var(--at-color-text);
+  text-decoration: none;
+  transition: background-color var(--at-duration-fast) var(--at-easing-standard), border-color var(--at-duration-fast) var(--at-easing-standard);
+}
+.at-card:any-link:hover {
+  border-color: var(--at-color-border-strong);
+  background-color: var(--at-color-surface-hover);
+}
+.at-card:any-link:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-card:any-link {
+    transition: none;
+  }
+}
 .at-card__header {
   display: flex;
   flex-wrap: wrap;

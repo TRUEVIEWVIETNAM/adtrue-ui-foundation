@@ -17,6 +17,7 @@ export * from "./components/skip-link";
 export * from "./components/form-actions";
 export * from "./components/metric";
 export * from "./components/quick-filter";
+export * from "./components/preset";
 export * from "./components/section-nav";
 export * from "./components/swatch";
 export { part, mods, type PartProps } from "./utils/part";

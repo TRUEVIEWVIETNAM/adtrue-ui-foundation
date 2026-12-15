@@ -16,7 +16,7 @@ const project = (files: Record<string, string>) => {
 describe("projectContext", () => {
   it("a Tailwind v4 project with its own @utility classes (like the Hub)", () => {
     const ctx = projectContext(project({ "web/input.css": '@import "tailwindcss";\n@utility card { border-radius: 8px; }\n@utility card-title {\n  font-weight: 600;\n}\n' }));
-    expect(ctx).toEqual({ tailwind: true, adtrueTailwind: false, projectUtilities: ["card", "card-title"] });
+    expect(ctx).toEqual({ tailwind: true, adtrueTailwind: false, projectUtilities: ["card", "card-title"], classHelpers: [] });
   });
   it("a project on the AdTRUE Tailwind theme", () => {
     const ctx = projectContext(project({ "app/globals.css": "@import 'tailwindcss';\n@import \"@adtrue/tokens/tailwind.css\";\n" }));
@@ -29,6 +29,6 @@ describe("projectContext", () => {
   });
   it("a Drupal theme with plain CSS is not Tailwind; node_modules and vendored dists are ignored", () => {
     const ctx = projectContext(project({ "theme/css/style.css": ".region { margin: 0; }\n", "node_modules/x/tw.css": '@import "tailwindcss";\n', "vendor/adtrue-ui-1.5.1/tailwind.css": '@import "./tokens.css";\n' }));
-    expect(ctx).toEqual({ tailwind: false, adtrueTailwind: false, projectUtilities: [] });
+    expect(ctx).toEqual({ tailwind: false, adtrueTailwind: false, projectUtilities: [], classHelpers: [] });
   });
 });

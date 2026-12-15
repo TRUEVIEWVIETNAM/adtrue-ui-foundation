@@ -175,7 +175,8 @@ export default function Example() {
 | `flush` | `boolean` | no | No padding (for a table inside). |
 | `shadow` | `boolean` | no | Stronger elevation (--at-shadow-sm). |
 | `flat` | `boolean` | no | Disable the default resting contact shadow (--at-shadow-xs). |
-| `as` | `"section" \| "div" \| "article"` | no |  |
+| `as` | `"section" \| "div" \| "article" \| "a"` | no | "a" makes the whole card a link (with href): not underlined, with a hover and focus ring. |
+| `href` | `string` | no |  |
 
 Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 

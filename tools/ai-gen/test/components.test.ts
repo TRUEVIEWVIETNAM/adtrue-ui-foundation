@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { generateAi, loadInputs } from "../src/generate";
 
@@ -95,5 +96,58 @@ describe("ranges and filters are not tabs (AdTRUE Cloud feedback 82)", () => {
   it("the tabs mistakes send ranges to segmented and counted filters to quick-filter", () => {
     const m = input.components.find((c) => c.name === "tabs")!.mistakes;
     expect(m.some((x) => x.good.includes("at-segmented") && x.good.includes("at-quick-filter"))).toBe(true);
+  });
+});
+
+describe("preset: fill a form field with a common value (AdTRUE Cloud, group G)", () => {
+  it("the decision tree sends fill buttons to preset and schedule slots to segmented or quick filter", () => {
+    const tree = files["decision-tree.md"];
+    expect(tree).toMatch(/fill[^\n]*preset\.md/i);
+    expect(tree).toMatch(/slot[^\n]*segmented\.md[^\n]*quick-filter\.md/i);
+  });
+
+  it("tabs, segmented, quick filter and chip point fill buttons to preset", () => {
+    for (const n of ["tabs", "segmented", "quick-filter", "chip"]) {
+      const c = input.components.find((x) => x.name === n)!;
+      expect(c.avoid.en.some((a) => a.includes("preset")), n).toBe(true);
+      expect(c.avoid.vi.some((a) => a.includes("preset")), n).toBe(true);
+    }
+  });
+
+  it("the forms guide names at-preset in both languages", () => {
+    for (const lang of ["en", "vi"]) expect(readFileSync(join(repo, "guides", "ui-patterns", "forms", `${lang}.md`), "utf8"), lang).toContain("at-preset");
+  });
+});
+
+describe("at-tabs--pills is deprecated (AdTRUE Cloud, group H, 89)", () => {
+  it("tabs.md says so and names what to use", () => {
+    const md = files["components/tabs.md"];
+    expect(md).toMatch(/Deprecated[^\n]*`at-tabs--pills`[^\n]*1\.18[^\n]*segmented[^\n]*quick-filter[^\n]*preset/);
+  });
+  it("no use / avoid line of tabs or segmented and no decision-tree line suggests pills", () => {
+    for (const n of ["tabs", "segmented"]) {
+      const c = input.components.find((x) => x.name === n)!;
+      for (const l of ["en", "vi"] as const) for (const a of [...c.use[l], ...c.avoid[l]]) expect(a, n).not.toMatch(/pills/i);
+    }
+    expect(files["decision-tree.md"]).not.toMatch(/pills/i);
+  });
+  it("no example uses at-tabs--pills", () => {
+    for (const c of input.components) for (const e of c.examples) expect(input.examples[c.name]?.[e.file] ?? "", `${c.name}/${e.file}`).not.toContain("at-tabs--pills");
+  });
+});
+
+describe("list page: how many filters sit in the row (AdTRUE Cloud, group H, 90-91)", () => {
+  it("the list pattern keeps the search and at most two filters in the row, the rest behind \"Bộ lọc khác (n)\"", () => {
+    const md = files["patterns/list.md"];
+    expect(md).toMatch(/at most two/i);
+    expect(md).toContain("Bộ lọc khác");
+    expect(md).toMatch(/at-drawer[^\n]*footer|footer[^\n]*at-drawer/i);
+  });
+  it("the filter scenario says the same in both languages", () => {
+    for (const lang of ["en", "vi"]) {
+      const g = readFileSync(join(repo, "guides", "scenarios", "filter", `${lang}.md`), "utf8");
+      expect(g, lang).toContain("Bộ lọc khác");
+      expect(g, lang).not.toMatch(/\[Tabs\]\(\/components\/tabs\/\)/);
+    }
   });
 });

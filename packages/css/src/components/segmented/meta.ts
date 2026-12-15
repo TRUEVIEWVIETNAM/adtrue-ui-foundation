@@ -14,21 +14,23 @@ export default defineComponent({
   "use": {
     "vi": [
       "Đổi chế độ xem (Ngày / Tuần / Tháng)",
-      "Cùng trang, đổi view hoặc query (?range=): dùng segmented dạng link (a.at-segmented__label aria-current) hoặc tabs pills. Sang trang khác: dùng tabs"
+      "Cùng trang, đổi view hoặc query (?range=): dùng segmented dạng link (a.at-segmented__label aria-current). Sang trang khác: dùng tabs"
     ],
     "en": [
       "Switch views (Day / Week / Month)",
-      "Same page, different view or query (?range=): segmented links (a.at-segmented__label aria-current) or pills. Another page: tabs"
+      "Same page, different view or query (?range=): segmented links (a.at-segmented__label aria-current). Another page: tabs"
     ]
   },
   "avoid": {
     "vi": [
       "Điều hướng giữa trang (dùng tabs)",
-      "Hàng bộ lọc có số đếm hoặc hơn 5 lựa chọn (dùng quick-filter)"
+      "Hàng bộ lọc có số đếm hoặc hơn 5 lựa chọn (dùng quick-filter)",
+      "Điền sẵn giá trị hay dùng cho ô của form (dùng preset)"
     ],
     "en": [
       "Navigating between pages (use tabs)",
-      "A filter row with counts or more than 5 choices (use quick-filter)"
+      "A filter row with counts or more than 5 choices (use quick-filter)",
+      "Filling form fields with a common value (use preset)"
     ]
   },
   "root": "at-segmented",

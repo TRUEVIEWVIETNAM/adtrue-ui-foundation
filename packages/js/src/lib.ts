@@ -33,10 +33,11 @@ import { hovercard } from "./behaviors/hovercard";
 import { notification } from "./behaviors/notification";
 import { scheme } from "./behaviors/scheme";
 import { quickFilter } from "./behaviors/quick-filter";
+import { preset } from "./behaviors/preset";
 import { sectionNav } from "./behaviors/section-nav";
 import { watchColorScheme } from "./scheme";
 
-for (const b of [shell, search, table, menu, popover, tooltip, dialog, dialogElement, toastBehavior, tabs, tree, command, combobox, multiselect, timepicker, datepicker, daterange, upload, chat, composer, feedback, copy, numberInput, passwordInput, reveal, pinInput, tagsInput, datetimepicker, monthpicker, rangeslider, accordion, spoiler, hovercard, notification, scheme, quickFilter, sectionNav]) define(b);
+for (const b of [shell, search, table, menu, popover, tooltip, dialog, dialogElement, toastBehavior, tabs, tree, command, combobox, multiselect, timepicker, datepicker, daterange, upload, chat, composer, feedback, copy, numberInput, passwordInput, reveal, pinInput, tagsInput, datetimepicker, monthpicker, rangeslider, accordion, spoiler, hovercard, notification, scheme, quickFilter, sectionNav, preset]) define(b);
 // Light / dark chosen in another tab applies here too, with or without a toggle on the page.
 watchColorScheme();
 

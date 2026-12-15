@@ -49,6 +49,8 @@ export interface ComponentMeta {
   root: string;
   /** without root, e.g. ["primary","sm"] => .at-btn--filled */
   modifiers: string[];
+  /** Modifiers kept for existing markup but no longer recommended (the checker warns where a rule covers them). */
+  deprecated?: { modifier: string; since: string; use: Bilingual }[];
   /** e.g. ["icon"] => .at-btn__icon */
   elements: string[];
   /** Elements (without root) that may sit outside the root element, e.g. input "wrap"/"prefix". */

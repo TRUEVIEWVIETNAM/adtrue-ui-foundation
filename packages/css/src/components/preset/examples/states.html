@@ -1,0 +1,20 @@
+<form class="at-stack at-stack--gap-4" action="#">
+  <div class="at-preset" role="group" aria-labelledby="pr-2-label" data-at-preset data-at-js-only hidden>
+    <span class="at-preset__label" id="pr-2-label">Thời hạn hợp đồng</span>
+    <div class="at-preset__list">
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"contract_end":"2027-06-30"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">6 tháng<span class="at-preset__hint">đến 30/06/2027</span></span></button>
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"contract_end":"2027-12-31"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">1 năm<span class="at-preset__hint">đến 31/12/2027</span></span></button>
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"contract_end":"2028-12-31"}' disabled><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">2 năm<span class="at-preset__hint">Vượt hạn mức của gói hiện tại</span></span></button>
+    </div>
+  </div>
+  <div class="at-field"><label class="at-field__label" for="pr-2-end">Ngày hết hạn</label><div class="at-datepicker" data-at-datepicker><input class="at-input at-datepicker__input" id="pr-2-end" type="date" name="contract_end" value="2027-06-30"></div></div>
+  <div class="at-preset at-preset--sm" role="group" aria-labelledby="pr-3-label" data-at-preset data-at-js-only hidden>
+    <span class="at-preset__label" id="pr-3-label">Mức âm lượng</span>
+    <div class="at-preset__list">
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"volume":"0"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">Tắt tiếng</span></button>
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"volume":"50"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">Vừa</span></button>
+    <button class="at-preset__item" type="button" aria-pressed="false" data-at-preset-values='{"volume":"100"}'><svg class="at-icon at-preset__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-preset__body">Tối đa</span></button>
+    </div>
+  </div>
+  <div class="at-field"><label class="at-field__label" for="pr-3-volume">Âm lượng (%)</label><input class="at-input" id="pr-3-volume" type="number" name="volume" min="0" max="100" value="50"></div>
+</form>

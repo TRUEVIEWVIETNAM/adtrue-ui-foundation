@@ -24,18 +24,20 @@ export default defineComponent({
     "vi": [
       "Đổi kiểu xem, 2–5 lựa chọn, không số đếm (dùng segmented)",
       "Chuyển giữa các phần của một mục (dùng tabs)",
-      "Chọn nhiều giá trị trong form (dùng chip)"
+      "Chọn nhiều giá trị trong form (dùng chip)",
+      "Điền sẵn giá trị hay dùng cho ô của form (dùng preset)"
     ],
     "en": [
       "Switching views, 2–5 options, no counts (use segmented)",
       "Moving between sections of one item (use tabs)",
-      "Picking several values in a form (use chip)"
+      "Picking several values in a form (use chip)",
+      "Filling form fields with a common value (use preset)"
     ]
   },
   "root": "at-quick-filter",
   "group": "navigation",
   "behavior": "quick-filter",
-  "noJs": "Links work as plain links (each filter is a query of the page). The button form needs your own script or @adtrue/js to move aria-pressed; --scroll does not bring the selected item into view.",
+  "noJs": "Links work as plain links (each filter is a query of the page). The button form needs your own script or @adtrue/js to move aria-pressed; on phones the swipeable row does not bring the selected item into view.",
   "a11y": [
     "Links: <nav aria-label> with aria-current=\"page\" on the selected item. Buttons (filtering in place): role=\"group\" with aria-label and aria-pressed on every item.",
     "A count says its unit to screen readers in at-sr-only (\"20<span class=\\\"at-sr-only\\\"> incidents</span>\"); the tone colour is never the only sign of a problem: the label says it.",
@@ -65,7 +67,8 @@ export default defineComponent({
   ],
   "modifiers": [
     "sm",
-    "scroll"
+    "scroll",
+    "wrap"
   ],
   "extraClasses": [
     "at-quick-filter__item--danger",

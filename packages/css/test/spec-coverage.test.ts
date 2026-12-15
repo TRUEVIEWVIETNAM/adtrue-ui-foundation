@@ -27,6 +27,8 @@ const SPEC_6 = {
   cloudBatch3B: ["metric"],
   // Group E (spec 2026-12-15-cloud-feedback-batch3e-design.md): quick filter (pilot proposal, item 70), 76, 78.
   cloudBatch3E: ["quick-filter", "section-nav", "swatch"],
+  // Group G (spec 2026-12-15-cloud-feedback-batch3g-design.md): at-preset (pilot proposal).
+  cloudBatch3G: ["preset"],
   agent: ["message", "prose", "code-block", "tool-call", "attachment", "file-card", "proposal", "suggestions", "feedback", "composer", "conversation-list", "chat"],
 };
 

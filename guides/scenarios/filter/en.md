@@ -42,11 +42,11 @@ Filter and [Search](/scenarios/search/) are different: filters pick from known v
 
 ## Extending
 
-- **Many filters:** keep the two or three most used in the row; put the rest in a [Drawer](/components/drawer/) opened by an "Thêm bộ lọc" button, and show how many extra filters are set in its label ("Thêm bộ lọc (2)").
+- **Many filters:** the row holds the search and at most two filters, the most used ones. The rest go behind a "Bộ lọc khác" button that says how many of them are set ("Bộ lọc khác (2)"): a [Popover](/components/popover/) for up to four fields, a [Drawer](/components/drawer/) from five, with "Xoá lọc" and "Áp dụng" in its footer (the drawer keeps the footer in view while its body scrolls). Neither opens by itself when the page loads filtered.
 - **Several values of one attribute:** a [Multi-select](/components/multi-select/) for long lists, checkbox chips for short ones. Both submit as repeated parameters.
 - **Date filters:** a [Date range picker](/components/date-range-picker/) with presets ("7 ngày qua"), dates shown as `dd/mm/yyyy`.
 - **Applied-filter summary:** a plain sentence or light [Badge](/components/badge/)s next to the count; do not build removable filter pills with custom classes. If removing a single filter matters, each badge can sit in a link that drops that one parameter.
-- **Saved views** ("Màn hình lỗi ở miền Bắc") are links to a filtered URL; list them in [Tabs](/components/tabs/) or a menu.
+- **Saved views** ("Màn hình lỗi ở miền Bắc") are links to a filtered URL; list them in a [Quick filter](/components/quick-filter/) or a menu.
 
 Do not invent a filter bar component, a coloured "active filter" style or a sidebar of checkboxes. The row is `at-stack at-stack--row at-stack--wrap at-stack--align-end at-stack--gap-3`, as in [Data tables & lists](/ui-patterns/data-tables/).
 

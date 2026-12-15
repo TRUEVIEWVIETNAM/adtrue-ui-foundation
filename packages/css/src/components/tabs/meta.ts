@@ -22,13 +22,15 @@ export default defineComponent({
   "avoid": {
     "vi": [
       "Các bước tuần tự (dùng stepper)",
-      "Đổi view hoặc query trong cùng trang (?range=): dùng segmented hoặc tabs pills; tabs là để sang trang khác",
-      "Hàng bộ lọc có số đếm hoặc hơn 5 lựa chọn (dùng quick-filter)"
+      "Đổi khoảng hoặc kiểu xem trong cùng trang (?range=): dùng segmented; tabs là để sang trang khác",
+      "Hàng bộ lọc có số đếm hoặc hơn 5 lựa chọn (dùng quick-filter)",
+      "Điền sẵn giá trị hay dùng cho ô của form (dùng preset)"
     ],
     "en": [
       "Sequential steps (use stepper)",
-      "A different view or query of the same page (?range=): use segmented or pills; tabs move to another page",
-      "A filter row with counts or more than 5 choices (use quick-filter)"
+      "A different range or view of the same page (?range=): use segmented; tabs move to another page",
+      "A filter row with counts or more than 5 choices (use quick-filter)",
+      "Filling form fields with a common value (use preset)"
     ]
   },
   "root": "at-tabs",
@@ -73,6 +75,16 @@ export default defineComponent({
     "pills",
     "flush"
   ],
+  "deprecated": [
+    {
+      "modifier": "pills",
+      "since": "1.18",
+      "use": {
+        "vi": "dùng segmented cho khoảng hoặc kiểu xem, quick-filter cho bộ lọc của danh sách, preset để điền sẵn ô của form",
+        "en": "use segmented for a range or view, quick-filter for a list filter, preset to fill form fields"
+      }
+    }
+  ],
   "parents": [],
   "mistakes": [
     {
@@ -81,7 +93,7 @@ export default defineComponent({
       "why": "The list keeps a 16px gap for its panel; in a row of your own that gap pushes the tabs off the line. An at-stack drops it by itself."
     },
     {
-      "bad": "Tabs or pills for a range or a filter (7 / 14 / 30 ngày, Tất cả 22 · Mất kết nối 20)",
+      "bad": "Tabs for a range or a filter (7 / 14 / 30 ngày, Tất cả 22 · Mất kết nối 20)",
       "good": "A range or a view (7 / 14 / 30 ngày, Ngày / Tuần / Tháng): at-segmented. A list filter with counts: at-quick-filter. Tabs only for sections of one item",
       "why": "A range and a filter change the data shown, they do not move between sections; segmented and quick filter say that, look the same across the product, and read as controls."
     }
@@ -102,14 +114,6 @@ export default defineComponent({
         "en": "States"
       },
       "file": "states.html"
-    },
-    {
-      "id": "pills",
-      "title": {
-        "vi": "Dạng pill",
-        "en": "Pills"
-      },
-      "file": "pills.html"
     },
     {
       "id": "toolbar",

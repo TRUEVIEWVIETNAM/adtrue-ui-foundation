@@ -42,11 +42,11 @@ Lọc khác [Search](/scenarios/search/): lọc chọn từ các giá trị đã
 
 ## Mở rộng
 
-- **Nhiều bộ lọc:** giữ hai ba bộ lọc dùng nhiều nhất trên hàng; phần còn lại đặt trong [Drawer](/components/drawer/) mở bằng nút "Thêm bộ lọc", và ghi số bộ lọc phụ đang đặt trong nhãn nút ("Thêm bộ lọc (2)").
+- **Nhiều bộ lọc:** trên hàng chỉ có ô tìm và tối đa hai bộ lọc dùng nhiều nhất. Phần còn lại nằm sau nút "Bộ lọc khác" ghi số bộ lọc đang đặt ("Bộ lọc khác (2)"): [Popover](/components/popover/) khi có tới bốn ô, [Drawer](/components/drawer/) từ năm ô, chân có "Xoá lọc" và "Áp dụng" (drawer giữ chân trong khung nhìn khi thân cuộn). Không tự mở popover hay drawer khi trang đang lọc.
 - **Nhiều giá trị của một thuộc tính:** [Multi-select](/components/multi-select/) cho danh sách dài, chip checkbox cho danh sách ngắn. Cả hai gửi đi dưới dạng tham số lặp lại.
 - **Lọc theo ngày:** [Date range picker](/components/date-range-picker/) có khoảng chọn nhanh ("7 ngày qua"), ngày hiện dạng `dd/mm/yyyy`.
 - **Tóm tắt bộ lọc đang áp dụng:** một câu thường hoặc vài [Badge](/components/badge/) light cạnh số lượng; không tự dựng viên bộ lọc có nút xoá bằng class riêng. Nếu cần bỏ từng bộ lọc, mỗi badge có thể nằm trong một link bỏ đúng tham số đó.
-- **Góc nhìn đã lưu** ("Màn hình lỗi ở miền Bắc") là link tới URL đã lọc; liệt kê bằng [Tabs](/components/tabs/) hoặc menu.
+- **Góc nhìn đã lưu** ("Màn hình lỗi ở miền Bắc") là link tới URL đã lọc; liệt kê bằng [Quick filter](/components/quick-filter/) hoặc menu.
 
 Không tự chế component thanh lọc, kiểu tô màu "đang lọc" hay cột checkbox bên trái. Hàng lọc là `at-stack at-stack--row at-stack--wrap at-stack--align-end at-stack--gap-3`, như trong [Data tables & lists](/ui-patterns/data-tables/).
 

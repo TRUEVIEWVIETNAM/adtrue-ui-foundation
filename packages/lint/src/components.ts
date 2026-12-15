@@ -2,7 +2,7 @@ import { parseHTML } from "linkedom";
 import { allClasses, components, satisfies, type ComponentMeta } from "@adtrue/css/registry";
 
 export interface ComponentFinding {
-  ruleId: "AT-CLASS-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01" | "AT-TOPBAR-01";
+  ruleId: "AT-CLASS-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01" | "AT-TOPBAR-01" | "AT-TABS-01";
   offset: number;
   message?: string;
   fix?: string;
@@ -36,7 +36,8 @@ export function checkClasses(text: string): ComponentFinding[] {
   for (const m of text.matchAll(/(?<![\w-])(?:class|className)\s*=\s*(["'])([^"'{}$<>]*?)\1/g)) {
     let pos = m.index! + m[0].indexOf(m[2]);
     for (const cls of m[2].split(/(\s+)/)) {
-      if (cls.startsWith("at-") && !known.has(cls)) {
+      // Only class names: at-tabs__tab([^ (a regular expression in PHP) or at-x$1 is not a class someone wrote.
+      if (/^at-[a-z0-9_-]+$/.test(cls) && !known.has(cls)) {
         const s = suggest(cls);
         out.push({ ruleId: "AT-CLASS-01", offset: pos, message: `Unknown AdTRUE UI class "${cls}".`, fix: s ? `Did you mean "${s}"?` : undefined });
       }
@@ -150,6 +151,7 @@ export function checkStructure(source: string, opts: { nesting: boolean } = { ne
   checkDates(document, text, pos, out);
   checkActions(document, pos, out);
   checkTopbar(document, text, pos, out);
+  checkTabs(document, pos, out);
   if (!opts.nesting) return out;
   for (const el of document.querySelectorAll("[class*='at-']")) {
     for (const cls of [...el.classList].filter((x) => x.startsWith("at-"))) {
@@ -202,6 +204,18 @@ function checkActions(document: Document, pos: (el: Element) => number, out: Com
       out.push({ ruleId: "AT-ACTIONS-01", offset: pos(box), message: `${btns.length} buttons in .${cls}: keep one primary action and move the rest into an at-menu ("Thao tác").` });
     if (filled >= 2) out.push({ ruleId: "AT-ACTIONS-01", offset: pos(box), message: `${filled} filled buttons in .${cls}: one primary action per area.` });
   }
+}
+
+/** AT-TABS-01: tabs used as a range switch, a filter or buttons (pills, aria-pressed, inside role=group). */
+function checkTabs(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  const use = "use segmented for a range or view, quick-filter for a list filter, preset to fill form fields";
+  for (const t of document.querySelectorAll(".at-tabs--pills"))
+    out.push({ ruleId: "AT-TABS-01", offset: pos(t), message: `at-tabs--pills is deprecated since 1.18: ${use}.` });
+  for (const t of document.querySelectorAll(".at-tabs__tab[aria-pressed]"))
+    out.push({ ruleId: "AT-TABS-01", offset: pos(t), message: `A tab with aria-pressed is a toggle button, not a tab: ${use}.` });
+  for (const t of document.querySelectorAll("[role='group'] .at-tabs"))
+    if (!t.classList.contains("at-tabs--pills"))
+      out.push({ ruleId: "AT-TABS-01", offset: pos(t), message: `Tabs inside role="group" act as a filter or buttons: ${use}.` });
 }
 
 /** AT-TOPBAR-01: keep context on the left and avoid bare text, forms, page CTAs, nav or headings in .at-topbar. */

@@ -14,10 +14,11 @@ const css = (page: Page, sel: string, prop: string) =>
   page.locator(sel).first().evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
 
 const PRESSED = '<div class="at-tabs at-tabs--pills at-tabs--flush" data-at-tabs><div class="at-tabs__list" role="group" aria-label="Khoảng thời gian"><button class="at-tabs__tab" type="button" aria-pressed="true">7 ngày</button><button class="at-tabs__tab" type="button" aria-pressed="false">14 ngày</button></div></div>';
-// The toolbar example no longer uses pressed pills (feedback 82); the styling stays for existing markup.
+// Pills are deprecated since 1.18 (feedback 89) and no example uses them; the styling stays for existing markup.
+const CURRENT = '<div class="at-tabs at-tabs--pills"><nav class="at-tabs__list" aria-label="Khoảng"><a class="at-tabs__tab" href="?range=day" aria-current="page">Hôm nay</a></nav></div>';
 const pressed = async (page: Page) => {
-  await open(page, "tabs", "pills.html");
-  await page.locator("main").evaluate((m, h) => m.insertAdjacentHTML("beforeend", h), PRESSED);
+  await open(page, "tabs", "toolbar.html");
+  await page.locator("main").evaluate((m, h) => m.insertAdjacentHTML("beforeend", h), PRESSED + CURRENT);
 };
 
 test.describe("tabs: flush and aria-pressed", () => {
@@ -32,9 +33,8 @@ test.describe("tabs: flush and aria-pressed", () => {
   });
 
   test("aria-pressed=true looks like the selected pill", async ({ page }) => {
-    await open(page, "tabs", "pills.html");
-    const current = await css(page, '.at-tabs__tab[aria-current="page"]', "background-color");
     await pressed(page);
+    const current = await css(page, '.at-tabs--pills .at-tabs__tab[aria-current="page"]', "background-color");
     expect(await css(page, '.at-tabs__tab[aria-pressed="true"]', "background-color")).toBe(current);
     expect(await css(page, '.at-tabs__tab[aria-pressed="false"]', "background-color")).not.toBe(current);
   });

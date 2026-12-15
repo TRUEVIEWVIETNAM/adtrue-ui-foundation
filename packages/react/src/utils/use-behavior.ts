@@ -13,6 +13,8 @@ export interface BehaviorHandlers {
   onSubmit?: (value: string) => void;
   /** `at:stop` from the composer behavior. */
   onStop?: () => void;
+  /** `at:apply` from the preset behavior: the values a button just put in the form. */
+  onApply?: (values: Record<string, string | string[]>) => void;
 }
 
 /**
@@ -44,6 +46,10 @@ export function useBehavior<T extends HTMLElement>(handlers: BehaviorHandlers = 
     const onStop = (e: Event) => {
       if (e.target === el) latest.current.onStop?.();
     };
+    const onApply = (e: Event) => {
+      if (e.target === el) latest.current.onApply?.((e as CustomEvent<{ values: Record<string, string | string[]> }>).detail.values);
+    };
+    el.addEventListener("at:apply", onApply);
     el.addEventListener("at:sort", onSort);
     el.addEventListener("at:submit", onSubmit);
     el.addEventListener("at:stop", onStop);
@@ -51,6 +57,7 @@ export function useBehavior<T extends HTMLElement>(handlers: BehaviorHandlers = 
     return () => {
       el.removeEventListener("at:change", onChange);
       el.removeEventListener("at:openchange", onOpen);
+      el.removeEventListener("at:apply", onApply);
       el.removeEventListener("at:sort", onSort);
       el.removeEventListener("at:submit", onSubmit);
       el.removeEventListener("at:stop", onStop);

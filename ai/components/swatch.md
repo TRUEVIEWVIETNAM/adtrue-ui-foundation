@@ -5,7 +5,7 @@ Class root: `at-swatch` · group: input
 
 ## Purpose
 
-A row of round colour swatches that picks one of the eight category colours; native radios, each colour named for screen readers.
+A row of round colour swatches that picks one colour (the eight category colours, or the stored colours of older data); native radios, each colour named for screen readers.
 
 ## Use when
 
@@ -13,7 +13,7 @@ A row of round colour swatches that picks one of the eight category colours; nat
 
 ## Do not use when
 
-- Free colour input (hex codes, a full colour picker): not supported
+- Free colour input (typing a hex code, a full colour picker): not supported
 - Colour that is decoration only and carries no meaning
 
 ## HTML
@@ -68,6 +68,17 @@ A row of round colour swatches that picks one of the eight category colours; nat
 </fieldset>
 ```
 
+### Custom colours
+
+```html
+<fieldset class="at-swatch at-swatch--labelled">
+  <legend class="at-swatch__legend">Màu nhóm màn hình</legend>
+  <label class="at-swatch__item" style="--at-swatch: #6b3ff2"><input class="at-swatch__input" type="radio" name="sw-legacy" value="#6b3ff2" checked><span class="at-swatch__label">Tím</span></label>
+  <label class="at-swatch__item" style="--at-swatch: #f5c518; --at-swatch-on: #000"><input class="at-swatch__input" type="radio" name="sw-legacy" value="#f5c518"><span class="at-swatch__label">Vàng</span></label>
+  <label class="at-swatch__item" style="--at-swatch: #0e7c66"><input class="at-swatch__input" type="radio" name="sw-legacy" value="#0e7c66"><span class="at-swatch__label">Xanh ngọc</span></label>
+</fieldset>
+```
+
 ## React
 
 Import from `@adtrue/react`: `SwatchPicker`.
@@ -115,6 +126,22 @@ export default function Example() {
 }
 ```
 
+### Custom colours (React)
+
+```tsx
+import { SwatchPicker } from "@adtrue/react";
+
+const COLOURS = [
+  { value: "#6b3ff2", label: "Tím", color: "#6b3ff2" },
+  { value: "#f5c518", label: "Vàng", color: "#f5c518", on: "#000" },
+  { value: "#0e7c66", label: "Xanh ngọc", color: "#0e7c66" },
+];
+
+export default function Example() {
+  return <SwatchPicker legend="Màu nhóm màn hình" name="sw-legacy" defaultValue="#6b3ff2" labelled options={COLOURS} />;
+}
+```
+
 ### Props of `SwatchPicker`
 
 | Prop | Type | Required | Description |
@@ -142,8 +169,9 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "onChange" | "d
 ## Accessibility
 
 - A fieldset with a legend; every swatch has its colour name in at-swatch__label (hidden visually unless at-swatch--labelled), so screen readers say "Purple, radio, 1 of 8".
-- The checked swatch has a ring and a tick, not a colour change alone; the tick uses --at-color-category-on (3:1 or more on every category colour).
-- Store the category index (1–8), not a hex code: the colours follow the theme.
+- The checked swatch has a ring and a tick, not a colour change alone; the tick uses --at-swatch-on, by default --at-color-category-on (3:1 or more on every category colour).
+- --at-swatch takes any colour: data that already stores a hex code (#6b3ff2) keeps it. Check the tick against that colour (3:1) and set --at-swatch-on (var(--at-color-text) or #000) on a light one; the ring sits outside the swatch with a gap, so it does not depend on the colour.
+- For new data store the category index (1–8), not a hex code: the colours follow the theme. To move old data over, map each stored hex once, in a data migration, to the nearest category colour (smallest RGB distance to the light values of --at-color-category-1…8 in ai/tokens.md) and store its index.
 
 ## Without JavaScript
 
@@ -154,6 +182,6 @@ Fully static: native radios, arrow keys move the choice.
 - Wrong: `at-radio with the input restyled as a coloured dot and no colour name`
   Right: `<label class="at-swatch__item" style="--at-swatch: var(--at-color-category-3)"> with <span class="at-swatch__label">Teal</span>`
   Why: A dot without a name says nothing to a screen reader or to someone who cannot tell the colours apart.
-- Wrong: `style="--at-swatch: #0e7490"`
-  Right: `style="--at-swatch: var(--at-color-category-3)" and store 3`
-  Why: A hex code freezes the colour; the category token follows the theme and the rest of the product.
+- Wrong: `style="--at-swatch: #f5c518" with the default white tick`
+  Right: `style="--at-swatch: #f5c518; --at-swatch-on: #000"`
+  Why: A white tick on a light colour is under 3:1: the checked state cannot be seen.
