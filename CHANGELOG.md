@@ -10,6 +10,12 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.17.2 (2026-12-15)
+
+Lịch và danh sách thả xuống không còn lóe ở mép trái màn hình khi mở.
+
+- **Lớp nổi (`float()` trong `@adtrue/js`):** lịch của date picker, date range picker, listbox của time picker, combobox và các lớp nổi khác chuyển sang `position: fixed` trước lần đo vị trí đầu, và trong suốt (vẫn nhận focus) tới khi có vị trí. Trước đây lần đo đầu diễn ra khi lớp nổi còn nằm trong luồng trang, nên một khung hình hiện ở `x = 0` rồi mới nhảy về dưới trường. Sản phẩm không cần sửa markup.
+
 ## 1.17.1 (2026-12-15)
 
 Thanh cuộn của sidebar cùng màu sidebar.

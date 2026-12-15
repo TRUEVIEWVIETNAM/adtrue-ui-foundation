@@ -127,6 +127,30 @@ test.describe("the range calendar opens from the field and nothing covers it (77
     expect(await onTop(page, "#dr .at-daterange__popover")).toBe(true);
   });
 
+  test("no frame shows the calendar anywhere but under the field", async ({ page }) => {
+    await open(page, "app-shell", "basic.html", 1280, true);
+    await page.locator(".at-shell__main").evaluate((m, h) => m.insertAdjacentHTML("afterbegin", `<div style="width:600px">${h}</div>`), RANGE);
+    await initIn(page, "#dr");
+    await page.evaluate(() => {
+      const w = window as unknown as { frames: string[] };
+      w.frames = [];
+      const pop = document.querySelector<HTMLElement>("#dr .at-daterange__popover")!;
+      const field = document.querySelector("#dr")!;
+      let n = 0;
+      const tick = () => {
+        if (!pop.hidden && getComputedStyle(pop).opacity !== "0") {
+          const x = pop.getBoundingClientRect().x, fx = field.getBoundingClientRect().x;
+          if (x < fx - 1) w.frames.push(`frame ${n}: x=${Math.round(x)}, field x=${Math.round(fx)}`);
+        }
+        if (n++ < 30) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    await page.locator("#dr .at-daterange__toggle").click();
+    await page.waitForTimeout(600);
+    expect(await page.evaluate(() => (window as unknown as { frames: string[] }).frames)).toEqual([]);
+  });
+
   test("a topbar menu covers a sticky table header; a modal dialog covers the menu", async ({ page }) => {
     await open(page, "table", "sticky-first-col.html", 1024, true);
     await page.locator("thead th").first().evaluate((th) => th.insertAdjacentHTML("afterbegin", '<details class="at-menu" data-at-menu id="m"><summary class="at-menu__trigger at-icon-btn" aria-haspopup="menu" aria-label="Thao tác">⋮</summary><div class="at-menu__content" role="menu" aria-label="Thao tác"><a class="at-menu__item" role="menuitem" href="#">Sửa</a><a class="at-menu__item" role="menuitem" href="#">Xoá</a></div></details>'));

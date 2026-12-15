@@ -7,6 +7,10 @@ import { autoUpdate, computePosition, flip, offset, shift, size, type Placement 
 export function float(reference: HTMLElement, floating: HTMLElement, placement: Placement = "bottom-start", matchWidth = false): () => void {
   // computePosition resolves later: a result arriving after stop() must not write styles back.
   let stopped = false;
+  // Fixed before the first measure: measured in its static place, Floating UI counts from the nearest positioned
+  // ancestor and the first frame lands at the viewport's left edge (AdTRUE Cloud feedback 77). Transparent (still
+  // focusable, unlike visibility: hidden) until it has a real position.
+  if (!floating.hasAttribute("data-at-placed")) Object.assign(floating.style, { position: "fixed", opacity: "0" });
   const stopUpdate = autoUpdate(reference, floating, () => {
     const fit = size({ apply: ({ rects }) => void (floating.style.width = `${rects.reference.width}px`) });
     computePosition(reference, floating, {
@@ -15,7 +19,7 @@ export function float(reference: HTMLElement, floating: HTMLElement, placement: 
       middleware: [offset(4), ...(matchWidth ? [fit] : []), flip(), shift({ padding: 8 })],
     }).then(({ x, y }) => {
       if (stopped) return;
-      Object.assign(floating.style, { position: "fixed", left: `${x}px`, top: `${y}px`, right: "auto", bottom: "auto" });
+      Object.assign(floating.style, { position: "fixed", left: `${x}px`, top: `${y}px`, right: "auto", bottom: "auto", opacity: "" });
       // CSS may keep an overlay hidden until it has a real position (no first frame at its static place).
       floating.setAttribute("data-at-placed", "");
     });
