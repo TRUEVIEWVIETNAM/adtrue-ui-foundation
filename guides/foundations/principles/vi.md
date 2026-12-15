@@ -42,6 +42,13 @@ Mỗi form, card hay page header có một nút đậm; các nút khác là mặ
 <!-- example: one-action -->
 <!-- example: two-main-actions -->
 
+#### Thanh công cụ chỉ có icon
+
+Nút điều hướng và nhóm thao tác liên quan là nút mặc định có viền, ghép trong `at-btn-group` (`at-btn--sm` cạnh bộ đếm); menu tràn ⋮ là `at-icon-btn` trong suốt, đứng riêng ở cuối. Đừng xếp ba nút icon trong suốt ngang hàng. Chuyển giữa các bản ghi ("2 / 142") dùng record pager của button-group; `at-pagination` dành cho trang đánh số.
+
+<!-- example: icon-toolbar -->
+<!-- example: icon-toolbar-flat -->
+
 ### Mật độ vừa phải
 
 Control mặc định cao 36px (28/32/44/52 cho trường hợp đặc biệt), chữ thân và chữ trong bảng 14px, tiêu đề trang 20–24px, khoảng cách là bội của 4px. Dùng modifier kích thước và token, không tự đặt kích thước.

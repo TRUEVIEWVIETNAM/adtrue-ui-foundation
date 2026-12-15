@@ -48,3 +48,9 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
 }
+/* Inside a grid the gap is the only space: page parts drop their outer margins (same rule as at-stack, stack.css). */
+.at-grid > :is(.at-page-header, .at-breadcrumb, .at-field, .at-pagination),
+.at-grid > * > .at-field:only-child,
+.at-grid > .at-tabs:not(:has(> .at-tabs__panel)) > .at-tabs__list {
+  margin-block: 0;
+}

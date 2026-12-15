@@ -57,3 +57,43 @@ describe("AI component files", () => {
     for (const c of input.components) expect(files["llms-full.txt"]).toContain(`# ${c.title.en}`);
   });
 });
+
+describe("cloud feedback batch 3, group D (54, 59, 69)", () => {
+  const meta = (n: string) => input.components.find((c) => c.name === n)!;
+  it("tabs meta covers flush for page-navigation tabs", () => {
+    expect(meta("tabs").mistakes.some((m) => m.bad.includes("toolbar") && m.good.includes("at-tabs--flush") && m.good.includes("at-stack"))).toBe(true);
+  });
+  it("search meta says the name goes on the role=search form", () => {
+    expect(meta("search").a11y.some((l) => l.includes('role="search"') && l.includes("aria-label"))).toBe(true);
+    expect(meta("search").mistakes.some((m) => m.bad.includes("only on the input"))).toBe(true);
+  });
+  it("button-group has the record pager; pagination points to it", () => {
+    expect(meta("button-group").examples.some((e) => e.id === "record-pager" && e.title.en === "Record pager")).toBe(true);
+    expect(JSON.stringify(meta("pagination").avoid)).toMatch(/record pager/i);
+  });
+});
+
+describe("ranges and filters are not tabs (AdTRUE Cloud feedback 82)", () => {
+  it("the tabs toolbar example shows section tabs, not a range picked with pills", () => {
+    const md = files["components/tabs.md"];
+    const toolbar = md.slice(md.indexOf("Tabs in a toolbar"));
+    expect(toolbar.slice(0, 1500)).not.toContain("7 ngày");
+    expect(toolbar.slice(0, 1500)).not.toContain("aria-pressed");
+  });
+
+  it("segmented has the range-in-a-toolbar example", () => {
+    expect(files["components/segmented.md"]).toContain("7 ngày");
+  });
+
+  it("the decision tree says: range or view = segmented, list filter with counts = quick filter, sections = tabs", () => {
+    const tree = files["decision-tree.md"];
+    expect(tree).toMatch(/range[^\n]*segmented\.md/i);
+    expect(tree).toMatch(/count[^\n]*quick-filter\.md/i);
+    expect(tree).not.toMatch(/quick filters\) → \[chip\]/);
+  });
+
+  it("the tabs mistakes send ranges to segmented and counted filters to quick-filter", () => {
+    const m = input.components.find((c) => c.name === "tabs")!.mistakes;
+    expect(m.some((x) => x.good.includes("at-segmented") && x.good.includes("at-quick-filter"))).toBe(true);
+  });
+});

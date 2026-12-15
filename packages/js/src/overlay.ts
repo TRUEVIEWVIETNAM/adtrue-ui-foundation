@@ -56,6 +56,29 @@ export function onOutside(inside: Element[], cb: () => void): () => void {
   return () => outside.delete(entry);
 }
 
+let labelled: Element | null = null;
+let labelTimer = 0;
+function onLabelClick(e: Event): void {
+  const label = (e.target as Element | null)?.closest?.("label");
+  const control = label?.control;
+  if (!control || control.contains(e.target as Node)) return;
+  // The browser forwards this click to the control right after: remember it until the task ends.
+  labelled = control;
+  clearTimeout(labelTimer);
+  labelTimer = window.setTimeout(() => (labelled = null));
+}
+// Listening from load: the first label click must already be seen.
+if (typeof document !== "undefined") document.addEventListener("click", onLabelClick, true);
+
+/**
+ * True when a click on `control` was forwarded from its <label>. A picker's label should focus the field
+ * (the browser does that), not toggle its popover: a click on the label closes it (outside), then the
+ * forwarded click would open it again (AdTRUE Cloud feedback 80).
+ */
+export function clickFromLabel(control: Element): boolean {
+  return labelled === control;
+}
+
 /** URL of this script when loaded by a classic <script> (the IIFE build); read once, since currentScript is null afterwards. */
 const scriptSrc = typeof document !== "undefined" ? (document.currentScript as HTMLScriptElement | null)?.src : undefined;
 

@@ -12,20 +12,22 @@ export default defineComponent({
   },
   "use": {
     "vi": [
-      "Bộ lọc nhanh, chọn vài giá trị ngắn"
+      "Chọn vài giá trị ngắn trong form"
     ],
     "en": [
-      "Quick filters, picking a few short values"
+      "Picking a few short values in a form"
     ]
   },
   "avoid": {
     "vi": [
       "Danh sách dài (dùng multi-select)",
-      "Bật / tắt một cài đặt (dùng switch)"
+      "Bật / tắt một cài đặt (dùng switch)",
+      "Hàng chọn một bộ lọc của danh sách, có số đếm (dùng quick-filter)"
     ],
     "en": [
       "Long lists (use multi-select)",
-      "Toggling a setting (use switch)"
+      "Toggling a setting (use switch)",
+      "A row that picks one filter of a list, with counts (use quick-filter)"
     ]
   },
   "root": "at-chip",

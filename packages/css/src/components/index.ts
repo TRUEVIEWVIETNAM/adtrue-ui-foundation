@@ -90,6 +90,10 @@ import ringProgressMeta from "./ring-progress/meta";
 import kbdMeta from "./kbd/meta";
 import skipLinkMeta from "./skip-link/meta";
 import formActionsMeta from "./form-actions/meta";
+import metricMeta from "./metric/meta";
+import quickFilterMeta from "./quick-filter/meta";
+import sectionNavMeta from "./section-nav/meta";
+import swatchMeta from "./swatch/meta";
 import dragHandleMeta from "./drag-handle/meta";
 import scheduleMeta from "./schedule/meta";
 import spoilerMeta from "./spoiler/meta";
@@ -137,6 +141,10 @@ export const components: ComponentMeta[] = [
   kbdMeta,
   skipLinkMeta,
   formActionsMeta,
+  metricMeta,
+  quickFilterMeta,
+  sectionNavMeta,
+  swatchMeta,
   dragHandleMeta,
   scheduleMeta,
   spoilerMeta,

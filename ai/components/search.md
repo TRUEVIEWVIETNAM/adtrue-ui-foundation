@@ -77,7 +77,7 @@ Also accepts: `Omit<FormHTMLAttributes<HTMLFormElement>, "role">` (passed to the
 
 ## Accessibility
 
-- role="search" landmark with a name.
+- role="search" landmark with a name: name the role="search" form itself (aria-label); the input may repeat the same name. AT-ARIA-01 checks the form.
 - MUST: `.at-search` has `role`, `aria-label` or `aria-labelledby` — search form needs role=search and a name (AT-ARIA-01)
 
 ## Without JavaScript
@@ -86,4 +86,6 @@ type="search" keeps the browser's own clear control; the AdTRUE clear button sta
 
 ## Common mistakes
 
-- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+- Wrong: `aria-label only on the input of a role="search" block`
+  Right: `<form class="at-search" role="search" aria-label="Tìm lịch phát"> with the input labelled too`
+  Why: A landmark without a name is listed as just "search" and cannot be told apart from the page's other search.

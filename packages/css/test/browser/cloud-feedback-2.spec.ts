@@ -13,13 +13,20 @@ const open = async (page: Page, component: string, file: string, width = 1024, j
 const css = (page: Page, sel: string, prop: string) =>
   page.locator(sel).first().evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
 
+const PRESSED = '<div class="at-tabs at-tabs--pills at-tabs--flush" data-at-tabs><div class="at-tabs__list" role="group" aria-label="Khoảng thời gian"><button class="at-tabs__tab" type="button" aria-pressed="true">7 ngày</button><button class="at-tabs__tab" type="button" aria-pressed="false">14 ngày</button></div></div>';
+// The toolbar example no longer uses pressed pills (feedback 82); the styling stays for existing markup.
+const pressed = async (page: Page) => {
+  await open(page, "tabs", "pills.html");
+  await page.locator("main").evaluate((m, h) => m.insertAdjacentHTML("beforeend", h), PRESSED);
+};
+
 test.describe("tabs: flush and aria-pressed", () => {
   test("flush tabs have no gap under the list", async ({ page }) => {
     await open(page, "tabs", "toolbar.html");
     expect(await css(page, ".at-tabs--flush .at-tabs__list", "margin-bottom")).toBe("0px");
     const [tabs, select] = await Promise.all([
       page.locator(".at-tabs--flush").first().boundingBox(),
-      page.locator(".at-select__control").first().boundingBox(),
+      page.locator(".at-btn").first().boundingBox(),
     ]);
     expect(Math.abs(tabs!.y + tabs!.height - (select!.y + select!.height))).toBeLessThanOrEqual(1);
   });
@@ -27,14 +34,14 @@ test.describe("tabs: flush and aria-pressed", () => {
   test("aria-pressed=true looks like the selected pill", async ({ page }) => {
     await open(page, "tabs", "pills.html");
     const current = await css(page, '.at-tabs__tab[aria-current="page"]', "background-color");
-    await open(page, "tabs", "toolbar.html");
+    await pressed(page);
     expect(await css(page, '.at-tabs__tab[aria-pressed="true"]', "background-color")).toBe(current);
     expect(await css(page, '.at-tabs__tab[aria-pressed="false"]', "background-color")).not.toBe(current);
   });
 
   test("pressed tab stays visible with forced colors", async ({ page }) => {
     await page.emulateMedia({ forcedColors: "active" });
-    await open(page, "tabs", "toolbar.html");
+    await pressed(page);
     expect(await css(page, '.at-tabs__tab[aria-pressed="true"]', "outline-style")).not.toBe("none");
     expect(await css(page, '.at-tabs__tab[aria-pressed="false"]', "outline-style")).toBe("none");
   });
@@ -395,7 +402,7 @@ test.describe("forced colors: selected and focused stay distinct", () => {
       return `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor} ${s.outlineOffset}`;
     });
   const cases: [string, string, string, string][] = [
-    ["tabs", "toolbar.html", '.at-tabs__tab[aria-pressed="true"]', '.at-tabs__tab[aria-pressed="false"]'],
+    ["tabs", "toolbar.html", '.at-tabs__tab[aria-current="page"]', ".at-tabs__tab:not([aria-current])"],
     ["chip", "filter-buttons.html", '.at-chip__label[aria-pressed="true"]', '.at-chip__label[aria-pressed="false"]:not(:disabled)'],
     ["segmented", "links.html", '.at-segmented__label[aria-current="page"]', ".at-segmented__label:not([aria-current])"],
   ];

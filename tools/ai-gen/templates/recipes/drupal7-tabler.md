@@ -13,10 +13,11 @@ stylesheets[all][] = adtrue-ui/adtrue.min.css
 scripts[] = adtrue-ui/adtrue.js
 ```
 
-Once Tabler is gone ([migrate-from-tabler-bootstrap.md, section 5](./migrate-from-tabler-bootstrap.md#5-remove-tabler)), add the reset before the stylesheet and the scheme script in `<head>`; in `template.php` that is:
+Once Tabler is gone ([migrate-from-tabler-bootstrap.md, section 5](./migrate-from-tabler-bootstrap.md#5-remove-tabler)), move the stylesheet out of the `.info` file and load the reset, then `adtrue.min.css`, in the `CSS_SYSTEM` group, plus the scheme script in `<head>`. `CSS_SYSTEM` comes before every module stylesheet, so module stylesheets that restyle their own markup win over AdTRUE UI at equal specificity (AdTRUE UI's link colours already yield to any class of the project). In `template.php`:
 
 ```php
-drupal_add_css(path_to_theme() . '/adtrue-ui/adtrue-reset.css', array('group' => CSS_THEME, 'weight' => -100));
+drupal_add_css(path_to_theme() . '/adtrue-ui/adtrue-reset.css', array('group' => CSS_SYSTEM, 'weight' => -100, 'every_page' => TRUE));
+drupal_add_css(path_to_theme() . '/adtrue-ui/adtrue.min.css', array('group' => CSS_SYSTEM, 'weight' => -99, 'every_page' => TRUE));
 drupal_add_js(path_to_theme() . '/adtrue-ui/adtrue-scheme.js', array('scope' => 'header', 'weight' => -100, 'group' => JS_LIBRARY));
 ```
 
@@ -57,7 +58,7 @@ The field wrapper keeps Drupal's own classes next to `at-field` (`form-item form
 ## Behaviors / JavaScript
 
 - Keep jQuery and existing behaviors; `adtrue.js` does not need jQuery.
-- After AJAX inserts markup call `AdtrueUI.init(context)`; before Drupal removes markup call `AdtrueUI.destroy(context)` (the `Drupal.behaviors.adtrueUi` sample does both).
+- After AJAX inserts markup call `AdtrueUI.init(context)`; before Drupal removes markup call `AdtrueUI.destroy(context)` (the `Drupal.behaviors.adtrueUi` sample does both). After an AJAX insert Drupal 7 passes a jQuery object as `context`, not a DOM node: the sample takes the element nodes out of it first; `init` and `destroy` also accept a jQuery object or NodeList since 1.16.1, but a behavior of your own that calls `context.querySelectorAll` must do the same.
 
 ## Check
 

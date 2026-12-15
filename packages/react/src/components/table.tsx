@@ -67,7 +67,8 @@ export function TableColumnToggle({ column, label, defaultChecked = true }: { co
   return <Checkbox label={label} defaultChecked={defaultChecked} data-at-col-toggle={column} />;
 }
 
-type Kind = "num" | "select" | "actions";
+/** empty: the one cell of an empty table's row (give it colSpan = the number of columns; it needs no label). */
+type Kind = "num" | "select" | "actions" | "empty";
 const kindClass = (k?: Kind) => (k ? `at-table__${k}` : undefined);
 
 export interface TableHeaderCellProps extends ThHTMLAttributes<HTMLTableCellElement> {
@@ -100,9 +101,11 @@ export interface TableCellProps extends TdHTMLAttributes<HTMLTableCellElement> {
   column?: string;
   sortValue?: string | number;
   kind?: Kind;
+  /** Colours a figure (with kind="num"); keep its sign or a header that says what the colour means. */
+  tone?: "success" | "warning" | "danger";
 }
-export function TableCell({ label, column, sortValue, kind, className, ...rest }: TableCellProps) {
-  return <td className={cx(kindClass(kind), className) || undefined} data-label={label} data-col={column} data-sort-value={sortValue} {...rest} />;
+export function TableCell({ label, column, sortValue, kind, tone, className, ...rest }: TableCellProps) {
+  return <td className={cx(kindClass(kind), tone && `at-table__num--${tone}`, className) || undefined} data-label={label} data-col={column} data-sort-value={sortValue} {...rest} />;
 }
 
 /** Header checkbox that selects every row. */

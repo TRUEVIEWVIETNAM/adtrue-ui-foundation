@@ -23,6 +23,8 @@ Mục hiện tại luôn được đánh dấu bằng `aria-current="page"`: tro
 - **Mỗi mục bottom nav có nhãn hiện dưới icon.** Icon một mình bắt người dùng đoán; nhãn mới là thứ họ đọc.
 - **Chỉ hiện breadcrumb từ cấp thứ hai trở xuống, mục cuối là trang hiện tại chứ không phải link.** Ở trang cấp một nó lặp lại sidebar; link tới chính trang đang xem thì không dẫn đi đâu.
 - **Làm tabs bằng link (`?tab=…`) khi mỗi góc nhìn tải riêng được.** Server vẽ sẵn tab được chọn, URL chia sẻ được, tabs chạy không cần JavaScript; JS chỉ nâng cấp thành chuyển tab tại chỗ.
+- **Trang cài đặt là một form dài thì dùng mục lục bên trái ([Section nav](/components/section-nav/)), không dùng tabs.** Đặt nó trong `at-grid at-grid--aside-main`, mỗi nhóm là một `at-card` có id: người dùng thấy cả form và một nút Lưu cho tất cả. Chỉ dùng tabs khi mỗi nhóm là một trang hoặc form riêng.
+- **Lọc danh sách bằng bộ lọc nhanh ([Quick filter](/components/quick-filter/)) khi các lựa chọn có số đếm hoặc nhiều hơn năm.** Mỗi mục trông như một nút, số đếm lớn hơn 0 của mục là vấn đề có màu riêng; pills để dành cho 2–5 góc nhìn không có số đếm.
 
 ## Nên và không nên
 
@@ -84,5 +86,5 @@ Hai cách có thể đi cùng nhau: khi có bottom nav, drawer vẫn còn cho me
 - **Hơn năm đích trên điện thoại:** giữ bốn đích trong bottom nav, phần còn lại đặt ở trang "Thêm" thành `at-list` các link, nhóm theo đúng các nhóm của sidebar (tên `at-sidebar__section`).
 - **Số đếm trên một đích** (cảnh báo mới, màn hình offline): dùng `at-sidebar__count` trong sidebar và `at-bottom-nav__badge` trong bottom nav; số giữ ngắn ("99+").
 - **Thu gọn sidebar trên máy tính:** đặt `at-sidebar__toggle` trong `at-sidebar__footer` (kèm `data-at-js-only hidden`) để từ `1200px` người dùng tự thu sidebar thành rail 64px có tooltip nổi và nhớ trạng thái qua `localStorage`; khi render SSR, gắn sẵn `data-collapsed="true|false"` trên `.at-shell` từ cookie để không bị nháy trang. Đặt thêm `at-sidebar__logo-mark` (`brand/logo-mark.png`) cạnh `at-sidebar__logo` trong `at-sidebar__brand` để tự chuyển sang biểu tượng vuông 32×32px khi ở chế độ rail (không bắt buộc; nếu bỏ qua vẫn giữ fallback cắt từ logo đầy đủ).
-- **Bộ lọc trông như tabs** (Hôm nay, Tuần này): dùng `at-tabs--pills` hoặc `at-segmented`, không dùng tabs chính, vì chúng lọc một góc nhìn chứ không đổi góc nhìn.
+- **Bộ lọc trông như tabs**: khoảng thời gian hoặc kiểu xem (Hôm nay, Tuần này, 7 / 14 / 30 ngày) dùng `at-segmented`; lọc danh sách có số đếm dùng `at-quick-filter`. Cả hai đều không phải tabs, vì chúng lọc một góc nhìn chứ không chuyển giữa các phần.
 - Không tự chế thanh điều hướng ngang trên cùng, mega menu hay nút nổi: foundation không có, và mỗi thứ đều tranh vai với sidebar. Nếu sản phẩm thật sự cần, đưa lên nhóm design system.

@@ -84,6 +84,26 @@ One filled button per form, card or page header; the others are default, light o
 </div>
 ```
 
+#### Icon-only toolbars
+
+Navigation and related actions are default buttons with a border, joined in an `at-btn-group` (`at-btn--sm` next to a counter); the ⋮ overflow menu is a transparent `at-icon-btn` on its own at the end. Do not line up three transparent icon buttons. Moving between records ("2 / 142") uses the record pager of button-group; `at-pagination` is for numbered pages.
+
+```html
+<!-- DO -->
+<div class="at-stack at-stack--row at-stack--center at-stack--gap-2">
+  <span>2&nbsp;/&nbsp;142 lịch chờ</span>
+  <div class="at-btn-group" role="group" aria-label="Chuyển lịch chờ duyệt"><a class="at-btn at-btn--sm" href="?item=1" aria-label="Lịch trước"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg></a><a class="at-btn at-btn--sm" href="?item=3" aria-label="Lịch sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></a></div>
+  <details class="at-menu at-menu--end" data-at-menu><summary class="at-menu__trigger at-icon-btn" aria-haspopup="menu" aria-label="Thao tác khác"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dots-vertical"/></svg></summary><div class="at-menu__content" role="menu" aria-label="Thao tác khác"><a class="at-menu__item" role="menuitem" href="#">Mở lịch</a><a class="at-menu__item" role="menuitem" href="#">Bỏ qua</a></div></details>
+</div>
+```
+```html
+<!-- DON'T: Three equal transparent icons do not say which ones move between records and which one opens a menu. Breaks: none -->
+<div class="at-stack at-stack--row at-stack--center at-stack--gap-1">
+  <span>2&nbsp;/&nbsp;142 lịch chờ</span>
+  <a class="at-icon-btn" href="?item=1" aria-label="Lịch trước"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg></a><a class="at-icon-btn" href="?item=3" aria-label="Lịch sau"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></a><button class="at-icon-btn" type="button" aria-label="Thao tác khác"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dots-vertical"/></svg></button>
+</div>
+```
+
 ### Calm density
 
 Controls are 36px high by default (28/32/44/52 exist for special cases), body and table text is 14px, page titles 20–24px, and spacing is a multiple of 4px. Use the size modifiers and tokens, never hand-written sizes.

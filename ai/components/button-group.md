@@ -12,6 +12,7 @@ Related buttons joined together.
 ## Use when
 
 - A few actions of one kind (export CSV / Excel / PDF)
+- Previous / next between records (record pager): "2 / 142" with two outlined buttons; the ⋮ menu is an at-icon-btn on its own at the end
 
 ## Do not use when
 
@@ -27,6 +28,21 @@ Related buttons joined together.
 
 ```html
 <div class="at-btn-group" role="group" aria-label="Kích thước"><button class="at-btn at-btn--sm" type="button">Nhỏ</button><button class="at-btn at-btn--sm" type="button" disabled>Vừa</button></div>
+```
+
+### Record pager
+
+```html
+<div class="at-stack at-stack--row at-stack--center at-stack--gap-2">
+  <span data-at-counter>2&nbsp;/&nbsp;142 lịch chờ</span>
+  <div class="at-btn-group" role="group" aria-label="Chuyển lịch chờ duyệt"><a class="at-btn at-btn--sm" href="?item=1" aria-label="Lịch trước"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg></a><a class="at-btn at-btn--sm" href="?item=3" aria-label="Lịch sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></a></div>
+  <details class="at-menu at-menu--end" data-at-menu><summary class="at-menu__trigger at-icon-btn" aria-haspopup="menu" aria-label="Thao tác khác"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dots-vertical"/></svg></summary><div class="at-menu__content" role="menu" aria-label="Thao tác khác"><a class="at-menu__item" role="menuitem" href="#">Mở lịch</a><a class="at-menu__item" role="menuitem" href="#">Bỏ qua</a></div></details>
+</div>
+<div class="at-stack at-stack--row at-stack--center at-stack--gap-2">
+  <span data-at-counter>1&nbsp;/&nbsp;142 lịch chờ</span>
+  <div class="at-btn-group" role="group" aria-label="Chuyển lịch chờ duyệt"><button class="at-btn at-btn--sm" type="button" disabled aria-label="Lịch trước"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg></button><a class="at-btn at-btn--sm" href="?item=2" aria-label="Lịch sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></a></div>
+  <details class="at-menu at-menu--end" data-at-menu><summary class="at-menu__trigger at-icon-btn" aria-haspopup="menu" aria-label="Thao tác khác"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dots-vertical"/></svg></summary><div class="at-menu__content" role="menu" aria-label="Thao tác khác"><a class="at-menu__item" role="menuitem" href="#">Mở lịch</a><a class="at-menu__item" role="menuitem" href="#">Bỏ qua</a></div></details>
+</div>
 ```
 
 ## React
@@ -59,6 +75,42 @@ export default function Example() {
       <Button size="sm">Nhỏ</Button>
       <Button size="sm" disabled>Vừa</Button>
     </ButtonGroup>
+  );
+}
+```
+
+### Record pager (React)
+
+```tsx
+import { Button, ButtonGroup, DropdownMenu, MenuItem, Stack } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+
+function Pager({ at, total }: { at: number; total: number }) {
+  return (
+    <Stack direction="row" align="center" gap={2}>
+      <span data-at-counter="">{`${at} / ${total} lịch chờ`}</span>
+      <ButtonGroup label="Chuyển lịch chờ duyệt">
+        {at > 1 ? (
+          <Button asChild size="sm"><a href={`?item=${at - 1}`} aria-label="Lịch trước"><Icon name="chevron-left" size={16} /></a></Button>
+        ) : (
+          <Button size="sm" disabled aria-label="Lịch trước"><Icon name="chevron-left" size={16} /></Button>
+        )}
+        <Button asChild size="sm"><a href={`?item=${at + 1}`} aria-label="Lịch sau"><Icon name="chevron-right" size={16} /></a></Button>
+      </ButtonGroup>
+      <DropdownMenu label="Thao tác khác" icon="dots-vertical" align="end">
+        <MenuItem href="#">Mở lịch</MenuItem>
+        <MenuItem href="#">Bỏ qua</MenuItem>
+      </DropdownMenu>
+    </Stack>
+  );
+}
+
+export default function Example() {
+  return (
+    <>
+      <Pager at={2} total={142} />
+      <Pager at={1} total={142} />
+    </>
   );
 }
 ```

@@ -1,0 +1,66 @@
+/*
+ * Section nav: the table of contents of one long page or form (settings). From 1024px a sticky column beside the
+ * content (at-grid--aside-main); below, one row of links above it. The current link is filled and carries a 2px
+ * primary bar, so it is not marked by colour alone.
+ */
+.at-section-nav {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  gap: var(--at-space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+}
+.at-section-nav::-webkit-scrollbar {
+  display: none;
+}
+.at-section-nav__link {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: var(--at-size-control-touch);
+  padding: 0 var(--at-space-3);
+  border-radius: var(--at-radius-md);
+  color: var(--at-color-text-muted);
+  font-weight: var(--at-font-weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.at-section-nav__link:hover {
+  background-color: var(--at-color-surface-hover);
+  color: var(--at-color-text);
+}
+.at-section-nav__link:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: -2px;
+}
+.at-section-nav__link[aria-current]:not([aria-current="false"]) {
+  background-color: var(--at-color-primary-light);
+  box-shadow: inset 0 -2px 0 var(--at-color-primary);
+  color: var(--at-color-primary-light-text);
+}
+@media (min-width: 1024px) {
+  .at-section-nav {
+    position: sticky;
+    top: var(--at-space-16);
+    flex-direction: column;
+    align-self: start;
+    overflow: visible;
+  }
+  .at-section-nav__link {
+    min-height: var(--at-size-control-md);
+    padding-block: var(--at-space-1);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .at-section-nav__link[aria-current]:not([aria-current="false"]) {
+    box-shadow: inset 2px 0 0 var(--at-color-primary);
+  }
+}

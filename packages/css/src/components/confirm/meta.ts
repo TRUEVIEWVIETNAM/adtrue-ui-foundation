@@ -31,7 +31,7 @@ export default defineComponent({
   "mantine": "x/modals",
   "a11y": [
     "role=\"alertdialog\"; put autofocus on the Cancel button.",
-    "From code (no markup on the page): await AdtrueUI.confirm({ title, text, danger: true, ok: \"Xoá\" }) builds this dialog, traps focus, returns focus afterwards and resolves true / false; it replaces window.confirm()."
+    "From code (no markup on the page): await AdtrueUI.confirm({ title, text, danger: true, ok: \"Xoá\" }) builds this dialog, traps focus, returns focus afterwards and resolves true / false; it replaces window.confirm(). await AdtrueUI.alert({ title, text, ok }) shows the same dialog with one OK button (danger: true adds the warning icon) and replaces window.alert(). Both promises settle after the dialog has closed, its exit animation included."
   ],
   "elements": [
     "icon",

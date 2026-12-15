@@ -1,5 +1,5 @@
 ---
-components: [app-shell, page-header, tabs, card, form-field, input, select, switch, button]
+components: [app-shell, page-header, tabs, section-nav, card, form-field, input, select, switch, button]
 ---
 # Pattern: settings
 
@@ -12,7 +12,8 @@ components: [app-shell, page-header, tabs, card, form-field, input, select, swit
 1. `at-page-header`: "Cài đặt" and who the settings apply to.
 2. `at-tabs` as the sub-menu (one tab per group: Chung, Thông báo, Phát nội dung).
 3. Each tab panel holds one `<form class="at-card">`: header (h2), body `at-stack at-stack--gap-4` for fields or `--at-space-3` (`at-stack--gap-3`) for a list of switches, footer with the primary "Lưu thay đổi".
-4. On/off options that apply on save are `at-switch` with a visible label; choices are `at-select` inside `at-field`.
+4. One long form saved by one button (the settings of one object, e.g. a screen): no tabs. `at-grid at-grid--aside-main` holds `at-section-nav` (one link per group) and an `at-stack at-stack--gap-4` of `at-card`s, each with the id its link points to; the save button closes the form.
+5. On/off options that apply on save are `at-switch` with a visible label; choices are `at-select` inside `at-field`.
 
 ## Skeleton
 

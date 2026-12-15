@@ -1105,7 +1105,8 @@
         "examples": [
           "basic.html",
           "states.html",
-          "longtext.html"
+          "longtext.html",
+          "record-pager.html"
         ]
       },
       "react": {
@@ -2949,6 +2950,350 @@
         "companions": []
       }
     },
+    "metric": {
+      "group": "data",
+      "title": "Metric",
+      "root": "at-metric",
+      "modifiers": [
+        "display"
+      ],
+      "elements": [
+        "label",
+        "value",
+        "total",
+        "delta"
+      ],
+      "freeElements": [],
+      "extraClasses": [
+        "at-metric__delta--up",
+        "at-metric__delta--down"
+      ],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/metric.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Metric"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "value",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "total",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Printed after the value, muted (\"/ 43\")."
+          },
+          {
+            "name": "delta",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Change line under the value (\"+8% so với hôm qua\"); say the direction in words or a sign, not only in colour."
+          },
+          {
+            "name": "trend",
+            "type": "\"up\" | \"down\"",
+            "required": false,
+            "description": "Colours the delta: up = success, down = danger."
+          },
+          {
+            "name": "display",
+            "type": "boolean",
+            "required": false,
+            "description": "40px value (--at-font-size-display) instead of 24px."
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDivElement>, \"children\">"
+        ],
+        "companions": []
+      }
+    },
+    "quick-filter": {
+      "group": "navigation",
+      "title": "Quick filter",
+      "root": "at-quick-filter",
+      "modifiers": [
+        "sm",
+        "scroll"
+      ],
+      "elements": [
+        "list",
+        "item",
+        "count",
+        "more"
+      ],
+      "freeElements": [],
+      "extraClasses": [
+        "at-quick-filter__item--danger",
+        "at-quick-filter__item--warning",
+        "at-quick-filter__item--empty"
+      ],
+      "states": [
+        {
+          "attr": "aria-current",
+          "values": [
+            "page"
+          ],
+          "meaning": "Selected filter (links)"
+        },
+        {
+          "attr": "aria-pressed",
+          "values": [
+            "true",
+            "false"
+          ],
+          "meaning": "Selected filter (buttons)"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-quick-filter",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "quick filter needs a name (aria-label)"
+        },
+        {
+          "selector": "button.at-quick-filter__item",
+          "requires": [
+            "aria-pressed"
+          ],
+          "message": "a quick filter button needs aria-pressed"
+        }
+      ],
+      "parents": [],
+      "behavior": "quick-filter",
+      "noJs": "Links work as plain links (each filter is a query of the page). The button form needs your own script or @adtrue/js to move aria-pressed; --scroll does not bring the selected item into view.",
+      "files": {
+        "doc": "components/quick-filter.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "more.html",
+          "scroll.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "QuickFilter",
+          "QuickFilterItem",
+          "QuickFilterMore"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Accessible name of the row (\"Loại sự cố\")."
+          },
+          {
+            "name": "as",
+            "type": "\"nav\" | \"group\"",
+            "required": false,
+            "description": "nav: every item is a link (a query of the page). group: buttons that filter in place (aria-pressed). Default nav."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\"",
+            "required": false,
+            "description": "32px items instead of 36px."
+          },
+          {
+            "name": "scroll",
+            "type": "boolean",
+            "required": false,
+            "description": "Below 768px: one swipeable row instead of wrapping; the selected item is scrolled into view."
+          },
+          {
+            "name": "onChange",
+            "type": "(value: string) => void",
+            "required": false,
+            "description": "Button form: the newly pressed item's value (data-value), from"
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLElement>, \"onChange\">"
+        ],
+        "companions": []
+      }
+    },
+    "section-nav": {
+      "group": "navigation",
+      "title": "Section nav",
+      "root": "at-section-nav",
+      "modifiers": [],
+      "elements": [
+        "link"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "attr": "aria-current",
+          "values": [
+            "true"
+          ],
+          "meaning": "Section now at the top of the view"
+        }
+      ],
+      "aria": [
+        {
+          "selector": ".at-section-nav",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "section nav needs a name (aria-label)"
+        }
+      ],
+      "parents": [],
+      "behavior": "section-nav",
+      "noJs": "Plain anchor links: they jump to each section. Nothing is marked as current unless the server sets aria-current.",
+      "files": {
+        "doc": "components/section-nav.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "SectionNav",
+          "SectionNavLink"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Accessible name (\"Cài đặt màn hình\"), so it is told apart from the main navigation."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLElement>"
+        ],
+        "companions": []
+      }
+    },
+    "swatch": {
+      "group": "input",
+      "title": "Swatch picker",
+      "root": "at-swatch",
+      "modifiers": [
+        "labelled"
+      ],
+      "elements": [
+        "legend",
+        "item",
+        "input",
+        "label"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static: native radios, arrow keys move the choice.",
+      "files": {
+        "doc": "components/swatch.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "labelled.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "SwatchPicker"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "legend",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "options",
+            "type": "SwatchOption[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onChange",
+            "type": "(value: string, event: ChangeEvent<HTMLInputElement>) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "labelled",
+            "type": "boolean",
+            "required": false,
+            "description": "Show each colour's name beside its swatch."
+          },
+          {
+            "name": "required",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, \"onChange\" | \"defaultValue\">"
+        ],
+        "companions": []
+      }
+    },
     "drag-handle": {
       "group": "data",
       "title": "Drag handle",
@@ -4090,11 +4435,15 @@
         "sort",
         "num",
         "actions",
-        "sub"
+        "sub",
+        "empty"
       ],
       "freeElements": [],
       "extraClasses": [
-        "at-table-wrap"
+        "at-table-wrap",
+        "at-table__num--success",
+        "at-table__num--warning",
+        "at-table__num--danger"
       ],
       "states": [
         {
@@ -4123,7 +4472,7 @@
           "message": "every th needs scope"
         },
         {
-          "selector": ".at-table:not(.at-table--no-stack) tbody td",
+          "selector": ".at-table:not(.at-table--no-stack) tbody td:not(.at-table__empty)",
           "requires": [
             "data-label"
           ],
@@ -4141,7 +4490,9 @@
           "states.html",
           "longtext.html",
           "sticky-first-col.html",
-          "sticky-last-col.html"
+          "sticky-last-col.html",
+          "empty.html",
+          "num-tones.html"
         ]
       },
       "react": {
@@ -4723,6 +5074,12 @@
             "type": "\"end\" | \"start\"",
             "required": false,
             "description": "Align the menu to the trigger's right edge."
+          },
+          {
+            "name": "icon",
+            "type": "IconSource",
+            "required": false,
+            "description": "Icon-only trigger (an at-icon-btn named by `label`), e.g. \"dots-vertical\" for an overflow menu at the end of a toolbar."
           }
         ],
         "extends": [
@@ -5402,7 +5759,8 @@
           "basic.html",
           "states.html",
           "longtext.html",
-          "links.html"
+          "links.html",
+          "toolbar.html"
         ]
       },
       "react": {
@@ -5656,7 +6014,8 @@
       "root": "at-pagination",
       "modifiers": [
         "sm",
-        "lg"
+        "lg",
+        "start"
       ],
       "elements": [
         "prev",
@@ -5694,7 +6053,8 @@
           "basic.html",
           "states.html",
           "longtext.html",
-          "first.html"
+          "first.html",
+          "start.html"
         ]
       },
       "react": {
@@ -5745,6 +6105,12 @@
             "type": "\"sm\" | \"md\" | \"lg\"",
             "required": false,
             "description": "Page buttons: sm 28px, md 32px (default), lg 36px."
+          },
+          {
+            "name": "align",
+            "type": "\"end\" | \"start\"",
+            "required": false,
+            "description": "start: keep to the left at every width (a floating button sits in the bottom-right corner). Default end."
           }
         ],
         "extends": [

@@ -22,11 +22,13 @@ export default defineComponent({
   "avoid": {
     "vi": [
       "Các bước tuần tự (dùng stepper)",
-      "Đổi view hoặc query trong cùng trang (?range=): dùng segmented hoặc tabs pills; tabs là để sang trang khác"
+      "Đổi view hoặc query trong cùng trang (?range=): dùng segmented hoặc tabs pills; tabs là để sang trang khác",
+      "Hàng bộ lọc có số đếm hoặc hơn 5 lựa chọn (dùng quick-filter)"
     ],
     "en": [
       "Sequential steps (use stepper)",
-      "A different view or query of the same page (?range=): use segmented or pills; tabs move to another page"
+      "A different view or query of the same page (?range=): use segmented or pills; tabs move to another page",
+      "A filter row with counts or more than 5 choices (use quick-filter)"
     ]
   },
   "root": "at-tabs",
@@ -74,9 +76,14 @@ export default defineComponent({
   "parents": [],
   "mistakes": [
     {
-      "bad": "role=\"tab\" (or a tab panel) for filter buttons that change the data shown on the page",
-      "good": "<button type=\"button\" aria-pressed=\"true|false\"> in at-tabs--pills, list as role=\"group\" with aria-label, no panel; add at-tabs--flush in a toolbar row",
-      "why": "Filters change the data shown, they do not switch panels; a toggle button says that to screen readers, and flush drops the gap meant for a panel so the row lines up."
+      "bad": "Tabs with no at-tabs__panel in a toolbar row that is not an at-stack, without a modifier",
+      "good": "Add at-tabs--flush when panel-less tabs sit in a toolbar row of your own; directly inside an at-stack or at-grid the gap already replaces the list's margin",
+      "why": "The list keeps a 16px gap for its panel; in a row of your own that gap pushes the tabs off the line. An at-stack drops it by itself."
+    },
+    {
+      "bad": "Tabs or pills for a range or a filter (7 / 14 / 30 ngày, Tất cả 22 · Mất kết nối 20)",
+      "good": "A range or a view (7 / 14 / 30 ngày, Ngày / Tuần / Tháng): at-segmented. A list filter with counts: at-quick-filter. Tabs only for sections of one item",
+      "why": "A range and a filter change the data shown, they do not move between sections; segmented and quick filter say that, look the same across the product, and read as controls."
     }
   ],
   "examples": [

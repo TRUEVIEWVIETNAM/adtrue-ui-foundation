@@ -345,3 +345,32 @@ describe("Tailwind recipe: moving off the default palette / TailAdmin", () => {
     expect(md).toContain("AT-MIGRATE-02");
   });
 });
+
+describe("Drupal 7 load order (68)", () => {
+  it("drupal7-tabler loads the reset, then adtrue.min.css, in CSS_SYSTEM before module stylesheets", () => {
+    const md = recipe("drupal7-tabler");
+    const reset = md.search(/drupal_add_css\([^\n]*adtrue-reset\.css[^\n]*CSS_SYSTEM/);
+    const main = md.search(/drupal_add_css\([^\n]*adtrue\.min\.css[^\n]*CSS_SYSTEM/);
+    expect(reset).toBeGreaterThan(-1);
+    expect(main).toBeGreaterThan(reset);
+    expect(md).toMatch(/module stylesheets?[^\n]*win/i);
+  });
+});
+
+describe("migration recipe: checker batch 3 (53, 55, 56, 58, 60)", () => {
+  it("documents [foreign], legacy blocks, scope, the delete-first order and AT-MIGRATE-03", () => {
+    const md = recipe("migrate-from-tabler-bootstrap");
+    for (const s of ["[foreign]", "adtrue-ui: legacy-start", "adtrue-ui: legacy-end", "`scope`", "AT-MIGRATE-03", "license header or library name", "Delete before you rename"]) expect(md, s).toContain(s);
+  });
+});
+
+describe("migration order (56)", () => {
+  it("migrate guide deletes dead old-theme code before renaming classes", () => {
+    const md = recipe("migrate-from-tabler-bootstrap");
+    const s2 = md.slice(md.indexOf("## 2."), md.indexOf("## 3."));
+    expect(s2).toMatch(/delete what no longer runs/i);
+    expect(s2.search(/delete what no longer runs/i)).toBeLessThan(s2.search(/1\. /));
+    expect(s2).toContain("`scope`");
+    expect(s2).toContain("legacy-start");
+  });
+});

@@ -284,3 +284,18 @@ rules.push({
   exampleFile: "x.html",
 });
 ruleById.set("AT-MIGRATE-02", rules[rules.length - 1]);
+
+rules.push({
+  id: "AT-MIGRATE-03",
+  level: "warn",
+  category: "migrate",
+  mode: "migrate",
+  title: "Legacy class names in string lists and class strings built by concatenation",
+  statement: "Legacy classes SHOULD NOT hide where `--migrate` cannot read them as classes: a list of strings passed to a helper (`array('btn', 'btn-primary')`), a family completed by concatenation (`'col-md-' . $width`) or a class attribute built only from variables (`class=\"' . $class . '\"`). Write the AdTRUE classes as static strings so the check can read them.",
+  rationale: "A file can be reported clean while its markup still renders legacy classes; these patterns are where the pilot found them by hand.",
+  bad: "<?php\n$link = upload_content_link_html($url, t('Huỷ'), array('btn', 'btn-primary'));",
+  good: "<?php\n$link = upload_content_link_html($url, t('Huỷ'), array('at-btn', 'at-btn--filled'));",
+  fix: "Replace each legacy class with its AdTRUE class; turn concatenated class names into static ones (a map from the value to a full class name).",
+  exampleFile: "x.inc",
+});
+ruleById.set("AT-MIGRATE-03", rules[rules.length - 1]);

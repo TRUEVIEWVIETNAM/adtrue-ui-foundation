@@ -72,13 +72,15 @@ export interface PaginationProps extends HTMLAttributes<HTMLElement> {
   labels?: { prev: string; next: string; summary: (page: number, count: number) => string };
   /** Page buttons: sm 28px, md 32px (default), lg 36px. */
   size?: "sm" | "md" | "lg";
+  /** start: keep to the left at every width (a floating button sits in the bottom-right corner). Default end. */
+  align?: "start" | "end";
 }
 /** Page through a server-paged list; on phones only “Trang 3 / 12” and two buttons. */
-export function Pagination({ page, count, hrefFor = (p) => `?page=${p}`, labels, size, className, children, ...rest }: PaginationProps) {
+export function Pagination({ page, count, hrefFor = (p) => `?page=${p}`, labels, size, align, className, children, ...rest }: PaginationProps) {
   const auto = page != null && count != null;
   const l = labels ?? { prev: "Trang trước", next: "Trang sau", summary: (p: number, c: number) => `Trang ${p} / ${c}` };
   return (
-    <nav className={cx("at-pagination", size && size !== "md" && `at-pagination--${size}`, className)} {...rest}>
+    <nav className={cx("at-pagination", size && size !== "md" && `at-pagination--${size}`, align === "start" && "at-pagination--start", className)} {...rest}>
       {auto ? (
         <>
           <PaginationPrev href={page > 1 ? hrefFor(page - 1) : undefined} label={l.prev} disabled={page <= 1} />

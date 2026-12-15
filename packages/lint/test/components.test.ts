@@ -186,3 +186,49 @@ describe("decorative spinner (C2)", () => {
     expect(find("a.html", '<span class="at-spinner"></span>', "AT-ARIA-01")).toHaveLength(1);
   });
 });
+
+describe("empty table row (63)", () => {
+  const T = (cells: string) => `<table class="at-table"><caption>Màn hình</caption><thead><tr><th scope="col">Tên</th><th scope="col">Trạng thái</th></tr></thead><tbody><tr>${cells}</tr></tbody></table>`;
+  it("td.at-table__empty needs no data-label", () => {
+    expect(find("a.html", T('<td class="at-table__empty" colspan="2">Chưa có màn hình nào</td>'), "AT-ARIA-01")).toEqual([]);
+  });
+  it("an ordinary cell without data-label is still reported", () => {
+    expect(find("a.html", T('<td class="at-table__empty" colspan="2">Chưa có</td></tr><tr><td>Online</td><td data-label="Trạng thái">x</td>'), "AT-ARIA-01")).toHaveLength(1);
+  });
+  it("at-table__empty is a known class", () => {
+    expect(find("a.html", T('<td class="at-table__empty" colspan="2">Chưa có</td>'), "AT-CLASS-01")).toEqual([]);
+  });
+});
+
+describe("PHP concatenation inside a tag (52)", () => {
+  const src = (attr: string) => `<?php\n$out = '<a class="at-icon-btn" href="' . url('x') . '"' . helper() . '${attr}>' . icon() . '</a>';\n`;
+  it("aria-label after a PHP concatenation inside a tag is read", () => {
+    expect(find("playlist_edit.inc", src(' aria-label="Sửa"'), "AT-ARIA-01")).toEqual([]);
+  });
+  it("the same tag without aria-label is still reported", () => {
+    expect(find("playlist_edit.inc", src(""), "AT-ARIA-01")).toHaveLength(1);
+  });
+});
+
+describe("PHP concatenation with > in the expression (52)", () => {
+  const pre = "<?php\n$x = 1; // a > b\n";
+  it("=> and > inside the expression do not end the tag", () => {
+    const src = pre + `$out = '<a class="at-icon-btn" href="' . url('x', array('query' => array('a' => 1))) . '"' . ($x > 1 ? ' data-x="1"' : '') . ' aria-label="Sửa">' . icon() . '</a>';\n`;
+    expect(find("a.inc", src, "AT-ARIA-01")).toEqual([]);
+  });
+  it("without aria-label it is still reported", () => {
+    const src = pre + `$out = '<a class="at-icon-btn" href="' . url('x', array('query' => array('a' => 1))) . '">' . icon() . '</a>';\n`;
+    expect(find("a.inc", src, "AT-ARIA-01")).toHaveLength(1);
+  });
+});
+
+describe("PHP concatenation: conditional attributes and joined literals (52)", () => {
+  it("an attribute added by the expression makes the tag a template (not reported)", () => {
+    const src = `<?php\n$d = '<div class="at-progress" role="progressbar" aria-valuenow="' . $p . '" aria-valuemin="0" aria-valuemax="100"' . ($t !== '' ? ' aria-label="' . check_plain($t) . '"' : '') . ' style="--at-progress: ' . $p . '%"></div>';\n`;
+    expect(find("a.inc", src, "AT-ARIA-01")).toEqual([]);
+  });
+  it("joined literals and a dynamic class keep the attributes after them", () => {
+    const src = `<?php\nreturn '<span class="at-progress' . ($tone !== '' ? ' at-progress--' . $tone : '') . '"' . ' role="progressbar" aria-valuenow="' . $pct . '" aria-valuemin="0" aria-valuemax="100" aria-label="' . check_plain($l) . '"' . ' style="--at-progress: ' . $pct . '%"></span>';\n`;
+    expect(find("a.inc", src, "AT-ARIA-01")).toEqual([]);
+  });
+});

@@ -36,6 +36,7 @@ A 24-hour timeline in lanes: each block is a playback slot placed by minute of t
   <div class="at-schedule__lane"><span class="at-schedule__label" id="ss-2">Chờ duyệt</span><ul class="at-schedule__track" aria-labelledby="ss-2"><li class="at-schedule__block at-schedule__block--pending" data-series="2" style="--at-start: 540; --at-end: 780"><span class="at-schedule__time">09:00–13:00</span><span class="at-schedule__name">Ra mắt sản phẩm</span></li></ul></div>
   <div class="at-schedule__lane"><span class="at-schedule__label" id="ss-3">Mặc định</span><ul class="at-schedule__track" aria-labelledby="ss-3"><li class="at-schedule__block at-schedule__block--default" data-series="5" style="--at-start: 0; --at-end: 1440"><span class="at-schedule__time">00:00–24:00</span><span class="at-schedule__name">Nội dung mặc định của màn hình</span></li></ul></div>
   <div class="at-schedule__lane"><span class="at-schedule__label" id="ss-4">Khoảng trống</span><ul class="at-schedule__track" aria-labelledby="ss-4"><li class="at-schedule__block at-schedule__block--gap" style="--at-start: 360; --at-end: 480"><span class="at-schedule__time">06:00–08:00</span><span class="at-schedule__name">Chưa có lịch</span></li><li class="at-schedule__block" data-series="3" style="--at-start: 480; --at-end: 960"><span class="at-schedule__time">08:00–16:00</span><span class="at-schedule__name">Thông báo nội bộ</span></li></ul></div>
+  <div class="at-schedule__lane"><span class="at-schedule__label" id="ss-5">Màu người dùng chọn</span><ul class="at-schedule__track" aria-labelledby="ss-5"><li class="at-schedule__block" style="--at-start: 600; --at-end: 900; --at-schedule-block: var(--at-color-category-5); --at-schedule-block-on: var(--at-color-category-on)"><span class="at-schedule__time">10:00–15:00</span><span class="at-schedule__name">Lịch khách hàng Aeon</span></li></ul></div>
 </div>
 ```
 
@@ -67,6 +68,7 @@ export default function Example() {
 ### Pending, default, gap (React)
 
 ```tsx
+import type { CSSProperties } from "react";
 import { Schedule, ScheduleBlock, ScheduleLane } from "@adtrue/react";
 
 export default function Example() {
@@ -84,6 +86,9 @@ export default function Example() {
       <ScheduleLane label="Khoảng trống" labelId="ss-4">
         <ScheduleBlock start={360} end={480} variant="gap">Chưa có lịch</ScheduleBlock>
         <ScheduleBlock start={480} end={960} series={3}>Thông báo nội bộ</ScheduleBlock>
+      </ScheduleLane>
+      <ScheduleLane label="Màu người dùng chọn" labelId="ss-5">
+        <ScheduleBlock start={600} end={900} style={{ "--at-schedule-block": "var(--at-color-category-5)", "--at-schedule-block-on": "var(--at-color-category-on)" } as CSSProperties}>Lịch khách hàng Aeon</ScheduleBlock>
       </ScheduleLane>
     </Schedule>
   );
@@ -117,6 +122,7 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 - Each track is a <ul> named by its lane label (aria-labelledby); each block is an <li> whose text says the time and the content ("08:00–12:00 Khuyến mãi Tết").
 - The hour scale is aria-hidden: the times are in the blocks.
 - Block colours are chart-N with chart-N-on text (4.5:1). Pending, default and gap differ by pattern and border, not only by colour; say the state in the lane label or the block text.
+- Colours a user picks for their own data (a schedule's category) come from --at-color-category-1…8, set on the block as --at-schedule-block, with --at-color-category-on as --at-schedule-block-on: the values do not change with the colour scheme and keep white text at 4.5:1. Store the index 1–8, not the hex; let people pick it with the swatch picker (at-swatch).
 - MUST: `.at-schedule` has `aria-label` or `aria-labelledby`, `tabindex` — schedule is a scroll region: role="region", aria-label and tabindex="0" (AT-ARIA-01)
 - MUST: `.at-schedule__track` has `aria-label` or `aria-labelledby` — schedule track needs a name (aria-labelledby the lane label) (AT-ARIA-01)
 

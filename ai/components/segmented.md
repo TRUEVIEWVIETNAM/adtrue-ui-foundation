@@ -17,6 +17,7 @@ Visual reference: Mantine [SegmentedControl](https://mantine.dev/core/segmented-
 ## Do not use when
 
 - Navigating between pages (use tabs)
+- A filter row with counts or more than 5 choices (use quick-filter)
 
 ## HTML
 
@@ -34,6 +35,12 @@ Visual reference: Mantine [SegmentedControl](https://mantine.dev/core/segmented-
 
 ```html
 <nav class="at-segmented" aria-label="Khoảng thời gian"><span class="at-segmented__item"><a class="at-segmented__label" href="?range=day" aria-current="page">Ngày</a></span><span class="at-segmented__item"><a class="at-segmented__label" href="?range=week">Tuần</a></span><span class="at-segmented__item"><a class="at-segmented__label" href="?range=month">Tháng</a></span></nav>
+```
+
+### Range in a toolbar
+
+```html
+<div class="at-stack at-stack--row at-stack--wrap at-stack--align-end"><nav class="at-segmented" aria-label="Khoảng thời gian"><span class="at-segmented__item"><a class="at-segmented__label" href="?days=7" aria-current="page">7 ngày</a></span><span class="at-segmented__item"><a class="at-segmented__label" href="?days=14">14 ngày</a></span><span class="at-segmented__item"><a class="at-segmented__label" href="?days=30">30 ngày</a></span></nav><div class="at-field"><label class="at-field__label" for="sgt-company">Công ty</label><div class="at-field__control"><div class="at-select"><select class="at-select__control" id="sgt-company"><option>Tất cả công ty</option><option>Vincom Retail</option><option>Aeon Việt Nam</option></select></div></div></div></div>
 ```
 
 ## React
@@ -88,6 +95,37 @@ export default function Example() {
         { label: "Tháng", href: "?range=month" },
       ]}
     />
+  );
+}
+```
+
+### Range in a toolbar (React)
+
+```tsx
+import { FormField, FormFieldControl, FormFieldLabel, SegmentedControl, Select, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack direction="row" wrap align="end">
+      <SegmentedControl
+        label="Khoảng thời gian"
+        options={[
+          { label: "7 ngày", href: "?days=7" },
+          { label: "14 ngày", href: "?days=14" },
+          { label: "30 ngày", href: "?days=30" },
+        ]}
+      />
+      <FormField>
+        <FormFieldLabel htmlFor="sgt-company">Công ty</FormFieldLabel>
+        <FormFieldControl>
+          <Select id="sgt-company">
+            <option>Tất cả công ty</option>
+            <option>Vincom Retail</option>
+            <option>Aeon Việt Nam</option>
+          </Select>
+        </FormFieldControl>
+      </FormField>
+    </Stack>
   );
 }
 ```

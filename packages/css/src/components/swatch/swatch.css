@@ -1,0 +1,128 @@
+/*
+ * Swatch picker: pick one colour for the user's own data (a screen group, a schedule category), from the eight
+ * category colours. Native radios; each swatch is a 32px disc (::before), the checked one gets a 2px ring 2px out
+ * and a tick (::after) in --at-color-category-on, so the choice is not shown by the ring alone.
+ */
+.at-swatch {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--at-space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--at-font-sans);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-md);
+}
+.at-swatch__legend {
+  float: none; /* a host reboot (Bootstrap, Tabler) floats legends and sizes them as headings */
+  width: auto;
+  max-width: 100%;
+  margin: 0 0 var(--at-space-2);
+  padding: 0;
+  color: var(--at-color-text);
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-md);
+  overflow-wrap: anywhere;
+}
+.at-swatch__item {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--at-space-2);
+  min-width: var(--at-size-control-sm);
+  min-height: var(--at-size-control-sm);
+  margin: 0;
+  border-radius: var(--at-radius-full);
+  color: var(--at-color-text);
+  cursor: pointer;
+}
+.at-swatch__item::before {
+  content: "";
+  box-sizing: border-box;
+  flex: none;
+  width: var(--at-size-control-sm);
+  height: var(--at-size-control-sm);
+  border-radius: var(--at-radius-full);
+  background-color: var(--at-swatch, var(--at-color-category-1));
+  outline: 0 solid transparent;
+}
+/* The tick: an L drawn with two borders, centred on the disc. */
+.at-swatch__item::after {
+  content: "";
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: calc(var(--at-size-control-sm) / 2);
+  width: 6px;
+  height: 11px;
+  border: solid var(--at-color-category-on);
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -60%) rotate(45deg);
+  pointer-events: none;
+}
+.at-swatch__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  opacity: 0;
+}
+.at-swatch__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.at-swatch__item:has(.at-swatch__input:checked)::before {
+  outline: 2px solid var(--at-color-text);
+  outline-offset: 2px;
+}
+.at-swatch__item:has(.at-swatch__input:checked)::after {
+  display: block;
+}
+.at-swatch__item:has(.at-swatch__input:focus-visible) {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+.at-swatch__item:has(.at-swatch__input:disabled) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+/* Labelled: the colour name shows beside each disc. */
+.at-swatch--labelled .at-swatch__item {
+  justify-content: flex-start;
+  padding-inline-end: var(--at-space-2);
+  border-radius: var(--at-radius-md);
+}
+.at-swatch--labelled .at-swatch__label {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .at-swatch__item {
+    min-width: var(--at-size-control-touch);
+    min-height: var(--at-size-control-touch);
+  }
+  .at-swatch__item::after {
+    left: calc(var(--at-size-control-touch) / 2);
+  }
+  .at-swatch--labelled .at-swatch__item::after {
+    left: calc(var(--at-size-control-sm) / 2);
+  }
+}

@@ -71,9 +71,16 @@
   display: none;
   color: var(--at-color-text-muted);
 }
+/* Start: kept to the left at every width, clear of a floating button in the bottom-right corner. */
+.at-pagination--start {
+  justify-content: flex-start;
+}
 @media (max-width: 599px) {
   .at-pagination {
     justify-content: space-between;
+  }
+  .at-pagination--start {
+    justify-content: flex-start;
   }
   .at-pagination__list {
     display: none;

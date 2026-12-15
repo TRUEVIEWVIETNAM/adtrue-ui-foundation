@@ -232,3 +232,6 @@ Fully static; on phones it opens through the app shell's :target link.
 - Wrong: `A group as a button that toggles a hidden <div> with JavaScript`
   Right: `<details class="at-sidebar__group" open><summary class="at-sidebar__item">…</summary><ul class="at-sidebar__sub">…</ul></details>`
   Why: details works without JS, keeps its state on reload when the server prints open, and the shell turns it into a flyout in the rail.
+- Wrong: `A long at-sidebar__group inside at-sidebar__footer`
+  Right: `Groups go in at-sidebar__nav; the footer holds one or two items`
+  Why: The footer does not scroll; an open group pushes the whole sidebar to scroll and the logo moves away.

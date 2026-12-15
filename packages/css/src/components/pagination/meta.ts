@@ -21,10 +21,12 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "Vài mục (hiện hết)"
+      "Vài mục (hiện hết)",
+      "Chuyển giữa từng bản ghi (mục 2 / 142): dùng record pager của button-group"
     ],
     "en": [
-      "A few items (show them all)"
+      "A few items (show them all)",
+      "Moving between single records (item 2 of 142): use the record pager of button-group"
     ]
   },
   "root": "at-pagination",
@@ -61,7 +63,8 @@ export default defineComponent({
   ],
   "modifiers": [
     "sm",
-    "lg"
+    "lg",
+    "start"
   ],
   "states": [],
   "parents": [],
@@ -110,6 +113,14 @@ export default defineComponent({
         "en": "First page, filters kept"
       },
       "file": "first.html"
+    },
+    {
+      "id": "start",
+      "title": {
+        "vi": "Canh trái",
+        "en": "Start-aligned"
+      },
+      "file": "start.html"
     }
   ]
 });

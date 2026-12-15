@@ -1,7 +1,7 @@
 import { controllers, emit, generated, type Behavior } from "../core";
 import { Calendar, formatDate, fromISO, parseDate, strings, toISO } from "../calendar";
 import { restoreFocus } from "../focus";
-import { float, onOutside, spriteUrl } from "../overlay";
+import { clickFromLabel, float, onOutside, spriteUrl } from "../overlay";
 
 /** Lang for date formatting: nearest [lang], defaulting to vi. */
 export const langOf = (el: Element) => el.closest("[lang]")?.getAttribute("lang") || "vi";
@@ -161,7 +161,7 @@ export const datepicker: Behavior = {
       if (moveFocus) cal.focusDay();
     };
     const onToggle = () => (pop.hidden ? open() : close(true));
-    const onFieldClick = () => pop.hidden && open(false);
+    const onFieldClick = () => pop.hidden && !clickFromLabel(input) && open(false);
     // ArrowDown in the field moves into the calendar (opening it if needed).
     const onFieldKey = (e: KeyboardEvent) => {
       if (e.key !== "ArrowDown" || e.altKey) return;

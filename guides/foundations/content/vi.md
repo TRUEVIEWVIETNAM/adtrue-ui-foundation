@@ -35,6 +35,10 @@ Mọi giá trị dưới đây theo đúng quy ước: số `1.234.567`, tiền 
 <!-- example: error-action -->
 <!-- example: error-blame -->
 
+### Liên kết
+
+Liên kết nằm trong đoạn văn luôn có gạch chân: màu liên kết so với chữ thường dưới 3:1, nên không thể chỉ dựa vào màu để nhận ra (WCAG 1.4.1). Liên kết trong ô bảng và danh sách không gạch chân, chỉ gạch khi hover, vì vị trí của nó đã cho biết bấm vào được. Liên kết có class `at-` tự định kiểu; liên kết chỉ mang class riêng của dự án thì theo style của dự án, vì luật liên kết của AdTRUE UI có độ ưu tiên 0 và không bao giờ đè lên.
+
 ## Mở rộng
 
 **Định dạng bằng code, không gõ tay.** Dùng `Intl.NumberFormat("vi-VN")` cho số, `Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" })` cho tiền và `Intl.DateTimeFormat("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" })` cho ngày (thiếu các tuỳ chọn này nó in `1/12/2026`, không phải `01/12/2026`); tự ghép giờ sau ngày (`01/12/2026 14:30`), vì tuỳ chọn `dateStyle` / `timeStyle` đặt giờ lên trước; các component của `@adtrue/js` dùng cùng định dạng bên trong, nhưng gói chưa có hàm định dạng công khai. `Intl` đặt khoảng trắng không ngắt dòng giữa số và `₫`, giữ ký hiệu cùng dòng với số; giữ nguyên khi chép kết quả. Trên nền server (Go, PHP) hãy sinh đúng chuỗi như vậy: dấu chấm phân nghìn, dấu phẩy thập phân, ký hiệu đặt sau.

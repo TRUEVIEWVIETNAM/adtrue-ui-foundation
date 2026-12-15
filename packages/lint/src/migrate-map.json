@@ -4816,6 +4816,13 @@
    "source": "material",
    "to": "apps",
    "note": "Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons)."
+  },
+  {
+   "from": "with-border",
+   "kind": "class",
+   "source": "adminlte",
+   "to": null,
+   "note": "AdminLTE box header border: at-card__header already has its border; drop the class."
   }
  ],
  "prefixes": [
@@ -4842,6 +4849,20 @@
    "kind": "var",
    "source": "adtrue_tabler",
    "note": "Theme variable: use the matching semantic --at-* token (ai/tokens.md)."
+  },
+  {
+   "from": "col-",
+   "kind": "class",
+   "source": "bootstrap5",
+   "note": "Bootstrap grid column: lay out with at-grid (at-grid--cols-2|3|4, at-grid--main-aside) or at-stack, not column classes.",
+   "match": "col-(?:(?:xs|sm|md|lg|xl|xxl)(?:-(?:offset-|push-|pull-)?(?:\\d{1,2}|auto))?|\\d{1,2}|auto)"
+  },
+  {
+   "from": "box-",
+   "kind": "class",
+   "source": "adminlte",
+   "note": "AdminLTE box part: rebuild the box as at-card (at-card__header, at-card__title, at-card__actions, at-card__body, at-card__footer).",
+   "match": "box-(?:header|title|tools|body|footer|solid|default|primary|info|success|warning|danger|widget|comments?|profile|group|pane|img)"
   }
  ]
 }

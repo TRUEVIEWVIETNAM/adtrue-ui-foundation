@@ -1,5 +1,6 @@
 import { controllers, emit, setInputValue, type Behavior } from "../core";
 import { listbox } from "../listbox";
+import { clickFromLabel } from "../overlay";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -43,7 +44,7 @@ export const timepicker: Behavior = {
         emit(el, "at:change", { value: v });
       },
     });
-    const onClick = () => lb.open(input.value);
+    const onClick = () => !clickFromLabel(input) && lb.open(input.value);
     // Typed time: padded on commit ("change" fires on blur / Enter), then reported once.
     const onChange = (e: Event) => {
       if (!e.isTrusted) return;

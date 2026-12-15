@@ -111,6 +111,11 @@ export default defineComponent({
       "bad": "A group as a button that toggles a hidden <div> with JavaScript",
       "good": "<details class=\"at-sidebar__group\" open><summary class=\"at-sidebar__item\">…</summary><ul class=\"at-sidebar__sub\">…</ul></details>",
       "why": "details works without JS, keeps its state on reload when the server prints open, and the shell turns it into a flyout in the rail."
+    },
+    {
+      "bad": "A long at-sidebar__group inside at-sidebar__footer",
+      "good": "Groups go in at-sidebar__nav; the footer holds one or two items",
+      "why": "The footer does not scroll; an open group pushes the whole sidebar to scroll and the logo moves away."
     }
   ],
   "modifiers": [],

@@ -14,11 +14,32 @@ export interface ConfirmOptions {
   cancel?: string;
 }
 
+export interface AlertOptions {
+  title: string;
+  text?: string;
+  /** An error or warning: the warning icon shows and OK is a danger button. */
+  danger?: boolean;
+  /** OK label. Default "Đồng ý" ("OK" when <html lang> is not Vietnamese). */
+  ok?: string;
+}
+
 /**
  * Ask a yes / no question in a modal at-confirm dialog (the markup of the confirm component).
- * Resolves true for OK, false for Cancel or Esc; focus goes back to where it was.
+ * Resolves true for OK, false for Cancel or Esc, once the dialog has closed; focus goes back to where it was.
  */
 export function confirm(opts: ConfirmOptions): Promise<boolean> {
+  return openDialog(opts, true);
+}
+
+/**
+ * Tell something in a modal at-confirm dialog with one OK button (replaces window.alert()).
+ * Resolves on OK or Esc, once the dialog has closed; focus goes back to where it was.
+ */
+export function alert(opts: AlertOptions): Promise<void> {
+  return openDialog(opts, false).then(() => undefined);
+}
+
+function openDialog(opts: ConfirmOptions, withCancel: boolean): Promise<boolean> {
   const vi = document.documentElement.lang.startsWith("vi");
   const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const id = nextId("at-confirm");
@@ -47,15 +68,18 @@ export function confirm(opts: ConfirmOptions): Promise<boolean> {
   }
   const actions = document.createElement("div");
   actions.className = "at-confirm__actions";
-  const cancel = document.createElement("button");
-  cancel.type = "button";
-  cancel.className = "at-btn";
-  cancel.textContent = opts.cancel ?? (vi ? "Huỷ" : "Cancel");
+  const cancel = withCancel ? document.createElement("button") : null;
+  if (cancel) {
+    cancel.type = "button";
+    cancel.className = "at-btn";
+    cancel.textContent = opts.cancel ?? (vi ? "Huỷ" : "Cancel");
+  }
   const ok = document.createElement("button");
   ok.type = "button";
   ok.className = opts.danger ? "at-btn at-btn--filled at-btn--danger" : "at-btn at-btn--filled";
   ok.textContent = opts.ok ?? (vi ? "Đồng ý" : "OK");
-  actions.append(cancel, ok);
+  if (cancel) actions.append(cancel);
+  actions.append(ok);
   dialog.append(actions);
   document.body.append(dialog);
 
@@ -67,7 +91,7 @@ export function confirm(opts: ConfirmOptions): Promise<boolean> {
       dialog.close();
     };
     ok.addEventListener("click", () => finish(true));
-    cancel.addEventListener("click", () => finish(false));
+    cancel?.addEventListener("click", () => finish(false));
     // Esc closes the dialog natively ("cancel" then "close"): the answer stays false.
     dialog.addEventListener(
       "close",
@@ -80,6 +104,6 @@ export function confirm(opts: ConfirmOptions): Promise<boolean> {
       { once: true },
     );
     dialog.showModal();
-    (opts.danger ? cancel : ok).focus();
+    (opts.danger && cancel ? cancel : ok).focus();
   });
 }

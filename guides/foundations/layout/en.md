@@ -19,7 +19,7 @@ The page background is `--at-color-bg` (about `#fafafa`); cards and tables are w
 
 - **Start every page with one `at-page-header` and one h1.** The title tells people and screen readers where they are, and a second h1 breaks the page outline.
 - **Put at most one filled button in the page header.** It is the page's main action ("Tạo chiến dịch"); exports and secondary actions are `at-page-header__link` or default buttons.
-- **Space blocks with `at-stack at-stack--gap-4`, not margins.** One gap of 16px between all blocks keeps the rhythm of every page the same, and margins on single blocks drift apart over time.
+- **Space blocks with `at-stack at-stack--gap-4`, not margins.** One gap of 16px between all blocks keeps the rhythm of every page the same, and margins on single blocks drift apart over time. Inside `at-stack` and `at-grid` the gap is the only space: page header, breadcrumb, field, pagination and tabs without a panel drop their outer margin there.
 - **Lay out sibling cards with `at-grid`, never with a table or hand-written flex.** The grid already collapses to one column on phones (2 columns from 768px, up to 4 from 1024px) and keeps DOM order equal to visual order.
 - **Let the shell set the width; use `at-container` only outside it, and `at-container--narrow` for a single form.** Content inside the shell fills the main area; a stand-alone page stops at 1440px, and a form reads best at 720px or less.
 - **Keep spacing on the 4px grid with `--at-space-*` tokens.** Values off the grid (10px, 30px) make blocks almost-but-not-quite aligned, which reads as a mistake.

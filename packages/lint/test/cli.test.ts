@@ -62,7 +62,7 @@ describe("adtrue-ui check", () => {
     writeFileSync(join(dir, "assets", "own.css"), "/* our styles */\n.x { padding: var(--at-space-2); }\n");
     const r = run("check", dir, "--migrate");
     expect(r.status).toBe(0);
-    expect(r.stderr).toContain("skipped 2 vendor file(s) (license header)");
+    expect(r.stderr).toContain("skipped 2 vendor file(s) (license header or library name)");
     expect(r.stderr).toContain("1/1 files clean");
     const named = run("check", css, "--migrate");
     expect(named.status).toBe(1);

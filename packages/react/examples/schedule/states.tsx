@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Schedule, ScheduleBlock, ScheduleLane } from "@adtrue/react";
 
 export default function Example() {
@@ -15,6 +16,9 @@ export default function Example() {
       <ScheduleLane label="Khoảng trống" labelId="ss-4">
         <ScheduleBlock start={360} end={480} variant="gap">Chưa có lịch</ScheduleBlock>
         <ScheduleBlock start={480} end={960} series={3}>Thông báo nội bộ</ScheduleBlock>
+      </ScheduleLane>
+      <ScheduleLane label="Màu người dùng chọn" labelId="ss-5">
+        <ScheduleBlock start={600} end={900} style={{ "--at-schedule-block": "var(--at-color-category-5)", "--at-schedule-block-on": "var(--at-color-category-on)" } as CSSProperties}>Lịch khách hàng Aeon</ScheduleBlock>
       </ScheduleLane>
     </Schedule>
   );

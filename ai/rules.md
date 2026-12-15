@@ -506,6 +506,30 @@ Good:
 
 **Fix:** Run `adtrue-ui check <path> --migrate`; each finding names the AdTRUE utility to use.
 
+### AT-MIGRATE-03: Legacy class names in string lists and class strings built by concatenation
+
+**Level:** warn
+
+Legacy classes SHOULD NOT hide where `--migrate` cannot read them as classes: a list of strings passed to a helper (`array('btn', 'btn-primary')`), a family completed by concatenation (`'col-md-' . $width`) or a class attribute built only from variables (`class="' . $class . '"`). Write the AdTRUE classes as static strings so the check can read them.
+
+*Why:* A file can be reported clean while its markup still renders legacy classes; these patterns are where the pilot found them by hand.
+
+Bad:
+
+```css
+<?php
+$link = upload_content_link_html($url, t('Huỷ'), array('btn', 'btn-primary'));
+```
+
+Good:
+
+```css
+<?php
+$link = upload_content_link_html($url, t('Huỷ'), array('at-btn', 'at-btn--filled'));
+```
+
+**Fix:** Replace each legacy class with its AdTRUE class; turn concatenated class names into static ones (a map from the value to a full class name).
+
 ## Versioning
 
 Every `@adtrue/*` package, the dist zip and `@adtrue/ui` share one version number.

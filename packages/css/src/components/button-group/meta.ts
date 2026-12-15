@@ -12,10 +12,12 @@ export default defineComponent({
   },
   "use": {
     "vi": [
-      "Vài hành động cùng loại (xuất CSV / Excel / PDF)"
+      "Vài hành động cùng loại (xuất CSV / Excel / PDF)",
+      "Chuyển bản ghi trước / sau (record pager): \"2 / 142 lịch chờ\" với hai nút có viền; menu ⋮ là at-icon-btn đứng riêng ở cuối"
     ],
     "en": [
-      "A few actions of one kind (export CSV / Excel / PDF)"
+      "A few actions of one kind (export CSV / Excel / PDF)",
+      "Previous / next between records (record pager): \"2 / 142\" with two outlined buttons; the ⋮ menu is an at-icon-btn on its own at the end"
     ]
   },
   "avoid": {
@@ -73,6 +75,14 @@ export default defineComponent({
       },
       "file": "longtext.html",
       "longText": true
+    },
+    {
+      "id": "record-pager",
+      "title": {
+        "vi": "Chuyển bản ghi trước / sau",
+        "en": "Record pager"
+      },
+      "file": "record-pager.html"
     }
   ]
 });

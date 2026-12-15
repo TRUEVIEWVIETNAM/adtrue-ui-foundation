@@ -47,10 +47,14 @@ export default defineComponent({
     "sort",
     "num",
     "actions",
-    "sub"
+    "sub",
+    "empty"
   ],
   "extraClasses": [
-    "at-table-wrap"
+    "at-table-wrap",
+    "at-table__num--success",
+    "at-table__num--warning",
+    "at-table__num--danger"
   ],
   "states": [
     {
@@ -79,7 +83,7 @@ export default defineComponent({
       "message": "every th needs scope"
     },
     {
-      "selector": ".at-table:not(.at-table--no-stack) tbody td",
+      "selector": ".at-table:not(.at-table--no-stack) tbody td:not(.at-table__empty)",
       "requires": [
         "data-label"
       ],
@@ -91,13 +95,20 @@ export default defineComponent({
   "a11y": [
     "Give the table a <caption> (visually hidden with at-sr-only if needed).",
     "Sortable headers carry aria-sort.",
-    "Row checkboxes have aria-label naming the row."
+    "Row checkboxes have aria-label naming the row.",
+    "A coloured figure (at-table__num--success|warning|danger) keeps its sign (+12, -3) or a header that says what the colour means: colour never carries the meaning alone.",
+    "An empty table keeps its header row; the one cell of the empty row is td.at-table__empty with colspan covering every column (it needs no data-label)."
   ],
   "mistakes": [
     {
       "bad": "<td>Online</td> without data-label",
       "good": "<td data-label=\"Trạng thái\">Online</td>",
       "why": "On phones each cell shows its label from data-label."
+    },
+    {
+      "bad": "<td class=\"at-table__num\"><span class=\"at-badge at-badge--danger\">+12</span></td>",
+      "good": "<td class=\"at-table__num at-table__num--danger\">+12</td>",
+      "why": "Badges are short status labels; a coloured figure keeps the column aligned and still reads as a number."
     },
     {
       "bad": "at-table--sticky-first-col on a table whose first data column can be hidden with a column toggle",
@@ -160,6 +171,22 @@ export default defineComponent({
         "en": "Sticky actions column"
       },
       "file": "sticky-last-col.html"
+    },
+    {
+      "id": "empty",
+      "title": {
+        "vi": "Bảng chưa có dữ liệu",
+        "en": "Empty table"
+      },
+      "file": "empty.html"
+    },
+    {
+      "id": "num-tones",
+      "title": {
+        "vi": "Tô màu con số",
+        "en": "Coloured figures"
+      },
+      "file": "num-tones.html"
     }
   ]
 });

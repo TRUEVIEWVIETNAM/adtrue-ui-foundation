@@ -619,6 +619,30 @@ Good:
 
 **Fix:** Run `adtrue-ui check <path> --migrate`; each finding names the AdTRUE utility to use.
 
+### AT-MIGRATE-03: Legacy class names in string lists and class strings built by concatenation
+
+**Level:** warn
+
+Legacy classes SHOULD NOT hide where `--migrate` cannot read them as classes: a list of strings passed to a helper (`array('btn', 'btn-primary')`), a family completed by concatenation (`'col-md-' . $width`) or a class attribute built only from variables (`class="' . $class . '"`). Write the AdTRUE classes as static strings so the check can read them.
+
+*Why:* A file can be reported clean while its markup still renders legacy classes; these patterns are where the pilot found them by hand.
+
+Bad:
+
+```css
+<?php
+$link = upload_content_link_html($url, t('Huỷ'), array('btn', 'btn-primary'));
+```
+
+Good:
+
+```css
+<?php
+$link = upload_content_link_html($url, t('Huỷ'), array('at-btn', 'at-btn--filled'));
+```
+
+**Fix:** Replace each legacy class with its AdTRUE class; turn concatenated class names into static ones (a map from the value to a full class name).
+
 ## Versioning
 
 Every `@adtrue/*` package, the dist zip and `@adtrue/ui` share one version number.
@@ -734,6 +758,15 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | color-border | `--at-color-border` | `#e2e8f0` | `#242b3d` | 1px borders of cards, tables, menus and dividers | input and control outlines (use border-input), text, icons |
 | color-border-input | `--at-color-border-input` | `#cbd5e1` | `#334155` | resting outline of inputs, selects, textareas, default buttons and chips (Mantine-light, below 3:1 by design; no hover change, focus uses primary + focus halo) | cards, tables, dividers |
 | color-border-strong | `--at-color-border-strong` | `#64748b` | `#64748b` | checkbox/radio outline, meaningful separators | decorative dividers |
+| color-category-1 | `--at-color-category-1` | `#5b3cc4` | `#5b3cc4` | category 1 of data a user colours (schedule categories, labels); fixed in both schemes; store the index, not the hex | charts (use chart-N), UI chrome, status |
+| color-category-2 | `--at-color-category-2` | `#1d4ed8` | `#1d4ed8` | category 2 of data a user colours (schedule categories, labels); fixed in both schemes; store the index, not the hex | charts (use chart-N), UI chrome, status |
+| color-category-3 | `--at-color-category-3` | `#0e7490` | `#0e7490` | category 3 of data a user colours (schedule categories, labels); fixed in both schemes; store the index, not the hex | charts (use chart-N), UI chrome, status |
+| color-category-4 | `--at-color-category-4` | `#047857` | `#047857` | category 4 of data a user colours (schedule categories, labels); fixed in both schemes; store the index, not the hex | charts (use chart-N), UI chrome, status |
+| color-category-5 | `--at-color-category-5` | `#b45309` | `#b45309` | category 5 of data a user colours (schedule categories, labels); fixed in both schemes; store the index, not the hex | charts (use chart-N), UI chrome, status |
+| color-category-6 | `--at-color-category-6` | `#be123c` | `#be123c` | category 6 of data a user colours (schedule categories, labels); fixed in both schemes; store the index, not the hex | charts (use chart-N), UI chrome, status |
+| color-category-7 | `--at-color-category-7` | `#a21caf` | `#a21caf` | category 7 of data a user colours (schedule categories, labels); fixed in both schemes; store the index, not the hex | charts (use chart-N), UI chrome, status |
+| color-category-8 | `--at-color-category-8` | `#475569` | `#475569` | category 8 of data a user colours (schedule categories, labels); fixed in both schemes; store the index, not the hex | charts (use chart-N), UI chrome, status |
+| color-category-on | `--at-color-category-on` | `#ffffff` | `#ffffff` | text and icons on category-N, in both schemes | text on other backgrounds |
 | color-chart-1 | `--at-color-chart-1` | `#5b3cc4` | `#a48bff` | data series 1 in charts, in order | UI chrome, text, status |
 | color-chart-1-on | `--at-color-chart-1-on` | `#ffffff` | `#0b0e14` | text and icons on chart-1 (category bars, labels inside charts) | text on other backgrounds |
 | color-chart-2 | `--at-color-chart-2` | `#3b82f6` | `#60a5fa` | data series 2 in charts, in order | UI chrome, text, status |
@@ -819,6 +852,7 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | font-sans | `--at-font-sans` | `Inter, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif` | `Inter, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif` | All UI text. Japanese falls back to system fonts. |  |
 | font-size-2xl | `--at-font-size-2xl` | `24px` | `24px` | Page title (large) |  |
 | font-size-3xl | `--at-font-size-3xl` | `30px` | `30px` | Display numbers |  |
+| font-size-display | `--at-font-size-display` | `40px` | `40px` | Large figure inside a card (at-metric--display) |  |
 | font-size-lg | `--at-font-size-lg` | `16px` | `16px` |  |  |
 | font-size-md | `--at-font-size-md` | `14px` | `14px` | Body text |  |
 | font-size-sm | `--at-font-size-sm` | `13px` | `13px` | Tables, dense lists |  |
@@ -831,6 +865,7 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | font-weight-semibold | `--at-font-weight-semibold` | `600` | `600` |  |  |
 | line-height-2xl | `--at-line-height-2xl` | `1.35` | `1.35` |  |  |
 | line-height-3xl | `--at-line-height-3xl` | `1.3` | `1.3` |  |  |
+| line-height-display | `--at-line-height-display` | `1.2` | `1.2` |  |  |
 | line-height-lg | `--at-line-height-lg` | `1.5` | `1.5` |  |  |
 | line-height-md | `--at-line-height-md` | `1.5` | `1.5` |  |  |
 | line-height-sm | `--at-line-height-sm` | `1.5` | `1.5` |  |  |
@@ -919,7 +954,7 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 
 | Token | CSS variable | Light | Dark | Use for | Avoid |
 |---|---|---|---|---|---|
-| z-dropdown | `--at-z-dropdown` | `1000` | `1000` |  |  |
+| z-dropdown | `--at-z-dropdown` | `1200` | `1200` |  |  |
 | z-overlay | `--at-z-overlay` | `1300` | `1300` |  |  |
 | z-sticky | `--at-z-sticky` | `1100` | `1100` |  |  |
 | z-toast | `--at-z-toast` | `1400` | `1400` |  |  |
@@ -976,7 +1011,7 @@ Answer the questions top to bottom; each leaf links to the component file.
 - Exactly one of 2–5 options, all visible → [radio](./components/radio.md); as a compact view switch → [segmented](./components/segmented.md)
 - Exactly one of 5–15 options → [select](./components/select.md)
 - Exactly one of many options, or the user needs to type to find it (Mantine: Autocomplete) → [combobox](./components/combobox.md)
-- A few short options shown as pills (quick filters) → [chip](./components/chip.md)
+- A few short values picked in a form, shown as pills → [chip](./components/chip.md)
 - Several independent on/off choices → [checkbox](./components/checkbox.md)
 - Several values from a long list → [multi-select](./components/multi-select.md)
 - An on/off setting that applies immediately → [switch](./components/switch.md)
@@ -1016,7 +1051,10 @@ Answer the questions top to bottom; each leaf links to the component file.
 
 - Main app navigation → [app-shell](./components/app-shell.md) with [sidebar](./components/sidebar.md) and [topbar](./components/topbar.md)
 - Where am I → [breadcrumb](./components/breadcrumb.md); page title and actions → [page-header](./components/page-header.md)
-- Sibling sections of one item → [tabs](./components/tabs.md)
+- Sibling sections of one item → [tabs](./components/tabs.md); never for a range or a filter
+- A range or a view of the same data (7 / 14 / 30 ngày, Ngày / Tuần / Tháng) → [segmented](./components/segmented.md)
+- One filter of a list, each choice with its count (Tất cả 22 · Mất kết nối 20) → [quick-filter](./components/quick-filter.md)
+- The sections of one long page or form (settings) → [section-nav](./components/section-nav.md)
 - Steps of a process → [stepper](./components/stepper.md)
 - Server-paged lists → [pagination](./components/pagination.md)
 
@@ -1132,6 +1170,26 @@ One filled button per form, card or page header; the others are default, light o
   <button class="at-btn at-btn--filled" type="submit">Lưu playlist</button>
   <button class="at-btn at-btn--filled" type="button">Lưu và phát ngay</button>
   <button class="at-btn at-btn--filled at-btn--danger" type="button">Huỷ</button>
+</div>
+```
+
+#### Icon-only toolbars
+
+Navigation and related actions are default buttons with a border, joined in an `at-btn-group` (`at-btn--sm` next to a counter); the ⋮ overflow menu is a transparent `at-icon-btn` on its own at the end. Do not line up three transparent icon buttons. Moving between records ("2 / 142") uses the record pager of button-group; `at-pagination` is for numbered pages.
+
+```html
+<!-- DO -->
+<div class="at-stack at-stack--row at-stack--center at-stack--gap-2">
+  <span>2&nbsp;/&nbsp;142 lịch chờ</span>
+  <div class="at-btn-group" role="group" aria-label="Chuyển lịch chờ duyệt"><a class="at-btn at-btn--sm" href="?item=1" aria-label="Lịch trước"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg></a><a class="at-btn at-btn--sm" href="?item=3" aria-label="Lịch sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></a></div>
+  <details class="at-menu at-menu--end" data-at-menu><summary class="at-menu__trigger at-icon-btn" aria-haspopup="menu" aria-label="Thao tác khác"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dots-vertical"/></svg></summary><div class="at-menu__content" role="menu" aria-label="Thao tác khác"><a class="at-menu__item" role="menuitem" href="#">Mở lịch</a><a class="at-menu__item" role="menuitem" href="#">Bỏ qua</a></div></details>
+</div>
+```
+```html
+<!-- DON'T: Three equal transparent icons do not say which ones move between records and which one opens a menu. Breaks: none -->
+<div class="at-stack at-stack--row at-stack--center at-stack--gap-1">
+  <span>2&nbsp;/&nbsp;142 lịch chờ</span>
+  <a class="at-icon-btn" href="?item=1" aria-label="Lịch trước"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg></a><a class="at-icon-btn" href="?item=3" aria-label="Lịch sau"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></a><button class="at-icon-btn" type="button" aria-label="Thao tác khác"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dots-vertical"/></svg></button>
 </div>
 ```
 
@@ -1264,7 +1322,7 @@ The page background is `--at-color-bg` (about `#fafafa`); cards and tables are w
 
 - **Start every page with one `at-page-header` and one h1.** The title tells people and screen readers where they are, and a second h1 breaks the page outline.
 - **Put at most one filled button in the page header.** It is the page's main action ("Tạo chiến dịch"); exports and secondary actions are `at-page-header__link` or default buttons.
-- **Space blocks with `at-stack at-stack--gap-4`, not margins.** One gap of 16px between all blocks keeps the rhythm of every page the same, and margins on single blocks drift apart over time.
+- **Space blocks with `at-stack at-stack--gap-4`, not margins.** One gap of 16px between all blocks keeps the rhythm of every page the same, and margins on single blocks drift apart over time. Inside `at-stack` and `at-grid` the gap is the only space: page header, breadcrumb, field, pagination and tabs without a panel drop their outer margin there.
 - **Lay out sibling cards with `at-grid`, never with a table or hand-written flex.** The grid already collapses to one column on phones (2 columns from 768px, up to 4 from 1024px) and keeps DOM order equal to visual order.
 - **Let the shell set the width; use `at-container` only outside it, and `at-container--narrow` for a single form.** Content inside the shell fills the main area; a stand-alone page stops at 1440px, and a form reads best at 720px or less.
 - **Keep spacing on the 4px grid with `--at-space-*` tokens.** Values off the grid (10px, 30px) make blocks almost-but-not-quite aligned, which reads as a mistake.
@@ -1558,6 +1616,10 @@ Every value below follows the convention: number `1.234.567`, money `1.234.567 �
 <div class="at-field at-field--required"><label class="at-field__label" for="ct-eb-email">Email nhận báo cáo</label><div class="at-field__control"><input class="at-input" id="ct-eb-email" type="email" required aria-invalid="true" aria-describedby="ct-eb-email-e"></div><p class="at-field__error" id="ct-eb-email-e"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Lỗi! Quý khách đã nhập dữ liệu không hợp lệ.</p></div>
 ```
 
+### Links
+
+A link inside running text stays underlined: the link colour is less than 3:1 against body text, so colour alone cannot mark it (WCAG 1.4.1). Links in table cells and lists are not underlined until hover, because their position already says they can be opened. A link with an `at-` class styles itself; a link with only the project's own class takes the project's style, since AdTRUE UI's link rules have specificity 0 and never override it.
+
 ## Extending
 
 **Format in code, not by hand.** Use `Intl.NumberFormat("vi-VN")` for numbers, `Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" })` for money and `Intl.DateTimeFormat("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" })` for dates (without these options it prints `1/12/2026`, not `01/12/2026`); write the time after the date yourself (`01/12/2026 14:30`), because the `dateStyle` / `timeStyle` options put the time first; the components of `@adtrue/js` use the same formats inside, but the package has no public formatting helper yet. `Intl` puts a non-breaking space between the number and `₫`, which keeps the symbol on the same line; keep it when you copy the output. On a server stack (Go, PHP) produce the same strings: dots for thousands, comma for decimals, symbol after.
@@ -1614,6 +1676,8 @@ The current item is always marked with `aria-current="page"`: in the sidebar, th
 - **Give every bottom nav item a visible label under its icon.** Icons alone make people guess; the label is what they read.
 - **Show a breadcrumb only from the second level down, and make its last item the current page, not a link.** On a top-level page it repeats the sidebar; a link to the page you are on goes nowhere.
 - **Make tabs links (`?tab=…`) when each view can be loaded on its own.** The server renders the chosen tab, the URL can be shared, and the tabs work without JavaScript; the JS only upgrades them to in-page switching.
+- **Give one long settings form a section nav ([Section nav](../components/section-nav.md)) on the left, not tabs.** Put it in `at-grid at-grid--aside-main` with every group as an `at-card` with an id: people see the whole form and one Save button covers it. Use tabs only when each group is its own page or form.
+- **Filter a list with a quick filter ([Quick filter](../components/quick-filter.md)) when the choices have counts or are more than five.** Every item reads as a button and a count above 0 on a problem item gets its tone; pills stay for 2–5 views without counts.
 
 ## Do and don't
 
@@ -1793,7 +1857,7 @@ Both can live together: with a bottom nav, the drawer is still there for the ful
 - **More than five phone destinations:** keep four in the bottom nav, put the rest on the "Thêm" page as an `at-list` of links grouped by the same sections as the sidebar (`at-sidebar__section` names).
 - **A badge on a destination** (new alerts, offline screens): use `at-sidebar__count` in the sidebar and `at-bottom-nav__badge` in the bottom nav; keep the number short ("99+").
 - **Collapsible desktop sidebar:** place `at-sidebar__toggle` inside `at-sidebar__footer` (with `data-at-js-only hidden`) so desktop users (`>=1200px`) can collapse to the 64px rail with floating tooltips and `localStorage` persistence; for SSR without flicker, set `data-collapsed="true|false"` on `.at-shell` from a cookie. Placing `at-sidebar__logo-mark` (`brand/logo-mark.png`) next to `at-sidebar__logo` inside `at-sidebar__brand` switches automatically to the 32×32px square mark in rail mode (optional; omitting it keeps the legacy cropped fallback).
-- **Filters that look like tabs** ("Hôm nay", "Tuần này"): use `at-tabs--pills` or `at-segmented`, not the main tabs, because they filter one view rather than switch views.
+- **Filters that look like tabs**: a range or a view ("Hôm nay", "Tuần này", "7 / 14 / 30 ngày") is `at-segmented`; a list filter with counts is `at-quick-filter`. Neither is tabs, because they filter one view rather than move between sections.
 - Do not invent a top navigation bar, mega menu or floating action button: none exists in the foundation, and each would compete with the sidebar. If a product truly needs one, raise it with the design system team.
 
 ## Built from
@@ -1960,7 +2024,7 @@ Top to bottom, inside `at-stack at-stack--gap-4`:
 1. **Page header** with the title, a one-line count ("43 màn hình · 39 đang online") and at most one primary action ("Thêm màn hình").
 2. **Filter row**: [Search](../components/search.md) first, then labelled `at-select` or `at-multiselect` filters in `at-field`, in `at-stack at-stack--row at-stack--wrap at-stack--align-end`. Filters are a GET form, so the URL holds them. A select field in the row stops at 16rem, so a long option (a company name) does not stretch it.
 3. **Table** ([Table](../components/table.md)) in `at-table-wrap` with `data-at-table`: bulk bar (`at-table__bulk`), select column (`at-table__select`), sortable headers (`at-table__sort`, `aria-sort`), numbers right-aligned (`at-table__num`), row actions last (`at-table__actions`).
-4. **Pagination** ([Pagination](../components/pagination.md)) under the table, aligned right (the default), keeping the current filters in every link.
+4. **Pagination** ([Pagination](../components/pagination.md)) under the table, aligned right (the default), keeping the current filters in every link. When a floating button sits in the bottom-right corner (the assistant), use `at-pagination--start` so the page buttons stay clear of it.
 
 When nothing matches, the table is replaced by an empty state with a way out (see [Empty states](../ui-patterns/empty-states.md)).
 
@@ -4403,7 +4467,7 @@ components: [app-shell, page-header, dropdown-menu, date-range-picker, stat-stri
 
 - Playback report: [HTML](../examples/html/report.html) · [Next.js](../examples/next/report/page.tsx)
 
-components: [app-shell, page-header, tabs, card, form-field, input, select, switch, button]
+components: [app-shell, page-header, tabs, section-nav, card, form-field, input, select, switch, button]
 ---
 <!-- generated by tools/ai-gen; do not edit; version 1.16.0 -->
 # Pattern: settings
@@ -4417,7 +4481,8 @@ components: [app-shell, page-header, tabs, card, form-field, input, select, swit
 1. `at-page-header`: "Cài đặt" and who the settings apply to.
 2. `at-tabs` as the sub-menu (one tab per group: Chung, Thông báo, Phát nội dung).
 3. Each tab panel holds one `<form class="at-card">`: header (h2), body `at-stack at-stack--gap-4` for fields or `--at-space-3` (`at-stack--gap-3`) for a list of switches, footer with the primary "Lưu thay đổi".
-4. On/off options that apply on save are `at-switch` with a visible label; choices are `at-select` inside `at-field`.
+4. One long form saved by one button (the settings of one object, e.g. a screen): no tabs. `at-grid at-grid--aside-main` holds `at-section-nav` (one link per group) and an `at-stack at-stack--gap-4` of `at-card`s, each with the id its link points to; the save button closes the form.
+5. On/off options that apply on save are `at-switch` with a visible label; choices are `at-select` inside `at-field`.
 
 ## Skeleton
 
@@ -4512,10 +4577,11 @@ stylesheets[all][] = adtrue-ui/adtrue.min.css
 scripts[] = adtrue-ui/adtrue.js
 ```
 
-Once Tabler is gone ([migrate-from-tabler-bootstrap.md, section 5](./migrate-from-tabler-bootstrap.md#5-remove-tabler)), add the reset before the stylesheet and the scheme script in `<head>`; in `template.php` that is:
+Once Tabler is gone ([migrate-from-tabler-bootstrap.md, section 5](./migrate-from-tabler-bootstrap.md#5-remove-tabler)), move the stylesheet out of the `.info` file and load the reset, then `adtrue.min.css`, in the `CSS_SYSTEM` group, plus the scheme script in `<head>`. `CSS_SYSTEM` comes before every module stylesheet, so module stylesheets that restyle their own markup win over AdTRUE UI at equal specificity (AdTRUE UI's link colours already yield to any class of the project). In `template.php`:
 
 ```php
-drupal_add_css(path_to_theme() . '/adtrue-ui/adtrue-reset.css', array('group' => CSS_THEME, 'weight' => -100));
+drupal_add_css(path_to_theme() . '/adtrue-ui/adtrue-reset.css', array('group' => CSS_SYSTEM, 'weight' => -100, 'every_page' => TRUE));
+drupal_add_css(path_to_theme() . '/adtrue-ui/adtrue.min.css', array('group' => CSS_SYSTEM, 'weight' => -99, 'every_page' => TRUE));
 drupal_add_js(path_to_theme() . '/adtrue-ui/adtrue-scheme.js', array('scope' => 'header', 'weight' => -100, 'group' => JS_LIBRARY));
 ```
 
@@ -4556,7 +4622,7 @@ The field wrapper keeps Drupal's own classes next to `at-field` (`form-item form
 ## Behaviors / JavaScript
 
 - Keep jQuery and existing behaviors; `adtrue.js` does not need jQuery.
-- After AJAX inserts markup call `AdtrueUI.init(context)`; before Drupal removes markup call `AdtrueUI.destroy(context)` (the `Drupal.behaviors.adtrueUi` sample does both).
+- After AJAX inserts markup call `AdtrueUI.init(context)`; before Drupal removes markup call `AdtrueUI.destroy(context)` (the `Drupal.behaviors.adtrueUi` sample does both). After an AJAX insert Drupal 7 passes a jQuery object as `context`, not a DOM node: the sample takes the element nodes out of it first; `init` and `destroy` also accept a jQuery object or NodeList since 1.16.1, but a behavior of your own that calls `context.querySelectorAll` must do the same.
 
 ## Check
 
@@ -4846,6 +4912,8 @@ Move an app that runs Tabler, Bootstrap 5 or AdminLTE (such as AdTRUE Cloud on D
 
 ## 2. Convert each page in this fixed order
 
+Before renaming anything on a page, delete what no longer runs: branches only the old theme takes (`if (!adtrue_ui_enabled())`), form builders and callbacks no route reaches, and stylesheets of libraries nothing loads. Renaming classes in dead code makes the checker count clean but changes nothing a user sees. `check --migrate --format json` gives each finding's `scope` (the function it is in) to find them; code both themes still run goes between `adtrue-ui: legacy-start` / `legacy-end` (section 4).
+
 1. The page shell: replace the Tabler layout in `page.tpl.php` with the AdTRUE app shell ([drupal7/page.tpl.php](./drupal7/page.tpl.php)) and its `template.php` helpers (menu items with `aria-current`, status messages as `at-alert`, `$adtrue_sprite` in every template). Menu links whose icons are Font Awesome names (`data-fa`) are mapped to sprite icons by `ADTRUE_THEME_at_menu_icon()`; prefer setting `data-icon` on the links. For a nested menu, `variable_set('adtrue_ui_menu', '<menu name>')` builds the sidebar from the whole tree (`menu_tree_all_data()`, so it keeps its shape on every page): a top-level link with children is a section heading (`at-sidebar__section`), a second-level link with children a collapsible group (`at-sidebar__group`, open on the current page) of subitems; the current link is the one whose path matches and whose query is part of the current query (`media?type=video` stays current with `&page=2`), else the nearest parent path (`media/123` marks `media`); a module adds counts with `hook_adtrue_ui_menu_count($link)` returning an int.
 2. The tables and lists: Tabler `table` / `card` blocks become `at-table` in `at-table-wrap` (every `<td>` gets `data-label`) or `at-list`; status badges become `at-status` dots. A Tabler card holding a table becomes `at-card at-card--flush` with the `at-table-wrap` directly inside (no `at-card__body`). `theme('table', …)` and `theme('pager', …)` render `at-table` (`th scope`, `data-label` from the headers, `at-table__sort` links with `aria-sort`) and `at-pagination` (the query string kept) when the call passes `'adtrue_ui' => TRUE`, or for the whole site with `variable_set('adtrue_ui_tables', TRUE)`. Table cells are printed as given, as core does: escape them where the rows are built. Rows of a tabledrag table get the `at-drag-handle` look from `adtrue_ui.js`.
 3. The forms: switch the form on for AdTRUE markup instead of editing FAPI arrays. Copy the theme functions from [drupal7/template.php](./drupal7/template.php), then opt the form in with `$form['#adtrue_ui'] = TRUE` or by adding its `form_id` to `variable_set('adtrue_ui_forms', …)`. Forms not switched on keep their Tabler markup. In a switched-on form, `password` becomes `at-password-input`, `file` an `at-upload` drop zone (the input keeps core's `files[<key>]` name), `#type 'actions'` an `at-form-actions` row, other containers an `at-stack`, and a `#collapsible` fieldset an `at-accordion` item (open unless `#collapsed`, or when a field inside has an error). Fieldsets and containers keep their id, own classes and core's `form-wrapper`, so `#states` still shows and hides them.
@@ -4866,7 +4934,7 @@ node vendor/adtrue-ui-1.16.0/bin/adtrue-ui.mjs check sites/all/themes/<theme> si
 
 A page is done when its files are clean (0 errors) in that output.
 
-Drupal's PHP files (`.inc`, `.module`, `.install`, `.theme`) are read like `.php`. Minified files (`*.min.css`, `*.min.js`) and `libraries/` folders (Tabler, other vendored code) are skipped. Stylesheets and scripts whose first 1 KB holds a license header (`/*!`, `@license`, `@preserve`) are vendor libraries and are skipped too; the run ends with "skipped N vendor file(s) (license header)". Skip more with `--ignore <glob>` (repeatable) or a `.adtrue-uiignore` file in the folder you run from, one glob per line, `#` for comments. A file you name on the command line is always checked.
+Drupal's PHP files (`.inc`, `.module`, `.install`, `.theme`) are read like `.php`. Minified files (`*.min.css`, `*.min.js`) and `libraries/` folders (Tabler, other vendored code) are skipped. Stylesheets and scripts whose first 1 KB holds a license header (`/*!`, `@license`, `@preserve`) are vendor libraries and are skipped too, and so are copies of common libraries found by file name without that header (`select2.js`, `daterangepicker.css`, `video-js-7.10.2.css`, `jquery.mCustomScrollbar.css`…; `.min` and a version are ignored, `select2-custom.css` is still checked); the run ends with "skipped N vendor file(s) (license header or library name)". Skip more with `--ignore <glob>` (repeatable) or a `.adtrue-uiignore` file in the folder you run from, one glob per line, `#` for comments. A file you name on the command line is always checked.
 
 ```text
 # .adtrue-uiignore
@@ -4877,13 +4945,24 @@ sites/all/modules/custom/playlist_management/assets/lib/
 # Files kept only for the old theme (Drupal's fallback theme) while pages move.
 sites/all/modules/custom/upload_content/css/content_form.css
 sites/all/modules/custom/upload_content/templates/upload-*.tpl.php
+sites/all/themes/adminlte/
+
+[foreign]
+# Built on another design system on purpose (an embedded partner UI).
+sites/all/modules/custom/adtrue_miniapp/css/ui.css
 ```
 
-Files only the old theme loads cannot use `--at-*` tokens. Mark them under `[legacy]`, or put the comment `adtrue-ui: legacy-theme` in their first 20 lines: `--migrate` counts them apart ("legacy theme: N files, M findings", not errors, not in the clean ratio) and `check` skips them. Remove the mark when the old theme goes (section 5).
+Files only the old theme loads cannot use `--at-*` tokens. Mark them under `[legacy]`, or put the comment `adtrue-ui: legacy-theme` in their first 20 lines: `--migrate` counts them apart ("legacy theme: N files, M findings", not errors, not in the clean ratio) and `check` skips them. Remove the mark when the old theme goes (section 5). A folder pattern (`sites/all/themes/adminlte/`) covers every file below it.
+
+Code that serves both themes keeps the old branch inside one file: put it between two comments, `// adtrue-ui: legacy-start` and `// adtrue-ui: legacy-end` (any comment form). `--migrate` counts what is inside apart ("legacy theme: N files, B blocks, M findings") and the file can be clean. A start without an end, or an end without a start, is reported (AT-IGNORE-01). Delete these branches in step 5.
+
+Files under `[foreign]` follow another design system on purpose (approved by the product owner): `check` skips them and `--migrate` prints "foreign design system: N files, M findings (not counted)".
+
+Delete before you rename: most leftover findings sit in branches only the old theme runs and in functions no route calls any more. Remove those first, then change the classes of the code that still runs. The JSON output (`--format json`) gives each finding a `scope`, the function it sits in, and the text output ends with the files holding most findings; a file with 100 or more is often a library nobody loads.
 
 Code that has a reason to keep a legacy name (it removes old classes, for example `array_diff($own, array('btn', 'btn-primary'))`) takes a comment on the line before it: `// adtrue-ui-ignore-next-line AT-MIGRATE-01`. Any comment form works (`//`, `/* */`, `<!-- -->`, `{# #}`, `<?php // ?>`); without a rule ID every rule is skipped on that one line. A rule ID the checker does not have is reported (AT-IGNORE-01).
 
-It reads: `class="…"` attributes (also around inline PHP and escaped in PHP strings, `"<div class=\"card\">"`), FAPI and preprocess arrays (`'class' => array(…)`, `['class'][] = '…'`, `$variables['classes_array'][] = '…'`), jQuery `addClass` / `removeClass` / `toggleClass` / `hasClass` and `classList` calls, selectors in CSS files and in `<style>` blocks of templates, `var(--adtrue-…)`, HTML strings and class calls in `.js` files, and names built from a variable in a legacy family (`bg-<?php print $tone; ?>`, `'btn-' . $variant`, also `text-`, `badge-`, `alert-`). Material icon fonts (`<span class="material-symbols-outlined">edit</span>`, also `material-icons*`) are reported at the class with the Tabler name of the icon (`pencil`); Font Awesome 4 names map the same way (`recipes/migrate-map.json`).
+It reads: `class="…"` attributes (also around inline PHP and escaped in PHP strings, `"<div class=\"card\">"`), FAPI and preprocess arrays (`'class' => array(…)`, `['class'][] = '…'`, `$variables['classes_array'][] = '…'`), jQuery `addClass` / `removeClass` / `toggleClass` / `hasClass` and `classList` calls, selectors in CSS files and in `<style>` blocks of templates, `var(--adtrue-…)`, HTML strings and class calls in `.js` files, and names built from a variable in a legacy family (`bg-<?php print $tone; ?>`, `'btn-' . $variant`, also `text-`, `badge-`, `alert-`). AT-MIGRATE-03 (a warning) adds what it cannot read as classes for sure: lists of strings passed to a helper (`link_html($url, $title, array('btn', 'btn-primary'))`), a legacy family completed by concatenation (`'col-md-' . $width`) and a class attribute built only from variables or calls (`class="' . $class . '"`); write those as static AdTRUE class strings so the check can read them. Warnings do not count against the clean ratio. Material icon fonts (`<span class="material-symbols-outlined">edit</span>`, also `material-icons*`) are reported at the class with the Tabler name of the icon (`pencil`); Font Awesome 4 names map the same way (`recipes/migrate-map.json`).
 
 ### What --migrate does not catch
 
@@ -5618,8 +5697,9 @@ Generated from `migrate-map.json` (the same data `--migrate` uses). `to` empty m
 | `wifi` | icon | material | `wifi` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
 | `wifi_off` | icon | material | `wifi-off` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
 | `workspaces` | icon | material | `apps` | Tabler Icons name; if it is not in the AdTRUE sprite, install Tabler Icons in the project (ai/tokens.md, Icons). |
+| `with-border` | class | adminlte |  | AdminLTE box header border: at-card__header already has its border; drop the class. |
 
-Prefix rules for names not listed: `fa-*` → Replace with an at-icon from the Tabler Icons sprite (ai/tokens.md, Icons); if none fits, ask the AdTRUE UI maintainers to add its Tabler name (tabler-icons.io). `adtrue-ai-*` → AI assistant UI: rebuild with the Agent kit (chat, message, prose, tool-call, file-card, proposal, composer…); see patterns/assistant.md. `adtrue-auth-*` → Sign-in page: rebuild with auth-layout; see patterns/auth.md. `--adtrue-*` → Theme variable: use the matching semantic --at-* token (ai/tokens.md).
+Prefix rules for names not listed: `fa-*` → Replace with an at-icon from the Tabler Icons sprite (ai/tokens.md, Icons); if none fits, ask the AdTRUE UI maintainers to add its Tabler name (tabler-icons.io). `adtrue-ai-*` → AI assistant UI: rebuild with the Agent kit (chat, message, prose, tool-call, file-card, proposal, composer…); see patterns/assistant.md. `adtrue-auth-*` → Sign-in page: rebuild with auth-layout; see patterns/auth.md. `--adtrue-*` → Theme variable: use the matching semantic --at-* token (ai/tokens.md). `col-*` → Bootstrap grid column: lay out with at-grid (at-grid--cols-2|3|4, at-grid--main-aside) or at-stack, not column classes. `box-*` → AdminLTE box part: rebuild the box as at-card (at-card__header, at-card__title, at-card__actions, at-card__body, at-card__footer).
 
 # Recipe: Next.js (App Router)
 
@@ -6445,6 +6525,9 @@ Fully static; on phones it opens through the app shell's :target link.
 - Wrong: `A group as a button that toggles a hidden <div> with JavaScript`
   Right: `<details class="at-sidebar__group" open><summary class="at-sidebar__item">…</summary><ul class="at-sidebar__sub">…</ul></details>`
   Why: details works without JS, keeps its state on reload when the server prints open, and the shell turns it into a flyout in the rail.
+- Wrong: `A long at-sidebar__group inside at-sidebar__footer`
+  Right: `Groups go in at-sidebar__nav; the footer holds one or two items`
+  Why: The footer does not scroll; an open group pushes the whole sidebar to scroll and the logo moves away.
 
 # Top bar
 
@@ -7674,6 +7757,7 @@ Related buttons joined together.
 ## Use when
 
 - A few actions of one kind (export CSV / Excel / PDF)
+- Previous / next between records (record pager): "2 / 142" with two outlined buttons; the ⋮ menu is an at-icon-btn on its own at the end
 
 ## Do not use when
 
@@ -7689,6 +7773,21 @@ Related buttons joined together.
 
 ```html
 <div class="at-btn-group" role="group" aria-label="Kích thước"><button class="at-btn at-btn--sm" type="button">Nhỏ</button><button class="at-btn at-btn--sm" type="button" disabled>Vừa</button></div>
+```
+
+### Record pager
+
+```html
+<div class="at-stack at-stack--row at-stack--center at-stack--gap-2">
+  <span data-at-counter>2&nbsp;/&nbsp;142 lịch chờ</span>
+  <div class="at-btn-group" role="group" aria-label="Chuyển lịch chờ duyệt"><a class="at-btn at-btn--sm" href="?item=1" aria-label="Lịch trước"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg></a><a class="at-btn at-btn--sm" href="?item=3" aria-label="Lịch sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></a></div>
+  <details class="at-menu at-menu--end" data-at-menu><summary class="at-menu__trigger at-icon-btn" aria-haspopup="menu" aria-label="Thao tác khác"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dots-vertical"/></svg></summary><div class="at-menu__content" role="menu" aria-label="Thao tác khác"><a class="at-menu__item" role="menuitem" href="#">Mở lịch</a><a class="at-menu__item" role="menuitem" href="#">Bỏ qua</a></div></details>
+</div>
+<div class="at-stack at-stack--row at-stack--center at-stack--gap-2">
+  <span data-at-counter>1&nbsp;/&nbsp;142 lịch chờ</span>
+  <div class="at-btn-group" role="group" aria-label="Chuyển lịch chờ duyệt"><button class="at-btn at-btn--sm" type="button" disabled aria-label="Lịch trước"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg></button><a class="at-btn at-btn--sm" href="?item=2" aria-label="Lịch sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></a></div>
+  <details class="at-menu at-menu--end" data-at-menu><summary class="at-menu__trigger at-icon-btn" aria-haspopup="menu" aria-label="Thao tác khác"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dots-vertical"/></svg></summary><div class="at-menu__content" role="menu" aria-label="Thao tác khác"><a class="at-menu__item" role="menuitem" href="#">Mở lịch</a><a class="at-menu__item" role="menuitem" href="#">Bỏ qua</a></div></details>
+</div>
 ```
 
 ## React
@@ -7721,6 +7820,42 @@ export default function Example() {
       <Button size="sm">Nhỏ</Button>
       <Button size="sm" disabled>Vừa</Button>
     </ButtonGroup>
+  );
+}
+```
+
+### Record pager (React)
+
+```tsx
+import { Button, ButtonGroup, DropdownMenu, MenuItem, Stack } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+
+function Pager({ at, total }: { at: number; total: number }) {
+  return (
+    <Stack direction="row" align="center" gap={2}>
+      <span data-at-counter="">{`${at} / ${total} lịch chờ`}</span>
+      <ButtonGroup label="Chuyển lịch chờ duyệt">
+        {at > 1 ? (
+          <Button asChild size="sm"><a href={`?item=${at - 1}`} aria-label="Lịch trước"><Icon name="chevron-left" size={16} /></a></Button>
+        ) : (
+          <Button size="sm" disabled aria-label="Lịch trước"><Icon name="chevron-left" size={16} /></Button>
+        )}
+        <Button asChild size="sm"><a href={`?item=${at + 1}`} aria-label="Lịch sau"><Icon name="chevron-right" size={16} /></a></Button>
+      </ButtonGroup>
+      <DropdownMenu label="Thao tác khác" icon="dots-vertical" align="end">
+        <MenuItem href="#">Mở lịch</MenuItem>
+        <MenuItem href="#">Bỏ qua</MenuItem>
+      </DropdownMenu>
+    </Stack>
+  );
+}
+
+export default function Example() {
+  return (
+    <>
+      <Pager at={2} total={142} />
+      <Pager at={1} total={142} />
+    </>
   );
 }
 ```
@@ -8728,7 +8863,7 @@ Also accepts: `Omit<FormHTMLAttributes<HTMLFormElement>, "role">` (passed to the
 
 ## Accessibility
 
-- role="search" landmark with a name.
+- role="search" landmark with a name: name the role="search" form itself (aria-label); the input may repeat the same name. AT-ARIA-01 checks the form.
 - MUST: `.at-search` has `role`, `aria-label` or `aria-labelledby` — search form needs role=search and a name (AT-ARIA-01)
 
 ## Without JavaScript
@@ -8737,7 +8872,9 @@ type="search" keeps the browser's own clear control; the AdTRUE clear button sta
 
 ## Common mistakes
 
-- Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+- Wrong: `aria-label only on the input of a role="search" block`
+  Right: `<form class="at-search" role="search" aria-label="Tìm lịch phát"> with the input labelled too`
+  Why: A landmark without a name is listed as just "search" and cannot be told apart from the page's other search.
 
 # Number input
 
@@ -9198,12 +9335,13 @@ Checkbox or radio drawn as a pill; fills when checked.
 
 ## Use when
 
-- Quick filters, picking a few short values
+- Picking a few short values in a form
 
 ## Do not use when
 
 - Long lists (use multi-select)
 - Toggling a setting (use switch)
+- A row that picks one filter of a list, with counts (use quick-filter)
 
 ## HTML
 
@@ -10511,6 +10649,676 @@ Fully static.
   Right: `<div class="at-form-actions at-form-actions--sticky"> as the last child of the form`
   Why: Sticky stays inside the form and its scroll area (also at-shell--fit), never covers the next content and needs no padding hack.
 
+# Metric
+
+Class root: `at-metric` · group: data
+
+## Purpose
+
+One large figure with its label, total and change, placed in a card body.
+
+## Use when
+
+- The main figure of a dashboard card or a chart header (total plays, revenue)
+- A very large figure (40px) with at-metric--display
+
+## Do not use when
+
+- A row of several figures sharing one frame (use stat-strip)
+
+## HTML
+
+```html
+<div class="at-grid at-grid--cols-3">
+<section class="at-card" aria-labelledby="mt-1"><header class="at-card__header"><h2 class="at-card__title" id="mt-1">Lượt phát hôm nay</h2></header><div class="at-card__body"><div class="at-metric at-metric--display"><p class="at-metric__label">Tổng lượt phát</p><p class="at-metric__value">12.480</p><p class="at-metric__delta at-metric__delta--up">+8% so với hôm qua</p></div></div></section>
+<section class="at-card" aria-labelledby="mt-2"><header class="at-card__header"><h2 class="at-card__title" id="mt-2">Màn hình</h2></header><div class="at-card__body"><div class="at-metric"><p class="at-metric__label">Đang online</p><p class="at-metric__value">41 <span class="at-metric__total">/ 43</span></p></div></div></section>
+<section class="at-card" aria-labelledby="mt-3"><header class="at-card__header"><h2 class="at-card__title" id="mt-3">Lỗi phát</h2></header><div class="at-card__body"><div class="at-metric"><p class="at-metric__label">Trong 24 giờ</p><p class="at-metric__value">3</p><p class="at-metric__delta at-metric__delta--down">+2 so với hôm qua</p></div></div></section>
+</div>
+```
+
+### Up, down, with a total
+
+```html
+<div class="at-grid at-grid--cols-2">
+<section class="at-card" aria-labelledby="ms-1"><header class="at-card__header"><h2 class="at-card__title" id="ms-1">Tăng</h2></header><div class="at-card__body"><div class="at-metric"><p class="at-metric__label">Doanh thu tháng</p><p class="at-metric__value">1.240.000.000 ₫</p><p class="at-metric__delta at-metric__delta--up">+12% so với tháng trước</p></div></div></section>
+<section class="at-card" aria-labelledby="ms-2"><header class="at-card__header"><h2 class="at-card__title" id="ms-2">Giảm</h2></header><div class="at-card__body"><div class="at-metric"><p class="at-metric__label">Tỉ lệ phát đúng lịch</p><p class="at-metric__value">94,2%</p><p class="at-metric__delta at-metric__delta--down">-1,3 điểm so với tuần trước</p></div></div></section>
+<section class="at-card" aria-labelledby="ms-3"><header class="at-card__header"><h2 class="at-card__title" id="ms-3">Có tổng</h2></header><div class="at-card__body"><div class="at-metric"><p class="at-metric__label">Lịch chờ duyệt</p><p class="at-metric__value">2 <span class="at-metric__total">/ 142</span></p></div></div></section>
+<section class="at-card" aria-labelledby="ms-4"><header class="at-card__header"><h2 class="at-card__title" id="ms-4">Không có so sánh</h2></header><div class="at-card__body"><div class="at-metric at-metric--display"><p class="at-metric__label">Hoạt động trong ngày</p><p class="at-metric__value">1.032</p></div></div></section>
+</div>
+```
+
+## React
+
+Import from `@adtrue/react`: `Metric`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Card, CardBody, CardHeader, CardTitle, Grid, Metric } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Grid cols={3}>
+      <Card aria-labelledby="mt-1"><CardHeader><CardTitle id="mt-1">Lượt phát hôm nay</CardTitle></CardHeader><CardBody><Metric display label="Tổng lượt phát" value="12.480" delta="+8% so với hôm qua" trend="up" /></CardBody></Card>
+      <Card aria-labelledby="mt-2"><CardHeader><CardTitle id="mt-2">Màn hình</CardTitle></CardHeader><CardBody><Metric label="Đang online" value="41" total="/ 43" /></CardBody></Card>
+      <Card aria-labelledby="mt-3"><CardHeader><CardTitle id="mt-3">Lỗi phát</CardTitle></CardHeader><CardBody><Metric label="Trong 24 giờ" value="3" delta="+2 so với hôm qua" trend="down" /></CardBody></Card>
+    </Grid>
+  );
+}
+```
+
+### Up, down, with a total (React)
+
+```tsx
+import { Card, CardBody, CardHeader, CardTitle, Grid, Metric } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Grid cols={2}>
+      <Card aria-labelledby="ms-1"><CardHeader><CardTitle id="ms-1">Tăng</CardTitle></CardHeader><CardBody><Metric label="Doanh thu tháng" value="1.240.000.000 ₫" delta="+12% so với tháng trước" trend="up" /></CardBody></Card>
+      <Card aria-labelledby="ms-2"><CardHeader><CardTitle id="ms-2">Giảm</CardTitle></CardHeader><CardBody><Metric label="Tỉ lệ phát đúng lịch" value="94,2%" delta="-1,3 điểm so với tuần trước" trend="down" /></CardBody></Card>
+      <Card aria-labelledby="ms-3"><CardHeader><CardTitle id="ms-3">Có tổng</CardTitle></CardHeader><CardBody><Metric label="Lịch chờ duyệt" value="2" total="/ 142" /></CardBody></Card>
+      <Card aria-labelledby="ms-4"><CardHeader><CardTitle id="ms-4">Không có so sánh</CardTitle></CardHeader><CardBody><Metric display label="Hoạt động trong ngày" value="1.032" /></CardBody></Card>
+    </Grid>
+  );
+}
+```
+
+### Props of `Metric`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | yes |  |
+| `value` | `ReactNode` | yes |  |
+| `total` | `ReactNode` | no | Printed after the value, muted ("/ 43"). |
+| `delta` | `ReactNode` | no | Change line under the value ("+8% so với hôm qua"); say the direction in words or a sign, not only in colour. |
+| `trend` | `"up" \| "down"` | no | Colours the delta: up = success, down = danger. |
+| `display` | `boolean` | no | 40px value (--at-font-size-display) instead of 24px. |
+
+Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "children">` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: `at-metric--display`
+- Elements: `at-metric__label`, `at-metric__value`, `at-metric__total`, `at-metric__delta`
+- Also: `at-metric__delta--up`, `at-metric__delta--down`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- Keep the label before the value in the markup, so screen readers read what the number is before the number.
+- A change shown in colour also says its direction in words or a sign (+8%, -1.3 points).
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Wrong: `<dl class="at-stats"> with one item inside a padded at-card__body`
+  Right: `<div class="at-metric"> inside at-card__body`
+  Why: at-stats draws its own frame, so inside a card it shows a double border; at-metric draws none.
+
+# Quick filter
+
+Class root: `at-quick-filter` · group: navigation · JS behavior: `data-at-quick-filter`
+
+## Purpose
+
+A row that picks one filter of a list, each item with its count (All 22 · Offline 20).
+
+## Use when
+
+- One filter of a list at a time, each with its count (status, incident type)
+- More than 5 short choices above a table or list
+
+## Do not use when
+
+- Switching views, 2–5 options, no counts (use segmented)
+- Moving between sections of one item (use tabs)
+- Picking several values in a form (use chip)
+
+## HTML
+
+```html
+<nav class="at-quick-filter" aria-label="Loại sự cố" data-at-quick-filter>
+  <div class="at-quick-filter__list">
+    <a class="at-quick-filter__item" href="?kind=" aria-current="page">Tất cả<span class="at-quick-filter__count">28</span></a>
+    <a class="at-quick-filter__item at-quick-filter__item--danger" href="?kind=offline"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg>Mất kết nối<span class="at-quick-filter__count">20<span class="at-sr-only"> sự cố</span></span></a>
+    <a class="at-quick-filter__item at-quick-filter__item--warning" href="?kind=hang">App treo<span class="at-quick-filter__count">2<span class="at-sr-only"> sự cố</span></span></a>
+    <a class="at-quick-filter__item at-quick-filter__item--warning" href="?kind=playback">Lỗi phát<span class="at-quick-filter__count">3<span class="at-sr-only"> sự cố</span></span></a>
+    <a class="at-quick-filter__item at-quick-filter__item--warning" href="?kind=storage">Hết dung lượng<span class="at-quick-filter__count">1<span class="at-sr-only"> sự cố</span></span></a>
+    <a class="at-quick-filter__item at-quick-filter__item--empty" href="?kind=flapping">Mạng chập chờn<span class="at-quick-filter__count">0</span></a>
+    <a class="at-quick-filter__item at-quick-filter__item--empty" href="?kind=off">Màn hình tắt<span class="at-quick-filter__count">0</span></a>
+    <a class="at-quick-filter__item at-quick-filter__item--empty" href="?kind=clock">Sai giờ<span class="at-quick-filter__count">0</span></a>
+  </div>
+</nav>
+```
+
+### In-place filter, small
+
+```html
+<div class="at-stack at-stack--gap-4">
+  <div class="at-quick-filter" role="group" aria-label="Trạng thái màn hình" data-at-quick-filter>
+    <div class="at-quick-filter__list">
+      <button class="at-quick-filter__item" type="button" aria-pressed="true" data-value="all">Tất cả<span class="at-quick-filter__count">43</span></button>
+      <button class="at-quick-filter__item" type="button" aria-pressed="false" data-value="online">Online<span class="at-quick-filter__count">41</span></button>
+      <button class="at-quick-filter__item at-quick-filter__item--danger" type="button" aria-pressed="false" data-value="offline">Offline<span class="at-quick-filter__count">2</span></button>
+      <button class="at-quick-filter__item at-quick-filter__item--empty" type="button" aria-pressed="false" data-value="maintenance">Bảo trì<span class="at-quick-filter__count">0</span></button>
+    </div>
+  </div>
+  <div class="at-quick-filter at-quick-filter--sm" role="group" aria-label="Loại sự cố" data-at-quick-filter>
+    <div class="at-quick-filter__list">
+      <button class="at-quick-filter__item" type="button" aria-pressed="false" data-value="">Tất cả</button>
+      <button class="at-quick-filter__item at-quick-filter__item--danger" type="button" aria-pressed="true" data-value="offline">Mất kết nối<span class="at-quick-filter__count">20</span></button>
+      <button class="at-quick-filter__item at-quick-filter__item--warning" type="button" aria-pressed="false" data-value="hang">App treo<span class="at-quick-filter__count">2</span></button>
+    </div>
+  </div>
+</div>
+```
+
+### Grouped under "More"
+
+```html
+<nav class="at-quick-filter" aria-label="Loại sự cố" data-at-quick-filter>
+  <div class="at-quick-filter__list">
+    <a class="at-quick-filter__item" href="?kind=">Tất cả<span class="at-quick-filter__count">28</span></a>
+    <a class="at-quick-filter__item at-quick-filter__item--danger" href="?kind=offline">Mất kết nối<span class="at-quick-filter__count">20<span class="at-sr-only"> sự cố</span></span></a>
+    <a class="at-quick-filter__item at-quick-filter__item--warning" href="?kind=hang">App treo<span class="at-quick-filter__count">2<span class="at-sr-only"> sự cố</span></span></a>
+    <details class="at-menu at-quick-filter__more" data-at-menu>
+      <summary class="at-menu__trigger at-quick-filter__item" aria-haspopup="menu">Thêm<span class="at-quick-filter__count">4</span></summary>
+      <div class="at-menu__content" role="menu" aria-label="Loại sự cố khác">
+        <a class="at-menu__item" role="menuitem" href="?kind=playback" aria-current="page">Lỗi phát (3)</a>
+        <a class="at-menu__item" role="menuitem" href="?kind=storage">Hết dung lượng (1)</a>
+        <a class="at-menu__item" role="menuitem" href="?kind=flapping">Mạng chập chờn (0)</a>
+        <a class="at-menu__item" role="menuitem" href="?kind=clock">Sai giờ (0)</a>
+      </div>
+    </details>
+  </div>
+</nav>
+```
+
+### One swipeable row on phones
+
+```html
+<nav class="at-quick-filter at-quick-filter--scroll" aria-label="Loại sự cố" data-at-quick-filter>
+  <div class="at-quick-filter__list">
+    <a class="at-quick-filter__item" href="?kind=">Tất cả<span class="at-quick-filter__count">28</span></a>
+    <a class="at-quick-filter__item at-quick-filter__item--danger" href="?kind=offline"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg>Mất kết nối<span class="at-quick-filter__count">20<span class="at-sr-only"> sự cố</span></span></a>
+    <a class="at-quick-filter__item at-quick-filter__item--warning" href="?kind=hang">App treo<span class="at-quick-filter__count">2<span class="at-sr-only"> sự cố</span></span></a>
+    <a class="at-quick-filter__item at-quick-filter__item--warning" href="?kind=playback">Lỗi phát<span class="at-quick-filter__count">3<span class="at-sr-only"> sự cố</span></span></a>
+    <a class="at-quick-filter__item at-quick-filter__item--warning" href="?kind=storage">Hết dung lượng<span class="at-quick-filter__count">1<span class="at-sr-only"> sự cố</span></span></a>
+    <a class="at-quick-filter__item at-quick-filter__item--empty" href="?kind=flapping" aria-current="page">Mạng chập chờn<span class="at-quick-filter__count">0</span></a>
+    <a class="at-quick-filter__item at-quick-filter__item--empty" href="?kind=off">Màn hình tắt<span class="at-quick-filter__count">0</span></a>
+    <a class="at-quick-filter__item at-quick-filter__item--empty" href="?kind=clock">Sai giờ<span class="at-quick-filter__count">0</span></a>
+  </div>
+</nav>
+```
+
+## React
+
+Import from `@adtrue/react`: `QuickFilter`, `QuickFilterItem`, `QuickFilterMore`.
+Client component (`"use client"`): it attaches the `quick-filter` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { QuickFilter, QuickFilterItem } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <QuickFilter label="Loại sự cố">
+      <QuickFilterItem href="?kind=" current count={28}>Tất cả</QuickFilterItem>
+      <QuickFilterItem href="?kind=offline" icon="alert-triangle" count={20} countLabel="sự cố" tone="danger">Mất kết nối</QuickFilterItem>
+      <QuickFilterItem href="?kind=hang" count={2} countLabel="sự cố" tone="warning">App treo</QuickFilterItem>
+      <QuickFilterItem href="?kind=playback" count={3} countLabel="sự cố" tone="warning">Lỗi phát</QuickFilterItem>
+      <QuickFilterItem href="?kind=storage" count={1} countLabel="sự cố" tone="warning">Hết dung lượng</QuickFilterItem>
+      <QuickFilterItem href="?kind=flapping" count={0} empty>Mạng chập chờn</QuickFilterItem>
+      <QuickFilterItem href="?kind=off" count={0} empty>Màn hình tắt</QuickFilterItem>
+      <QuickFilterItem href="?kind=clock" count={0} empty>Sai giờ</QuickFilterItem>
+    </QuickFilter>
+  );
+}
+```
+
+### In-place filter, small (React)
+
+```tsx
+import { QuickFilter, QuickFilterItem, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack gap={4}>
+      <QuickFilter label="Trạng thái màn hình" as="group">
+        <QuickFilterItem value="all" pressed count={43}>Tất cả</QuickFilterItem>
+        <QuickFilterItem value="online" count={41}>Online</QuickFilterItem>
+        <QuickFilterItem value="offline" count={2} tone="danger">Offline</QuickFilterItem>
+        <QuickFilterItem value="maintenance" count={0} empty>Bảo trì</QuickFilterItem>
+      </QuickFilter>
+      <QuickFilter label="Loại sự cố" as="group" size="sm">
+        <QuickFilterItem value="">Tất cả</QuickFilterItem>
+        <QuickFilterItem value="offline" pressed count={20} tone="danger">Mất kết nối</QuickFilterItem>
+        <QuickFilterItem value="hang" count={2} tone="warning">App treo</QuickFilterItem>
+      </QuickFilter>
+    </Stack>
+  );
+}
+```
+
+### Grouped under "More" (React)
+
+```tsx
+import { MenuItem, QuickFilter, QuickFilterItem, QuickFilterMore } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <QuickFilter label="Loại sự cố">
+      <QuickFilterItem href="?kind=" count={28}>Tất cả</QuickFilterItem>
+      <QuickFilterItem href="?kind=offline" count={20} countLabel="sự cố" tone="danger">Mất kết nối</QuickFilterItem>
+      <QuickFilterItem href="?kind=hang" count={2} countLabel="sự cố" tone="warning">App treo</QuickFilterItem>
+      <QuickFilterMore label="Thêm" menuLabel="Loại sự cố khác" count={4}>
+        <MenuItem href="?kind=playback" aria-current="page">Lỗi phát (3)</MenuItem>
+        <MenuItem href="?kind=storage">Hết dung lượng (1)</MenuItem>
+        <MenuItem href="?kind=flapping">Mạng chập chờn (0)</MenuItem>
+        <MenuItem href="?kind=clock">Sai giờ (0)</MenuItem>
+      </QuickFilterMore>
+    </QuickFilter>
+  );
+}
+```
+
+### One swipeable row on phones (React)
+
+```tsx
+import { QuickFilter, QuickFilterItem } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <QuickFilter label="Loại sự cố" scroll>
+      <QuickFilterItem href="?kind=" count={28}>Tất cả</QuickFilterItem>
+      <QuickFilterItem href="?kind=offline" icon="alert-triangle" count={20} countLabel="sự cố" tone="danger">Mất kết nối</QuickFilterItem>
+      <QuickFilterItem href="?kind=hang" count={2} countLabel="sự cố" tone="warning">App treo</QuickFilterItem>
+      <QuickFilterItem href="?kind=playback" count={3} countLabel="sự cố" tone="warning">Lỗi phát</QuickFilterItem>
+      <QuickFilterItem href="?kind=storage" count={1} countLabel="sự cố" tone="warning">Hết dung lượng</QuickFilterItem>
+      <QuickFilterItem href="?kind=flapping" current count={0} empty>Mạng chập chờn</QuickFilterItem>
+      <QuickFilterItem href="?kind=off" count={0} empty>Màn hình tắt</QuickFilterItem>
+      <QuickFilterItem href="?kind=clock" count={0} empty>Sai giờ</QuickFilterItem>
+    </QuickFilter>
+  );
+}
+```
+
+### Props of `QuickFilter`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | yes | Accessible name of the row ("Loại sự cố"). |
+| `as` | `"nav" \| "group"` | no | nav: every item is a link (a query of the page). group: buttons that filter in place (aria-pressed). Default nav. |
+| `size` | `"sm"` | no | 32px items instead of 36px. |
+| `scroll` | `boolean` | no | Below 768px: one swipeable row instead of wrapping; the selected item is scrolled into view. |
+| `onChange` | `(value: string) => void` | no | Button form: the newly pressed item's value (data-value), from |
+
+Also accepts: `Omit<HTMLAttributes<HTMLElement>, "onChange">` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: `at-quick-filter--sm`, `at-quick-filter--scroll`
+- Elements: `at-quick-filter__list`, `at-quick-filter__item`, `at-quick-filter__count`, `at-quick-filter__more`
+- Also: `at-quick-filter__item--danger`, `at-quick-filter__item--warning`, `at-quick-filter__item--empty`
+
+## States
+
+- `aria-current` = `page`: Selected filter (links)
+- `aria-pressed` = `true` / `false`: Selected filter (buttons)
+
+## Accessibility
+
+- Links: <nav aria-label> with aria-current="page" on the selected item. Buttons (filtering in place): role="group" with aria-label and aria-pressed on every item.
+- A count says its unit to screen readers in at-sr-only ("20<span class=\"at-sr-only\"> incidents</span>"); the tone colour is never the only sign of a problem: the label says it.
+- Items are 36px high (32px with --sm), 44px on phones; focus-visible draws the standard 2px ring.
+- MUST: `.at-quick-filter` has `aria-label` or `aria-labelledby` — quick filter needs a name (aria-label) (AT-ARIA-01)
+- MUST: `button.at-quick-filter__item` has `aria-pressed` — a quick filter button needs aria-pressed (AT-ARIA-01)
+
+## Without JavaScript
+
+Links work as plain links (each filter is a query of the page). The button form needs your own script or @adtrue/js to move aria-pressed; --scroll does not bring the selected item into view.
+
+## Common mistakes
+
+- Wrong: `at-tabs--pills for a filter row with counts`
+  Right: `<nav class="at-quick-filter" aria-label="…"> with at-quick-filter__item and at-quick-filter__count`
+  Why: Pills draw unselected items as grey text on nothing, so the row does not read as clickable and a count of 20 incidents looks like 0.
+- Wrong: `A solid red count on every problem item`
+  Right: `at-quick-filter__item--danger (light red background, strong red text) only when the count is above 0`
+  Why: Solid colour is kept for the selected item; with 25 screens of solid red nothing stands out.
+
+# Section nav
+
+Class root: `at-section-nav` · group: navigation · JS behavior: `data-at-section-nav`
+
+## Purpose
+
+The table of contents of one long page or form (settings): a sticky column from 1024px, one row of links on phones.
+
+## Use when
+
+- One long form or page in several sections (a settings page, a device profile)
+
+## Do not use when
+
+- Sections that are separate pages or forms, saved separately (use tabs)
+- The app's main navigation (use sidebar)
+
+## HTML
+
+```html
+<nav class="at-section-nav" aria-label="Cài đặt màn hình" data-at-section-nav>
+  <a class="at-section-nav__link" href="#general" aria-current="true">Chung</a>
+  <a class="at-section-nav__link" href="#network">Mạng</a>
+  <a class="at-section-nav__link" href="#display">Hiển thị</a>
+  <a class="at-section-nav__link" href="#schedule">Lịch bật tắt</a>
+  <a class="at-section-nav__link" href="#alerts">Cảnh báo</a>
+  <a class="at-section-nav__link" href="#advanced">Nâng cao</a>
+</nav>
+```
+
+### In a settings page
+
+```html
+<div class="at-grid at-grid--aside-main">
+  <nav class="at-section-nav" aria-label="Cài đặt màn hình" data-at-section-nav>
+    <a class="at-section-nav__link" href="#sn-general">Chung</a>
+    <a class="at-section-nav__link" href="#sn-network">Mạng</a>
+    <a class="at-section-nav__link" href="#sn-display">Hiển thị</a>
+    <a class="at-section-nav__link" href="#sn-schedule">Lịch bật tắt</a>
+    <a class="at-section-nav__link" href="#sn-alerts">Cảnh báo</a>
+    <a class="at-section-nav__link" href="#sn-advanced">Nâng cao</a>
+  </nav>
+  <div class="at-stack at-stack--gap-4">
+    <section class="at-card" id="sn-general" aria-labelledby="sn-general-t">
+      <header class="at-card__header"><h2 class="at-card__title" id="sn-general-t">Chung</h2></header>
+      <div class="at-card__body"><div class="at-stack at-stack--gap-4"><div class="at-field"><label class="at-field__label" for="sn-general-0">Tên màn hình</label><input class="at-input" id="sn-general-0"></div><div class="at-field"><label class="at-field__label" for="sn-general-1">Mã thiết bị</label><input class="at-input" id="sn-general-1"></div><div class="at-field"><label class="at-field__label" for="sn-general-2">Địa điểm</label><input class="at-input" id="sn-general-2"></div></div></div>
+    </section>
+    <section class="at-card" id="sn-network" aria-labelledby="sn-network-t">
+      <header class="at-card__header"><h2 class="at-card__title" id="sn-network-t">Mạng</h2></header>
+      <div class="at-card__body"><div class="at-stack at-stack--gap-4"><div class="at-field"><label class="at-field__label" for="sn-network-0">Wi-Fi</label><input class="at-input" id="sn-network-0"></div><div class="at-field"><label class="at-field__label" for="sn-network-1">Địa chỉ IP</label><input class="at-input" id="sn-network-1"></div></div></div>
+    </section>
+    <section class="at-card" id="sn-display" aria-labelledby="sn-display-t">
+      <header class="at-card__header"><h2 class="at-card__title" id="sn-display-t">Hiển thị</h2></header>
+      <div class="at-card__body"><div class="at-stack at-stack--gap-4"><div class="at-field"><label class="at-field__label" for="sn-display-0">Độ sáng</label><input class="at-input" id="sn-display-0"></div><div class="at-field"><label class="at-field__label" for="sn-display-1">Hướng màn hình</label><input class="at-input" id="sn-display-1"></div><div class="at-field"><label class="at-field__label" for="sn-display-2">Độ phân giải</label><input class="at-input" id="sn-display-2"></div></div></div>
+    </section>
+    <section class="at-card" id="sn-schedule" aria-labelledby="sn-schedule-t">
+      <header class="at-card__header"><h2 class="at-card__title" id="sn-schedule-t">Lịch bật tắt</h2></header>
+      <div class="at-card__body"><div class="at-stack at-stack--gap-4"><div class="at-field"><label class="at-field__label" for="sn-schedule-0">Giờ bật</label><input class="at-input" id="sn-schedule-0"></div><div class="at-field"><label class="at-field__label" for="sn-schedule-1">Giờ tắt</label><input class="at-input" id="sn-schedule-1"></div></div></div>
+    </section>
+    <section class="at-card" id="sn-alerts" aria-labelledby="sn-alerts-t">
+      <header class="at-card__header"><h2 class="at-card__title" id="sn-alerts-t">Cảnh báo</h2></header>
+      <div class="at-card__body"><div class="at-stack at-stack--gap-4"><div class="at-field"><label class="at-field__label" for="sn-alerts-0">Email nhận cảnh báo</label><input class="at-input" id="sn-alerts-0"></div><div class="at-field"><label class="at-field__label" for="sn-alerts-1">Ngưỡng offline (phút)</label><input class="at-input" id="sn-alerts-1"></div></div></div>
+    </section>
+    <section class="at-card" id="sn-advanced" aria-labelledby="sn-advanced-t">
+      <header class="at-card__header"><h2 class="at-card__title" id="sn-advanced-t">Nâng cao</h2></header>
+      <div class="at-card__body"><div class="at-stack at-stack--gap-4"><div class="at-field"><label class="at-field__label" for="sn-advanced-0">Ghi chú</label><input class="at-input" id="sn-advanced-0"></div></div></div>
+    </section>
+  </div>
+</div>
+```
+
+## React
+
+Import from `@adtrue/react`: `SectionNav`, `SectionNavLink`.
+Client component (`"use client"`): it attaches the `section-nav` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { SectionNav, SectionNavLink } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <SectionNav label="Cài đặt màn hình">
+      <SectionNavLink href="#general" current>Chung</SectionNavLink>
+      <SectionNavLink href="#network">Mạng</SectionNavLink>
+      <SectionNavLink href="#display">Hiển thị</SectionNavLink>
+      <SectionNavLink href="#schedule">Lịch bật tắt</SectionNavLink>
+      <SectionNavLink href="#alerts">Cảnh báo</SectionNavLink>
+      <SectionNavLink href="#advanced">Nâng cao</SectionNavLink>
+    </SectionNav>
+  );
+}
+```
+
+### In a settings page (React)
+
+```tsx
+import { Card, CardBody, CardHeader, CardTitle, FormField, FormFieldLabel, Grid, Input, SectionNav, SectionNavLink, Stack } from "@adtrue/react";
+
+const SECTIONS: [string, string, string[]][] = [
+  ["general", "Chung", ["Tên màn hình", "Mã thiết bị", "Địa điểm"]],
+  ["network", "Mạng", ["Wi-Fi", "Địa chỉ IP"]],
+  ["display", "Hiển thị", ["Độ sáng", "Hướng màn hình", "Độ phân giải"]],
+  ["schedule", "Lịch bật tắt", ["Giờ bật", "Giờ tắt"]],
+  ["alerts", "Cảnh báo", ["Email nhận cảnh báo", "Ngưỡng offline (phút)"]],
+  ["advanced", "Nâng cao", ["Ghi chú"]],
+];
+
+export default function Example() {
+  return (
+    <Grid layout="aside-main">
+      <SectionNav label="Cài đặt màn hình">
+        {SECTIONS.map(([id, title]) => (
+          <SectionNavLink key={id} href={`#sn-${id}`}>{title}</SectionNavLink>
+        ))}
+      </SectionNav>
+      <Stack gap={4}>
+        {SECTIONS.map(([id, title, fields]) => (
+          <Card key={id} id={`sn-${id}`} aria-labelledby={`sn-${id}-t`}>
+            <CardHeader><CardTitle id={`sn-${id}-t`}>{title}</CardTitle></CardHeader>
+            <CardBody>
+              <Stack gap={4}>
+                {fields.map((f, i) => (
+                  <FormField key={f}><FormFieldLabel htmlFor={`sn-${id}-${i}`}>{f}</FormFieldLabel><Input id={`sn-${id}-${i}`} /></FormField>
+                ))}
+              </Stack>
+            </CardBody>
+          </Card>
+        ))}
+      </Stack>
+    </Grid>
+  );
+}
+```
+
+### Props of `SectionNav`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | yes | Accessible name ("Cài đặt màn hình"), so it is told apart from the main navigation. |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-section-nav__link`
+
+## States
+
+- `aria-current` = `true`: Section now at the top of the view
+
+## Accessibility
+
+- A <nav> with its own aria-label, so screen readers tell it apart from the main navigation.
+- With @adtrue/js the link of the section at the top of the view gets aria-current="true"; the current link is filled and has a 2px bar, not colour alone.
+- Every section is a heading-labelled region (at-card with aria-labelledby, or a section with an h2) with the id the link points to.
+- MUST: `.at-section-nav` has `aria-label` or `aria-labelledby` — section nav needs a name (aria-label) (AT-ARIA-01)
+
+## Without JavaScript
+
+Plain anchor links: they jump to each section. Nothing is marked as current unless the server sets aria-current.
+
+## Common mistakes
+
+- Wrong: `at-tabs with one panel per group for a single settings form`
+  Right: `at-grid at-grid--aside-main with at-section-nav and every group as an at-card with an id`
+  Why: Tabs hide the other groups, so people miss fields and cannot scan the whole form; one Save button cannot cover panels they never opened.
+
+# Swatch picker
+
+Class root: `at-swatch` · group: input
+
+## Purpose
+
+A row of round colour swatches that picks one of the eight category colours; native radios, each colour named for screen readers.
+
+## Use when
+
+- Picking one colour for the user's own data (a screen group, a schedule category)
+
+## Do not use when
+
+- Free colour input (hex codes, a full colour picker): not supported
+- Colour that is decoration only and carries no meaning
+
+## HTML
+
+```html
+<fieldset class="at-swatch">
+  <legend class="at-swatch__legend">Màu nhóm</legend>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-1)"><input class="at-swatch__input" type="radio" name="sw-color" value="1" checked><span class="at-swatch__label">Tím</span></label>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-2)"><input class="at-swatch__input" type="radio" name="sw-color" value="2"><span class="at-swatch__label">Xanh dương</span></label>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-3)"><input class="at-swatch__input" type="radio" name="sw-color" value="3"><span class="at-swatch__label">Xanh ngọc</span></label>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-4)"><input class="at-swatch__input" type="radio" name="sw-color" value="4"><span class="at-swatch__label">Xanh lá</span></label>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-5)"><input class="at-swatch__input" type="radio" name="sw-color" value="5"><span class="at-swatch__label">Cam</span></label>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-6)"><input class="at-swatch__input" type="radio" name="sw-color" value="6"><span class="at-swatch__label">Đỏ</span></label>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-7)"><input class="at-swatch__input" type="radio" name="sw-color" value="7"><span class="at-swatch__label">Hồng</span></label>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-8)"><input class="at-swatch__input" type="radio" name="sw-color" value="8"><span class="at-swatch__label">Xám</span></label>
+</fieldset>
+```
+
+### Disabled, required with an error
+
+```html
+<div class="at-stack at-stack--gap-4">
+<fieldset class="at-swatch">
+  <legend class="at-swatch__legend">Màu nhóm (đang khoá)</legend>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-1)"><input class="at-swatch__input" type="radio" name="sw-off" value="1" disabled><span class="at-swatch__label">Tím</span></label>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-2)"><input class="at-swatch__input" type="radio" name="sw-off" value="2" checked disabled><span class="at-swatch__label">Xanh dương</span></label>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-3)"><input class="at-swatch__input" type="radio" name="sw-off" value="3" disabled><span class="at-swatch__label">Xanh ngọc</span></label>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-4)"><input class="at-swatch__input" type="radio" name="sw-off" value="4" disabled><span class="at-swatch__label">Xanh lá</span></label>
+</fieldset>
+<div class="at-field">
+<fieldset class="at-swatch" aria-describedby="sw-err">
+  <legend class="at-swatch__legend">Màu nhóm mới</legend>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-1)"><input class="at-swatch__input" type="radio" name="sw-new" value="1" required><span class="at-swatch__label">Tím</span></label>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-2)"><input class="at-swatch__input" type="radio" name="sw-new" value="2"><span class="at-swatch__label">Xanh dương</span></label>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-3)"><input class="at-swatch__input" type="radio" name="sw-new" value="3"><span class="at-swatch__label">Xanh ngọc</span></label>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-4)"><input class="at-swatch__input" type="radio" name="sw-new" value="4"><span class="at-swatch__label">Xanh lá</span></label>
+</fieldset>
+<p class="at-field__error" id="sw-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Chọn một màu cho nhóm.</p>
+</div>
+</div>
+```
+
+### With colour names
+
+```html
+<fieldset class="at-swatch at-swatch--labelled">
+  <legend class="at-swatch__legend">Màu lịch</legend>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-1)"><input class="at-swatch__input" type="radio" name="sw-cal" value="1"><span class="at-swatch__label">Tím</span></label>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-2)"><input class="at-swatch__input" type="radio" name="sw-cal" value="2"><span class="at-swatch__label">Xanh dương</span></label>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-3)"><input class="at-swatch__input" type="radio" name="sw-cal" value="3"><span class="at-swatch__label">Xanh ngọc</span></label>
+  <label class="at-swatch__item" style="--at-swatch: var(--at-color-category-4)"><input class="at-swatch__input" type="radio" name="sw-cal" value="4" checked><span class="at-swatch__label">Xanh lá</span></label>
+</fieldset>
+```
+
+## React
+
+Import from `@adtrue/react`: `SwatchPicker`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { SwatchPicker } from "@adtrue/react";
+
+const COLOURS = [{ value: "1", label: "Tím", color: "var(--at-color-category-1)" }, { value: "2", label: "Xanh dương", color: "var(--at-color-category-2)" }, { value: "3", label: "Xanh ngọc", color: "var(--at-color-category-3)" }, { value: "4", label: "Xanh lá", color: "var(--at-color-category-4)" }, { value: "5", label: "Cam", color: "var(--at-color-category-5)" }, { value: "6", label: "Đỏ", color: "var(--at-color-category-6)" }, { value: "7", label: "Hồng", color: "var(--at-color-category-7)" }, { value: "8", label: "Xám", color: "var(--at-color-category-8)" }];
+
+export default function Example() {
+  return <SwatchPicker legend="Màu nhóm" name="sw-color" defaultValue="1" options={COLOURS} />;
+}
+```
+
+### Disabled, required with an error (React)
+
+```tsx
+import { FormField, FormFieldError, Stack, SwatchPicker } from "@adtrue/react";
+
+const COLOURS = [{ value: "1", label: "Tím", color: "var(--at-color-category-1)" }, { value: "2", label: "Xanh dương", color: "var(--at-color-category-2)" }, { value: "3", label: "Xanh ngọc", color: "var(--at-color-category-3)" }, { value: "4", label: "Xanh lá", color: "var(--at-color-category-4)" }];
+
+export default function Example() {
+  return (
+    <Stack gap={4}>
+      <SwatchPicker legend="Màu nhóm (đang khoá)" name="sw-off" defaultValue="2" options={COLOURS.map((o) => ({ ...o, disabled: true }))} />
+      <FormField>
+        <SwatchPicker legend="Màu nhóm mới" name="sw-new" required options={COLOURS} aria-describedby="sw-err" />
+        <FormFieldError id="sw-err">Chọn một màu cho nhóm.</FormFieldError>
+      </FormField>
+    </Stack>
+  );
+}
+```
+
+### With colour names (React)
+
+```tsx
+import { SwatchPicker } from "@adtrue/react";
+
+const COLOURS = [{ value: "1", label: "Tím", color: "var(--at-color-category-1)" }, { value: "2", label: "Xanh dương", color: "var(--at-color-category-2)" }, { value: "3", label: "Xanh ngọc", color: "var(--at-color-category-3)" }, { value: "4", label: "Xanh lá", color: "var(--at-color-category-4)" }];
+
+export default function Example() {
+  return <SwatchPicker legend="Màu lịch" name="sw-cal" defaultValue="4" labelled options={COLOURS} />;
+}
+```
+
+### Props of `SwatchPicker`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `legend` | `ReactNode` | yes |  |
+| `name` | `string` | yes |  |
+| `options` | `SwatchOption[]` | yes |  |
+| `value` | `string` | no |  |
+| `defaultValue` | `string` | no |  |
+| `onChange` | `(value: string, event: ChangeEvent<HTMLInputElement>) => void` | no |  |
+| `labelled` | `boolean` | no | Show each colour's name beside its swatch. |
+| `required` | `boolean` | no |  |
+
+Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "onChange" | "defaultValue">` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: `at-swatch--labelled`
+- Elements: `at-swatch__legend`, `at-swatch__item`, `at-swatch__input`, `at-swatch__label`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- A fieldset with a legend; every swatch has its colour name in at-swatch__label (hidden visually unless at-swatch--labelled), so screen readers say "Purple, radio, 1 of 8".
+- The checked swatch has a ring and a tick, not a colour change alone; the tick uses --at-color-category-on (3:1 or more on every category colour).
+- Store the category index (1–8), not a hex code: the colours follow the theme.
+
+## Without JavaScript
+
+Fully static: native radios, arrow keys move the choice.
+
+## Common mistakes
+
+- Wrong: `at-radio with the input restyled as a coloured dot and no colour name`
+  Right: `<label class="at-swatch__item" style="--at-swatch: var(--at-color-category-3)"> with <span class="at-swatch__label">Teal</span>`
+  Why: A dot without a name says nothing to a screen reader or to someone who cannot tell the colours apart.
+- Wrong: `style="--at-swatch: #0e7490"`
+  Right: `style="--at-swatch: var(--at-color-category-3)" and store 3`
+  Why: A hex code freezes the colour; the category token follows the theme and the rest of the product.
+
 # Drag handle
 
 Class root: `at-drag-handle` · group: data
@@ -10693,6 +11501,7 @@ A 24-hour timeline in lanes: each block is a playback slot placed by minute of t
   <div class="at-schedule__lane"><span class="at-schedule__label" id="ss-2">Chờ duyệt</span><ul class="at-schedule__track" aria-labelledby="ss-2"><li class="at-schedule__block at-schedule__block--pending" data-series="2" style="--at-start: 540; --at-end: 780"><span class="at-schedule__time">09:00–13:00</span><span class="at-schedule__name">Ra mắt sản phẩm</span></li></ul></div>
   <div class="at-schedule__lane"><span class="at-schedule__label" id="ss-3">Mặc định</span><ul class="at-schedule__track" aria-labelledby="ss-3"><li class="at-schedule__block at-schedule__block--default" data-series="5" style="--at-start: 0; --at-end: 1440"><span class="at-schedule__time">00:00–24:00</span><span class="at-schedule__name">Nội dung mặc định của màn hình</span></li></ul></div>
   <div class="at-schedule__lane"><span class="at-schedule__label" id="ss-4">Khoảng trống</span><ul class="at-schedule__track" aria-labelledby="ss-4"><li class="at-schedule__block at-schedule__block--gap" style="--at-start: 360; --at-end: 480"><span class="at-schedule__time">06:00–08:00</span><span class="at-schedule__name">Chưa có lịch</span></li><li class="at-schedule__block" data-series="3" style="--at-start: 480; --at-end: 960"><span class="at-schedule__time">08:00–16:00</span><span class="at-schedule__name">Thông báo nội bộ</span></li></ul></div>
+  <div class="at-schedule__lane"><span class="at-schedule__label" id="ss-5">Màu người dùng chọn</span><ul class="at-schedule__track" aria-labelledby="ss-5"><li class="at-schedule__block" style="--at-start: 600; --at-end: 900; --at-schedule-block: var(--at-color-category-5); --at-schedule-block-on: var(--at-color-category-on)"><span class="at-schedule__time">10:00–15:00</span><span class="at-schedule__name">Lịch khách hàng Aeon</span></li></ul></div>
 </div>
 ```
 
@@ -10724,6 +11533,7 @@ export default function Example() {
 ### Pending, default, gap (React)
 
 ```tsx
+import type { CSSProperties } from "react";
 import { Schedule, ScheduleBlock, ScheduleLane } from "@adtrue/react";
 
 export default function Example() {
@@ -10741,6 +11551,9 @@ export default function Example() {
       <ScheduleLane label="Khoảng trống" labelId="ss-4">
         <ScheduleBlock start={360} end={480} variant="gap">Chưa có lịch</ScheduleBlock>
         <ScheduleBlock start={480} end={960} series={3}>Thông báo nội bộ</ScheduleBlock>
+      </ScheduleLane>
+      <ScheduleLane label="Màu người dùng chọn" labelId="ss-5">
+        <ScheduleBlock start={600} end={900} style={{ "--at-schedule-block": "var(--at-color-category-5)", "--at-schedule-block-on": "var(--at-color-category-on)" } as CSSProperties}>Lịch khách hàng Aeon</ScheduleBlock>
       </ScheduleLane>
     </Schedule>
   );
@@ -10774,6 +11587,7 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 - Each track is a <ul> named by its lane label (aria-labelledby); each block is an <li> whose text says the time and the content ("08:00–12:00 Khuyến mãi Tết").
 - The hour scale is aria-hidden: the times are in the blocks.
 - Block colours are chart-N with chart-N-on text (4.5:1). Pending, default and gap differ by pattern and border, not only by colour; say the state in the lane label or the block text.
+- Colours a user picks for their own data (a schedule's category) come from --at-color-category-1…8, set on the block as --at-schedule-block, with --at-color-category-on as --at-schedule-block-on: the values do not change with the colour scheme and keep white text at 4.5:1. Store the index 1–8, not the hex; let people pick it with the swatch picker (at-swatch).
 - MUST: `.at-schedule` has `aria-label` or `aria-labelledby`, `tabindex` — schedule is a scroll region: role="region", aria-label and tabindex="0" (AT-ARIA-01)
 - MUST: `.at-schedule__track` has `aria-label` or `aria-labelledby` — schedule track needs a name (aria-labelledby the lane label) (AT-ARIA-01)
 
@@ -11411,7 +12225,7 @@ Key figures in one frame separated by thin lines (mockup E).
 ## Do not use when
 
 - Separately colored stat tiles
-- Inside a padded at-card body (the strip draws its own frame: double border); in a card use at-card--flush and the strip drops its frame
+- Inside a padded at-card body (the strip draws its own frame: double border); in a card use at-card--flush and the strip drops its frame; for one large figure in a card use metric
 
 ## HTML
 
@@ -12515,6 +13329,42 @@ Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; b
 </div>
 ```
 
+### Empty table
+
+```html
+<div class="at-table-wrap" data-at-table>
+<table class="at-table">
+<caption class="at-sr-only">Màn hình trong nhóm Hà Nội</caption>
+<thead><tr><th scope="col">Màn hình</th><th scope="col">Nhóm</th><th scope="col">Trạng thái</th><th scope="col" class="at-table__num">Lượt phát</th><th scope="col" class="at-table__actions"><span class="at-sr-only">Thao tác</span></th></tr></thead>
+<tbody><tr><td class="at-table__empty" colspan="5"><div class="at-empty"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg><p class="at-empty__title">Chưa có màn hình nào</p><p class="at-empty__text">Thêm màn hình vào nhóm để bắt đầu phát nội dung.</p><div class="at-empty__actions"><a class="at-btn at-btn--filled" href="#">Thêm màn hình</a></div></div></td></tr></tbody>
+</table>
+</div>
+<div class="at-table-wrap" data-at-table>
+<table class="at-table">
+<caption class="at-sr-only">Kết quả tìm kiếm</caption>
+<thead><tr><th scope="col">Màn hình</th><th scope="col">Trạng thái</th></tr></thead>
+<tbody><tr><td class="at-table__empty" colspan="2">Không có màn hình nào khớp “Vincom”.</td></tr></tbody>
+</table>
+</div>
+```
+
+### Coloured figures
+
+```html
+<div class="at-table-wrap" data-at-table>
+<table class="at-table at-table--striped">
+<caption>Tỉ lệ chia sẻ tháng 11: cột "Vượt (điểm)" dương là công ty phát quá hợp đồng</caption>
+<thead><tr><th scope="col">Công ty</th><th scope="col" class="at-table__num">Hợp đồng</th><th scope="col" class="at-table__num">Đã phát</th><th scope="col" class="at-table__num">Vượt (điểm)</th></tr></thead>
+<tbody>
+<tr><td data-label="Công ty">Vincom Bà Triệu</td><td class="at-table__num" data-label="Hợp đồng">1.240</td><td class="at-table__num" data-label="Đã phát">1.252</td><td class="at-table__num at-table__num--danger" data-label="Vượt (điểm)">+12</td></tr>
+<tr><td data-label="Công ty">Aeon Long Biên</td><td class="at-table__num" data-label="Hợp đồng">980</td><td class="at-table__num" data-label="Đã phát">980</td><td class="at-table__num" data-label="Vượt (điểm)">0</td></tr>
+<tr><td data-label="Công ty">Royal City</td><td class="at-table__num" data-label="Hợp đồng">1.500</td><td class="at-table__num" data-label="Đã phát">1.497</td><td class="at-table__num at-table__num--success" data-label="Vượt (điểm)">-3</td></tr>
+<tr><td data-label="Công ty">Times City</td><td class="at-table__num" data-label="Hợp đồng">860</td><td class="at-table__num" data-label="Đã phát">866</td><td class="at-table__num at-table__num--warning" data-label="Vượt (điểm)">+6</td></tr>
+</tbody>
+</table>
+</div>
+```
+
 ## React
 
 Import from `@adtrue/react`: `DataTable`, `Table`, `TableCaption`, `TableHead`, `TableBody`, `TableRow`, `TableToolbar`, `TableBulkCount`, `TableBulk`, `TableColumns`, `TableColumnToggle`, `TableHeaderCell`, `TableCell`, `TableSelectAll`, `TableSelectRow`, `TableSub`.
@@ -12755,6 +13605,92 @@ export default function Example() {
 }
 ```
 
+### Empty table (React)
+
+```tsx
+import { Button, DataTable, EmptyState, Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, TableRow } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+
+export default function Example() {
+  return (
+    <>
+      <DataTable>
+        <Table>
+          <TableCaption className="at-sr-only">Màn hình trong nhóm Hà Nội</TableCaption>
+          <TableHead>
+            <TableRow>
+              <TableHeaderCell>Màn hình</TableHeaderCell>
+              <TableHeaderCell>Nhóm</TableHeaderCell>
+              <TableHeaderCell>Trạng thái</TableHeaderCell>
+              <TableHeaderCell kind="num">Lượt phát</TableHeaderCell>
+              <TableHeaderCell kind="actions"><span className="at-sr-only">Thao tác</span></TableHeaderCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            <TableRow>
+              <TableCell kind="empty" colSpan={5}>
+                <EmptyState
+                  icon={<Icon name="device-desktop" size={40} />}
+                  title="Chưa có màn hình nào"
+                  description="Thêm màn hình vào nhóm để bắt đầu phát nội dung."
+                  actions={<Button asChild variant="filled"><a href="#">Thêm màn hình</a></Button>}
+                />
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </DataTable>
+      <DataTable>
+        <Table>
+          <TableCaption className="at-sr-only">Kết quả tìm kiếm</TableCaption>
+          <TableHead>
+            <TableRow>
+              <TableHeaderCell>Màn hình</TableHeaderCell>
+              <TableHeaderCell>Trạng thái</TableHeaderCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            <TableRow>
+              <TableCell kind="empty" colSpan={2}>Không có màn hình nào khớp “Vincom”.</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </DataTable>
+    </>
+  );
+}
+```
+
+### Coloured figures (React)
+
+```tsx
+import { DataTable, Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, TableRow } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <DataTable>
+      <Table className="at-table--striped">
+        <TableCaption>Tỉ lệ chia sẻ tháng 11: cột &quot;Vượt (điểm)&quot; dương là công ty phát quá hợp đồng</TableCaption>
+        <TableHead>
+          <TableRow>
+            <TableHeaderCell>Công ty</TableHeaderCell>
+            <TableHeaderCell kind="num">Hợp đồng</TableHeaderCell>
+            <TableHeaderCell kind="num">Đã phát</TableHeaderCell>
+            <TableHeaderCell kind="num">Vượt (điểm)</TableHeaderCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          <TableRow><TableCell label="Công ty">Vincom Bà Triệu</TableCell><TableCell kind="num" label="Hợp đồng">1.240</TableCell><TableCell kind="num" label="Đã phát">1.252</TableCell><TableCell kind="num" tone="danger" label="Vượt (điểm)">+12</TableCell></TableRow>
+          <TableRow><TableCell label="Công ty">Aeon Long Biên</TableCell><TableCell kind="num" label="Hợp đồng">980</TableCell><TableCell kind="num" label="Đã phát">980</TableCell><TableCell kind="num" label="Vượt (điểm)">0</TableCell></TableRow>
+          <TableRow><TableCell label="Công ty">Royal City</TableCell><TableCell kind="num" label="Hợp đồng">1.500</TableCell><TableCell kind="num" label="Đã phát">1.497</TableCell><TableCell kind="num" tone="success" label="Vượt (điểm)">-3</TableCell></TableRow>
+          <TableRow><TableCell label="Công ty">Times City</TableCell><TableCell kind="num" label="Hợp đồng">860</TableCell><TableCell kind="num" label="Đã phát">866</TableCell><TableCell kind="num" tone="warning" label="Vượt (điểm)">+6</TableCell></TableRow>
+        </TableBody>
+      </Table>
+    </DataTable>
+  );
+}
+```
+
 ### Props of `Table`
 
 | Prop | Type | Required | Description |
@@ -12770,8 +13706,8 @@ Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying 
 ## Variants
 
 - Modifiers: `at-table--compact`, `at-table--no-stack`, `at-table--striped`, `at-table--bordered`, `at-table--sticky-header`, `at-table--sticky-first-col`, `at-table--sticky-last-col`
-- Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`, `at-table__sub`
-- Also: `at-table-wrap`
+- Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`, `at-table__sub`, `at-table__empty`
+- Also: `at-table-wrap`, `at-table__num--success`, `at-table__num--warning`, `at-table__num--danger`
 
 ## States
 
@@ -12783,8 +13719,10 @@ Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying 
 - Give the table a <caption> (visually hidden with at-sr-only if needed).
 - Sortable headers carry aria-sort.
 - Row checkboxes have aria-label naming the row.
+- A coloured figure (at-table__num--success|warning|danger) keeps its sign (+12, -3) or a header that says what the colour means: colour never carries the meaning alone.
+- An empty table keeps its header row; the one cell of the empty row is td.at-table__empty with colspan covering every column (it needs no data-label).
 - MUST: `.at-table th` has `scope` — every th needs scope (AT-ARIA-01)
-- MUST: `.at-table:not(.at-table--no-stack) tbody td` has `data-label` — cells need data-label so the phone card layout can label them (AT-ARIA-01)
+- MUST: `.at-table:not(.at-table--no-stack) tbody td:not(.at-table__empty)` has `data-label` — cells need data-label so the phone card layout can label them (AT-ARIA-01)
 
 ## Without JavaScript
 
@@ -12795,6 +13733,9 @@ Sort headers are links (?sort=…) the server handles, with or without JS. data-
 - Wrong: `<td>Online</td> without data-label`
   Right: `<td data-label="Trạng thái">Online</td>`
   Why: On phones each cell shows its label from data-label.
+- Wrong: `<td class="at-table__num"><span class="at-badge at-badge--danger">+12</span></td>`
+  Right: `<td class="at-table__num at-table__num--danger">+12</td>`
+  Why: Badges are short status labels; a coloured figure keeps the column aligned and still reads as a number.
 - Wrong: `at-table--sticky-first-col on a table whose first data column can be hidden with a column toggle`
   Right: `Keep the first column always visible; with at-table--sticky-header the wrapper becomes a scroll area at most 70vh tall`
   Why: The sticky column follows the markup, not the visible columns; a horizontally scrolling wrapper cannot let the header stick to the page, so it scrolls inside its own area.
@@ -13470,6 +14411,7 @@ export default function Example() {
 | `defaultOpen` | `boolean` | no |  |
 | `onOpenChange` | `(open: boolean) => void` | no |  |
 | `align` | `"end" \| "start"` | no | Align the menu to the trigger's right edge. |
+| `icon` | `IconSource` | no | Icon-only trigger (an at-icon-btn named by `label`), e.g. "dots-vertical" for an overflow menu at the end of a toolbar. |
 
 Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onToggle">` (passed to the underlying element).
 
@@ -13941,7 +14883,7 @@ Also accepts: `Omit<DialogHTMLAttributes<HTMLDialogElement>, "title" | "open">` 
 ## Accessibility
 
 - role="alertdialog"; put autofocus on the Cancel button.
-- From code (no markup on the page): await AdtrueUI.confirm({ title, text, danger: true, ok: "Xoá" }) builds this dialog, traps focus, returns focus afterwards and resolves true / false; it replaces window.confirm().
+- From code (no markup on the page): await AdtrueUI.confirm({ title, text, danger: true, ok: "Xoá" }) builds this dialog, traps focus, returns focus afterwards and resolves true / false; it replaces window.confirm(). await AdtrueUI.alert({ title, text, ok }) shows the same dialog with one OK button (danger: true adds the warning icon) and replaces window.alert(). Both promises settle after the dialog has closed, its exit animation included.
 - MUST: `.at-confirm` has `role`, `aria-labelledby`, `aria-describedby` — confirm needs role=alertdialog, a title and a description (AT-ARIA-01)
 
 ## Without JavaScript
@@ -14176,6 +15118,7 @@ Switch between sections of one page; without JS each tab is a link.
 
 - Sequential steps (use stepper)
 - A different view or query of the same page (?range=): use segmented or pills; tabs move to another page
+- A filter row with counts or more than 5 choices (use quick-filter)
 
 ## HTML
 
@@ -14198,7 +15141,7 @@ Switch between sections of one page; without JS each tab is a link.
 ### Tabs in a toolbar
 
 ```html
-<div class="at-stack at-stack--row at-stack--wrap at-stack--align-end"><div class="at-tabs at-tabs--pills at-tabs--flush" data-at-tabs><div class="at-tabs__list" role="group" aria-label="Khoảng thời gian"><button class="at-tabs__tab" type="button" aria-pressed="true">7 ngày</button><button class="at-tabs__tab" type="button" aria-pressed="false">14 ngày</button><button class="at-tabs__tab" type="button" aria-pressed="false">30 ngày</button></div></div><div class="at-field"><label class="at-field__label" for="tbt-company">Công ty</label><div class="at-field__control"><div class="at-select"><select class="at-select__control" id="tbt-company"><option>Tất cả công ty</option><option>Vincom Retail</option><option>Aeon Việt Nam</option></select></div></div></div></div>
+<div class="at-stack at-stack--row at-stack--wrap at-stack--between at-stack--align-end"><div class="at-tabs at-tabs--flush" data-at-tabs><nav class="at-tabs__list" aria-label="Màn hình LED 01"><a class="at-tabs__tab" href="?tab=overview" aria-current="page">Tổng quan</a><a class="at-tabs__tab" href="?tab=schedule">Lịch phát</a><a class="at-tabs__tab" href="?tab=log">Nhật ký</a></nav></div><a class="at-btn" href="?export=1">Xuất báo cáo</a></div>
 ```
 
 ## React
@@ -14268,28 +15211,20 @@ export default function Example() {
 ### Tabs in a toolbar (React)
 
 ```tsx
-import { FormField, FormFieldControl, FormFieldLabel, Select, Stack, Tabs } from "@adtrue/react";
+import { Button, Stack, Tabs } from "@adtrue/react";
 
 export default function Example() {
+  // Section tabs of one item beside an action; a range (7 / 14 / 30 ngày) is a segmented control, not tabs.
   return (
-    <Stack direction="row" wrap align="end">
-      <Tabs variant="pills" flush>
-        <div className="at-tabs__list" role="group" aria-label="Khoảng thời gian">
-          <button className="at-tabs__tab" type="button" aria-pressed="true">7 ngày</button>
-          <button className="at-tabs__tab" type="button" aria-pressed="false">14 ngày</button>
-          <button className="at-tabs__tab" type="button" aria-pressed="false">30 ngày</button>
-        </div>
+    <Stack direction="row" wrap justify="between" align="end">
+      <Tabs flush>
+        <nav className="at-tabs__list" aria-label="Màn hình LED 01">
+          <a className="at-tabs__tab" href="?tab=overview" aria-current="page">Tổng quan</a>
+          <a className="at-tabs__tab" href="?tab=schedule">Lịch phát</a>
+          <a className="at-tabs__tab" href="?tab=log">Nhật ký</a>
+        </nav>
       </Tabs>
-      <FormField>
-        <FormFieldLabel htmlFor="tbt-company">Công ty</FormFieldLabel>
-        <FormFieldControl>
-          <Select id="tbt-company">
-            <option>Tất cả công ty</option>
-            <option>Vincom Retail</option>
-            <option>Aeon Việt Nam</option>
-          </Select>
-        </FormFieldControl>
-      </FormField>
+      <Button asChild><a href="?export=1">Xuất báo cáo</a></Button>
     </Stack>
   );
 }
@@ -14328,9 +15263,12 @@ Tabs are links (?tab=…); the server renders the active panel and marks the tab
 
 ## Common mistakes
 
-- Wrong: `role="tab" (or a tab panel) for filter buttons that change the data shown on the page`
-  Right: `<button type="button" aria-pressed="true|false"> in at-tabs--pills, list as role="group" with aria-label, no panel; add at-tabs--flush in a toolbar row`
-  Why: Filters change the data shown, they do not switch panels; a toggle button says that to screen readers, and flush drops the gap meant for a panel so the row lines up.
+- Wrong: `Tabs with no at-tabs__panel in a toolbar row that is not an at-stack, without a modifier`
+  Right: `Add at-tabs--flush when panel-less tabs sit in a toolbar row of your own; directly inside an at-stack or at-grid the gap already replaces the list's margin`
+  Why: The list keeps a 16px gap for its panel; in a row of your own that gap pushes the tabs off the line. An at-stack drops it by itself.
+- Wrong: `Tabs or pills for a range or a filter (7 / 14 / 30 ngày, Tất cả 22 · Mất kết nối 20)`
+  Right: `A range or a view (7 / 14 / 30 ngày, Ngày / Tuần / Tháng): at-segmented. A list filter with counts: at-quick-filter. Tabs only for sections of one item`
+  Why: A range and a filter change the data shown, they do not move between sections; segmented and quick filter say that, look the same across the product, and read as controls.
 
 # Segmented control
 
@@ -14350,6 +15288,7 @@ Visual reference: Mantine [SegmentedControl](https://mantine.dev/core/segmented-
 ## Do not use when
 
 - Navigating between pages (use tabs)
+- A filter row with counts or more than 5 choices (use quick-filter)
 
 ## HTML
 
@@ -14367,6 +15306,12 @@ Visual reference: Mantine [SegmentedControl](https://mantine.dev/core/segmented-
 
 ```html
 <nav class="at-segmented" aria-label="Khoảng thời gian"><span class="at-segmented__item"><a class="at-segmented__label" href="?range=day" aria-current="page">Ngày</a></span><span class="at-segmented__item"><a class="at-segmented__label" href="?range=week">Tuần</a></span><span class="at-segmented__item"><a class="at-segmented__label" href="?range=month">Tháng</a></span></nav>
+```
+
+### Range in a toolbar
+
+```html
+<div class="at-stack at-stack--row at-stack--wrap at-stack--align-end"><nav class="at-segmented" aria-label="Khoảng thời gian"><span class="at-segmented__item"><a class="at-segmented__label" href="?days=7" aria-current="page">7 ngày</a></span><span class="at-segmented__item"><a class="at-segmented__label" href="?days=14">14 ngày</a></span><span class="at-segmented__item"><a class="at-segmented__label" href="?days=30">30 ngày</a></span></nav><div class="at-field"><label class="at-field__label" for="sgt-company">Công ty</label><div class="at-field__control"><div class="at-select"><select class="at-select__control" id="sgt-company"><option>Tất cả công ty</option><option>Vincom Retail</option><option>Aeon Việt Nam</option></select></div></div></div></div>
 ```
 
 ## React
@@ -14421,6 +15366,37 @@ export default function Example() {
         { label: "Tháng", href: "?range=month" },
       ]}
     />
+  );
+}
+```
+
+### Range in a toolbar (React)
+
+```tsx
+import { FormField, FormFieldControl, FormFieldLabel, SegmentedControl, Select, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack direction="row" wrap align="end">
+      <SegmentedControl
+        label="Khoảng thời gian"
+        options={[
+          { label: "7 ngày", href: "?days=7" },
+          { label: "14 ngày", href: "?days=14" },
+          { label: "30 ngày", href: "?days=30" },
+        ]}
+      />
+      <FormField>
+        <FormFieldLabel htmlFor="sgt-company">Công ty</FormFieldLabel>
+        <FormFieldControl>
+          <Select id="sgt-company">
+            <option>Tất cả công ty</option>
+            <option>Vincom Retail</option>
+            <option>Aeon Việt Nam</option>
+          </Select>
+        </FormFieldControl>
+      </FormField>
+    </Stack>
   );
 }
 ```
@@ -14910,6 +15886,7 @@ Page through a list; on phones only “Page 3 / 12” and two buttons.
 ## Do not use when
 
 - A few items (show them all)
+- Moving between single records (item 2 of 142): use the record pager of button-group
 
 ## HTML
 
@@ -14960,6 +15937,24 @@ Page through a list; on phones only “Page 3 / 12” and two buttons.
   </ol>
   <span class="at-pagination__summary">Trang 1 / 5</span>
   <a class="at-pagination__next" href="?search=LED&amp;page=2" aria-label="Trang sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></a>
+</nav>
+```
+
+### Start-aligned
+
+```html
+<nav class="at-pagination at-pagination--start" aria-label="Phân trang">
+  <a class="at-pagination__prev" href="?page=2" aria-label="Trang trước"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg></a>
+  <ol class="at-pagination__list">
+    <li><a class="at-pagination__page" href="?page=1">1</a></li>
+    <li><span class="at-pagination__ellipsis" aria-hidden="true">…</span></li>
+    <li><a class="at-pagination__page" href="?page=3" aria-current="page">3</a></li>
+    <li><a class="at-pagination__page" href="?page=4">4</a></li>
+    <li><span class="at-pagination__ellipsis" aria-hidden="true">…</span></li>
+    <li><a class="at-pagination__page" href="?page=12">12</a></li>
+  </ol>
+  <span class="at-pagination__summary" data-at-longtext>Trang 3 / 12</span>
+  <a class="at-pagination__next" href="?page=4" aria-label="Trang sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></a>
 </nav>
 ```
 
@@ -15025,6 +16020,30 @@ export default function Example() {
 }
 ```
 
+### Start-aligned (React)
+
+```tsx
+import { Pagination, PaginationEllipsis, PaginationList, PaginationNext, PaginationPage, PaginationPrev, PaginationSummary } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Pagination aria-label="Phân trang" align="start">
+      <PaginationPrev href="?page=2" label="Trang trước" />
+      <PaginationList>
+        <PaginationPage href="?page=1">1</PaginationPage>
+        <PaginationEllipsis />
+        <PaginationPage href="?page=3" current>3</PaginationPage>
+        <PaginationPage href="?page=4">4</PaginationPage>
+        <PaginationEllipsis />
+        <PaginationPage href="?page=12">12</PaginationPage>
+      </PaginationList>
+      <PaginationSummary data-at-longtext="">Trang 3 / 12</PaginationSummary>
+      <PaginationNext href="?page=4" label="Trang sau" />
+    </Pagination>
+  );
+}
+```
+
 ### Props of `Pagination`
 
 | Prop | Type | Required | Description |
@@ -15035,12 +16054,13 @@ export default function Example() {
 | `hrefFor` | `(page: number) => string` | no | URL of a page; keep the list's other query parameters (filters, sort), e.g. (p) => `?q=${q}&page=${p}`. Default `?page=N`. |
 | `labels` | `{ prev: string; next: string; summary: (page: number, count: number) => string; }` | no |  |
 | `size` | `"sm" \| "md" \| "lg"` | no | Page buttons: sm 28px, md 32px (default), lg 36px. |
+| `align` | `"end" \| "start"` | no | start: keep to the left at every width (a floating button sits in the bottom-right corner). Default end. |
 
 Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-pagination--sm`, `at-pagination--lg`
+- Modifiers: `at-pagination--sm`, `at-pagination--lg`, `at-pagination--start`
 - Elements: `at-pagination__prev`, `at-pagination__next`, `at-pagination__list`, `at-pagination__page`, `at-pagination__ellipsis`, `at-pagination__summary`
 
 ## States

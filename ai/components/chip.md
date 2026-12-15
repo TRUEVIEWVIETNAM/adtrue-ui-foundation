@@ -11,12 +11,13 @@ Checkbox or radio drawn as a pill; fills when checked.
 
 ## Use when
 
-- Quick filters, picking a few short values
+- Picking a few short values in a form
 
 ## Do not use when
 
 - Long lists (use multi-select)
 - Toggling a setting (use switch)
+- A row that picks one filter of a list, with counts (use quick-filter)
 
 ## HTML
 

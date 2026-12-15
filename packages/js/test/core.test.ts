@@ -88,3 +88,41 @@ describe("focus", () => {
     expect(version).toBe(JSON.parse(readFileSync(join(__dirname, "..", "package.json"), "utf8")).version);
   });
 });
+
+describe("init / destroy accept what Drupal passes (64)", () => {
+  const jq = (...nodes: Node[]) => {
+    const o: Record<string | number, unknown> = { jquery: "1.4.4", length: nodes.length, toArray: () => nodes };
+    nodes.forEach((n, i) => (o[i] = n));
+    return o as unknown as ArrayLike<unknown>;
+  };
+
+  it("init accepts a jQuery-like object and skips text nodes", () => {
+    const name = nextName();
+    const attach = vi.fn();
+    define({ name, selector: `[data-at-${name}]`, attach });
+    const div = document.createElement("div");
+    div.innerHTML = `<span data-at-${name}></span>`;
+    document.body.append(div);
+    expect(() => init(jq(div, document.createTextNode(" ")))).not.toThrow();
+    expect(attach).toHaveBeenCalledTimes(1);
+  });
+
+  it("destroy accepts a jQuery-like object", () => {
+    const name = nextName();
+    const cleanup = vi.fn();
+    define({ name, selector: `[data-at-${name}]`, attach: () => cleanup });
+    const div = document.createElement("div");
+    div.innerHTML = `<span data-at-${name}></span>`;
+    document.body.append(div);
+    init(div);
+    expect(() => destroy(jq(div, document.createTextNode(" ")))).not.toThrow();
+    expect(cleanup).toHaveBeenCalledTimes(1);
+  });
+
+  it("init and destroy ignore null and an empty list", () => {
+    expect(() => init(null)).not.toThrow();
+    expect(() => destroy(null)).not.toThrow();
+    expect(() => init({ length: 0 })).not.toThrow();
+    expect(() => destroy({ length: 0 })).not.toThrow();
+  });
+});

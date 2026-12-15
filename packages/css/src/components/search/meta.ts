@@ -31,7 +31,7 @@ export default defineComponent({
   "group": "input",
   "noJs": "type=\"search\" keeps the browser's own clear control; the AdTRUE clear button stays hidden.",
   "a11y": [
-    "role=\"search\" landmark with a name."
+    "role=\"search\" landmark with a name: name the role=\"search\" form itself (aria-label); the input may repeat the same name. AT-ARIA-01 checks the form."
   ],
   "elements": [
     "input",
@@ -51,7 +51,13 @@ export default defineComponent({
   "modifiers": [],
   "states": [],
   "parents": [],
-  "mistakes": [],
+  "mistakes": [
+    {
+      "bad": "aria-label only on the input of a role=\"search\" block",
+      "good": "<form class=\"at-search\" role=\"search\" aria-label=\"Tìm lịch phát\"> with the input labelled too",
+      "why": "A landmark without a name is listed as just \"search\" and cannot be told apart from the page's other search."
+    }
+  ],
   "examples": [
     {
       "id": "basic",

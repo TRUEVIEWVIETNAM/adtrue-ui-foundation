@@ -28,6 +28,17 @@
 .at-stack--row > * > .at-field:last-child {
   margin-block-end: 0;
 }
+/*
+ * Inside a stack (grid.css: inside a grid) the gap is the only space: page parts drop their outer margins there (a field also
+ * when it is the only child of one wrapper, such as Drupal's div.form-item). Two classes: this file loads before
+ * the components, so it must outrank their one-class margin. Outside a stack they keep their margins.
+ * Tabs with a panel keep the space between list and panel.
+ */
+.at-stack > :is(.at-page-header, .at-breadcrumb, .at-field, .at-pagination),
+.at-stack > * > .at-field:only-child,
+.at-stack > .at-tabs:not(:has(> .at-tabs__panel)) > .at-tabs__list {
+  margin-block: 0;
+}
 /* Filter row: a select field (or a bare select) stops at 16rem, so a long option does not stretch the row. */
 .at-stack--row > .at-field:has(.at-select),
 .at-stack--row > * > .at-field:last-child:has(.at-select) {

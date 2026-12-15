@@ -37,6 +37,15 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | color-border | `--at-color-border` | `#e2e8f0` | `#242b3d` | 1px borders of cards, tables, menus and dividers | input and control outlines (use border-input), text, icons |
 | color-border-input | `--at-color-border-input` | `#cbd5e1` | `#334155` | resting outline of inputs, selects, textareas, default buttons and chips (Mantine-light, below 3:1 by design; no hover change, focus uses primary + focus halo) | cards, tables, dividers |
 | color-border-strong | `--at-color-border-strong` | `#64748b` | `#64748b` | checkbox/radio outline, meaningful separators | decorative dividers |
+| color-category-1 | `--at-color-category-1` | `#5b3cc4` | `#5b3cc4` | category 1 of data a user colours (schedule categories, labels); fixed in both schemes; store the index, not the hex | charts (use chart-N), UI chrome, status |
+| color-category-2 | `--at-color-category-2` | `#1d4ed8` | `#1d4ed8` | category 2 of data a user colours (schedule categories, labels); fixed in both schemes; store the index, not the hex | charts (use chart-N), UI chrome, status |
+| color-category-3 | `--at-color-category-3` | `#0e7490` | `#0e7490` | category 3 of data a user colours (schedule categories, labels); fixed in both schemes; store the index, not the hex | charts (use chart-N), UI chrome, status |
+| color-category-4 | `--at-color-category-4` | `#047857` | `#047857` | category 4 of data a user colours (schedule categories, labels); fixed in both schemes; store the index, not the hex | charts (use chart-N), UI chrome, status |
+| color-category-5 | `--at-color-category-5` | `#b45309` | `#b45309` | category 5 of data a user colours (schedule categories, labels); fixed in both schemes; store the index, not the hex | charts (use chart-N), UI chrome, status |
+| color-category-6 | `--at-color-category-6` | `#be123c` | `#be123c` | category 6 of data a user colours (schedule categories, labels); fixed in both schemes; store the index, not the hex | charts (use chart-N), UI chrome, status |
+| color-category-7 | `--at-color-category-7` | `#a21caf` | `#a21caf` | category 7 of data a user colours (schedule categories, labels); fixed in both schemes; store the index, not the hex | charts (use chart-N), UI chrome, status |
+| color-category-8 | `--at-color-category-8` | `#475569` | `#475569` | category 8 of data a user colours (schedule categories, labels); fixed in both schemes; store the index, not the hex | charts (use chart-N), UI chrome, status |
+| color-category-on | `--at-color-category-on` | `#ffffff` | `#ffffff` | text and icons on category-N, in both schemes | text on other backgrounds |
 | color-chart-1 | `--at-color-chart-1` | `#5b3cc4` | `#a48bff` | data series 1 in charts, in order | UI chrome, text, status |
 | color-chart-1-on | `--at-color-chart-1-on` | `#ffffff` | `#0b0e14` | text and icons on chart-1 (category bars, labels inside charts) | text on other backgrounds |
 | color-chart-2 | `--at-color-chart-2` | `#3b82f6` | `#60a5fa` | data series 2 in charts, in order | UI chrome, text, status |
@@ -122,6 +131,7 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | font-sans | `--at-font-sans` | `Inter, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif` | `Inter, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif` | All UI text. Japanese falls back to system fonts. |  |
 | font-size-2xl | `--at-font-size-2xl` | `24px` | `24px` | Page title (large) |  |
 | font-size-3xl | `--at-font-size-3xl` | `30px` | `30px` | Display numbers |  |
+| font-size-display | `--at-font-size-display` | `40px` | `40px` | Large figure inside a card (at-metric--display) |  |
 | font-size-lg | `--at-font-size-lg` | `16px` | `16px` |  |  |
 | font-size-md | `--at-font-size-md` | `14px` | `14px` | Body text |  |
 | font-size-sm | `--at-font-size-sm` | `13px` | `13px` | Tables, dense lists |  |
@@ -134,6 +144,7 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 | font-weight-semibold | `--at-font-weight-semibold` | `600` | `600` |  |  |
 | line-height-2xl | `--at-line-height-2xl` | `1.35` | `1.35` |  |  |
 | line-height-3xl | `--at-line-height-3xl` | `1.3` | `1.3` |  |  |
+| line-height-display | `--at-line-height-display` | `1.2` | `1.2` |  |  |
 | line-height-lg | `--at-line-height-lg` | `1.5` | `1.5` |  |  |
 | line-height-md | `--at-line-height-md` | `1.5` | `1.5` |  |  |
 | line-height-sm | `--at-line-height-sm` | `1.5` | `1.5` |  |  |
@@ -222,7 +233,7 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 
 | Token | CSS variable | Light | Dark | Use for | Avoid |
 |---|---|---|---|---|---|
-| z-dropdown | `--at-z-dropdown` | `1000` | `1000` |  |  |
+| z-dropdown | `--at-z-dropdown` | `1200` | `1200` |  |  |
 | z-overlay | `--at-z-overlay` | `1300` | `1300` |  |  |
 | z-sticky | `--at-z-sticky` | `1100` | `1100` |  |  |
 | z-toast | `--at-z-toast` | `1400` | `1400` |  |  |

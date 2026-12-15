@@ -1,0 +1,52 @@
+/*
+ * A big figure with its label, inside a card body or a chart header. It draws no frame of its own (the card does);
+ * a row of figures sharing one frame is at-stats.
+ */
+.at-metric {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+}
+.at-metric__label {
+  margin: 0;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-xs);
+  overflow-wrap: anywhere;
+}
+.at-metric__value {
+  margin: var(--at-space-1) 0 0;
+  color: var(--at-color-text);
+  font-size: var(--at-font-size-2xl);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-2xl);
+  letter-spacing: -0.02em;
+  font-feature-settings: "tnum" 1;
+  overflow-wrap: anywhere;
+}
+.at-metric--display .at-metric__value {
+  font-size: var(--at-font-size-display);
+  line-height: var(--at-line-height-display);
+}
+.at-metric__total {
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+  font-weight: var(--at-font-weight-medium);
+  letter-spacing: normal;
+}
+.at-metric__delta {
+  margin: var(--at-space-1) 0 0;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-xs);
+  line-height: var(--at-line-height-xs);
+}
+.at-metric__delta--up {
+  color: var(--at-color-success-light-text);
+}
+.at-metric__delta--down {
+  color: var(--at-color-danger-light-text);
+}

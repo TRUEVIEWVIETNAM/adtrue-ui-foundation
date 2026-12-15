@@ -1,10 +1,12 @@
 import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { hasLegacyMark, loadIgnore, loadLegacy } from "./ignore";
+import { hasLegacyMark, loadForeign, loadIgnore, loadLegacy } from "./ignore";
 import { init, type InitTarget } from "./init";
 import { legacyFindings } from "./migrate";
-import { applyIgnoreComments } from "./ignore-comments";
+import { applyIgnoreComments, legacyBlocks, splitLegacyBlocks } from "./ignore-comments";
+import { scopeAt } from "./scope";
+import { isLibraryName } from "./vendor";
 import { tailwindFindings } from "./tailwind";
 import { markupOf } from "./template-literal";
 import { projectContext } from "./context";
@@ -43,7 +45,7 @@ function* walk(path: string, ignored: (relPath: string, isDir: boolean) => boole
   if (!isRoot && ignored(relative(process.cwd(), path), st.isDirectory())) return;
   if (st.isFile()) {
     if (!EXTENSIONS.some((e) => path.toLowerCase().endsWith(e))) return;
-    if (!isRoot && hasLicenseHeader(path)) {
+    if (!isRoot && (hasLicenseHeader(path) || isLibraryName(path))) {
       vendorSkipped++;
       return;
     }
@@ -138,15 +140,25 @@ function main(argv: string[]): number {
   const ctx = migrate ? projectContext(process.cwd()) : undefined;
   const ignored = loadIgnore(process.cwd(), ignore);
   const legacyGlob = loadLegacy(process.cwd());
+  const foreignGlob = loadForeign(process.cwd());
+  const foreign = { files: 0, findings: 0 };
   let files = 0;
   let clean = 0;
   // Legacy-theme files (marked in the file or under [legacy] in .adtrue-uiignore): counted apart, never errors.
-  const legacyTheme = { files: 0, findings: 0 };
+  const legacyTheme = { files: 0, blocks: 0, findings: 0 };
+  const perFile = new Map<string, number>();
   for (const p of paths) {
     for (const file of walk(p, ignored)) {
       const name = relative(process.cwd(), file) || file;
       const text = readFileSync(file, "utf8");
-      if (legacyGlob(name) || hasLegacyMark(text)) {
+      if (foreignGlob(name)) {
+        if (migrate) {
+          foreign.files++;
+          foreign.findings += scanFile(name, text).length + legacyFindings(name, /\.(?:js|mjs|cjs|ts)$/i.test(name) ? text : markupOf(name, text), ctx).length;
+        }
+        continue;
+      }
+            if (legacyGlob(name) || hasLegacyMark(text)) {
         if (migrate) {
           const markup = markupOf(name, text);
           const legacySource = /\.(?:js|mjs|cjs|ts)$/i.test(name) ? text : markup;
@@ -155,33 +167,44 @@ function main(argv: string[]): number {
         }
         continue;
       }
-      findings.push(...scanFile(name, text));
+      const scanned = scanFile(name, text);
+      if (!migrate) findings.push(...scanned);
       if (migrate) {
         const markup = markupOf(name, text);
         // Scripts: legacy classes hide in jQuery HTML strings and addClass / classList calls, not only template literals.
         const legacySource = /\.(?:js|mjs|cjs|ts)$/i.test(name) ? text : markup;
-        const legacy = applyIgnoreComments(text, [...legacyFindings(name, legacySource, ctx), ...tailwindFindings(name, markup, ctx)]);
+        // Code between adtrue-ui: legacy-start / legacy-end serves the old theme only: counted apart, like [legacy] files.
+        const split = splitLegacyBlocks(text, [...scanned, ...applyIgnoreComments(text, [...legacyFindings(name, legacySource, ctx), ...tailwindFindings(name, markup, ctx)])]);
+        legacyTheme.blocks += legacyBlocks(text).length;
+        legacyTheme.findings += split.legacy.length;
+        // The function each finding sits in: old branches and unrouted forms show up by name.
+        if (!/\.(?:css|scss|html?)$/i.test(name)) for (const f of split.kept) f.scope = scopeAt(text, f.line);
+        findings.push(...split.kept.filter((f) => scanned.includes(f)));
+        const legacy = split.kept.filter((f) => !scanned.includes(f));
         findings.push(...legacy);
+        if (split.kept.length) perFile.set(name, split.kept.length);
         files++;
-        if (legacy.length === 0) clean++;
+        // AT-MIGRATE-03 warnings (classes the check cannot read) are listed, but the file counts as migrated.
+        if (!legacy.some((f) => f.level === "error")) clean++;
       }
     }
   }
   const errors = findings.filter((f) => f.level === "error").length;
   const progress = () =>
     `adtrue-ui check --migrate: ${clean}/${files} files clean (${files ? Math.round((clean / files) * 100) : 100}%)\n` +
-    (legacyTheme.files ? `adtrue-ui check --migrate: legacy theme: ${legacyTheme.files} files, ${legacyTheme.findings} findings (not counted)\n` : "");
+    (foreign.files ? `adtrue-ui check --migrate: foreign design system: ${foreign.files} files, ${foreign.findings} findings (not counted)\n` : "") +
+        (legacyTheme.files || legacyTheme.blocks ? `adtrue-ui check --migrate: legacy theme: ${legacyTheme.files} files, ${legacyTheme.blocks ? `${legacyTheme.blocks} blocks, ` : ""}${legacyTheme.findings} findings (not counted)\n` : "");
   if (format === "json") {
-    process.stdout.write(JSON.stringify(migrate ? { findings, progress: { files, clean, ...(legacyTheme.files ? { legacyTheme } : {}) } } : findings, null, 2) + "\n");
+    process.stdout.write(JSON.stringify(migrate ? { findings, progress: { files, clean, ...(legacyTheme.files || legacyTheme.blocks ? { legacyTheme } : {}), ...(foreign.files ? { foreign } : {}) } } : findings, null, 2) + "\n");
     if (migrate) process.stderr.write(progress());
-    if (vendorSkipped) process.stderr.write(`adtrue-ui check: skipped ${vendorSkipped} vendor file(s) (license header)\n`);
+    if (vendorSkipped) process.stderr.write(`adtrue-ui check: skipped ${vendorSkipped} vendor file(s) (license header or library name)\n`);
   } else {
     for (const f of findings) {
       process.stdout.write(`${f.file}:${f.line}:${f.column}  ${f.level}  ${f.ruleId}  ${f.message}\n    fix: ${f.fix}\n`);
     }
     process.stderr.write(`adtrue-ui check: ${errors} error(s), ${findings.length - errors} warning(s)\n`);
-    if (vendorSkipped) process.stderr.write(`adtrue-ui check: skipped ${vendorSkipped} vendor file(s) (license header)\n`);
-    if (migrate) process.stderr.write(progress());
+    if (vendorSkipped) process.stderr.write(`adtrue-ui check: skipped ${vendorSkipped} vendor file(s) (license header or library name)\n`);
+    if (migrate) process.stderr.write(progress() + heavyFiles(perFile));
   }
   return errors > 0 ? 1 : 0;
 }
@@ -190,3 +213,14 @@ const [command, ...args] = process.argv.slice(2);
 if (command === "outdated") runOutdated(args, process.cwd()).then((c) => (process.exitCode = c));
 else if (command === "upgrade") runUpgrade(args, process.cwd()).then((c) => (process.exitCode = c));
 else process.exitCode = main(process.argv.slice(2));
+
+/** The files holding most findings (at most 5); a file with 100 or more is often a library nobody loads. */
+function heavyFiles(perFile: Map<string, number>): string {
+  if (perFile.size < 2) return "";
+  const top = [...perFile].sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const width = String(top[0][1]).length;
+  return (
+    "adtrue-ui check --migrate: most findings:\n" +
+    top.map(([file, n]) => `  ${String(n).padStart(width)}  ${file}${n >= 100 ? "  (if this is a library or no longer loaded, add it to .adtrue-uiignore or delete it)" : ""}\n`).join("")
+  );
+}

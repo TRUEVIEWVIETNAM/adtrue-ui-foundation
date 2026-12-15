@@ -19,7 +19,7 @@ Nền trang là `--at-color-bg` (khoảng `#fafafa`); card và bảng là bề m
 
 - **Mở đầu mỗi trang bằng một `at-page-header` và một h1.** Tiêu đề cho người dùng và trình đọc màn hình biết họ đang ở đâu, h1 thứ hai làm hỏng dàn ý của trang.
 - **Page header có tối đa một nút đậm.** Đó là hành động chính của trang ("Tạo chiến dịch"); xuất báo cáo và hành động phụ dùng `at-page-header__link` hoặc nút mặc định.
-- **Tạo khoảng cách giữa các khối bằng `at-stack at-stack--gap-4`, không dùng margin.** Một khoảng 16px chung cho mọi khối giữ nhịp giống nhau ở mọi trang, còn margin đặt riêng từng khối sẽ lệch dần theo thời gian.
+- **Tạo khoảng cách giữa các khối bằng `at-stack at-stack--gap-4`, không dùng margin.** Một khoảng 16px chung cho mọi khối giữ nhịp giống nhau ở mọi trang, còn margin đặt riêng từng khối sẽ lệch dần theo thời gian. Trong `at-stack` và `at-grid`, gap là khoảng cách duy nhất: page header, breadcrumb, field, pagination và tabs không có panel tự bỏ margin ngoài ở đó.
 - **Xếp các card ngang hàng bằng `at-grid`, không dùng bảng hay flex tự viết.** Lưới đã tự về một cột trên điện thoại (2 cột từ 768px, tối đa 4 cột từ 1024px) và giữ thứ tự DOM trùng thứ tự hiển thị.
 - **Để app shell quyết định độ rộng; chỉ dùng `at-container` bên ngoài shell, và `at-container--narrow` cho một form đơn.** Nội dung trong shell lấp đầy vùng chính; trang đứng riêng dừng ở 1440px, còn form dễ đọc nhất khi rộng tối đa 720px.
 - **Giữ khoảng cách trên lưới 4px bằng token `--at-space-*`.** Giá trị lệch lưới (10px, 30px) làm các khối gần thẳng mà không thẳng, nhìn như lỗi.

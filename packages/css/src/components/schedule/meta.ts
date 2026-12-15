@@ -37,7 +37,8 @@ export default defineComponent({
     "The schedule scrolls sideways on narrow screens: give at-schedule role=\"region\", an aria-label and tabindex=\"0\" so keyboard users can scroll it.",
     "Each track is a <ul> named by its lane label (aria-labelledby); each block is an <li> whose text says the time and the content (\"08:00–12:00 Khuyến mãi Tết\").",
     "The hour scale is aria-hidden: the times are in the blocks.",
-    "Block colours are chart-N with chart-N-on text (4.5:1). Pending, default and gap differ by pattern and border, not only by colour; say the state in the lane label or the block text."
+    "Block colours are chart-N with chart-N-on text (4.5:1). Pending, default and gap differ by pattern and border, not only by colour; say the state in the lane label or the block text.",
+    "Colours a user picks for their own data (a schedule's category) come from --at-color-category-1…8, set on the block as --at-schedule-block, with --at-color-category-on as --at-schedule-block-on: the values do not change with the colour scheme and keep white text at 4.5:1. Store the index 1–8, not the hex; let people pick it with the swatch picker (at-swatch)."
   ],
   "elements": [
     "scale",

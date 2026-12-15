@@ -95,6 +95,7 @@ export default function Example() {
 | `defaultOpen` | `boolean` | no |  |
 | `onOpenChange` | `(open: boolean) => void` | no |  |
 | `align` | `"end" \| "start"` | no | Align the menu to the trigger's right edge. |
+| `icon` | `IconSource` | no | Icon-only trigger (an at-icon-btn named by `label`), e.g. "dots-vertical" for an overflow menu at the end of a toolbar. |
 
 Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onToggle">` (passed to the underlying element).
 

@@ -33,8 +33,9 @@
 }
 
 /* Plain links inside an AdTRUE region use the link token, not the browser's blue: links without a class and links
-   with only host classes (Drupal's "active", a product's own class). Links carrying an at- class style themselves. */
-.at-root :where(a:not([class^="at-"], [class*=" at-"])) {
+   with only host classes (Drupal's "active", a product's own class). Links carrying an at- class style themselves.
+   Specificity 0: any rule of the project (a {}, .own-class) wins, whatever the load order. */
+:where(.at-root a:not([class^="at-"], [class*=" at-"])) {
   color: var(--at-color-link);
 }
 

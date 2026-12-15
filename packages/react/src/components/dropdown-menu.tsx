@@ -14,17 +14,25 @@ export interface DropdownMenuProps extends Omit<HTMLAttributes<HTMLDetailsElemen
   onOpenChange?: (open: boolean) => void;
   /** Align the menu to the trigger's right edge. */
   align?: "start" | "end";
+  /** Icon-only trigger (an at-icon-btn named by `label`), e.g. "dots-vertical" for an overflow menu at the end of a toolbar. */
+  icon?: IconSource;
 }
 /** A list of actions opened from a button; a <details> so it also works without JS. */
-export function DropdownMenu({ label, open, defaultOpen, onOpenChange, align, className, children, ...rest }: DropdownMenuProps) {
+export function DropdownMenu({ label, open, defaultOpen, onOpenChange, align, icon, className, children, ...rest }: DropdownMenuProps) {
   const { ref, node, rev } = useBehaviorNode<HTMLDetailsElement>({ onOpenChange });
   useControlledOpen(node, open, rev);
   return (
     <details ref={ref} className={cx("at-menu", align === "end" && "at-menu--end", className)} data-at-menu="" open={open ?? defaultOpen} {...rest}>
-      <summary className="at-menu__trigger at-btn" aria-haspopup="menu">
-        {label}
-        <Icon name="chevron-down" size={16} />
-      </summary>
+      {icon ? (
+        <summary className="at-menu__trigger at-icon-btn" aria-haspopup="menu" aria-label={label}>
+          {renderIcon(icon, 20)}
+        </summary>
+      ) : (
+        <summary className="at-menu__trigger at-btn" aria-haspopup="menu">
+          {label}
+          <Icon name="chevron-down" size={16} />
+        </summary>
+      )}
       <div className="at-menu__content" role="menu" aria-label={label}>
         {children}
       </div>

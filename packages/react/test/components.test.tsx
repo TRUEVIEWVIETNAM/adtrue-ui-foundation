@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction } from "../src";
+import { SwatchPicker, SectionNav, SectionNavLink, QuickFilter, QuickFilterItem, QuickFilterMore, DropdownMenu, MenuItem, AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Metric, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction } from "../src";
 import type { InputProps } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -117,6 +117,79 @@ describe("Confirm cancelHref", () => {
   it("without cancelHref, Cancel still closes the dialog", () => {
     const html = renderToStaticMarkup(<Confirm id="c" title="T" description="D" confirmLabel="Xoá" />);
     expect(html).toContain("data-at-dialog-close");
+  });
+});
+
+describe("SwatchPicker (78)", () => {
+  it("fieldset, legend, one named radio per colour", () => {
+    const html = renderToStaticMarkup(
+      <SwatchPicker legend="Màu nhóm" name="color" defaultValue="1" options={[{ value: "1", label: "Tím", color: "var(--at-color-category-1)" }, { value: "2", label: "Xanh dương", color: "var(--at-color-category-2)" }]} />,
+    );
+    expect(html).toContain('<fieldset class="at-swatch"><legend class="at-swatch__legend">Màu nhóm</legend>');
+    expect(html).toContain('<label class="at-swatch__item" style="--at-swatch:var(--at-color-category-1)"><input class="at-swatch__input" type="radio" name="color" checked="" value="1"/><span class="at-swatch__label">Tím</span></label>');
+    expect(html).toContain('value="2"/><span class="at-swatch__label">Xanh dương</span>');
+  });
+
+  it("labelled modifier", () => {
+    expect(renderToStaticMarkup(<SwatchPicker legend="Màu" name="c" labelled options={[]} />)).toContain('class="at-swatch at-swatch--labelled"');
+  });
+});
+
+describe("SectionNav (76)", () => {
+  it("nav with a name, links, aria-current=true on the current one", () => {
+    const html = renderToStaticMarkup(
+      <SectionNav label="Cài đặt màn hình">
+        <SectionNavLink href="#general" current>Chung</SectionNavLink>
+        <SectionNavLink href="#display">Hiển thị</SectionNavLink>
+      </SectionNav>,
+    );
+    expect(html).toBe('<nav class="at-section-nav" aria-label="Cài đặt màn hình" data-at-section-nav=""><a class="at-section-nav__link" aria-current="true" href="#general">Chung</a><a class="at-section-nav__link" href="#display">Hiển thị</a></nav>');
+  });
+});
+
+describe("QuickFilter", () => {
+  it("nav form: links, aria-current, count with its unit for screen readers, tone", () => {
+    const html = renderToStaticMarkup(
+      <QuickFilter label="Loại sự cố">
+        <QuickFilterItem href="?kind=" current count={22}>Tất cả</QuickFilterItem>
+        <QuickFilterItem href="?kind=offline" count={20} countLabel="sự cố" tone="danger">Mất kết nối</QuickFilterItem>
+        <QuickFilterItem href="?kind=flapping" count={0} empty>Mạng chập chờn</QuickFilterItem>
+      </QuickFilter>,
+    );
+    expect(html).toContain('<nav class="at-quick-filter" aria-label="Loại sự cố" data-at-quick-filter=""><div class="at-quick-filter__list">');
+    expect(html).toContain('<a class="at-quick-filter__item" aria-current="page" href="?kind=">Tất cả<span class="at-quick-filter__count">22</span></a>');
+    expect(html).toContain('<a class="at-quick-filter__item at-quick-filter__item--danger" href="?kind=offline">Mất kết nối<span class="at-quick-filter__count">20<span class="at-sr-only"> sự cố</span></span></a>');
+    expect(html).toContain('class="at-quick-filter__item at-quick-filter__item--empty"');
+  });
+
+  it("group form: buttons with aria-pressed and data-value; size and scroll modifiers", () => {
+    const html = renderToStaticMarkup(
+      <QuickFilter label="Trạng thái" as="group" size="sm" scroll>
+        <QuickFilterItem value="all" pressed count={5}>Tất cả</QuickFilterItem>
+        <QuickFilterItem value="on" count={3}>Online</QuickFilterItem>
+      </QuickFilter>,
+    );
+    expect(html).toContain('<div class="at-quick-filter at-quick-filter--sm at-quick-filter--scroll" role="group" aria-label="Trạng thái" data-at-quick-filter="">');
+    expect(html).toContain('<button class="at-quick-filter__item" type="button" aria-pressed="true" data-value="all">');
+    expect(html).toContain('aria-pressed="false" data-value="on"');
+  });
+
+  it("more: a menu whose trigger is an item", () => {
+    const html = renderToStaticMarkup(
+      <QuickFilterMore label="Thêm" menuLabel="Loại sự cố khác" count={5}>
+        <MenuItem href="?kind=x">Sai giờ</MenuItem>
+      </QuickFilterMore>,
+    );
+    expect(html).toContain('<details class="at-menu at-quick-filter__more" data-at-menu="">');
+    expect(html).toContain('<summary class="at-menu__trigger at-quick-filter__item" aria-haspopup="menu">Thêm<span class="at-quick-filter__count">5</span></summary>');
+    expect(html).toContain('<div class="at-menu__content" role="menu" aria-label="Loại sự cố khác">');
+  });
+});
+
+describe("Pagination align (73)", () => {
+  it("align=start adds the modifier; the default adds none", () => {
+    expect(renderToStaticMarkup(<Pagination aria-label="Phân trang" page={2} count={5} align="start" />)).toContain('class="at-pagination at-pagination--start"');
+    expect(renderToStaticMarkup(<Pagination aria-label="Phân trang" page={2} count={5} />)).toContain('class="at-pagination"');
   });
 });
 
@@ -311,6 +384,21 @@ describe("navigation variants", () => {
   it("AppShellMain keeps `as` and takes the shell's main id", () => {
     const html = renderToStaticMarkup(<AppShell><AppShellMain as="main">x</AppShellMain></AppShell>);
     expect(html).toContain('<main class="at-shell__main" id="content">x</main>');
+  });
+
+  it("DropdownMenu with an icon-only trigger (69)", () => {
+    const html = renderToStaticMarkup(<DropdownMenu label="Thao tác khác" icon="dots-vertical" align="end"><MenuItem href="#">Sửa</MenuItem></DropdownMenu>);
+    expect(html).toContain('<summary class="at-menu__trigger at-icon-btn" aria-haspopup="menu" aria-label="Thao tác khác"><svg');
+    expect(html).toContain("#at-icon-dots-vertical");
+    expect(html).not.toContain("chevron-down");
+    expect(html).toContain('<div class="at-menu__content" role="menu" aria-label="Thao tác khác">');
+  });
+
+  it("Metric (61)", () => {
+    expect(renderToStaticMarkup(<Metric label="Tổng lượt phát" value="12.480" total="/ 20.000" delta="+8%" trend="up" display />)).toBe(
+      '<div class="at-metric at-metric--display"><p class="at-metric__label">Tổng lượt phát</p><p class="at-metric__value">12.480 <span class="at-metric__total">/ 20.000</span></p><p class="at-metric__delta at-metric__delta--up">+8%</p></div>',
+    );
+    expect(renderToStaticMarkup(<Metric label="Lỗi" value="3" />)).toBe('<div class="at-metric"><p class="at-metric__label">Lỗi</p><p class="at-metric__value">3</p></div>');
   });
 
   it("FormActions sticky", () => {

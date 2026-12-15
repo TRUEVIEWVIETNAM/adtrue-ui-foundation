@@ -115,9 +115,9 @@ function fixValue(decl: Declaration, notes: Note[]): string {
       if (hits.length === 1) return `var(${hits[0].cssVar})`;
       if (hits.length > 1) {
         // The tokens that fit the property first (surfaces for backgrounds and rings, text for color),
-        // chart colors last; three named, the rest counted.
+        // data palettes (chart and category colors) last; three named, the rest counted.
         const fits = /^color$|^fill$|^stroke$/.test(prop) ? /text|-on-/ : /surface|-bg\b|border/;
-        const rank = (c: { cssVar: string }) => (fits.test(c.cssVar) ? 0 : 1) + (/chart-/.test(c.cssVar) ? 2 : 0);
+        const rank = (c: { cssVar: string }) => (fits.test(c.cssVar) ? 0 : 1) + (/chart-|category-/.test(c.cssVar) ? 2 : 0);
         const ranked = [...hits].sort((a, b) => rank(a) - rank(b));
         const more = ranked.length > 3 ? ` +${ranked.length - 3} more` : "";
         notes.push({ line, text: `${prop}: ${m} matches several tokens (${ranked.slice(0, 3).map((c) => c.cssVar).join(", ")}${more}); not changed, pick the one whose meaning fits` });

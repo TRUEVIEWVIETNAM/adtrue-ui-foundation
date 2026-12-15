@@ -23,6 +23,8 @@ The current item is always marked with `aria-current="page"`: in the sidebar, th
 - **Give every bottom nav item a visible label under its icon.** Icons alone make people guess; the label is what they read.
 - **Show a breadcrumb only from the second level down, and make its last item the current page, not a link.** On a top-level page it repeats the sidebar; a link to the page you are on goes nowhere.
 - **Make tabs links (`?tab=…`) when each view can be loaded on its own.** The server renders the chosen tab, the URL can be shared, and the tabs work without JavaScript; the JS only upgrades them to in-page switching.
+- **Give one long settings form a section nav ([Section nav](/components/section-nav/)) on the left, not tabs.** Put it in `at-grid at-grid--aside-main` with every group as an `at-card` with an id: people see the whole form and one Save button covers it. Use tabs only when each group is its own page or form.
+- **Filter a list with a quick filter ([Quick filter](/components/quick-filter/)) when the choices have counts or are more than five.** Every item reads as a button and a count above 0 on a problem item gets its tone; pills stay for 2–5 views without counts.
 
 ## Do and don't
 
@@ -84,5 +86,5 @@ Both can live together: with a bottom nav, the drawer is still there for the ful
 - **More than five phone destinations:** keep four in the bottom nav, put the rest on the "Thêm" page as an `at-list` of links grouped by the same sections as the sidebar (`at-sidebar__section` names).
 - **A badge on a destination** (new alerts, offline screens): use `at-sidebar__count` in the sidebar and `at-bottom-nav__badge` in the bottom nav; keep the number short ("99+").
 - **Collapsible desktop sidebar:** place `at-sidebar__toggle` inside `at-sidebar__footer` (with `data-at-js-only hidden`) so desktop users (`>=1200px`) can collapse to the 64px rail with floating tooltips and `localStorage` persistence; for SSR without flicker, set `data-collapsed="true|false"` on `.at-shell` from a cookie. Placing `at-sidebar__logo-mark` (`brand/logo-mark.png`) next to `at-sidebar__logo` inside `at-sidebar__brand` switches automatically to the 32×32px square mark in rail mode (optional; omitting it keeps the legacy cropped fallback).
-- **Filters that look like tabs** ("Hôm nay", "Tuần này"): use `at-tabs--pills` or `at-segmented`, not the main tabs, because they filter one view rather than switch views.
+- **Filters that look like tabs**: a range or a view ("Hôm nay", "Tuần này", "7 / 14 / 30 ngày") is `at-segmented`; a list filter with counts is `at-quick-filter`. Neither is tabs, because they filter one view rather than move between sections.
 - Do not invent a top navigation bar, mega menu or floating action button: none exists in the foundation, and each would compete with the sidebar. If a product truly needs one, raise it with the design system team.

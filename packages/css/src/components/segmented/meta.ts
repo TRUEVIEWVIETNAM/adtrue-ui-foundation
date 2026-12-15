@@ -23,10 +23,12 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "Điều hướng giữa trang (dùng tabs)"
+      "Điều hướng giữa trang (dùng tabs)",
+      "Hàng bộ lọc có số đếm hoặc hơn 5 lựa chọn (dùng quick-filter)"
     ],
     "en": [
-      "Navigating between pages (use tabs)"
+      "Navigating between pages (use tabs)",
+      "A filter row with counts or more than 5 choices (use quick-filter)"
     ]
   },
   "root": "at-segmented",
@@ -97,6 +99,14 @@ export default defineComponent({
         "en": "View links"
       },
       "file": "links.html"
+    },
+    {
+      "id": "toolbar",
+      "title": {
+        "vi": "Khoảng thời gian trong thanh công cụ",
+        "en": "Range in a toolbar"
+      },
+      "file": "toolbar.html"
     }
   ]
 });

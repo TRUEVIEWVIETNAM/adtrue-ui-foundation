@@ -81,6 +81,10 @@ Every value below follows the convention: number `1.234.567`, money `1.234.567 �
 <div class="at-field at-field--required"><label class="at-field__label" for="ct-eb-email">Email nhận báo cáo</label><div class="at-field__control"><input class="at-input" id="ct-eb-email" type="email" required aria-invalid="true" aria-describedby="ct-eb-email-e"></div><p class="at-field__error" id="ct-eb-email-e"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Lỗi! Quý khách đã nhập dữ liệu không hợp lệ.</p></div>
 ```
 
+### Links
+
+A link inside running text stays underlined: the link colour is less than 3:1 against body text, so colour alone cannot mark it (WCAG 1.4.1). Links in table cells and lists are not underlined until hover, because their position already says they can be opened. A link with an `at-` class styles itself; a link with only the project's own class takes the project's style, since AdTRUE UI's link rules have specificity 0 and never override it.
+
 ## Extending
 
 **Format in code, not by hand.** Use `Intl.NumberFormat("vi-VN")` for numbers, `Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" })` for money and `Intl.DateTimeFormat("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" })` for dates (without these options it prints `1/12/2026`, not `01/12/2026`); write the time after the date yourself (`01/12/2026 14:30`), because the `dateStyle` / `timeStyle` options put the time first; the components of `@adtrue/js` use the same formats inside, but the package has no public formatting helper yet. `Intl` puts a non-breaking space between the number and `₫`, which keeps the symbol on the same line; keep it when you copy the output. On a server stack (Go, PHP) produce the same strings: dots for thousands, comma for decimals, symbol after.

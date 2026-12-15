@@ -28,10 +28,13 @@ export const SEMANTIC_NAMES = [
   ...COLORS.flatMap((c) => VARIANT_SUFFIXES.map((v) => `color-${c}-${v}`)),
   ...Array.from({ length: 8 }, (_, i) => `color-chart-${i + 1}`),
   ...Array.from({ length: 8 }, (_, i) => `color-chart-${i + 1}-on`),
+  ...Array.from({ length: 8 }, (_, i) => `color-category-${i + 1}`),
+  "color-category-on",
   "font-sans", "font-mono",
   ...SIZES.map((s) => `font-size-${s}`),
   ...SIZES.map((s) => `line-height-${s}`),
   "font-size-table",
+  "font-size-display", "line-height-display",
   "font-weight-regular", "font-weight-medium", "font-weight-semibold", "font-weight-bold",
   "space-0", "space-1", "space-2", "space-3", "space-4", "space-5", "space-6", "space-8", "space-10", "space-12", "space-16",
   "radius-xs", "radius-sm", "radius-md", "radius-lg", "radius-xl", "radius-full",
@@ -58,6 +61,12 @@ describe("AdTRUE token values", () => {
     expect(get("radius-lg").light).toBe("12px");
     expect(get("font-size-md").light).toBe("14px");
     expect(get("font-size-sm").light).toBe("13px");
+  });
+
+  it("transient layers (menu, popover, listbox) sit above sticky bars and below overlays (77)", () => {
+    const z = (n: string) => Number(get(`z-${n}`).light);
+    expect(z("dropdown")).toBeGreaterThan(z("sticky") + 1);
+    expect(z("dropdown")).toBeLessThan(z("overlay"));
   });
 
   it("Mantine scale: control sizes, radius, table font", () => {
@@ -151,6 +160,26 @@ describe("AdTRUE token values", () => {
   it("chart-N-on is white or neutral-950", () => {
     for (let n = 1; n <= 8; n++) {
       for (const m of MODES) expect(["#ffffff", "#0b0e14"], `chart-${n}-on ${m}`).toContain(get(`color-chart-${n}-on`)[m]);
+    }
+  });
+
+  it("font-size display is 40px, line-height 1.2 (61)", () => {
+    expect(get("font-size-display").light).toBe("40px");
+    expect(Number(get("line-height-display").light)).toBe(1.2);
+  });
+
+  const CATEGORY = ["#5b3cc4", "#1d4ed8", "#0e7490", "#047857", "#b45309", "#be123c", "#a21caf", "#475569"];
+  it("category colours are fixed: the same in light and dark (42)", () => {
+    CATEGORY.forEach((hex, i) => {
+      expect(get(`color-category-${i + 1}`).light).toBe(hex);
+      expect(get(`color-category-${i + 1}`).dark).toBe(hex);
+    });
+  });
+
+  it("category-on is white in both schemes and reaches 4.5:1 on every category colour (42)", () => {
+    for (const m of MODES) {
+      expect(get("color-category-on")[m]).toBe("#ffffff");
+      for (let n = 1; n <= 8; n++) expect(contrastRatio("#ffffff", get(`color-category-${n}`)[m]), `category-${n} ${m}`).toBeGreaterThanOrEqual(4.5);
     }
   });
 

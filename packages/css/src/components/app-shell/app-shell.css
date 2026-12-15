@@ -127,7 +127,9 @@
     grid-area: sidebar;
     position: sticky;
     inset: 0 auto auto;
-    z-index: auto;
+    /* Sticky makes its own stacking layer, and the rail's flyouts (position: fixed) live inside it: lift the layer above
+       positioned page content (dropdowns, sticky bars). Overlays and toasts still cover it. */
+    z-index: calc(var(--at-z-sticky) + 1);
     width: auto;
     height: 100vh;
     transition: none;

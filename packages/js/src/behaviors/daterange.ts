@@ -1,7 +1,7 @@
 import { controllers, emit, generated, type Behavior } from "../core";
 import { addDays, addMonths, Calendar, fromISO, strings, toISO } from "../calendar";
 import { restoreFocus } from "../focus";
-import { float, onOutside } from "../overlay";
+import { clickFromLabel, float, onOutside } from "../overlay";
 import { iconButton, langOf, splitDateInput } from "./datepicker";
 
 /** Date range picker: presets plus two linked calendars (one under 768px). */
@@ -113,12 +113,14 @@ export const daterange: Behavior = {
       second.render();
       pop.hidden = false;
       toggle.setAttribute("aria-expanded", "true");
-      stopFloat ??= float(toggle, pop, "bottom-end");
+      // Anchor the two-month calendar at the field's left edge: from the toggle at the end it ran off the left
+      // side, under the sidebar (AdTRUE Cloud feedback 77).
+      stopFloat ??= float(el, pop, "bottom-start");
       if (moveFocus) first.focusDay();
     };
     const onToggle = () => (pop.hidden ? open() : close(true));
     // A click in either field opens the calendars without moving focus; ArrowDown moves into them.
-    const onFieldClick = () => pop.hidden && open(false);
+    const onFieldClick = (e: Event) => pop.hidden && !clickFromLabel(e.currentTarget as Element) && open(false);
     const onFieldKey = (e: KeyboardEvent) => {
       if (e.key !== "ArrowDown" || e.altKey) return;
       e.preventDefault();

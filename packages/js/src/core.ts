@@ -21,11 +21,28 @@ function matches(root: ParentNode, selector: string): HTMLElement[] {
   return found;
 }
 
+/** What init / destroy may be given: a node, or what frameworks pass instead (a jQuery object, a NodeList, an array). */
+export type Root = ParentNode | ArrayLike<unknown> | null | undefined;
+
+const isRootNode = (n: unknown): n is ParentNode =>
+  typeof n === "object" && n !== null && [1, 9, 11].includes((n as Node).nodeType) && typeof (n as ParentNode).querySelectorAll === "function";
+
+/**
+ * The element, document or fragment roots in `root`. Drupal 7 passes a jQuery object to behaviors after an AJAX
+ * insert (and may include text nodes): each element / document / fragment in it is a root, anything else is skipped.
+ */
+function roots(root: Root): ParentNode[] {
+  if (isRootNode(root)) return [root];
+  if (root && typeof root === "object" && typeof (root as ArrayLike<unknown>).length === "number") return Array.from(root as ArrayLike<unknown>).filter(isRootNode);
+  return [];
+}
+
 /** Attach every behavior to matching elements inside `root` (including root). Idempotent per element. */
-export function init(root: ParentNode = document): void {
+export function init(root: Root = document): void {
   prune();
+  const list = roots(root);
   for (const b of behaviors) {
-    for (const el of matches(root, b.selector)) {
+    for (const el of list.flatMap((r) => matches(r, b.selector))) {
       let map = attached.get(el);
       if (!map) attached.set(el, (map = new Map()));
       if (map.has(b.name)) continue;
@@ -46,9 +63,11 @@ function prune(): void {
 }
 
 /** Run cleanups for behaviors attached inside `root` (including root) so they can attach again later. */
-export function destroy(root: ParentNode = document): void {
+export function destroy(root: Root = document): void {
+  const list = roots(root) as Node[];
+  if (!list.length) return;
   for (const el of [...tracked]) {
-    if (el !== root && !(root as Node).contains(el)) continue;
+    if (!list.some((r) => r === el || r.contains(el))) continue;
     const map = attached.get(el);
     map?.forEach((cleanup) => cleanup?.());
     attached.delete(el);

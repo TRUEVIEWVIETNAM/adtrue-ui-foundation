@@ -17,6 +17,7 @@ Switch between sections of one page; without JS each tab is a link.
 
 - Sequential steps (use stepper)
 - A different view or query of the same page (?range=): use segmented or pills; tabs move to another page
+- A filter row with counts or more than 5 choices (use quick-filter)
 
 ## HTML
 
@@ -39,7 +40,7 @@ Switch between sections of one page; without JS each tab is a link.
 ### Tabs in a toolbar
 
 ```html
-<div class="at-stack at-stack--row at-stack--wrap at-stack--align-end"><div class="at-tabs at-tabs--pills at-tabs--flush" data-at-tabs><div class="at-tabs__list" role="group" aria-label="Khoảng thời gian"><button class="at-tabs__tab" type="button" aria-pressed="true">7 ngày</button><button class="at-tabs__tab" type="button" aria-pressed="false">14 ngày</button><button class="at-tabs__tab" type="button" aria-pressed="false">30 ngày</button></div></div><div class="at-field"><label class="at-field__label" for="tbt-company">Công ty</label><div class="at-field__control"><div class="at-select"><select class="at-select__control" id="tbt-company"><option>Tất cả công ty</option><option>Vincom Retail</option><option>Aeon Việt Nam</option></select></div></div></div></div>
+<div class="at-stack at-stack--row at-stack--wrap at-stack--between at-stack--align-end"><div class="at-tabs at-tabs--flush" data-at-tabs><nav class="at-tabs__list" aria-label="Màn hình LED 01"><a class="at-tabs__tab" href="?tab=overview" aria-current="page">Tổng quan</a><a class="at-tabs__tab" href="?tab=schedule">Lịch phát</a><a class="at-tabs__tab" href="?tab=log">Nhật ký</a></nav></div><a class="at-btn" href="?export=1">Xuất báo cáo</a></div>
 ```
 
 ## React
@@ -109,28 +110,20 @@ export default function Example() {
 ### Tabs in a toolbar (React)
 
 ```tsx
-import { FormField, FormFieldControl, FormFieldLabel, Select, Stack, Tabs } from "@adtrue/react";
+import { Button, Stack, Tabs } from "@adtrue/react";
 
 export default function Example() {
+  // Section tabs of one item beside an action; a range (7 / 14 / 30 ngày) is a segmented control, not tabs.
   return (
-    <Stack direction="row" wrap align="end">
-      <Tabs variant="pills" flush>
-        <div className="at-tabs__list" role="group" aria-label="Khoảng thời gian">
-          <button className="at-tabs__tab" type="button" aria-pressed="true">7 ngày</button>
-          <button className="at-tabs__tab" type="button" aria-pressed="false">14 ngày</button>
-          <button className="at-tabs__tab" type="button" aria-pressed="false">30 ngày</button>
-        </div>
+    <Stack direction="row" wrap justify="between" align="end">
+      <Tabs flush>
+        <nav className="at-tabs__list" aria-label="Màn hình LED 01">
+          <a className="at-tabs__tab" href="?tab=overview" aria-current="page">Tổng quan</a>
+          <a className="at-tabs__tab" href="?tab=schedule">Lịch phát</a>
+          <a className="at-tabs__tab" href="?tab=log">Nhật ký</a>
+        </nav>
       </Tabs>
-      <FormField>
-        <FormFieldLabel htmlFor="tbt-company">Công ty</FormFieldLabel>
-        <FormFieldControl>
-          <Select id="tbt-company">
-            <option>Tất cả công ty</option>
-            <option>Vincom Retail</option>
-            <option>Aeon Việt Nam</option>
-          </Select>
-        </FormFieldControl>
-      </FormField>
+      <Button asChild><a href="?export=1">Xuất báo cáo</a></Button>
     </Stack>
   );
 }
@@ -169,6 +162,9 @@ Tabs are links (?tab=…); the server renders the active panel and marks the tab
 
 ## Common mistakes
 
-- Wrong: `role="tab" (or a tab panel) for filter buttons that change the data shown on the page`
-  Right: `<button type="button" aria-pressed="true|false"> in at-tabs--pills, list as role="group" with aria-label, no panel; add at-tabs--flush in a toolbar row`
-  Why: Filters change the data shown, they do not switch panels; a toggle button says that to screen readers, and flush drops the gap meant for a panel so the row lines up.
+- Wrong: `Tabs with no at-tabs__panel in a toolbar row that is not an at-stack, without a modifier`
+  Right: `Add at-tabs--flush when panel-less tabs sit in a toolbar row of your own; directly inside an at-stack or at-grid the gap already replaces the list's margin`
+  Why: The list keeps a 16px gap for its panel; in a row of your own that gap pushes the tabs off the line. An at-stack drops it by itself.
+- Wrong: `Tabs or pills for a range or a filter (7 / 14 / 30 ngày, Tất cả 22 · Mất kết nối 20)`
+  Right: `A range or a view (7 / 14 / 30 ngày, Ngày / Tuần / Tháng): at-segmented. A list filter with counts: at-quick-filter. Tabs only for sections of one item`
+  Why: A range and a filter change the data shown, they do not move between sections; segmented and quick filter say that, look the same across the product, and read as controls.

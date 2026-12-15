@@ -71,3 +71,19 @@ describe("ai/ guides", () => {
     for (const f of ["consumer/AGENTS.md", "consumer/skills/adtrue-ui/SKILL.md", "consumer/cursor/adtrue-ui.mdc"]) expect(files[f], f).toContain("foundations/principles.md");
   });
 });
+
+describe("principles: icon-only toolbars (69)", () => {
+  it("en and vi show both examples; the flat one is a dont that breaks no rule", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const dir = join(__dirname, "..", "..", "..", "guides", "foundations", "principles");
+    for (const lang of ["en", "vi"]) {
+      const md = readFileSync(join(dir, `${lang}.md`), "utf8");
+      expect(md, lang).toContain("<!-- example: icon-toolbar -->");
+      expect(md, lang).toContain("<!-- example: icon-toolbar-flat -->");
+    }
+    const meta = (await import("../../../guides/foundations/principles/meta")).default;
+    expect(meta.examples.find((e) => e.id === "icon-toolbar")?.kind).toBe("do");
+    expect(meta.examples.find((e) => e.id === "icon-toolbar-flat")).toMatchObject({ kind: "dont", breaks: [] });
+  });
+});

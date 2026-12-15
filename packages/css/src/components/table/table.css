@@ -78,6 +78,25 @@
 .at-table td.at-table__num {
   text-align: right;
 }
+/* A figure that must stand out (over a limit, a loss): the colour adds to a sign or a header that already says it. */
+.at-table__num--success {
+  color: var(--at-color-success-light-text);
+  font-weight: var(--at-font-weight-medium);
+}
+.at-table__num--warning {
+  color: var(--at-color-warning-light-text);
+  font-weight: var(--at-font-weight-medium);
+}
+.at-table__num--danger {
+  color: var(--at-color-danger-light-text);
+  font-weight: var(--at-font-weight-medium);
+}
+.at-table td.at-table__empty {
+  height: auto;
+  padding: var(--at-space-8) var(--at-space-4);
+  color: var(--at-color-text-muted);
+  text-align: center;
+}
 .at-table__select {
   width: var(--at-space-10);
 }
@@ -95,24 +114,28 @@
 .at-table th.at-table__actions {
   text-align: right;
 }
-.at-table td:not(.at-table__actions) a:not([class^="at-"], [class*=" at-"]) {
+/* Links in cells: specificity 0 like the base link rule (a project's own class wins); later in the bundle, so they beat it. */
+:where(.at-table td:not(.at-table__actions) a:not([class^="at-"], [class*=" at-"])) {
   color: var(--at-color-text);
   font-weight: var(--at-font-weight-medium);
   text-decoration: none;
 }
-.at-table td:not(.at-table__actions) a:not([class^="at-"], [class*=" at-"]):hover {
+:where(.at-table td:not(.at-table__actions) a:not([class^="at-"], [class*=" at-"]):hover) {
   color: var(--at-color-link);
   text-decoration: underline;
 }
-.at-table td.at-table__actions a:not([class^="at-"], [class*=" at-"]) {
+:where(.at-table td.at-table__actions a:not([class^="at-"], [class*=" at-"])) {
   color: var(--at-color-link);
   text-decoration: none;
 }
-.at-table td.at-table__actions a:not([class^="at-"], [class*=" at-"]):hover {
+:where(.at-table td.at-table__actions a:not([class^="at-"], [class*=" at-"]):hover) {
   text-decoration: underline;
 }
-.at-table__sub {
+/* display at zero specificity: at-table__sub at-stack at-stack--row on one element stays a row. */
+:where(.at-table__sub) {
   display: block;
+}
+.at-table__sub {
   color: var(--at-color-text-muted);
   font-size: var(--at-font-size-xs);
   font-weight: var(--at-font-weight-regular);
@@ -192,6 +215,13 @@
  * (--at-shadow-xs, 1px down with a 2px blur) so the scroller does not cut it, and keeps the layout where it was.
  */
 @media (min-width: 768px) {
+  /* The wrapper scrolls, so cells break between words, not inside them: with "anywhere" a column's narrowest width is
+     one letter and a many-column table squeezes words letter by letter instead of scrolling. A word longer than its
+     column (a URL, a code) still breaks. Sticky-column tables use "normal" (below). */
+  .at-table th,
+  .at-table td {
+    overflow-wrap: break-word;
+  }
   .at-table-wrap:not(:has(.at-table--sticky-header)),
   .at-table-wrap:has(.at-table--no-stack, .at-table--sticky-first-col, .at-table--sticky-last-col) {
     overflow-x: auto;
@@ -256,6 +286,20 @@
     border-top: 1px solid var(--at-color-border);
   }
   .at-table:not(.at-table--no-stack) td.at-table__actions::before {
+    content: none;
+  }
+  /* The empty row is a message, not a record: no card chrome, no label. */
+  .at-table:not(.at-table--no-stack) tbody tr:has(> .at-table__empty) {
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+  }
+  .at-table:not(.at-table--no-stack) td.at-table__empty {
+    display: block;
+    padding: var(--at-space-6) 0;
+    text-align: center;
+  }
+  .at-table:not(.at-table--no-stack) td.at-table__empty::before {
     content: none;
   }
 }
@@ -356,6 +400,11 @@
   }
   .at-table--sticky-last-col.at-table--sticky-header thead tr > :last-child {
     z-index: 2;
+  }
+  /* Pinned cells all sit at z-index 1, so a later row paints over a menu opened in an earlier one: lift the open one. */
+  .at-table--sticky-last-col tr > :last-child:has(.at-menu[open], [aria-expanded="true"]),
+  .at-table--sticky-first-col tr > :is(:first-child, .at-table__select + *):has(.at-menu[open], [aria-expanded="true"]) {
+    z-index: 3;
   }
 }
 /* Drag and drop (at-drag-handle): the page's script sets the states on rows. The moving row is told apart by its

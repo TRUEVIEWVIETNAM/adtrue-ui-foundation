@@ -139,6 +139,42 @@ Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; b
 </div>
 ```
 
+### Empty table
+
+```html
+<div class="at-table-wrap" data-at-table>
+<table class="at-table">
+<caption class="at-sr-only">Màn hình trong nhóm Hà Nội</caption>
+<thead><tr><th scope="col">Màn hình</th><th scope="col">Nhóm</th><th scope="col">Trạng thái</th><th scope="col" class="at-table__num">Lượt phát</th><th scope="col" class="at-table__actions"><span class="at-sr-only">Thao tác</span></th></tr></thead>
+<tbody><tr><td class="at-table__empty" colspan="5"><div class="at-empty"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg><p class="at-empty__title">Chưa có màn hình nào</p><p class="at-empty__text">Thêm màn hình vào nhóm để bắt đầu phát nội dung.</p><div class="at-empty__actions"><a class="at-btn at-btn--filled" href="#">Thêm màn hình</a></div></div></td></tr></tbody>
+</table>
+</div>
+<div class="at-table-wrap" data-at-table>
+<table class="at-table">
+<caption class="at-sr-only">Kết quả tìm kiếm</caption>
+<thead><tr><th scope="col">Màn hình</th><th scope="col">Trạng thái</th></tr></thead>
+<tbody><tr><td class="at-table__empty" colspan="2">Không có màn hình nào khớp “Vincom”.</td></tr></tbody>
+</table>
+</div>
+```
+
+### Coloured figures
+
+```html
+<div class="at-table-wrap" data-at-table>
+<table class="at-table at-table--striped">
+<caption>Tỉ lệ chia sẻ tháng 11: cột "Vượt (điểm)" dương là công ty phát quá hợp đồng</caption>
+<thead><tr><th scope="col">Công ty</th><th scope="col" class="at-table__num">Hợp đồng</th><th scope="col" class="at-table__num">Đã phát</th><th scope="col" class="at-table__num">Vượt (điểm)</th></tr></thead>
+<tbody>
+<tr><td data-label="Công ty">Vincom Bà Triệu</td><td class="at-table__num" data-label="Hợp đồng">1.240</td><td class="at-table__num" data-label="Đã phát">1.252</td><td class="at-table__num at-table__num--danger" data-label="Vượt (điểm)">+12</td></tr>
+<tr><td data-label="Công ty">Aeon Long Biên</td><td class="at-table__num" data-label="Hợp đồng">980</td><td class="at-table__num" data-label="Đã phát">980</td><td class="at-table__num" data-label="Vượt (điểm)">0</td></tr>
+<tr><td data-label="Công ty">Royal City</td><td class="at-table__num" data-label="Hợp đồng">1.500</td><td class="at-table__num" data-label="Đã phát">1.497</td><td class="at-table__num at-table__num--success" data-label="Vượt (điểm)">-3</td></tr>
+<tr><td data-label="Công ty">Times City</td><td class="at-table__num" data-label="Hợp đồng">860</td><td class="at-table__num" data-label="Đã phát">866</td><td class="at-table__num at-table__num--warning" data-label="Vượt (điểm)">+6</td></tr>
+</tbody>
+</table>
+</div>
+```
+
 ## React
 
 Import from `@adtrue/react`: `DataTable`, `Table`, `TableCaption`, `TableHead`, `TableBody`, `TableRow`, `TableToolbar`, `TableBulkCount`, `TableBulk`, `TableColumns`, `TableColumnToggle`, `TableHeaderCell`, `TableCell`, `TableSelectAll`, `TableSelectRow`, `TableSub`.
@@ -379,6 +415,92 @@ export default function Example() {
 }
 ```
 
+### Empty table (React)
+
+```tsx
+import { Button, DataTable, EmptyState, Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, TableRow } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+
+export default function Example() {
+  return (
+    <>
+      <DataTable>
+        <Table>
+          <TableCaption className="at-sr-only">Màn hình trong nhóm Hà Nội</TableCaption>
+          <TableHead>
+            <TableRow>
+              <TableHeaderCell>Màn hình</TableHeaderCell>
+              <TableHeaderCell>Nhóm</TableHeaderCell>
+              <TableHeaderCell>Trạng thái</TableHeaderCell>
+              <TableHeaderCell kind="num">Lượt phát</TableHeaderCell>
+              <TableHeaderCell kind="actions"><span className="at-sr-only">Thao tác</span></TableHeaderCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            <TableRow>
+              <TableCell kind="empty" colSpan={5}>
+                <EmptyState
+                  icon={<Icon name="device-desktop" size={40} />}
+                  title="Chưa có màn hình nào"
+                  description="Thêm màn hình vào nhóm để bắt đầu phát nội dung."
+                  actions={<Button asChild variant="filled"><a href="#">Thêm màn hình</a></Button>}
+                />
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </DataTable>
+      <DataTable>
+        <Table>
+          <TableCaption className="at-sr-only">Kết quả tìm kiếm</TableCaption>
+          <TableHead>
+            <TableRow>
+              <TableHeaderCell>Màn hình</TableHeaderCell>
+              <TableHeaderCell>Trạng thái</TableHeaderCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            <TableRow>
+              <TableCell kind="empty" colSpan={2}>Không có màn hình nào khớp “Vincom”.</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </DataTable>
+    </>
+  );
+}
+```
+
+### Coloured figures (React)
+
+```tsx
+import { DataTable, Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, TableRow } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <DataTable>
+      <Table className="at-table--striped">
+        <TableCaption>Tỉ lệ chia sẻ tháng 11: cột &quot;Vượt (điểm)&quot; dương là công ty phát quá hợp đồng</TableCaption>
+        <TableHead>
+          <TableRow>
+            <TableHeaderCell>Công ty</TableHeaderCell>
+            <TableHeaderCell kind="num">Hợp đồng</TableHeaderCell>
+            <TableHeaderCell kind="num">Đã phát</TableHeaderCell>
+            <TableHeaderCell kind="num">Vượt (điểm)</TableHeaderCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          <TableRow><TableCell label="Công ty">Vincom Bà Triệu</TableCell><TableCell kind="num" label="Hợp đồng">1.240</TableCell><TableCell kind="num" label="Đã phát">1.252</TableCell><TableCell kind="num" tone="danger" label="Vượt (điểm)">+12</TableCell></TableRow>
+          <TableRow><TableCell label="Công ty">Aeon Long Biên</TableCell><TableCell kind="num" label="Hợp đồng">980</TableCell><TableCell kind="num" label="Đã phát">980</TableCell><TableCell kind="num" label="Vượt (điểm)">0</TableCell></TableRow>
+          <TableRow><TableCell label="Công ty">Royal City</TableCell><TableCell kind="num" label="Hợp đồng">1.500</TableCell><TableCell kind="num" label="Đã phát">1.497</TableCell><TableCell kind="num" tone="success" label="Vượt (điểm)">-3</TableCell></TableRow>
+          <TableRow><TableCell label="Công ty">Times City</TableCell><TableCell kind="num" label="Hợp đồng">860</TableCell><TableCell kind="num" label="Đã phát">866</TableCell><TableCell kind="num" tone="warning" label="Vượt (điểm)">+6</TableCell></TableRow>
+        </TableBody>
+      </Table>
+    </DataTable>
+  );
+}
+```
+
 ### Props of `Table`
 
 | Prop | Type | Required | Description |
@@ -394,8 +516,8 @@ Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying 
 ## Variants
 
 - Modifiers: `at-table--compact`, `at-table--no-stack`, `at-table--striped`, `at-table--bordered`, `at-table--sticky-header`, `at-table--sticky-first-col`, `at-table--sticky-last-col`
-- Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`, `at-table__sub`
-- Also: `at-table-wrap`
+- Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`, `at-table__sub`, `at-table__empty`
+- Also: `at-table-wrap`, `at-table__num--success`, `at-table__num--warning`, `at-table__num--danger`
 
 ## States
 
@@ -407,8 +529,10 @@ Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying 
 - Give the table a <caption> (visually hidden with at-sr-only if needed).
 - Sortable headers carry aria-sort.
 - Row checkboxes have aria-label naming the row.
+- A coloured figure (at-table__num--success|warning|danger) keeps its sign (+12, -3) or a header that says what the colour means: colour never carries the meaning alone.
+- An empty table keeps its header row; the one cell of the empty row is td.at-table__empty with colspan covering every column (it needs no data-label).
 - MUST: `.at-table th` has `scope` — every th needs scope (AT-ARIA-01)
-- MUST: `.at-table:not(.at-table--no-stack) tbody td` has `data-label` — cells need data-label so the phone card layout can label them (AT-ARIA-01)
+- MUST: `.at-table:not(.at-table--no-stack) tbody td:not(.at-table__empty)` has `data-label` — cells need data-label so the phone card layout can label them (AT-ARIA-01)
 
 ## Without JavaScript
 
@@ -419,6 +543,9 @@ Sort headers are links (?sort=…) the server handles, with or without JS. data-
 - Wrong: `<td>Online</td> without data-label`
   Right: `<td data-label="Trạng thái">Online</td>`
   Why: On phones each cell shows its label from data-label.
+- Wrong: `<td class="at-table__num"><span class="at-badge at-badge--danger">+12</span></td>`
+  Right: `<td class="at-table__num at-table__num--danger">+12</td>`
+  Why: Badges are short status labels; a coloured figure keeps the column aligned and still reads as a number.
 - Wrong: `at-table--sticky-first-col on a table whose first data column can be hidden with a column toggle`
   Right: `Keep the first column always visible; with at-table--sticky-header the wrapper becomes a scroll area at most 70vh tall`
   Why: The sticky column follows the markup, not the visible columns; a horizontally scrolling wrapper cannot let the header stick to the page, so it scrolls inside its own area.

@@ -15,6 +15,8 @@ export interface Finding {
   level: "error" | "warn";
   message: string;
   fix: string;
+  /** `check --migrate` only: the function the finding sits in (null outside every function). */
+  scope?: string | null;
 }
 
 const COLOR_LITERAL = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color)\(/i;

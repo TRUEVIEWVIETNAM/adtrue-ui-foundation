@@ -135,6 +135,15 @@ describe("adtrue-ui check --migrate (CLI)", () => {
     expect(r.stderr).toContain("1/2 files clean (50%)");
   });
 
+  it("an AT-MIGRATE-03 warning does not make a file unclean (exit 0, listed as a warning)", () => {
+    const d = mkdtempSync(join(tmpdir(), "at-mig-"));
+    writeFileSync(join(d, "a.inc"), "<?php\n$p = '<div class=\"' . vendor_body_class() . '\">';\n");
+    const r = run("check", d, "--migrate");
+    expect(r.stdout).toContain("AT-MIGRATE-03");
+    expect(r.stderr).toContain("1/1 files clean (100%)");
+    expect(r.status).toBe(0);
+  });
+
   it("--migrate exits 0 and prints 100% on a clean tree", () => {
     const r = run("check", clean, "--migrate");
     expect(r.status).toBe(0);
@@ -287,5 +296,97 @@ describe("--adtrue-* accent and surface variables (B5)", () => {
     expect(to("--adtrue-flat-fill-hover")).toBe("--at-color-surface-hover");
     expect(to("--adtrue-flat-shadow")).toBe("--at-shadow-xs");
     expect(lookup("var", "--adtrue-flat-shadow")!.note).toContain("--at-shadow-md");
+  });
+});
+
+describe("closure markup strings (57)", () => {
+  it("classes in #markup / #prefix strings inside a closure are read", () => {
+    const src = `<?php
+$section = function () use ($x) {
+  return array('#markup' => '<div class="box-header with-border"><h3 class="box-title">' . t('A') . '</h3></div>');
+};
+$form['a'] = array('#prefix' => '<div class="col-md-6">', '#suffix' => '</div>');
+`;
+    const names = legacyFindings("device_form.inc", src).map((f) => f.message);
+    for (const c of ["box-header", "with-border", "box-title", "col-md-6"]) expect(names.some((m) => m.includes(`"${c}"`)), c).toBe(true);
+  });
+});
+
+describe("col- and box- families stop at the old frameworks' own names (57)", () => {
+  it("Bootstrap grid and AdminLTE box parts are legacy", () => {
+    for (const c of ["col-md-6", "col-xs-12", "col-lg-offset-2", "col-sm", "col-4", "box-header", "box-tools", "box-footer", "box-solid"]) expect(lookup("class", c), c).toBeTruthy();
+  });
+  it("a project's own class that only starts with col- or box- is not", () => {
+    for (const c of ["box-find-content", "col-name", "column-list", "box-shadow-card", "col-md-wide"]) expect(lookup("class", c), c).toBeUndefined();
+  });
+});
+
+describe("AT-MIGRATE-03: class lists in other strings (60, 66)", () => {
+  const m3 = (file: string, src: string) => legacyFindings(file, src).filter((f) => f.ruleId === "AT-MIGRATE-03");
+  it("string arrays passed to helpers are read", () => {
+    const f = m3("a.inc", "<?php\n$l = upload_content_link_html($url, t('Huỷ'), array('btn', 'btn-primary'));\n");
+    expect(f.map((x) => x.message).join(" ")).toMatch(/"btn".*"btn-primary"/);
+    expect(f.find((x) => x.message.includes('"btn"'))!.fix).toContain("at-btn");
+    expect(f[0].level).toBe("warn");
+  });
+  it("a concatenated legacy family is reported", () => {
+    expect(m3("a.inc", "<?php\n$o = '<div class=\"col-md-' . $width . '\">';\n")).toHaveLength(1);
+    expect(m3("a.inc", "<?php\n$c = 'col-md-' . $w;\n")).toHaveLength(1);
+  });
+  it("a class attribute built by concatenation is reported as uncheckable", () => {
+    const f = m3("a.inc", "<?php\n$o = '<div class=\"' . $class . ' \">';\n");
+    expect(f).toHaveLength(1);
+    expect(f[0].message).toContain("built by concatenation");
+  });
+  it("no false alarms", () => {
+    expect(m3("a.inc", "<?php\n$o = '<a class=\"at-btn at-btn--' . $v . '\">';\n")).toEqual([]);
+    expect(m3("a.inc", "<?php\n$q = db_select('node', 'n')->fields('n', array('nid', 'title'));\n")).toEqual([]);
+    expect(m3("a.inc", "<?php\n$r = db_query('SELECT 1', array('row'));\n")).toEqual([]);
+    expect(legacyFindings("a.js", "el.className = 'cloud-now-sync ' + box[0];\n")).toEqual([]);
+  });
+  it("a list already read as 'class' => array(…) is reported once, by AT-MIGRATE-01", () => {
+    const f = legacyFindings("a.inc", "<?php\n$e['#attributes'] = array('class' => array('btn', 'btn-primary'));\n");
+    expect(f.map((x) => x.ruleId)).toEqual(["AT-MIGRATE-01", "AT-MIGRATE-01"]);
+  });
+  it("the rule is a migrate warning", () => {
+    expect(ruleById.get("AT-MIGRATE-03")).toMatchObject({ level: "warn", mode: "migrate", category: "migrate" });
+  });
+});
+
+describe("AT-MIGRATE-03 leaves lookups alone", () => {
+  it("array_diff / in_array / str_replace lists are not markup", () => {
+    for (const fn of ["array_diff($c, array('btn', 'btn-primary'))", "in_array($c, array('btn', 'btn-primary'))", "str_replace(array('btn', 'btn-primary'), '', $c)"])
+      expect(legacyFindings("a.inc", `<?php\n$x = ${fn};\n`).filter((f) => f.ruleId === "AT-MIGRATE-03"), fn).toEqual([]);
+  });
+});
+
+describe("AT-MIGRATE-03 stays quiet outside class strings (Cloud scan)", () => {
+  const m3 = (file: string, src: string) => legacyFindings(file, src).filter((f) => f.ruleId === "AT-MIGRATE-03");
+  it("a file name or a cache key built from an old project prefix is not a class", () => {
+    expect(m3("a.inc", "<?php\ndrupal_add_http_header('Content-Disposition', 'attachment; filename=\"adtrue-ai-' . $t . '.csv\"');\n")).toEqual([]);
+    expect(m3("a.js", "var key = 'adtrue-ai-budget-' + cfg.company;\n")).toEqual([]);
+  });
+  it("a class built from literals only (a ternary) is checkable, so not reported", () => {
+    expect(m3("a.js", "return '<li class=\"' + (it === item ? 'is-now' : 'is-skip') + '\">';\n")).toEqual([]);
+    expect(m3("a.inc", "<?php\nreturn '<li class=\"' . ($ok ? 'is-ok' : 'is-no') . '\">';\n")).toEqual([]);
+  });
+  it("a legacy class in that ternary is still reported", () => {
+    const f = legacyFindings("a.inc", "<?php\nreturn '<a class=\"' . ($p ? 'btn btn-primary' : 'at-btn') . '\">';\n");
+    expect(f.map((x) => `${x.ruleId} ${x.message}`)).toEqual(['AT-MIGRATE-01 Legacy class "btn" (bootstrap5).', 'AT-MIGRATE-01 Legacy class "btn-primary" (bootstrap5).']);
+  });
+  it("a helper call or a variable is uncheckable", () => {
+    expect(m3("a.inc", "<?php\n$p = '<div class=\"' . vendor_body_class() . '\">';\n")).toHaveLength(1);
+  });
+});
+
+describe("AT-MIGRATE-03 follows a class variable and Drupal's kept classes", () => {
+  const m3 = (file: string, src: string) => legacyFindings(file, src).filter((f) => f.ruleId === "AT-MIGRATE-03");
+  it("a variable assigned from literals above is read, not reported as uncheckable", () => {
+    expect(m3("a.inc", "<?php\n$class = 'at-field' . ($r ? ' at-field--required' : '');\n$o = '<div class=\"' . $class . '\">';\n")).toEqual([]);
+    expect(legacyFindings("a.inc", "<?php\n$class = 'form-group' . ($r ? ' has-error' : '');\n$o = '<div class=\"' . $class . '\">';\n").map((f) => f.message).join(" ")).toContain('"form-group"');
+    expect(m3("a.js", "var cls = 'at-badge';\nvar h = '<span class=\"' + cls + '\">';\n")).toEqual([]);
+  });
+  it("form-file next to at-upload__input in a list is kept", () => {
+    expect(m3("a.inc", "<?php\n$a = my_classes($attrs, array('at-upload__input', 'form-file'));\n")).toEqual([]);
   });
 });

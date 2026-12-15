@@ -23,11 +23,22 @@ function toRegExp(glob: string): RegExp {
 }
 
 /** Lines of `<cwd>/.adtrue-uiignore`, split at the `[legacy]` header: before it ignore patterns, after it legacy-theme globs. */
-function ignoreFile(cwd: string): { ignore: string[]; legacy: string[] } {
+/** The sections of .adtrue-uiignore: patterns before any header, then under [legacy] and [foreign] (in any order). */
+function ignoreFile(cwd: string): { ignore: string[]; legacy: string[]; foreign: string[] } {
   const file = join(cwd, ".adtrue-uiignore");
   const lines = existsSync(file) ? readFileSync(file, "utf8").split(/\r?\n/) : [];
-  const at = lines.findIndex((l) => l.trim().toLowerCase() === "[legacy]");
-  return at === -1 ? { ignore: lines, legacy: [] } : { ignore: lines.slice(0, at), legacy: lines.slice(at + 1) };
+  const out = { ignore: [] as string[], legacy: [] as string[], foreign: [] as string[] };
+  let section: keyof typeof out = "ignore";
+  for (const l of lines) {
+    const h = /^\s*\[(\w+)\]\s*$/.exec(l);
+    if (h) {
+      const name = h[1].toLowerCase();
+      section = name === "legacy" || name === "foreign" ? name : "ignore";
+      continue;
+    }
+    out[section].push(l);
+  }
+  return out;
 }
 
 /** A path matcher for .gitignore-style patterns (blank lines and `#` comments dropped). */
@@ -65,9 +76,24 @@ export function loadIgnore(cwd: string, extra: string[]): (relPath: string, isDi
  * Files kept only for the old theme while pages move (Drupal's fallback theme): the globs under `[legacy]` in
  * `.adtrue-uiignore`. `check --migrate` counts their findings apart; `check` skips them.
  */
+/** A file matches when its path does, or a folder above it does (so "adminlte/" works as in .gitignore). */
+function fileMatcher(lines: string[]): (relPath: string) => boolean {
+  const match = matcher(lines);
+  return (relPath) => {
+    const parts = relPath.split("\\").join("/").replace(/^\.\//, "").split("/");
+    if (match(parts.join("/"), false)) return true;
+    for (let i = 1; i < parts.length; i++) if (match(parts.slice(0, i).join("/"), true)) return true;
+    return false;
+  };
+}
+
 export function loadLegacy(cwd: string): (relPath: string) => boolean {
-  const match = matcher(ignoreFile(cwd).legacy);
-  return (relPath) => match(relPath, false);
+  return fileMatcher(ignoreFile(cwd).legacy);
+}
+
+/** Files under [foreign]: built on another design system on purpose; skipped by check, counted apart by --migrate. */
+export function loadForeign(cwd: string): (relPath: string) => boolean {
+  return fileMatcher(ignoreFile(cwd).foreign);
 }
 
 /** `adtrue-ui: legacy-theme` in a comment within the first 20 lines marks a legacy-theme file. */

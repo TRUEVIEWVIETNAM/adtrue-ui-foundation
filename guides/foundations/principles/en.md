@@ -42,6 +42,13 @@ One filled button per form, card or page header; the others are default, light o
 <!-- example: one-action -->
 <!-- example: two-main-actions -->
 
+#### Icon-only toolbars
+
+Navigation and related actions are default buttons with a border, joined in an `at-btn-group` (`at-btn--sm` next to a counter); the ⋮ overflow menu is a transparent `at-icon-btn` on its own at the end. Do not line up three transparent icon buttons. Moving between records ("2 / 142") uses the record pager of button-group; `at-pagination` is for numbered pages.
+
+<!-- example: icon-toolbar -->
+<!-- example: icon-toolbar-flat -->
+
 ### Calm density
 
 Controls are 36px high by default (28/32/44/52 exist for special cases), body and table text is 14px, page titles 20–24px, and spacing is a multiple of 4px. Use the size modifiers and tokens, never hand-written sizes.

@@ -31,6 +31,11 @@ const meta: GuideMeta = {
       id: "color-no-variant", file: "color-no-variant.html", title: { vi: "Màu không có biến thể", en: "Colour without a variant" }, kind: "dont", breaks: ["AT-VARIANT-01"],
       why: { vi: "Màu và biến thể là hai trục; thiếu biến thể thì nút không biết vẽ thế nào.", en: "Colour and variant are two axes; without a variant the button does not know how to draw." },
     },
+    { id: "icon-toolbar", file: "icon-toolbar.html", title: { vi: "Điều hướng có viền, ghép nhóm; menu ⋮ trong suốt ở cuối", en: "Outlined, grouped navigation; a transparent ⋮ menu at the end" }, kind: "do" },
+    {
+      id: "icon-toolbar-flat", file: "icon-toolbar-flat.html", title: { vi: "Ba nút icon trong suốt ngang hàng", en: "Three transparent icon buttons in a row" }, kind: "dont", breaks: [],
+      why: { vi: "Ba icon trong suốt như nhau không cho biết nút nào chuyển giữa các bản ghi, nút nào mở menu.", en: "Three equal transparent icons do not say which ones move between records and which one opens a menu." },
+    },
     { id: "density-default", file: "density-default.html", title: { vi: "Cỡ mặc định: control 36px, chữ 14px", en: "Default sizes: 36px controls, 14px text" }, kind: "do" },
     {
       id: "density-cramped", file: "density-cramped.html", title: { vi: "Ép nhỏ bằng style riêng", en: "Squeezed with inline styles" }, kind: "dont",

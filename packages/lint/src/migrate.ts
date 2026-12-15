@@ -13,6 +13,8 @@ interface Prefix {
   from: string;
   kind: "class" | "var" | "icon";
   source: string;
+  /** Optional: the whole name must match this pattern too (keeps a project's own box-… or col-… class out). */
+  match?: string;
   note: string;
 }
 
@@ -25,7 +27,7 @@ for (const e of entries) if (!exact.has(`${e.kind}:${e.from}`)) exact.set(`${e.k
 export function lookup(kind: MigrateEntry["kind"], name: string): MigrateEntry | undefined {
   const hit = exact.get(`${kind}:${name}`);
   if (hit) return hit;
-  const p = prefixes.find((x) => x.kind === kind && name.startsWith(x.from));
+  const p = prefixes.find((x) => x.kind === kind && name.startsWith(x.from) && (!x.match || new RegExp(`^(?:${x.match})$`).test(name)));
   return p ? { from: name, kind, source: p.source, to: null, note: p.note } : undefined;
 }
 
@@ -207,7 +209,136 @@ export function legacyFindings(file: string, raw: string, ctx?: MigrateContext):
   }
   for (const m of text.matchAll(/var\(\s*(--[A-Za-z][\w-]*)/g)) report(m[1], m.index! + m[0].indexOf(m[1]), "var");
   if (!isCss) out.push(...materialFindings(file, text, starts, seen));
+  if (!isCss && !/\.(?:html?|twig|vue|svelte)$/i.test(file)) out.push(...stringListFindings(file, text, starts, seen));
   return out.sort((a, b) => a.line - b.line || a.column - b.column);
+}
+
+const CLASS_WORD = /^[A-Za-z][\w-]*$/;
+/** A legacy class name, or the start of a legacy family ("col-md-", "btn-") when the name ends with "-". */
+function legacyEntry(name: string): MigrateEntry | undefined {
+  if (name.startsWith("at-") && !exact.has(`class:${name}`)) return undefined;
+  if (!name.endsWith("-")) return lookup("class", name);
+  const f = family(name) ?? lookup("class", `${name}1`) ?? lookup("class", `${name}6`);
+  return f && { ...f, from: name };
+}
+
+function warn(file: string, starts: number[], offset: number, message: string, fix: string): Finding {
+  return { file, ...position(starts, offset), ruleId: "AT-MIGRATE-03", level: "warn", message, fix };
+}
+
+/** Name of the function whose argument list holds `at` (scanning back over balanced brackets), or "". */
+function callee(text: string, at: number): string {
+  let depth = 0;
+  for (let i = at - 1; i >= 0 && i > at - 2000; i--) {
+    const c = text[i];
+    if (c === ")" || c === "]") depth++;
+    else if (c === "[") depth--;
+    else if (c === "(") {
+      if (depth === 0) return /([A-Za-z_][\w]*)\s*$/.exec(text.slice(Math.max(0, i - 80), i))?.[1] ?? "";
+      depth--;
+    }
+    else if ((c === ";" || c === "{" || c === "}") && depth === 0) return "";
+  }
+  return "";
+}
+
+/** Literals of the last assignment above `before` to the variable that starts the expression at `from` ($class, cls). */
+function assignedLiterals(text: string, before: number, from: number): { value: string; offset: number }[] {
+  const v = /^\s*(\$?[A-Za-z_][\w]*)\s*(?:[.+;)]|['"]|$)/.exec(text.slice(from, from + 80));
+  if (!v || /^(?:array|t|check_plain|implode|join)$/.test(v[1])) return [];
+  const name = v[1].replace(/\$/g, "\\$");
+  const window = text.slice(Math.max(0, before - 6000), before);
+  let last: RegExpExecArray | null = null;
+  for (const m of window.matchAll(new RegExp(`(?:^|[^\\w$])${name}\\s*=(?!=)`, "g"))) last = m as RegExpExecArray;
+  if (!last) return [];
+  return expressionLiterals(text, Math.max(0, before - 6000) + last.index! + last[0].length);
+}
+
+/** String literals of the expression starting at `from`, up to ". '" / "+ '" (or ";" / end of line) at depth 0. */
+function expressionLiterals(text: string, from: number): { value: string; offset: number }[] {
+  const out: { value: string; offset: number }[] = [];
+  let depth = 0;
+  for (let i = from; i < text.length && i < from + 2000; i++) {
+    const c = text[i];
+    if (c === "'" || c === '"') {
+      const end = stringEnd(text, i);
+      out.push({ value: text.slice(i + 1, end), offset: i + 1 });
+      i = end;
+      continue;
+    }
+    if (c === "(" || c === "[") depth++;
+    else if (c === ")" || c === "]") depth--;
+    else if (depth === 0 && (c === ";" || c === "\n" || ((c === "." || c === "+") && /^[.+]\s*['"]/.test(text.slice(i, i + 20))))) break;
+  }
+  return out;
+}
+
+/**
+ * AT-MIGRATE-03: legacy classes AT-MIGRATE-01 cannot see as classes. String lists passed to a helper
+ * (link_html($u, $t, array('btn', 'btn-primary'))), a legacy family completed by concatenation ('col-md-' . $w),
+ * and class attributes built entirely by concatenation (class="' . $class . '").
+ */
+function stringListFindings(file: string, text: string, starts: number[], seen: Set<number>): Finding[] {
+  const out: Finding[] = [];
+  // Literal lists: array('a', 'b') / ['a', 'b'] whose items are all one-word strings.
+  for (const m of text.matchAll(/\barray\s*\(|\[/g)) {
+    const open = m.index! + m[0].length - 1;
+    const close = closing(text, open);
+    const inner = text.slice(open + 1, close);
+    const items = [...literals(text, open + 1, close)];
+    if (!items.length || inner.replace(/(['"])(?:\\.|(?!\1)[^\\])*\1/g, "").replace(/[\s,]/g, "") !== "") continue;
+    if (!items.every((x) => CLASS_WORD.test(x.value))) continue;
+    // Drupal's own classes the recipe keeps next to an AdTRUE class (form-file next to at-upload__input).
+    const kept = (name: string) => DRUPAL_KEPT_CLASSES[name] && items.some((x) => DRUPAL_KEPT_CLASSES[name].test(x.value));
+    const legacy = items.filter((x) => !seen.has(x.offset) && !kept(x.value) && legacyEntry(x.value));
+    if (!legacy.length || items.some((x) => seen.has(x.offset))) continue;
+    const fn = callee(text, open);
+    // Code that looks legacy names up or strips them (array_diff($classes, array('btn', …))) does not render them.
+    if (/^(?:array_diff\w*|array_intersect\w*|in_array|array_search|array_keys|str_replace|preg_replace|preg_match|strtr)$/i.test(fn)) continue;
+    const named = /class|link|button|btn|attributes/i.test(fn);
+    if (!named && !(legacy.length === items.length && items.length >= 2)) continue;
+    for (const x of legacy) {
+      seen.add(x.offset);
+      const e = legacyEntry(x.value)!;
+      out.push(warn(file, starts, x.offset, `Legacy class "${x.value}" (${e.source}) in a string list; if it ends up in a class attribute, replace it.`, [e.to ? `Use "${e.to}".` : "", e.note].filter(Boolean).join(" ")));
+    }
+  }
+  // A legacy family completed by concatenation: 'col-md-' . $w, '<div class="col-md-' . $w, "btn-" + type.
+  // Only as a whole literal (an old framework's family) or at the end of a class attribute: file names and keys are not classes.
+  for (const m of text.matchAll(/([A-Za-z][\w-]*-)(['"])\s*[.+]/g)) {
+    const at = m.index!;
+    const e = legacyEntry(m[1]);
+    if (!e || seen.has(at)) continue;
+    const open = text.lastIndexOf(m[2], at - 1);
+    const before = open < 0 ? "" : text.slice(open + 1, at);
+    const wholeLiteral = before === "" && !e.source.startsWith("adtrue");
+    if (!wholeLiteral && !/\bclass(?:Name)?\s*=\s*\\?["'][^"'<>]*$/.test(before)) continue;
+    seen.add(at);
+    out.push(warn(file, starts, at, `Legacy class family "${m[1]}…" (${e.source}) completed by concatenation.`, `Build the AdTRUE class instead (${e.to ? `"${e.to}"; ` : ""}${e.note}).`));
+  }
+  // class="' . <expression> . '": the string literals of the expression are its classes; with none, nothing can be checked.
+  for (const m of text.matchAll(/\bclass\s*=\s*\\?(["'])(['"])\s*[.+]/g)) {
+    const at = m.index!;
+    if (seen.has(at)) continue;
+    seen.add(at);
+    let parts = expressionLiterals(text, at + m[0].length);
+    // class="' . $class . '": read the literals of the variable's last assignment above, when there is one.
+    if (!parts.length) parts = assignedLiterals(text, at, at + m[0].length);
+    if (!parts.length) {
+      out.push(warn(file, starts, at, "Class attribute built by concatenation: its classes cannot be checked.", "Build the class list from static strings (array('at-btn', 'at-btn--filled')) so `adtrue-ui check` can read it."));
+      continue;
+    }
+    for (const lit of parts) {
+      for (const w of lit.value.matchAll(/[A-Za-z][\w-]*/g)) {
+        const offset = lit.offset + w.index!;
+        const e = !w[0].endsWith("-") && legacyEntry(w[0]);
+        if (!e || seen.has(offset)) continue;
+        seen.add(offset);
+        out.push(warn(file, starts, offset, `Legacy class "${w[0]}" (${e.source}) in a class built by concatenation.`, [e.to ? `Use "${e.to}".` : "", e.note].filter(Boolean).join(" ")));
+      }
+    }
+  }
+  return out;
 }
 
 /** Material Symbols / Material Icons font classes: the icon name is the element's text. */

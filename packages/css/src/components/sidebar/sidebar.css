@@ -176,6 +176,10 @@
   z-index: var(--at-z-toast);
   min-width: 200px;
   max-width: min(280px, calc(100vw - var(--at-space-8)));
+  /* A long group scrolls inside the flyout instead of running past the viewport. */
+  max-height: calc(100vh - 2 * var(--at-space-2));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   /* Placed 4px from the item; the start margin clears the rest of the rail's padding. */
   margin: 0 0 0 var(--at-space-2);
   padding: var(--at-space-2);
@@ -292,7 +296,8 @@
   }
 }
 /* Plain and host-classed links on the navy sidebar take its text colour (the link token is too dark there). */
-.at-sidebar a:not([class^="at-"], [class*=" at-"]) {
+/* One class is kept so a host a {} rule cannot put a dark link colour on the navy bar. */
+.at-sidebar :where(a:not([class^="at-"], [class*=" at-"])) {
   color: inherit;
   text-decoration: underline;
 }

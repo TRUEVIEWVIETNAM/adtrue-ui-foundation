@@ -16,6 +16,7 @@ Page through a list; on phones only “Page 3 / 12” and two buttons.
 ## Do not use when
 
 - A few items (show them all)
+- Moving between single records (item 2 of 142): use the record pager of button-group
 
 ## HTML
 
@@ -66,6 +67,24 @@ Page through a list; on phones only “Page 3 / 12” and two buttons.
   </ol>
   <span class="at-pagination__summary">Trang 1 / 5</span>
   <a class="at-pagination__next" href="?search=LED&amp;page=2" aria-label="Trang sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></a>
+</nav>
+```
+
+### Start-aligned
+
+```html
+<nav class="at-pagination at-pagination--start" aria-label="Phân trang">
+  <a class="at-pagination__prev" href="?page=2" aria-label="Trang trước"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-left"/></svg></a>
+  <ol class="at-pagination__list">
+    <li><a class="at-pagination__page" href="?page=1">1</a></li>
+    <li><span class="at-pagination__ellipsis" aria-hidden="true">…</span></li>
+    <li><a class="at-pagination__page" href="?page=3" aria-current="page">3</a></li>
+    <li><a class="at-pagination__page" href="?page=4">4</a></li>
+    <li><span class="at-pagination__ellipsis" aria-hidden="true">…</span></li>
+    <li><a class="at-pagination__page" href="?page=12">12</a></li>
+  </ol>
+  <span class="at-pagination__summary" data-at-longtext>Trang 3 / 12</span>
+  <a class="at-pagination__next" href="?page=4" aria-label="Trang sau"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></a>
 </nav>
 ```
 
@@ -131,6 +150,30 @@ export default function Example() {
 }
 ```
 
+### Start-aligned (React)
+
+```tsx
+import { Pagination, PaginationEllipsis, PaginationList, PaginationNext, PaginationPage, PaginationPrev, PaginationSummary } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Pagination aria-label="Phân trang" align="start">
+      <PaginationPrev href="?page=2" label="Trang trước" />
+      <PaginationList>
+        <PaginationPage href="?page=1">1</PaginationPage>
+        <PaginationEllipsis />
+        <PaginationPage href="?page=3" current>3</PaginationPage>
+        <PaginationPage href="?page=4">4</PaginationPage>
+        <PaginationEllipsis />
+        <PaginationPage href="?page=12">12</PaginationPage>
+      </PaginationList>
+      <PaginationSummary data-at-longtext="">Trang 3 / 12</PaginationSummary>
+      <PaginationNext href="?page=4" label="Trang sau" />
+    </Pagination>
+  );
+}
+```
+
 ### Props of `Pagination`
 
 | Prop | Type | Required | Description |
@@ -141,12 +184,13 @@ export default function Example() {
 | `hrefFor` | `(page: number) => string` | no | URL of a page; keep the list's other query parameters (filters, sort), e.g. (p) => `?q=${q}&page=${p}`. Default `?page=N`. |
 | `labels` | `{ prev: string; next: string; summary: (page: number, count: number) => string; }` | no |  |
 | `size` | `"sm" \| "md" \| "lg"` | no | Page buttons: sm 28px, md 32px (default), lg 36px. |
+| `align` | `"end" \| "start"` | no | start: keep to the left at every width (a floating button sits in the bottom-right corner). Default end. |
 
 Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-pagination--sm`, `at-pagination--lg`
+- Modifiers: `at-pagination--sm`, `at-pagination--lg`, `at-pagination--start`
 - Elements: `at-pagination__prev`, `at-pagination__next`, `at-pagination__list`, `at-pagination__page`, `at-pagination__ellipsis`, `at-pagination__summary`
 
 ## States

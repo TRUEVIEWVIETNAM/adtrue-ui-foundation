@@ -23,6 +23,10 @@ const SPEC_6 = {
   cloudBatch2C: ["drag-handle"],
   // Same spec, group D (D2).
   cloudBatch2D: ["schedule"],
+  // AdTRUE Cloud feedback batch 3 (spec 2026-12-15-cloud-feedback-batch3-design.md, group B, item 61).
+  cloudBatch3B: ["metric"],
+  // Group E (spec 2026-12-15-cloud-feedback-batch3e-design.md): quick filter (pilot proposal, item 70), 76, 78.
+  cloudBatch3E: ["quick-filter", "section-nav", "swatch"],
   agent: ["message", "prose", "code-block", "tool-call", "attachment", "file-card", "proposal", "suggestions", "feedback", "composer", "conversation-list", "chat"],
 };
 

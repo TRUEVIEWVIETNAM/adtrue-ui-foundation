@@ -39,8 +39,8 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.at-radio__input:checked + .at-radio__box,
-.at-radio__input:indeterminate + .at-radio__box {
+/* No :indeterminate: radios have no mixed state, and every radio of an unchecked group matches it. */
+.at-radio__input:checked + .at-radio__box {
   border-color: var(--at-color-primary);
   background-color: var(--at-color-primary);
 }

@@ -22,11 +22,11 @@ export default defineComponent({
   "avoid": {
     "vi": [
       "Thẻ số liệu tô màu riêng từng ô",
-      "Trong thân at-card thường (dải tự vẽ khung, ra viền đôi); trong thẻ thì dùng at-card--flush, dải sẽ bỏ khung"
+      "Trong thân at-card thường (dải tự vẽ khung, ra viền đôi); trong thẻ thì dùng at-card--flush, dải sẽ bỏ khung; một con số lớn trong thẻ thì dùng at-metric"
     ],
     "en": [
       "Separately colored stat tiles",
-      "Inside a padded at-card body (the strip draws its own frame: double border); in a card use at-card--flush and the strip drops its frame"
+      "Inside a padded at-card body (the strip draws its own frame: double border); in a card use at-card--flush and the strip drops its frame; for one large figure in a card use metric"
     ]
   },
   "root": "at-stats",
