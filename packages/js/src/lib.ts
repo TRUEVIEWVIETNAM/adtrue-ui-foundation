@@ -48,4 +48,4 @@ export { alert, confirm, type AlertOptions, type ConfirmOptions } from "./confir
 export { fold } from "./text";
 export { ringPath } from "./ring";
 export { COLOR_SCHEME_KEY, colorSchemeScript, getColorScheme, setColorScheme, type ColorScheme } from "./scheme";
-export const version = "1.17.0";
+export const version = "1.17.1";

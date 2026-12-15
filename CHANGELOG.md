@@ -10,6 +10,13 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.17.1 (2026-12-15)
+
+Thanh cuộn của sidebar cùng màu sidebar.
+
+- **Sidebar (`sidebar.css`):** thanh cuộn của sidebar, menu và flyout có rãnh màu `--at-color-sidebar-bg` và con trượt màu `--at-color-sidebar-text-muted` (`scrollbar-color`, kế thừa xuống các phần tử con). Trước đây trình duyệt vẽ rãnh xám sáng, thành một dải sáng trên nền navy. Sản phẩm không cần sửa markup.
+- Hai test trình duyệt hay chập chờn trên CI (sự kiện của dialog, vị trí lịch khoảng ngày) giờ chờ listener và vị trí cuối trước khi kiểm tra.
+
 ## 1.17.0 (2026-12-15)
 
 Đợt 3 góp ý từ việc migrate AdTRUE Cloud (mục 16, 42, 43, 51–82): sửa lỗi bố cục và overlay, thêm component cho màn danh sách và cài đặt (quick filter, section nav, swatch, metric), checker đọc được nhiều code Drupal hơn, tài liệu chỉ rõ khi nào dùng tabs, segmented hay quick filter.

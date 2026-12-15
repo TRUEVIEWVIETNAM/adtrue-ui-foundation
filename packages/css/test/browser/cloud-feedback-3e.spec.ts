@@ -121,9 +121,9 @@ test.describe("the range calendar opens from the field and nothing covers it (77
     const pop = page.locator("#dr .at-daterange__popover");
     await expect(pop).toBeVisible();
     await expect(pop).toHaveAttribute("data-at-placed", "");
-    const p = await box(page, "#dr .at-daterange__popover");
     const f = await box(page, "#dr");
-    expect(p.x).toBeGreaterThanOrEqual(f.x - 1);
+    // autoUpdate may place it again once layout settles: wait for the final position, not the first frame.
+    await expect.poll(async () => (await box(page, "#dr .at-daterange__popover")).x).toBeGreaterThanOrEqual(f.x - 1);
     expect(await onTop(page, "#dr .at-daterange__popover")).toBe(true);
   });
 
@@ -428,4 +428,17 @@ test("time picker: a click on the label focuses the field without opening the li
   await expect(page.locator("#tp-1")).toBeFocused();
   await page.locator("#tp-1").click();
   await expect(page.locator('.at-timepicker [role="listbox"]').first()).toBeVisible();
+});
+
+test("sidebar scrollbars are drawn on the sidebar navy, not the browser's light track", async ({ page }) => {
+  await open(page, "sidebar", "basic.html", 1280);
+  const r = await page.locator(".at-sidebar").first().evaluate((el) => {
+    const bg = getComputedStyle(el).backgroundColor;
+    const nav = el.querySelector(".at-sidebar__nav") ?? el;
+    return { bg, own: getComputedStyle(el).scrollbarColor, nav: getComputedStyle(nav).scrollbarColor };
+  });
+  for (const v of [r.own, r.nav]) {
+    expect(v).not.toBe("auto");
+    expect(v.endsWith(r.bg)).toBe(true);
+  }
 });
