@@ -1,7 +1,7 @@
 {
   "$meta": {
-    "generated": "tools/ai-gen; do not edit; version 1.17.2",
-    "version": "1.17.2"
+    "generated": "tools/ai-gen; do not edit; version 1.18.0",
+    "version": "1.18.0"
   },
   "components": {
     "divider": {

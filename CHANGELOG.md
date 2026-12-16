@@ -10,6 +10,38 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.18.0 (2026-12-15)
+
+Đợt 3 góp ý từ việc migrate AdTRUE Cloud, nhóm G và H (mục 83–92): component chọn nhanh điền sẵn ô của form, drawer và dialog không để trang phía sau cuộn theo, `at-tabs--pills` không còn khuyên dùng, checker có cách viết sạch cho class ghép.
+
+**Thay đổi giao diện**
+
+- `at-quick-filter` trên điện thoại (dưới 768px) mặc định là một hàng vuốt ngang, không còn xuống nhiều dòng (8 mục trước đây cao khoảng 300px). Muốn giữ cách cũ thì thêm `at-quick-filter--wrap`. Hàng có menu "Thêm" (`__more`) vẫn xuống dòng để menu không bị cắt. `--scroll` vẫn nhận nhưng không còn cần. (85)
+- Drawer mở dạng modal giữ header và footer trong khung nhìn, chỉ phần thân cuộn, kể cả khi một `<form>` bọc cả ba. (91)
+
+**Component mới**
+
+- `at-preset` (React `Preset`, `PresetItem`; behavior `preset`): hàng nút điền sẵn giá trị hay dùng cho một hoặc vài ô của form ("7 ngày tới", "Sáng", "T2–T6"). Mỗi nút mang `data-at-preset-values` (JSON, khoá là `name` của ô trong form gần nhất); bấm thì đặt giá trị qua API của date picker, time picker, date range, multi-select, combobox khi ô thuộc các component đó, phát `input` / `change` và `at:apply` (React `onApply`). `aria-pressed` theo giá trị đang có trong ô, kể cả khi sửa tay. Nút viền 36px (`--sm` 32px, `--tiles` 52px, điện thoại 44px), nút đang khớp nền tím nhạt và dấu check; dòng phụ `__hint` ghi giá trị sẽ điền. Không JS thì khối ẩn. (88)
+
+**CSS**
+
+- Khoá cuộn trang: khi `at-dialog` hoặc `at-drawer` đang mở dạng modal, trang không cuộn (`overflow: hidden`, giữ chỗ thanh cuộn); dialog và thân drawer có `overscroll-behavior: contain`. Pilot có thể bỏ rule `html:has(dialog:modal)` tự viết. (92)
+- `--at-swatch` nhận màu bất kỳ (mã hex đã lưu trong dữ liệu cũ); biến mới `--at-swatch-on` đổi màu dấu check trên màu sáng. Ví dụ "Custom colours", React `SwatchOption.on`. (86)
+- `at-metric__hint`: dòng ghi chú trung tính dưới số (React `hint`). Thẻ là link (`a.at-card`, React `<Card as="a" href>`) không gạch chân, có hover và vòng focus. Ví dụ "Clickable metric with a note". (87)
+- `at-tabs--pills` không còn khuyên dùng từ 1.18, CSS vẫn chạy tới 2.0: bỏ ví dụ Pills và các chỗ gợi ý "or pills". Khoảng hoặc kiểu xem dùng segmented, bộ lọc danh sách dùng quick filter, điền form dùng preset. Meta component có trường mới `deprecated`, hiện trên trang docs và trong `ai/components/*.md`. (89)
+
+**Checker (`@adtrue/lint`)**
+
+- Rule mới **AT-TABS-01** (warn): `at-tabs--pills`, tab có `aria-pressed`, tabs trong `role="group"`. (89)
+- AT-CLASS-01 chỉ xét tên class thật: regex trong PHP (`class="at-tabs__tab([^"]*)"`) không còn bị báo. (83)
+- AT-MIGRATE-03: chuỗi trong phép so sánh (`$choice === 'card'`) không bị đọc thành class; `check_plain($class)`, `implode(' ', $c)` đọc phép gán của biến; helper có thẻ docblock `@adtrue-ui-classes` (cùng file hoặc bất kỳ file nào trong project) được coi là đã kiểm; gợi ý sửa ghi ba cách viết sạch. (84)
+- AT-COLOR-01 không báo màu trong `--at-swatch` / `--at-swatch-on`. (86)
+
+**Tài liệu**
+
+- Pattern list và kịch bản Filter: hàng lọc chỉ có ô tìm và tối đa hai bộ lọc; phần còn lại sau nút "Bộ lọc khác (n)", popover tới bốn ô, drawer từ năm ô (ví dụ "Filters in a drawer"). (90, 91)
+- Decision tree: điền form = preset; chọn một khung giờ để xem: tối đa 5 dùng segmented, nhiều hơn dùng quick filter. Tabs, segmented, quick filter và chip trỏ sang preset; guide Forms có quy tắc về giá trị hay dùng của một ô.
+
 ## 1.17.2 (2026-12-15)
 
 Lịch và danh sách thả xuống không còn lóe ở mép trái màn hình khi mở.
