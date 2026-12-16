@@ -47,6 +47,7 @@ export default defineComponent({
     "at-timeline__item--info"
   ],
   "modifiers": [],
+  "requiredStates": ["empty", "skeleton", "error"],
   "states": [],
   "aria": [],
   "parents": [],

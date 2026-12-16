@@ -193,6 +193,8 @@ Also accepts: `HTMLAttributes<HTMLUListElement>` (passed to the underlying eleme
 
 - No special states.
 
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - With JS: role=tree/treeitem/group, aria-expanded, aria-level; Arrow keys move, Right/Left expand/collapse.

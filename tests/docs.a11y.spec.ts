@@ -7,6 +7,8 @@ const PAGES = [
   "/",
   "/foundations/colors/",
   "/foundations/typography/",
+  "/foundations/states/",
+  "/vi/foundations/states/",
   "/foundations/spacing/",
   "/foundations/icons/",
   "/ai/",

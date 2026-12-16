@@ -47,6 +47,7 @@ export default defineComponent({
     "at-stats__delta--up",
     "at-stats__delta--down"
   ],
+  "requiredStates": ["empty", "skeleton", "error"],
   "states": [],
   "aria": [],
   "parents": [],

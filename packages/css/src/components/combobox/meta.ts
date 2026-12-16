@@ -54,6 +54,7 @@ export default defineComponent({
   "behavior": "combobox",
   "noJs": "<input list> with a <datalist> gives native suggestions. A select.at-combobox__native stays a plain <select> and submits the same value.",
   "modifiers": [],
+  "requiredStates": ["loading"],
   "states": [],
   "parents": [],
   "mistakes": [],

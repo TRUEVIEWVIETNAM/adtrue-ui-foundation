@@ -84,6 +84,8 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">` (passed t
 
 - No special states.
 
+Missing states: disabled, loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Always give an aria-label; add a tooltip when the icon is not obvious.

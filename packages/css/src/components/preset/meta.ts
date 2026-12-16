@@ -71,9 +71,10 @@ export default defineComponent({
     "tiles",
     "inline"
   ],
+  "stateExemptions": [{ "id": "readonly", "reason": {"vi": "Nút điền sẵn không mang giá trị riêng; ô được điền mới chỉ đọc.", "en": "Preset buttons hold no value of their own; the filled field is the one that is read-only."} },{ "id": "invalid", "reason": {"vi": "Nút điền sẵn không mang giá trị riêng; ô được điền mới báo lỗi.", "en": "Preset buttons hold no value of their own; the filled field shows the error."} }],
   "states": [
     {
-      "attr": "aria-pressed",
+      "id": "selected", "attr": "aria-pressed",
       "values": [
         "true",
         "false"
@@ -81,7 +82,7 @@ export default defineComponent({
       "meaning": "The fields hold this button's values (set by @adtrue/js)"
     },
     {
-      "attr": "disabled",
+      "id": "disabled", "attr": "disabled",
       "values": [
         ""
       ],

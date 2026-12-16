@@ -84,7 +84,7 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
-- `data-state` = `streaming` / `error`: streaming: the answer is still arriving (blinking caret); error: the answer failed (meta says so in text)
+- **custom**: `data-state` = `streaming` / `error`: streaming: the answer is still arriving (blinking caret); error: the answer failed (meta says so in text)
 
 ## Accessibility
 

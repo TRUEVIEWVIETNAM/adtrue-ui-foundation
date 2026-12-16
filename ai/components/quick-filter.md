@@ -207,8 +207,10 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "onChange">` (passed to the und
 
 ## States
 
-- `aria-current` = `page`: Selected filter (links)
-- `aria-pressed` = `true` / `false`: Selected filter (buttons)
+- **selected**: `aria-current` = `page`: Selected filter (links)
+- **selected**: `aria-pressed` = `true` / `false`: Selected filter (buttons)
+
+Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

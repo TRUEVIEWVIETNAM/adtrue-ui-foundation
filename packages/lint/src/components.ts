@@ -1,8 +1,8 @@
 import { parseHTML } from "linkedom";
-import { allClasses, components, satisfies, type ComponentMeta } from "@adtrue/css/registry";
+import { allClasses, BANNED_STATE_MODIFIERS, components, satisfies, stateSpec, type ComponentMeta, type StateId } from "@adtrue/css/registry";
 
 export interface ComponentFinding {
-  ruleId: "AT-CLASS-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01" | "AT-TOPBAR-01" | "AT-TABS-01";
+  ruleId: "AT-CLASS-01" | "AT-STATE-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01" | "AT-TOPBAR-01" | "AT-TABS-01";
   offset: number;
   message?: string;
   fix?: string;
@@ -30,7 +30,17 @@ function suggest(cls: string): string | undefined {
   return best;
 }
 
-/** AT-CLASS-01 on class / className attribute strings (static only). */
+/** Modifier name → canonical state, for AT-STATE-01 (spec 2026-12-16-state-framework-design.md). */
+const STATE_ALIAS: Record<string, StateId> = { error: "invalid", active: "selected" };
+
+/** The canonical state an unknown `at-x--<state>` class tries to draw, if any. */
+function stateOfModifier(cls: string): StateId | undefined {
+  const m = /--([a-z]+)$/.exec(cls);
+  if (!m || !(BANNED_STATE_MODIFIERS.includes(m[1]) || m[1] === "warning" || m[1] === "success")) return undefined;
+  return STATE_ALIAS[m[1]] ?? (m[1] as StateId);
+}
+
+/** AT-CLASS-01 (and AT-STATE-01 for state-like modifiers) on class / className attribute strings (static only). */
 export function checkClasses(text: string): ComponentFinding[] {
   const out: ComponentFinding[] = [];
   for (const m of text.matchAll(/(?<![\w-])(?:class|className)\s*=\s*(["'])([^"'{}$<>]*?)\1/g)) {
@@ -38,8 +48,16 @@ export function checkClasses(text: string): ComponentFinding[] {
     for (const cls of m[2].split(/(\s+)/)) {
       // Only class names: at-tabs__tab([^ (a regular expression in PHP) or at-x$1 is not a class someone wrote.
       if (/^at-[a-z0-9_-]+$/.test(cls) && !known.has(cls)) {
-        const s = suggest(cls);
-        out.push({ ruleId: "AT-CLASS-01", offset: pos, message: `Unknown AdTRUE UI class "${cls}".`, fix: s ? `Did you mean "${s}"?` : undefined });
+        const state = stateOfModifier(cls);
+        const attrs = state ? stateSpec(state)?.attrs : undefined;
+        if (state && attrs) {
+          const spec = stateSpec(state)!;
+          const use = spec.values ? attrs.map((a) => `${a}="${spec.values![0]}"`) : attrs;
+          out.push({ ruleId: "AT-STATE-01", offset: pos, message: `"${cls}" draws a state with a class.`, fix: `Use ${use.join(" or ")} instead.` });
+        } else {
+          const s = suggest(cls);
+          out.push({ ruleId: "AT-CLASS-01", offset: pos, message: `Unknown AdTRUE UI class "${cls}".`, fix: s ? `Did you mean "${s}"?` : undefined });
+        }
       }
       pos += cls.length;
     }

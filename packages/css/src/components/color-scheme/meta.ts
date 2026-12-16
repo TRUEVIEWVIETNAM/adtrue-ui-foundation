@@ -45,7 +45,7 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "data-scheme",
+      "id": "custom", "attr": "data-scheme",
       "values": [
         "light",
         "dark",
@@ -54,7 +54,7 @@ export default defineComponent({
       "meaning": "Scheme the user picked, set on the root by JS; the trigger shows its icon"
     },
     {
-      "attr": "aria-checked",
+      "id": "selected", "attr": "aria-checked",
       "values": [
         "true",
         "false"

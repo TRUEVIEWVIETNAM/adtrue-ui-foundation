@@ -77,7 +77,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "defaultValue">` (passed to 
 
 ## States
 
-- `aria-pressed` = `true` / `false`: The current vote (at most one pressed)
+- **selected**: `aria-pressed` = `true` / `false`: The current vote (at most one pressed)
 
 ## Accessibility
 

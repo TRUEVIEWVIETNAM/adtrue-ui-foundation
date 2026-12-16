@@ -120,6 +120,8 @@ Also accepts: `FieldsetHTMLAttributes<HTMLFieldSetElement>` (passed to the under
 
 - No special states.
 
+Missing states: disabled, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Native <fieldset> + <legend> names the group for screen readers.

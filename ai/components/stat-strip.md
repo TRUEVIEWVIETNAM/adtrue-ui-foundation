@@ -95,6 +95,8 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 - No special states.
 
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - A <dl>: label in <dt>, value and change in <dd>.

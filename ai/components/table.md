@@ -521,8 +521,10 @@ Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying 
 
 ## States
 
-- `aria-sort` = `none` / `ascending` / `descending`: Sort state of a column
-- `aria-selected` = `true`: Selected row (set by JS)
+- **custom**: `aria-sort` = `none` / `ascending` / `descending`: Sort state of a column
+- **selected**: `aria-selected` = `true`: Selected row (set by JS)
+
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

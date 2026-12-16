@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
-import { components } from "@adtrue/css/registry";
+import { components, stateDebt } from "@adtrue/css/registry";
 import Demo from "./Demo.astro";
 import { guidePath, guides, href } from "./guides";
 
@@ -119,11 +119,14 @@ const mantine = c.mantine && { name: c.mantine.split("/").pop()!.split("-").map(
 )}
 {section === "states" && (c.states.length ? (
   <div class="at-doc-scroll" tabindex="0" role="region" aria-label={L.states}>
-    <table class="at-doc-table"><thead><tr><th>{L.attr}</th><th>{L.meaning}</th></tr></thead>
-      <tbody>{c.states.map((s) => <tr><td><code>{s.attr}{s.values ? `="${s.values.join(" | ")}"` : ""}</code></td><td>{s.meaning}</td></tr>)}</tbody>
+    <table class="at-doc-table"><thead><tr><th>State</th><th>{L.attr}</th><th>{L.meaning}</th></tr></thead>
+      <tbody>{c.states.map((s) => <tr><td><code>{s.id}</code></td><td><code>{s.attr}{s.values ? `="${s.values.join(" | ")}"` : ""}</code></td><td>{s.meaning}</td></tr>)}</tbody>
     </table>
   </div>
 ) : <p>{L.none}</p>)}
+{section === "states" && stateDebt(c).missing.length > 0 && (
+  <p><strong>{lang === "vi" ? "Còn thiếu" : "Missing"}: {stateDebt(c).missing.join(", ")}</strong> — <a href={`${base}${lang === "vi" ? "/vi" : ""}/foundations/states/`}>States</a></p>
+)}
 {section === "a11y" && (
   <ul>
     {c.a11y.map((a) => <li>{a}</li>)}

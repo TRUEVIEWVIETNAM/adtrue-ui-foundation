@@ -123,8 +123,10 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
-- `aria-current` = `page`: Active tab without JS
-- `aria-selected` = `true` / `false`: Active tab with JS
+- **selected**: `aria-current` = `page`: Active tab without JS
+- **selected**: `aria-selected` = `true` / `false`: Active tab with JS
+
+Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

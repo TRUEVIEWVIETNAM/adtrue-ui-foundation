@@ -1,0 +1,25 @@
+---
+title: States
+description: The attribute for every state, which states each group must have, and what each component still lacks.
+---
+import StateGrid from '../../../components/StateGrid.astro';
+
+A state is an HTML or ARIA attribute, never a class: write `aria-invalid="true"`, not `at-input--error` (rule AT-STATE-01). Use exactly the markup below. When a component lacks a state you need, report the gap instead of drawing it yourself.
+
+## State vocabulary
+
+<StateGrid lang="en" part="vocabulary" />
+
+Interaction states (`:hover`, `:focus-visible`, `:active`) are pseudo-classes and are not declared per component.
+
+## Required by group
+
+A component may add required states or exempt one with a reason.
+
+<StateGrid lang="en" part="matrix" />
+
+## Component × state
+
+✓ the component has the state (opens its States section) · **Missing** required but not built yet · Exempt does not apply, with the reason · empty: not required.
+
+<StateGrid lang="en" part="grid" />

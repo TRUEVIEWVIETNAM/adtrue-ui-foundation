@@ -54,14 +54,14 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "aria-invalid",
+      "id": "invalid", "attr": "aria-invalid",
       "values": [
         "true"
       ],
       "meaning": "Value has an error"
     },
     {
-      "attr": "disabled",
+      "id": "disabled", "attr": "disabled",
       "meaning": "Not editable"
     }
   ],

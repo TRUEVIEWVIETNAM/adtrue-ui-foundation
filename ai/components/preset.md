@@ -226,8 +226,8 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
-- `aria-pressed` = `true` / `false`: The fields hold this button's values (set by @adtrue/js)
-- `disabled` = ``: Not available; the hint says why
+- **selected**: `aria-pressed` = `true` / `false`: The fields hold this button's values (set by @adtrue/js)
+- **disabled**: `disabled` = ``: Not available; the hint says why
 
 ## Accessibility
 

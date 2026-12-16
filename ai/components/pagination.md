@@ -197,6 +197,8 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 - No special states.
 
+Missing states: disabled, selected (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Mark the current page with aria-current="page".

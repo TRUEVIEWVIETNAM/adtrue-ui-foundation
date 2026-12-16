@@ -40,7 +40,7 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "aria-current",
+      "id": "selected", "attr": "aria-current",
       "values": [
         "page"
       ],

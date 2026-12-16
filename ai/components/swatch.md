@@ -166,6 +166,8 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "onChange" | "d
 
 - No special states.
 
+Missing states: disabled, readonly (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - A fieldset with a legend; every swatch has its colour name in at-swatch__label (hidden visually unless at-swatch--labelled), so screen readers say "Purple, radio, 1 of 8".

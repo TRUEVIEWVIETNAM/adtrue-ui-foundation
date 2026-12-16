@@ -45,9 +45,10 @@ export default defineComponent({
     "size",
     "remove"
   ],
+  "requiredStates": ["loading"],
   "states": [
     {
-      "attr": "data-state",
+      "id": "custom", "attr": "data-state",
       "values": [
         "dragover"
       ],

@@ -218,6 +218,8 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onToggle">` (passed to 
 
 - No special states.
 
+Missing states: disabled, selected (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Icon-only controls need aria-label.

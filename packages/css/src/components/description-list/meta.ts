@@ -39,6 +39,7 @@ export default defineComponent({
     "detail"
   ],
   "modifiers": [],
+  "requiredStates": ["empty", "skeleton", "error"],
   "states": [],
   "aria": [],
   "parents": [],

@@ -123,3 +123,31 @@ describe("generateAi", () => {
     }
   });
 });
+
+describe("states (spec 2026-12-16-state-framework)", () => {
+  it("writes foundations/states.md with vocabulary, matrix and debt", () => {
+    const md = files["foundations/states.md"];
+    expect(md).toContain("# States");
+    expect(md).toContain("data-validation");
+    expect(md).toContain("| input |");
+    expect(md).toContain("## Missing today");
+  });
+
+  it("component files name canonical states and list what is missing", () => {
+    expect(files["components/input.md"]).toContain("Missing states:");
+    expect(files["components/input.md"]).toContain("readonly");
+    expect(files["components/input.md"]).toContain("**invalid**");
+    expect(files["components/button-group.md"]).not.toContain("Missing states:");
+  });
+
+  it("components.json carries state ids and missingStates", () => {
+    const json = JSON.parse(files["components.json"]);
+    expect(json.components.input.missingStates).toContain("readonly");
+    expect(json.components.input.states[0].id).toBeTruthy();
+  });
+
+  it("llms.txt points at states.md and rules.md has AT-STATE-01", () => {
+    expect(files["llms.txt"]).toContain("foundations/states.md");
+    expect(files["rules.md"]).toContain("AT-STATE-01");
+  });
+});

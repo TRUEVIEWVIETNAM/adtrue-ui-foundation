@@ -75,6 +75,8 @@ Also accepts: `Omit<FormHTMLAttributes<HTMLFormElement>, "role">` (passed to the
 
 - No special states.
 
+Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - role="search" landmark with a name: name the role="search" form itself (aria-label); the input may repeat the same name. AT-ARIA-01 checks the form.

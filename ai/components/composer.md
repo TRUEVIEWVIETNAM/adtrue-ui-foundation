@@ -110,7 +110,7 @@ Also accepts: `Omit<FormHTMLAttributes<HTMLFormElement>, "onSubmit">` (passed to
 
 ## States
 
-- `data-state` = `running`: The assistant is answering: Send is replaced by Stop and Enter does not send
+- **custom**: `data-state` = `running`: The assistant is answering: Send is replaced by Stop and Enter does not send
 
 ## Accessibility
 

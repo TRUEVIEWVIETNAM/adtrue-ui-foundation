@@ -42,7 +42,7 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "data-state",
+      "id": "custom", "attr": "data-state",
       "values": [
         "streaming",
         "error"

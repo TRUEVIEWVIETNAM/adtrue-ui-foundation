@@ -56,6 +56,7 @@ export default defineComponent({
     "lg",
     "xl"
   ],
+  "requiredStates": ["loading"],
   "states": [],
   "parents": [],
   "mistakes": [],

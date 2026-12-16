@@ -93,6 +93,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "va
 
 - No special states.
 
+Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Each tag has a remove button named "Bỏ <tag>".

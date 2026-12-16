@@ -19,6 +19,7 @@
       ],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-divider--vertical",
@@ -82,6 +83,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "custom",
           "attr": "data-state",
           "values": [
             "open",
@@ -90,6 +92,7 @@
           "meaning": "Mobile drawer open (set by JS); without JS the sidebar opens via :target"
         },
         {
+          "id": "custom",
           "attr": "data-collapsed",
           "values": [
             "true",
@@ -98,6 +101,7 @@
           "meaning": "Desktop sidebar collapsed to rail (set by JS and persisted in localStorage \"at-sidebar-collapsed\"; set by server from cookie to prevent flicker; control with data-at-persist)"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-shell__main",
@@ -222,12 +226,16 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "selected",
           "attr": "aria-current",
           "values": [
             "page"
           ],
           "meaning": "The active item"
         }
+      ],
+      "missingStates": [
+        "disabled"
       ],
       "aria": [
         {
@@ -330,6 +338,10 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "selected"
+      ],
       "aria": [
         {
           "selector": ".at-topbar__menu, .at-topbar__action, .at-topbar__search",
@@ -467,6 +479,7 @@
       ],
       "states": [
         {
+          "id": "custom",
           "attr": "data-scheme",
           "values": [
             "light",
@@ -476,6 +489,7 @@
           "meaning": "Scheme the user picked, set on the root by JS; the trigger shows its icon"
         },
         {
+          "id": "selected",
           "attr": "aria-checked",
           "values": [
             "true",
@@ -483,6 +497,9 @@
           ],
           "meaning": "Set on each menuitemradio by JS"
         }
+      ],
+      "missingStates": [
+        "disabled"
       ],
       "aria": [
         {
@@ -570,6 +587,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "selected",
           "attr": "aria-current",
           "values": [
             "page"
@@ -577,6 +595,7 @@
           "meaning": "Current page (last item)"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-breadcrumb",
@@ -649,6 +668,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -688,6 +708,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -738,6 +759,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -805,6 +827,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -896,10 +919,12 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "disabled",
           "attr": "disabled",
           "meaning": "Not available"
         },
         {
+          "id": "loading",
           "attr": "aria-busy",
           "values": [
             "true"
@@ -907,6 +932,7 @@
           "meaning": "Working; clicks are ignored and a spinner shows"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-btn[aria-busy='true']",
@@ -1014,6 +1040,10 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "loading"
+      ],
       "aria": [
         {
           "selector": ".at-icon-btn",
@@ -1087,6 +1117,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-btn-group",
@@ -1159,6 +1190,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "invalid",
           "attr": "aria-invalid",
           "values": [
             "true"
@@ -1166,9 +1198,13 @@
           "meaning": "Value has an error"
         },
         {
+          "id": "disabled",
           "attr": "disabled",
           "meaning": "Not editable"
         }
+      ],
+      "missingStates": [
+        "readonly"
       ],
       "aria": [
         {
@@ -1288,12 +1324,17 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "invalid",
           "attr": "aria-invalid",
           "values": [
             "true"
           ],
           "meaning": "Value has an error"
         }
+      ],
+      "missingStates": [
+        "disabled",
+        "readonly"
       ],
       "aria": [
         {
@@ -1352,12 +1393,17 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "invalid",
           "attr": "aria-invalid",
           "values": [
             "true"
           ],
           "meaning": "Value has an error"
         }
+      ],
+      "missingStates": [
+        "disabled",
+        "readonly"
       ],
       "aria": [
         {
@@ -1427,13 +1473,20 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "selected",
           "attr": "checked",
           "meaning": "Selected"
         },
         {
+          "id": "indeterminate",
           "attr": "indeterminate",
           "meaning": "Partly selected (set by JS)"
         }
+      ],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "invalid"
       ],
       "aria": [],
       "parents": [],
@@ -1508,6 +1561,11 @@
       ],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-radio__group:not(fieldset)",
@@ -1571,6 +1629,11 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-switch__input",
@@ -1626,6 +1689,11 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-slider",
@@ -1673,6 +1741,9 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-field [aria-invalid='true']",
@@ -1729,6 +1800,12 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "loading",
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-search",
@@ -1795,6 +1872,11 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-number-input__control",
@@ -1859,6 +1941,11 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-password-input__control",
@@ -1922,6 +2009,11 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-pin-input__single",
@@ -1992,6 +2084,12 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "loading",
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-tags-input__source",
@@ -2074,6 +2172,11 @@
       ],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "invalid"
+      ],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -2148,6 +2251,10 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "invalid"
+      ],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -2199,6 +2306,11 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-range-slider__input",
@@ -2323,6 +2435,11 @@
         "at-calendar__day"
       ],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-datetimepicker__input",
@@ -2429,6 +2546,11 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-monthpicker__input",
@@ -2530,6 +2652,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": "accordion",
@@ -2591,6 +2714,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -2674,6 +2798,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -2750,6 +2875,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-ring-progress",
@@ -2834,6 +2960,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -2875,6 +3002,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -2918,6 +3046,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -2970,6 +3099,11 @@
         "at-metric__delta--down"
       ],
       "states": [],
+      "missingStates": [
+        "empty",
+        "skeleton",
+        "error"
+      ],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -3062,6 +3196,7 @@
       ],
       "states": [
         {
+          "id": "selected",
           "attr": "aria-current",
           "values": [
             "page"
@@ -3069,6 +3204,7 @@
           "meaning": "Selected filter (links)"
         },
         {
+          "id": "selected",
           "attr": "aria-pressed",
           "values": [
             "true",
@@ -3076,6 +3212,9 @@
           ],
           "meaning": "Selected filter (buttons)"
         }
+      ],
+      "missingStates": [
+        "disabled"
       ],
       "aria": [
         {
@@ -3164,12 +3303,16 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "selected",
           "attr": "aria-current",
           "values": [
             "true"
           ],
           "meaning": "Section now at the top of the view"
         }
+      ],
+      "missingStates": [
+        "disabled"
       ],
       "aria": [
         {
@@ -3228,6 +3371,10 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly"
+      ],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -3325,6 +3472,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "selected",
           "attr": "aria-pressed",
           "values": [
             "true",
@@ -3333,6 +3481,7 @@
           "meaning": "The fields hold this button's values (set by @adtrue/js)"
         },
         {
+          "id": "disabled",
           "attr": "disabled",
           "values": [
             ""
@@ -3340,6 +3489,7 @@
           "meaning": "Not available; the hint says why"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-preset",
@@ -3436,6 +3586,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "custom",
           "attr": "data-dragging",
           "values": [
             ""
@@ -3443,6 +3594,7 @@
           "meaning": "On the row being dragged (table tr, at-list__item, at-tree__item): lifted with --at-shadow-md"
         },
         {
+          "id": "custom",
           "attr": "data-drop",
           "values": [
             "before",
@@ -3452,6 +3604,7 @@
           "meaning": "With data-drop-target on the row under the pointer: a 2px primary line above or below, or a tinted row for inside"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-drag-handle",
@@ -3515,6 +3668,7 @@
       ],
       "states": [
         {
+          "id": "custom",
           "attr": "data-series",
           "values": [
             "1",
@@ -3529,6 +3683,7 @@
           "meaning": "Block colour: chart-N fill, chart-N-on text"
         },
         {
+          "id": "custom",
           "attr": "data-ticks",
           "values": [
             "1",
@@ -3536,6 +3691,11 @@
           ],
           "meaning": "On at-schedule: a tick every hour or every 3 hours"
         }
+      ],
+      "missingStates": [
+        "empty",
+        "skeleton",
+        "error"
       ],
       "aria": [
         {
@@ -3612,6 +3772,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": "spoiler",
@@ -3668,6 +3829,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-hover-card__dropdown",
@@ -3743,6 +3905,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -3802,6 +3965,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": "notification",
@@ -3890,6 +4054,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -3972,6 +4137,11 @@
         "at-stats__delta--down"
       ],
       "states": [],
+      "missingStates": [
+        "empty",
+        "skeleton",
+        "error"
+      ],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -4026,12 +4196,18 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "selected",
           "attr": "aria-selected",
           "values": [
             "true"
           ],
           "meaning": "Selected row in an interactive list"
         }
+      ],
+      "missingStates": [
+        "empty",
+        "skeleton",
+        "error"
       ],
       "aria": [
         {
@@ -4086,6 +4262,11 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "empty",
+        "skeleton",
+        "error"
+      ],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -4133,6 +4314,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -4195,6 +4377,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-status__dot",
@@ -4268,6 +4451,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-tag__remove",
@@ -4348,6 +4532,7 @@
         "at-avatar-group"
       ],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-avatar:not(:has(img)):not([aria-hidden=\"true\"])",
@@ -4434,6 +4619,11 @@
         "at-timeline__item--info"
       ],
       "states": [],
+      "missingStates": [
+        "empty",
+        "skeleton",
+        "error"
+      ],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -4490,6 +4680,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-media__image:not(video, audio)",
@@ -4585,6 +4776,7 @@
       ],
       "states": [
         {
+          "id": "custom",
           "attr": "aria-sort",
           "values": [
             "none",
@@ -4594,12 +4786,18 @@
           "meaning": "Sort state of a column"
         },
         {
+          "id": "selected",
           "attr": "aria-selected",
           "values": [
             "true"
           ],
           "meaning": "Selected row (set by JS)"
         }
+      ],
+      "missingStates": [
+        "empty",
+        "skeleton",
+        "error"
       ],
       "aria": [
         {
@@ -4716,6 +4914,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-alert",
@@ -4806,6 +5005,7 @@
       ],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-progress",
@@ -4869,6 +5069,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-spinner:not([aria-hidden=\"true\"])",
@@ -4930,6 +5131,7 @@
         "at-skeleton-group"
       ],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-skeleton-group",
@@ -4986,6 +5188,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -5050,6 +5253,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -5126,10 +5330,12 @@
       ],
       "states": [
         {
+          "id": "expanded",
           "attr": "open",
           "meaning": "Menu is open (details)"
         },
         {
+          "id": "expanded",
           "attr": "aria-expanded",
           "values": [
             "true",
@@ -5137,6 +5343,10 @@
           ],
           "meaning": "Set on the trigger by JS"
         }
+      ],
+      "missingStates": [
+        "disabled",
+        "selected"
       ],
       "aria": [
         {
@@ -5241,6 +5451,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-popover__content",
@@ -5329,6 +5540,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-tooltip__content",
@@ -5400,6 +5612,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-dialog",
@@ -5511,6 +5724,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-confirm",
@@ -5635,6 +5849,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-drawer",
@@ -5693,6 +5908,7 @@
         "at-toaster"
       ],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-toaster",
@@ -5771,6 +5987,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "selected",
           "attr": "aria-current",
           "values": [
             "page"
@@ -5778,6 +5995,7 @@
           "meaning": "Active tab without JS"
         },
         {
+          "id": "selected",
           "attr": "aria-selected",
           "values": [
             "true",
@@ -5785,6 +6003,9 @@
           ],
           "meaning": "Active tab with JS"
         }
+      ],
+      "missingStates": [
+        "disabled"
       ],
       "aria": [
         {
@@ -5870,6 +6091,11 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-segmented:not(nav)",
@@ -5952,12 +6178,16 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "selected",
           "attr": "aria-current",
           "values": [
             "page"
           ],
           "meaning": "The page the person is on."
         }
+      ],
+      "missingStates": [
+        "disabled"
       ],
       "aria": [
         {
@@ -6030,13 +6260,19 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "selected",
           "attr": "checked",
           "meaning": "Selected: primary border and light primary background."
         },
         {
+          "id": "disabled",
           "attr": "disabled",
           "meaning": "Cannot be selected; muted, no hover change."
         }
+      ],
+      "missingStates": [
+        "readonly",
+        "invalid"
       ],
       "aria": [],
       "parents": [],
@@ -6098,13 +6334,19 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "selected",
           "attr": "checked",
           "meaning": "Selected: primary border and light primary background."
         },
         {
+          "id": "disabled",
           "attr": "disabled",
           "meaning": "Cannot be selected; muted, no hover change."
         }
+      ],
+      "missingStates": [
+        "readonly",
+        "invalid"
       ],
       "aria": [],
       "parents": [],
@@ -6165,6 +6407,10 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "selected"
+      ],
       "aria": [
         {
           "selector": ".at-pagination",
@@ -6270,6 +6516,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "custom",
           "attr": "data-state",
           "values": [
             "complete",
@@ -6279,12 +6526,16 @@
           "meaning": "Step status"
         },
         {
+          "id": "selected",
           "attr": "aria-current",
           "values": [
             "step"
           ],
           "meaning": "Current step"
         }
+      ],
+      "missingStates": [
+        "disabled"
       ],
       "aria": [
         {
@@ -6356,6 +6607,11 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "empty",
+        "skeleton",
+        "error"
+      ],
       "aria": [
         {
           "selector": ".at-tree",
@@ -6439,6 +6695,10 @@
       ],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "selected"
+      ],
       "aria": [
         {
           "selector": ".at-command__input",
@@ -6557,6 +6817,12 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "loading",
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-combobox__input",
@@ -6642,6 +6908,12 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "loading",
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-multiselect__native",
@@ -6743,6 +7015,11 @@
         "at-calendar__day"
       ],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-datepicker__input",
@@ -6844,6 +7121,11 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "invalid"
+      ],
       "aria": [
         {
           "selector": ".at-timepicker__input",
@@ -6933,6 +7215,11 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "invalid"
+      ],
       "aria": [],
       "parents": [],
       "behavior": "daterange",
@@ -7053,12 +7340,19 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "custom",
           "attr": "data-state",
           "values": [
             "dragover"
           ],
           "meaning": "A file is being dragged over the zone"
         }
+      ],
+      "missingStates": [
+        "disabled",
+        "readonly",
+        "loading",
+        "invalid"
       ],
       "aria": [
         {
@@ -7191,6 +7485,11 @@
         "at-chart-status-info"
       ],
       "states": [],
+      "missingStates": [
+        "empty",
+        "skeleton",
+        "error"
+      ],
       "aria": [
         {
           "selector": ".at-chart__canvas",
@@ -7318,6 +7617,7 @@
         "at-auth__tile--subtle"
       ],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -7387,6 +7687,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "custom",
           "attr": "data-state",
           "values": [
             "streaming",
@@ -7395,6 +7696,7 @@
           "meaning": "streaming: the answer is still arriving (blinking caret); error: the answer failed (meta says so in text)"
         }
       ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -7484,6 +7786,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -7521,6 +7824,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-code__copy",
@@ -7608,6 +7912,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "custom",
           "attr": "data-state",
           "values": [
             "running",
@@ -7617,6 +7922,7 @@
           "meaning": "Shown by the icon in .at-tool-call__icon (check, spinner, alert-circle) plus the word in .at-tool-call__status (visually hidden when done)"
         }
       ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -7713,6 +8019,7 @@
       ],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-attachment__remove",
@@ -7817,6 +8124,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -7913,6 +8221,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "custom",
           "attr": "data-state",
           "values": [
             "approved",
@@ -7921,6 +8230,7 @@
           "meaning": "Decided: buttons are disabled and .at-proposal__result says what happened"
         }
       ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -8024,6 +8334,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -8061,6 +8372,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "selected",
           "attr": "aria-pressed",
           "values": [
             "true",
@@ -8069,6 +8381,7 @@
           "meaning": "The current vote (at most one pressed)"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-feedback",
@@ -8172,6 +8485,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "selected",
           "attr": "aria-current",
           "values": [
             "page"
@@ -8179,6 +8493,7 @@
           "meaning": "The conversation that is open"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-conversations",
@@ -8246,6 +8561,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "custom",
           "attr": "data-state",
           "values": [
             "running"
@@ -8253,6 +8569,7 @@
           "meaning": "The assistant is answering: Send is replaced by Stop and Enter does not send"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-composer__attach",
@@ -8405,6 +8722,7 @@
       ],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-chat__log",

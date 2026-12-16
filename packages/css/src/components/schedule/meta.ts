@@ -73,14 +73,15 @@ export default defineComponent({
     "at-schedule__block--gap"
   ],
   "modifiers": [],
+  "requiredStates": ["empty", "skeleton", "error"],
   "states": [
     {
-      "attr": "data-series",
+      "id": "custom", "attr": "data-series",
       "values": ["1", "2", "3", "4", "5", "6", "7", "8"],
       "meaning": "Block colour: chart-N fill, chart-N-on text"
     },
     {
-      "attr": "data-ticks",
+      "id": "custom", "attr": "data-ticks",
       "values": ["1", "3"],
       "meaning": "On at-schedule: a tick every hour or every 3 hours"
     }

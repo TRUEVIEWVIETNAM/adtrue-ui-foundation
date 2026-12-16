@@ -107,8 +107,10 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onToggle">` (passed to 
 
 ## States
 
-- `open`: Menu is open (details)
-- `aria-expanded` = `true` / `false`: Set on the trigger by JS
+- **expanded**: `open`: Menu is open (details)
+- **expanded**: `aria-expanded` = `true` / `false`: Set on the trigger by JS
+
+Missing states: disabled, selected (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

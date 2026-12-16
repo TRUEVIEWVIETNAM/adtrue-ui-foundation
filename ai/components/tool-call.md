@@ -84,7 +84,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "name" | "title">` (pass
 
 ## States
 
-- `data-state` = `running` / `done` / `error`: Shown by the icon in .at-tool-call__icon (check, spinner, alert-circle) plus the word in .at-tool-call__status (visually hidden when done)
+- **custom**: `data-state` = `running` / `done` / `error`: Shown by the icon in .at-tool-call__icon (check, spinner, alert-circle) plus the word in .at-tool-call__status (visually hidden when done)
 
 ## Accessibility
 

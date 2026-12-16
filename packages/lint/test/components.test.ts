@@ -232,3 +232,29 @@ describe("PHP concatenation: conditional attributes and joined literals (52)", (
     expect(find("a.inc", src, "AT-ARIA-01")).toEqual([]);
   });
 });
+
+describe("AT-STATE-01: states are attributes, not classes (spec 2026-12-16-state-framework)", () => {
+  it("an unknown state modifier is AT-STATE-01 with the attribute to use", () => {
+    const html = '<input class="at-input at-input--error" aria-label="Email">';
+    const f = find("a.html", html, "AT-STATE-01");
+    expect(f).toHaveLength(1);
+    expect(f[0].fix).toContain("aria-invalid");
+    expect(find("a.html", html, "AT-CLASS-01")).toEqual([]);
+  });
+
+  it("disabled points at the disabled attribute", () => {
+    const f = find("a.html", '<button class="at-btn at-btn--disabled" type="button">x</button>', "AT-STATE-01");
+    expect(f).toHaveLength(1);
+    expect(f[0].fix).toContain("disabled");
+  });
+
+  it("real modifiers are left alone", () => {
+    expect(find("a.html", '<div class="at-alert at-alert--success" role="status">x</div>', "AT-STATE-01")).toEqual([]);
+    expect(find("a.html", '<div class="at-media at-media--error">x</div>', "AT-STATE-01")).toEqual([]);
+  });
+
+  it("other unknown classes stay AT-CLASS-01", () => {
+    expect(find("a.html", '<button class="at-buton" type="button">x</button>', "AT-STATE-01")).toEqual([]);
+    expect(find("a.html", '<button class="at-buton" type="button">x</button>', "AT-CLASS-01")).toHaveLength(1);
+  });
+});

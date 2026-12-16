@@ -123,6 +123,8 @@ Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "children">` (passed to the 
 
 - No special states.
 
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Keep the label before the value in the markup, so screen readers read what the number is before the number.

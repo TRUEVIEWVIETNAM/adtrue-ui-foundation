@@ -50,6 +50,7 @@ export default defineComponent({
     }
   ],
   "modifiers": ["xs", "sm", "lg", "xl"],
+  "requiredStates": ["loading"],
   "states": [],
   "parents": [],
   "mistakes": [],

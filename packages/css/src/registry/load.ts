@@ -1,3 +1,4 @@
+import { stateMarkupOk } from "./states";
 import postcss from "postcss";
 import type { ComponentMeta } from "./types";
 
@@ -43,6 +44,7 @@ export function validateRegistry(
   for (const c of components) {
     if (seen.has(c.name)) errors.push(`duplicate component ${c.name}`);
     seen.add(c.name);
+    for (const st of c.states) if (!stateMarkupOk(st)) errors.push(`${c.name}: state ${st.attr} is not valid markup for ${st.id}`);
     for (const cls of allClasses([c])) {
       if (!UTILITY_CLASSES.includes(cls) && !defined.has(cls)) errors.push(`${c.name}: .${cls} is not defined in CSS`);
     }

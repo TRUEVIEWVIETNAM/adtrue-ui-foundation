@@ -148,7 +148,9 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
-- `aria-current` = `true`: Section now at the top of the view
+- **selected**: `aria-current` = `true`: Section now at the top of the view
+
+Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

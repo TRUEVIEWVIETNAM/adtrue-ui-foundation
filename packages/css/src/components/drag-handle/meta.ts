@@ -49,14 +49,14 @@ export default defineComponent({
   "modifiers": [],
   "states": [
     {
-      "attr": "data-dragging",
+      "id": "custom", "attr": "data-dragging",
       "values": [
         ""
       ],
       "meaning": "On the row being dragged (table tr, at-list__item, at-tree__item): lifted with --at-shadow-md"
     },
     {
-      "attr": "data-drop",
+      "id": "custom", "attr": "data-drop",
       "values": [
         "before",
         "after",

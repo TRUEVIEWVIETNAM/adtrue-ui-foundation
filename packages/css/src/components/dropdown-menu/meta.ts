@@ -47,11 +47,11 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "open",
+      "id": "expanded", "attr": "open",
       "meaning": "Menu is open (details)"
     },
     {
-      "attr": "aria-expanded",
+      "id": "expanded", "attr": "aria-expanded",
       "values": [
         "true",
         "false"

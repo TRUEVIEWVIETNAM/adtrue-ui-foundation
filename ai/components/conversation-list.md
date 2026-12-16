@@ -76,7 +76,7 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
-- `aria-current` = `page`: The conversation that is open
+- **selected**: `aria-current` = `page`: The conversation that is open
 
 ## Accessibility
 

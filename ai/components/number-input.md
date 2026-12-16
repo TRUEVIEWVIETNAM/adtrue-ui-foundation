@@ -101,6 +101,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Label the input with <label for>.

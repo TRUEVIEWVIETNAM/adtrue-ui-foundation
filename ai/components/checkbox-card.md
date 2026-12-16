@@ -82,8 +82,10 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title">` (p
 
 ## States
 
-- `checked`: Selected: primary border and light primary background.
-- `disabled`: Cannot be selected; muted, no hover change.
+- **selected**: `checked`: Selected: primary border and light primary background.
+- **disabled**: `disabled`: Cannot be selected; muted, no hover change.
+
+Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

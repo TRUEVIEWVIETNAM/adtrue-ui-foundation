@@ -52,7 +52,7 @@ export default defineComponent({
   "modifiers": [],
   "states": [
     {
-      "attr": "aria-current",
+      "id": "selected", "attr": "aria-current",
       "values": [
         "true"
       ],

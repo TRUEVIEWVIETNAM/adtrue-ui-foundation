@@ -29,8 +29,8 @@ export default defineComponent({
   aria: [],
   modifiers: [],
   states: [
-    { attr: "checked", meaning: "Selected: primary border and light primary background." },
-    { attr: "disabled", meaning: "Cannot be selected; muted, no hover change." },
+    { id: "selected", attr: "checked", meaning: "Selected: primary border and light primary background." },
+    { id: "disabled", attr: "disabled", meaning: "Cannot be selected; muted, no hover change." },
   ],
   parents: [],
   mistakes: [

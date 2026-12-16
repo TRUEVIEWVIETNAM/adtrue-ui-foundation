@@ -52,6 +52,7 @@ export default defineComponent({
       "message": "invalid control must point to its error with aria-describedby"
     }
   ],
+  "stateExemptions": [{ "id": "disabled", "reason": {"vi": "State nằm trên control bên trong; form-field chỉ bọc nhãn và thông báo.", "en": "The state lives on the control inside; form-field only wraps label and message."} },{ "id": "readonly", "reason": {"vi": "State nằm trên control bên trong; form-field chỉ bọc nhãn và thông báo.", "en": "The state lives on the control inside; form-field only wraps label and message."} }],
   "states": [],
   "parents": [],
   "mistakes": [],

@@ -56,9 +56,10 @@ export default defineComponent({
     "at-table__num--warning",
     "at-table__num--danger"
   ],
+  "requiredStates": ["empty", "skeleton", "error"],
   "states": [
     {
-      "attr": "aria-sort",
+      "id": "custom", "attr": "aria-sort",
       "values": [
         "none",
         "ascending",
@@ -67,7 +68,7 @@ export default defineComponent({
       "meaning": "Sort state of a column"
     },
     {
-      "attr": "aria-selected",
+      "id": "selected", "attr": "aria-selected",
       "values": [
         "true"
       ],

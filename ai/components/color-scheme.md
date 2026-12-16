@@ -113,8 +113,10 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onChange" | "onToggle">
 
 ## States
 
-- `data-scheme` = `light` / `dark` / `system`: Scheme the user picked, set on the root by JS; the trigger shows its icon
-- `aria-checked` = `true` / `false`: Set on each menuitemradio by JS
+- **custom**: `data-scheme` = `light` / `dark` / `system`: Scheme the user picked, set on the root by JS; the trigger shows its icon
+- **selected**: `aria-checked` = `true` / `false`: Set on each menuitemradio by JS
+
+Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

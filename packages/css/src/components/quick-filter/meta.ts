@@ -77,14 +77,14 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "aria-current",
+      "id": "selected", "attr": "aria-current",
       "values": [
         "page"
       ],
       "meaning": "Selected filter (links)"
     },
     {
-      "attr": "aria-pressed",
+      "id": "selected", "attr": "aria-pressed",
       "values": [
         "true",
         "false"

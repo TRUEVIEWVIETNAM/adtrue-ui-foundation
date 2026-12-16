@@ -46,14 +46,14 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "aria-current",
+      "id": "selected", "attr": "aria-current",
       "values": [
         "page"
       ],
       "meaning": "Active tab without JS"
     },
     {
-      "attr": "aria-selected",
+      "id": "selected", "attr": "aria-selected",
       "values": [
         "true",
         "false"

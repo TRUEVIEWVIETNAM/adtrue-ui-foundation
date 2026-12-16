@@ -271,6 +271,8 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title" | "type">` (passed to t
 
 - No special states.
 
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Give the canvas role="img" and an aria-label that states the key takeaway, or add a visually hidden data table.

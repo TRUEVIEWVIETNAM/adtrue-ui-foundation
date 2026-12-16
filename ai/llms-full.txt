@@ -8,6 +8,7 @@
 ## Start here
 
 1. [Rules](./rules.md): normative MUST / MUST NOT rules with IDs, plus the visual direction.
+   [States](./foundations/states.md): the attribute for every state (disabled, readonly, invalid, loading, empty…) and which states each component still lacks.
 2. [Tokens](./tokens.md): every semantic token with light/dark values and when to use it; icons.
 3. [Decision tree](./decision-tree.md): which component fits the job.
 4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript). React / Next.js: use `@adtrue/react` instead (section React / Next.js in rules.md); every `components/<name>.md` has its React code and props.
@@ -366,6 +367,28 @@ Good:
 ```
 
 **Fix:** Use a class listed in ai/components.json (root, root--modifier, root__element).
+
+### AT-STATE-01: States are attributes, not classes
+
+**Level:** error
+
+A state MUST be shown with its attribute from ai/foundations/states.md (disabled, readonly, aria-invalid, aria-busy, aria-selected…) and MUST NOT be drawn with a class such as at-input--error. If a component lacks a state, report it instead of styling one.
+
+*Why:* Attributes carry the state to screen readers and forms; a class only paints it, and every app would paint it differently.
+
+Bad:
+
+```html
+<input class="at-input at-input--error" aria-label="Email">
+```
+
+Good:
+
+```html
+<input class="at-input" aria-label="Email" aria-invalid="true" aria-describedby="email-error">
+```
+
+**Fix:** Remove the class and set the attribute named in the message.
 
 ### AT-ARIA-01: Required ARIA per component
 
@@ -777,6 +800,7 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 |---|---|---|---|---|---|
 | color-backdrop | `--at-color-backdrop` | `rgb(0 0 0 / 0.4)` | `rgb(0 0 0 / 0.6)` | modal dialog and drawer backdrop only | any surface, text or border |
 | color-bg | `--at-color-bg` | `#f3f5f9` | `#0b0e14` | page background behind surfaces | cards, inputs, dialogs |
+| color-bg-readonly | `--at-color-bg-readonly` | `#f6f8fb` | `#161b28` | background of read-only fields | disabled fields, page background |
 | color-border | `--at-color-border` | `#e2e8f0` | `#242b3d` | 1px borders of cards, tables, menus and dividers | input and control outlines (use border-input), text, icons |
 | color-border-input | `--at-color-border-input` | `#cbd5e1` | `#334155` | resting outline of inputs, selects, textareas, default buttons and chips (Mantine-light, below 3:1 by design; no hover change, focus uses primary + focus halo) | cards, tables, dividers |
 | color-border-strong | `--at-color-border-strong` | `#64748b` | `#64748b` | checkbox/radio outline, meaningful separators | decorative dividers |
@@ -6309,8 +6333,8 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
-- `data-state` = `open` / `closed`: Mobile drawer open (set by JS); without JS the sidebar opens via :target
-- `data-collapsed` = `true` / `false`: Desktop sidebar collapsed to rail (set by JS and persisted in localStorage "at-sidebar-collapsed"; set by server from cookie to prevent flicker; control with data-at-persist)
+- **custom**: `data-state` = `open` / `closed`: Mobile drawer open (set by JS); without JS the sidebar opens via :target
+- **custom**: `data-collapsed` = `true` / `false`: Desktop sidebar collapsed to rail (set by JS and persisted in localStorage "at-sidebar-collapsed"; set by server from cookie to prevent flicker; control with data-at-persist)
 
 ## Accessibility
 
@@ -6537,7 +6561,9 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
-- `aria-current` = `page`: The active item
+- **selected**: `aria-current` = `page`: The active item
+
+Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -6787,6 +6813,8 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onToggle">` (passed to 
 
 - No special states.
 
+Missing states: disabled, selected (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Icon-only controls need aria-label.
@@ -6919,8 +6947,10 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onChange" | "onToggle">
 
 ## States
 
-- `data-scheme` = `light` / `dark` / `system`: Scheme the user picked, set on the root by JS; the trigger shows its icon
-- `aria-checked` = `true` / `false`: Set on each menuitemradio by JS
+- **custom**: `data-scheme` = `light` / `dark` / `system`: Scheme the user picked, set on the root by JS; the trigger shows its icon
+- **selected**: `aria-checked` = `true` / `false`: Set on each menuitemradio by JS
+
+Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -7038,7 +7068,7 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
-- `aria-current` = `page`: Current page (last item)
+- **selected**: `aria-current` = `page`: Current page (last item)
 
 ## Accessibility
 
@@ -7664,8 +7694,8 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">` (passed t
 
 ## States
 
-- `disabled`: Not available
-- `aria-busy` = `true`: Working; clicks are ignored and a spinner shows
+- **disabled**: `disabled`: Not available
+- **loading**: `aria-busy` = `true`: Working; clicks are ignored and a spinner shows
 
 ## Accessibility
 
@@ -7768,6 +7798,8 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">` (passed t
 ## States
 
 - No special states.
+
+Missing states: disabled, loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8120,8 +8152,10 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "children"
 
 ## States
 
-- `aria-invalid` = `true`: Value has an error
-- `disabled`: Not editable
+- **invalid**: `aria-invalid` = `true`: Value has an error
+- **disabled**: `disabled`: Not editable
+
+Missing states: readonly (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8217,7 +8251,9 @@ Also accepts: `TextareaHTMLAttributes<HTMLTextAreaElement>` (passed to the under
 
 ## States
 
-- `aria-invalid` = `true`: Value has an error
+- **invalid**: `aria-invalid` = `true`: Value has an error
+
+Missing states: disabled, readonly (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8320,7 +8356,9 @@ Also accepts: `Omit<SelectHTMLAttributes<HTMLSelectElement>, "size">` (passed to
 
 ## States
 
-- `aria-invalid` = `true`: Value has an error
+- **invalid**: `aria-invalid` = `true`: Value has an error
+
+Missing states: disabled, readonly (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8438,8 +8476,10 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## States
 
-- `checked`: Selected
-- `indeterminate`: Partly selected (set by JS)
+- **selected**: `checked`: Selected
+- **indeterminate**: `indeterminate`: Partly selected (set by JS)
+
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8536,6 +8576,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Group radios in <fieldset class="at-radio__group"> with a <legend>.
@@ -8628,6 +8670,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role" | "si
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - <input type="checkbox" role="switch"> announces on/off.
@@ -8715,6 +8759,8 @@ No own props.
 ## States
 
 - No special states.
+
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8810,6 +8856,8 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 - No special states.
 
+Missing states: invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Connect hint and error with aria-describedby; set aria-invalid="true" on error.
@@ -8899,6 +8947,8 @@ Also accepts: `Omit<FormHTMLAttributes<HTMLFormElement>, "role">` (passed to the
 ## States
 
 - No special states.
+
+Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -9017,6 +9067,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Label the input with <label for>.
@@ -9133,6 +9185,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - The toggle is a button with aria-pressed and a fixed name ("Hiện mật khẩu").
@@ -9239,6 +9293,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "ma
 ## States
 
 - No special states.
+
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -9347,6 +9403,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "va
 ## States
 
 - No special states.
+
+Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -9497,6 +9555,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Filter chips that act at once are <button class="at-chip__label" aria-pressed> inside span.at-chip; URL filters are <a class="at-chip__label" aria-current="page">. Group them in at-chip__list with role="group" (or <nav>) and aria-label.
@@ -9631,6 +9691,8 @@ Also accepts: `FieldsetHTMLAttributes<HTMLFieldSetElement>` (passed to the under
 
 - No special states.
 
+Missing states: disabled, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Native <fieldset> + <legend> names the group for screen readers.
@@ -9731,6 +9793,8 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue" 
 ## States
 
 - No special states.
+
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -9860,6 +9924,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - With JS: calendar grid role=grid plus a labelled time input; Esc closes.
@@ -9987,6 +10053,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 ## States
 
 - No special states.
+
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -10813,6 +10881,8 @@ Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "children">` (passed to the 
 
 - No special states.
 
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Keep the label before the value in the markup, so screen readers read what the number is before the number.
@@ -11036,8 +11106,10 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "onChange">` (passed to the und
 
 ## States
 
-- `aria-current` = `page`: Selected filter (links)
-- `aria-pressed` = `true` / `false`: Selected filter (buttons)
+- **selected**: `aria-current` = `page`: Selected filter (links)
+- **selected**: `aria-pressed` = `true` / `false`: Selected filter (buttons)
+
+Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -11209,7 +11281,9 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
-- `aria-current` = `true`: Section now at the top of the view
+- **selected**: `aria-current` = `true`: Section now at the top of the view
+
+Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -11394,6 +11468,8 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "onChange" | "d
 ## States
 
 - No special states.
+
+Missing states: disabled, readonly (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -11642,8 +11718,8 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
-- `aria-pressed` = `true` / `false`: The fields hold this button's values (set by @adtrue/js)
-- `disabled` = ``: Not available; the hint says why
+- **selected**: `aria-pressed` = `true` / `false`: The fields hold this button's values (set by @adtrue/js)
+- **disabled**: `disabled` = ``: Not available; the hint says why
 
 ## Accessibility
 
@@ -11792,8 +11868,8 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type">` (passed to
 
 ## States
 
-- `data-dragging` = ``: On the row being dragged (table tr, at-list__item, at-tree__item): lifted with --at-shadow-md
-- `data-drop` = `before` / `after` / `inside`: With data-drop-target on the row under the pointer: a 2px primary line above or below, or a tinted row for inside
+- **custom**: `data-dragging` = ``: On the row being dragged (table tr, at-list__item, at-tree__item): lifted with --at-shadow-md
+- **custom**: `data-drop` = `before` / `after` / `inside`: With data-drop-target on the row under the pointer: a 2px primary line above or below, or a tinted row for inside
 
 ## Accessibility
 
@@ -11926,8 +12002,10 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
-- `data-series` = `1` / `2` / `3` / `4` / `5` / `6` / `7` / `8`: Block colour: chart-N fill, chart-N-on text
-- `data-ticks` = `1` / `3`: On at-schedule: a tick every hour or every 3 hours
+- **custom**: `data-series` = `1` / `2` / `3` / `4` / `5` / `6` / `7` / `8`: Block colour: chart-N fill, chart-N-on text
+- **custom**: `data-ticks` = `1` / `3`: On at-schedule: a tick every hour or every 3 hours
+
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -12653,6 +12731,8 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 - No special states.
 
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - A <dl>: label in <dt>, value and change in <dd>.
@@ -12783,7 +12863,9 @@ No own props.
 
 ## States
 
-- `aria-selected` = `true`: Selected row in an interactive list
+- **selected**: `aria-selected` = `true`: Selected row in an interactive list
+
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -12884,6 +12966,8 @@ No own props.
 ## States
 
 - No special states.
+
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -13378,6 +13462,8 @@ Also accepts: `LiHTMLAttributes<HTMLLIElement>` (passed to the underlying elemen
 ## States
 
 - No special states.
+
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -14060,8 +14146,10 @@ Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying 
 
 ## States
 
-- `aria-sort` = `none` / `ascending` / `descending`: Sort state of a column
-- `aria-selected` = `true`: Selected row (set by JS)
+- **custom**: `aria-sort` = `none` / `ascending` / `descending`: Sort state of a column
+- **selected**: `aria-selected` = `true`: Selected row (set by JS)
+
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -14772,8 +14860,10 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onToggle">` (passed to 
 
 ## States
 
-- `open`: Menu is open (details)
-- `aria-expanded` = `true` / `false`: Set on the trigger by JS
+- **expanded**: `open`: Menu is open (details)
+- **expanded**: `aria-expanded` = `true` / `false`: Set on the trigger by JS
+
+Missing states: disabled, selected (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -15573,8 +15663,10 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
-- `aria-current` = `page`: Active tab without JS
-- `aria-selected` = `true` / `false`: Active tab with JS
+- **selected**: `aria-current` = `page`: Active tab without JS
+- **selected**: `aria-selected` = `true` / `false`: Active tab with JS
+
+Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -15745,6 +15837,8 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 ## States
 
 - No special states.
+
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -15967,7 +16061,9 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
-- `aria-current` = `page`: The page the person is on.
+- **selected**: `aria-current` = `page`: The page the person is on.
+
+Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -16073,8 +16169,10 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title">` (p
 
 ## States
 
-- `checked`: Selected: primary border and light primary background.
-- `disabled`: Cannot be selected; muted, no hover change.
+- **selected**: `checked`: Selected: primary border and light primary background.
+- **disabled**: `disabled`: Cannot be selected; muted, no hover change.
+
+Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -16175,8 +16273,10 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title">` (p
 
 ## States
 
-- `checked`: Selected: primary border and light primary background.
-- `disabled`: Cannot be selected; muted, no hover change.
+- **selected**: `checked`: Selected: primary border and light primary background.
+- **disabled**: `disabled`: Cannot be selected; muted, no hover change.
+
+Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -16392,6 +16492,8 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 - No special states.
 
+Missing states: disabled, selected (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Mark the current page with aria-current="page".
@@ -16495,8 +16597,10 @@ Also accepts: `HTMLAttributes<HTMLOListElement>` (passed to the underlying eleme
 
 ## States
 
-- `data-state` = `complete` / `current` / `upcoming`: Step status
-- `aria-current` = `step`: Current step
+- **custom**: `data-state` = `complete` / `current` / `upcoming`: Step status
+- **selected**: `aria-current` = `step`: Current step
+
+Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -16704,6 +16808,8 @@ Also accepts: `HTMLAttributes<HTMLUListElement>` (passed to the underlying eleme
 
 - No special states.
 
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - With JS: role=tree/treeitem/group, aria-expanded, aria-level; Arrow keys move, Right/Left expand/collapse.
@@ -16827,6 +16933,8 @@ export default function Example() {
 ## States
 
 - No special states.
+
+Missing states: disabled, selected (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -16975,6 +17083,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 - No special states.
 
+Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - With JS: role=combobox, aria-expanded, aria-controls, aria-activedescendant; options role=option.
@@ -17088,6 +17198,8 @@ export default function Example() {
 
 - No special states.
 
+Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - With JS: input role=combobox; listbox aria-multiselectable=true; tags have remove buttons.
@@ -17200,6 +17312,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - With JS: calendar grid role=grid; Arrow keys move days, PageUp/PageDown months, Enter selects, Esc closes.
@@ -17309,6 +17423,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - With JS: role=combobox with a listbox of times; data-step sets minutes.
@@ -17416,6 +17532,8 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue">
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Two calendars on desktop, one under 768px; presets are buttons.
@@ -17513,7 +17631,9 @@ export default function Example() {
 
 ## States
 
-- `data-state` = `dragover`: A file is being dragged over the zone
+- **custom**: `data-state` = `dragover`: A file is being dragged over the zone
+
+Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -17799,6 +17919,8 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title" | "type">` (passed to t
 ## States
 
 - No special states.
+
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -18209,7 +18331,7 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
-- `data-state` = `streaming` / `error`: streaming: the answer is still arriving (blinking caret); error: the answer failed (meta says so in text)
+- **custom**: `data-state` = `streaming` / `error`: streaming: the answer is still arriving (blinking caret); error: the answer failed (meta says so in text)
 
 ## Accessibility
 
@@ -18522,7 +18644,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "name" | "title">` (pass
 
 ## States
 
-- `data-state` = `running` / `done` / `error`: Shown by the icon in .at-tool-call__icon (check, spinner, alert-circle) plus the word in .at-tool-call__status (visually hidden when done)
+- **custom**: `data-state` = `running` / `done` / `error`: Shown by the icon in .at-tool-call__icon (check, spinner, alert-circle) plus the word in .at-tool-call__status (visually hidden when done)
 
 ## Accessibility
 
@@ -18825,7 +18947,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underl
 
 ## States
 
-- `data-state` = `approved` / `rejected`: Decided: buttons are disabled and .at-proposal__result says what happened
+- **custom**: `data-state` = `approved` / `rejected`: Decided: buttons are disabled and .at-proposal__result says what happened
 
 ## Accessibility
 
@@ -19008,7 +19130,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "defaultValue">` (passed to 
 
 ## States
 
-- `aria-pressed` = `true` / `false`: The current vote (at most one pressed)
+- **selected**: `aria-pressed` = `true` / `false`: The current vote (at most one pressed)
 
 ## Accessibility
 
@@ -19102,7 +19224,7 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
-- `aria-current` = `page`: The conversation that is open
+- **selected**: `aria-current` = `page`: The conversation that is open
 
 ## Accessibility
 
@@ -19230,7 +19352,7 @@ Also accepts: `Omit<FormHTMLAttributes<HTMLFormElement>, "onSubmit">` (passed to
 
 ## States
 
-- `data-state` = `running`: The assistant is answering: Send is replaced by Stop and Enter does not send
+- **custom**: `data-state` = `running`: The assistant is answering: Send is replaced by Stop and Enter does not send
 
 ## Accessibility
 

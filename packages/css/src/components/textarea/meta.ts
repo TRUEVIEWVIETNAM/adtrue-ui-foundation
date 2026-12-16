@@ -33,7 +33,7 @@ export default defineComponent({
   "a11y": [],
   "states": [
     {
-      "attr": "aria-invalid",
+      "id": "invalid", "attr": "aria-invalid",
       "values": [
         "true"
       ],

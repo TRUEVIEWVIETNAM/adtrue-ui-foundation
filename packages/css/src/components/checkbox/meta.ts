@@ -44,11 +44,11 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "checked",
+      "id": "selected", "attr": "checked",
       "meaning": "Selected"
     },
     {
-      "attr": "indeterminate",
+      "id": "indeterminate", "attr": "indeterminate",
       "meaning": "Partly selected (set by JS)"
     }
   ],

@@ -93,6 +93,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "ma
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Each cell is named "<label>, ô 2 / 6".

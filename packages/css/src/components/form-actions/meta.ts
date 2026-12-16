@@ -39,6 +39,7 @@ export default defineComponent({
   "modifiers": [
     "sticky"
   ],
+  "stateExemptions": [{ "id": "disabled", "reason": {"vi": "Chỉ là hàng nút cuối form; trạng thái nằm trên từng nút.", "en": "Only the button row that ends a form; states live on each button."} },{ "id": "readonly", "reason": {"vi": "Chỉ là hàng nút cuối form; trạng thái nằm trên từng nút.", "en": "Only the button row that ends a form; states live on each button."} },{ "id": "invalid", "reason": {"vi": "Chỉ là hàng nút cuối form; trạng thái nằm trên từng nút.", "en": "Only the button row that ends a form; states live on each button."} }],
   "states": [],
   "parents": [],
   "mistakes": [

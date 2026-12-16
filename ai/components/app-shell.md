@@ -220,8 +220,8 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
-- `data-state` = `open` / `closed`: Mobile drawer open (set by JS); without JS the sidebar opens via :target
-- `data-collapsed` = `true` / `false`: Desktop sidebar collapsed to rail (set by JS and persisted in localStorage "at-sidebar-collapsed"; set by server from cookie to prevent flicker; control with data-at-persist)
+- **custom**: `data-state` = `open` / `closed`: Mobile drawer open (set by JS); without JS the sidebar opens via :target
+- **custom**: `data-collapsed` = `true` / `false`: Desktop sidebar collapsed to rail (set by JS and persisted in localStorage "at-sidebar-collapsed"; set by server from cookie to prevent flicker; control with data-at-persist)
 
 ## Accessibility
 

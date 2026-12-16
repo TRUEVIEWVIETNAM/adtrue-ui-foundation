@@ -96,7 +96,7 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
-- `aria-current` = `page`: Current page (last item)
+- **selected**: `aria-current` = `page`: Current page (last item)
 
 ## Accessibility
 

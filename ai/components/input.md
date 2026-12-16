@@ -190,8 +190,10 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "children"
 
 ## States
 
-- `aria-invalid` = `true`: Value has an error
-- `disabled`: Not editable
+- **invalid**: `aria-invalid` = `true`: Value has an error
+- **disabled**: `disabled`: Not editable
+
+Missing states: readonly (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

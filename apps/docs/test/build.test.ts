@@ -203,6 +203,22 @@ describe("docs site build", () => {
     expect(labels.indexOf("Scenarios")).toBeLessThan(labels.indexOf("Components"));
   });
 
+  it("States page (spec 2026-12-16-state-framework): both locales, after Typography, grid shows missing and exempt", () => {
+    const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+    for (const f of ["foundations/states", "vi/foundations/states"]) expect(norm(doc(f).querySelector("h1")?.textContent ?? ""), f).toBe("States");
+    for (const f of ["foundations/states", "vi/foundations/states"]) {
+      const labels = [...doc(f).querySelectorAll("#starlight__sidebar a")].map((a) => norm(a.textContent ?? ""));
+      expect(labels.indexOf("States"), f).toBe(labels.indexOf("Typography") + 1);
+    }
+    const cell = (row: string, state: string) => doc("foundations/states").querySelector(`[data-state-cell="${row}:${state}"]`);
+    expect(norm(cell("input", "readonly")?.textContent ?? "")).toBe("Missing");
+    expect(norm(cell("button-group", "loading")?.textContent ?? "")).toBe("Exempt");
+    expect(cell("button-group", "loading")?.getAttribute("title")).toBeTruthy();
+    expect(cell("input", "invalid")?.querySelector("a")?.getAttribute("href")).toBe("/components/input/#states");
+    expect(norm(parseHTML(readFileSync(join(outRoot, "vi", "foundations", "states", "index.html"), "utf8")).document.querySelector('[data-state-cell="input:readonly"]')?.textContent ?? "")).toBe("Thiếu");
+    expect(decode(readFileSync(join(outRoot, "components", "input", "index.html"), "utf8"))).toContain("Missing: readonly");
+  });
+
   it("dont examples are marked, say why and list the broken rules", () => {
     const en = readFileSync(join(outRoot, "ui-patterns", "navigation", "index.html"), "utf8");
     expect(en).toContain("data-at-dont");

@@ -47,6 +47,7 @@ export default defineComponent({
   ],
   "modifiers": [],
   "elements": [],
+  "stateExemptions": [{ "id": "disabled", "reason": {"vi": "Chỉ là khung chứa nút; trạng thái nằm trên từng nút bên trong.", "en": "Only a frame for buttons; the state lives on each button inside."} },{ "id": "loading", "reason": {"vi": "Chỉ là khung chứa nút; nút đang chạy tự mang aria-busy.", "en": "Only a frame for buttons; the running button carries aria-busy itself."} }],
   "states": [],
   "parents": [],
   "mistakes": [],

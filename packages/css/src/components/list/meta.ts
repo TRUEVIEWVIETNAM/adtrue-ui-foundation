@@ -39,9 +39,10 @@ export default defineComponent({
     "actions",
     "link"
   ],
+  "requiredStates": ["empty", "skeleton", "error"],
   "states": [
     {
-      "attr": "aria-selected",
+      "id": "selected", "attr": "aria-selected",
       "values": [
         "true"
       ],

@@ -82,7 +82,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underl
 
 ## States
 
-- `data-state` = `approved` / `rejected`: Decided: buttons are disabled and .at-proposal__result says what happened
+- **custom**: `data-state` = `approved` / `rejected`: Decided: buttons are disabled and .at-proposal__result says what happened
 
 ## Accessibility
 

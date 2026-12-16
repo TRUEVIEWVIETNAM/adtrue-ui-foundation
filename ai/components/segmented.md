@@ -151,6 +151,8 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Native radios: arrow keys move the selection.

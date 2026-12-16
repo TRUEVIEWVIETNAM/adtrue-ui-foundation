@@ -90,6 +90,8 @@ Also accepts: `LiHTMLAttributes<HTMLLIElement>` (passed to the underlying elemen
 
 - No special states.
 
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - An ordered list; times use <time datetime>.

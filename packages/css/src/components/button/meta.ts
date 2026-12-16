@@ -58,11 +58,11 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "disabled",
+      "id": "disabled", "attr": "disabled",
       "meaning": "Not available"
     },
     {
-      "attr": "aria-busy",
+      "id": "loading", "attr": "aria-busy",
       "values": [
         "true"
       ],

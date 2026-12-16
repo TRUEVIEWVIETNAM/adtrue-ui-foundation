@@ -81,8 +81,10 @@ Also accepts: `HTMLAttributes<HTMLOListElement>` (passed to the underlying eleme
 
 ## States
 
-- `data-state` = `complete` / `current` / `upcoming`: Step status
-- `aria-current` = `step`: Current step
+- **custom**: `data-state` = `complete` / `current` / `upcoming`: Step status
+- **selected**: `aria-current` = `step`: Current step
+
+Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

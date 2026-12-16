@@ -254,6 +254,28 @@ Good:
 
 **Fix:** Use a class listed in ai/components.json (root, root--modifier, root__element).
 
+### AT-STATE-01: States are attributes, not classes
+
+**Level:** error
+
+A state MUST be shown with its attribute from ai/foundations/states.md (disabled, readonly, aria-invalid, aria-busy, aria-selected…) and MUST NOT be drawn with a class such as at-input--error. If a component lacks a state, report it instead of styling one.
+
+*Why:* Attributes carry the state to screen readers and forms; a class only paints it, and every app would paint it differently.
+
+Bad:
+
+```html
+<input class="at-input at-input--error" aria-label="Email">
+```
+
+Good:
+
+```html
+<input class="at-input" aria-label="Email" aria-invalid="true" aria-describedby="email-error">
+```
+
+**Fix:** Remove the class and set the attribute named in the message.
+
 ### AT-ARIA-01: Required ARIA per component
 
 **Level:** error

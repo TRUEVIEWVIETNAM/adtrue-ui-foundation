@@ -101,6 +101,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - The toggle is a button with aria-pressed and a fixed name ("Hiện mật khẩu").

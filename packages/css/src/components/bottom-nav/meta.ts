@@ -28,7 +28,7 @@ export default defineComponent({
     { selector: ".at-bottom-nav", requires: ["aria-label|aria-labelledby"], message: "bottom nav needs a name (aria-label)" },
   ],
   modifiers: [],
-  states: [{ attr: "aria-current", values: ["page"], meaning: "The page the person is on." }],
+  states: [{ id: "selected", attr: "aria-current", values: ["page"], meaning: "The page the person is on." }],
   parents: [],
   mistakes: [
     { bad: "Six or more items in .at-bottom-nav", good: "At most five; the last is \"Thêm\" linking to the full menu", why: "Labels get cut and targets get too narrow on a 360px phone." },

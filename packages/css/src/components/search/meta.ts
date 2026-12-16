@@ -49,6 +49,7 @@ export default defineComponent({
     }
   ],
   "modifiers": [],
+  "requiredStates": ["loading"],
   "states": [],
   "parents": [],
   "mistakes": [

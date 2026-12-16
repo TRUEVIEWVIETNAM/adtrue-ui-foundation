@@ -107,6 +107,8 @@ export default function Example() {
 
 - No special states.
 
+Missing states: disabled, selected (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Arrow keys move aria-activedescendant; Enter opens; Esc closes and returns focus.

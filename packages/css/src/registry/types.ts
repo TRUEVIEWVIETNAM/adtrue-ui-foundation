@@ -31,7 +31,16 @@ export interface AriaRequirement {
   message: string;
 }
 
+/** Canonical state names (spec 2026-12-16-state-framework-design.md). "custom" = a state of one component only. */
+export type StateId =
+  | "disabled" | "readonly" | "loading" | "selected" | "indeterminate" | "expanded"
+  | "invalid" | "warning" | "success"
+  | "empty" | "skeleton" | "error" | "overflow"
+  | "custom";
+
 export interface ComponentState {
+  id: StateId;
+  /** The attribute (control and validation states) or the child class (data states). */
   attr: string;
   values?: string[];
   meaning: string;
@@ -58,6 +67,10 @@ export interface ComponentMeta {
   /** Extra classes this component owns that do not follow root naming (e.g. "at-avatar-group"). */
   extraClasses?: string[];
   states: ComponentState[];
+  /** States required on top of the group's defaults (registry/states.ts GROUP_REQUIRED). */
+  requiredStates?: StateId[];
+  /** Required states that do not apply to this component, each with a reason. */
+  stateExemptions?: { id: StateId; reason: Bilingual }[];
   aria: AriaRequirement[];
   /** Roots this component may be placed directly inside; empty = anywhere. */
   parents: string[];

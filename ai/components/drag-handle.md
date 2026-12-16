@@ -124,8 +124,8 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type">` (passed to
 
 ## States
 
-- `data-dragging` = ``: On the row being dragged (table tr, at-list__item, at-tree__item): lifted with --at-shadow-md
-- `data-drop` = `before` / `after` / `inside`: With data-drop-target on the row under the pointer: a 2px primary line above or below, or a tinted row for inside
+- **custom**: `data-dragging` = ``: On the row being dragged (table tr, at-list__item, at-tree__item): lifted with --at-shadow-md
+- **custom**: `data-drop` = `before` / `after` / `inside`: With data-drop-target on the row under the pointer: a 2px primary line above or below, or a tinted row for inside
 
 ## Accessibility
 

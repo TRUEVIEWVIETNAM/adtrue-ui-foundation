@@ -88,6 +88,8 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue" 
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Each range input has its own label (aria-label "Từ" / "Đến"); the fieldset legend names the pair.

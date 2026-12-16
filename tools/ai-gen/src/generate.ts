@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readdirSync } from "node:fs";
-import { components as cssComponents, type ComponentMeta } from "@adtrue/css/registry";
+import { COMPONENT_GROUPS, GROUP_RECOMMENDED, GROUP_REQUIRED, STATE_SPECS, components as cssComponents, stateDebt, type ComponentMeta } from "@adtrue/css/registry";
 import { rules as lintRules, type Rule } from "@adtrue/lint";
 import { EXAMPLE_MARKER, KIND_DIR, SECTIONS, loadAllGuides, type Guide } from "@adtrue/guides";
 import type { TokenJson } from "@adtrue/tokens";
@@ -192,7 +192,8 @@ function componentMd(c: ComponentMeta, examples: Record<string, string>, version
     ...(c.freeElements?.length ? [`- May sit outside \`${c.root}\`: ${c.freeElements.map((e) => `\`${c.root}__${e}\``).join(", ")}`] : []),
     "",
     "## States", "",
-    ...(c.states.length ? c.states.map((st) => `- \`${st.attr}\`${st.values ? ` = ${st.values.map((v) => `\`${v}\``).join(" / ")}` : ""}: ${st.meaning}`) : ["- No special states."]),
+    ...(c.states.length ? c.states.map((st) => `- **${st.id}**: \`${st.attr}\`${st.values ? ` = ${st.values.map((v) => `\`${v}\``).join(" / ")}` : ""}: ${st.meaning}`) : ["- No special states."]),
+    ...(stateDebt(c).missing.length ? ["", `Missing states: ${stateDebt(c).missing.join(", ")} (do not draw them yourself; report the gap). See [States](../foundations/states.md).`] : []),
     "",
     "## Accessibility", "",
     ...c.a11y.map((a) => `- ${a}`),
@@ -220,6 +221,7 @@ function componentsJson(input: AiInput) {
           freeElements: c.freeElements ?? [],
           extraClasses: c.extraClasses ?? [],
           states: c.states,
+          missingStates: stateDebt(c).missing,
           aria: c.aria,
           parents: c.parents,
           behavior: c.behavior ?? null,
@@ -437,6 +439,25 @@ function tokensMd(input: AiInput): string {
   return out.join("\n");
 }
 
+/** ai/foundations/states.md (spec 2026-12-16-state-framework-design.md). */
+function statesMd(input: AiInput): string {
+  const ids = (xs: string[]) => (xs.length ? xs.map((x) => `\`${x}\``).join(", ") : "none");
+  const out = [header(input.version), "# States", "",
+    "A state is an HTML / ARIA attribute, never a class (AT-STATE-01). Use exactly the markup below. When a component lacks a state you need, report the gap; do not draw the state yourself.", "",
+    "## Vocabulary", "",
+    "| id | Markup | Meaning | Visual rule |", "|---|---|---|---|",
+    ...STATE_SPECS.map((s) => `| \`${s.id}\` | ${s.attrs.map((a) => `\`${a}${s.values ? `="${s.values[0]}"` : ""}\``).join(", ")} | ${s.meaning.en} | ${s.visual.en} |`),
+    "", "Interaction states (`:hover`, `:focus-visible`, `:active`) are pseudo-classes and are not declared per component.", "",
+    "## Required by group", "",
+    "| Group | Required | Recommended |", "|---|---|---|",
+    ...COMPONENT_GROUPS.map((g) => `| ${g.id} | ${ids(GROUP_REQUIRED[g.id])} | ${ids(GROUP_RECOMMENDED[g.id])} |`),
+    "", "A component may add required states or exempt one with a reason (see `components/<name>.md`).", "",
+    "## Missing today", ""];
+  const missing = input.components.filter((c) => stateDebt(c).missing.length);
+  out.push(...(missing.length ? missing.map((c) => `- [${c.name}](../components/${c.name}.md): ${stateDebt(c).missing.join(", ")}`) : ["- None."]), "");
+  return out.join("\n");
+}
+
 function llmsTxt(input: AiInput): string {
   return [
     header(input.version),
@@ -449,6 +470,7 @@ function llmsTxt(input: AiInput): string {
     "## Start here",
     "",
     "1. [Rules](./rules.md): normative MUST / MUST NOT rules with IDs, plus the visual direction.",
+    "   [States](./foundations/states.md): the attribute for every state (disabled, readonly, invalid, loading, empty…) and which states each component still lacks.",
     "2. [Tokens](./tokens.md): every semantic token with light/dark values and when to use it; icons.",
     "3. [Decision tree](./decision-tree.md): which component fits the job.",
     "4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript). React / Next.js: use `@adtrue/react` instead (section React / Next.js in rules.md); every `components/<name>.md` has its React code and props.",
@@ -607,6 +629,7 @@ export function generateAi(input: AiInput): Record<string, string> {
     "examples/README.md": [header(input.version), EXAMPLES_README].join("\n"),
     "components.json": JSON.stringify(componentsJson(input), null, 2) + "\n",
     "decision-tree.md": tree,
+    "foundations/states.md": statesMd(input),
     "llms.txt": llms,
     "rules.md": rules,
     "tokens.md": tokens,

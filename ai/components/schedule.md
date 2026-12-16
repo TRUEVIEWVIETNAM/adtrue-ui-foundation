@@ -113,8 +113,10 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
-- `data-series` = `1` / `2` / `3` / `4` / `5` / `6` / `7` / `8`: Block colour: chart-N fill, chart-N-on text
-- `data-ticks` = `1` / `3`: On at-schedule: a tick every hour or every 3 hours
+- **custom**: `data-series` = `1` / `2` / `3` / `4` / `5` / `6` / `7` / `8`: Block colour: chart-N fill, chart-N-on text
+- **custom**: `data-ticks` = `1` / `3`: On at-schedule: a tick every hour or every 3 hours
+
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

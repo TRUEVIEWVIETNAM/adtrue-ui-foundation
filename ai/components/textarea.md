@@ -79,7 +79,9 @@ Also accepts: `TextareaHTMLAttributes<HTMLTextAreaElement>` (passed to the under
 
 ## States
 
-- `aria-invalid` = `true`: Value has an error
+- **invalid**: `aria-invalid` = `true`: Value has an error
+
+Missing states: disabled, readonly (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

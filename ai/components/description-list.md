@@ -85,6 +85,8 @@ No own props.
 
 - No special states.
 
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Use <dl>, <dt>, <dd>.

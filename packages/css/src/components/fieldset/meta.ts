@@ -41,6 +41,7 @@ export default defineComponent({
     "filled",
     "unstyled"
   ],
+  "stateExemptions": [{ "id": "readonly", "reason": {"vi": "HTML không có fieldset chỉ đọc; đặt readonly trên từng control.", "en": "HTML has no read-only fieldset; set readonly on each control."} }],
   "states": [],
   "parents": [],
   "mistakes": [],

@@ -42,7 +42,7 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "aria-invalid",
+      "id": "invalid", "attr": "aria-invalid",
       "values": [
         "true"
       ],

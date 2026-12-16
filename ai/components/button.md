@@ -101,8 +101,8 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">` (passed t
 
 ## States
 
-- `disabled`: Not available
-- `aria-busy` = `true`: Working; clicks are ignored and a spinner shows
+- **disabled**: `disabled`: Not available
+- **loading**: `aria-busy` = `true`: Working; clicks are ignored and a spinner shows
 
 ## Accessibility
 

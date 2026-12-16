@@ -85,6 +85,7 @@ export default defineComponent({
     "heatmap",
     "tiles"
   ],
+  "requiredStates": ["empty", "skeleton", "error"],
   "states": [],
   "parents": [],
   "examples": [

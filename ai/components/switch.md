@@ -78,6 +78,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role" | "si
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - <input type="checkbox" role="switch"> announces on/off.

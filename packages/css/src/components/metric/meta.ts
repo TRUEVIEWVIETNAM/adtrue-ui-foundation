@@ -50,6 +50,7 @@ export default defineComponent({
     "at-metric__delta--up",
     "at-metric__delta--down"
   ],
+  "requiredStates": ["empty", "skeleton", "error"],
   "states": [],
   "parents": [],
   "mistakes": [

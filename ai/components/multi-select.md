@@ -98,6 +98,8 @@ export default function Example() {
 
 - No special states.
 
+Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - With JS: input role=combobox; listbox aria-multiselectable=true; tags have remove buttons.

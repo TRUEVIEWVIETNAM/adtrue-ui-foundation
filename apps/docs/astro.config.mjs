@@ -73,6 +73,7 @@ export default defineConfig({
             ...guideItems.foundationsBefore,
             { label: "Color", link: "/foundations/colors/" },
             { label: "Typography", link: "/foundations/typography/" },
+            { label: "States", link: "/foundations/states/" },
             { label: "Spacing", link: "/foundations/spacing/" },
             { label: "Radius", link: "/foundations/radius/" },
             { label: "Elevation", link: "/foundations/elevation/" },

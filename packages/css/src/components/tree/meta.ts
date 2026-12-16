@@ -57,6 +57,7 @@ export default defineComponent({
   ],
   "behavior": "tree",
   "modifiers": [],
+  "requiredStates": ["empty", "skeleton", "error"],
   "states": [],
   "parents": [],
   "mistakes": [],

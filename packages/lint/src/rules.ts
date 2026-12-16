@@ -174,6 +174,18 @@ rules.push(
     exampleFile: "x.html",
   },
   {
+    id: "AT-STATE-01",
+    level: "error",
+    category: "style",
+    title: "States are attributes, not classes",
+    statement: "A state MUST be shown with its attribute from ai/foundations/states.md (disabled, readonly, aria-invalid, aria-busy, aria-selected…) and MUST NOT be drawn with a class such as at-input--error. If a component lacks a state, report it instead of styling one.",
+    rationale: "Attributes carry the state to screen readers and forms; a class only paints it, and every app would paint it differently.",
+    bad: '<input class="at-input at-input--error" aria-label="Email">',
+    good: '<input class="at-input" aria-label="Email" aria-invalid="true" aria-describedby="email-error">',
+    fix: "Remove the class and set the attribute named in the message.",
+    exampleFile: "x.html",
+  },
+  {
     id: "AT-ARIA-01",
     level: "error",
     category: "style",
@@ -198,7 +210,7 @@ rules.push(
     exampleFile: "x.html",
   },
 );
-for (const r of rules.slice(-3)) ruleById.set(r.id, r);
+for (const r of rules.slice(-4)) ruleById.set(r.id, r);
 
 rules.push({
   id: "AT-DATE-01",

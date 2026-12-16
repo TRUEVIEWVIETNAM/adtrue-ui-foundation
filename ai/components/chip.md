@@ -134,6 +134,8 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Filter chips that act at once are <button class="at-chip__label" aria-pressed> inside span.at-chip; URL filters are <a class="at-chip__label" aria-current="page">. Group them in at-chip__list with role="group" (or <nav>) and aria-label.

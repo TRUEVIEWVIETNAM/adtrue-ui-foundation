@@ -81,6 +81,8 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 - No special states.
 
+Missing states: invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - Connect hint and error with aria-describedby; set aria-invalid="true" on error.

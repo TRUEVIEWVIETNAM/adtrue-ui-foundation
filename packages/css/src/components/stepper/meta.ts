@@ -38,7 +38,7 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "data-state",
+      "id": "custom", "attr": "data-state",
       "values": [
         "complete",
         "current",
@@ -47,7 +47,7 @@ export default defineComponent({
       "meaning": "Step status"
     },
     {
-      "attr": "aria-current",
+      "id": "selected", "attr": "aria-current",
       "values": [
         "step"
       ],

@@ -34,6 +34,7 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 |---|---|---|---|---|---|
 | color-backdrop | `--at-color-backdrop` | `rgb(0 0 0 / 0.4)` | `rgb(0 0 0 / 0.6)` | modal dialog and drawer backdrop only | any surface, text or border |
 | color-bg | `--at-color-bg` | `#f3f5f9` | `#0b0e14` | page background behind surfaces | cards, inputs, dialogs |
+| color-bg-readonly | `--at-color-bg-readonly` | `#f6f8fb` | `#161b28` | background of read-only fields | disabled fields, page background |
 | color-border | `--at-color-border` | `#e2e8f0` | `#242b3d` | 1px borders of cards, tables, menus and dividers | input and control outlines (use border-input), text, icons |
 | color-border-input | `--at-color-border-input` | `#cbd5e1` | `#334155` | resting outline of inputs, selects, textareas, default buttons and chips (Mantine-light, below 3:1 by design; no hover change, focus uses primary + focus halo) | cards, tables, dividers |
 | color-border-strong | `--at-color-border-strong` | `#64748b` | `#64748b` | checkbox/radio outline, meaningful separators | decorative dividers |

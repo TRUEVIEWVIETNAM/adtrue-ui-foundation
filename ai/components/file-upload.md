@@ -84,7 +84,9 @@ export default function Example() {
 
 ## States
 
-- `data-state` = `dragover`: A file is being dragged over the zone
+- **custom**: `data-state` = `dragover`: A file is being dragged over the zone
+
+Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

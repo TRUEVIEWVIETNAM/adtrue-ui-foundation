@@ -73,6 +73,8 @@ No own props.
 
 - No special states.
 
+Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+
 ## Accessibility
 
 - MUST: `.at-slider` has `id` or `aria-label` or `aria-labelledby` — slider needs a label (AT-ARIA-01)

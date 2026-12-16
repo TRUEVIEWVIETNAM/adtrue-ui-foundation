@@ -38,7 +38,7 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "data-state",
+      "id": "custom", "attr": "data-state",
       "values": [
         "open",
         "closed"
@@ -46,7 +46,7 @@ export default defineComponent({
       "meaning": "Mobile drawer open (set by JS); without JS the sidebar opens via :target"
     },
     {
-      "attr": "data-collapsed",
+      "id": "custom", "attr": "data-collapsed",
       "values": [
         "true",
         "false"

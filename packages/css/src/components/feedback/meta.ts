@@ -34,7 +34,7 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "aria-pressed",
+      "id": "selected", "attr": "aria-pressed",
       "values": [
         "true",
         "false"

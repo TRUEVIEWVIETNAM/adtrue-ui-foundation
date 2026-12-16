@@ -117,7 +117,9 @@ No own props.
 
 ## States
 
-- `aria-selected` = `true`: Selected row in an interactive list
+- **selected**: `aria-selected` = `true`: Selected row in an interactive list
+
+Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
