@@ -71,6 +71,14 @@ describe("component registry", () => {
     for (const w of want) expect(rules.some((s) => s.includes(`.at-${w}[aria-disabled="true"]`)), w).toBe(true);
   });
 
+  it("aria-readonly goes on the radio group, not on a radio (state-debt §6)", () => {
+    const rules = components.flatMap((c) => c.aria);
+    const { document } = parseHTML('<fieldset class="at-radio__group"><input class="at-radio__input" type="radio" aria-readonly="true"></fieldset><fieldset class="at-radio__group" aria-readonly="true"></fieldset>');
+    const bad = (el: Element) => rules.some((r) => el.matches(r.selector) && !satisfies(el, r.requires, r.forbids));
+    expect(bad(document.querySelector(".at-radio__input")!)).toBe(true);
+    expect(bad(document.querySelector('.at-radio__group[aria-readonly]')!)).toBe(true);
+  });
+
   it("every example satisfies its aria requirements", () => {
     for (const c of components) {
       for (const ex of c.examples) {

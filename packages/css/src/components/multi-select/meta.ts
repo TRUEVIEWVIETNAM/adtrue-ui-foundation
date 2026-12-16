@@ -49,7 +49,7 @@ export default defineComponent({
     }
   ],
   "behavior": "multiselect",
-  "noJs": "A native <select multiple> (Ctrl/⌘-click to pick several).",
+  "noJs": "A native <select multiple> (Ctrl/⌘-click to pick several). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
   "modifiers": [
     "xs",
     "sm",
@@ -58,6 +58,9 @@ export default defineComponent({
   ],
   "requiredStates": ["loading"],
   "states": [
+    { "id": "loading", "attr": "aria-busy", "values": ["true"], "meaning": "Options loading: aria-busy on at-multiselect; a spinner shows at the end of the box" },
+    { "id": "readonly", "attr": "aria-readonly", "values": ["true"], "meaning": "Read-only: aria-readonly on the native select (it has no readonly); tags stay readable, remove buttons hidden, the list does not open" },
+    { "id": "disabled", "attr": "disabled", "meaning": "Disabled: on the native select; @adtrue/js disables the text input and the remove buttons; muted box" },
     { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: put aria-invalid and aria-describedby on the native select; the behavior mirrors them" }
   ],
   "parents": [],

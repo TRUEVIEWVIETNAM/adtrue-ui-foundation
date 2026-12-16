@@ -24,6 +24,8 @@ export interface ComboboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
+  /** Busy: aria-busy="true" shows a spinner at the end of the field while suggestions load. */
+  loading?: boolean;
 }
 /** Type to filter suggestions (diacritic-insensitive). Give it an id + <label for>, or aria-label. */
 export function Combobox({ options, mode, ...rest }: ComboboxProps) {
@@ -31,12 +33,12 @@ export function Combobox({ options, mode, ...rest }: ComboboxProps) {
   return select ? <ComboboxSelect options={options as ComboboxOption[]} {...rest} /> : <ComboboxText options={options as string[]} {...rest} />;
 }
 
-function ComboboxText({ options, value, defaultValue, onValueChange, className, ...rest }: Omit<ComboboxProps, "options"> & { options: string[] }) {
+function ComboboxText({ options, value, defaultValue, onValueChange, loading, className, ...rest }: Omit<ComboboxProps, "options"> & { options: string[] }) {
   const listId = useId();
   const { ref, node, rev } = useBehaviorNode<HTMLDivElement>({ onChange: (v) => onValueChange?.(v as string) });
   useControlledValue(node, value, rev);
   return (
-    <div ref={ref} className="at-combobox" data-at-combobox="">
+    <div ref={ref} className="at-combobox" data-at-combobox="" aria-busy={loading ? true : undefined}>
       <input
         className={cx("at-input", "at-combobox__input", className)}
         autoComplete="off"
@@ -68,7 +70,7 @@ function grouped(options: ComboboxOption[]) {
   return out;
 }
 
-function ComboboxSelect({ options, value, defaultValue, onValueChange, className, id, name, placeholder, required, disabled, form, ...rest }: Omit<ComboboxProps, "options"> & { options: ComboboxOption[] }) {
+function ComboboxSelect({ options, value, defaultValue, onValueChange, loading, className, id, name, placeholder, required, disabled, form, ...rest }: Omit<ComboboxProps, "options"> & { options: ComboboxOption[] }) {
   const listId = useId();
   const { ref, node, rev } = useBehaviorNode<HTMLDivElement>({ onChange: (v) => onValueChange?.(v as string) });
   useControlledValue(node, value, rev);
@@ -78,7 +80,7 @@ function ComboboxSelect({ options, value, defaultValue, onValueChange, className
     </option>
   );
   return (
-    <div ref={ref} className="at-combobox" data-at-combobox="">
+    <div ref={ref} className="at-combobox" data-at-combobox="" aria-busy={loading ? true : undefined}>
       <select className="at-input at-combobox__native" id={id ? `${id}-native` : undefined} name={name} disabled={disabled} form={form} defaultValue={value ?? defaultValue ?? ""}>
         <option value="">{placeholder ?? ""}</option>
         {grouped(options).map((g, i) =>

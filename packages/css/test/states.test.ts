@@ -209,3 +209,22 @@ describe("state debt batch 1 (spec 2026-12-16-state-debt-design.md)", () => {
     }
   });
 });
+
+describe("state debt batch 2 (spec 2026-12-16-state-debt-design.md)", () => {
+  const byName = (n: string) => components.find((c) => c.name === n)!;
+  const done = (name: string, id: StateId) => {
+    const c = byName(name);
+    const ok = declaredStates(c).includes(id) || (c.stateExemptions ?? []).some((e) => e.id === id);
+    expect(ok, `${name}: ${id}`).toBe(true);
+    expect(STATE_DEBT[name] ?? [], `${name} debt`).not.toContain(id);
+  };
+
+  it("choice controls declare readonly and invalid (§6)", () => {
+    for (const c of ["checkbox", "switch", "chip", "checkbox-card", "radio", "radio-card", "segmented", "slider", "range-slider"]) {
+      done(c, "readonly");
+      done(c, "invalid");
+    }
+    done("swatch", "readonly");
+  });
+});
+

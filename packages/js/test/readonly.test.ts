@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it } from "vitest";
-import { isLocked } from "../src/core";
+import { isLocked, lockedBy } from "../src/core";
 import { init } from "../src/lib";
 
 // Spec 2026-12-16-state-debt-design.md §4: behaviors respect readonly / disabled at the moment people act.
@@ -187,5 +187,99 @@ describe("self-review fixes (state-debt batch 1)", () => {
     key(input, "ArrowDown");
     const listbox = root.querySelector<HTMLElement>(".at-combobox__listbox");
     expect(!listbox || listbox.hidden).toBe(true);
+  });
+});
+
+describe("choice controls (state-debt §6)", () => {
+  const ev = (el: Element, type: string, init: Record<string, unknown> = {}) => {
+    const e = type === "keydown" ? new KeyboardEvent(type, { bubbles: true, cancelable: true, ...init }) : new Event(type, { bubbles: true, cancelable: true });
+    el.dispatchEvent(e);
+    return e.defaultPrevented;
+  };
+
+  it("lockedBy finds the input itself or its read-only radio group", () => {
+    mount('<div><fieldset class="at-radio__group" role="radiogroup" aria-readonly="true"><input class="at-radio__input" type="radio" id="r1"></fieldset><input class="at-checkbox__input" type="checkbox" id="c1" aria-readonly="true"><input class="at-checkbox__input" type="checkbox" id="c2"></div>');
+    expect(lockedBy(document.getElementById("r1")!)).toBe(document.querySelector("fieldset"));
+    expect(lockedBy(document.getElementById("c1")!)).toBe(document.getElementById("c1"));
+    expect(lockedBy(document.getElementById("c2")!)).toBeNull();
+    expect(isLocked(document.getElementById("r1"))).toBe(true);
+  });
+
+  it("a read-only checkbox ignores clicks; a normal one does not", () => {
+    mount('<div><input class="at-checkbox__input" type="checkbox" id="c1" aria-readonly="true"><input class="at-checkbox__input" type="checkbox" id="c2"></div>');
+    expect(ev(document.getElementById("c1")!, "click")).toBe(true);
+    expect(ev(document.getElementById("c2")!, "click")).toBe(false);
+  });
+
+  it("a radio in a read-only group blocks arrow keys but not Tab", () => {
+    mount('<fieldset class="at-radio__group" role="radiogroup" aria-readonly="true"><input class="at-radio__input" type="radio" name="g" id="r1" checked><input class="at-radio__input" type="radio" name="g" id="r2"></fieldset>');
+    const r1 = document.getElementById("r1")!;
+    expect(ev(r1, "keydown", { key: "ArrowRight" })).toBe(true);
+    expect(ev(r1, "keydown", { key: "Tab" })).toBe(false);
+    expect(ev(r1, "click")).toBe(true);
+  });
+
+  it("a read-only slider blocks pointer and keys", () => {
+    mount('<input class="at-slider" type="range" aria-label="s" aria-readonly="true" value="50">');
+    const s = document.querySelector("input")!;
+    expect(ev(s, "pointerdown")).toBe(true);
+    expect(ev(s, "mousedown")).toBe(true);
+    expect(ev(s, "keydown", { key: "ArrowRight" })).toBe(true);
+    expect(ev(s, "keydown", { key: "PageUp" })).toBe(true);
+    expect(ev(s, "keydown", { key: "Tab" })).toBe(false);
+  });
+});
+
+describe("multi-select read-only and disabled (state-debt §7)", () => {
+  const ms = (attrs: string) =>
+    mount(`<div class="at-multiselect" data-at-multiselect><select class="at-multiselect__native" aria-label="Khu vực" multiple ${attrs}><option selected>Hà Nội</option><option>Huế</option><option selected>Đà Nẵng</option></select></div>`);
+  const tags = (el: Element) => el.querySelectorAll(".at-tag").length;
+
+  it("aria-readonly: the input is readOnly, a click opens no list, remove buttons are hidden", () => {
+    const el = ms('aria-readonly="true"');
+    const input = el.querySelector<HTMLInputElement>(".at-multiselect__input")!;
+    expect(input.readOnly).toBe(true);
+    el.querySelector<HTMLElement>(".at-multiselect__control")!.click();
+    expect(el.querySelector(".at-multiselect__listbox:not([hidden])")).toBeNull();
+    expect([...el.querySelectorAll<HTMLButtonElement>(".at-tag__remove")].every((b) => b.hidden)).toBe(true);
+    key(input, "Backspace");
+    expect(tags(el)).toBe(2);
+  });
+
+  it("disabled: the input and remove buttons are disabled, a click on remove keeps the tag", () => {
+    const el = ms("disabled");
+    expect(el.querySelector<HTMLInputElement>(".at-multiselect__input")!.disabled).toBe(true);
+    const remove = el.querySelector<HTMLButtonElement>(".at-tag__remove")!;
+    expect(remove.disabled).toBe(true);
+    remove.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    expect(tags(el)).toBe(2);
+  });
+});
+
+describe("file-upload disabled (state-debt §7)", () => {
+  it("ignores dragover and drop while the input is disabled", () => {
+    const el = mount('<div class="at-upload" data-at-upload><label class="at-upload__zone"><input class="at-upload__input" type="file" disabled><span class="at-upload__text">Kéo thả file</span></label><ul class="at-upload__list"></ul></div>');
+    const over = new Event("dragover", { bubbles: true, cancelable: true });
+    el.dispatchEvent(over);
+    expect(over.defaultPrevented).toBe(false);
+    expect(el.hasAttribute("data-state")).toBe(false);
+    const drop = new Event("drop", { bubbles: true, cancelable: true });
+    Object.defineProperty(drop, "dataTransfer", { value: { files: [new File(["x"], "a.png", { type: "image/png" })] } });
+    el.dispatchEvent(drop);
+    expect(el.querySelectorAll(".at-upload__file").length).toBe(0);
+  });
+});
+
+describe("read-only range fallback", () => {
+  it("restores a locked slider's value if it still changes (touch drag, assistive tech) and hides the input event", () => {
+    mount('<input class="at-slider" type="range" aria-label="s" aria-readonly="true" value="50">');
+    const s = document.querySelector("input")!;
+    let seen = 0;
+    s.addEventListener("input", () => seen++);
+    s.dispatchEvent(new Event("pointerdown", { bubbles: true, cancelable: true }));
+    s.value = "80";
+    s.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(s.value).toBe("50");
+    expect(seen).toBe(0);
   });
 });

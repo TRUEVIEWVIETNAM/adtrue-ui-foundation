@@ -14,14 +14,16 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   /** A color without a variant renders filled. */
   color?: ToneColor;
   size?: ControlSize;
+  /** Busy: aria-busy="true" shows a spinner in place of the icon; the button cannot be pressed again. */
+  loading?: boolean;
 }
 
 const ICON_SIZE = { xs: 16, sm: 16, md: 20, lg: 24, xl: 24 } as const;
 
 /** A square, icon-only button, transparent by default. */
-export function IconButton({ label, icon, variant, color, size = "md", className, type = "button", ...rest }: IconButtonProps) {
+export function IconButton({ label, icon, variant, color, size = "md", loading, className, type = "button", ...rest }: IconButtonProps) {
   return (
-    <button type={type} aria-label={label} className={cx("at-icon-btn", toneClasses("at-icon-btn", variant ?? (color ? "filled" : undefined), color && color !== "primary" ? color : undefined, size), className)} {...rest}>
+    <button type={type} aria-label={label} className={cx("at-icon-btn", toneClasses("at-icon-btn", variant ?? (color ? "filled" : undefined), color && color !== "primary" ? color : undefined, size), className)} aria-busy={loading ? true : undefined} {...rest}>
       {renderIcon(icon, ICON_SIZE[size])}
     </button>
   );

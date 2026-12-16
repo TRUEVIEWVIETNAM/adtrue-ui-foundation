@@ -1,4 +1,4 @@
-import { emit, type Behavior } from "../core";
+import { emit, isLocked, type Behavior } from "../core";
 import { spriteUrl } from "../overlay";
 
 const fmtSize = (n: number, lang: string) => {
@@ -77,7 +77,9 @@ export const upload: Behavior = {
     };
     // The native input replaces its files on each pick: take the new ones, then restore the accepted set.
     const onChange = () => handle([...(input.files ?? [])].filter((f) => !accepted.includes(f)));
+    // A disabled input takes no files (state-debt §7): not preventing dragover keeps the browser from dropping here.
     const onOver = (e: DragEvent) => {
+      if (isLocked(input)) return;
       e.preventDefault();
       el.setAttribute("data-state", "dragover");
     };
@@ -85,6 +87,7 @@ export const upload: Behavior = {
     const onDrop = (e: DragEvent) => {
       e.preventDefault();
       onLeave();
+      if (isLocked(input)) return;
       handle([...(e.dataTransfer?.files ?? [])]);
     };
     input.addEventListener("change", onChange);

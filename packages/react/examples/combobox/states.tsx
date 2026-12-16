@@ -22,6 +22,10 @@ export default function Example() {
       <label className="at-field__label" htmlFor="cb-dis">Đã khoá</label>
       <Combobox id="cb-dis" options={["Royal City · LCD 04"]} defaultValue="Royal City · LCD 04" disabled />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="cb-busy">Đang tải gợi ý</label>
+      <Combobox id="cb-busy" options={["Vincom Bà Triệu · LED 01"]} defaultValue="Vinc" loading />
+    </div>
     </>
   );
 }

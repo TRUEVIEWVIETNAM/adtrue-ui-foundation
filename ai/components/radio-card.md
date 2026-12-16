@@ -28,7 +28,7 @@ Pick one of several options, each with a title and a description; the whole card
 ### States
 
 ```html
-<fieldset class="at-radio-card__group"><legend class="at-radio-card__legend">Gói dịch vụ</legend><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan" value="basic"><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Cơ bản</span><span class="at-radio-card__description">Tối đa 10 màn hình.</span></span></label><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan" value="pro" disabled><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Chuyên nghiệp</span><span class="at-radio-card__description">Không đổi được khi đang có chiến dịch chạy.</span></span></label><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan" value="enterprise" checked disabled><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Doanh nghiệp</span><span class="at-radio-card__description">Gói hiện tại; đổi gói qua bộ phận kinh doanh.</span></span></label></fieldset>
+<div class="at-stack at-stack--gap-4"><fieldset class="at-radio-card__group"><legend class="at-radio-card__legend">Gói dịch vụ</legend><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan" value="basic"><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Cơ bản</span><span class="at-radio-card__description">Tối đa 10 màn hình.</span></span></label><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan" value="pro" disabled><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Chuyên nghiệp</span><span class="at-radio-card__description">Không đổi được khi đang có chiến dịch chạy.</span></span></label><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan" value="enterprise" checked disabled><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Doanh nghiệp</span><span class="at-radio-card__description">Gói hiện tại; đổi gói qua bộ phận kinh doanh.</span></span></label></fieldset><fieldset class="at-radio-card__group" role="radiogroup" aria-readonly="true"><legend class="at-radio-card__legend">Gói hiện tại (chỉ đọc)</legend><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan-ro" value="basic"><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Cơ bản</span><span class="at-radio-card__description">Tối đa 10 màn hình.</span></span></label><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan-ro" value="pro" checked><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Chuyên nghiệp</span><span class="at-radio-card__description">Tối đa 100 màn hình.</span></span></label></fieldset><div class="at-field"><fieldset class="at-radio-card__group" aria-invalid="true" aria-describedby="rc-err"><legend class="at-radio-card__legend">Chu kỳ thanh toán</legend><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="cycle" value="month" required><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Hằng tháng</span><span class="at-radio-card__description">Thanh toán đầu mỗi tháng.</span></span></label><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="cycle" value="year"><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Hằng năm</span><span class="at-radio-card__description">Giảm 15% so với trả theo tháng.</span></span></label></fieldset><p class="at-field__error" id="rc-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Chọn một chu kỳ thanh toán.</p></div></div>
 ```
 
 ## React
@@ -53,15 +53,28 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { RadioCard, RadioCardGroup } from "@adtrue/react";
+import { FormField, FormFieldError, RadioCard, RadioCardGroup, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <RadioCardGroup legend="Gói dịch vụ">
-      <RadioCard name="plan" value="basic" title="Cơ bản" description="Tối đa 10 màn hình." />
-      <RadioCard name="plan" value="pro" disabled title="Chuyên nghiệp" description="Không đổi được khi đang có chiến dịch chạy." />
-      <RadioCard name="plan" value="enterprise" defaultChecked disabled title="Doanh nghiệp" description="Gói hiện tại; đổi gói qua bộ phận kinh doanh." />
-    </RadioCardGroup>
+    <Stack gap={4}>
+      <RadioCardGroup legend="Gói dịch vụ">
+        <RadioCard name="plan" value="basic" title="Cơ bản" description="Tối đa 10 màn hình." />
+        <RadioCard name="plan" value="pro" disabled title="Chuyên nghiệp" description="Không đổi được khi đang có chiến dịch chạy." />
+        <RadioCard name="plan" value="enterprise" defaultChecked disabled title="Doanh nghiệp" description="Gói hiện tại; đổi gói qua bộ phận kinh doanh." />
+      </RadioCardGroup>
+      <RadioCardGroup legend="Gói hiện tại (chỉ đọc)" readOnly>
+        <RadioCard name="plan-ro" value="basic" title="Cơ bản" description="Tối đa 10 màn hình." />
+        <RadioCard name="plan-ro" value="pro" defaultChecked title="Chuyên nghiệp" description="Tối đa 100 màn hình." />
+      </RadioCardGroup>
+      <FormField>
+        <RadioCardGroup legend="Chu kỳ thanh toán" invalid aria-describedby="rc-err">
+          <RadioCard name="cycle" value="month" required title="Hằng tháng" description="Thanh toán đầu mỗi tháng." />
+          <RadioCard name="cycle" value="year" title="Hằng năm" description="Giảm 15% so với trả theo tháng." />
+        </RadioCardGroup>
+        <FormFieldError id="rc-err">Chọn một chu kỳ thanh toán.</FormFieldError>
+      </FormField>
+    </Stack>
   );
 }
 ```
@@ -70,10 +83,11 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
+| `invalid` | `boolean` | no | Wrong value on this option (aria-invalid); usually set invalid on the RadioCardGroup instead. |
 | `title` | `ReactNode` | yes | The option's name, shown in bold. |
 | `description` | `ReactNode` | no | One line that explains the option. |
 
-Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title">` (passed to the underlying element).
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title" | "readOnly">` (passed to the underlying element).
 
 ## Variants
 
@@ -83,20 +97,22 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title">` (p
 
 ## States
 
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the group; danger border on every option, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the group with role="radiogroup" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes
 - **selected**: `checked`: Selected: primary border and light primary background.
 - **disabled**: `disabled`: Cannot be selected; muted, no hover change.
-
-Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
 - The whole card is the <label>, so a click anywhere selects it and the title and description are part of the input's name.
 - Group cards in <fieldset class="at-radio-card__group"> with a <legend>.
 - Keyboard: Tab enters the group, arrow keys move the selection; focus shows a ring around the card.
+- MUST: `.at-radio-card__input` has  — aria-readonly goes on the radio group (role="radiogroup"), not on a radio (AT-ARIA-01)
+- MUST: `.at-radio-card__group[aria-readonly="true"]` has `role` — a read-only radio group needs role="radiogroup" (AT-ARIA-01)
 
 ## Without JavaScript
 
-Fully static: a native radio inside a label; the checked look comes from :has(:checked).
+Fully static: a native radio inside a label; the checked look comes from :has(:checked). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 

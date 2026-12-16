@@ -18,7 +18,7 @@ export default defineComponent({
   },
   root: "at-radio-card",
   mantine: "core/radio",
-  noJs: "Fully static: a native radio inside a label; the checked look comes from :has(:checked).",
+  noJs: "Fully static: a native radio inside a label; the checked look comes from :has(:checked). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
   a11y: [
     "The whole card is the <label>, so a click anywhere selects it and the title and description are part of the input's name.",
     "Group cards in <fieldset class=\"at-radio-card__group\"> with a <legend>.",
@@ -26,9 +26,14 @@ export default defineComponent({
   ],
   elements: ["input", "indicator", "body", "title", "description", "group", "legend"],
   freeElements: ["group", "legend"],
-  aria: [],
+  aria: [
+    { selector: ".at-radio-card__input", requires: [], forbids: ["aria-readonly"], message: "aria-readonly goes on the radio group (role=\"radiogroup\"), not on a radio" },
+    { selector: ".at-radio-card__group[aria-readonly=\"true\"]", requires: ["role"], message: "a read-only radio group needs role=\"radiogroup\"" }
+  ],
   modifiers: [],
   states: [
+    { id: "invalid", attr: "aria-invalid", values: ["true"], meaning: "Wrong value: aria-invalid on the group; danger border on every option, reason in at-field__error" },
+    { id: "readonly", attr: "aria-readonly", values: ["true"], meaning: "Read-only: aria-readonly on the group with role=\"radiogroup\" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes" },
     { id: "selected", attr: "checked", meaning: "Selected: primary border and light primary background." },
     { id: "disabled", attr: "disabled", meaning: "Cannot be selected; muted, no hover change." },
   ],

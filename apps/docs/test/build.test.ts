@@ -211,12 +211,12 @@ describe("docs site build", () => {
       expect(labels.indexOf("States"), f).toBe(labels.indexOf("Typography") + 1);
     }
     const cell = (row: string, state: string) => doc("foundations/states").querySelector(`[data-state-cell="${row}:${state}"]`);
-    expect(norm(cell("checkbox", "readonly")?.textContent ?? "")).toBe("Missing");
+    expect(norm(cell("table", "skeleton")?.textContent ?? "")).toBe("Missing");
     expect(norm(cell("button-group", "loading")?.textContent ?? "")).toBe("Exempt");
     expect(cell("button-group", "loading")?.getAttribute("title")).toBeTruthy();
     expect(cell("input", "invalid")?.querySelector("a")?.getAttribute("href")).toBe("/components/input/#states");
-    expect(norm(parseHTML(readFileSync(join(outRoot, "vi", "foundations", "states", "index.html"), "utf8")).document.querySelector('[data-state-cell="checkbox:readonly"]')?.textContent ?? "")).toBe("Thiếu");
-    expect(decode(readFileSync(join(outRoot, "components", "checkbox", "index.html"), "utf8"))).toContain("Missing: readonly");
+    expect(norm(parseHTML(readFileSync(join(outRoot, "vi", "foundations", "states", "index.html"), "utf8")).document.querySelector('[data-state-cell="table:skeleton"]')?.textContent ?? "")).toBe("Thiếu");
+    expect(decode(readFileSync(join(outRoot, "components", "table", "index.html"), "utf8"))).toContain("Missing: skeleton");
     expect(decode(readFileSync(join(outRoot, "components", "input", "index.html"), "utf8"))).not.toContain("Missing:");
   });
 

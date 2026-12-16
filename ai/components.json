@@ -1061,14 +1061,20 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "Busy: aria-busy on the button; a spinner replaces the icon and the button cannot be pressed again; keep aria-label"
+        },
+        {
           "id": "disabled",
           "attr": "disabled",
           "meaning": "Cannot be pressed; muted"
         }
       ],
-      "missingStates": [
-        "loading"
-      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-icon-btn",
@@ -1125,6 +1131,12 @@
             "type": "ControlSize",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "Busy: aria-busy=\"true\" shows a spinner in place of the icon; the button cannot be pressed again."
           }
         ],
         "extends": [
@@ -1566,6 +1578,22 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the input; danger border, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes"
+        },
+        {
           "id": "disabled",
           "attr": "disabled",
           "meaning": "Cannot be changed; muted"
@@ -1581,14 +1609,11 @@
           "meaning": "Partly selected (set by JS)"
         }
       ],
-      "missingStates": [
-        "readonly",
-        "invalid"
-      ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static (native control).",
+      "noJs": "Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/checkbox.md",
         "examples": [
@@ -1632,7 +1657,8 @@
           }
         ],
         "extends": [
-          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\">"
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\" | \"readOnly\">",
+          "LockProps"
         ],
         "companions": []
       }
@@ -1659,16 +1685,44 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the group; danger border on every option, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the group with role=\"radiogroup\" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes"
+        },
+        {
           "id": "disabled",
           "attr": "disabled",
           "meaning": "Cannot be chosen; muted"
         }
       ],
-      "missingStates": [
-        "readonly",
-        "invalid"
-      ],
+      "missingStates": [],
       "aria": [
+        {
+          "selector": ".at-radio__input",
+          "requires": [],
+          "forbids": [
+            "aria-readonly"
+          ],
+          "message": "aria-readonly goes on the radio group (role=\"radiogroup\"), not on a radio"
+        },
+        {
+          "selector": ".at-radio__group[aria-readonly=\"true\"]",
+          "requires": [
+            "role"
+          ],
+          "message": "a read-only radio group needs role=\"radiogroup\""
+        },
         {
           "selector": ".at-radio__group:not(fieldset)",
           "requires": [
@@ -1679,7 +1733,7 @@
       ],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static (native control).",
+      "noJs": "Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/radio.md",
         "examples": [
@@ -1732,15 +1786,28 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the input; danger border, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes"
+        },
+        {
           "id": "disabled",
           "attr": "disabled",
           "meaning": "Cannot be toggled; muted"
         }
       ],
-      "missingStates": [
-        "readonly",
-        "invalid"
-      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-switch__input",
@@ -1752,7 +1819,7 @@
       ],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static (native control).",
+      "noJs": "Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/switch.md",
         "examples": [
@@ -1782,7 +1849,8 @@
           }
         ],
         "extends": [
-          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"role\" | \"size\">"
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"role\" | \"size\" | \"readOnly\">",
+          "LockProps"
         ],
         "companions": []
       }
@@ -1797,15 +1865,28 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the range input; danger accent, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the range input; the thumb cannot be dragged or moved by keys (@adtrue/js)"
+        },
+        {
           "id": "disabled",
           "attr": "disabled",
           "meaning": "Cannot be moved; muted"
         }
       ],
-      "missingStates": [
-        "readonly",
-        "invalid"
-      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-slider",
@@ -1817,7 +1898,7 @@
       ],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static (native control).",
+      "noJs": "Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/slider.md",
         "examples": [
@@ -1936,6 +2017,14 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "Results loading: aria-busy on at-search; a spinner replaces the clear button"
+        },
+        {
           "id": "disabled",
           "attr": "disabled",
           "meaning": "Cannot be used; the field looks like a disabled at-input"
@@ -1954,9 +2043,7 @@
           "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden"
         }
       ],
-      "missingStates": [
-        "loading"
-      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-search",
@@ -2002,6 +2089,12 @@
             "type": "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\">",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "Busy: aria-busy=\"true\" shows a spinner in place of the clear button while results load."
           }
         ],
         "extends": [
@@ -2281,6 +2374,14 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "Checking tags: aria-busy on at-tags-input; a spinner shows at the end of the box"
+        },
+        {
           "id": "disabled",
           "attr": "disabled",
           "meaning": "Cannot be used; the field looks like a disabled at-input"
@@ -2299,9 +2400,7 @@
           "meaning": "Wrong value: put aria-invalid and aria-describedby on the source input; the behavior mirrors them"
         }
       ],
-      "missingStates": [
-        "loading"
-      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-tags-input__source",
@@ -2346,6 +2445,12 @@
             "type": "(tags: string[]) => void",
             "required": false,
             "description": "Called with the tags after one is added or removed."
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "Busy: aria-busy=\"true\" shows a spinner at the end of the box (e.g. while tags are checked)."
           }
         ],
         "extends": [
@@ -2385,19 +2490,32 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the input; danger border, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes"
+        },
+        {
           "id": "disabled",
           "attr": "disabled",
           "meaning": "Cannot be picked; muted"
         }
       ],
-      "missingStates": [
-        "readonly",
-        "invalid"
-      ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static: a real checkbox or radio inside the label.",
+      "noJs": "Fully static: a real checkbox or radio inside the label. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/chip.md",
         "examples": [
@@ -2449,7 +2567,8 @@
           }
         ],
         "extends": [
-          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\">"
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\" | \"readOnly\">",
+          "LockProps"
         ],
         "companions": []
       }
@@ -2535,15 +2654,28 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the range input; danger accent, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the range input; the thumb cannot be dragged or moved by keys (@adtrue/js)"
+        },
+        {
           "id": "disabled",
           "attr": "disabled",
           "meaning": "Cannot be moved; muted"
         }
       ],
-      "missingStates": [
-        "readonly",
-        "invalid"
-      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-range-slider__input",
@@ -2555,7 +2687,7 @@
       ],
       "parents": [],
       "behavior": "range-slider",
-      "noJs": "Two native range inputs, each with its own name and label; with JS they share one track and never cross.",
+      "noJs": "Two native range inputs, each with its own name and label; with JS they share one track and never cross. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/range-slider.md",
         "examples": [
@@ -2639,7 +2771,8 @@
           }
         ],
         "extends": [
-          "Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, \"defaultValue\" | \"onChange\">"
+          "Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, \"defaultValue\" | \"onChange\">",
+          "LockProps"
         ],
         "companions": []
       }
@@ -3662,18 +3795,40 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the group with role=\"radiogroup\" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes"
+        },
+        {
           "id": "disabled",
           "attr": "disabled",
           "meaning": "Colour cannot be picked; muted"
         }
       ],
-      "missingStates": [
-        "readonly"
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-swatch__input",
+          "requires": [],
+          "forbids": [
+            "aria-readonly"
+          ],
+          "message": "aria-readonly goes on the radio group (role=\"radiogroup\"), not on a radio"
+        },
+        {
+          "selector": ".at-swatch[aria-readonly=\"true\"]",
+          "requires": [
+            "role"
+          ],
+          "message": "a read-only radio group needs role=\"radiogroup\""
+        }
       ],
-      "aria": [],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static: native radios, arrow keys move the choice.",
+      "noJs": "Fully static: native radios, arrow keys move the choice. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/swatch.md",
         "examples": [
@@ -3738,6 +3893,12 @@
             "type": "boolean",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "readOnly",
+            "type": "boolean",
+            "required": false,
+            "description": "Keeps the colour but blocks changes (role=\"radiogroup\" + aria-readonly;"
           }
         ],
         "extends": [
@@ -6431,16 +6592,37 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the group; danger border on every option, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the group with role=\"radiogroup\" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes"
+        },
+        {
           "id": "disabled",
           "attr": "disabled",
           "meaning": "Option cannot be picked; muted"
         }
       ],
-      "missingStates": [
-        "readonly",
-        "invalid"
-      ],
+      "missingStates": [],
       "aria": [
+        {
+          "selector": ".at-segmented__input",
+          "requires": [],
+          "forbids": [
+            "aria-readonly"
+          ],
+          "message": "aria-readonly goes on the radio group (role=\"radiogroup\"), not on a radio"
+        },
         {
           "selector": ".at-segmented:not(nav)",
           "requires": [
@@ -6459,7 +6641,7 @@
       ],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static.",
+      "noJs": "Fully static. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/segmented.md",
         "examples": [
@@ -6503,7 +6685,8 @@
           }
         ],
         "extends": [
-          "HTMLAttributes<HTMLDivElement>"
+          "HTMLAttributes<HTMLDivElement>",
+          "LockProps"
         ],
         "companions": []
       }
@@ -6620,6 +6803,22 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the group; danger border on every option, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the group with role=\"radiogroup\" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes"
+        },
+        {
           "id": "selected",
           "attr": "checked",
           "meaning": "Selected: primary border and light primary background."
@@ -6630,14 +6829,27 @@
           "meaning": "Cannot be selected; muted, no hover change."
         }
       ],
-      "missingStates": [
-        "readonly",
-        "invalid"
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-radio-card__input",
+          "requires": [],
+          "forbids": [
+            "aria-readonly"
+          ],
+          "message": "aria-readonly goes on the radio group (role=\"radiogroup\"), not on a radio"
+        },
+        {
+          "selector": ".at-radio-card__group[aria-readonly=\"true\"]",
+          "requires": [
+            "role"
+          ],
+          "message": "a read-only radio group needs role=\"radiogroup\""
+        }
       ],
-      "aria": [],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static: a native radio inside a label; the checked look comes from :has(:checked).",
+      "noJs": "Fully static: a native radio inside a label; the checked look comes from :has(:checked). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/radio-card.md",
         "examples": [
@@ -6655,6 +6867,12 @@
         "client": false,
         "props": [
           {
+            "name": "invalid",
+            "type": "boolean",
+            "required": false,
+            "description": "Wrong value on this option (aria-invalid); usually set invalid on the RadioCardGroup instead."
+          },
+          {
             "name": "title",
             "type": "ReactNode",
             "required": true,
@@ -6668,7 +6886,7 @@
           }
         ],
         "extends": [
-          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"title\">"
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"title\" | \"readOnly\">"
         ],
         "companions": []
       }
@@ -6694,6 +6912,22 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the input; danger border, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes"
+        },
+        {
           "id": "selected",
           "attr": "checked",
           "meaning": "Selected: primary border and light primary background."
@@ -6704,14 +6938,11 @@
           "meaning": "Cannot be selected; muted, no hover change."
         }
       ],
-      "missingStates": [
-        "readonly",
-        "invalid"
-      ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static: a native checkbox inside a label; the checked look comes from :has(:checked).",
+      "noJs": "Fully static: a native checkbox inside a label; the checked look comes from :has(:checked). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/checkbox-card.md",
         "examples": [
@@ -6742,7 +6973,8 @@
           }
         ],
         "extends": [
-          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"title\">"
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"title\" | \"readOnly\">",
+          "LockProps"
         ],
         "companions": []
       }
@@ -7206,6 +7438,14 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "Suggestions loading: aria-busy on at-combobox; a spinner shows at the end of the input"
+        },
+        {
           "id": "disabled",
           "attr": "disabled",
           "meaning": "Cannot be used; the field looks like a disabled at-input"
@@ -7224,9 +7464,7 @@
           "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden"
         }
       ],
-      "missingStates": [
-        "loading"
-      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-combobox__input",
@@ -7284,6 +7522,12 @@
             "type": "(value: string) => void",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "Busy: aria-busy=\"true\" shows a spinner at the end of the field while suggestions load."
           }
         ],
         "extends": [
@@ -7313,6 +7557,27 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "Options loading: aria-busy on at-multiselect; a spinner shows at the end of the box"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the native select (it has no readonly); tags stay readable, remove buttons hidden, the list does not open"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Disabled: on the native select; @adtrue/js disables the text input and the remove buttons; muted box"
+        },
+        {
           "id": "invalid",
           "attr": "aria-invalid",
           "values": [
@@ -7321,11 +7586,7 @@
           "meaning": "Wrong value: put aria-invalid and aria-describedby on the native select; the behavior mirrors them"
         }
       ],
-      "missingStates": [
-        "disabled",
-        "readonly",
-        "loading"
-      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-multiselect__native",
@@ -7337,7 +7598,7 @@
       ],
       "parents": [],
       "behavior": "multiselect",
-      "noJs": "A native <select multiple> (Ctrl/⌘-click to pick several).",
+      "noJs": "A native <select multiple> (Ctrl/⌘-click to pick several). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/multi-select.md",
         "examples": [
@@ -7412,6 +7673,24 @@
             "type": "string",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Disabled: the select, its text input and the tag remove buttons."
+          },
+          {
+            "name": "readOnly",
+            "type": "boolean",
+            "required": false,
+            "description": "Read-only: aria-readonly on the select (it has no readonly); tags stay readable, cannot be added or removed."
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "Busy: aria-busy=\"true\" shows a spinner at the end of the box while options load."
           }
         ],
         "extends": [],
@@ -7815,6 +8094,27 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Disabled: on the input; the zone is muted, does not open the picker and ignores drops (@adtrue/js)"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong or missing file: aria-invalid on the input; danger border on the drop zone, reason in at-field__error"
+        },
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "A file row still uploading: aria-busy on at-upload__file; a spinner replaces the remove button, the progress bar stays"
+        },
+        {
           "id": "custom",
           "attr": "data-state",
           "values": [
@@ -7823,12 +8123,7 @@
           "meaning": "A file is being dragged over the zone"
         }
       ],
-      "missingStates": [
-        "disabled",
-        "readonly",
-        "loading",
-        "invalid"
-      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-upload__input",
@@ -7916,6 +8211,30 @@
             "type": "HTMLAttributes<HTMLSpanElement>",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Disabled: the zone is muted, opens no picker and ignores drops."
+          },
+          {
+            "name": "required",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "invalid",
+            "type": "boolean",
+            "required": false,
+            "description": "Wrong or missing file (aria-invalid): danger border on the zone. Point aria-describedby at the at-field__error."
+          },
+          {
+            "name": "\"aria-describedby\"",
+            "type": "string",
+            "required": false,
+            "description": "Extra ids added after the hint and the built-in error (e.g. an at-field__error)."
           }
         ],
         "extends": [],

@@ -49,6 +49,10 @@ Type and press Enter or comma to add a tag; submits a comma-separated string.
 <label class="at-field__label" for="tg-dis">Đã khoá</label>
 <div class="at-tags-input" data-at-tags-input><input class="at-input at-tags-input__source" id="tg-dis" name="keywords-dis" value="LED, Ngoài trời" disabled></div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="tg-busy">Đang kiểm tra từ khoá</label>
+<div class="at-tags-input" data-at-tags-input aria-busy="true"><input class="at-input at-tags-input__source" id="tg-busy" name="keywords-busy" value="LED, Ngoài trời"></div>
+</div>
 ```
 
 ## React
@@ -97,6 +101,10 @@ export default function Example() {
       <label className="at-field__label" htmlFor="tg-dis">Đã khoá</label>
       <TagsInput id="tg-dis" name="keywords-dis" defaultValue={["LED", "Ngoài trời"]} disabled />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tg-busy">Đang kiểm tra từ khoá</label>
+      <TagsInput id="tg-busy" name="keywords-busy" defaultValue={["LED", "Ngoài trời"]} loading />
+    </div>
     </>
   );
 }
@@ -109,6 +117,7 @@ export default function Example() {
 | `size` | `"sm" \| "md" \| "lg" \| "xs" \| "xl"` | no | Height xs–xl: 28 / 32 / 36 / 44 / 52px. |
 | `defaultValue` | `string[]` | no | Initial tags. The form receives them comma-joined ("Hà Nội, Đà Nẵng"). |
 | `onValueChange` | `(tags: string[]) => void` | no | Called with the tags after one is added or removed. |
+| `loading` | `boolean` | no | Busy: aria-busy="true" shows a spinner at the end of the box (e.g. while tags are checked). |
 
 Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "value" | "defaultValue">` (passed to the underlying element).
 
@@ -119,11 +128,10 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "va
 
 ## States
 
+- **loading**: `aria-busy` = `true`: Checking tags: aria-busy on at-tags-input; a spinner shows at the end of the box
 - **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
 - **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 - **invalid**: `aria-invalid` = `true`: Wrong value: put aria-invalid and aria-describedby on the source input; the behavior mirrors them
-
-Missing states: loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

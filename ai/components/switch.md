@@ -26,7 +26,7 @@ Turns a setting on or off immediately.
 ### States
 
 ```html
-<div class="at-stack at-stack--gap-2"><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch"><span class="at-switch__track"></span><span class="at-switch__label">Tắt</span></label><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" checked><span class="at-switch__track"></span><span class="at-switch__label">Bật</span></label><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" disabled><span class="at-switch__track"></span><span class="at-switch__label">Không khả dụng</span></label></div>
+<div class="at-stack at-stack--gap-4"><div class="at-stack at-stack--gap-2"><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch"><span class="at-switch__track"></span><span class="at-switch__label">Tắt</span></label><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" checked><span class="at-switch__track"></span><span class="at-switch__label">Bật</span></label><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" disabled><span class="at-switch__track"></span><span class="at-switch__label">Không khả dụng</span></label></div><div class="at-stack at-stack--gap-2"><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" aria-readonly="true" checked><span class="at-switch__track"></span><span class="at-switch__label">Chỉ đọc, đang bật</span></label><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" aria-readonly="true"><span class="at-switch__track"></span><span class="at-switch__label">Chỉ đọc, đang tắt</span></label></div><div class="at-field"><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" aria-invalid="true" aria-describedby="sw-inv-err"><span class="at-switch__track"></span><span class="at-switch__label">Bật xác thực hai lớp</span></label><p class="at-field__error" id="sw-inv-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Tài khoản quản trị phải bật xác thực hai lớp.</p></div></div>
 ```
 
 ## React
@@ -47,14 +47,24 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Stack, Switch } from "@adtrue/react";
+import { FormField, FormFieldError, Stack, Switch } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <Stack gap={2}>
-      <Switch label="Tắt" />
-      <Switch label="Bật" defaultChecked />
-      <Switch label="Không khả dụng" disabled />
+    <Stack gap={4}>
+      <Stack gap={2}>
+        <Switch label="Tắt" />
+        <Switch label="Bật" defaultChecked />
+        <Switch label="Không khả dụng" disabled />
+      </Stack>
+      <Stack gap={2}>
+        <Switch label="Chỉ đọc, đang bật" readOnly defaultChecked />
+        <Switch label="Chỉ đọc, đang tắt" readOnly />
+      </Stack>
+      <FormField>
+        <Switch label="Bật xác thực hai lớp" invalid aria-describedby="sw-inv-err" />
+        <FormFieldError id="sw-inv-err">Tài khoản quản trị phải bật xác thực hai lớp.</FormFieldError>
+      </FormField>
     </Stack>
   );
 }
@@ -67,7 +77,7 @@ export default function Example() {
 | `size` | `"sm" \| "md" \| "lg"` | no | Box size: sm 16px, md 20px (default), lg 24px. |
 | `label` | `ReactNode` | yes |  |
 
-Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role" | "size">` (passed to the underlying element).
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role" | "size" | "readOnly">`, `LockProps` (passed to the underlying element).
 
 ## Variants
 
@@ -76,9 +86,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role" | "si
 
 ## States
 
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the input; danger border, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes
 - **disabled**: `disabled`: Cannot be toggled; muted
-
-Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -88,7 +98,7 @@ Missing states: readonly, invalid (do not draw them yourself; report the gap). S
 
 ## Without JavaScript
 
-Fully static (native control).
+Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 

@@ -29,7 +29,7 @@ Pick a range (from, to) on one track with two thumbs.
 ### States
 
 ```html
-<fieldset class="at-range-slider" data-at-range-slider disabled><legend class="at-range-slider__legend">Đã khoá</legend><input class="at-range-slider__input" type="range" min="0" max="100" value="20" aria-label="Từ"><input class="at-range-slider__input" type="range" min="0" max="100" value="80" aria-label="Đến"></fieldset>
+<div class="at-stack at-stack--gap-4"><fieldset class="at-range-slider" data-at-range-slider disabled><legend class="at-range-slider__legend">Đã khoá</legend><input class="at-range-slider__input" type="range" min="0" max="100" value="20" aria-label="Từ"><input class="at-range-slider__input" type="range" min="0" max="100" value="80" aria-label="Đến"></fieldset><fieldset class="at-range-slider" data-at-range-slider><legend class="at-range-slider__legend">Khoảng giá (chỉ đọc)</legend><input class="at-range-slider__input" type="range" min="0" max="100" value="30" aria-label="Từ" aria-readonly="true"><input class="at-range-slider__input" type="range" min="0" max="100" value="70" aria-label="Đến" aria-readonly="true"></fieldset><div class="at-field"><fieldset class="at-range-slider" data-at-range-slider aria-describedby="rs-err"><legend class="at-range-slider__legend">Độ tuổi</legend><input class="at-range-slider__input" type="range" min="0" max="100" value="10" aria-label="Từ" aria-invalid="true" aria-describedby="rs-err"><input class="at-range-slider__input" type="range" min="0" max="100" value="90" aria-label="Đến" aria-invalid="true" aria-describedby="rs-err"></fieldset><p class="at-field__error" id="rs-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Độ tuổi tối thiểu là 18.</p></div></div>
 ```
 
 ## React
@@ -52,11 +52,18 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { RangeSlider } from "@adtrue/react";
+import { FormField, FormFieldError, RangeSlider, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <RangeSlider legend="Đã khoá" min={0} max={100} defaultValue={[20, 80]} disabled />
+    <Stack gap={4}>
+      <RangeSlider legend="Đã khoá" min={0} max={100} defaultValue={[20, 80]} disabled />
+      <RangeSlider legend="Khoảng giá (chỉ đọc)" min={0} max={100} defaultValue={[30, 70]} readOnly />
+      <FormField>
+        <RangeSlider legend="Độ tuổi" min={0} max={100} defaultValue={[10, 90]} invalid aria-describedby="rs-err" />
+        <FormFieldError id="rs-err">Độ tuổi tối thiểu là 18.</FormFieldError>
+      </FormField>
+    </Stack>
   );
 }
 ```
@@ -77,7 +84,7 @@ export default function Example() {
 | `fromLabel` | `string` | no |  |
 | `toLabel` | `string` | no |  |
 
-Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue" | "onChange">` (passed to the underlying element).
+Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue" | "onChange">`, `LockProps` (passed to the underlying element).
 
 ## Variants
 
@@ -86,9 +93,9 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue" 
 
 ## States
 
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the range input; danger accent, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the range input; the thumb cannot be dragged or moved by keys (@adtrue/js)
 - **disabled**: `disabled`: Cannot be moved; muted
-
-Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -97,7 +104,7 @@ Missing states: readonly, invalid (do not draw them yourself; report the gap). S
 
 ## Without JavaScript
 
-Two native range inputs, each with its own name and label; with JS they share one track and never cross.
+Two native range inputs, each with its own name and label; with JS they share one track and never cross. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 

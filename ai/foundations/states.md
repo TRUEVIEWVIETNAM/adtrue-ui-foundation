@@ -40,28 +40,12 @@ A component may add required states or exempt one with a reason (see `components
 
 ## Missing today
 
-- [icon-button](../components/icon-button.md): loading
-- [checkbox](../components/checkbox.md): readonly, invalid
-- [radio](../components/radio.md): readonly, invalid
-- [switch](../components/switch.md): readonly, invalid
-- [slider](../components/slider.md): readonly, invalid
-- [search](../components/search.md): loading
-- [tags-input](../components/tags-input.md): loading
-- [chip](../components/chip.md): readonly, invalid
-- [range-slider](../components/range-slider.md): readonly, invalid
 - [metric](../components/metric.md): empty, skeleton, error
-- [swatch](../components/swatch.md): readonly
 - [schedule](../components/schedule.md): empty, skeleton, error
 - [stat-strip](../components/stat-strip.md): empty, skeleton, error
 - [list](../components/list.md): empty, skeleton, error
 - [description-list](../components/description-list.md): empty, skeleton, error
 - [timeline](../components/timeline.md): empty, skeleton, error
 - [table](../components/table.md): skeleton, error
-- [segmented](../components/segmented.md): readonly, invalid
-- [radio-card](../components/radio-card.md): readonly, invalid
-- [checkbox-card](../components/checkbox-card.md): readonly, invalid
 - [tree](../components/tree.md): empty, skeleton, error
-- [combobox](../components/combobox.md): loading
-- [multi-select](../components/multi-select.md): disabled, readonly, loading
-- [file-upload](../components/file-upload.md): disabled, readonly, loading, invalid
 - [chart](../components/chart.md): skeleton, error

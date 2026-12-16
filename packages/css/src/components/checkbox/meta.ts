@@ -29,7 +29,7 @@ export default defineComponent({
   "root": "at-checkbox",
   "mantine": "core/checkbox",
   "group": "input",
-  "noJs": "Fully static (native control).",
+  "noJs": "Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
   "a11y": [
     "The native input stays in the DOM (visually hidden) so keyboard and screen readers work.",
     "Several checkboxes answering one question go in <fieldset class=\"at-checkbox__group\"> with <legend class=\"at-checkbox__legend\"> (React: CheckboxGroup); give them one name and a value each."
@@ -43,6 +43,8 @@ export default defineComponent({
     "legend"
   ],
   "states": [
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: aria-invalid on the input; danger border, reason in at-field__error" },
+    { "id": "readonly", "attr": "aria-readonly", "values": ["true"], "meaning": "Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes" },
     { "id": "disabled", "attr": "disabled", "meaning": "Cannot be changed; muted" },
     {
       "id": "selected", "attr": "checked",

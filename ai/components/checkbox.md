@@ -26,7 +26,7 @@ Select or clear an item; supports the indeterminate state.
 ### States
 
 ```html
-<div class="at-stack at-stack--gap-2"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Chưa chọn</span></label><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label">Đã chọn</span></label><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" disabled><span class="at-checkbox__box"></span><span class="at-checkbox__label">Không khả dụng</span></label></div>
+<div class="at-stack at-stack--gap-4"><div class="at-stack at-stack--gap-2"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Chưa chọn</span></label><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label">Đã chọn</span></label><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" disabled><span class="at-checkbox__box"></span><span class="at-checkbox__label">Không khả dụng</span></label></div><div class="at-stack at-stack--gap-2"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-readonly="true" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label">Chỉ đọc, đã chọn</span></label><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-readonly="true"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Chỉ đọc, chưa chọn</span></label></div><div class="at-field"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-invalid="true" aria-describedby="cb-err" required><span class="at-checkbox__box"></span><span class="at-checkbox__label">Tôi đồng ý với điều khoản sử dụng</span></label><p class="at-field__error" id="cb-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Cần đồng ý điều khoản để tiếp tục.</p></div></div>
 ```
 
 ### Checkbox group
@@ -53,14 +53,24 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Checkbox, Stack } from "@adtrue/react";
+import { Checkbox, FormField, FormFieldError, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <Stack gap={2}>
-      <Checkbox label="Chưa chọn" />
-      <Checkbox label="Đã chọn" defaultChecked />
-      <Checkbox label="Không khả dụng" disabled />
+    <Stack gap={4}>
+      <Stack gap={2}>
+        <Checkbox label="Chưa chọn" />
+        <Checkbox label="Đã chọn" defaultChecked />
+        <Checkbox label="Không khả dụng" disabled />
+      </Stack>
+      <Stack gap={2}>
+        <Checkbox label="Chỉ đọc, đã chọn" readOnly defaultChecked />
+        <Checkbox label="Chỉ đọc, chưa chọn" readOnly />
+      </Stack>
+      <FormField>
+        <Checkbox label="Tôi đồng ý với điều khoản sử dụng" invalid aria-describedby="cb-err" required />
+        <FormFieldError id="cb-err">Cần đồng ý điều khoản để tiếp tục.</FormFieldError>
+      </FormField>
     </Stack>
   );
 }
@@ -91,7 +101,7 @@ export default function Example() {
 | `indeterminate` | `boolean` | no | Partly selected (DOM property, set on the input). |
 | `labelProps` | `React.HTMLAttributes<HTMLSpanElement>` | no | Extra attributes for the label span. |
 
-Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (passed to the underlying element).
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "readOnly">`, `LockProps` (passed to the underlying element).
 
 ## Variants
 
@@ -101,11 +111,11 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## States
 
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the input; danger border, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes
 - **disabled**: `disabled`: Cannot be changed; muted
 - **selected**: `checked`: Selected
 - **indeterminate**: `indeterminate`: Partly selected (set by JS)
-
-Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -114,7 +124,7 @@ Missing states: readonly, invalid (do not draw them yourself; report the gap). S
 
 ## Without JavaScript
 
-Fully static (native control).
+Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 

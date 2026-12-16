@@ -35,7 +35,7 @@ export default defineComponent({
   "root": "at-chip",
   "mantine": "core/chip",
   "group": "input",
-  "noJs": "Fully static: a real checkbox or radio inside the label.",
+  "noJs": "Fully static: a real checkbox or radio inside the label. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
   "a11y": [
     "Filter chips that act at once are <button class=\"at-chip__label\" aria-pressed> inside span.at-chip; URL filters are <a class=\"at-chip__label\" aria-current=\"page\">. Group them in at-chip__list with role=\"group\" (or <nav>) and aria-label.",
     "The native input keeps keyboard and form behavior; wrap several chips in <fieldset class=\"at-chip__group\"> with a <legend>."
@@ -66,6 +66,8 @@ export default defineComponent({
     "lg"
   ],
   "states": [
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: aria-invalid on the input; danger border, reason in at-field__error" },
+    { "id": "readonly", "attr": "aria-readonly", "values": ["true"], "meaning": "Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes" },
     { "id": "disabled", "attr": "disabled", "meaning": "Cannot be picked; muted" }
   ],
   "parents": [],

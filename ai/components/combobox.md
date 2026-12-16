@@ -61,6 +61,13 @@ Type to filter suggestions; diacritic-insensitive.
   <datalist id="cb-dis-list"><option value="Royal City · LCD 04"></option></datalist>
 </div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="cb-busy">Đang tải gợi ý</label>
+<div class="at-combobox" data-at-combobox aria-busy="true">
+  <input class="at-input at-combobox__input" id="cb-busy" list="cb-busy-list" autocomplete="off" value="Vinc">
+  <datalist id="cb-busy-list"><option value="Vincom Bà Triệu · LED 01"></option></datalist>
+</div>
+</div>
 ```
 
 ### Single value from a select
@@ -121,6 +128,10 @@ export default function Example() {
       <label className="at-field__label" htmlFor="cb-dis">Đã khoá</label>
       <Combobox id="cb-dis" options={["Royal City · LCD 04"]} defaultValue="Royal City · LCD 04" disabled />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="cb-busy">Đang tải gợi ý</label>
+      <Combobox id="cb-busy" options={["Vincom Bà Triệu · LED 01"]} defaultValue="Vinc" loading />
+    </div>
     </>
   );
 }
@@ -157,6 +168,7 @@ export default function Example() {
 | `value` | `string` | no |  |
 | `defaultValue` | `string` | no |  |
 | `onValueChange` | `(value: string) => void` | no |  |
+| `loading` | `boolean` | no | Busy: aria-busy="true" shows a spinner at the end of the field while suggestions load. |
 
 Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue">` (passed to the underlying element).
 
@@ -167,11 +179,10 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 ## States
 
+- **loading**: `aria-busy` = `true`: Suggestions loading: aria-busy on at-combobox; a spinner shows at the end of the input
 - **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
 - **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
 - **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
-
-Missing states: loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

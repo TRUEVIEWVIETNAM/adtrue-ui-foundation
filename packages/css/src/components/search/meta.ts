@@ -51,6 +51,7 @@ export default defineComponent({
   "modifiers": [],
   "requiredStates": ["loading"],
   "states": [
+    { "id": "loading", "attr": "aria-busy", "values": ["true"], "meaning": "Results loading: aria-busy on at-search; a spinner replaces the clear button" },
     { "id": "disabled", "attr": "disabled", "meaning": "Cannot be used; the field looks like a disabled at-input" },
     { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error" },
     { "id": "readonly", "attr": "readonly", "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden" }

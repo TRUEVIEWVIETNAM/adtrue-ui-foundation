@@ -20,6 +20,10 @@ export default function Example() {
       <label className="at-field__label" htmlFor="tg-dis">Đã khoá</label>
       <TagsInput id="tg-dis" name="keywords-dis" defaultValue={["LED", "Ngoài trời"]} disabled />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tg-busy">Đang kiểm tra từ khoá</label>
+      <TagsInput id="tg-busy" name="keywords-busy" defaultValue={["LED", "Ngoài trời"]} loading />
+    </div>
     </>
   );
 }

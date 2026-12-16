@@ -21,3 +21,12 @@
     min-height: var(--at-size-control-touch);
   }
 }
+/* Read-only and invalid (spec 2026-12-16-state-debt-design.md §6): read-only keeps the selection with a read-only
+   fill and a primary mark, no hover; invalid draws a danger border. Disabled wins over both. */
+/* A native range keeps its own track, so read-only only drops the hand cursor; invalid tints it danger. */
+.at-slider[aria-readonly="true"]:not(:disabled) {
+  cursor: default;
+}
+.at-slider[aria-invalid="true"]:not(:disabled) {
+  accent-color: var(--at-color-danger);
+}

@@ -44,6 +44,24 @@ Pick several values shown as tags; Backspace removes the last one.
 </div>
 <p class="at-field__error" id="ms-3-error">Chọn ít nhất một khu vực.</p>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="ms-ro">Khu vực đã duyệt (chỉ đọc)</label>
+<div class="at-multiselect" data-at-multiselect>
+  <select class="at-multiselect__native" id="ms-ro" name="regions-ro" multiple aria-readonly="true"><option selected>Hà Nội</option><option>TP.HCM</option><option selected>Đà Nẵng</option></select>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="ms-off">Khu vực (đang khoá)</label>
+<div class="at-multiselect" data-at-multiselect>
+  <select class="at-multiselect__native" id="ms-off" name="regions-off" multiple disabled><option selected>Hà Nội</option><option>TP.HCM</option><option>Đà Nẵng</option></select>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="ms-busy">Đang tải khu vực</label>
+<div class="at-multiselect" data-at-multiselect aria-busy="true">
+  <select class="at-multiselect__native" id="ms-busy" name="regions-busy" multiple><option selected>Hà Nội</option><option>TP.HCM</option></select>
+</div>
+</div>
 ```
 
 ## React
@@ -85,6 +103,18 @@ export default function Example() {
       <MultiSelect id="ms-3" label="Khu vực phát" name="regions-required" options={[{ label: "Hà Nội" }, { label: "TP.HCM" }, { label: "Đà Nẵng" }]} invalid aria-describedby="ms-3-error" />
       <p className="at-field__error" id="ms-3-error">Chọn ít nhất một khu vực.</p>
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="ms-ro">Khu vực đã duyệt (chỉ đọc)</label>
+      <MultiSelect id="ms-ro" label="Khu vực đã duyệt (chỉ đọc)" name="regions-ro" options={[{ label: "Hà Nội" }, { label: "TP.HCM" }, { label: "Đà Nẵng" }]} defaultValue={["Hà Nội", "Đà Nẵng"]} readOnly />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="ms-off">Khu vực (đang khoá)</label>
+      <MultiSelect id="ms-off" label="Khu vực (đang khoá)" name="regions-off" options={[{ label: "Hà Nội" }, { label: "TP.HCM" }, { label: "Đà Nẵng" }]} defaultValue={["Hà Nội"]} disabled />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="ms-busy">Đang tải khu vực</label>
+      <MultiSelect id="ms-busy" label="Đang tải khu vực" name="regions-busy" options={[{ label: "Hà Nội" }, { label: "TP.HCM" }]} defaultValue={["Hà Nội"]} loading />
+    </div>
     </>
   );
 }
@@ -104,6 +134,9 @@ export default function Example() {
 | `onValueChange` | `(value: string[]) => void` | no |  |
 | `invalid` | `boolean` | no | Sets aria-invalid="true" on the native select; |
 | `"aria-describedby"` | `string` | no |  |
+| `disabled` | `boolean` | no | Disabled: the select, its text input and the tag remove buttons. |
+| `readOnly` | `boolean` | no | Read-only: aria-readonly on the select (it has no readonly); tags stay readable, cannot be added or removed. |
+| `loading` | `boolean` | no | Busy: aria-busy="true" shows a spinner at the end of the box while options load. |
 
 ## Variants
 
@@ -112,9 +145,10 @@ export default function Example() {
 
 ## States
 
+- **loading**: `aria-busy` = `true`: Options loading: aria-busy on at-multiselect; a spinner shows at the end of the box
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the native select (it has no readonly); tags stay readable, remove buttons hidden, the list does not open
+- **disabled**: `disabled`: Disabled: on the native select; @adtrue/js disables the text input and the remove buttons; muted box
 - **invalid**: `aria-invalid` = `true`: Wrong value: put aria-invalid and aria-describedby on the native select; the behavior mirrors them
-
-Missing states: disabled, readonly, loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -123,7 +157,7 @@ Missing states: disabled, readonly, loading (do not draw them yourself; report t
 
 ## Without JavaScript
 
-A native <select multiple> (Ctrl/⌘-click to pick several).
+A native <select multiple> (Ctrl/⌘-click to pick several). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 

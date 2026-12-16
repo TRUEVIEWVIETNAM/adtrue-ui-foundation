@@ -3,34 +3,10 @@
     "skeleton",
     "error"
   ],
-  "checkbox": [
-    "readonly",
-    "invalid"
-  ],
-  "checkbox-card": [
-    "readonly",
-    "invalid"
-  ],
-  "chip": [
-    "readonly",
-    "invalid"
-  ],
-  "combobox": [
-    "loading"
-  ],
   "description-list": [
     "empty",
     "skeleton",
     "error"
-  ],
-  "file-upload": [
-    "disabled",
-    "readonly",
-    "loading",
-    "invalid"
-  ],
-  "icon-button": [
-    "loading"
   ],
   "list": [
     "empty",
@@ -45,57 +21,19 @@
     "skeleton",
     "error"
   ],
-  "multi-select": [
-    "disabled",
-    "readonly",
-    "loading"
-  ],
-  "radio": [
-    "readonly",
-    "invalid"
-  ],
-  "radio-card": [
-    "readonly",
-    "invalid"
-  ],
-  "range-slider": [
-    "readonly",
-    "invalid"
-  ],
   "schedule": [
     "empty",
     "skeleton",
     "error"
-  ],
-  "search": [
-    "loading"
-  ],
-  "segmented": [
-    "readonly",
-    "invalid"
-  ],
-  "slider": [
-    "readonly",
-    "invalid"
   ],
   "stat-strip": [
     "empty",
     "skeleton",
     "error"
   ],
-  "swatch": [
-    "readonly"
-  ],
-  "switch": [
-    "readonly",
-    "invalid"
-  ],
   "table": [
     "skeleton",
     "error"
-  ],
-  "tags-input": [
-    "loading"
   ],
   "timeline": [
     "empty",

@@ -131,6 +131,12 @@ export function setValue(root: Element, value: unknown): void {
 /** True when a control must not change: disabled, readonly or aria-readonly="true" (spec 2026-12-16-state-debt-design.md §4). Check it when people act, not at init. */
 export function isLocked(el: Element | null): boolean {
   if (!el) return false;
-  if (el.getAttribute("aria-readonly") === "true") return true;
+  if (lockedBy(el)) return true;
   return (el as HTMLInputElement).disabled === true || (el as HTMLInputElement).readOnly === true;
+}
+
+/** The element that makes `el` read-only: `el` itself (aria-readonly="true") or its read-only radio group (state-debt §6). */
+export function lockedBy(el: Element): Element | null {
+  if (el.getAttribute("aria-readonly") === "true") return el;
+  return el.closest('[role="radiogroup"][aria-readonly="true"]');
 }

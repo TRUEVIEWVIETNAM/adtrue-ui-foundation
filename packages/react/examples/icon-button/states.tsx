@@ -6,6 +6,7 @@ export default function Example() {
       <IconButton label="Đóng" icon="x" size="sm" />
       <IconButton label="Tải xuống" variant="default" icon="download" />
       <IconButton label="Xoá" icon="trash" size="lg" disabled />
+      <IconButton label="Đang tải xuống" variant="default" icon="download" loading />
     </Stack>
   );
 }

@@ -26,7 +26,7 @@ Pick exactly one of a few options.
 ### States
 
 ```html
-<fieldset class="at-radio__group"><legend class="at-radio__legend">Trạng thái</legend><label class="at-radio"><input class="at-radio__input" type="radio" name="o2"><span class="at-radio__box"></span><span class="at-radio__label">Khả dụng</span></label><label class="at-radio"><input class="at-radio__input" type="radio" name="o2" disabled><span class="at-radio__box"></span><span class="at-radio__label">Không khả dụng</span></label></fieldset>
+<div class="at-stack at-stack--gap-4"><fieldset class="at-radio__group"><legend class="at-radio__legend">Trạng thái</legend><label class="at-radio"><input class="at-radio__input" type="radio" name="o2" checked><span class="at-radio__box"></span><span class="at-radio__label">Khả dụng</span></label><label class="at-radio"><input class="at-radio__input" type="radio" name="o2" disabled><span class="at-radio__box"></span><span class="at-radio__label">Không khả dụng</span></label></fieldset><fieldset class="at-radio__group" role="radiogroup" aria-readonly="true"><legend class="at-radio__legend">Hướng hiển thị (chỉ đọc)</legend><label class="at-radio"><input class="at-radio__input" type="radio" name="ro-dir" checked><span class="at-radio__box"></span><span class="at-radio__label">Ngang</span></label><label class="at-radio"><input class="at-radio__input" type="radio" name="ro-dir"><span class="at-radio__box"></span><span class="at-radio__label">Dọc</span></label></fieldset><div class="at-field"><fieldset class="at-radio__group" aria-invalid="true" aria-describedby="rd-err"><legend class="at-radio__legend">Hình thức thanh toán</legend><label class="at-radio"><input class="at-radio__input" type="radio" name="pay" required><span class="at-radio__box"></span><span class="at-radio__label">Chuyển khoản</span></label><label class="at-radio"><input class="at-radio__input" type="radio" name="pay"><span class="at-radio__box"></span><span class="at-radio__label">Thẻ tín dụng</span></label></fieldset><p class="at-field__error" id="rd-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Chọn một hình thức thanh toán.</p></div></div>
 ```
 
 ## React
@@ -50,14 +50,27 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Radio, RadioGroup } from "@adtrue/react";
+import { FormField, FormFieldError, Radio, RadioGroup, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <RadioGroup legend="Trạng thái">
-      <Radio label="Khả dụng" name="o2" />
-      <Radio label="Không khả dụng" name="o2" disabled />
-    </RadioGroup>
+    <Stack gap={4}>
+      <RadioGroup legend="Trạng thái">
+        <Radio label="Khả dụng" name="o2" defaultChecked />
+        <Radio label="Không khả dụng" name="o2" disabled />
+      </RadioGroup>
+      <RadioGroup legend="Hướng hiển thị (chỉ đọc)" readOnly>
+        <Radio label="Ngang" name="ro-dir" defaultChecked />
+        <Radio label="Dọc" name="ro-dir" />
+      </RadioGroup>
+      <FormField>
+        <RadioGroup legend="Hình thức thanh toán" invalid aria-describedby="rd-err">
+          <Radio label="Chuyển khoản" name="pay" required />
+          <Radio label="Thẻ tín dụng" name="pay" />
+        </RadioGroup>
+        <FormFieldError id="rd-err">Chọn một hình thức thanh toán.</FormFieldError>
+      </FormField>
+    </Stack>
   );
 }
 ```
@@ -79,18 +92,20 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## States
 
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the group; danger border on every option, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the group with role="radiogroup" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes
 - **disabled**: `disabled`: Cannot be chosen; muted
-
-Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
 - Group radios in <fieldset class="at-radio__group"> with a <legend>.
+- MUST: `.at-radio__input` has  — aria-readonly goes on the radio group (role="radiogroup"), not on a radio (AT-ARIA-01)
+- MUST: `.at-radio__group[aria-readonly="true"]` has `role` — a read-only radio group needs role="radiogroup" (AT-ARIA-01)
 - MUST: `.at-radio__group:not(fieldset)` has `role` — radio groups use <fieldset> or role=radiogroup (AT-ARIA-01)
 
 ## Without JavaScript
 
-Fully static (native control).
+Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 

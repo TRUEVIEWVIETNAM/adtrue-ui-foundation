@@ -7742,7 +7742,7 @@ A square, icon-only button, transparent by default.
 ### States
 
 ```html
-<div class="at-stack at-stack--row at-stack--gap-1"><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Đóng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button><button class="at-icon-btn at-icon-btn--default" type="button" aria-label="Tải xuống"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg></button><button class="at-icon-btn at-icon-btn--lg" type="button" aria-label="Xoá" disabled><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-trash"/></svg></button></div>
+<div class="at-stack at-stack--row at-stack--gap-1"><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Đóng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button><button class="at-icon-btn at-icon-btn--default" type="button" aria-label="Tải xuống"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg></button><button class="at-icon-btn at-icon-btn--lg" type="button" aria-label="Xoá" disabled><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-trash"/></svg></button><button class="at-icon-btn at-icon-btn--default" type="button" aria-label="Đang tải xuống" aria-busy="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg></button></div>
 ```
 
 ## React
@@ -7774,6 +7774,7 @@ export default function Example() {
       <IconButton label="Đóng" icon="x" size="sm" />
       <IconButton label="Tải xuống" variant="default" icon="download" />
       <IconButton label="Xoá" icon="trash" size="lg" disabled />
+      <IconButton label="Đang tải xuống" variant="default" icon="download" loading />
     </Stack>
   );
 }
@@ -7788,6 +7789,7 @@ export default function Example() {
 | `variant` | `"light" \| "filled" \| "outline" \| "default" \| "subtle"` | no | None: transparent with a muted icon. |
 | `color` | `ToneColor` | no | A color without a variant renders filled. |
 | `size` | `ControlSize` | no |  |
+| `loading` | `boolean` | no | Busy: aria-busy="true" shows a spinner in place of the icon; the button cannot be pressed again. |
 
 Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">` (passed to the underlying element).
 
@@ -7798,9 +7800,8 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">` (passed t
 
 ## States
 
+- **loading**: `aria-busy` = `true`: Busy: aria-busy on the button; a spinner replaces the icon and the button cannot be pressed again; keep aria-label
 - **disabled**: `disabled`: Cannot be pressed; muted
-
-Missing states: loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8433,7 +8434,7 @@ Select or clear an item; supports the indeterminate state.
 ### States
 
 ```html
-<div class="at-stack at-stack--gap-2"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Chưa chọn</span></label><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label">Đã chọn</span></label><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" disabled><span class="at-checkbox__box"></span><span class="at-checkbox__label">Không khả dụng</span></label></div>
+<div class="at-stack at-stack--gap-4"><div class="at-stack at-stack--gap-2"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Chưa chọn</span></label><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label">Đã chọn</span></label><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" disabled><span class="at-checkbox__box"></span><span class="at-checkbox__label">Không khả dụng</span></label></div><div class="at-stack at-stack--gap-2"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-readonly="true" checked><span class="at-checkbox__box"></span><span class="at-checkbox__label">Chỉ đọc, đã chọn</span></label><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-readonly="true"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Chỉ đọc, chưa chọn</span></label></div><div class="at-field"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-invalid="true" aria-describedby="cb-err" required><span class="at-checkbox__box"></span><span class="at-checkbox__label">Tôi đồng ý với điều khoản sử dụng</span></label><p class="at-field__error" id="cb-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Cần đồng ý điều khoản để tiếp tục.</p></div></div>
 ```
 
 ### Checkbox group
@@ -8460,14 +8461,24 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Checkbox, Stack } from "@adtrue/react";
+import { Checkbox, FormField, FormFieldError, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <Stack gap={2}>
-      <Checkbox label="Chưa chọn" />
-      <Checkbox label="Đã chọn" defaultChecked />
-      <Checkbox label="Không khả dụng" disabled />
+    <Stack gap={4}>
+      <Stack gap={2}>
+        <Checkbox label="Chưa chọn" />
+        <Checkbox label="Đã chọn" defaultChecked />
+        <Checkbox label="Không khả dụng" disabled />
+      </Stack>
+      <Stack gap={2}>
+        <Checkbox label="Chỉ đọc, đã chọn" readOnly defaultChecked />
+        <Checkbox label="Chỉ đọc, chưa chọn" readOnly />
+      </Stack>
+      <FormField>
+        <Checkbox label="Tôi đồng ý với điều khoản sử dụng" invalid aria-describedby="cb-err" required />
+        <FormFieldError id="cb-err">Cần đồng ý điều khoản để tiếp tục.</FormFieldError>
+      </FormField>
     </Stack>
   );
 }
@@ -8498,7 +8509,7 @@ export default function Example() {
 | `indeterminate` | `boolean` | no | Partly selected (DOM property, set on the input). |
 | `labelProps` | `React.HTMLAttributes<HTMLSpanElement>` | no | Extra attributes for the label span. |
 
-Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (passed to the underlying element).
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "readOnly">`, `LockProps` (passed to the underlying element).
 
 ## Variants
 
@@ -8508,11 +8519,11 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## States
 
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the input; danger border, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes
 - **disabled**: `disabled`: Cannot be changed; muted
 - **selected**: `checked`: Selected
 - **indeterminate**: `indeterminate`: Partly selected (set by JS)
-
-Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8521,7 +8532,7 @@ Missing states: readonly, invalid (do not draw them yourself; report the gap). S
 
 ## Without JavaScript
 
-Fully static (native control).
+Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 
@@ -8554,7 +8565,7 @@ Pick exactly one of a few options.
 ### States
 
 ```html
-<fieldset class="at-radio__group"><legend class="at-radio__legend">Trạng thái</legend><label class="at-radio"><input class="at-radio__input" type="radio" name="o2"><span class="at-radio__box"></span><span class="at-radio__label">Khả dụng</span></label><label class="at-radio"><input class="at-radio__input" type="radio" name="o2" disabled><span class="at-radio__box"></span><span class="at-radio__label">Không khả dụng</span></label></fieldset>
+<div class="at-stack at-stack--gap-4"><fieldset class="at-radio__group"><legend class="at-radio__legend">Trạng thái</legend><label class="at-radio"><input class="at-radio__input" type="radio" name="o2" checked><span class="at-radio__box"></span><span class="at-radio__label">Khả dụng</span></label><label class="at-radio"><input class="at-radio__input" type="radio" name="o2" disabled><span class="at-radio__box"></span><span class="at-radio__label">Không khả dụng</span></label></fieldset><fieldset class="at-radio__group" role="radiogroup" aria-readonly="true"><legend class="at-radio__legend">Hướng hiển thị (chỉ đọc)</legend><label class="at-radio"><input class="at-radio__input" type="radio" name="ro-dir" checked><span class="at-radio__box"></span><span class="at-radio__label">Ngang</span></label><label class="at-radio"><input class="at-radio__input" type="radio" name="ro-dir"><span class="at-radio__box"></span><span class="at-radio__label">Dọc</span></label></fieldset><div class="at-field"><fieldset class="at-radio__group" aria-invalid="true" aria-describedby="rd-err"><legend class="at-radio__legend">Hình thức thanh toán</legend><label class="at-radio"><input class="at-radio__input" type="radio" name="pay" required><span class="at-radio__box"></span><span class="at-radio__label">Chuyển khoản</span></label><label class="at-radio"><input class="at-radio__input" type="radio" name="pay"><span class="at-radio__box"></span><span class="at-radio__label">Thẻ tín dụng</span></label></fieldset><p class="at-field__error" id="rd-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Chọn một hình thức thanh toán.</p></div></div>
 ```
 
 ## React
@@ -8578,14 +8589,27 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Radio, RadioGroup } from "@adtrue/react";
+import { FormField, FormFieldError, Radio, RadioGroup, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <RadioGroup legend="Trạng thái">
-      <Radio label="Khả dụng" name="o2" />
-      <Radio label="Không khả dụng" name="o2" disabled />
-    </RadioGroup>
+    <Stack gap={4}>
+      <RadioGroup legend="Trạng thái">
+        <Radio label="Khả dụng" name="o2" defaultChecked />
+        <Radio label="Không khả dụng" name="o2" disabled />
+      </RadioGroup>
+      <RadioGroup legend="Hướng hiển thị (chỉ đọc)" readOnly>
+        <Radio label="Ngang" name="ro-dir" defaultChecked />
+        <Radio label="Dọc" name="ro-dir" />
+      </RadioGroup>
+      <FormField>
+        <RadioGroup legend="Hình thức thanh toán" invalid aria-describedby="rd-err">
+          <Radio label="Chuyển khoản" name="pay" required />
+          <Radio label="Thẻ tín dụng" name="pay" />
+        </RadioGroup>
+        <FormFieldError id="rd-err">Chọn một hình thức thanh toán.</FormFieldError>
+      </FormField>
+    </Stack>
   );
 }
 ```
@@ -8607,18 +8631,20 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## States
 
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the group; danger border on every option, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the group with role="radiogroup" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes
 - **disabled**: `disabled`: Cannot be chosen; muted
-
-Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
 - Group radios in <fieldset class="at-radio__group"> with a <legend>.
+- MUST: `.at-radio__input` has  — aria-readonly goes on the radio group (role="radiogroup"), not on a radio (AT-ARIA-01)
+- MUST: `.at-radio__group[aria-readonly="true"]` has `role` — a read-only radio group needs role="radiogroup" (AT-ARIA-01)
 - MUST: `.at-radio__group:not(fieldset)` has `role` — radio groups use <fieldset> or role=radiogroup (AT-ARIA-01)
 
 ## Without JavaScript
 
-Fully static (native control).
+Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 
@@ -8651,7 +8677,7 @@ Turns a setting on or off immediately.
 ### States
 
 ```html
-<div class="at-stack at-stack--gap-2"><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch"><span class="at-switch__track"></span><span class="at-switch__label">Tắt</span></label><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" checked><span class="at-switch__track"></span><span class="at-switch__label">Bật</span></label><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" disabled><span class="at-switch__track"></span><span class="at-switch__label">Không khả dụng</span></label></div>
+<div class="at-stack at-stack--gap-4"><div class="at-stack at-stack--gap-2"><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch"><span class="at-switch__track"></span><span class="at-switch__label">Tắt</span></label><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" checked><span class="at-switch__track"></span><span class="at-switch__label">Bật</span></label><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" disabled><span class="at-switch__track"></span><span class="at-switch__label">Không khả dụng</span></label></div><div class="at-stack at-stack--gap-2"><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" aria-readonly="true" checked><span class="at-switch__track"></span><span class="at-switch__label">Chỉ đọc, đang bật</span></label><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" aria-readonly="true"><span class="at-switch__track"></span><span class="at-switch__label">Chỉ đọc, đang tắt</span></label></div><div class="at-field"><label class="at-switch"><input class="at-switch__input" type="checkbox" role="switch" aria-invalid="true" aria-describedby="sw-inv-err"><span class="at-switch__track"></span><span class="at-switch__label">Bật xác thực hai lớp</span></label><p class="at-field__error" id="sw-inv-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Tài khoản quản trị phải bật xác thực hai lớp.</p></div></div>
 ```
 
 ## React
@@ -8672,14 +8698,24 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Stack, Switch } from "@adtrue/react";
+import { FormField, FormFieldError, Stack, Switch } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <Stack gap={2}>
-      <Switch label="Tắt" />
-      <Switch label="Bật" defaultChecked />
-      <Switch label="Không khả dụng" disabled />
+    <Stack gap={4}>
+      <Stack gap={2}>
+        <Switch label="Tắt" />
+        <Switch label="Bật" defaultChecked />
+        <Switch label="Không khả dụng" disabled />
+      </Stack>
+      <Stack gap={2}>
+        <Switch label="Chỉ đọc, đang bật" readOnly defaultChecked />
+        <Switch label="Chỉ đọc, đang tắt" readOnly />
+      </Stack>
+      <FormField>
+        <Switch label="Bật xác thực hai lớp" invalid aria-describedby="sw-inv-err" />
+        <FormFieldError id="sw-inv-err">Tài khoản quản trị phải bật xác thực hai lớp.</FormFieldError>
+      </FormField>
     </Stack>
   );
 }
@@ -8692,7 +8728,7 @@ export default function Example() {
 | `size` | `"sm" \| "md" \| "lg"` | no | Box size: sm 16px, md 20px (default), lg 24px. |
 | `label` | `ReactNode` | yes |  |
 
-Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role" | "size">` (passed to the underlying element).
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role" | "size" | "readOnly">`, `LockProps` (passed to the underlying element).
 
 ## Variants
 
@@ -8701,9 +8737,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role" | "si
 
 ## States
 
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the input; danger border, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes
 - **disabled**: `disabled`: Cannot be toggled; muted
-
-Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8713,7 +8749,7 @@ Missing states: readonly, invalid (do not draw them yourself; report the gap). S
 
 ## Without JavaScript
 
-Fully static (native control).
+Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 
@@ -8747,7 +8783,7 @@ Pick a value within a range.
 ### States
 
 ```html
-<input class="at-slider" aria-label="Khoá" type="range" disabled value="30">
+<div class="at-stack at-stack--gap-4"><input class="at-slider" aria-label="Khoá" type="range" disabled value="30"><input class="at-slider" aria-label="Âm lượng (chỉ đọc)" type="range" aria-readonly="true" value="60"><div class="at-field"><label class="at-field__label" for="sl-inv">Tỷ lệ chia ngân sách</label><input class="at-slider" id="sl-inv" type="range" aria-invalid="true" aria-describedby="sl-err" value="95"><p class="at-field__error" id="sl-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Tỷ lệ không được vượt 90%.</p></div></div>
 ```
 
 ## React
@@ -8771,11 +8807,19 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Slider } from "@adtrue/react";
+import { FormField, FormFieldError, FormFieldLabel, Slider, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <Slider aria-label="Khoá" disabled defaultValue={30} />
+    <Stack gap={4}>
+      <Slider aria-label="Khoá" disabled defaultValue={30} />
+      <Slider aria-label="Âm lượng (chỉ đọc)" readOnly defaultValue={60} />
+      <FormField>
+        <FormFieldLabel htmlFor="sl-inv">Tỷ lệ chia ngân sách</FormFieldLabel>
+        <Slider id="sl-inv" invalid aria-describedby="sl-err" defaultValue={95} />
+        <FormFieldError id="sl-err">Tỷ lệ không được vượt 90%.</FormFieldError>
+      </FormField>
+    </Stack>
   );
 }
 ```
@@ -8791,9 +8835,9 @@ No own props.
 
 ## States
 
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the range input; danger accent, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the range input; the thumb cannot be dragged or moved by keys (@adtrue/js)
 - **disabled**: `disabled`: Cannot be moved; muted
-
-Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8801,7 +8845,7 @@ Missing states: readonly, invalid (do not draw them yourself; report the gap). S
 
 ## Without JavaScript
 
-Fully static (native control).
+Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 
@@ -8950,6 +8994,7 @@ Search field with an icon and a clear button (with JS).
 <form class="at-search" role="search" aria-label="Từ khoá đã lưu" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Từ khoá đã lưu" value="Vincom" readonly><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
 <form class="at-search" role="search" aria-label="Tìm lỗi" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm theo mã" value="#@!" aria-invalid="true"><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
 <form class="at-search" role="search" aria-label="Tìm đã khoá" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm đã khoá" placeholder="Tìm màn hình…" disabled><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
+<form class="at-search" role="search" aria-label="Tìm chiến dịch" data-at-search aria-busy="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm chiến dịch" placeholder="Tìm chiến dịch…" value="Tết"><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
 ```
 
 ## React
@@ -8979,6 +9024,7 @@ export default function Example() {
       <Search label="Từ khoá đã lưu" inputProps={{ defaultValue: "Vincom", readOnly: true }} />
       <Search label="Tìm lỗi" inputProps={{ "aria-label": "Tìm theo mã", defaultValue: "#@!", "aria-invalid": true }} />
       <Search label="Tìm đã khoá" inputProps={{ placeholder: "Tìm màn hình…", disabled: true }} />
+      <Search label="Tìm chiến dịch" loading inputProps={{ placeholder: "Tìm chiến dịch…", defaultValue: "Tết" }} />
     </>
   );
 }
@@ -8991,6 +9037,7 @@ export default function Example() {
 | `label` | `string` | yes | Name of the search landmark and the input. |
 | `clearLabel` | `string` | no | Accessible name of the clear button. |
 | `inputProps` | `Omit<InputHTMLAttributes<HTMLInputElement>, "type">` | no |  |
+| `loading` | `boolean` | no | Busy: aria-busy="true" shows a spinner in place of the clear button while results load. |
 
 Also accepts: `Omit<FormHTMLAttributes<HTMLFormElement>, "role">` (passed to the underlying element).
 
@@ -9001,11 +9048,10 @@ Also accepts: `Omit<FormHTMLAttributes<HTMLFormElement>, "role">` (passed to the
 
 ## States
 
+- **loading**: `aria-busy` = `true`: Results loading: aria-busy on at-search; a spinner replaces the clear button
 - **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
 - **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
 - **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
-
-Missing states: loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -9481,6 +9527,10 @@ Type and press Enter or comma to add a tag; submits a comma-separated string.
 <label class="at-field__label" for="tg-dis">Đã khoá</label>
 <div class="at-tags-input" data-at-tags-input><input class="at-input at-tags-input__source" id="tg-dis" name="keywords-dis" value="LED, Ngoài trời" disabled></div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="tg-busy">Đang kiểm tra từ khoá</label>
+<div class="at-tags-input" data-at-tags-input aria-busy="true"><input class="at-input at-tags-input__source" id="tg-busy" name="keywords-busy" value="LED, Ngoài trời"></div>
+</div>
 ```
 
 ## React
@@ -9529,6 +9579,10 @@ export default function Example() {
       <label className="at-field__label" htmlFor="tg-dis">Đã khoá</label>
       <TagsInput id="tg-dis" name="keywords-dis" defaultValue={["LED", "Ngoài trời"]} disabled />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tg-busy">Đang kiểm tra từ khoá</label>
+      <TagsInput id="tg-busy" name="keywords-busy" defaultValue={["LED", "Ngoài trời"]} loading />
+    </div>
     </>
   );
 }
@@ -9541,6 +9595,7 @@ export default function Example() {
 | `size` | `"sm" \| "md" \| "lg" \| "xs" \| "xl"` | no | Height xs–xl: 28 / 32 / 36 / 44 / 52px. |
 | `defaultValue` | `string[]` | no | Initial tags. The form receives them comma-joined ("Hà Nội, Đà Nẵng"). |
 | `onValueChange` | `(tags: string[]) => void` | no | Called with the tags after one is added or removed. |
+| `loading` | `boolean` | no | Busy: aria-busy="true" shows a spinner at the end of the box (e.g. while tags are checked). |
 
 Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "value" | "defaultValue">` (passed to the underlying element).
 
@@ -9551,11 +9606,10 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "va
 
 ## States
 
+- **loading**: `aria-busy` = `true`: Checking tags: aria-busy on at-tags-input; a spinner shows at the end of the box
 - **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
 - **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 - **invalid**: `aria-invalid` = `true`: Wrong value: put aria-invalid and aria-describedby on the source input; the behavior mirrors them
-
-Missing states: loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -9603,8 +9657,8 @@ Checkbox or radio drawn as a pill; fills when checked.
 ### States
 
 ```html
-<fieldset class="at-chip__group"><legend class="at-chip__legend">Biến thể khi chọn</legend><div class="at-chip__list"><label class="at-chip"><input class="at-chip__input" type="checkbox" name="v1" value="a" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Filled</span></label><label class="at-chip at-chip--light"><input class="at-chip__input" type="checkbox" name="v2" value="a" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Light</span></label><label class="at-chip at-chip--outline"><input class="at-chip__input" type="checkbox" name="v3" value="a" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Outline</span></label><label class="at-chip at-chip--success"><input class="at-chip__input" type="checkbox" name="v4" value="a" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Thành công</span></label><label class="at-chip"><input class="at-chip__input" type="checkbox" name="v5" value="a" disabled><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Đã khoá</span></label></div></fieldset>
-<fieldset class="at-chip__group"><legend class="at-chip__legend">Chọn một</legend><div class="at-chip__list"><label class="at-chip at-chip--sm"><input class="at-chip__input" type="radio" name="one" value="day" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Ngày</span></label><label class="at-chip at-chip--sm"><input class="at-chip__input" type="radio" name="one" value="week"><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Tuần</span></label><label class="at-chip at-chip--sm"><input class="at-chip__input" type="radio" name="one" value="month"><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Tháng</span></label></div></fieldset>
+<div class="at-stack at-stack--gap-4"><fieldset class="at-chip__group"><legend class="at-chip__legend">Biến thể khi chọn</legend><div class="at-chip__list"><label class="at-chip"><input class="at-chip__input" type="checkbox" name="v1" value="a" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Filled</span></label><label class="at-chip at-chip--light"><input class="at-chip__input" type="checkbox" name="v2" value="a" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Light</span></label><label class="at-chip at-chip--outline"><input class="at-chip__input" type="checkbox" name="v3" value="a" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Outline</span></label><label class="at-chip at-chip--success"><input class="at-chip__input" type="checkbox" name="v4" value="a" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Thành công</span></label><label class="at-chip"><input class="at-chip__input" type="checkbox" name="v5" value="a" disabled><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Đã khoá</span></label></div></fieldset>
+<fieldset class="at-chip__group"><legend class="at-chip__legend">Chọn một</legend><div class="at-chip__list"><label class="at-chip at-chip--sm"><input class="at-chip__input" type="radio" name="one" value="day" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Ngày</span></label><label class="at-chip at-chip--sm"><input class="at-chip__input" type="radio" name="one" value="week"><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Tuần</span></label><label class="at-chip at-chip--sm"><input class="at-chip__input" type="radio" name="one" value="month"><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Tháng</span></label></div></fieldset><fieldset class="at-chip__group"><legend class="at-chip__legend">Nền tảng (chỉ đọc)</legend><div class="at-chip__list"><label class="at-chip"><input class="at-chip__input" type="checkbox" name="pf-ro" value="web" aria-readonly="true" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Web</span></label><label class="at-chip"><input class="at-chip__input" type="checkbox" name="pf-ro" value="ios" aria-readonly="true"><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>iOS</span></label></div></fieldset><div class="at-field"><fieldset class="at-chip__group" aria-describedby="chip-err"><legend class="at-chip__legend">Nền tảng mục tiêu</legend><div class="at-chip__list"><label class="at-chip"><input class="at-chip__input" type="checkbox" name="pf-inv" value="web" aria-invalid="true" aria-describedby="chip-err"><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Web</span></label><label class="at-chip"><input class="at-chip__input" type="checkbox" name="pf-inv" value="ios" aria-invalid="true" aria-describedby="chip-err"><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>iOS</span></label></div></fieldset><p class="at-field__error" id="chip-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Chọn ít nhất một nền tảng.</p></div></div>
 ```
 
 ### Filter buttons
@@ -9638,11 +9692,11 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Chip, ChipGroup } from "@adtrue/react";
+import { Chip, ChipGroup, FormField, FormFieldError, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <>
+    <Stack gap={4}>
       <ChipGroup legend="Biến thể khi chọn">
         <Chip name="v1" value="a" defaultChecked>Filled</Chip>
         <Chip name="v2" value="a" variant="light" defaultChecked>Light</Chip>
@@ -9655,7 +9709,18 @@ export default function Example() {
         <Chip type="radio" size="sm" name="one" value="week">Tuần</Chip>
         <Chip type="radio" size="sm" name="one" value="month">Tháng</Chip>
       </ChipGroup>
-    </>
+      <ChipGroup legend="Nền tảng (chỉ đọc)">
+        <Chip name="pf-ro" value="web" readOnly defaultChecked>Web</Chip>
+        <Chip name="pf-ro" value="ios" readOnly>iOS</Chip>
+      </ChipGroup>
+      <FormField>
+        <ChipGroup legend="Nền tảng mục tiêu" aria-describedby="chip-err">
+          <Chip name="pf-inv" value="web" invalid aria-describedby="chip-err">Web</Chip>
+          <Chip name="pf-inv" value="ios" invalid aria-describedby="chip-err">iOS</Chip>
+        </ChipGroup>
+        <FormFieldError id="chip-err">Chọn ít nhất một nền tảng.</FormFieldError>
+      </FormField>
+    </Stack>
   );
 }
 ```
@@ -9694,7 +9759,7 @@ export default function Example() {
 | `size` | `"sm" \| "md" \| "lg"` | no | sm / md / lg: 28 / 32 / 36px. |
 | `children` | `ReactNode` | yes |  |
 
-Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (passed to the underlying element).
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "readOnly">`, `LockProps` (passed to the underlying element).
 
 ## Variants
 
@@ -9704,9 +9769,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## States
 
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the input; danger border, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes
 - **disabled**: `disabled`: Cannot be picked; muted
-
-Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -9715,7 +9780,7 @@ Missing states: readonly, invalid (do not draw them yourself; report the gap). S
 
 ## Without JavaScript
 
-Fully static: a real checkbox or radio inside the label.
+Fully static: a real checkbox or radio inside the label. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 
@@ -9899,7 +9964,7 @@ Pick a range (from, to) on one track with two thumbs.
 ### States
 
 ```html
-<fieldset class="at-range-slider" data-at-range-slider disabled><legend class="at-range-slider__legend">Đã khoá</legend><input class="at-range-slider__input" type="range" min="0" max="100" value="20" aria-label="Từ"><input class="at-range-slider__input" type="range" min="0" max="100" value="80" aria-label="Đến"></fieldset>
+<div class="at-stack at-stack--gap-4"><fieldset class="at-range-slider" data-at-range-slider disabled><legend class="at-range-slider__legend">Đã khoá</legend><input class="at-range-slider__input" type="range" min="0" max="100" value="20" aria-label="Từ"><input class="at-range-slider__input" type="range" min="0" max="100" value="80" aria-label="Đến"></fieldset><fieldset class="at-range-slider" data-at-range-slider><legend class="at-range-slider__legend">Khoảng giá (chỉ đọc)</legend><input class="at-range-slider__input" type="range" min="0" max="100" value="30" aria-label="Từ" aria-readonly="true"><input class="at-range-slider__input" type="range" min="0" max="100" value="70" aria-label="Đến" aria-readonly="true"></fieldset><div class="at-field"><fieldset class="at-range-slider" data-at-range-slider aria-describedby="rs-err"><legend class="at-range-slider__legend">Độ tuổi</legend><input class="at-range-slider__input" type="range" min="0" max="100" value="10" aria-label="Từ" aria-invalid="true" aria-describedby="rs-err"><input class="at-range-slider__input" type="range" min="0" max="100" value="90" aria-label="Đến" aria-invalid="true" aria-describedby="rs-err"></fieldset><p class="at-field__error" id="rs-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Độ tuổi tối thiểu là 18.</p></div></div>
 ```
 
 ## React
@@ -9922,11 +9987,18 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { RangeSlider } from "@adtrue/react";
+import { FormField, FormFieldError, RangeSlider, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <RangeSlider legend="Đã khoá" min={0} max={100} defaultValue={[20, 80]} disabled />
+    <Stack gap={4}>
+      <RangeSlider legend="Đã khoá" min={0} max={100} defaultValue={[20, 80]} disabled />
+      <RangeSlider legend="Khoảng giá (chỉ đọc)" min={0} max={100} defaultValue={[30, 70]} readOnly />
+      <FormField>
+        <RangeSlider legend="Độ tuổi" min={0} max={100} defaultValue={[10, 90]} invalid aria-describedby="rs-err" />
+        <FormFieldError id="rs-err">Độ tuổi tối thiểu là 18.</FormFieldError>
+      </FormField>
+    </Stack>
   );
 }
 ```
@@ -9947,7 +10019,7 @@ export default function Example() {
 | `fromLabel` | `string` | no |  |
 | `toLabel` | `string` | no |  |
 
-Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue" | "onChange">` (passed to the underlying element).
+Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue" | "onChange">`, `LockProps` (passed to the underlying element).
 
 ## Variants
 
@@ -9956,9 +10028,9 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue" 
 
 ## States
 
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the range input; danger accent, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the range input; the thumb cannot be dragged or moved by keys (@adtrue/js)
 - **disabled**: `disabled`: Cannot be moved; muted
-
-Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -9967,7 +10039,7 @@ Missing states: readonly, invalid (do not draw them yourself; report the gap). S
 
 ## Without JavaScript
 
-Two native range inputs, each with its own name and label; with JS they share one track and never cross.
+Two native range inputs, each with its own name and label; with JS they share one track and never cross. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 
@@ -11568,6 +11640,7 @@ A row of round colour swatches that picks one colour (the eight category colours
 </fieldset>
 <p class="at-field__error" id="sw-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Chọn một màu cho nhóm.</p>
 </div>
+<fieldset class="at-swatch" role="radiogroup" aria-readonly="true"><legend class="at-swatch__legend">Màu nhóm (chỉ đọc)</legend><label class="at-swatch__item" style="--at-swatch: var(--at-color-category-1)"><input class="at-swatch__input" type="radio" name="sw-ro" value="1"><span class="at-swatch__label">Tím</span></label><label class="at-swatch__item" style="--at-swatch: var(--at-color-category-2)"><input class="at-swatch__input" type="radio" name="sw-ro" value="2"><span class="at-swatch__label">Xanh dương</span></label><label class="at-swatch__item" style="--at-swatch: var(--at-color-category-3)"><input class="at-swatch__input" type="radio" name="sw-ro" value="3" checked><span class="at-swatch__label">Xanh ngọc</span></label><label class="at-swatch__item" style="--at-swatch: var(--at-color-category-4)"><input class="at-swatch__input" type="radio" name="sw-ro" value="4"><span class="at-swatch__label">Xanh lá</span></label></fieldset>
 </div>
 ```
 
@@ -11624,6 +11697,7 @@ export default function Example() {
         <SwatchPicker legend="Màu nhóm mới" name="sw-new" required options={COLOURS} aria-describedby="sw-err" />
         <FormFieldError id="sw-err">Chọn một màu cho nhóm.</FormFieldError>
       </FormField>
+      <SwatchPicker legend="Màu nhóm (chỉ đọc)" name="sw-ro" defaultValue="3" readOnly options={COLOURS} />
     </Stack>
   );
 }
@@ -11669,6 +11743,7 @@ export default function Example() {
 | `onChange` | `(value: string, event: ChangeEvent<HTMLInputElement>) => void` | no |  |
 | `labelled` | `boolean` | no | Show each colour's name beside its swatch. |
 | `required` | `boolean` | no |  |
+| `readOnly` | `boolean` | no | Keeps the colour but blocks changes (role="radiogroup" + aria-readonly; |
 
 Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "onChange" | "defaultValue">` (passed to the underlying element).
 
@@ -11679,9 +11754,8 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "onChange" | "d
 
 ## States
 
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the group with role="radiogroup" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes
 - **disabled**: `disabled`: Colour cannot be picked; muted
-
-Missing states: readonly (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -11689,10 +11763,12 @@ Missing states: readonly (do not draw them yourself; report the gap). See [State
 - The checked swatch has a ring and a tick, not a colour change alone; the tick uses --at-swatch-on, by default --at-color-category-on (3:1 or more on every category colour).
 - --at-swatch takes any colour: data that already stores a hex code (#6b3ff2) keeps it. Check the tick against that colour (3:1) and set --at-swatch-on (var(--at-color-text) or #000) on a light one; the ring sits outside the swatch with a gap, so it does not depend on the colour.
 - For new data store the category index (1–8), not a hex code: the colours follow the theme. To move old data over, map each stored hex once, in a data migration, to the nearest category colour (smallest RGB distance to the light values of --at-color-category-1…8 in ai/tokens.md) and store its index.
+- MUST: `.at-swatch__input` has  — aria-readonly goes on the radio group (role="radiogroup"), not on a radio (AT-ARIA-01)
+- MUST: `.at-swatch[aria-readonly="true"]` has `role` — a read-only radio group needs role="radiogroup" (AT-ARIA-01)
 
 ## Without JavaScript
 
-Fully static: native radios, arrow keys move the choice.
+Fully static: native radios, arrow keys move the choice. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 
@@ -15949,7 +16025,7 @@ Visual reference: Mantine [SegmentedControl](https://mantine.dev/core/segmented-
 ### States
 
 ```html
-<div class="at-segmented" role="radiogroup" aria-label="Khoảng thời gian"><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2"><span class="at-segmented__label">Bật</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2" checked><span class="at-segmented__label">Tắt</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2" disabled><span class="at-segmented__label">Khoá</span></label></div>
+<div class="at-stack at-stack--gap-4"><div class="at-segmented" role="radiogroup" aria-label="Khoảng thời gian"><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2"><span class="at-segmented__label">Bật</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2" checked><span class="at-segmented__label">Tắt</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2" disabled><span class="at-segmented__label">Khoá</span></label></div><div class="at-segmented" role="radiogroup" aria-label="Đơn vị (chỉ đọc)" aria-readonly="true"><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s-ro" checked><span class="at-segmented__label">Ngày</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s-ro"><span class="at-segmented__label">Tuần</span></label></div><div class="at-field"><div class="at-segmented" role="radiogroup" aria-label="Kênh" aria-invalid="true" aria-describedby="seg-err"><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s-inv"><span class="at-segmented__label">Web</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s-inv"><span class="at-segmented__label">App</span></label></div><p class="at-field__error" id="seg-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Chọn một kênh.</p></div></div>
 ```
 
 ### View links
@@ -15987,16 +16063,23 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { SegmentedControl } from "@adtrue/react";
+import { FormField, FormFieldError, SegmentedControl, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <SegmentedControl
-      label="Khoảng thời gian"
-      name="s2"
-      defaultIndex={1}
-      options={[{ label: "Bật" }, { label: "Tắt" }, { label: "Khoá", disabled: true }]}
-    />
+    <Stack gap={4}>
+      <SegmentedControl
+        label="Khoảng thời gian"
+        name="s2"
+        defaultIndex={1}
+        options={[{ label: "Bật" }, { label: "Tắt" }, { label: "Khoá", disabled: true }]}
+      />
+      <SegmentedControl label="Đơn vị (chỉ đọc)" name="s-ro" readOnly options={[{ label: "Ngày" }, { label: "Tuần" }]} />
+      <FormField>
+        <SegmentedControl label="Kênh" name="s-inv" defaultIndex={-1} invalid aria-describedby="seg-err" options={[{ label: "Web" }, { label: "App" }]} />
+        <FormFieldError id="seg-err">Chọn một kênh.</FormFieldError>
+      </FormField>
+    </Stack>
   );
 }
 ```
@@ -16060,7 +16143,7 @@ export default function Example() {
 | `options` | `SegmentedOption[]` | yes |  |
 | `defaultIndex` | `number` | no | Index of the option checked at first render. |
 
-Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
+Also accepts: `HTMLAttributes<HTMLDivElement>`, `LockProps` (passed to the underlying element).
 
 ## Variants
 
@@ -16069,19 +16152,20 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the group; danger border on every option, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the group with role="radiogroup" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes
 - **disabled**: `disabled`: Option cannot be picked; muted
-
-Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
 - Native radios: arrow keys move the selection.
+- MUST: `.at-segmented__input` has  — aria-readonly goes on the radio group (role="radiogroup"), not on a radio (AT-ARIA-01)
 - MUST: `.at-segmented:not(nav)` has `role`, `aria-label` or `aria-labelledby` — segmented needs role=radiogroup and a name (AT-ARIA-01)
 - MUST: `nav.at-segmented` has `aria-label` or `aria-labelledby` — segmented links (nav) need a name (AT-ARIA-01)
 
 ## Without JavaScript
 
-Fully static.
+Fully static. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 
@@ -16347,7 +16431,7 @@ Pick one of several options, each with a title and a description; the whole card
 ### States
 
 ```html
-<fieldset class="at-radio-card__group"><legend class="at-radio-card__legend">Gói dịch vụ</legend><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan" value="basic"><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Cơ bản</span><span class="at-radio-card__description">Tối đa 10 màn hình.</span></span></label><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan" value="pro" disabled><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Chuyên nghiệp</span><span class="at-radio-card__description">Không đổi được khi đang có chiến dịch chạy.</span></span></label><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan" value="enterprise" checked disabled><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Doanh nghiệp</span><span class="at-radio-card__description">Gói hiện tại; đổi gói qua bộ phận kinh doanh.</span></span></label></fieldset>
+<div class="at-stack at-stack--gap-4"><fieldset class="at-radio-card__group"><legend class="at-radio-card__legend">Gói dịch vụ</legend><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan" value="basic"><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Cơ bản</span><span class="at-radio-card__description">Tối đa 10 màn hình.</span></span></label><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan" value="pro" disabled><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Chuyên nghiệp</span><span class="at-radio-card__description">Không đổi được khi đang có chiến dịch chạy.</span></span></label><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan" value="enterprise" checked disabled><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Doanh nghiệp</span><span class="at-radio-card__description">Gói hiện tại; đổi gói qua bộ phận kinh doanh.</span></span></label></fieldset><fieldset class="at-radio-card__group" role="radiogroup" aria-readonly="true"><legend class="at-radio-card__legend">Gói hiện tại (chỉ đọc)</legend><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan-ro" value="basic"><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Cơ bản</span><span class="at-radio-card__description">Tối đa 10 màn hình.</span></span></label><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="plan-ro" value="pro" checked><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Chuyên nghiệp</span><span class="at-radio-card__description">Tối đa 100 màn hình.</span></span></label></fieldset><div class="at-field"><fieldset class="at-radio-card__group" aria-invalid="true" aria-describedby="rc-err"><legend class="at-radio-card__legend">Chu kỳ thanh toán</legend><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="cycle" value="month" required><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Hằng tháng</span><span class="at-radio-card__description">Thanh toán đầu mỗi tháng.</span></span></label><label class="at-radio-card"><input class="at-radio-card__input" type="radio" name="cycle" value="year"><span class="at-radio-card__indicator" aria-hidden="true"></span><span class="at-radio-card__body"><span class="at-radio-card__title">Hằng năm</span><span class="at-radio-card__description">Giảm 15% so với trả theo tháng.</span></span></label></fieldset><p class="at-field__error" id="rc-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Chọn một chu kỳ thanh toán.</p></div></div>
 ```
 
 ## React
@@ -16372,15 +16456,28 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { RadioCard, RadioCardGroup } from "@adtrue/react";
+import { FormField, FormFieldError, RadioCard, RadioCardGroup, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <RadioCardGroup legend="Gói dịch vụ">
-      <RadioCard name="plan" value="basic" title="Cơ bản" description="Tối đa 10 màn hình." />
-      <RadioCard name="plan" value="pro" disabled title="Chuyên nghiệp" description="Không đổi được khi đang có chiến dịch chạy." />
-      <RadioCard name="plan" value="enterprise" defaultChecked disabled title="Doanh nghiệp" description="Gói hiện tại; đổi gói qua bộ phận kinh doanh." />
-    </RadioCardGroup>
+    <Stack gap={4}>
+      <RadioCardGroup legend="Gói dịch vụ">
+        <RadioCard name="plan" value="basic" title="Cơ bản" description="Tối đa 10 màn hình." />
+        <RadioCard name="plan" value="pro" disabled title="Chuyên nghiệp" description="Không đổi được khi đang có chiến dịch chạy." />
+        <RadioCard name="plan" value="enterprise" defaultChecked disabled title="Doanh nghiệp" description="Gói hiện tại; đổi gói qua bộ phận kinh doanh." />
+      </RadioCardGroup>
+      <RadioCardGroup legend="Gói hiện tại (chỉ đọc)" readOnly>
+        <RadioCard name="plan-ro" value="basic" title="Cơ bản" description="Tối đa 10 màn hình." />
+        <RadioCard name="plan-ro" value="pro" defaultChecked title="Chuyên nghiệp" description="Tối đa 100 màn hình." />
+      </RadioCardGroup>
+      <FormField>
+        <RadioCardGroup legend="Chu kỳ thanh toán" invalid aria-describedby="rc-err">
+          <RadioCard name="cycle" value="month" required title="Hằng tháng" description="Thanh toán đầu mỗi tháng." />
+          <RadioCard name="cycle" value="year" title="Hằng năm" description="Giảm 15% so với trả theo tháng." />
+        </RadioCardGroup>
+        <FormFieldError id="rc-err">Chọn một chu kỳ thanh toán.</FormFieldError>
+      </FormField>
+    </Stack>
   );
 }
 ```
@@ -16389,10 +16486,11 @@ export default function Example() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
+| `invalid` | `boolean` | no | Wrong value on this option (aria-invalid); usually set invalid on the RadioCardGroup instead. |
 | `title` | `ReactNode` | yes | The option's name, shown in bold. |
 | `description` | `ReactNode` | no | One line that explains the option. |
 
-Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title">` (passed to the underlying element).
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title" | "readOnly">` (passed to the underlying element).
 
 ## Variants
 
@@ -16402,20 +16500,22 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title">` (p
 
 ## States
 
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the group; danger border on every option, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the group with role="radiogroup" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes
 - **selected**: `checked`: Selected: primary border and light primary background.
 - **disabled**: `disabled`: Cannot be selected; muted, no hover change.
-
-Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
 - The whole card is the <label>, so a click anywhere selects it and the title and description are part of the input's name.
 - Group cards in <fieldset class="at-radio-card__group"> with a <legend>.
 - Keyboard: Tab enters the group, arrow keys move the selection; focus shows a ring around the card.
+- MUST: `.at-radio-card__input` has  — aria-readonly goes on the radio group (role="radiogroup"), not on a radio (AT-ARIA-01)
+- MUST: `.at-radio-card__group[aria-readonly="true"]` has `role` — a read-only radio group needs role="radiogroup" (AT-ARIA-01)
 
 ## Without JavaScript
 
-Fully static: a native radio inside a label; the checked look comes from :has(:checked).
+Fully static: a native radio inside a label; the checked look comes from :has(:checked). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 
@@ -16451,7 +16551,7 @@ Turn independent options on or off, each with a title and a description; the who
 ### States
 
 ```html
-<fieldset class="at-checkbox-card__group"><legend class="at-checkbox-card__legend">Kênh thông báo</legend><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-s" value="email" checked><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Email</span><span class="at-checkbox-card__description">Gửi bản tóm tắt mỗi sáng lúc 08:00.</span></span></label><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-s" value="zalo"><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Zalo</span><span class="at-checkbox-card__description">Báo ngay khi màn hình mất kết nối.</span></span></label><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-s" value="sms" disabled><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">SMS</span><span class="at-checkbox-card__description">Chưa có trong gói hiện tại.</span></span></label></fieldset>
+<div class="at-stack at-stack--gap-4"><fieldset class="at-checkbox-card__group"><legend class="at-checkbox-card__legend">Kênh thông báo</legend><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-s" value="email" checked><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Email</span><span class="at-checkbox-card__description">Gửi bản tóm tắt mỗi sáng lúc 08:00.</span></span></label><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-s" value="zalo"><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Zalo</span><span class="at-checkbox-card__description">Báo ngay khi màn hình mất kết nối.</span></span></label><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-s" value="sms" disabled><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">SMS</span><span class="at-checkbox-card__description">Chưa có trong gói hiện tại.</span></span></label></fieldset><fieldset class="at-checkbox-card__group"><legend class="at-checkbox-card__legend">Kênh thông báo (chỉ đọc)</legend><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-ro" value="email" aria-readonly="true" checked><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Email</span><span class="at-checkbox-card__description">Gửi bản tóm tắt mỗi sáng lúc 08:00.</span></span></label><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-ro" value="zalo" aria-readonly="true"><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Zalo</span><span class="at-checkbox-card__description">Báo ngay khi chiến dịch dừng.</span></span></label></fieldset><div class="at-field"><fieldset class="at-checkbox-card__group" aria-describedby="cc-err"><legend class="at-checkbox-card__legend">Kênh khẩn cấp</legend><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-inv" value="sms" aria-invalid="true" aria-describedby="cc-err"><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">SMS</span><span class="at-checkbox-card__description">Tin nhắn khi ngân sách vượt 90%.</span></span></label><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-inv" value="call" aria-invalid="true" aria-describedby="cc-err"><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Gọi điện</span><span class="at-checkbox-card__description">Gọi người trực khi hệ thống lỗi.</span></span></label></fieldset><p class="at-field__error" id="cc-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Chọn ít nhất một kênh khẩn cấp.</p></div></div>
 ```
 
 ## React
@@ -16476,15 +16576,28 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { CheckboxCard, CheckboxCardGroup } from "@adtrue/react";
+import { CheckboxCard, CheckboxCardGroup, FormField, FormFieldError, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <CheckboxCardGroup legend="Kênh thông báo">
-      <CheckboxCard name="channel-s" value="email" defaultChecked title="Email" description="Gửi bản tóm tắt mỗi sáng lúc 08:00." />
-      <CheckboxCard name="channel-s" value="zalo" title="Zalo" description="Báo ngay khi màn hình mất kết nối." />
-      <CheckboxCard name="channel-s" value="sms" disabled title="SMS" description="Chưa có trong gói hiện tại." />
-    </CheckboxCardGroup>
+    <Stack gap={4}>
+      <CheckboxCardGroup legend="Kênh thông báo">
+        <CheckboxCard name="channel-s" value="email" defaultChecked title="Email" description="Gửi bản tóm tắt mỗi sáng lúc 08:00." />
+        <CheckboxCard name="channel-s" value="zalo" title="Zalo" description="Báo ngay khi màn hình mất kết nối." />
+        <CheckboxCard name="channel-s" value="sms" disabled title="SMS" description="Chưa có trong gói hiện tại." />
+      </CheckboxCardGroup>
+      <CheckboxCardGroup legend="Kênh thông báo (chỉ đọc)">
+        <CheckboxCard name="channel-ro" value="email" readOnly defaultChecked title="Email" description="Gửi bản tóm tắt mỗi sáng lúc 08:00." />
+        <CheckboxCard name="channel-ro" value="zalo" readOnly title="Zalo" description="Báo ngay khi chiến dịch dừng." />
+      </CheckboxCardGroup>
+      <FormField>
+        <CheckboxCardGroup legend="Kênh khẩn cấp" aria-describedby="cc-err">
+          <CheckboxCard name="channel-inv" value="sms" invalid aria-describedby="cc-err" title="SMS" description="Tin nhắn khi ngân sách vượt 90%." />
+          <CheckboxCard name="channel-inv" value="call" invalid aria-describedby="cc-err" title="Gọi điện" description="Gọi người trực khi hệ thống lỗi." />
+        </CheckboxCardGroup>
+        <FormFieldError id="cc-err">Chọn ít nhất một kênh khẩn cấp.</FormFieldError>
+      </FormField>
+    </Stack>
   );
 }
 ```
@@ -16496,7 +16609,7 @@ export default function Example() {
 | `title` | `ReactNode` | yes | The option's name, shown in bold. |
 | `description` | `ReactNode` | no | One line that explains the option. |
 
-Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title">` (passed to the underlying element).
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title" | "readOnly">`, `LockProps` (passed to the underlying element).
 
 ## Variants
 
@@ -16506,10 +16619,10 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title">` (p
 
 ## States
 
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the input; danger border, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes
 - **selected**: `checked`: Selected: primary border and light primary background.
 - **disabled**: `disabled`: Cannot be selected; muted, no hover change.
-
-Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -16519,7 +16632,7 @@ Missing states: readonly, invalid (do not draw them yourself; report the gap). S
 
 ## Without JavaScript
 
-Fully static: a native checkbox inside a label; the checked look comes from :has(:checked).
+Fully static: a native checkbox inside a label; the checked look comes from :has(:checked). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 
@@ -17241,6 +17354,13 @@ Type to filter suggestions; diacritic-insensitive.
   <datalist id="cb-dis-list"><option value="Royal City · LCD 04"></option></datalist>
 </div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="cb-busy">Đang tải gợi ý</label>
+<div class="at-combobox" data-at-combobox aria-busy="true">
+  <input class="at-input at-combobox__input" id="cb-busy" list="cb-busy-list" autocomplete="off" value="Vinc">
+  <datalist id="cb-busy-list"><option value="Vincom Bà Triệu · LED 01"></option></datalist>
+</div>
+</div>
 ```
 
 ### Single value from a select
@@ -17301,6 +17421,10 @@ export default function Example() {
       <label className="at-field__label" htmlFor="cb-dis">Đã khoá</label>
       <Combobox id="cb-dis" options={["Royal City · LCD 04"]} defaultValue="Royal City · LCD 04" disabled />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="cb-busy">Đang tải gợi ý</label>
+      <Combobox id="cb-busy" options={["Vincom Bà Triệu · LED 01"]} defaultValue="Vinc" loading />
+    </div>
     </>
   );
 }
@@ -17337,6 +17461,7 @@ export default function Example() {
 | `value` | `string` | no |  |
 | `defaultValue` | `string` | no |  |
 | `onValueChange` | `(value: string) => void` | no |  |
+| `loading` | `boolean` | no | Busy: aria-busy="true" shows a spinner at the end of the field while suggestions load. |
 
 Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue">` (passed to the underlying element).
 
@@ -17347,11 +17472,10 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 ## States
 
+- **loading**: `aria-busy` = `true`: Suggestions loading: aria-busy on at-combobox; a spinner shows at the end of the input
 - **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
 - **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
 - **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
-
-Missing states: loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -17412,6 +17536,24 @@ Pick several values shown as tags; Backspace removes the last one.
 </div>
 <p class="at-field__error" id="ms-3-error">Chọn ít nhất một khu vực.</p>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="ms-ro">Khu vực đã duyệt (chỉ đọc)</label>
+<div class="at-multiselect" data-at-multiselect>
+  <select class="at-multiselect__native" id="ms-ro" name="regions-ro" multiple aria-readonly="true"><option selected>Hà Nội</option><option>TP.HCM</option><option selected>Đà Nẵng</option></select>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="ms-off">Khu vực (đang khoá)</label>
+<div class="at-multiselect" data-at-multiselect>
+  <select class="at-multiselect__native" id="ms-off" name="regions-off" multiple disabled><option selected>Hà Nội</option><option>TP.HCM</option><option>Đà Nẵng</option></select>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="ms-busy">Đang tải khu vực</label>
+<div class="at-multiselect" data-at-multiselect aria-busy="true">
+  <select class="at-multiselect__native" id="ms-busy" name="regions-busy" multiple><option selected>Hà Nội</option><option>TP.HCM</option></select>
+</div>
+</div>
 ```
 
 ## React
@@ -17453,6 +17595,18 @@ export default function Example() {
       <MultiSelect id="ms-3" label="Khu vực phát" name="regions-required" options={[{ label: "Hà Nội" }, { label: "TP.HCM" }, { label: "Đà Nẵng" }]} invalid aria-describedby="ms-3-error" />
       <p className="at-field__error" id="ms-3-error">Chọn ít nhất một khu vực.</p>
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="ms-ro">Khu vực đã duyệt (chỉ đọc)</label>
+      <MultiSelect id="ms-ro" label="Khu vực đã duyệt (chỉ đọc)" name="regions-ro" options={[{ label: "Hà Nội" }, { label: "TP.HCM" }, { label: "Đà Nẵng" }]} defaultValue={["Hà Nội", "Đà Nẵng"]} readOnly />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="ms-off">Khu vực (đang khoá)</label>
+      <MultiSelect id="ms-off" label="Khu vực (đang khoá)" name="regions-off" options={[{ label: "Hà Nội" }, { label: "TP.HCM" }, { label: "Đà Nẵng" }]} defaultValue={["Hà Nội"]} disabled />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="ms-busy">Đang tải khu vực</label>
+      <MultiSelect id="ms-busy" label="Đang tải khu vực" name="regions-busy" options={[{ label: "Hà Nội" }, { label: "TP.HCM" }]} defaultValue={["Hà Nội"]} loading />
+    </div>
     </>
   );
 }
@@ -17472,6 +17626,9 @@ export default function Example() {
 | `onValueChange` | `(value: string[]) => void` | no |  |
 | `invalid` | `boolean` | no | Sets aria-invalid="true" on the native select; |
 | `"aria-describedby"` | `string` | no |  |
+| `disabled` | `boolean` | no | Disabled: the select, its text input and the tag remove buttons. |
+| `readOnly` | `boolean` | no | Read-only: aria-readonly on the select (it has no readonly); tags stay readable, cannot be added or removed. |
+| `loading` | `boolean` | no | Busy: aria-busy="true" shows a spinner at the end of the box while options load. |
 
 ## Variants
 
@@ -17480,9 +17637,10 @@ export default function Example() {
 
 ## States
 
+- **loading**: `aria-busy` = `true`: Options loading: aria-busy on at-multiselect; a spinner shows at the end of the box
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the native select (it has no readonly); tags stay readable, remove buttons hidden, the list does not open
+- **disabled**: `disabled`: Disabled: on the native select; @adtrue/js disables the text input and the remove buttons; muted box
 - **invalid**: `aria-invalid` = `true`: Wrong value: put aria-invalid and aria-describedby on the native select; the behavior mirrors them
-
-Missing states: disabled, readonly, loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -17491,7 +17649,7 @@ Missing states: disabled, readonly, loading (do not draw them yourself; report t
 
 ## Without JavaScript
 
-A native <select multiple> (Ctrl/⌘-click to pick several).
+A native <select multiple> (Ctrl/⌘-click to pick several). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 
@@ -17971,6 +18129,27 @@ Drop zone with type and size checks and a file list with progress.
   <p class="at-upload__error" id="up-2-err" role="alert" hidden></p>
   <ul class="at-upload__list" aria-label="File đã chọn"></ul>
 </div>
+<div class="at-upload" data-at-upload>
+  <label class="at-upload__zone" for="up-off"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-upload"/></svg><span class="at-upload__text">Tải lên đang tạm khoá</span><span class="at-upload__hint" id="up-off-hint">Mở lại khi chiến dịch kết thúc</span></label>
+  <input class="at-upload__input" id="up-off" type="file" name="files-off" disabled aria-describedby="up-off-hint up-off-err">
+  <p class="at-upload__error" id="up-off-err" role="alert" hidden></p>
+  <ul class="at-upload__list" aria-label="File đã chọn"></ul>
+</div>
+<div class="at-field">
+<div class="at-upload" data-at-upload>
+  <label class="at-upload__zone" for="up-inv"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-upload"/></svg><span class="at-upload__text">Kéo thả hợp đồng vào đây hoặc <span class="at-upload__browse">chọn file</span></span><span class="at-upload__hint" id="up-inv-hint">PDF, tối đa 10 MB</span></label>
+  <input class="at-upload__input" id="up-inv" type="file" name="contract" accept="application/pdf" required aria-invalid="true" aria-describedby="up-inv-hint up-inv-err up-inv-msg">
+  <p class="at-upload__error" id="up-inv-err" role="alert" hidden></p>
+  <ul class="at-upload__list" aria-label="File đã chọn"></ul>
+</div>
+<p class="at-field__error" id="up-inv-msg"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Cần tải lên hợp đồng đã ký (PDF).</p>
+</div>
+<div class="at-upload">
+  <label class="at-upload__zone" for="up-busy"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-upload"/></svg><span class="at-upload__text">Kéo thả file vào đây hoặc <span class="at-upload__browse">chọn file</span></span><span class="at-upload__hint" id="up-busy-hint">MP4, tối đa 50 MB</span></label>
+  <input class="at-upload__input" id="up-busy" type="file" name="files-busy" multiple aria-describedby="up-busy-hint up-busy-err">
+  <p class="at-upload__error" id="up-busy-err" role="alert" hidden></p>
+  <ul class="at-upload__list" aria-label="File đã chọn"><li class="at-upload__file" aria-busy="true"><span class="at-upload__name">banner-tet.mp4</span><span class="at-upload__size">18,4 MB</span><button class="at-icon-btn at-icon-btn--sm at-upload__remove" type="button" aria-label="Xoá banner-tet.mp4"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button><div class="at-progress" role="progressbar" aria-label="banner-tet.mp4" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 40%"><span class="at-progress__bar"></span></div></li></ul>
+</div>
 ```
 
 ## React
@@ -17989,10 +18168,41 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { FileUpload } from "@adtrue/react";
+import { FileUpload, FormField, FormFieldError } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+import type { CSSProperties } from "react";
 
 export default function Example() {
-  return <FileUpload id="up-2" name="files" accept="video/mp4,image/png" maxSize={5242880} multiple hint="MP4 hoặc PNG, tối đa 5 MB" />;
+  return (
+    <>
+      <FileUpload id="up-2" name="files" accept="video/mp4,image/png" maxSize={5242880} multiple hint="MP4 hoặc PNG, tối đa 5 MB" />
+      <FileUpload id="up-off" name="files-off" text="Tải lên đang tạm khoá" hint="Mở lại khi chiến dịch kết thúc" disabled />
+      <FormField>
+        <FileUpload id="up-inv" name="contract" accept="application/pdf" required invalid aria-describedby="up-inv-msg" hint="PDF, tối đa 10 MB" text={<>Kéo thả hợp đồng vào đây hoặc <span className="at-upload__browse">chọn file</span></>} />
+        <FormFieldError id="up-inv-msg">Cần tải lên hợp đồng đã ký (PDF).</FormFieldError>
+      </FormField>
+      {/* Server-rendered while a file is still uploading: no behavior, the row comes from the server. */}
+      <div className="at-upload">
+        <label className="at-upload__zone" htmlFor="up-busy">
+          <Icon name="upload" size={24} />
+          <span className="at-upload__text">Kéo thả file vào đây hoặc <span className="at-upload__browse">chọn file</span></span>
+          <span className="at-upload__hint" id="up-busy-hint">MP4, tối đa 50 MB</span>
+        </label>
+        <input className="at-upload__input" id="up-busy" type="file" name="files-busy" multiple aria-describedby="up-busy-hint up-busy-err" />
+        <p className="at-upload__error" id="up-busy-err" role="alert" hidden />
+        <ul className="at-upload__list" aria-label="File đã chọn">
+          <li className="at-upload__file" aria-busy="true">
+            <span className="at-upload__name">banner-tet.mp4</span>
+            <span className="at-upload__size">18,4 MB</span>
+            <button className="at-icon-btn at-icon-btn--sm at-upload__remove" type="button" aria-label="Xoá banner-tet.mp4"><Icon name="x" size={16} /></button>
+            <div className="at-progress" role="progressbar" aria-label="banner-tet.mp4" aria-valuenow={40} aria-valuemin={0} aria-valuemax={100} style={{ "--at-progress": "40%" } as CSSProperties}>
+              <span className="at-progress__bar" />
+            </div>
+          </li>
+        </ul>
+      </div>
+    </>
+  );
 }
 ```
 
@@ -18010,6 +18220,10 @@ export default function Example() {
 | `listLabel` | `string` | no |  |
 | `onFilesChange` | `(files: File[]) => void` | no | All accepted files after each add or remove (rejected files never appear). |
 | `textProps` | `HTMLAttributes<HTMLSpanElement>` | no |  |
+| `disabled` | `boolean` | no | Disabled: the zone is muted, opens no picker and ignores drops. |
+| `required` | `boolean` | no |  |
+| `invalid` | `boolean` | no | Wrong or missing file (aria-invalid): danger border on the zone. Point aria-describedby at the at-field__error. |
+| `"aria-describedby"` | `string` | no | Extra ids added after the hint and the built-in error (e.g. an at-field__error). |
 
 ## Variants
 
@@ -18018,9 +18232,10 @@ export default function Example() {
 
 ## States
 
+- **disabled**: `disabled`: Disabled: on the input; the zone is muted, does not open the picker and ignores drops (@adtrue/js)
+- **invalid**: `aria-invalid` = `true`: Wrong or missing file: aria-invalid on the input; danger border on the drop zone, reason in at-field__error
+- **loading**: `aria-busy` = `true`: A file row still uploading: aria-busy on at-upload__file; a spinner replaces the remove button, the progress bar stays
 - **custom**: `data-state` = `dragover`: A file is being dragged over the zone
-
-Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

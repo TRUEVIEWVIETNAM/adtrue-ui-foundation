@@ -18,7 +18,7 @@ export default defineComponent({
   },
   root: "at-checkbox-card",
   mantine: "core/checkbox",
-  noJs: "Fully static: a native checkbox inside a label; the checked look comes from :has(:checked).",
+  noJs: "Fully static: a native checkbox inside a label; the checked look comes from :has(:checked). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
   a11y: [
     "The whole card is the <label>, so a click anywhere selects it and the title and description are part of the input's name.",
     "Group cards in <fieldset class=\"at-checkbox-card__group\"> with a <legend>.",
@@ -29,6 +29,8 @@ export default defineComponent({
   aria: [],
   modifiers: [],
   states: [
+    { id: "invalid", attr: "aria-invalid", values: ["true"], meaning: "Wrong value: aria-invalid on the input; danger border, reason in at-field__error" },
+    { id: "readonly", attr: "aria-readonly", values: ["true"], meaning: "Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes" },
     { id: "selected", attr: "checked", meaning: "Selected: primary border and light primary background." },
     { id: "disabled", attr: "disabled", meaning: "Cannot be selected; muted, no hover change." },
   ],

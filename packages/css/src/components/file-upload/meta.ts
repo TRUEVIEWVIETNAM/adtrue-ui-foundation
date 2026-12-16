@@ -46,7 +46,11 @@ export default defineComponent({
     "remove"
   ],
   "requiredStates": ["loading"],
+  "stateExemptions": [{ "id": "readonly", "reason": {"vi": "Ô chọn file không có chế độ chỉ đọc (HTML bỏ qua readonly với type=file, ARIA không cho aria-readonly). File đã có thì hiển thị bằng danh sách hoặc description-list, không kèm vùng thả.", "en": "A file input has no read-only mode (HTML ignores readonly on type=file, ARIA forbids aria-readonly there). Show files already attached as a list or description list, without a drop zone."} }],
   "states": [
+    { "id": "disabled", "attr": "disabled", "meaning": "Disabled: on the input; the zone is muted, does not open the picker and ignores drops (@adtrue/js)" },
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong or missing file: aria-invalid on the input; danger border on the drop zone, reason in at-field__error" },
+    { "id": "loading", "attr": "aria-busy", "values": ["true"], "meaning": "A file row still uploading: aria-busy on at-upload__file; a spinner replaces the remove button, the progress bar stays" },
     {
       "id": "custom", "attr": "data-state",
       "values": [

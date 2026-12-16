@@ -62,6 +62,7 @@ export default defineComponent({
   ],
   "elements": [],
   "states": [
+    { "id": "loading", "attr": "aria-busy", "values": ["true"], "meaning": "Busy: aria-busy on the button; a spinner replaces the icon and the button cannot be pressed again; keep aria-label" },
     { "id": "disabled", "attr": "disabled", "meaning": "Cannot be pressed; muted" }
   ],
   "parents": [],

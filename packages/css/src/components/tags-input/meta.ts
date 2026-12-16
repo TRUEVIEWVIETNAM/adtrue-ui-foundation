@@ -52,6 +52,7 @@ export default defineComponent({
   "modifiers": ["xs", "sm", "lg", "xl"],
   "requiredStates": ["loading"],
   "states": [
+    { "id": "loading", "attr": "aria-busy", "values": ["true"], "meaning": "Checking tags: aria-busy on at-tags-input; a spinner shows at the end of the box" },
     { "id": "disabled", "attr": "disabled", "meaning": "Cannot be used; the field looks like a disabled at-input" },
     { "id": "readonly", "attr": "readonly", "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden" },
     { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: put aria-invalid and aria-describedby on the source input; the behavior mirrors them" }

@@ -30,6 +30,7 @@ Search field with an icon and a clear button (with JS).
 <form class="at-search" role="search" aria-label="Từ khoá đã lưu" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Từ khoá đã lưu" value="Vincom" readonly><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
 <form class="at-search" role="search" aria-label="Tìm lỗi" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm theo mã" value="#@!" aria-invalid="true"><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
 <form class="at-search" role="search" aria-label="Tìm đã khoá" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm đã khoá" placeholder="Tìm màn hình…" disabled><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
+<form class="at-search" role="search" aria-label="Tìm chiến dịch" data-at-search aria-busy="true"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm chiến dịch" placeholder="Tìm chiến dịch…" value="Tết"><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
 ```
 
 ## React
@@ -59,6 +60,7 @@ export default function Example() {
       <Search label="Từ khoá đã lưu" inputProps={{ defaultValue: "Vincom", readOnly: true }} />
       <Search label="Tìm lỗi" inputProps={{ "aria-label": "Tìm theo mã", defaultValue: "#@!", "aria-invalid": true }} />
       <Search label="Tìm đã khoá" inputProps={{ placeholder: "Tìm màn hình…", disabled: true }} />
+      <Search label="Tìm chiến dịch" loading inputProps={{ placeholder: "Tìm chiến dịch…", defaultValue: "Tết" }} />
     </>
   );
 }
@@ -71,6 +73,7 @@ export default function Example() {
 | `label` | `string` | yes | Name of the search landmark and the input. |
 | `clearLabel` | `string` | no | Accessible name of the clear button. |
 | `inputProps` | `Omit<InputHTMLAttributes<HTMLInputElement>, "type">` | no |  |
+| `loading` | `boolean` | no | Busy: aria-busy="true" shows a spinner in place of the clear button while results load. |
 
 Also accepts: `Omit<FormHTMLAttributes<HTMLFormElement>, "role">` (passed to the underlying element).
 
@@ -81,11 +84,10 @@ Also accepts: `Omit<FormHTMLAttributes<HTMLFormElement>, "role">` (passed to the
 
 ## States
 
+- **loading**: `aria-busy` = `true`: Results loading: aria-busy on at-search; a spinner replaces the clear button
 - **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
 - **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
 - **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
-
-Missing states: loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

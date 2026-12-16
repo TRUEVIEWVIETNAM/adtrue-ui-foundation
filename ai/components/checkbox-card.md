@@ -27,7 +27,7 @@ Turn independent options on or off, each with a title and a description; the who
 ### States
 
 ```html
-<fieldset class="at-checkbox-card__group"><legend class="at-checkbox-card__legend">Kênh thông báo</legend><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-s" value="email" checked><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Email</span><span class="at-checkbox-card__description">Gửi bản tóm tắt mỗi sáng lúc 08:00.</span></span></label><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-s" value="zalo"><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Zalo</span><span class="at-checkbox-card__description">Báo ngay khi màn hình mất kết nối.</span></span></label><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-s" value="sms" disabled><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">SMS</span><span class="at-checkbox-card__description">Chưa có trong gói hiện tại.</span></span></label></fieldset>
+<div class="at-stack at-stack--gap-4"><fieldset class="at-checkbox-card__group"><legend class="at-checkbox-card__legend">Kênh thông báo</legend><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-s" value="email" checked><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Email</span><span class="at-checkbox-card__description">Gửi bản tóm tắt mỗi sáng lúc 08:00.</span></span></label><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-s" value="zalo"><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Zalo</span><span class="at-checkbox-card__description">Báo ngay khi màn hình mất kết nối.</span></span></label><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-s" value="sms" disabled><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">SMS</span><span class="at-checkbox-card__description">Chưa có trong gói hiện tại.</span></span></label></fieldset><fieldset class="at-checkbox-card__group"><legend class="at-checkbox-card__legend">Kênh thông báo (chỉ đọc)</legend><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-ro" value="email" aria-readonly="true" checked><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Email</span><span class="at-checkbox-card__description">Gửi bản tóm tắt mỗi sáng lúc 08:00.</span></span></label><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-ro" value="zalo" aria-readonly="true"><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Zalo</span><span class="at-checkbox-card__description">Báo ngay khi chiến dịch dừng.</span></span></label></fieldset><div class="at-field"><fieldset class="at-checkbox-card__group" aria-describedby="cc-err"><legend class="at-checkbox-card__legend">Kênh khẩn cấp</legend><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-inv" value="sms" aria-invalid="true" aria-describedby="cc-err"><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">SMS</span><span class="at-checkbox-card__description">Tin nhắn khi ngân sách vượt 90%.</span></span></label><label class="at-checkbox-card"><input class="at-checkbox-card__input" type="checkbox" name="channel-inv" value="call" aria-invalid="true" aria-describedby="cc-err"><span class="at-checkbox-card__indicator" aria-hidden="true"></span><span class="at-checkbox-card__body"><span class="at-checkbox-card__title">Gọi điện</span><span class="at-checkbox-card__description">Gọi người trực khi hệ thống lỗi.</span></span></label></fieldset><p class="at-field__error" id="cc-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Chọn ít nhất một kênh khẩn cấp.</p></div></div>
 ```
 
 ## React
@@ -52,15 +52,28 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { CheckboxCard, CheckboxCardGroup } from "@adtrue/react";
+import { CheckboxCard, CheckboxCardGroup, FormField, FormFieldError, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <CheckboxCardGroup legend="Kênh thông báo">
-      <CheckboxCard name="channel-s" value="email" defaultChecked title="Email" description="Gửi bản tóm tắt mỗi sáng lúc 08:00." />
-      <CheckboxCard name="channel-s" value="zalo" title="Zalo" description="Báo ngay khi màn hình mất kết nối." />
-      <CheckboxCard name="channel-s" value="sms" disabled title="SMS" description="Chưa có trong gói hiện tại." />
-    </CheckboxCardGroup>
+    <Stack gap={4}>
+      <CheckboxCardGroup legend="Kênh thông báo">
+        <CheckboxCard name="channel-s" value="email" defaultChecked title="Email" description="Gửi bản tóm tắt mỗi sáng lúc 08:00." />
+        <CheckboxCard name="channel-s" value="zalo" title="Zalo" description="Báo ngay khi màn hình mất kết nối." />
+        <CheckboxCard name="channel-s" value="sms" disabled title="SMS" description="Chưa có trong gói hiện tại." />
+      </CheckboxCardGroup>
+      <CheckboxCardGroup legend="Kênh thông báo (chỉ đọc)">
+        <CheckboxCard name="channel-ro" value="email" readOnly defaultChecked title="Email" description="Gửi bản tóm tắt mỗi sáng lúc 08:00." />
+        <CheckboxCard name="channel-ro" value="zalo" readOnly title="Zalo" description="Báo ngay khi chiến dịch dừng." />
+      </CheckboxCardGroup>
+      <FormField>
+        <CheckboxCardGroup legend="Kênh khẩn cấp" aria-describedby="cc-err">
+          <CheckboxCard name="channel-inv" value="sms" invalid aria-describedby="cc-err" title="SMS" description="Tin nhắn khi ngân sách vượt 90%." />
+          <CheckboxCard name="channel-inv" value="call" invalid aria-describedby="cc-err" title="Gọi điện" description="Gọi người trực khi hệ thống lỗi." />
+        </CheckboxCardGroup>
+        <FormFieldError id="cc-err">Chọn ít nhất một kênh khẩn cấp.</FormFieldError>
+      </FormField>
+    </Stack>
   );
 }
 ```
@@ -72,7 +85,7 @@ export default function Example() {
 | `title` | `ReactNode` | yes | The option's name, shown in bold. |
 | `description` | `ReactNode` | no | One line that explains the option. |
 
-Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title">` (passed to the underlying element).
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title" | "readOnly">`, `LockProps` (passed to the underlying element).
 
 ## Variants
 
@@ -82,10 +95,10 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title">` (p
 
 ## States
 
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the input; danger border, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes
 - **selected**: `checked`: Selected: primary border and light primary background.
 - **disabled**: `disabled`: Cannot be selected; muted, no hover change.
-
-Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -95,7 +108,7 @@ Missing states: readonly, invalid (do not draw them yourself; report the gap). S
 
 ## Without JavaScript
 
-Fully static: a native checkbox inside a label; the checked look comes from :has(:checked).
+Fully static: a native checkbox inside a label; the checked look comes from :has(:checked). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 

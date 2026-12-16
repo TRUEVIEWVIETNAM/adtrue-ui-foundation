@@ -11,3 +11,21 @@
 </div>
 <p class="at-field__error" id="ms-3-error">Chọn ít nhất một khu vực.</p>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="ms-ro">Khu vực đã duyệt (chỉ đọc)</label>
+<div class="at-multiselect" data-at-multiselect>
+  <select class="at-multiselect__native" id="ms-ro" name="regions-ro" multiple aria-readonly="true"><option selected>Hà Nội</option><option>TP.HCM</option><option selected>Đà Nẵng</option></select>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="ms-off">Khu vực (đang khoá)</label>
+<div class="at-multiselect" data-at-multiselect>
+  <select class="at-multiselect__native" id="ms-off" name="regions-off" multiple disabled><option selected>Hà Nội</option><option>TP.HCM</option><option>Đà Nẵng</option></select>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="ms-busy">Đang tải khu vực</label>
+<div class="at-multiselect" data-at-multiselect aria-busy="true">
+  <select class="at-multiselect__native" id="ms-busy" name="regions-busy" multiple><option selected>Hà Nội</option><option>TP.HCM</option></select>
+</div>
+</div>

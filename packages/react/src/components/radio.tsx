@@ -1,5 +1,6 @@
 import type { FieldsetHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
 import { cx } from "../utils/cx";
+import { groupLock, type LockProps } from "../utils/lock";
 
 export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size"> {
   /** Box size: sm 16px, md 20px (default), lg 24px. */
@@ -18,14 +19,14 @@ export function Radio({ label, size, className, ...rest }: RadioProps) {
   );
 }
 
-export interface RadioGroupProps extends FieldsetHTMLAttributes<HTMLFieldSetElement> {
+export interface RadioGroupProps extends FieldsetHTMLAttributes<HTMLFieldSetElement>, LockProps {
   legend: ReactNode;
 }
 
 /** <fieldset> with a <legend> around radios. */
-export function RadioGroup({ legend, className, children, ...rest }: RadioGroupProps) {
+export function RadioGroup({ legend, readOnly, invalid, className, children, ...rest }: RadioGroupProps) {
   return (
-    <fieldset className={cx("at-radio__group", className)} {...rest}>
+    <fieldset className={cx("at-radio__group", className)} {...groupLock({ readOnly, invalid })} {...rest}>
       <legend className="at-radio__legend">{legend}</legend>
       {children}
     </fieldset>

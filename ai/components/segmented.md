@@ -29,7 +29,7 @@ Visual reference: Mantine [SegmentedControl](https://mantine.dev/core/segmented-
 ### States
 
 ```html
-<div class="at-segmented" role="radiogroup" aria-label="Khoảng thời gian"><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2"><span class="at-segmented__label">Bật</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2" checked><span class="at-segmented__label">Tắt</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2" disabled><span class="at-segmented__label">Khoá</span></label></div>
+<div class="at-stack at-stack--gap-4"><div class="at-segmented" role="radiogroup" aria-label="Khoảng thời gian"><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2"><span class="at-segmented__label">Bật</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2" checked><span class="at-segmented__label">Tắt</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s2" disabled><span class="at-segmented__label">Khoá</span></label></div><div class="at-segmented" role="radiogroup" aria-label="Đơn vị (chỉ đọc)" aria-readonly="true"><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s-ro" checked><span class="at-segmented__label">Ngày</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s-ro"><span class="at-segmented__label">Tuần</span></label></div><div class="at-field"><div class="at-segmented" role="radiogroup" aria-label="Kênh" aria-invalid="true" aria-describedby="seg-err"><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s-inv"><span class="at-segmented__label">Web</span></label><label class="at-segmented__item"><input class="at-segmented__input" type="radio" name="s-inv"><span class="at-segmented__label">App</span></label></div><p class="at-field__error" id="seg-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Chọn một kênh.</p></div></div>
 ```
 
 ### View links
@@ -67,16 +67,23 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { SegmentedControl } from "@adtrue/react";
+import { FormField, FormFieldError, SegmentedControl, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <SegmentedControl
-      label="Khoảng thời gian"
-      name="s2"
-      defaultIndex={1}
-      options={[{ label: "Bật" }, { label: "Tắt" }, { label: "Khoá", disabled: true }]}
-    />
+    <Stack gap={4}>
+      <SegmentedControl
+        label="Khoảng thời gian"
+        name="s2"
+        defaultIndex={1}
+        options={[{ label: "Bật" }, { label: "Tắt" }, { label: "Khoá", disabled: true }]}
+      />
+      <SegmentedControl label="Đơn vị (chỉ đọc)" name="s-ro" readOnly options={[{ label: "Ngày" }, { label: "Tuần" }]} />
+      <FormField>
+        <SegmentedControl label="Kênh" name="s-inv" defaultIndex={-1} invalid aria-describedby="seg-err" options={[{ label: "Web" }, { label: "App" }]} />
+        <FormFieldError id="seg-err">Chọn một kênh.</FormFieldError>
+      </FormField>
+    </Stack>
   );
 }
 ```
@@ -140,7 +147,7 @@ export default function Example() {
 | `options` | `SegmentedOption[]` | yes |  |
 | `defaultIndex` | `number` | no | Index of the option checked at first render. |
 
-Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
+Also accepts: `HTMLAttributes<HTMLDivElement>`, `LockProps` (passed to the underlying element).
 
 ## Variants
 
@@ -149,19 +156,20 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the group; danger border on every option, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the group with role="radiogroup" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes
 - **disabled**: `disabled`: Option cannot be picked; muted
-
-Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
 - Native radios: arrow keys move the selection.
+- MUST: `.at-segmented__input` has  — aria-readonly goes on the radio group (role="radiogroup"), not on a radio (AT-ARIA-01)
 - MUST: `.at-segmented:not(nav)` has `role`, `aria-label` or `aria-labelledby` — segmented needs role=radiogroup and a name (AT-ARIA-01)
 - MUST: `nav.at-segmented` has `aria-label` or `aria-labelledby` — segmented links (nav) need a name (AT-ARIA-01)
 
 ## Without JavaScript
 
-Fully static.
+Fully static. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 
