@@ -67,3 +67,23 @@
 .at-tags-input--xl {
   --at-tags-h: var(--at-size-control-xl);
 }
+/* Read-only (spec 2026-12-16-state-debt-design.md §3.1): readable and copyable, not editable; disabled wins. */
+.at-tags-input__control:has(.at-tags-input__entry[readonly]) {
+  background-color: var(--at-color-bg-readonly);
+  border-color: transparent;
+  color: var(--at-color-text);
+  cursor: default;
+}
+.at-tags-input__control:has(.at-tags-input__entry[readonly]):focus-within {
+  border-color: var(--at-color-primary);
+}
+.at-tags-input:has(.at-input[readonly]) .at-tags-input__entry {
+  display: none;
+}
+/* Disabled (spec 2026-12-16-state-debt-design.md §3.2): the box looks like a disabled at-input; tags cannot be removed. */
+.at-tags-input__control:has(.at-tags-input__entry:disabled) {
+  background-color: var(--at-color-surface-subtle);
+  border-color: var(--at-color-border);
+  color: var(--at-color-text-muted);
+  cursor: not-allowed;
+}

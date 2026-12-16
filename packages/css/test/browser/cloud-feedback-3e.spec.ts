@@ -348,7 +348,8 @@ test.describe("section nav (76)", () => {
 
   test("with JS: the section at the top is current; a click on the last short section sticks", async ({ page }) => {
     await open(page, "section-nav", "states.html", 1280, true);
-    const links = page.locator(".at-section-nav__link");
+    // The locked link at the end (state-debt §5) has no href and is never current.
+    const links = page.locator('.at-section-nav__link[href]');
     const current = () => links.evaluateAll((els) => els.map((e) => e.getAttribute("aria-current")));
     await page.locator("#sn-display").evaluate((e) => e.scrollIntoView({ block: "start" }));
     await expect.poll(current).toEqual([null, null, "true", null, null, null]);

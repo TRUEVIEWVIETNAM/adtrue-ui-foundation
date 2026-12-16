@@ -38,7 +38,14 @@ function roots(root: Root): ParentNode[] {
 }
 
 /** Attach every behavior to matching elements inside `root` (including root). Idempotent per element. */
+/** Document-wide setup run on every init (idempotent hooks, e.g. the read-only guard). */
+const initHooks = shared("initHooks", () => new Set<() => void>());
+export function onInit(hook: () => void): void {
+  initHooks.add(hook);
+}
+
 export function init(root: Root = document): void {
+  initHooks.forEach((h) => h());
   prune();
   const list = roots(root);
   for (const b of behaviors) {
@@ -86,7 +93,7 @@ export const controllers = shared("controllers", () => new WeakMap<Element, Cont
  * Registries shared by every copy of @adtrue/js on the page (the adtrue.js script tag, the ESM build,
  * the /lib entry used by @adtrue/react), so one element is never attached twice.
  */
-function shared<T>(key: string, make: () => T): T {
+export function shared<T>(key: string, make: () => T): T {
   const g = globalThis as Record<symbol, unknown>;
   const k = Symbol.for(`adtrue.ui.${key}`);
   return (g[k] ??= make()) as T;
@@ -119,4 +126,11 @@ export function setOpen(root: Element, open: boolean): void {
 /** Set a component's value (tabs, combobox, time/date/range picker, multi-select) without emitting at:change. */
 export function setValue(root: Element, value: unknown): void {
   controllers.get(root)?.setValue?.(value);
+}
+
+/** True when a control must not change: disabled, readonly or aria-readonly="true" (spec 2026-12-16-state-debt-design.md §4). Check it when people act, not at init. */
+export function isLocked(el: Element | null): boolean {
+  if (!el) return false;
+  if (el.getAttribute("aria-readonly") === "true") return true;
+  return (el as HTMLInputElement).disabled === true || (el as HTMLInputElement).readOnly === true;
 }

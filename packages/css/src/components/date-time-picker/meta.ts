@@ -29,7 +29,7 @@ export default defineComponent({
   "root": "at-datetimepicker",
   "mantine": "dates/date-time-picker",
   "group": "input",
-  "noJs": "<input type=\"datetime-local\"> with the browser's own picker; the value is ISO yyyy-mm-ddTHH:mm.",
+  "noJs": "<input type=\"datetime-local\"> with the browser's own picker; the value is ISO yyyy-mm-ddTHH:mm. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.",
   "a11y": [
     "With JS: calendar grid role=grid plus a labelled time input; Esc closes.",
     "The form still submits ISO through a hidden input."
@@ -62,7 +62,11 @@ export default defineComponent({
     }
   ],
   "modifiers": [],
-  "states": [],
+  "states": [
+    { "id": "disabled", "attr": "disabled", "meaning": "Cannot be used; the field looks like a disabled at-input" },
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error" },
+    { "id": "readonly", "attr": "readonly", "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

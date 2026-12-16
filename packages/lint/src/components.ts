@@ -160,8 +160,10 @@ export function checkStructure(source: string, opts: { nesting: boolean } = { ne
       }
       for (const el of els) {
         if (TEMPLATE.test(rawTag(text, pos(el)))) continue;
-        if (!satisfies(el, req.requires)) {
-          out.push({ ruleId: "AT-ARIA-01", offset: pos(el), message: `${c.name}: ${req.message} (needs ${req.requires.join(", ")}).` });
+        if (!satisfies(el, req.requires, req.forbids)) {
+          const bad = (req.forbids ?? []).filter((a) => el.hasAttribute(a));
+          const why = bad.length ? `remove ${bad.join(", ")}` : `needs ${req.requires.join(", ")}`;
+          out.push({ ruleId: "AT-ARIA-01", offset: pos(el), message: `${c.name}: ${req.message} (${why}).` });
         }
       }
     }

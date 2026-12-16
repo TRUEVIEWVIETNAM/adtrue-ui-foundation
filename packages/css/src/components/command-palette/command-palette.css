@@ -93,3 +93,12 @@
 .at-command__empty[hidden] {
   display: none;
 }
+/* Disabled (spec 2026-12-16-state-debt-design.md §5): muted, not-allowed, no hover. A disabled link drops its href. */
+.at-command__option[aria-disabled="true"] {
+  color: var(--at-color-text-subtle);
+  cursor: not-allowed;
+}
+.at-command__option[aria-disabled="true"]:hover {
+  background-color: transparent;
+  color: var(--at-color-text-subtle);
+}

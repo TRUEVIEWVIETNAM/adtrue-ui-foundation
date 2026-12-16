@@ -48,7 +48,9 @@ export default defineComponent({
     "labelled"
   ],
   "stateExemptions": [{ "id": "invalid", "reason": {"vi": "Chỉ chọn trong bảng màu cố định nên không có giá trị sai.", "en": "Picks from a fixed palette, so there is no wrong value."} }],
-  "states": [],
+  "states": [
+    { "id": "disabled", "attr": "disabled", "meaning": "Colour cannot be picked; muted" }
+  ],
   "parents": [],
   "mistakes": [
     {

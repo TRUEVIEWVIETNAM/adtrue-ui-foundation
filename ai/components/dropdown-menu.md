@@ -45,6 +45,15 @@ A list of actions opened from a button; built on <details> so it works without J
     <button class="at-menu__item at-menu__item--danger" role="menuitem" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-trash"/></svg>Xoá màn hình</button>
   </div>
 </details>
+<details class="at-menu" data-at-menu open>
+  <summary class="at-menu__trigger at-btn" aria-haspopup="menu">Cột hiển thị<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-down"/></svg></summary>
+  <div class="at-menu__content" role="menu" aria-label="Cột hiển thị">
+    <button class="at-menu__item" role="menuitemcheckbox" type="button" aria-checked="true">Tên màn hình<svg class="at-icon at-menu__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+    <button class="at-menu__item" role="menuitemcheckbox" type="button" aria-checked="false">Vị trí<svg class="at-icon at-menu__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+    <button class="at-menu__item" role="menuitemcheckbox" type="button" aria-checked="true" aria-disabled="true">Mã màn hình (bắt buộc)<svg class="at-icon at-menu__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+    <button class="at-menu__item" role="menuitem" type="button" aria-disabled="true">Xuất CSV (cần quyền)</button>
+  </div>
+</details>
 ```
 
 ## React
@@ -71,17 +80,26 @@ export default function Example() {
 ### States (React)
 
 ```tsx
+import { Icon } from "@adtrue/icons";
 import { DropdownMenu, MenuItem, MenuLabel, MenuSeparator } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <DropdownMenu label="Mở sẵn" defaultOpen>
-      <MenuLabel>Màn hình</MenuLabel>
-      <MenuItem href="#" icon="pencil">Sửa</MenuItem>
-      <MenuItem href="#" icon="download">Tải nhật ký</MenuItem>
-      <MenuSeparator />
-      <MenuItem danger icon="trash">Xoá màn hình</MenuItem>
-    </DropdownMenu>
+    <>
+      <DropdownMenu label="Mở sẵn" defaultOpen>
+        <MenuLabel>Màn hình</MenuLabel>
+        <MenuItem href="#" icon="pencil">Sửa</MenuItem>
+        <MenuItem href="#" icon="download">Tải nhật ký</MenuItem>
+        <MenuSeparator />
+        <MenuItem danger icon="trash">Xoá màn hình</MenuItem>
+      </DropdownMenu>
+      <DropdownMenu label="Cột hiển thị" defaultOpen>
+        <MenuItem role="menuitemcheckbox" aria-checked="true">Tên màn hình<Icon name="check" size={16} className="at-menu__check" /></MenuItem>
+        <MenuItem role="menuitemcheckbox" aria-checked="false">Vị trí<Icon name="check" size={16} className="at-menu__check" /></MenuItem>
+        <MenuItem role="menuitemcheckbox" aria-checked="true" aria-disabled="true">Mã màn hình (bắt buộc)<Icon name="check" size={16} className="at-menu__check" /></MenuItem>
+        <MenuItem aria-disabled="true">Xuất CSV (cần quyền)</MenuItem>
+      </DropdownMenu>
+    </>
   );
 }
 ```
@@ -102,19 +120,20 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onToggle">` (passed to 
 ## Variants
 
 - Modifiers: `at-menu--end`
-- Elements: `at-menu__trigger`, `at-menu__content`, `at-menu__item`, `at-menu__label`, `at-menu__separator`
+- Elements: `at-menu__trigger`, `at-menu__content`, `at-menu__item`, `at-menu__label`, `at-menu__separator`, `at-menu__check`
 - Also: `at-menu__item--danger`
 
 ## States
 
+- **selected**: `aria-checked` = `true`: menuitemcheckbox / menuitemradio that is on: a check mark (at-menu__check) at the end
+- **disabled**: `aria-disabled` = `true`: Cannot be used: aria-disabled="true" and no href on a link (disabled on a button); muted, not-allowed, no hover
 - **expanded**: `open`: Menu is open (details)
 - **expanded**: `aria-expanded` = `true` / `false`: Set on the trigger by JS
-
-Missing states: disabled, selected (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
 - Arrow Up/Down, Home/End and type-ahead move between items; Esc closes and returns focus to the trigger.
+- MUST: `.at-menu__item[aria-disabled="true"]` has `role` — a disabled link has role="link" (or its own role) and no href (state-debt §5) (AT-ARIA-01)
 - MUST: `.at-menu__trigger` has `aria-haspopup` — trigger needs aria-haspopup=menu (AT-ARIA-01)
 - MUST: `.at-menu__content` has `role`, `aria-label` or `aria-labelledby` — menu needs role=menu and a name (AT-ARIA-01)
 - MUST: `.at-menu__item` has `role` — menu items need role=menuitem (AT-ARIA-01)

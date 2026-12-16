@@ -43,6 +43,7 @@ export default defineComponent({
     "at-scheme__icon--dark",
     "at-scheme__icon--system"
   ],
+  "stateExemptions": [{ "id": "disabled", "reason": {"vi": "Đổi giao diện sáng/tối luôn dùng được; không có trường hợp khoá.", "en": "Switching light / dark is always available; there is no locked case."} }],
   "states": [
     {
       "id": "custom", "attr": "data-scheme",

@@ -2,3 +2,16 @@
 <label class="at-field__label" for="pin-2">Mã PIN</label>
 <div class="at-pin-input" data-at-pin-input data-length="4"><input class="at-input at-pin-input__single" id="pin-2" name="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="4" value="2026"></div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="pin-ro">Chỉ đọc</label>
+<div class="at-pin-input" data-at-pin-input data-length="4"><input class="at-input at-pin-input__single" id="pin-ro" name="pin-ro" inputmode="numeric" maxlength="4" value="2026" readonly></div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="pin-inv">Mã PIN sai</label>
+<div class="at-pin-input" data-at-pin-input data-length="4"><input class="at-input at-pin-input__single" id="pin-inv" name="pin-inv" inputmode="numeric" maxlength="4" value="1234" aria-invalid="true" aria-describedby="pin-inv-e"></div>
+<p class="at-field__error" id="pin-inv-e">Mã PIN không đúng.</p>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="pin-dis">Đã khoá</label>
+<div class="at-pin-input" data-at-pin-input data-length="4"><input class="at-input at-pin-input__single" id="pin-dis" name="pin-dis" inputmode="numeric" maxlength="4" value="2026" disabled></div>
+</div>

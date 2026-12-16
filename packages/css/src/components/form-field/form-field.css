@@ -38,6 +38,12 @@
 .at-field__hint {
   color: var(--at-color-text-muted);
 }
+.at-field__hint[data-validation="warning"] {
+  color: var(--at-color-warning-light-text);
+}
+.at-field__hint[data-validation="success"] {
+  color: var(--at-color-success-light-text);
+}
 .at-field__hint[hidden],
 .at-field__error[hidden] {
   display: none;

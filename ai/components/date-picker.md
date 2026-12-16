@@ -37,6 +37,25 @@ dd/mm/yyyy date input with a calendar popup; weeks start on Monday.
   <input class="at-input at-datepicker__input" id="dp-2" type="date" name="start">
 </div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="dp-ro">Chỉ đọc</label>
+<div class="at-datepicker" data-at-datepicker>
+  <input class="at-input at-datepicker__input" id="dp-ro" type="date" name="start-ro" value="2026-12-24" readonly>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="dp-inv">Ngày lỗi</label>
+<div class="at-datepicker" data-at-datepicker>
+  <input class="at-input at-datepicker__input" id="dp-inv" type="date" value="2026-12-01" aria-invalid="true" aria-describedby="dp-inv-e">
+</div>
+<p class="at-field__error" id="dp-inv-e">Ngày bắt đầu phải sau hôm nay.</p>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="dp-dis">Đã khoá</label>
+<div class="at-datepicker" data-at-datepicker>
+  <input class="at-input at-datepicker__input" id="dp-dis" type="date" value="2026-12-24" disabled>
+</div>
+</div>
 ```
 
 ## React
@@ -64,10 +83,25 @@ import { DatePicker } from "@adtrue/react";
 
 export default function Example() {
   return (
+    <>
     <div className="at-field">
       <label className="at-field__label" htmlFor="dp-2">Ngày bắt đầu</label>
       <DatePicker id="dp-2" name="start" />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="dp-ro">Chỉ đọc</label>
+      <DatePicker id="dp-ro" name="start-ro" defaultValue="2026-12-24" readOnly />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="dp-inv">Ngày lỗi</label>
+      <DatePicker id="dp-inv" defaultValue="2026-12-01" aria-invalid="true" aria-describedby="dp-inv-e" />
+      <p className="at-field__error" id="dp-inv-e">Ngày bắt đầu phải sau hôm nay.</p>
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="dp-dis">Đã khoá</label>
+      <DatePicker id="dp-dis" defaultValue="2026-12-24" disabled />
+    </div>
+    </>
   );
 }
 ```
@@ -96,9 +130,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 ## States
 
-- No special states.
-
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
 ## Accessibility
 
@@ -108,7 +142,7 @@ Missing states: disabled, readonly, invalid (do not draw them yourself; report t
 
 ## Without JavaScript
 
-<input type="date"> with the browser's own picker; the value is ISO yyyy-mm-dd.
+<input type="date"> with the browser's own picker; the value is ISO yyyy-mm-dd. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.
 
 ## Common mistakes
 

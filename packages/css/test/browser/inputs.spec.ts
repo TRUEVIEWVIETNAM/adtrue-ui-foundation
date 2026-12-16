@@ -103,11 +103,11 @@ test("focus ring visible only on keyboard focus", async ({ page }) => {
 
 test("search clear button appears with a value and clears it (JS)", async ({ page }) => {
   await load(page, "search", "states.html", true);
-  const clear = page.locator(".at-search__clear");
+  const clear = page.locator(".at-search__clear").first();
   await expect(clear).toBeVisible();
   await clear.click();
-  await expect(page.locator(".at-search__input")).toHaveValue("");
-  await expect(page.locator(".at-search__input")).toBeFocused();
+  await expect(page.locator(".at-search__input").first()).toHaveValue("");
+  await expect(page.locator(".at-search__input").first()).toBeFocused();
   await expect(clear).toBeHidden();
 });
 

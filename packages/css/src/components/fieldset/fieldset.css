@@ -35,3 +35,10 @@
   margin: 0 0 var(--at-space-2);
   padding: 0;
 }
+/* States (spec 2026-12-16-state-debt-design.md §3.2): a group with a wrong value; a locked group. */
+.at-fieldset[aria-invalid="true"] {
+  border-color: var(--at-color-danger);
+}
+.at-fieldset[disabled] .at-fieldset__legend {
+  color: var(--at-color-text-muted);
+}

@@ -48,3 +48,13 @@
 .at-datetimepicker__done {
   flex: none;
 }
+/* Read-only (spec 2026-12-16-state-debt-design.md §3.1): readable and copyable, not editable; disabled wins. */
+.at-datetimepicker:has(.at-input[readonly]) .at-datetimepicker__toggle {
+  display: none;
+}
+/* Disabled (spec 2026-12-16-state-debt-design.md §3.2): the toggle goes quiet with the field. */
+.at-datetimepicker:has(.at-input:disabled) .at-datetimepicker__toggle {
+  color: var(--at-color-text-subtle);
+  cursor: not-allowed;
+  pointer-events: none;
+}

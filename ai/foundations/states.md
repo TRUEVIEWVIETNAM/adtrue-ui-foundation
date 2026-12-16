@@ -16,9 +16,9 @@ A state is an HTML / ARIA attribute, never a class (AT-STATE-01). Use exactly th
 | `invalid` | `aria-invalid` | Wrong value, blocks submit; aria-describedby points at the message | --at-color-danger border and message; the message is always text. |
 | `warning` | `data-validation="warning"` | Valid but worth a second look; does not block submit | --at-color-warning border and message; the message is always text. |
 | `success` | `data-validation="success"` | Checked and valid | --at-color-success border and message. |
-| `empty` | `at-empty-state` | No data, or the filter left nothing | As in Empty states: say why it is empty and what to do next. |
+| `empty` | `at-empty` | No data, or the filter left nothing | As in Empty states: say why it is empty and what to do next. |
 | `skeleton` | `at-skeleton` | First load | aria-busy="true" on the data region, at-skeleton in place of the content (Loading). |
-| `error` | `at-alert`, `at-empty-state` | Loading failed | A danger at-alert, or at-empty-state with a Retry button, inside the data region. |
+| `error` | `at-alert`, `at-empty` | Loading failed | A danger at-alert, or at-empty with a Retry button, inside the data region. |
 | `overflow` | `data-at-longtext` | Long text, many lines, large numbers | The longtext example: no broken layout, deliberate truncation or wrapping. |
 
 Interaction states (`:hover`, `:focus-visible`, `:active`) are pseudo-classes and are not declared per component.
@@ -40,52 +40,28 @@ A component may add required states or exempt one with a reason (see `components
 
 ## Missing today
 
-- [sidebar](../components/sidebar.md): disabled
-- [topbar](../components/topbar.md): disabled, selected
-- [color-scheme](../components/color-scheme.md): disabled
-- [icon-button](../components/icon-button.md): disabled, loading
-- [input](../components/input.md): readonly
-- [textarea](../components/textarea.md): disabled, readonly
-- [select](../components/select.md): disabled, readonly
-- [checkbox](../components/checkbox.md): disabled, readonly, invalid
-- [radio](../components/radio.md): disabled, readonly, invalid
-- [switch](../components/switch.md): disabled, readonly, invalid
-- [slider](../components/slider.md): disabled, readonly, invalid
-- [form-field](../components/form-field.md): invalid
-- [search](../components/search.md): disabled, readonly, loading, invalid
-- [number-input](../components/number-input.md): disabled, readonly, invalid
-- [password-input](../components/password-input.md): disabled, readonly, invalid
-- [pin-input](../components/pin-input.md): disabled, readonly, invalid
-- [tags-input](../components/tags-input.md): disabled, readonly, loading, invalid
-- [chip](../components/chip.md): disabled, readonly, invalid
-- [fieldset](../components/fieldset.md): disabled, invalid
-- [range-slider](../components/range-slider.md): disabled, readonly, invalid
-- [date-time-picker](../components/date-time-picker.md): disabled, readonly, invalid
-- [month-picker](../components/month-picker.md): disabled, readonly, invalid
+- [icon-button](../components/icon-button.md): loading
+- [checkbox](../components/checkbox.md): readonly, invalid
+- [radio](../components/radio.md): readonly, invalid
+- [switch](../components/switch.md): readonly, invalid
+- [slider](../components/slider.md): readonly, invalid
+- [search](../components/search.md): loading
+- [tags-input](../components/tags-input.md): loading
+- [chip](../components/chip.md): readonly, invalid
+- [range-slider](../components/range-slider.md): readonly, invalid
 - [metric](../components/metric.md): empty, skeleton, error
-- [quick-filter](../components/quick-filter.md): disabled
-- [section-nav](../components/section-nav.md): disabled
-- [swatch](../components/swatch.md): disabled, readonly
+- [swatch](../components/swatch.md): readonly
 - [schedule](../components/schedule.md): empty, skeleton, error
 - [stat-strip](../components/stat-strip.md): empty, skeleton, error
 - [list](../components/list.md): empty, skeleton, error
 - [description-list](../components/description-list.md): empty, skeleton, error
 - [timeline](../components/timeline.md): empty, skeleton, error
-- [table](../components/table.md): empty, skeleton, error
-- [dropdown-menu](../components/dropdown-menu.md): disabled, selected
-- [tabs](../components/tabs.md): disabled
-- [segmented](../components/segmented.md): disabled, readonly, invalid
-- [bottom-nav](../components/bottom-nav.md): disabled
+- [table](../components/table.md): skeleton, error
+- [segmented](../components/segmented.md): readonly, invalid
 - [radio-card](../components/radio-card.md): readonly, invalid
 - [checkbox-card](../components/checkbox-card.md): readonly, invalid
-- [pagination](../components/pagination.md): disabled, selected
-- [stepper](../components/stepper.md): disabled
 - [tree](../components/tree.md): empty, skeleton, error
-- [command-palette](../components/command-palette.md): disabled, selected
-- [combobox](../components/combobox.md): disabled, readonly, loading, invalid
-- [multi-select](../components/multi-select.md): disabled, readonly, loading, invalid
-- [date-picker](../components/date-picker.md): disabled, readonly, invalid
-- [time-picker](../components/time-picker.md): disabled, readonly, invalid
-- [date-range-picker](../components/date-range-picker.md): disabled, readonly, invalid
+- [combobox](../components/combobox.md): loading
+- [multi-select](../components/multi-select.md): disabled, readonly, loading
 - [file-upload](../components/file-upload.md): disabled, readonly, loading, invalid
-- [chart](../components/chart.md): empty, skeleton, error
+- [chart](../components/chart.md): skeleton, error

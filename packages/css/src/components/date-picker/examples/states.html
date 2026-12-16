@@ -4,3 +4,22 @@
   <input class="at-input at-datepicker__input" id="dp-2" type="date" name="start">
 </div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="dp-ro">Chỉ đọc</label>
+<div class="at-datepicker" data-at-datepicker>
+  <input class="at-input at-datepicker__input" id="dp-ro" type="date" name="start-ro" value="2026-12-24" readonly>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="dp-inv">Ngày lỗi</label>
+<div class="at-datepicker" data-at-datepicker>
+  <input class="at-input at-datepicker__input" id="dp-inv" type="date" value="2026-12-01" aria-invalid="true" aria-describedby="dp-inv-e">
+</div>
+<p class="at-field__error" id="dp-inv-e">Ngày bắt đầu phải sau hôm nay.</p>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="dp-dis">Đã khoá</label>
+<div class="at-datepicker" data-at-datepicker>
+  <input class="at-input at-datepicker__input" id="dp-dis" type="date" value="2026-12-24" disabled>
+</div>
+</div>

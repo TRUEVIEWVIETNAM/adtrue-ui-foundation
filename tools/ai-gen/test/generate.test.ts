@@ -134,15 +134,19 @@ describe("states (spec 2026-12-16-state-framework)", () => {
   });
 
   it("component files name canonical states and list what is missing", () => {
-    expect(files["components/input.md"]).toContain("Missing states:");
-    expect(files["components/input.md"]).toContain("readonly");
+    // checkbox still owes readonly / invalid (batch 2); input paid all its debt in batch 1.
+    expect(files["components/checkbox.md"]).toContain("Missing states:");
+    expect(files["components/checkbox.md"]).toContain("readonly");
+    expect(files["components/input.md"]).not.toContain("Missing states:");
+    expect(files["components/input.md"]).toContain("**readonly**");
     expect(files["components/input.md"]).toContain("**invalid**");
     expect(files["components/button-group.md"]).not.toContain("Missing states:");
   });
 
   it("components.json carries state ids and missingStates", () => {
     const json = JSON.parse(files["components.json"]);
-    expect(json.components.input.missingStates).toContain("readonly");
+    expect(json.components.checkbox.missingStates).toContain("readonly");
+    expect(json.components.input.missingStates).toEqual([]);
     expect(json.components.input.states[0].id).toBeTruthy();
   });
 

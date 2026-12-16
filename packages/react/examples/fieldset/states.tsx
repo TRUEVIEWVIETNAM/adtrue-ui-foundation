@@ -21,6 +21,13 @@ export default function Example() {
           <input className="at-input" id="fs-4" defaultValue="LED 01" />
         </div>
       </Fieldset>
+      <Fieldset legend="Khung giờ phát" aria-invalid="true" aria-describedby="fs-5-e">
+        <div className="at-field">
+          <label className="at-field__label" htmlFor="fs-5">Giờ bắt đầu</label>
+          <input className="at-input" id="fs-5" aria-invalid="true" aria-describedby="fs-5-e" defaultValue="25:00" />
+          <p className="at-field__error" id="fs-5-e">Chọn giờ từ 00:00 đến 23:59.</p>
+        </div>
+      </Fieldset>
     </>
   );
 }

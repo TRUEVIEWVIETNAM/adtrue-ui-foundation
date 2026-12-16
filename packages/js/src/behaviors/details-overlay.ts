@@ -8,7 +8,7 @@ function attachDetails(el: HTMLElement, opts: { root: string; roving: boolean })
   const trigger = el.querySelector<HTMLElement>(`.${opts.root}__trigger`);
   const content = el.querySelector<HTMLElement>(`.${opts.root}__content`);
   if (!trigger || !content) return;
-  const items = () => [...content.querySelectorAll<HTMLElement>(`.${opts.root}__item:not([disabled])`)];
+  const items = () => [...content.querySelectorAll<HTMLElement>(`.${opts.root}__item:not([disabled]):not([aria-disabled="true"])`)];
   let stopFloat: (() => void) | undefined;
   let stopOutside: (() => void) | undefined;
   /** Set by setOpen(): the next toggle event is programmatic and emits nothing. */

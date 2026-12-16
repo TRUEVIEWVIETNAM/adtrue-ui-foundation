@@ -64,7 +64,10 @@ export default defineComponent({
   ],
   "behavior": "command",
   "modifiers": [],
-  "states": [],
+  "states": [
+    { "id": "disabled", "attr": "aria-disabled", "values": ["true"], "meaning": "An option shown but not choosable: \"disabled\": true in the items JSON; the arrow keys skip it" },
+    { "id": "selected", "attr": "aria-selected", "values": ["true"], "meaning": "The active option, set by the behavior while moving with the arrow keys" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

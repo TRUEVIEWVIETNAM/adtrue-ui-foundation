@@ -52,7 +52,9 @@ export default defineComponent({
     "sm",
     "lg"
   ],
-  "states": [],
+  "states": [
+    { "id": "disabled", "attr": "disabled", "meaning": "Cannot be toggled; muted" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

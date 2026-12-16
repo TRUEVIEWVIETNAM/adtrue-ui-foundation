@@ -116,8 +116,6 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onChange" | "onToggle">
 - **custom**: `data-scheme` = `light` / `dark` / `system`: Scheme the user picked, set on the root by JS; the trigger shows its icon
 - **selected**: `aria-checked` = `true` / `false`: Set on each menuitemradio by JS
 
-Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
-
 ## Accessibility
 
 - Built on the dropdown menu: Arrow keys, Home/End and Esc work as in any menu.

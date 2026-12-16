@@ -195,15 +195,14 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
-- No special states.
-
-Missing states: disabled, selected (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **selected**: `aria-current` = `page`: The current page
 
 ## Accessibility
 
 - Mark the current page with aria-current="page".
 - On the first page the previous control, and on the last page the next control, is an inert <span class="at-pagination__prev" aria-hidden="true"> (or __next) holding only the icon: no href, no label, not focusable. React's Pagination does this from page / count.
 - Page links keep the list's other query parameters (filters, sort): ?search=LED&page=2, not ?page=2. In React pass hrefFor.
+- MUST: `.at-pagination__prev[aria-disabled="true"], .at-pagination__next[aria-disabled="true"], .at-pagination__page[aria-disabled="true"]` has `role` — a disabled link has role="link" (or its own role) and no href (state-debt §5) (AT-ARIA-01)
 - MUST: `.at-pagination` has `aria-label` or `aria-labelledby` — pagination nav needs aria-label (AT-ARIA-01)
 - MUST: `a.at-pagination__prev, a.at-pagination__next` has `aria-label` — prev/next need aria-label (AT-ARIA-01)
 

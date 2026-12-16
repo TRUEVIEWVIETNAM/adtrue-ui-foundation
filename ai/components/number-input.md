@@ -39,6 +39,15 @@ Number field with increment / decrement buttons, clamped to min, max and step.
 <label class="at-field__label" for="ni-3">Đã khoá</label>
 <div class="at-number-input" data-at-number-input><input class="at-input at-number-input__control" id="ni-3" type="number" value="10" disabled></div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="ni-ro">Chỉ đọc</label>
+<div class="at-number-input" data-at-number-input><input class="at-input at-number-input__control" id="ni-ro" type="number" value="12" readonly></div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="ni-inv">Ngân sách lỗi</label>
+<div class="at-number-input" data-at-number-input><input class="at-input at-number-input__control" id="ni-inv" type="number" min="0" value="-5" aria-invalid="true" aria-describedby="ni-inv-e"></div>
+<p class="at-field__error" id="ni-inv-e">Ngân sách không được âm.</p>
+</div>
 ```
 
 ## React
@@ -77,6 +86,15 @@ export default function Example() {
       <label className="at-field__label" htmlFor="ni-3">Đã khoá</label>
       <NumberInput id="ni-3" defaultValue={10} disabled />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="ni-ro">Chỉ đọc</label>
+      <NumberInput id="ni-ro" defaultValue={12} readOnly />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="ni-inv">Ngân sách lỗi</label>
+      <NumberInput id="ni-inv" min={0} defaultValue={-5} invalid aria-describedby="ni-inv-e" />
+      <p className="at-field__error" id="ni-inv-e">Ngân sách không được âm.</p>
+    </div>
     </>
   );
 }
@@ -99,9 +117,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## States
 
-- No special states.
-
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
+- **disabled**: `disabled`: Field and step buttons cannot be used; a step button is also disabled at min / max
 
 ## Accessibility
 

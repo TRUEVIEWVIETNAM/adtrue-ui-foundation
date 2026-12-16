@@ -269,9 +269,9 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title" | "type">` (passed to t
 
 ## States
 
-- No special states.
+- **empty**: `at-empty`: No data, or the filter left nothing: at-empty inside the data region
 
-Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

@@ -61,7 +61,9 @@ export default defineComponent({
     }
   ],
   "elements": [],
-  "states": [],
+  "states": [
+    { "id": "disabled", "attr": "disabled", "meaning": "Cannot be pressed; muted" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

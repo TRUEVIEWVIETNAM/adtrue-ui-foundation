@@ -29,7 +29,7 @@ Switch between sections of one page; without JS each tab is a link.
 ### States
 
 ```html
-<div class="at-tabs" data-at-tabs><nav class="at-tabs__list" aria-label="Chi tiết màn hình"><a class="at-tabs__tab" href="?tab=0" data-at-tab="tb2-0" aria-current="page">Một</a><a class="at-tabs__tab" href="?tab=1" data-at-tab="tb2-1">Hai</a></nav><section class="at-tabs__panel" id="tb2-0" aria-label="Một"><p>Nội dung tab Một.</p></section><section class="at-tabs__panel" id="tb2-1" aria-label="Hai" hidden><p>Nội dung tab Hai.</p></section></div>
+<div class="at-tabs" data-at-tabs><nav class="at-tabs__list" aria-label="Chi tiết màn hình"><a class="at-tabs__tab" href="?tab=0" data-at-tab="tb2-0" aria-current="page">Một</a><a class="at-tabs__tab" href="?tab=1" data-at-tab="tb2-1">Hai</a><a class="at-tabs__tab" role="link" aria-disabled="true">Ba (sắp có)</a></nav><section class="at-tabs__panel" id="tb2-0" aria-label="Một"><p>Nội dung tab Một.</p></section><section class="at-tabs__panel" id="tb2-1" aria-label="Hai" hidden><p>Nội dung tab Hai.</p></section></div>
 ```
 
 ### Tabs in a toolbar
@@ -73,6 +73,7 @@ export default function Example() {
       <TabList aria-label="Chi tiết màn hình">
         <Tab value="tb2-0" href="?tab=0">Một</Tab>
         <Tab value="tb2-1" href="?tab=1">Hai</Tab>
+        <a className="at-tabs__tab" role="link" aria-disabled="true">Ba (sắp có)</a>
       </TabList>
       <TabPanel value="tb2-0" aria-label="Một"><p>Nội dung tab Một.</p></TabPanel>
       <TabPanel value="tb2-1" aria-label="Hai"><p>Nội dung tab Hai.</p></TabPanel>
@@ -123,14 +124,14 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
+- **disabled**: `aria-disabled` = `true`: Cannot be used: aria-disabled="true" and no href on a link (disabled on a button); muted, not-allowed, no hover
 - **selected**: `aria-current` = `page`: Active tab without JS
 - **selected**: `aria-selected` = `true` / `false`: Active tab with JS
-
-Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
 - With JS: role=tablist/tab/tabpanel, aria-selected, roving tabindex, Arrow Left/Right, Home/End.
+- MUST: `.at-tabs__tab[aria-disabled="true"]` has `role` — a disabled link has role="link" (or its own role) and no href (state-debt §5) (AT-ARIA-01)
 - MUST: `.at-tabs__list` has `aria-label` or `aria-labelledby` — tab list needs a name (AT-ARIA-01)
 
 ## Without JavaScript

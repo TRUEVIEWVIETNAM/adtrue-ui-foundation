@@ -84,8 +84,6 @@ Also accepts: `HTMLAttributes<HTMLOListElement>` (passed to the underlying eleme
 - **custom**: `data-state` = `complete` / `current` / `upcoming`: Step status
 - **selected**: `aria-current` = `step`: Current step
 
-Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
-
 ## Accessibility
 
 - MUST: `.at-stepper` has `aria-label` or `aria-labelledby` — stepper needs a name (AT-ARIA-01)

@@ -1,4 +1,4 @@
-import { controllers, emit, generated, type Behavior } from "../core";
+import { controllers, emit, generated, isLocked, type Behavior } from "../core";
 import { Calendar, formatDate, fromISO, parseDate, strings, toISO } from "../calendar";
 import { restoreFocus } from "../focus";
 import { clickFromLabel, float, onOutside, spriteUrl } from "../overlay";
@@ -152,6 +152,7 @@ export const datepicker: Behavior = {
     pop.append(cal.el);
     /** `moveFocus` false (a click in the field) keeps the caret in the field so people can still type. */
     const open = (moveFocus = true) => {
+      if (isLocked(input)) return;
       const f = start();
       cal.state = { month: new Date(f.getFullYear(), f.getMonth(), 1), focus: f, selected: value.get() };
       cal.render();

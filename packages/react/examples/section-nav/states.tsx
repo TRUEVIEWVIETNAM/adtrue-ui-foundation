@@ -16,6 +16,7 @@ export default function Example() {
         {SECTIONS.map(([id, title]) => (
           <SectionNavLink key={id} href={`#sn-${id}`}>{title}</SectionNavLink>
         ))}
+        <SectionNavLink role="link" aria-disabled="true">Bảo mật (cần quyền)</SectionNavLink>
       </SectionNav>
       <Stack gap={4}>
         {SECTIONS.map(([id, title, fields]) => (

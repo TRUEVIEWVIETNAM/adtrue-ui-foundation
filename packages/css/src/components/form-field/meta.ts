@@ -53,7 +53,11 @@ export default defineComponent({
     }
   ],
   "stateExemptions": [{ "id": "disabled", "reason": {"vi": "State nằm trên control bên trong; form-field chỉ bọc nhãn và thông báo.", "en": "The state lives on the control inside; form-field only wraps label and message."} },{ "id": "readonly", "reason": {"vi": "State nằm trên control bên trong; form-field chỉ bọc nhãn và thông báo.", "en": "The state lives on the control inside; form-field only wraps label and message."} }],
-  "states": [],
+  "states": [
+    { "id": "success", "attr": "data-validation", "values": ["success"], "meaning": "Checked and fine: success border; say so in at-field__hint data-validation=\"success\"" },
+    { "id": "warning", "attr": "data-validation", "values": ["warning"], "meaning": "Accepted but worth a look: warning border; say why in at-field__hint data-validation=\"warning\"" },
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: aria-invalid on the control, the reason in at-field__error linked by aria-describedby" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

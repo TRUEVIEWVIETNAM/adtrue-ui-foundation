@@ -53,6 +53,7 @@ A row that picks one filter of a list, each item with its count (All 22 · Offli
       <button class="at-quick-filter__item" type="button" aria-pressed="false" data-value="">Tất cả</button>
       <button class="at-quick-filter__item at-quick-filter__item--danger" type="button" aria-pressed="true" data-value="offline">Mất kết nối<span class="at-quick-filter__count">20</span></button>
       <button class="at-quick-filter__item at-quick-filter__item--warning" type="button" aria-pressed="false" data-value="hang">App treo<span class="at-quick-filter__count">2</span></button>
+      <button class="at-quick-filter__item" type="button" aria-pressed="false" data-value="power" disabled>Mất điện<span class="at-quick-filter__count">0</span></button>
     </div>
   </div>
 </div>
@@ -138,6 +139,7 @@ export default function Example() {
         <QuickFilterItem value="">Tất cả</QuickFilterItem>
         <QuickFilterItem value="offline" pressed count={20} tone="danger">Mất kết nối</QuickFilterItem>
         <QuickFilterItem value="hang" count={2} tone="warning">App treo</QuickFilterItem>
+        <QuickFilterItem value="power" count={0} disabled>Mất điện</QuickFilterItem>
       </QuickFilter>
     </Stack>
   );
@@ -207,16 +209,16 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "onChange">` (passed to the und
 
 ## States
 
+- **disabled**: `disabled`: A filter that cannot be picked (disabled on the button); muted, not-allowed, no hover
 - **selected**: `aria-current` = `page`: Selected filter (links)
 - **selected**: `aria-pressed` = `true` / `false`: Selected filter (buttons)
-
-Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
 - Links: <nav aria-label> with aria-current="page" on the selected item. Buttons (filtering in place): role="group" with aria-label and aria-pressed on every item.
 - A count says its unit to screen readers in at-sr-only ("20<span class=\"at-sr-only\"> incidents</span>"); the tone colour is never the only sign of a problem: the label says it.
 - Items are 36px high (32px with --sm), 44px on phones; focus-visible draws the standard 2px ring.
+- MUST: `.at-quick-filter__item[aria-disabled="true"]` has  — a disabled filter is a button, not a link with href (state-debt §5) (AT-ARIA-01)
 - MUST: `.at-quick-filter` has `aria-label` or `aria-labelledby` — quick filter needs a name (aria-label) (AT-ARIA-01)
 - MUST: `button.at-quick-filter__item` has `aria-pressed` — a quick filter button needs aria-pressed (AT-ARIA-01)
 

@@ -55,7 +55,9 @@ export default defineComponent({
     "sm",
     "lg"
   ],
-  "states": [],
+  "states": [
+    { "id": "disabled", "attr": "disabled", "meaning": "Cannot be chosen; muted" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

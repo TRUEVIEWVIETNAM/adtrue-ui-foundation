@@ -32,6 +32,10 @@ export default defineComponent({
   "noJs": "Fully static (native control).",
   "a11y": [],
   "states": [
+    { "id": "success", "attr": "data-validation", "values": ["success"], "meaning": "Checked and fine: success border; say so in at-field__hint data-validation=\"success\"" },
+    { "id": "warning", "attr": "data-validation", "values": ["warning"], "meaning": "Accepted but worth a look: warning border; say why in at-field__hint data-validation=\"warning\"" },
+    { "id": "readonly", "attr": "readonly", "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden" },
+    { "id": "disabled", "attr": "disabled", "meaning": "Cannot be edited; muted" },
     {
       "id": "invalid", "attr": "aria-invalid",
       "values": [

@@ -43,6 +43,7 @@ export default defineComponent({
     "legend"
   ],
   "states": [
+    { "id": "disabled", "attr": "disabled", "meaning": "Cannot be changed; muted" },
     {
       "id": "selected", "attr": "checked",
       "meaning": "Selected"

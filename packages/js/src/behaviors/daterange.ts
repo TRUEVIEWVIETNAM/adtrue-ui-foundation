@@ -1,4 +1,4 @@
-import { controllers, emit, generated, type Behavior } from "../core";
+import { controllers, emit, generated, isLocked, type Behavior } from "../core";
 import { addDays, addMonths, Calendar, fromISO, strings, toISO } from "../calendar";
 import { restoreFocus } from "../focus";
 import { clickFromLabel, float, onOutside } from "../overlay";
@@ -104,6 +104,7 @@ export const daterange: Behavior = {
       presets.append(btn);
     });
     const open = (moveFocus = true) => {
+      if (isLocked(fromIn) || isLocked(toIn)) return;
       a = from.get();
       b = to.get();
       const f = a ?? today();

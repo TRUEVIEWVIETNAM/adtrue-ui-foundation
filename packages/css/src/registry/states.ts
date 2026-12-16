@@ -65,7 +65,7 @@ export const STATE_SPECS: StateSpec[] = [
     visual: { vi: "Viền và chữ thông báo màu --at-color-success.", en: "--at-color-success border and message." },
   },
   {
-    id: "empty", kind: "data", attrs: ["at-empty-state"],
+    id: "empty", kind: "data", attrs: ["at-empty"],
     meaning: { vi: "Không có dữ liệu, hoặc lọc ra không còn gì", en: "No data, or the filter left nothing" },
     visual: { vi: "Theo trang Empty states: nói vì sao rỗng và việc tiếp theo.", en: "As in Empty states: say why it is empty and what to do next." },
   },
@@ -75,9 +75,9 @@ export const STATE_SPECS: StateSpec[] = [
     visual: { vi: "aria-busy=\"true\" trên vùng dữ liệu, at-skeleton thay chỗ nội dung (trang Loading).", en: "aria-busy=\"true\" on the data region, at-skeleton in place of the content (Loading)." },
   },
   {
-    id: "error", kind: "data", attrs: ["at-alert", "at-empty-state"],
+    id: "error", kind: "data", attrs: ["at-alert", "at-empty"],
     meaning: { vi: "Tải lỗi", en: "Loading failed" },
-    visual: { vi: "at-alert màu danger, hoặc at-empty-state có nút Thử lại, đặt trong vùng dữ liệu.", en: "A danger at-alert, or at-empty-state with a Retry button, inside the data region." },
+    visual: { vi: "at-alert màu danger, hoặc at-empty có nút Thử lại, đặt trong vùng dữ liệu.", en: "A danger at-alert, or at-empty with a Retry button, inside the data region." },
   },
   {
     id: "overflow", kind: "data", attrs: ["data-at-longtext"],
@@ -146,7 +146,7 @@ export function stateMarkupOk(st: ComponentState): boolean {
   if (st.id === "custom") return true;
   const spec = stateSpec(st.id);
   if (!spec) return false;
-  const attrOk = spec.attrs.includes(st.attr) || (st.id === "empty" && /^at-[a-z-]+__empty/.test(st.attr));
+  const attrOk = spec.attrs.includes(st.attr);
   const valuesOk = !spec.values || (st.values ?? []).every((v) => spec.values!.includes(v));
   return attrOk && valuesOk;
 }
@@ -161,12 +161,36 @@ export const STATE_DEBT: Record<string, string[]> = debt;
 export const STYLED_ELSEWHERE: Record<string, Partial<Record<StateId, string>>> = {
   breadcrumb: { selected: "The current page is drawn by the at-breadcrumb__current element." },
   "dropdown-menu": { expanded: "The native <details> shows and hides the menu content; the open menu needs no style of its own." },
+  "pin-input": {
+    readonly: "Each cell is an at-input; .at-input[readonly] styles it (the behavior copies readonly to the cells).",
+    invalid: "Each cell is an at-input; the behavior copies aria-invalid to the cells and .at-input[aria-invalid=\"true\"] draws it.",
+    disabled: "Each cell is an at-input; the behavior copies disabled to the cells and .at-input:disabled draws it.",
+  },
+  combobox: {
+    readonly: "The field is an at-input; .at-input[readonly] styles it and there is no arrow to hide.",
+    invalid: "The field is an at-input; .at-input[aria-invalid=\"true\"] draws the danger border.",
+    disabled: "The field is an at-input; .at-input:disabled draws the disabled look.",
+  },
+  "time-picker": {
+    readonly: "The field is an at-input; .at-input[readonly] styles it and there is no toggle to hide.",
+    invalid: "The field is an at-input; .at-input[aria-invalid=\"true\"] draws the danger border.",
+    disabled: "The field is an at-input; .at-input:disabled draws the disabled look.",
+  },
+  "date-picker": { invalid: "The field is an at-input; .at-input[aria-invalid=\"true\"] draws the danger border." },
+  "date-range-picker": { invalid: "Both fields are at-input; .at-input[aria-invalid=\"true\"] draws the danger border." },
+  "date-time-picker": { invalid: "The field is an at-input; .at-input[aria-invalid=\"true\"] draws the danger border." },
+  "month-picker": { invalid: "The field is an at-input; .at-input[aria-invalid=\"true\"] draws the danger border." },
+  "number-input": { invalid: "The field is an at-input; .at-input[aria-invalid=\"true\"] draws the danger border." },
+  "password-input": { invalid: "The field is an at-input; .at-input[aria-invalid=\"true\"] draws the danger border." },
+  "form-field": { invalid: "The control's own CSS draws the danger border; .at-field__error carries the reason." },
+  topbar: { selected: "The current page is drawn by at-topbar__current." },
   stepper: { selected: "The current step is drawn from data-state=\"current\" (custom state); aria-current=\"step\" is for screen readers." },
 };
 
 /** State attributes that only @adtrue/js (or a DOM property) sets, so static examples cannot show them. */
 export const SET_BY_SCRIPT: Record<string, string[]> = {
   checkbox: ["indeterminate"],
+  "command-palette": ["aria-selected", "aria-disabled"],
   "dropdown-menu": ["aria-expanded"],
   table: ["aria-selected"],
   tabs: ["aria-selected"],

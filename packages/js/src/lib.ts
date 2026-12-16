@@ -1,4 +1,5 @@
 import { define } from "./core";
+import "./readonly";
 import { combobox } from "./behaviors/combobox";
 import { command } from "./behaviors/command";
 import { datepicker } from "./behaviors/datepicker";

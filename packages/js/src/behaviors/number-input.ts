@@ -1,4 +1,4 @@
-import { emit, generated, setInputValue, type Behavior } from "../core";
+import { emit, generated, isLocked, setInputValue, type Behavior } from "../core";
 import { spriteUrl } from "../overlay";
 
 const icon = (n: string) => `<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="${spriteUrl()}#at-icon-${n}"/></svg>`;
@@ -52,8 +52,8 @@ export const numberInput: Behavior = {
       emit(el, "at:change", { value: input.value === "" ? null : Number(input.value) });
       sync();
     };
-    const onUp = () => stepBy(1);
-    const onDown = () => stepBy(-1);
+    const onUp = () => !isLocked(input) && stepBy(1);
+    const onDown = () => !isLocked(input) && stepBy(-1);
     // Keep focus in the input when a step button is pressed with the mouse.
     const keep = (e: Event) => e.preventDefault();
     up.addEventListener("click", onUp);

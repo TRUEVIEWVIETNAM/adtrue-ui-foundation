@@ -149,9 +149,9 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Option cannot be picked; muted
 
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

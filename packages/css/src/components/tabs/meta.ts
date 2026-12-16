@@ -45,6 +45,7 @@ export default defineComponent({
     "panel"
   ],
   "states": [
+    { "id": "disabled", "attr": "aria-disabled", "values": ["true"], "meaning": "Cannot be used: aria-disabled=\"true\" and no href on a link (disabled on a button); muted, not-allowed, no hover" },
     {
       "id": "selected", "attr": "aria-current",
       "values": [
@@ -62,6 +63,7 @@ export default defineComponent({
     }
   ],
   "aria": [
+    { "selector": ".at-tabs__tab[aria-disabled=\"true\"]", "requires": ["role"], "forbids": ["href"], "message": "a disabled link has role=\"link\" (or its own role) and no href (state-debt §5)" },
     {
       "selector": ".at-tabs__list",
       "requires": [

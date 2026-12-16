@@ -33,11 +33,30 @@
   border-color: var(--at-color-danger);
   box-shadow: var(--at-shadow-focus-danger);
 }
+/* Warning / success (spec 2026-12-16-state-debt-design.md §3.2): a status border; the message under the field says why. */
+.at-input[data-validation="warning"] {
+  border-color: var(--at-color-warning);
+}
+.at-input[data-validation="success"] {
+  border-color: var(--at-color-success);
+}
 .at-input:disabled {
   background-color: var(--at-color-surface-subtle);
   border-color: var(--at-color-border);
   color: var(--at-color-text-muted);
   cursor: not-allowed;
+}
+/* Read-only (spec 2026-12-16-state-debt-design.md §3.1): readable and copyable, not editable; disabled wins. */
+.at-input[readonly]:not(:disabled),
+.at-input[aria-readonly="true"]:not(:disabled) {
+  background-color: var(--at-color-bg-readonly);
+  border-color: transparent;
+  color: var(--at-color-text);
+  cursor: default;
+}
+.at-input[readonly]:not(:disabled):focus,
+.at-input[aria-readonly="true"]:not(:disabled):focus {
+  border-color: var(--at-color-primary);
 }
 /* File input (spec 2026-12-04-transcoder-feedback-1.8.1 §3): the browse button is a light primary button.
    Its words ("Choose File", "No file chosen") come from the browser, in the browser's language. */

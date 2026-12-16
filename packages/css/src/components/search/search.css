@@ -38,6 +38,39 @@
   color: var(--at-color-text-muted);
   opacity: 1;
 }
+/* Invalid and disabled (spec 2026-12-16-state-debt-design.md §3.2), as on at-input. */
+.at-search__input[aria-invalid="true"] {
+  border-color: var(--at-color-danger);
+}
+.at-search__input[aria-invalid="true"]:focus {
+  border-color: var(--at-color-danger);
+  box-shadow: var(--at-shadow-focus-danger);
+}
+.at-search__input:disabled {
+  background-color: var(--at-color-surface-subtle);
+  border-color: var(--at-color-border);
+  color: var(--at-color-text-muted);
+  cursor: not-allowed;
+}
+.at-search:has(.at-search__input:disabled) > .at-icon {
+  color: var(--at-color-text-subtle);
+}
+.at-search:has(.at-search__input:disabled) .at-search__clear {
+  display: none;
+}
+/* Read-only (spec 2026-12-16-state-debt-design.md §3.1): readable and copyable, not editable; disabled wins. */
+.at-search__input[readonly]:not(:disabled) {
+  background-color: var(--at-color-bg-readonly);
+  border-color: transparent;
+  color: var(--at-color-text);
+  cursor: default;
+}
+.at-search__input[readonly]:not(:disabled):focus {
+  border-color: var(--at-color-primary);
+}
+.at-search:has(.at-search__input[readonly]) .at-search__clear {
+  display: none;
+}
 .at-search__input:focus {
   border-color: var(--at-color-primary);
   box-shadow: var(--at-shadow-focus);

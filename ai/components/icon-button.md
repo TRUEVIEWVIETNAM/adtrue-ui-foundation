@@ -82,9 +82,9 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">` (passed t
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Cannot be pressed; muted
 
-Missing states: disabled, loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

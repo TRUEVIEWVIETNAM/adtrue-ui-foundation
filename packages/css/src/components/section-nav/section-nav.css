@@ -64,3 +64,12 @@
     box-shadow: inset 2px 0 0 var(--at-color-primary);
   }
 }
+/* Disabled (spec 2026-12-16-state-debt-design.md §5): muted, not-allowed, no hover. A disabled link drops its href. */
+.at-section-nav__link[aria-disabled="true"] {
+  color: var(--at-color-text-subtle);
+  cursor: not-allowed;
+}
+.at-section-nav__link[aria-disabled="true"]:hover {
+  background-color: transparent;
+  color: var(--at-color-text-subtle);
+}

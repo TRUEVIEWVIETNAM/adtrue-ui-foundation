@@ -36,6 +36,7 @@ export default defineComponent({
     "marker",
     "label"
   ],
+  "stateExemptions": [{ "id": "disabled", "reason": {"vi": "Stepper chỉ hiển thị tiến độ; không có bước nào bấm được để khoá.", "en": "The stepper only shows progress; it has no clickable step to lock."} }],
   "states": [
     {
       "id": "custom", "attr": "data-state",

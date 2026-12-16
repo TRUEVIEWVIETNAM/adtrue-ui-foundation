@@ -86,9 +86,9 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue" 
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Cannot be moved; muted
 
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

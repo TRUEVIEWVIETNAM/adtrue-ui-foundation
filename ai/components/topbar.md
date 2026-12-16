@@ -31,7 +31,7 @@ Class root: `at-topbar` · group: navigation
 ```html
 <header class="at-topbar">
   <a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu-2"/></svg></a>
-  <span class="at-topbar__crumb"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__sep" aria-hidden="true">/</span><span class="at-topbar__current">Màn hình</span></span>
+  <span class="at-topbar__crumb"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__sep" aria-hidden="true">/</span><span class="at-topbar__current" aria-current="page">Màn hình</span></span>
   <span class="at-topbar__spacer"></span>
   <a class="at-topbar__search" href="#" aria-label="Tìm nhanh"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span class="at-topbar__search-label">Tìm nhanh</span><kbd class="at-kbd">⌘K</kbd></a>
   <a class="at-topbar__action" href="#" aria-label="Trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-robot"/></svg></a>
@@ -94,7 +94,7 @@ export default function Example() {
       <TopbarCrumb>
         <TopbarTitle>Công ty ATT Việt Nam</TopbarTitle>
         <TopbarSep aria-hidden="true">/</TopbarSep>
-        <TopbarCurrent>Màn hình</TopbarCurrent>
+        <TopbarCurrent aria-current="page">Màn hình</TopbarCurrent>
       </TopbarCrumb>
       <TopbarSpacer />
       <TopbarSearch href="#" label="Tìm nhanh" shortcut="⌘K" />
@@ -137,7 +137,7 @@ import {
 } from "@adtrue/react";
 
 /** Demo content shared by the layout examples (mirrors the HTML examples). */
-export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
+export function DemoSidebar({ id = "at-nav", withDisabled = false }: { id?: string; withDisabled?: boolean }) {
   return (
     <Sidebar id={id} aria-label="Điều hướng chính">
       <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /><SidebarLogoMark src={`${ADTRUE_UI_BASE}/brand/logo-mark.png`} alt="AdTRUE" /></SidebarBrand>
@@ -148,6 +148,7 @@ export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
         <SidebarItem href="#" icon="playlist" count={12}>Playlists</SidebarItem>
         <SidebarSection>Thiết bị</SidebarSection>
         <SidebarItem href="#" icon="device-desktop">Màn hình</SidebarItem>
+        {withDisabled && <SidebarItem role="link" aria-disabled="true" icon="chart-bar">Báo cáo (sắp có)</SidebarItem>}
       </SidebarNav>
       <SidebarFooter>
         <SidebarItem href="#" icon="settings">Cài đặt</SidebarItem>
@@ -216,9 +217,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onToggle">` (passed to 
 
 ## States
 
-- No special states.
-
-Missing states: disabled, selected (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **selected**: `aria-current` = `page`: The current page, on at-topbar__current
 
 ## Accessibility
 

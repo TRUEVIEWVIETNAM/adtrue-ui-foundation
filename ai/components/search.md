@@ -27,6 +27,9 @@ Search field with an icon and a clear button (with JS).
 
 ```html
 <form class="at-search" role="search" aria-label="Tìm màn hình" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm màn hình" placeholder="Tìm màn hình…" value="Vincom"><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
+<form class="at-search" role="search" aria-label="Từ khoá đã lưu" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Từ khoá đã lưu" value="Vincom" readonly><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
+<form class="at-search" role="search" aria-label="Tìm lỗi" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm theo mã" value="#@!" aria-invalid="true"><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
+<form class="at-search" role="search" aria-label="Tìm đã khoá" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm đã khoá" placeholder="Tìm màn hình…" disabled><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
 ```
 
 ## React
@@ -51,7 +54,12 @@ import { Search } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <Search label="Tìm màn hình" inputProps={{ placeholder: "Tìm màn hình…", defaultValue: "Vincom" }} />
+    <>
+      <Search label="Tìm màn hình" inputProps={{ placeholder: "Tìm màn hình…", defaultValue: "Vincom" }} />
+      <Search label="Từ khoá đã lưu" inputProps={{ defaultValue: "Vincom", readOnly: true }} />
+      <Search label="Tìm lỗi" inputProps={{ "aria-label": "Tìm theo mã", defaultValue: "#@!", "aria-invalid": true }} />
+      <Search label="Tìm đã khoá" inputProps={{ placeholder: "Tìm màn hình…", disabled: true }} />
+    </>
   );
 }
 ```
@@ -73,9 +81,11 @@ Also accepts: `Omit<FormHTMLAttributes<HTMLFormElement>, "role">` (passed to the
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
-Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

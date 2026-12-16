@@ -27,6 +27,8 @@ Label, control, hint and error message together.
 
 ```html
 <div class="at-field at-field--required"><label class="at-field__label" for="ff-2">Tên playlist</label><div class="at-field__control"><input class="at-input" id="ff-2" required aria-invalid="true" aria-describedby="ff-2-e"></div><p class="at-field__error" id="ff-2-e"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Không được để trống.</p></div>
+<div class="at-field"><label class="at-field__label" for="ff-3">Tên màn hình</label><div class="at-field__control"><input class="at-input" id="ff-3" data-validation="warning" aria-describedby="ff-3-h" value="LED 01"></div><p class="at-field__hint" id="ff-3-h" data-validation="warning">Đã có màn hình cùng tên.</p></div>
+<div class="at-field"><label class="at-field__label" for="ff-4">Mã màn hình</label><div class="at-field__control"><input class="at-input" id="ff-4" data-validation="success" aria-describedby="ff-4-h" value="VBT-LED-01"></div><p class="at-field__hint" id="ff-4-h" data-validation="success">Mã còn trống.</p></div>
 ```
 
 ## React
@@ -51,15 +53,27 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { FormField, FormFieldControl, FormFieldError, FormFieldLabel, Input } from "@adtrue/react";
+import { FormField, FormFieldControl, FormFieldError, FormFieldHint, FormFieldLabel, Input } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <FormField required>
-      <FormFieldLabel htmlFor="ff-2">Tên playlist</FormFieldLabel>
-      <FormFieldControl><Input id="ff-2" required invalid aria-describedby="ff-2-e" /></FormFieldControl>
-      <FormFieldError id="ff-2-e">Không được để trống.</FormFieldError>
-    </FormField>
+    <>
+      <FormField required>
+        <FormFieldLabel htmlFor="ff-2">Tên playlist</FormFieldLabel>
+        <FormFieldControl><Input id="ff-2" required invalid aria-describedby="ff-2-e" /></FormFieldControl>
+        <FormFieldError id="ff-2-e">Không được để trống.</FormFieldError>
+      </FormField>
+      <FormField>
+        <FormFieldLabel htmlFor="ff-3">Tên màn hình</FormFieldLabel>
+        <FormFieldControl><Input id="ff-3" data-validation="warning" aria-describedby="ff-3-h" defaultValue="LED 01" /></FormFieldControl>
+        <FormFieldHint id="ff-3-h" data-validation="warning">Đã có màn hình cùng tên.</FormFieldHint>
+      </FormField>
+      <FormField>
+        <FormFieldLabel htmlFor="ff-4">Mã màn hình</FormFieldLabel>
+        <FormFieldControl><Input id="ff-4" data-validation="success" aria-describedby="ff-4-h" defaultValue="VBT-LED-01" /></FormFieldControl>
+        <FormFieldHint id="ff-4-h" data-validation="success">Mã còn trống.</FormFieldHint>
+      </FormField>
+    </>
   );
 }
 ```
@@ -79,9 +93,9 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
-- No special states.
-
-Missing states: invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **success**: `data-validation` = `success`: Checked and fine: success border; say so in at-field__hint data-validation="success"
+- **warning**: `data-validation` = `warning`: Accepted but worth a look: warning border; say why in at-field__hint data-validation="warning"
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the control, the reason in at-field__error linked by aria-describedby
 
 ## Accessibility
 

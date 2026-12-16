@@ -1,8 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { ComponentMeta } from "../src/registry";
-import { GROUP_REQUIRED, STATE_SPECS, BANNED_STATE_MODIFIERS, SET_BY_SCRIPT, STATE_DEBT, STYLED_ELSEWHERE, components, declaredStates, missingStates, requiredStates, stateSpec, validateRegistry } from "../src/registry";
+import type { ComponentMeta, StateId } from "../src/registry";
+import { GROUP_REQUIRED, STATE_SPECS, BANNED_STATE_MODIFIERS, SET_BY_SCRIPT, STATE_DEBT, STYLED_ELSEWHERE, allClasses, components, declaredStates, missingStates, requiredStates, stateSpec, validateRegistry } from "../src/registry";
 
 /** Spec 2026-12-16-state-framework-design.md. */
 const fake = (over: Partial<ComponentMeta>): ComponentMeta => ({
@@ -60,7 +60,7 @@ describe("state markup", () => {
       for (const st of c.states) {
         if (st.id === "custom") continue;
         const spec = stateSpec(st.id);
-        const attrOk = spec && (spec.attrs.includes(st.attr) || (st.id === "empty" && /^at-[a-z-]+__empty/.test(st.attr)));
+        const attrOk = spec && spec.attrs.includes(st.attr);
         const valuesOk = !spec?.values || (st.values ?? []).every((v) => spec.values!.includes(v));
         if (!attrOk || !valuesOk) bad.push(`${c.name}: ${st.attr} as ${st.id}`);
       }
@@ -168,9 +168,44 @@ describe("state coverage", () => {
     }
   });
 
-  it("the debt list starts where the spec says", () => {
-    expect(STATE_DEBT.input).toContain("readonly");
+  it("the debt list never covers agent components and keeps the media modifier until batch 3", () => {
     expect(STATE_DEBT["media-thumb"]).toContain("--error");
     for (const c of components.filter((x) => x.group === "agent")) expect(STATE_DEBT[c.name], c.name).toBeUndefined();
+  });
+});
+
+describe("state debt batch 1 (spec 2026-12-16-state-debt-design.md)", () => {
+  const byName = (n: string) => components.find((c) => c.name === n)!;
+
+  it("data-state attrs are real classes", () => {
+    const known = allClasses(components);
+    for (const s of STATE_SPECS.filter((x) => x.kind === "data" && x.id !== "overflow"))
+      for (const a of s.attrs) expect(known.has(a), `${s.id}: ${a}`).toBe(true);
+  });
+
+  it("table and chart declare empty", () => {
+    expect(declaredStates(byName("table"))).toContain("empty");
+    expect(declaredStates(byName("chart"))).toContain("empty");
+  });
+
+  it("states that already had CSS are declared (state-debt batch 1, §2)", () => {
+    const pairs: [string, string][] = [
+      ...["icon-button", "checkbox", "radio", "switch", "slider", "chip", "range-slider", "swatch", "segmented", "number-input", "textarea", "select"].map((n): [string, string] => [n, "disabled"]),
+      ["tags-input", "invalid"], ["multi-select", "invalid"], ["pagination", "selected"], ["command-palette", "selected"],
+    ];
+    for (const [n, id] of pairs) expect(declaredStates(byName(n)), `${n} ${id}`).toContain(id);
+  });
+  it("navigation disabled / selected are declared or exempted (state-debt batch 1, §5)", () => {
+    const pairs: [string, StateId][] = [
+      ["sidebar", "disabled"], ["quick-filter", "disabled"], ["section-nav", "disabled"], ["tabs", "disabled"], ["bottom-nav", "disabled"],
+      ["pagination", "disabled"], ["dropdown-menu", "disabled"], ["dropdown-menu", "selected"], ["topbar", "disabled"], ["topbar", "selected"],
+      ["color-scheme", "disabled"], ["command-palette", "disabled"], ["stepper", "disabled"],
+    ];
+    for (const [name, id] of pairs) {
+      const c = byName(name);
+      const ok = declaredStates(c).includes(id) || (c.stateExemptions ?? []).some((e) => e.id === id);
+      expect(ok, `${name}: ${id}`).toBe(true);
+      expect(STATE_DEBT[name] ?? [], `${name} debt`).not.toContain(id);
+    }
   });
 });

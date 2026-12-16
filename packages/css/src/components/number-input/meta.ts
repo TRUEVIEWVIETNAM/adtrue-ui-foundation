@@ -50,7 +50,11 @@ export default defineComponent({
     }
   ],
   "modifiers": [],
-  "states": [],
+  "states": [
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error" },
+    { "id": "readonly", "attr": "readonly", "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden" },
+    { "id": "disabled", "attr": "disabled", "meaning": "Field and step buttons cannot be used; a step button is also disabled at min / max" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

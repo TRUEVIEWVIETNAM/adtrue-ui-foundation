@@ -26,9 +26,9 @@ export function cssClassNames(css: string): Set<string> {
   return out;
 }
 
-/** True when the element has every required attribute ("a|b" = at least one of). */
-export function satisfies(el: Element, requires: string[]): boolean {
-  return requires.every((req) => req.split("|").some((attr) => el.hasAttribute(attr)));
+/** True when the element has every required attribute ("a|b" = at least one of) and none of the forbidden ones. */
+export function satisfies(el: Element, requires: string[], forbids: string[] = []): boolean {
+  return requires.every((req) => req.split("|").some((attr) => el.hasAttribute(attr))) && !forbids.some((attr) => el.hasAttribute(attr));
 }
 
 /** Cross-checks meta against the bundled CSS and the example files. Returns human-readable errors. */

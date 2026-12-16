@@ -42,7 +42,10 @@ export default defineComponent({
     "unstyled"
   ],
   "stateExemptions": [{ "id": "readonly", "reason": {"vi": "HTML không có fieldset chỉ đọc; đặt readonly trên từng control.", "en": "HTML has no read-only fieldset; set readonly on each control."} }],
-  "states": [],
+  "states": [
+    { "id": "disabled", "attr": "disabled", "meaning": "Every control inside is disabled by the browser; the legend is muted" },
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "A group with a wrong value (a radio or checkbox set): danger border, reason in at-field__error" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

@@ -42,7 +42,9 @@ export default defineComponent({
   ],
   "modifiers": [],
   "elements": [],
-  "states": [],
+  "states": [
+    { "id": "disabled", "attr": "disabled", "meaning": "Cannot be moved; muted" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

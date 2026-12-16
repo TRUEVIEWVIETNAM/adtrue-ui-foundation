@@ -53,7 +53,10 @@ export default defineComponent({
     "Icon-only controls need aria-label."
   ],
   "modifiers": [],
-  "states": [],
+  "stateExemptions": [{ "id": "disabled", "reason": {"vi": "Topbar chỉ chứa tiêu đề, breadcrumb và nút; trạng thái khoá nằm trên từng nút bên trong.", "en": "The topbar only holds the title, crumbs and buttons; a locked state lives on each button inside."} }],
+  "states": [
+    { "id": "selected", "attr": "aria-current", "values": ["page"], "meaning": "The current page, on at-topbar__current" }
+  ],
   "parents": [],
   "mistakes": [
     {

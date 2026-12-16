@@ -37,6 +37,13 @@ Pick several values shown as tags; Backspace removes the last one.
   <select class="at-multiselect__native" id="ms-2" name="regions" multiple><option selected>Hà Nội</option><option>TP.HCM</option><option selected>Đà Nẵng</option><option>Cần Thơ</option><option>Hải Phòng</option></select>
 </div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="ms-3">Khu vực phát</label>
+<div class="at-multiselect" data-at-multiselect>
+  <select class="at-multiselect__native" id="ms-3" name="regions-required" multiple aria-invalid="true" aria-describedby="ms-3-error"><option>Hà Nội</option><option>TP.HCM</option><option>Đà Nẵng</option></select>
+</div>
+<p class="at-field__error" id="ms-3-error">Chọn ít nhất một khu vực.</p>
+</div>
 ```
 
 ## React
@@ -68,10 +75,17 @@ const options = ["Hà Nội", "TP.HCM", "Đà Nẵng", "Cần Thơ", "Hải Phò
 
 export default function Example() {
   return (
+    <>
     <div className="at-field">
       <label className="at-field__label" htmlFor="ms-2">Khu vực</label>
       <MultiSelect id="ms-2" label="Khu vực" name="regions" options={options} defaultValue={["Hà Nội", "Đà Nẵng"]} />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="ms-3">Khu vực phát</label>
+      <MultiSelect id="ms-3" label="Khu vực phát" name="regions-required" options={[{ label: "Hà Nội" }, { label: "TP.HCM" }, { label: "Đà Nẵng" }]} invalid aria-describedby="ms-3-error" />
+      <p className="at-field__error" id="ms-3-error">Chọn ít nhất một khu vực.</p>
+    </div>
+    </>
   );
 }
 ```
@@ -88,6 +102,8 @@ export default function Example() {
 | `value` | `string[]` | no |  |
 | `defaultValue` | `string[]` | no |  |
 | `onValueChange` | `(value: string[]) => void` | no |  |
+| `invalid` | `boolean` | no | Sets aria-invalid="true" on the native select; |
+| `"aria-describedby"` | `string` | no |  |
 
 ## Variants
 
@@ -96,9 +112,9 @@ export default function Example() {
 
 ## States
 
-- No special states.
+- **invalid**: `aria-invalid` = `true`: Wrong value: put aria-invalid and aria-describedby on the native select; the behavior mirrors them
 
-Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: disabled, readonly, loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

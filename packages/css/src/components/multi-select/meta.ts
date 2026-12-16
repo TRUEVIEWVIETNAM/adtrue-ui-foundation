@@ -57,7 +57,9 @@ export default defineComponent({
     "xl"
   ],
   "requiredStates": ["loading"],
-  "states": [],
+  "states": [
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: put aria-invalid and aria-describedby on the native select; the behavior mirrors them" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

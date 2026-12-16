@@ -1,4 +1,4 @@
-import { generated } from "./core";
+import { generated, isLocked } from "./core";
 import { float, onOutside } from "./overlay";
 import { fold } from "./text";
 
@@ -109,6 +109,7 @@ export function listbox(o: ListboxOptions) {
     o.input.removeAttribute("aria-activedescendant");
   };
   const open = (query = "") => {
+    if (isLocked(o.input)) return;
     render(query);
     // Nothing matches (free text): an empty popup would only cover the page.
     if (!opts().length) return close();

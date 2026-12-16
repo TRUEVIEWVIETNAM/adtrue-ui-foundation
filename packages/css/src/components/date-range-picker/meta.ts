@@ -45,9 +45,13 @@ export default defineComponent({
   ],
   "aria": [],
   "behavior": "daterange",
-  "noJs": "Two <input type=\"date\"> fields (from, to).",
+  "noJs": "Two <input type=\"date\"> fields (from, to). Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.",
   "modifiers": [],
-  "states": [],
+  "states": [
+    { "id": "disabled", "attr": "disabled", "meaning": "Cannot be used; the field looks like a disabled at-input" },
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error" },
+    { "id": "readonly", "attr": "readonly", "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

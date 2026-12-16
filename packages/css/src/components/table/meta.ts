@@ -58,6 +58,7 @@ export default defineComponent({
   ],
   "requiredStates": ["empty", "skeleton", "error"],
   "states": [
+    { "id": "empty", "attr": "at-empty", "meaning": "No data, or the filter left nothing: at-empty inside the data region" },
     {
       "id": "custom", "attr": "aria-sort",
       "values": [

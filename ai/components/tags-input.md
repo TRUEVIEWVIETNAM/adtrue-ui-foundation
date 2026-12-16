@@ -36,6 +36,19 @@ Type and press Enter or comma to add a tag; submits a comma-separated string.
 <label class="at-field__label" for="tg-2">Từ khoá</label>
 <div class="at-tags-input" data-at-tags-input><input class="at-input at-tags-input__source" id="tg-2" name="keywords" value="LED, Ngoài trời, Trung tâm thương mại, Sân bay"></div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="tg-3">Từ khoá bắt buộc</label>
+<div class="at-tags-input" data-at-tags-input><input class="at-input at-tags-input__source" id="tg-3" name="keywords-required" value="" aria-invalid="true" aria-describedby="tg-3-error"></div>
+<p class="at-field__error" id="tg-3-error">Nhập ít nhất một từ khoá.</p>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="tg-ro">Chỉ đọc</label>
+<div class="at-tags-input" data-at-tags-input><input class="at-input at-tags-input__source" id="tg-ro" name="keywords-ro" value="LED, Ngoài trời" readonly></div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="tg-dis">Đã khoá</label>
+<div class="at-tags-input" data-at-tags-input><input class="at-input at-tags-input__source" id="tg-dis" name="keywords-dis" value="LED, Ngoài trời" disabled></div>
+</div>
 ```
 
 ## React
@@ -66,10 +79,25 @@ import { TagsInput } from "@adtrue/react";
 
 export default function Example() {
   return (
+    <>
     <div className="at-field">
       <label className="at-field__label" htmlFor="tg-2">Từ khoá</label>
       <TagsInput id="tg-2" name="keywords" defaultValue={["LED", "Ngoài trời", "Trung tâm thương mại", "Sân bay"]} />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tg-3">Từ khoá bắt buộc</label>
+      <TagsInput id="tg-3" name="keywords-required" aria-invalid="true" aria-describedby="tg-3-error" />
+      <p className="at-field__error" id="tg-3-error">Nhập ít nhất một từ khoá.</p>
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tg-ro">Chỉ đọc</label>
+      <TagsInput id="tg-ro" name="keywords-ro" defaultValue={["LED", "Ngoài trời"]} readOnly />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tg-dis">Đã khoá</label>
+      <TagsInput id="tg-dis" name="keywords-dis" defaultValue={["LED", "Ngoài trời"]} disabled />
+    </div>
+    </>
   );
 }
 ```
@@ -91,9 +119,11 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "va
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
+- **invalid**: `aria-invalid` = `true`: Wrong value: put aria-invalid and aria-describedby on the source input; the behavior mirrors them
 
-Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

@@ -24,6 +24,13 @@ describe("component checks from the registry", () => {
     expect(f[0].message).toContain("aria-label");
   });
 
+  it("disabled nav link keeps href (state-debt §5)", () => {
+    const f = find("a.html", '<nav class="at-sidebar" aria-label="Menu"><a class="at-sidebar__item" role="link" aria-disabled="true" href="/x">X</a></nav>', "AT-ARIA-01");
+    expect(f).toHaveLength(1);
+    expect(f[0].message).toContain("no href");
+    expect(f[0].message).toContain("remove href");
+  });
+
   it("table th without scope", () => {
     expect(find("a.html", '<table class="at-table"><caption>x</caption><tr><th>Tên</th></tr></table>', "AT-ARIA-01")).toHaveLength(1);
   });

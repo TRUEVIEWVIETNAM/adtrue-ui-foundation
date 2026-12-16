@@ -40,6 +40,15 @@ Password field with a show / hide toggle.
 <label class="at-field__label" for="pw-3">Đã khoá</label>
 <div class="at-password-input" data-at-password-input><input class="at-input at-password-input__control" id="pw-3" type="password" value="adtrue" disabled></div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="pw-ro">Chỉ đọc</label>
+<div class="at-password-input" data-at-password-input><input class="at-input at-password-input__control" id="pw-ro" type="password" value="adtrue-2026" readonly></div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="pw-inv">Mật khẩu lỗi</label>
+<div class="at-password-input" data-at-password-input><input class="at-input at-password-input__control" id="pw-inv" type="password" value="123" autocomplete="new-password" aria-invalid="true" aria-describedby="pw-inv-e"></div>
+<p class="at-field__error" id="pw-inv-e">Mật khẩu cần ít nhất 8 ký tự.</p>
+</div>
 ```
 
 ## React
@@ -78,6 +87,15 @@ export default function Example() {
       <label className="at-field__label" htmlFor="pw-3">Đã khoá</label>
       <PasswordInput id="pw-3" defaultValue="adtrue" disabled />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="pw-ro">Chỉ đọc</label>
+      <PasswordInput id="pw-ro" defaultValue="adtrue-2026" readOnly />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="pw-inv">Mật khẩu lỗi</label>
+      <PasswordInput id="pw-inv" defaultValue="123" autoComplete="new-password" aria-invalid="true" aria-describedby="pw-inv-e" />
+      <p className="at-field__error" id="pw-inv-e">Mật khẩu cần ít nhất 8 ký tự.</p>
+    </div>
     </>
   );
 }
@@ -99,9 +117,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## States
 
-- No special states.
-
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
 ## Accessibility
 

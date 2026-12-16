@@ -58,13 +58,26 @@ describe("component registry", () => {
     }
   });
 
+  it("satisfies() fails when a forbidden attribute is present (state-debt §5)", () => {
+    const { document } = parseHTML('<a class="x" href="/x" aria-disabled="true">X</a><a class="y" aria-disabled="true">Y</a>');
+    expect(satisfies(document.querySelector(".x")!, [], ["href"])).toBe(false);
+    expect(satisfies(document.querySelector(".y")!, [], ["href"])).toBe(true);
+    expect(satisfies(document.querySelector(".x")!, ["href"])).toBe(true);
+  });
+
+  it("disabled navigation links have no href (state-debt §5)", () => {
+    const want = ["sidebar__item", "sidebar__subitem", "quick-filter__item", "section-nav__link", "tabs__tab", "bottom-nav__item", "pagination__prev", "pagination__next", "pagination__page", "menu__item"];
+    const rules = components.flatMap((c) => c.aria.filter((r) => r.forbids?.includes("href")).map((r) => r.selector));
+    for (const w of want) expect(rules.some((s) => s.includes(`.at-${w}[aria-disabled="true"]`)), w).toBe(true);
+  });
+
   it("every example satisfies its aria requirements", () => {
     for (const c of components) {
       for (const ex of c.examples) {
         const { document } = parseHTML(`<!doctype html><html><body>${readExample(c.name, ex.file)}</body></html>`);
         for (const req of c.aria) {
           for (const el of document.querySelectorAll(req.selector)) {
-            expect(satisfies(el, req.requires), `${c.name}/${ex.file}: ${req.message}`).toBe(true);
+            expect(satisfies(el, req.requires, req.forbids), `${c.name}/${ex.file}: ${req.message}`).toBe(true);
           }
         }
       }

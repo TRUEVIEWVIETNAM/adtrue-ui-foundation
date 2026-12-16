@@ -28,6 +28,8 @@ export interface AriaRequirement {
   selector: string;
   /** Each entry: an attribute name, or "name|other" meaning "at least one of". */
   requires: string[];
+  /** Attributes the element must not have (e.g. href on a disabled link). */
+  forbids?: string[];
   message: string;
 }
 

@@ -37,6 +37,25 @@ HH:mm input with a stepped list (15 minutes by default).
   <input class="at-input at-timepicker__input" id="tp-2" type="time" name="time" value="08:00">
 </div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="tp-ro">Chỉ đọc</label>
+<div class="at-timepicker" data-at-timepicker data-step="15">
+  <input class="at-input at-timepicker__input" id="tp-ro" type="time" name="time-ro" value="08:00" readonly>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="tp-inv">Giờ lỗi</label>
+<div class="at-timepicker" data-at-timepicker data-step="15">
+  <input class="at-input at-timepicker__input" id="tp-inv" type="time" value="23:50" aria-invalid="true" aria-describedby="tp-inv-e">
+</div>
+<p class="at-field__error" id="tp-inv-e">Giờ phát phải trước 22:00.</p>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="tp-dis">Đã khoá</label>
+<div class="at-timepicker" data-at-timepicker data-step="15">
+  <input class="at-input at-timepicker__input" id="tp-dis" type="time" value="08:00" disabled>
+</div>
+</div>
 ```
 
 ## React
@@ -64,10 +83,25 @@ import { TimePicker } from "@adtrue/react";
 
 export default function Example() {
   return (
+    <>
     <div className="at-field">
       <label className="at-field__label" htmlFor="tp-2">Giờ phát</label>
       <TimePicker id="tp-2" name="time" defaultValue="08:00" />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tp-ro">Chỉ đọc</label>
+      <TimePicker id="tp-ro" name="time-ro" defaultValue="08:00" readOnly />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tp-inv">Giờ lỗi</label>
+      <TimePicker id="tp-inv" defaultValue="23:50" aria-invalid="true" aria-describedby="tp-inv-e" />
+      <p className="at-field__error" id="tp-inv-e">Giờ phát phải trước 22:00.</p>
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tp-dis">Đã khoá</label>
+      <TimePicker id="tp-dis" defaultValue="08:00" disabled />
+    </div>
+    </>
   );
 }
 ```
@@ -92,9 +126,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 ## States
 
-- No special states.
-
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
 ## Accessibility
 
@@ -104,7 +138,7 @@ Missing states: disabled, readonly, invalid (do not draw them yourself; report t
 
 ## Without JavaScript
 
-<input type="time">.
+<input type="time">. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.
 
 ## Common mistakes
 

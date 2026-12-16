@@ -6262,7 +6262,7 @@ import {
 } from "@adtrue/react";
 
 /** Demo content shared by the layout examples (mirrors the HTML examples). */
-export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
+export function DemoSidebar({ id = "at-nav", withDisabled = false }: { id?: string; withDisabled?: boolean }) {
   return (
     <Sidebar id={id} aria-label="Điều hướng chính">
       <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /><SidebarLogoMark src={`${ADTRUE_UI_BASE}/brand/logo-mark.png`} alt="AdTRUE" /></SidebarBrand>
@@ -6273,6 +6273,7 @@ export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
         <SidebarItem href="#" icon="playlist" count={12}>Playlists</SidebarItem>
         <SidebarSection>Thiết bị</SidebarSection>
         <SidebarItem href="#" icon="device-desktop">Màn hình</SidebarItem>
+        {withDisabled && <SidebarItem role="link" aria-disabled="true" icon="chart-bar">Báo cáo (sắp có)</SidebarItem>}
       </SidebarNav>
       <SidebarFooter>
         <SidebarItem href="#" icon="settings">Cài đặt</SidebarItem>
@@ -6404,6 +6405,7 @@ The navy main navigation that carries the AdTRUE identity.
     <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-playlist"/></svg><span class="at-sidebar__label">Playlists</span><span class="at-sidebar__count">12</span></a>
     <p class="at-sidebar__section">Thiết bị</p>
     <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg><span class="at-sidebar__label">Màn hình</span></a>
+    <a class="at-sidebar__item" role="link" aria-disabled="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chart-bar"/></svg><span class="at-sidebar__label">Báo cáo (sắp có)</span></a>
   </nav>
   <div class="at-sidebar__footer">
     <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-settings"/></svg><span class="at-sidebar__label">Cài đặt</span></a>
@@ -6457,7 +6459,7 @@ export default function Example() {
 import { DemoSidebar } from "../_shared/layout";
 
 export default function Example() {
-  return <DemoSidebar id="at-nav-2" />;
+  return <DemoSidebar id="at-nav-2" withDisabled />;
 }
 ```
 
@@ -6499,7 +6501,7 @@ import {
 } from "@adtrue/react";
 
 /** Demo content shared by the layout examples (mirrors the HTML examples). */
-export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
+export function DemoSidebar({ id = "at-nav", withDisabled = false }: { id?: string; withDisabled?: boolean }) {
   return (
     <Sidebar id={id} aria-label="Điều hướng chính">
       <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /><SidebarLogoMark src={`${ADTRUE_UI_BASE}/brand/logo-mark.png`} alt="AdTRUE" /></SidebarBrand>
@@ -6510,6 +6512,7 @@ export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
         <SidebarItem href="#" icon="playlist" count={12}>Playlists</SidebarItem>
         <SidebarSection>Thiết bị</SidebarSection>
         <SidebarItem href="#" icon="device-desktop">Màn hình</SidebarItem>
+        {withDisabled && <SidebarItem role="link" aria-disabled="true" icon="chart-bar">Báo cáo (sắp có)</SidebarItem>}
       </SidebarNav>
       <SidebarFooter>
         <SidebarItem href="#" icon="settings">Cài đặt</SidebarItem>
@@ -6561,9 +6564,8 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
+- **disabled**: `aria-disabled` = `true`: Cannot be used: aria-disabled="true" and no href on a link (disabled on a button); muted, not-allowed, no hover
 - **selected**: `aria-current` = `page`: The active item
-
-Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -6572,6 +6574,7 @@ Missing states: disabled (do not draw them yourself; report the gap). See [State
 - Focus ring uses color-sidebar-focus-ring for contrast on navy.
 - Groups are native <details>: the summary is keyboard-operable and announces expanded / collapsed. Mark the current subitem with aria-current="page" and print `open` on its group.
 - In the rail (collapsed sidebar) a group opens as a flyout on hover or focus; Esc closes it and returns focus to the group.
+- MUST: `.at-sidebar__item[aria-disabled="true"], .at-sidebar__subitem[aria-disabled="true"]` has `role` — a disabled link has role="link" (or its own role) and no href (state-debt §5) (AT-ARIA-01)
 - MUST: `.at-sidebar` has `aria-label` or `aria-labelledby` — sidebar needs an accessible name (AT-ARIA-01)
 - MUST: `.at-sidebar__nav` has `aria-label` or `aria-labelledby` — sidebar nav needs an accessible name (AT-ARIA-01)
 - MUST: `.at-sidebar__logo` has `alt` — logo needs alt text (AT-ARIA-01)
@@ -6626,7 +6629,7 @@ Class root: `at-topbar` · group: navigation
 ```html
 <header class="at-topbar">
   <a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu-2"/></svg></a>
-  <span class="at-topbar__crumb"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__sep" aria-hidden="true">/</span><span class="at-topbar__current">Màn hình</span></span>
+  <span class="at-topbar__crumb"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__sep" aria-hidden="true">/</span><span class="at-topbar__current" aria-current="page">Màn hình</span></span>
   <span class="at-topbar__spacer"></span>
   <a class="at-topbar__search" href="#" aria-label="Tìm nhanh"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span class="at-topbar__search-label">Tìm nhanh</span><kbd class="at-kbd">⌘K</kbd></a>
   <a class="at-topbar__action" href="#" aria-label="Trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-robot"/></svg></a>
@@ -6689,7 +6692,7 @@ export default function Example() {
       <TopbarCrumb>
         <TopbarTitle>Công ty ATT Việt Nam</TopbarTitle>
         <TopbarSep aria-hidden="true">/</TopbarSep>
-        <TopbarCurrent>Màn hình</TopbarCurrent>
+        <TopbarCurrent aria-current="page">Màn hình</TopbarCurrent>
       </TopbarCrumb>
       <TopbarSpacer />
       <TopbarSearch href="#" label="Tìm nhanh" shortcut="⌘K" />
@@ -6732,7 +6735,7 @@ import {
 } from "@adtrue/react";
 
 /** Demo content shared by the layout examples (mirrors the HTML examples). */
-export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
+export function DemoSidebar({ id = "at-nav", withDisabled = false }: { id?: string; withDisabled?: boolean }) {
   return (
     <Sidebar id={id} aria-label="Điều hướng chính">
       <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /><SidebarLogoMark src={`${ADTRUE_UI_BASE}/brand/logo-mark.png`} alt="AdTRUE" /></SidebarBrand>
@@ -6743,6 +6746,7 @@ export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
         <SidebarItem href="#" icon="playlist" count={12}>Playlists</SidebarItem>
         <SidebarSection>Thiết bị</SidebarSection>
         <SidebarItem href="#" icon="device-desktop">Màn hình</SidebarItem>
+        {withDisabled && <SidebarItem role="link" aria-disabled="true" icon="chart-bar">Báo cáo (sắp có)</SidebarItem>}
       </SidebarNav>
       <SidebarFooter>
         <SidebarItem href="#" icon="settings">Cài đặt</SidebarItem>
@@ -6811,9 +6815,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onToggle">` (passed to 
 
 ## States
 
-- No special states.
-
-Missing states: disabled, selected (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **selected**: `aria-current` = `page`: The current page, on at-topbar__current
 
 ## Accessibility
 
@@ -6949,8 +6951,6 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onChange" | "onToggle">
 
 - **custom**: `data-scheme` = `light` / `dark` / `system`: Scheme the user picked, set on the root by JS; the trigger shows its icon
 - **selected**: `aria-checked` = `true` / `false`: Set on each menuitemradio by JS
-
-Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -7164,7 +7164,7 @@ import {
 } from "@adtrue/react";
 
 /** Demo content shared by the layout examples (mirrors the HTML examples). */
-export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
+export function DemoSidebar({ id = "at-nav", withDisabled = false }: { id?: string; withDisabled?: boolean }) {
   return (
     <Sidebar id={id} aria-label="Điều hướng chính">
       <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /><SidebarLogoMark src={`${ADTRUE_UI_BASE}/brand/logo-mark.png`} alt="AdTRUE" /></SidebarBrand>
@@ -7175,6 +7175,7 @@ export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
         <SidebarItem href="#" icon="playlist" count={12}>Playlists</SidebarItem>
         <SidebarSection>Thiết bị</SidebarSection>
         <SidebarItem href="#" icon="device-desktop">Màn hình</SidebarItem>
+        {withDisabled && <SidebarItem role="link" aria-disabled="true" icon="chart-bar">Báo cáo (sắp có)</SidebarItem>}
       </SidebarNav>
       <SidebarFooter>
         <SidebarItem href="#" icon="settings">Cài đặt</SidebarItem>
@@ -7797,9 +7798,9 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">` (passed t
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Cannot be pressed; muted
 
-Missing states: disabled, loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -7997,6 +7998,10 @@ Single-line text input, optionally with a prefix or suffix.
 <div class="at-input__wrap"><input class="at-input at-input--suffix" aria-label="Thời lượng" value="15"><span class="at-input__suffix">giây</span></div>
 <input class="at-input at-input--sm" aria-label="Nhỏ" placeholder="Nhỏ">
 <input class="at-input at-input--lg" aria-label="Lớn" placeholder="Lớn">
+<input class="at-input" aria-label="Chỉ đọc" readonly value="LED 01 · Vincom Bà Triệu">
+<input class="at-input" aria-label="Khoá, chỉ đọc" readonly disabled value="Khoá">
+<input class="at-input" aria-label="Cảnh báo" data-validation="warning" value="Trùng tên">
+<input class="at-input" aria-label="Hợp lệ" data-validation="success" value="LED-01">
 </div>
 ```
 
@@ -8068,6 +8073,10 @@ export default function Example() {
       <Input suffix="giây" aria-label="Thời lượng" defaultValue="15" />
       <Input size="sm" aria-label="Nhỏ" placeholder="Nhỏ" />
       <Input size="lg" aria-label="Lớn" placeholder="Lớn" />
+      <Input aria-label="Chỉ đọc" readOnly defaultValue="LED 01 · Vincom Bà Triệu" />
+      <Input aria-label="Khoá, chỉ đọc" readOnly disabled defaultValue="Khoá" />
+      <Input aria-label="Cảnh báo" data-validation="warning" defaultValue="Trùng tên" />
+      <Input aria-label="Hợp lệ" data-validation="success" defaultValue="LED-01" />
     </Stack>
   );
 }
@@ -8152,10 +8161,11 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "children"
 
 ## States
 
+- **success**: `data-validation` = `success`: Checked and fine: success border; say so in at-field__hint data-validation="success"
+- **warning**: `data-validation` = `warning`: Accepted but worth a look: warning border; say why in at-field__hint data-validation="warning"
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 - **invalid**: `aria-invalid` = `true`: Value has an error
 - **disabled**: `disabled`: Not editable
-
-Missing states: readonly (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8201,6 +8211,9 @@ Multi-line input, vertically resizable.
 ```html
 <textarea class="at-textarea" aria-label="Lỗi" aria-invalid="true">Quá ngắn</textarea>
 <textarea class="at-textarea" aria-label="Khoá" disabled>Không sửa được</textarea>
+<textarea class="at-textarea" aria-label="Chỉ đọc" readonly>Ghi chú đã duyệt, không sửa được.</textarea>
+<textarea class="at-textarea" aria-label="Cảnh báo" data-validation="warning">Hơi dài</textarea>
+<textarea class="at-textarea" aria-label="Hợp lệ" data-validation="success">Đã kiểm tra</textarea>
 ```
 
 ## React
@@ -8231,6 +8244,9 @@ export default function Example() {
     <>
       <Textarea aria-label="Lỗi" invalid defaultValue="Quá ngắn" />
       <Textarea aria-label="Khoá" disabled defaultValue="Không sửa được" />
+      <Textarea aria-label="Chỉ đọc" readOnly defaultValue="Ghi chú đã duyệt, không sửa được." />
+      <Textarea aria-label="Cảnh báo" data-validation="warning" defaultValue="Hơi dài" />
+      <Textarea aria-label="Hợp lệ" data-validation="success" defaultValue="Đã kiểm tra" />
     </>
   );
 }
@@ -8251,9 +8267,11 @@ Also accepts: `TextareaHTMLAttributes<HTMLTextAreaElement>` (passed to the under
 
 ## States
 
+- **success**: `data-validation` = `success`: Checked and fine: success border; say so in at-field__hint data-validation="success"
+- **warning**: `data-validation` = `warning`: Accepted but worth a look: warning border; say why in at-field__hint data-validation="warning"
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
+- **disabled**: `disabled`: Cannot be edited; muted
 - **invalid**: `aria-invalid` = `true`: Value has an error
-
-Missing states: disabled, readonly (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8297,6 +8315,9 @@ The browser's native select with a theme-colored arrow.
 ```html
 <div class="at-select"><select class="at-select__control" aria-label="Lỗi" aria-invalid="true"><option>Chưa chọn</option></select></div>
 <div class="at-select at-select--sm"><select class="at-select__control" aria-label="Khoá" disabled><option>Khoá</option></select></div>
+<div class="at-select"><select class="at-select__control" aria-label="Chỉ đọc" aria-readonly="true"><option>Hà Nội</option></select></div>
+<div class="at-select"><select class="at-select__control" aria-label="Cảnh báo" data-validation="warning"><option>Gói cũ</option></select></div>
+<div class="at-select"><select class="at-select__control" aria-label="Hợp lệ" data-validation="success"><option>Gói mới</option></select></div>
 ```
 
 ## React
@@ -8335,6 +8356,15 @@ export default function Example() {
       <Select size="sm" aria-label="Khoá" disabled>
         <option>Khoá</option>
       </Select>
+      <Select aria-label="Chỉ đọc" aria-readonly="true">
+        <option>Hà Nội</option>
+      </Select>
+      <Select aria-label="Cảnh báo" data-validation="warning">
+        <option>Gói cũ</option>
+      </Select>
+      <Select aria-label="Hợp lệ" data-validation="success">
+        <option>Gói mới</option>
+      </Select>
     </>
   );
 }
@@ -8356,9 +8386,11 @@ Also accepts: `Omit<SelectHTMLAttributes<HTMLSelectElement>, "size">` (passed to
 
 ## States
 
+- **success**: `data-validation` = `success`: Checked and fine: success border; say so in at-field__hint data-validation="success"
+- **warning**: `data-validation` = `warning`: Accepted but worth a look: warning border; say why in at-field__hint data-validation="warning"
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the native select (it has no readonly); @adtrue/js blocks changes, the arrow is hidden
+- **disabled**: `disabled`: Cannot be changed; muted
 - **invalid**: `aria-invalid` = `true`: Value has an error
-
-Missing states: disabled, readonly (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8366,7 +8398,7 @@ Missing states: disabled, readonly (do not draw them yourself; report the gap). 
 
 ## Without JavaScript
 
-Fully static (native control).
+Fully static (native control). A read-only select (aria-readonly="true") needs @adtrue/js to block changes; without it, render the value as read-only text (at-input readonly).
 
 ## Common mistakes
 
@@ -8476,10 +8508,11 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## States
 
+- **disabled**: `disabled`: Cannot be changed; muted
 - **selected**: `checked`: Selected
 - **indeterminate**: `indeterminate`: Partly selected (set by JS)
 
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8574,9 +8607,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Cannot be chosen; muted
 
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8668,9 +8701,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role" | "si
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Cannot be toggled; muted
 
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8758,9 +8791,9 @@ No own props.
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Cannot be moved; muted
 
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -8802,6 +8835,8 @@ Label, control, hint and error message together.
 
 ```html
 <div class="at-field at-field--required"><label class="at-field__label" for="ff-2">Tên playlist</label><div class="at-field__control"><input class="at-input" id="ff-2" required aria-invalid="true" aria-describedby="ff-2-e"></div><p class="at-field__error" id="ff-2-e"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Không được để trống.</p></div>
+<div class="at-field"><label class="at-field__label" for="ff-3">Tên màn hình</label><div class="at-field__control"><input class="at-input" id="ff-3" data-validation="warning" aria-describedby="ff-3-h" value="LED 01"></div><p class="at-field__hint" id="ff-3-h" data-validation="warning">Đã có màn hình cùng tên.</p></div>
+<div class="at-field"><label class="at-field__label" for="ff-4">Mã màn hình</label><div class="at-field__control"><input class="at-input" id="ff-4" data-validation="success" aria-describedby="ff-4-h" value="VBT-LED-01"></div><p class="at-field__hint" id="ff-4-h" data-validation="success">Mã còn trống.</p></div>
 ```
 
 ## React
@@ -8826,15 +8861,27 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { FormField, FormFieldControl, FormFieldError, FormFieldLabel, Input } from "@adtrue/react";
+import { FormField, FormFieldControl, FormFieldError, FormFieldHint, FormFieldLabel, Input } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <FormField required>
-      <FormFieldLabel htmlFor="ff-2">Tên playlist</FormFieldLabel>
-      <FormFieldControl><Input id="ff-2" required invalid aria-describedby="ff-2-e" /></FormFieldControl>
-      <FormFieldError id="ff-2-e">Không được để trống.</FormFieldError>
-    </FormField>
+    <>
+      <FormField required>
+        <FormFieldLabel htmlFor="ff-2">Tên playlist</FormFieldLabel>
+        <FormFieldControl><Input id="ff-2" required invalid aria-describedby="ff-2-e" /></FormFieldControl>
+        <FormFieldError id="ff-2-e">Không được để trống.</FormFieldError>
+      </FormField>
+      <FormField>
+        <FormFieldLabel htmlFor="ff-3">Tên màn hình</FormFieldLabel>
+        <FormFieldControl><Input id="ff-3" data-validation="warning" aria-describedby="ff-3-h" defaultValue="LED 01" /></FormFieldControl>
+        <FormFieldHint id="ff-3-h" data-validation="warning">Đã có màn hình cùng tên.</FormFieldHint>
+      </FormField>
+      <FormField>
+        <FormFieldLabel htmlFor="ff-4">Mã màn hình</FormFieldLabel>
+        <FormFieldControl><Input id="ff-4" data-validation="success" aria-describedby="ff-4-h" defaultValue="VBT-LED-01" /></FormFieldControl>
+        <FormFieldHint id="ff-4-h" data-validation="success">Mã còn trống.</FormFieldHint>
+      </FormField>
+    </>
   );
 }
 ```
@@ -8854,9 +8901,9 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
-- No special states.
-
-Missing states: invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **success**: `data-validation` = `success`: Checked and fine: success border; say so in at-field__hint data-validation="success"
+- **warning**: `data-validation` = `warning`: Accepted but worth a look: warning border; say why in at-field__hint data-validation="warning"
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the control, the reason in at-field__error linked by aria-describedby
 
 ## Accessibility
 
@@ -8900,6 +8947,9 @@ Search field with an icon and a clear button (with JS).
 
 ```html
 <form class="at-search" role="search" aria-label="Tìm màn hình" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm màn hình" placeholder="Tìm màn hình…" value="Vincom"><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
+<form class="at-search" role="search" aria-label="Từ khoá đã lưu" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Từ khoá đã lưu" value="Vincom" readonly><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
+<form class="at-search" role="search" aria-label="Tìm lỗi" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm theo mã" value="#@!" aria-invalid="true"><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
+<form class="at-search" role="search" aria-label="Tìm đã khoá" data-at-search><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><input class="at-search__input" type="search" aria-label="Tìm đã khoá" placeholder="Tìm màn hình…" disabled><button class="at-search__clear" type="button" aria-label="Xoá tìm kiếm" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></form>
 ```
 
 ## React
@@ -8924,7 +8974,12 @@ import { Search } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <Search label="Tìm màn hình" inputProps={{ placeholder: "Tìm màn hình…", defaultValue: "Vincom" }} />
+    <>
+      <Search label="Tìm màn hình" inputProps={{ placeholder: "Tìm màn hình…", defaultValue: "Vincom" }} />
+      <Search label="Từ khoá đã lưu" inputProps={{ defaultValue: "Vincom", readOnly: true }} />
+      <Search label="Tìm lỗi" inputProps={{ "aria-label": "Tìm theo mã", defaultValue: "#@!", "aria-invalid": true }} />
+      <Search label="Tìm đã khoá" inputProps={{ placeholder: "Tìm màn hình…", disabled: true }} />
+    </>
   );
 }
 ```
@@ -8946,9 +9001,11 @@ Also accepts: `Omit<FormHTMLAttributes<HTMLFormElement>, "role">` (passed to the
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
-Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -9005,6 +9062,15 @@ Number field with increment / decrement buttons, clamped to min, max and step.
 <label class="at-field__label" for="ni-3">Đã khoá</label>
 <div class="at-number-input" data-at-number-input><input class="at-input at-number-input__control" id="ni-3" type="number" value="10" disabled></div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="ni-ro">Chỉ đọc</label>
+<div class="at-number-input" data-at-number-input><input class="at-input at-number-input__control" id="ni-ro" type="number" value="12" readonly></div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="ni-inv">Ngân sách lỗi</label>
+<div class="at-number-input" data-at-number-input><input class="at-input at-number-input__control" id="ni-inv" type="number" min="0" value="-5" aria-invalid="true" aria-describedby="ni-inv-e"></div>
+<p class="at-field__error" id="ni-inv-e">Ngân sách không được âm.</p>
+</div>
 ```
 
 ## React
@@ -9043,6 +9109,15 @@ export default function Example() {
       <label className="at-field__label" htmlFor="ni-3">Đã khoá</label>
       <NumberInput id="ni-3" defaultValue={10} disabled />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="ni-ro">Chỉ đọc</label>
+      <NumberInput id="ni-ro" defaultValue={12} readOnly />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="ni-inv">Ngân sách lỗi</label>
+      <NumberInput id="ni-inv" min={0} defaultValue={-5} invalid aria-describedby="ni-inv-e" />
+      <p className="at-field__error" id="ni-inv-e">Ngân sách không được âm.</p>
+    </div>
     </>
   );
 }
@@ -9065,9 +9140,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## States
 
-- No special states.
-
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
+- **disabled**: `disabled`: Field and step buttons cannot be used; a step button is also disabled at min / max
 
 ## Accessibility
 
@@ -9124,6 +9199,15 @@ Password field with a show / hide toggle.
 <label class="at-field__label" for="pw-3">Đã khoá</label>
 <div class="at-password-input" data-at-password-input><input class="at-input at-password-input__control" id="pw-3" type="password" value="adtrue" disabled></div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="pw-ro">Chỉ đọc</label>
+<div class="at-password-input" data-at-password-input><input class="at-input at-password-input__control" id="pw-ro" type="password" value="adtrue-2026" readonly></div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="pw-inv">Mật khẩu lỗi</label>
+<div class="at-password-input" data-at-password-input><input class="at-input at-password-input__control" id="pw-inv" type="password" value="123" autocomplete="new-password" aria-invalid="true" aria-describedby="pw-inv-e"></div>
+<p class="at-field__error" id="pw-inv-e">Mật khẩu cần ít nhất 8 ký tự.</p>
+</div>
 ```
 
 ## React
@@ -9162,6 +9246,15 @@ export default function Example() {
       <label className="at-field__label" htmlFor="pw-3">Đã khoá</label>
       <PasswordInput id="pw-3" defaultValue="adtrue" disabled />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="pw-ro">Chỉ đọc</label>
+      <PasswordInput id="pw-ro" defaultValue="adtrue-2026" readOnly />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="pw-inv">Mật khẩu lỗi</label>
+      <PasswordInput id="pw-inv" defaultValue="123" autoComplete="new-password" aria-invalid="true" aria-describedby="pw-inv-e" />
+      <p className="at-field__error" id="pw-inv-e">Mật khẩu cần ít nhất 8 ký tự.</p>
+    </div>
     </>
   );
 }
@@ -9183,9 +9276,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## States
 
-- No special states.
-
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
 ## Accessibility
 
@@ -9237,6 +9330,19 @@ OTP / PIN entry, one cell per character; paste the whole code at once.
 <label class="at-field__label" for="pin-2">Mã PIN</label>
 <div class="at-pin-input" data-at-pin-input data-length="4"><input class="at-input at-pin-input__single" id="pin-2" name="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="4" value="2026"></div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="pin-ro">Chỉ đọc</label>
+<div class="at-pin-input" data-at-pin-input data-length="4"><input class="at-input at-pin-input__single" id="pin-ro" name="pin-ro" inputmode="numeric" maxlength="4" value="2026" readonly></div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="pin-inv">Mã PIN sai</label>
+<div class="at-pin-input" data-at-pin-input data-length="4"><input class="at-input at-pin-input__single" id="pin-inv" name="pin-inv" inputmode="numeric" maxlength="4" value="1234" aria-invalid="true" aria-describedby="pin-inv-e"></div>
+<p class="at-field__error" id="pin-inv-e">Mã PIN không đúng.</p>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="pin-dis">Đã khoá</label>
+<div class="at-pin-input" data-at-pin-input data-length="4"><input class="at-input at-pin-input__single" id="pin-dis" name="pin-dis" inputmode="numeric" maxlength="4" value="2026" disabled></div>
+</div>
 ```
 
 ## React
@@ -9267,10 +9373,25 @@ import { PinInput } from "@adtrue/react";
 
 export default function Example() {
   return (
+    <>
     <div className="at-field">
       <label className="at-field__label" htmlFor="pin-2">Mã PIN</label>
       <PinInput id="pin-2" name="pin" length={4} defaultValue="2026" />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="pin-ro">Chỉ đọc</label>
+      <PinInput id="pin-ro" name="pin-ro" length={4} defaultValue="2026" readOnly autoComplete={undefined} />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="pin-inv">Mã PIN sai</label>
+      <PinInput id="pin-inv" name="pin-inv" length={4} defaultValue="1234" aria-invalid="true" aria-describedby="pin-inv-e" autoComplete={undefined} />
+      <p className="at-field__error" id="pin-inv-e">Mã PIN không đúng.</p>
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="pin-dis">Đã khoá</label>
+      <PinInput id="pin-dis" name="pin-dis" length={4} defaultValue="2026" disabled autoComplete={undefined} />
+    </div>
+    </>
   );
 }
 ```
@@ -9292,9 +9413,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "ma
 
 ## States
 
-- No special states.
-
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
 ## Accessibility
 
@@ -9347,6 +9468,19 @@ Type and press Enter or comma to add a tag; submits a comma-separated string.
 <label class="at-field__label" for="tg-2">Từ khoá</label>
 <div class="at-tags-input" data-at-tags-input><input class="at-input at-tags-input__source" id="tg-2" name="keywords" value="LED, Ngoài trời, Trung tâm thương mại, Sân bay"></div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="tg-3">Từ khoá bắt buộc</label>
+<div class="at-tags-input" data-at-tags-input><input class="at-input at-tags-input__source" id="tg-3" name="keywords-required" value="" aria-invalid="true" aria-describedby="tg-3-error"></div>
+<p class="at-field__error" id="tg-3-error">Nhập ít nhất một từ khoá.</p>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="tg-ro">Chỉ đọc</label>
+<div class="at-tags-input" data-at-tags-input><input class="at-input at-tags-input__source" id="tg-ro" name="keywords-ro" value="LED, Ngoài trời" readonly></div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="tg-dis">Đã khoá</label>
+<div class="at-tags-input" data-at-tags-input><input class="at-input at-tags-input__source" id="tg-dis" name="keywords-dis" value="LED, Ngoài trời" disabled></div>
+</div>
 ```
 
 ## React
@@ -9377,10 +9511,25 @@ import { TagsInput } from "@adtrue/react";
 
 export default function Example() {
   return (
+    <>
     <div className="at-field">
       <label className="at-field__label" htmlFor="tg-2">Từ khoá</label>
       <TagsInput id="tg-2" name="keywords" defaultValue={["LED", "Ngoài trời", "Trung tâm thương mại", "Sân bay"]} />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tg-3">Từ khoá bắt buộc</label>
+      <TagsInput id="tg-3" name="keywords-required" aria-invalid="true" aria-describedby="tg-3-error" />
+      <p className="at-field__error" id="tg-3-error">Nhập ít nhất một từ khoá.</p>
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tg-ro">Chỉ đọc</label>
+      <TagsInput id="tg-ro" name="keywords-ro" defaultValue={["LED", "Ngoài trời"]} readOnly />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tg-dis">Đã khoá</label>
+      <TagsInput id="tg-dis" name="keywords-dis" defaultValue={["LED", "Ngoài trời"]} disabled />
+    </div>
+    </>
   );
 }
 ```
@@ -9402,9 +9551,11 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "va
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
+- **invalid**: `aria-invalid` = `true`: Wrong value: put aria-invalid and aria-describedby on the source input; the behavior mirrors them
 
-Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -9553,9 +9704,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Cannot be picked; muted
 
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -9620,6 +9771,13 @@ Groups related fields under a legend.
 <input class="at-input" id="fs-4" value="LED 01">
 </div>
 </fieldset>
+<fieldset class="at-fieldset" aria-invalid="true" aria-describedby="fs-5-e"><legend class="at-fieldset__legend">Khung giờ phát</legend>
+<div class="at-field">
+<label class="at-field__label" for="fs-5">Giờ bắt đầu</label>
+<input class="at-input" id="fs-5" aria-invalid="true" aria-describedby="fs-5-e" value="25:00">
+<p class="at-field__error" id="fs-5-e">Chọn giờ từ 00:00 đến 23:59.</p>
+</div>
+</fieldset>
 ```
 
 ## React
@@ -9668,6 +9826,13 @@ export default function Example() {
           <input className="at-input" id="fs-4" defaultValue="LED 01" />
         </div>
       </Fieldset>
+      <Fieldset legend="Khung giờ phát" aria-invalid="true" aria-describedby="fs-5-e">
+        <div className="at-field">
+          <label className="at-field__label" htmlFor="fs-5">Giờ bắt đầu</label>
+          <input className="at-input" id="fs-5" aria-invalid="true" aria-describedby="fs-5-e" defaultValue="25:00" />
+          <p className="at-field__error" id="fs-5-e">Chọn giờ từ 00:00 đến 23:59.</p>
+        </div>
+      </Fieldset>
     </>
   );
 }
@@ -9689,9 +9854,8 @@ Also accepts: `FieldsetHTMLAttributes<HTMLFieldSetElement>` (passed to the under
 
 ## States
 
-- No special states.
-
-Missing states: disabled, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **disabled**: `disabled`: Every control inside is disabled by the browser; the legend is muted
+- **invalid**: `aria-invalid` = `true`: A group with a wrong value (a radio or checkbox set): danger border, reason in at-field__error
 
 ## Accessibility
 
@@ -9792,9 +9956,9 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue" 
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Cannot be moved; muted
 
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -9855,6 +10019,19 @@ dd/mm/yyyy hh:mm field with a calendar and time input; submits yyyy-mm-ddTHH:mm.
   <input class="at-input at-datetimepicker__input" id="dt-3" type="datetime-local" value="2026-12-24T20:00" disabled>
 </div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="dt-ro">Chỉ đọc</label>
+<div class="at-datetimepicker" data-at-datetimepicker>
+  <input class="at-input at-datetimepicker__input" id="dt-ro" type="datetime-local" value="2026-12-24T20:00" readonly>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="dt-inv">Thời điểm lỗi</label>
+<div class="at-datetimepicker" data-at-datetimepicker>
+  <input class="at-input at-datetimepicker__input" id="dt-inv" type="datetime-local" value="2026-01-01T08:00" aria-invalid="true" aria-describedby="dt-inv-e">
+</div>
+<p class="at-field__error" id="dt-inv-e">Thời điểm đã qua.</p>
+</div>
 ```
 
 ## React
@@ -9893,6 +10070,15 @@ export default function Example() {
         <label className="at-field__label" htmlFor="dt-3">Đã khoá</label>
         <DateTimePicker id="dt-3" defaultValue="2026-12-24T20:00" disabled />
       </div>
+      <div className="at-field">
+        <label className="at-field__label" htmlFor="dt-ro">Chỉ đọc</label>
+        <DateTimePicker id="dt-ro" defaultValue="2026-12-24T20:00" readOnly />
+      </div>
+      <div className="at-field">
+        <label className="at-field__label" htmlFor="dt-inv">Thời điểm lỗi</label>
+        <DateTimePicker id="dt-inv" defaultValue="2026-01-01T08:00" aria-invalid="true" aria-describedby="dt-inv-e" />
+        <p className="at-field__error" id="dt-inv-e">Thời điểm đã qua.</p>
+      </div>
     </>
   );
 }
@@ -9922,9 +10108,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 ## States
 
-- No special states.
-
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
 ## Accessibility
 
@@ -9934,7 +10120,7 @@ Missing states: disabled, readonly, invalid (do not draw them yourself; report t
 
 ## Without JavaScript
 
-<input type="datetime-local"> with the browser's own picker; the value is ISO yyyy-mm-ddTHH:mm.
+<input type="datetime-local"> with the browser's own picker; the value is ISO yyyy-mm-ddTHH:mm. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.
 
 ## Common mistakes
 
@@ -9986,6 +10172,19 @@ mm/yyyy field with a 12-month grid; submits yyyy-mm.
   <input class="at-input at-monthpicker__input" id="mp-3" type="month" placeholder="yyyy-mm" pattern="[0-9]{4}-[0-9]{2}" value="2026-11" disabled>
 </div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="mp-ro">Chỉ đọc</label>
+<div class="at-monthpicker" data-at-monthpicker>
+  <input class="at-input at-monthpicker__input" id="mp-ro" type="month" placeholder="yyyy-mm" pattern="[0-9]{4}-[0-9]{2}" value="2026-11" readonly>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="mp-inv">Tháng lỗi</label>
+<div class="at-monthpicker" data-at-monthpicker>
+  <input class="at-input at-monthpicker__input" id="mp-inv" type="month" placeholder="yyyy-mm" pattern="[0-9]{4}-[0-9]{2}" value="2020-01" aria-invalid="true" aria-describedby="mp-inv-e">
+</div>
+<p class="at-field__error" id="mp-inv-e">Chỉ chọn được từ tháng này.</p>
+</div>
 ```
 
 ## React
@@ -10024,6 +10223,15 @@ export default function Example() {
         <label className="at-field__label" htmlFor="mp-3">Đã khoá</label>
         <MonthPicker id="mp-3" defaultValue="2026-11" disabled />
       </div>
+      <div className="at-field">
+        <label className="at-field__label" htmlFor="mp-ro">Chỉ đọc</label>
+        <MonthPicker id="mp-ro" defaultValue="2026-11" readOnly />
+      </div>
+      <div className="at-field">
+        <label className="at-field__label" htmlFor="mp-inv">Tháng lỗi</label>
+        <MonthPicker id="mp-inv" defaultValue="2020-01" aria-invalid="true" aria-describedby="mp-inv-e" />
+        <p className="at-field__error" id="mp-inv-e">Chỉ chọn được từ tháng này.</p>
+      </div>
     </>
   );
 }
@@ -10052,9 +10260,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 ## States
 
-- No special states.
-
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
 ## Accessibility
 
@@ -10064,7 +10272,7 @@ Missing states: disabled, readonly, invalid (do not draw them yourself; report t
 
 ## Without JavaScript
 
-<input type="month"> where supported; the value is yyyy-mm.
+<input type="month"> where supported; the value is yyyy-mm. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.
 
 ## Common mistakes
 
@@ -10952,6 +11160,7 @@ A row that picks one filter of a list, each item with its count (All 22 · Offli
       <button class="at-quick-filter__item" type="button" aria-pressed="false" data-value="">Tất cả</button>
       <button class="at-quick-filter__item at-quick-filter__item--danger" type="button" aria-pressed="true" data-value="offline">Mất kết nối<span class="at-quick-filter__count">20</span></button>
       <button class="at-quick-filter__item at-quick-filter__item--warning" type="button" aria-pressed="false" data-value="hang">App treo<span class="at-quick-filter__count">2</span></button>
+      <button class="at-quick-filter__item" type="button" aria-pressed="false" data-value="power" disabled>Mất điện<span class="at-quick-filter__count">0</span></button>
     </div>
   </div>
 </div>
@@ -11037,6 +11246,7 @@ export default function Example() {
         <QuickFilterItem value="">Tất cả</QuickFilterItem>
         <QuickFilterItem value="offline" pressed count={20} tone="danger">Mất kết nối</QuickFilterItem>
         <QuickFilterItem value="hang" count={2} tone="warning">App treo</QuickFilterItem>
+        <QuickFilterItem value="power" count={0} disabled>Mất điện</QuickFilterItem>
       </QuickFilter>
     </Stack>
   );
@@ -11106,16 +11316,16 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "onChange">` (passed to the und
 
 ## States
 
+- **disabled**: `disabled`: A filter that cannot be picked (disabled on the button); muted, not-allowed, no hover
 - **selected**: `aria-current` = `page`: Selected filter (links)
 - **selected**: `aria-pressed` = `true` / `false`: Selected filter (buttons)
-
-Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
 - Links: <nav aria-label> with aria-current="page" on the selected item. Buttons (filtering in place): role="group" with aria-label and aria-pressed on every item.
 - A count says its unit to screen readers in at-sr-only ("20<span class=\"at-sr-only\"> incidents</span>"); the tone colour is never the only sign of a problem: the label says it.
 - Items are 36px high (32px with --sm), 44px on phones; focus-visible draws the standard 2px ring.
+- MUST: `.at-quick-filter__item[aria-disabled="true"]` has  — a disabled filter is a button, not a link with href (state-debt §5) (AT-ARIA-01)
 - MUST: `.at-quick-filter` has `aria-label` or `aria-labelledby` — quick filter needs a name (aria-label) (AT-ARIA-01)
 - MUST: `button.at-quick-filter__item` has `aria-pressed` — a quick filter button needs aria-pressed (AT-ARIA-01)
 
@@ -11173,6 +11383,7 @@ The table of contents of one long page or form (settings): a sticky column from 
     <a class="at-section-nav__link" href="#sn-schedule">Lịch bật tắt</a>
     <a class="at-section-nav__link" href="#sn-alerts">Cảnh báo</a>
     <a class="at-section-nav__link" href="#sn-advanced">Nâng cao</a>
+    <a class="at-section-nav__link" role="link" aria-disabled="true">Bảo mật (cần quyền)</a>
   </nav>
   <div class="at-stack at-stack--gap-4">
     <section class="at-card" id="sn-general" aria-labelledby="sn-general-t">
@@ -11246,6 +11457,7 @@ export default function Example() {
         {SECTIONS.map(([id, title]) => (
           <SectionNavLink key={id} href={`#sn-${id}`}>{title}</SectionNavLink>
         ))}
+        <SectionNavLink role="link" aria-disabled="true">Bảo mật (cần quyền)</SectionNavLink>
       </SectionNav>
       <Stack gap={4}>
         {SECTIONS.map(([id, title, fields]) => (
@@ -11281,15 +11493,15 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
+- **disabled**: `aria-disabled` = `true`: Cannot be used: aria-disabled="true" and no href on a link (disabled on a button); muted, not-allowed, no hover
 - **selected**: `aria-current` = `true`: Section now at the top of the view
-
-Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
 - A <nav> with its own aria-label, so screen readers tell it apart from the main navigation.
 - With @adtrue/js the link of the section at the top of the view gets aria-current="true"; the current link is filled and has a 2px bar, not colour alone.
 - Every section is a heading-labelled region (at-card with aria-labelledby, or a section with an h2) with the id the link points to.
+- MUST: `.at-section-nav__link[aria-disabled="true"]` has `role` — a disabled link has role="link" (or its own role) and no href (state-debt §5) (AT-ARIA-01)
 - MUST: `.at-section-nav` has `aria-label` or `aria-labelledby` — section nav needs a name (aria-label) (AT-ARIA-01)
 
 ## Without JavaScript
@@ -11467,9 +11679,9 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "onChange" | "d
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Colour cannot be picked; muted
 
-Missing states: disabled, readonly (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: readonly (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -14146,10 +14358,11 @@ Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying 
 
 ## States
 
+- **empty**: `at-empty`: No data, or the filter left nothing: at-empty inside the data region
 - **custom**: `aria-sort` = `none` / `ascending` / `descending`: Sort state of a column
 - **selected**: `aria-selected` = `true`: Selected row (set by JS)
 
-Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -14798,6 +15011,15 @@ A list of actions opened from a button; built on <details> so it works without J
     <button class="at-menu__item at-menu__item--danger" role="menuitem" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-trash"/></svg>Xoá màn hình</button>
   </div>
 </details>
+<details class="at-menu" data-at-menu open>
+  <summary class="at-menu__trigger at-btn" aria-haspopup="menu">Cột hiển thị<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-down"/></svg></summary>
+  <div class="at-menu__content" role="menu" aria-label="Cột hiển thị">
+    <button class="at-menu__item" role="menuitemcheckbox" type="button" aria-checked="true">Tên màn hình<svg class="at-icon at-menu__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+    <button class="at-menu__item" role="menuitemcheckbox" type="button" aria-checked="false">Vị trí<svg class="at-icon at-menu__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+    <button class="at-menu__item" role="menuitemcheckbox" type="button" aria-checked="true" aria-disabled="true">Mã màn hình (bắt buộc)<svg class="at-icon at-menu__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+    <button class="at-menu__item" role="menuitem" type="button" aria-disabled="true">Xuất CSV (cần quyền)</button>
+  </div>
+</details>
 ```
 
 ## React
@@ -14824,17 +15046,26 @@ export default function Example() {
 ### States (React)
 
 ```tsx
+import { Icon } from "@adtrue/icons";
 import { DropdownMenu, MenuItem, MenuLabel, MenuSeparator } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <DropdownMenu label="Mở sẵn" defaultOpen>
-      <MenuLabel>Màn hình</MenuLabel>
-      <MenuItem href="#" icon="pencil">Sửa</MenuItem>
-      <MenuItem href="#" icon="download">Tải nhật ký</MenuItem>
-      <MenuSeparator />
-      <MenuItem danger icon="trash">Xoá màn hình</MenuItem>
-    </DropdownMenu>
+    <>
+      <DropdownMenu label="Mở sẵn" defaultOpen>
+        <MenuLabel>Màn hình</MenuLabel>
+        <MenuItem href="#" icon="pencil">Sửa</MenuItem>
+        <MenuItem href="#" icon="download">Tải nhật ký</MenuItem>
+        <MenuSeparator />
+        <MenuItem danger icon="trash">Xoá màn hình</MenuItem>
+      </DropdownMenu>
+      <DropdownMenu label="Cột hiển thị" defaultOpen>
+        <MenuItem role="menuitemcheckbox" aria-checked="true">Tên màn hình<Icon name="check" size={16} className="at-menu__check" /></MenuItem>
+        <MenuItem role="menuitemcheckbox" aria-checked="false">Vị trí<Icon name="check" size={16} className="at-menu__check" /></MenuItem>
+        <MenuItem role="menuitemcheckbox" aria-checked="true" aria-disabled="true">Mã màn hình (bắt buộc)<Icon name="check" size={16} className="at-menu__check" /></MenuItem>
+        <MenuItem aria-disabled="true">Xuất CSV (cần quyền)</MenuItem>
+      </DropdownMenu>
+    </>
   );
 }
 ```
@@ -14855,19 +15086,20 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onToggle">` (passed to 
 ## Variants
 
 - Modifiers: `at-menu--end`
-- Elements: `at-menu__trigger`, `at-menu__content`, `at-menu__item`, `at-menu__label`, `at-menu__separator`
+- Elements: `at-menu__trigger`, `at-menu__content`, `at-menu__item`, `at-menu__label`, `at-menu__separator`, `at-menu__check`
 - Also: `at-menu__item--danger`
 
 ## States
 
+- **selected**: `aria-checked` = `true`: menuitemcheckbox / menuitemradio that is on: a check mark (at-menu__check) at the end
+- **disabled**: `aria-disabled` = `true`: Cannot be used: aria-disabled="true" and no href on a link (disabled on a button); muted, not-allowed, no hover
 - **expanded**: `open`: Menu is open (details)
 - **expanded**: `aria-expanded` = `true` / `false`: Set on the trigger by JS
-
-Missing states: disabled, selected (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
 - Arrow Up/Down, Home/End and type-ahead move between items; Esc closes and returns focus to the trigger.
+- MUST: `.at-menu__item[aria-disabled="true"]` has `role` — a disabled link has role="link" (or its own role) and no href (state-debt §5) (AT-ARIA-01)
 - MUST: `.at-menu__trigger` has `aria-haspopup` — trigger needs aria-haspopup=menu (AT-ARIA-01)
 - MUST: `.at-menu__content` has `role`, `aria-label` or `aria-labelledby` — menu needs role=menu and a name (AT-ARIA-01)
 - MUST: `.at-menu__item` has `role` — menu items need role=menuitem (AT-ARIA-01)
@@ -15569,7 +15801,7 @@ Switch between sections of one page; without JS each tab is a link.
 ### States
 
 ```html
-<div class="at-tabs" data-at-tabs><nav class="at-tabs__list" aria-label="Chi tiết màn hình"><a class="at-tabs__tab" href="?tab=0" data-at-tab="tb2-0" aria-current="page">Một</a><a class="at-tabs__tab" href="?tab=1" data-at-tab="tb2-1">Hai</a></nav><section class="at-tabs__panel" id="tb2-0" aria-label="Một"><p>Nội dung tab Một.</p></section><section class="at-tabs__panel" id="tb2-1" aria-label="Hai" hidden><p>Nội dung tab Hai.</p></section></div>
+<div class="at-tabs" data-at-tabs><nav class="at-tabs__list" aria-label="Chi tiết màn hình"><a class="at-tabs__tab" href="?tab=0" data-at-tab="tb2-0" aria-current="page">Một</a><a class="at-tabs__tab" href="?tab=1" data-at-tab="tb2-1">Hai</a><a class="at-tabs__tab" role="link" aria-disabled="true">Ba (sắp có)</a></nav><section class="at-tabs__panel" id="tb2-0" aria-label="Một"><p>Nội dung tab Một.</p></section><section class="at-tabs__panel" id="tb2-1" aria-label="Hai" hidden><p>Nội dung tab Hai.</p></section></div>
 ```
 
 ### Tabs in a toolbar
@@ -15613,6 +15845,7 @@ export default function Example() {
       <TabList aria-label="Chi tiết màn hình">
         <Tab value="tb2-0" href="?tab=0">Một</Tab>
         <Tab value="tb2-1" href="?tab=1">Hai</Tab>
+        <a className="at-tabs__tab" role="link" aria-disabled="true">Ba (sắp có)</a>
       </TabList>
       <TabPanel value="tb2-0" aria-label="Một"><p>Nội dung tab Một.</p></TabPanel>
       <TabPanel value="tb2-1" aria-label="Hai"><p>Nội dung tab Hai.</p></TabPanel>
@@ -15663,14 +15896,14 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
+- **disabled**: `aria-disabled` = `true`: Cannot be used: aria-disabled="true" and no href on a link (disabled on a button); muted, not-allowed, no hover
 - **selected**: `aria-current` = `page`: Active tab without JS
 - **selected**: `aria-selected` = `true` / `false`: Active tab with JS
-
-Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
 - With JS: role=tablist/tab/tabpanel, aria-selected, roving tabindex, Arrow Left/Right, Home/End.
+- MUST: `.at-tabs__tab[aria-disabled="true"]` has `role` — a disabled link has role="link" (or its own role) and no href (state-debt §5) (AT-ARIA-01)
 - MUST: `.at-tabs__list` has `aria-label` or `aria-labelledby` — tab list needs a name (AT-ARIA-01)
 
 ## Without JavaScript
@@ -15836,9 +16069,9 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Option cannot be picked; muted
 
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -15882,7 +16115,7 @@ Main navigation on phones: up to five links fixed to the bottom edge, hidden fro
 ### Another item current, long badge
 
 ```html
-<nav class="at-bottom-nav" aria-label="Điều hướng chính"><a class="at-bottom-nav__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-dashboard"/></svg><span class="at-bottom-nav__label">Tổng quan</span></a><a class="at-bottom-nav__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg><span class="at-bottom-nav__label">Màn hình</span><span class="at-bottom-nav__badge">99+</span></a><a class="at-bottom-nav__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-photo-video"/></svg><span class="at-bottom-nav__label">Media</span></a><a class="at-bottom-nav__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chart-bar"/></svg><span class="at-bottom-nav__label">Báo cáo</span></a><a class="at-bottom-nav__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dots"/></svg><span class="at-bottom-nav__label">Thêm</span></a></nav>
+<nav class="at-bottom-nav" aria-label="Điều hướng chính"><a class="at-bottom-nav__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-dashboard"/></svg><span class="at-bottom-nav__label">Tổng quan</span></a><a class="at-bottom-nav__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg><span class="at-bottom-nav__label">Màn hình</span><span class="at-bottom-nav__badge">99+</span></a><a class="at-bottom-nav__item" role="link" aria-disabled="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-photo-video"/></svg><span class="at-bottom-nav__label">Media</span></a><a class="at-bottom-nav__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chart-bar"/></svg><span class="at-bottom-nav__label">Báo cáo</span></a><a class="at-bottom-nav__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dots"/></svg><span class="at-bottom-nav__label">Thêm</span></a></nav>
 ```
 
 ### Inside the app shell
@@ -15973,7 +16206,7 @@ export default function Example() {
       items={[
         { href: "#", label: "Tổng quan", icon: "layout-dashboard" },
         { href: "#", label: "Màn hình", icon: "device-desktop", badge: "99+" },
-        { href: "#", label: "Media", icon: "photo-video" },
+        { role: "link", "aria-disabled": "true", label: "Media", icon: "photo-video" },
         { href: "#", label: "Báo cáo", icon: "chart-bar", current: true },
         { href: "#", label: "Thêm", icon: "dots" },
       ]}
@@ -16061,15 +16294,15 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
+- **disabled**: `aria-disabled` = `true`: Cannot be used: aria-disabled="true" and no href on a link (disabled on a button); muted, not-allowed, no hover
 - **selected**: `aria-current` = `page`: The page the person is on.
-
-Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
 - A <nav> with an aria-label.
 - The current item has aria-current="page"; every item has a visible label, not only an icon.
 - Items are at least 44px tall.
+- MUST: `.at-bottom-nav__item[aria-disabled="true"]` has `role` — a disabled link has role="link" (or its own role) and no href (state-debt §5) (AT-ARIA-01)
 - MUST: `.at-bottom-nav` has `aria-label` or `aria-labelledby` — bottom nav needs a name (aria-label) (AT-ARIA-01)
 
 ## Without JavaScript
@@ -16490,15 +16723,14 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
-- No special states.
-
-Missing states: disabled, selected (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **selected**: `aria-current` = `page`: The current page
 
 ## Accessibility
 
 - Mark the current page with aria-current="page".
 - On the first page the previous control, and on the last page the next control, is an inert <span class="at-pagination__prev" aria-hidden="true"> (or __next) holding only the icon: no href, no label, not focusable. React's Pagination does this from page / count.
 - Page links keep the list's other query parameters (filters, sort): ?search=LED&page=2, not ?page=2. In React pass hrefFor.
+- MUST: `.at-pagination__prev[aria-disabled="true"], .at-pagination__next[aria-disabled="true"], .at-pagination__page[aria-disabled="true"]` has `role` — a disabled link has role="link" (or its own role) and no href (state-debt §5) (AT-ARIA-01)
 - MUST: `.at-pagination` has `aria-label` or `aria-labelledby` — pagination nav needs aria-label (AT-ARIA-01)
 - MUST: `a.at-pagination__prev, a.at-pagination__next` has `aria-label` — prev/next need aria-label (AT-ARIA-01)
 
@@ -16599,8 +16831,6 @@ Also accepts: `HTMLAttributes<HTMLOListElement>` (passed to the underlying eleme
 
 - **custom**: `data-state` = `complete` / `current` / `upcoming`: Step status
 - **selected**: `aria-current` = `step`: Current step
-
-Missing states: disabled (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -16932,9 +17162,8 @@ export default function Example() {
 
 ## States
 
-- No special states.
-
-Missing states: disabled, selected (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **disabled**: `aria-disabled` = `true`: An option shown but not choosable: "disabled": true in the items JSON; the arrow keys skip it
+- **selected**: `aria-selected` = `true`: The active option, set by the behavior while moving with the arrow keys
 
 ## Accessibility
 
@@ -16990,6 +17219,28 @@ Type to filter suggestions; diacritic-insensitive.
   <datalist id="cb-2-list"><option value="Vincôm Bà Triệu · LED 01"></option><option value="Aeon Tân Phú · Kiosk 03"></option><option value="Big C Đà Nẵng · LCD 12"></option><option value="Royal City · LCD 04"></option></datalist>
 </div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="cb-ro">Chỉ đọc</label>
+<div class="at-combobox" data-at-combobox>
+  <input class="at-input at-combobox__input" id="cb-ro" list="cb-ro-list" autocomplete="off" value="Aeon Tân Phú · Kiosk 03" readonly>
+  <datalist id="cb-ro-list"><option value="Aeon Tân Phú · Kiosk 03"></option><option value="Royal City · LCD 04"></option></datalist>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="cb-inv">Màn hình lỗi</label>
+<div class="at-combobox" data-at-combobox>
+  <input class="at-input at-combobox__input" id="cb-inv" list="cb-inv-list" autocomplete="off" value="Không có" aria-invalid="true" aria-describedby="cb-inv-e">
+  <datalist id="cb-inv-list"><option value="Aeon Tân Phú · Kiosk 03"></option></datalist>
+</div>
+<p class="at-field__error" id="cb-inv-e">Chọn một màn hình trong danh sách.</p>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="cb-dis">Đã khoá</label>
+<div class="at-combobox" data-at-combobox>
+  <input class="at-input at-combobox__input" id="cb-dis" list="cb-dis-list" autocomplete="off" value="Royal City · LCD 04" disabled>
+  <datalist id="cb-dis-list"><option value="Royal City · LCD 04"></option></datalist>
+</div>
+</div>
 ```
 
 ### Single value from a select
@@ -17032,10 +17283,25 @@ const options = ["Vincôm Bà Triệu · LED 01", "Aeon Tân Phú · Kiosk 03", 
 
 export default function Example() {
   return (
+    <>
     <div className="at-field">
       <label className="at-field__label" htmlFor="cb-2">Màn hình</label>
       <Combobox id="cb-2" options={options} placeholder="Gõ để tìm…" defaultValue="Aeon Tân Phú · Kiosk 03" />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="cb-ro">Chỉ đọc</label>
+      <Combobox id="cb-ro" options={["Aeon Tân Phú · Kiosk 03", "Royal City · LCD 04"]} defaultValue="Aeon Tân Phú · Kiosk 03" readOnly />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="cb-inv">Màn hình lỗi</label>
+      <Combobox id="cb-inv" options={["Aeon Tân Phú · Kiosk 03"]} defaultValue="Không có" aria-invalid="true" aria-describedby="cb-inv-e" />
+      <p className="at-field__error" id="cb-inv-e">Chọn một màn hình trong danh sách.</p>
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="cb-dis">Đã khoá</label>
+      <Combobox id="cb-dis" options={["Royal City · LCD 04"]} defaultValue="Royal City · LCD 04" disabled />
+    </div>
+    </>
   );
 }
 ```
@@ -17081,9 +17347,11 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
-Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -17093,7 +17361,7 @@ Missing states: disabled, readonly, loading, invalid (do not draw them yourself;
 
 ## Without JavaScript
 
-<input list> with a <datalist> gives native suggestions. A select.at-combobox__native stays a plain <select> and submits the same value.
+<input list> with a <datalist> gives native suggestions. A select.at-combobox__native stays a plain <select> and submits the same value. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.
 
 ## Common mistakes
 
@@ -17137,6 +17405,13 @@ Pick several values shown as tags; Backspace removes the last one.
   <select class="at-multiselect__native" id="ms-2" name="regions" multiple><option selected>Hà Nội</option><option>TP.HCM</option><option selected>Đà Nẵng</option><option>Cần Thơ</option><option>Hải Phòng</option></select>
 </div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="ms-3">Khu vực phát</label>
+<div class="at-multiselect" data-at-multiselect>
+  <select class="at-multiselect__native" id="ms-3" name="regions-required" multiple aria-invalid="true" aria-describedby="ms-3-error"><option>Hà Nội</option><option>TP.HCM</option><option>Đà Nẵng</option></select>
+</div>
+<p class="at-field__error" id="ms-3-error">Chọn ít nhất một khu vực.</p>
+</div>
 ```
 
 ## React
@@ -17168,10 +17443,17 @@ const options = ["Hà Nội", "TP.HCM", "Đà Nẵng", "Cần Thơ", "Hải Phò
 
 export default function Example() {
   return (
+    <>
     <div className="at-field">
       <label className="at-field__label" htmlFor="ms-2">Khu vực</label>
       <MultiSelect id="ms-2" label="Khu vực" name="regions" options={options} defaultValue={["Hà Nội", "Đà Nẵng"]} />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="ms-3">Khu vực phát</label>
+      <MultiSelect id="ms-3" label="Khu vực phát" name="regions-required" options={[{ label: "Hà Nội" }, { label: "TP.HCM" }, { label: "Đà Nẵng" }]} invalid aria-describedby="ms-3-error" />
+      <p className="at-field__error" id="ms-3-error">Chọn ít nhất một khu vực.</p>
+    </div>
+    </>
   );
 }
 ```
@@ -17188,6 +17470,8 @@ export default function Example() {
 | `value` | `string[]` | no |  |
 | `defaultValue` | `string[]` | no |  |
 | `onValueChange` | `(value: string[]) => void` | no |  |
+| `invalid` | `boolean` | no | Sets aria-invalid="true" on the native select; |
+| `"aria-describedby"` | `string` | no |  |
 
 ## Variants
 
@@ -17196,9 +17480,9 @@ export default function Example() {
 
 ## States
 
-- No special states.
+- **invalid**: `aria-invalid` = `true`: Wrong value: put aria-invalid and aria-describedby on the native select; the behavior mirrors them
 
-Missing states: disabled, readonly, loading, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: disabled, readonly, loading (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -17251,6 +17535,25 @@ dd/mm/yyyy date input with a calendar popup; weeks start on Monday.
   <input class="at-input at-datepicker__input" id="dp-2" type="date" name="start">
 </div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="dp-ro">Chỉ đọc</label>
+<div class="at-datepicker" data-at-datepicker>
+  <input class="at-input at-datepicker__input" id="dp-ro" type="date" name="start-ro" value="2026-12-24" readonly>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="dp-inv">Ngày lỗi</label>
+<div class="at-datepicker" data-at-datepicker>
+  <input class="at-input at-datepicker__input" id="dp-inv" type="date" value="2026-12-01" aria-invalid="true" aria-describedby="dp-inv-e">
+</div>
+<p class="at-field__error" id="dp-inv-e">Ngày bắt đầu phải sau hôm nay.</p>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="dp-dis">Đã khoá</label>
+<div class="at-datepicker" data-at-datepicker>
+  <input class="at-input at-datepicker__input" id="dp-dis" type="date" value="2026-12-24" disabled>
+</div>
+</div>
 ```
 
 ## React
@@ -17278,10 +17581,25 @@ import { DatePicker } from "@adtrue/react";
 
 export default function Example() {
   return (
+    <>
     <div className="at-field">
       <label className="at-field__label" htmlFor="dp-2">Ngày bắt đầu</label>
       <DatePicker id="dp-2" name="start" />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="dp-ro">Chỉ đọc</label>
+      <DatePicker id="dp-ro" name="start-ro" defaultValue="2026-12-24" readOnly />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="dp-inv">Ngày lỗi</label>
+      <DatePicker id="dp-inv" defaultValue="2026-12-01" aria-invalid="true" aria-describedby="dp-inv-e" />
+      <p className="at-field__error" id="dp-inv-e">Ngày bắt đầu phải sau hôm nay.</p>
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="dp-dis">Đã khoá</label>
+      <DatePicker id="dp-dis" defaultValue="2026-12-24" disabled />
+    </div>
+    </>
   );
 }
 ```
@@ -17310,9 +17628,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 ## States
 
-- No special states.
-
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
 ## Accessibility
 
@@ -17322,7 +17640,7 @@ Missing states: disabled, readonly, invalid (do not draw them yourself; report t
 
 ## Without JavaScript
 
-<input type="date"> with the browser's own picker; the value is ISO yyyy-mm-dd.
+<input type="date"> with the browser's own picker; the value is ISO yyyy-mm-dd. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.
 
 ## Common mistakes
 
@@ -17366,6 +17684,25 @@ HH:mm input with a stepped list (15 minutes by default).
   <input class="at-input at-timepicker__input" id="tp-2" type="time" name="time" value="08:00">
 </div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="tp-ro">Chỉ đọc</label>
+<div class="at-timepicker" data-at-timepicker data-step="15">
+  <input class="at-input at-timepicker__input" id="tp-ro" type="time" name="time-ro" value="08:00" readonly>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="tp-inv">Giờ lỗi</label>
+<div class="at-timepicker" data-at-timepicker data-step="15">
+  <input class="at-input at-timepicker__input" id="tp-inv" type="time" value="23:50" aria-invalid="true" aria-describedby="tp-inv-e">
+</div>
+<p class="at-field__error" id="tp-inv-e">Giờ phát phải trước 22:00.</p>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="tp-dis">Đã khoá</label>
+<div class="at-timepicker" data-at-timepicker data-step="15">
+  <input class="at-input at-timepicker__input" id="tp-dis" type="time" value="08:00" disabled>
+</div>
+</div>
 ```
 
 ## React
@@ -17393,10 +17730,25 @@ import { TimePicker } from "@adtrue/react";
 
 export default function Example() {
   return (
+    <>
     <div className="at-field">
       <label className="at-field__label" htmlFor="tp-2">Giờ phát</label>
       <TimePicker id="tp-2" name="time" defaultValue="08:00" />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tp-ro">Chỉ đọc</label>
+      <TimePicker id="tp-ro" name="time-ro" defaultValue="08:00" readOnly />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tp-inv">Giờ lỗi</label>
+      <TimePicker id="tp-inv" defaultValue="23:50" aria-invalid="true" aria-describedby="tp-inv-e" />
+      <p className="at-field__error" id="tp-inv-e">Giờ phát phải trước 22:00.</p>
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="tp-dis">Đã khoá</label>
+      <TimePicker id="tp-dis" defaultValue="08:00" disabled />
+    </div>
+    </>
   );
 }
 ```
@@ -17421,9 +17773,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 ## States
 
-- No special states.
-
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
 ## Accessibility
 
@@ -17433,7 +17785,7 @@ Missing states: disabled, readonly, invalid (do not draw them yourself; report t
 
 ## Without JavaScript
 
-<input type="time">.
+<input type="time">. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.
 
 ## Common mistakes
 
@@ -17479,6 +17831,30 @@ Pick start and end dates with presets (Today, 7 days, 30 days, This month).
   <label class="at-daterange__label" for="dr-2-to">Đến</label>
   <input class="at-input at-daterange__to" id="dr-2-to" type="date" name="to">
 </fieldset>
+<fieldset class="at-daterange" data-at-daterange>
+  <legend class="at-daterange__legend">Khoảng ngày (chỉ đọc)</legend>
+  <label class="at-daterange__label" for="dr-ro-from">Từ</label>
+  <input class="at-input at-daterange__from" id="dr-ro-from" type="date" name="from-ro" value="2026-12-01" readonly>
+  <label class="at-daterange__label" for="dr-ro-to">Đến</label>
+  <input class="at-input at-daterange__to" id="dr-ro-to" type="date" name="to-ro" value="2026-12-31" readonly>
+</fieldset>
+<div class="at-field">
+<fieldset class="at-daterange" data-at-daterange>
+  <legend class="at-daterange__legend">Khoảng ngày lỗi</legend>
+  <label class="at-daterange__label" for="dr-inv-from">Từ</label>
+  <input class="at-input at-daterange__from" id="dr-inv-from" type="date" name="from-inv" value="2026-12-31" aria-invalid="true" aria-describedby="dr-inv-e">
+  <label class="at-daterange__label" for="dr-inv-to">Đến</label>
+  <input class="at-input at-daterange__to" id="dr-inv-to" type="date" name="to-inv" value="2026-12-01" aria-invalid="true" aria-describedby="dr-inv-e">
+</fieldset>
+<p class="at-field__error" id="dr-inv-e">Ngày kết thúc phải sau ngày bắt đầu.</p>
+</div>
+<fieldset class="at-daterange" data-at-daterange>
+  <legend class="at-daterange__legend">Đã khoá</legend>
+  <label class="at-daterange__label" for="dr-dis-from">Từ</label>
+  <input class="at-input at-daterange__from" id="dr-dis-from" type="date" name="from-dis" value="2026-12-01" disabled>
+  <label class="at-daterange__label" for="dr-dis-to">Đến</label>
+  <input class="at-input at-daterange__to" id="dr-dis-to" type="date" name="to-dis" value="2026-12-31" disabled>
+</fieldset>
 ```
 
 ## React
@@ -17500,7 +17876,17 @@ export default function Example() {
 import { DateRangePicker } from "@adtrue/react";
 
 export default function Example() {
-  return <DateRangePicker id="dr-2" legend="Khoảng ngày" />;
+  return (
+    <>
+      <DateRangePicker id="dr-2" legend="Khoảng ngày" />
+      <DateRangePicker id="dr-ro" legend="Khoảng ngày (chỉ đọc)" nameFrom="from-ro" nameTo="to-ro" defaultValue={{ from: "2026-12-01", to: "2026-12-31" }} fieldProps={{ readOnly: true }} />
+      <div className="at-field">
+        <DateRangePicker id="dr-inv" legend="Khoảng ngày lỗi" nameFrom="from-inv" nameTo="to-inv" defaultValue={{ from: "2026-12-31", to: "2026-12-01" }} fieldProps={{ "aria-invalid": true, "aria-describedby": "dr-inv-e" }} />
+        <p className="at-field__error" id="dr-inv-e">Ngày kết thúc phải sau ngày bắt đầu.</p>
+      </div>
+      <DateRangePicker id="dr-dis" legend="Đã khoá" nameFrom="from-dis" nameTo="to-dis" defaultValue={{ from: "2026-12-01", to: "2026-12-31" }} fieldProps={{ disabled: true }} />
+    </>
+  );
 }
 ```
 
@@ -17520,6 +17906,7 @@ export default function Example() {
 | `lang` | `string` | no |  |
 | `pickLabel` | `string` | no |  |
 | `legendProps` | `HTMLAttributes<HTMLLegendElement>` | no |  |
+| `fieldProps` | `Pick<InputHTMLAttributes<HTMLInputElement>, "aria-describedby" \| "aria-invalid" \| "disabled" \| "readOnly">` | no | Attributes for both date fields: readOnly, disabled, aria-invalid, aria-describedby (state-debt §3). |
 
 Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue">` (passed to the underlying element).
 
@@ -17530,9 +17917,9 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue">
 
 ## States
 
-- No special states.
-
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
 ## Accessibility
 
@@ -17540,7 +17927,7 @@ Missing states: disabled, readonly, invalid (do not draw them yourself; report t
 
 ## Without JavaScript
 
-Two <input type="date"> fields (from, to).
+Two <input type="date"> fields (from, to). Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.
 
 ## Common mistakes
 
@@ -17918,9 +18305,9 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title" | "type">` (passed to t
 
 ## States
 
-- No special states.
+- **empty**: `at-empty`: No data, or the filter left nothing: at-empty inside the data region
 
-Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

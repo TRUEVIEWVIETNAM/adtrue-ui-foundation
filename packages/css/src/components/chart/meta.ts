@@ -86,7 +86,9 @@ export default defineComponent({
     "tiles"
   ],
   "requiredStates": ["empty", "skeleton", "error"],
-  "states": [],
+  "states": [
+    { "id": "empty", "attr": "at-empty", "meaning": "No data, or the filter left nothing: at-empty inside the data region" }
+  ],
   "parents": [],
   "examples": [
     {

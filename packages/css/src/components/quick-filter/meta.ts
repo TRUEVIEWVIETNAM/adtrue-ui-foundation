@@ -50,6 +50,7 @@ export default defineComponent({
     "more"
   ],
   "aria": [
+    { "selector": ".at-quick-filter__item[aria-disabled=\"true\"]", "requires": [], "forbids": ["href"], "message": "a disabled filter is a button, not a link with href (state-debt §5)" },
     {
       "selector": ".at-quick-filter",
       "requires": [
@@ -76,6 +77,7 @@ export default defineComponent({
     "at-quick-filter__item--empty"
   ],
   "states": [
+    { "id": "disabled", "attr": "disabled", "meaning": "A filter that cannot be picked (disabled on the button); muted, not-allowed, no hover" },
     {
       "id": "selected", "attr": "aria-current",
       "values": [

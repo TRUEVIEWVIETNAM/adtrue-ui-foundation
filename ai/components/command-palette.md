@@ -105,9 +105,8 @@ export default function Example() {
 
 ## States
 
-- No special states.
-
-Missing states: disabled, selected (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **disabled**: `aria-disabled` = `true`: An option shown but not choosable: "disabled": true in the items JSON; the arrow keys skip it
+- **selected**: `aria-selected` = `true`: The active option, set by the behavior while moving with the arrow keys
 
 ## Accessibility
 

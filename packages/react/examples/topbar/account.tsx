@@ -8,7 +8,7 @@ export default function Example() {
       <TopbarCrumb>
         <TopbarTitle>Công ty ATT Việt Nam</TopbarTitle>
         <TopbarSep aria-hidden="true">/</TopbarSep>
-        <TopbarCurrent>Màn hình</TopbarCurrent>
+        <TopbarCurrent aria-current="page">Màn hình</TopbarCurrent>
       </TopbarCrumb>
       <TopbarSpacer />
       <TopbarSearch href="#" label="Tìm nhanh" shortcut="⌘K" />

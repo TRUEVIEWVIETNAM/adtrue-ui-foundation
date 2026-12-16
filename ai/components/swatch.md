@@ -164,9 +164,9 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "onChange" | "d
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Colour cannot be picked; muted
 
-Missing states: disabled, readonly (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: readonly (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

@@ -101,10 +101,11 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## States
 
+- **disabled**: `disabled`: Cannot be changed; muted
 - **selected**: `checked`: Selected
 - **indeterminate**: `indeterminate`: Partly selected (set by JS)
 
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+Missing states: readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

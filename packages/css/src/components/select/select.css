@@ -51,11 +51,31 @@
   border-color: var(--at-color-danger);
   box-shadow: var(--at-shadow-focus-danger);
 }
+/* Warning / success (spec 2026-12-16-state-debt-design.md §3.2): a status border; the message under the field says why. */
+.at-select__control[data-validation="warning"] {
+  border-color: var(--at-color-warning);
+}
+.at-select__control[data-validation="success"] {
+  border-color: var(--at-color-success);
+}
 .at-select__control:disabled {
   background-color: var(--at-color-surface-subtle);
   border-color: var(--at-color-border);
   color: var(--at-color-text-muted);
   cursor: not-allowed;
+}
+/* Read-only (spec 2026-12-16-state-debt-design.md §3.1): readable and copyable, not editable; disabled wins. */
+.at-select__control[aria-readonly="true"]:not(:disabled) {
+  background-color: var(--at-color-bg-readonly);
+  border-color: transparent;
+  color: var(--at-color-text);
+  cursor: default;
+}
+.at-select__control[aria-readonly="true"]:not(:disabled):focus {
+  border-color: var(--at-color-primary);
+}
+.at-select:has(> .at-select__control[aria-readonly="true"]:not(:disabled))::after {
+  display: none;
 }
 .at-select--xs .at-select__control {
   min-height: var(--at-size-control-xs);

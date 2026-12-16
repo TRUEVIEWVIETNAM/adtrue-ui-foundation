@@ -1,14 +1,9 @@
 {
-  "bottom-nav": [
-    "disabled"
-  ],
   "chart": [
-    "empty",
     "skeleton",
     "error"
   ],
   "checkbox": [
-    "disabled",
     "readonly",
     "invalid"
   ],
@@ -17,50 +12,16 @@
     "invalid"
   ],
   "chip": [
-    "disabled",
     "readonly",
     "invalid"
-  ],
-  "color-scheme": [
-    "disabled"
   ],
   "combobox": [
-    "disabled",
-    "readonly",
-    "loading",
-    "invalid"
-  ],
-  "command-palette": [
-    "disabled",
-    "selected"
-  ],
-  "date-picker": [
-    "disabled",
-    "readonly",
-    "invalid"
-  ],
-  "date-range-picker": [
-    "disabled",
-    "readonly",
-    "invalid"
-  ],
-  "date-time-picker": [
-    "disabled",
-    "readonly",
-    "invalid"
+    "loading"
   ],
   "description-list": [
     "empty",
     "skeleton",
     "error"
-  ],
-  "dropdown-menu": [
-    "disabled",
-    "selected"
-  ],
-  "fieldset": [
-    "disabled",
-    "invalid"
   ],
   "file-upload": [
     "disabled",
@@ -68,15 +29,8 @@
     "loading",
     "invalid"
   ],
-  "form-field": [
-    "invalid"
-  ],
   "icon-button": [
-    "disabled",
     "loading"
-  ],
-  "input": [
-    "readonly"
   ],
   "list": [
     "empty",
@@ -91,41 +45,12 @@
     "skeleton",
     "error"
   ],
-  "month-picker": [
-    "disabled",
-    "readonly",
-    "invalid"
-  ],
   "multi-select": [
     "disabled",
     "readonly",
-    "loading",
-    "invalid"
-  ],
-  "number-input": [
-    "disabled",
-    "readonly",
-    "invalid"
-  ],
-  "pagination": [
-    "disabled",
-    "selected"
-  ],
-  "password-input": [
-    "disabled",
-    "readonly",
-    "invalid"
-  ],
-  "pin-input": [
-    "disabled",
-    "readonly",
-    "invalid"
-  ],
-  "quick-filter": [
-    "disabled"
+    "loading"
   ],
   "radio": [
-    "disabled",
     "readonly",
     "invalid"
   ],
@@ -134,7 +59,6 @@
     "invalid"
   ],
   "range-slider": [
-    "disabled",
     "readonly",
     "invalid"
   ],
@@ -144,28 +68,13 @@
     "error"
   ],
   "search": [
-    "disabled",
-    "readonly",
-    "loading",
-    "invalid"
-  ],
-  "section-nav": [
-    "disabled"
+    "loading"
   ],
   "segmented": [
-    "disabled",
     "readonly",
     "invalid"
   ],
-  "select": [
-    "disabled",
-    "readonly"
-  ],
-  "sidebar": [
-    "disabled"
-  ],
   "slider": [
-    "disabled",
     "readonly",
     "invalid"
   ],
@@ -174,49 +83,24 @@
     "skeleton",
     "error"
   ],
-  "stepper": [
-    "disabled"
-  ],
   "swatch": [
-    "disabled",
     "readonly"
   ],
   "switch": [
-    "disabled",
     "readonly",
     "invalid"
   ],
   "table": [
-    "empty",
     "skeleton",
     "error"
   ],
-  "tabs": [
-    "disabled"
-  ],
   "tags-input": [
-    "disabled",
-    "readonly",
-    "loading",
-    "invalid"
-  ],
-  "textarea": [
-    "disabled",
-    "readonly"
-  ],
-  "time-picker": [
-    "disabled",
-    "readonly",
-    "invalid"
+    "loading"
   ],
   "timeline": [
     "empty",
     "skeleton",
     "error"
-  ],
-  "topbar": [
-    "disabled",
-    "selected"
   ],
   "tree": [
     "empty",

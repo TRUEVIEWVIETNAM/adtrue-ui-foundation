@@ -33,11 +33,28 @@
   border-color: var(--at-color-danger);
   box-shadow: var(--at-shadow-focus-danger);
 }
+/* Warning / success (spec 2026-12-16-state-debt-design.md §3.2): a status border; the message under the field says why. */
+.at-textarea[data-validation="warning"] {
+  border-color: var(--at-color-warning);
+}
+.at-textarea[data-validation="success"] {
+  border-color: var(--at-color-success);
+}
 .at-textarea:disabled {
   background-color: var(--at-color-surface-subtle);
   border-color: var(--at-color-border);
   color: var(--at-color-text-muted);
   cursor: not-allowed;
+}
+/* Read-only (spec 2026-12-16-state-debt-design.md §3.1): readable and copyable, not editable; disabled wins. */
+.at-textarea[readonly]:not(:disabled) {
+  background-color: var(--at-color-bg-readonly);
+  border-color: transparent;
+  color: var(--at-color-text);
+  cursor: default;
+}
+.at-textarea[readonly]:not(:disabled):focus {
+  border-color: var(--at-color-primary);
 }
 @media (pointer: coarse) {
   .at-textarea {

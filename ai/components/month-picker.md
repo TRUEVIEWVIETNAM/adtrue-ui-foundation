@@ -45,6 +45,19 @@ mm/yyyy field with a 12-month grid; submits yyyy-mm.
   <input class="at-input at-monthpicker__input" id="mp-3" type="month" placeholder="yyyy-mm" pattern="[0-9]{4}-[0-9]{2}" value="2026-11" disabled>
 </div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="mp-ro">Chỉ đọc</label>
+<div class="at-monthpicker" data-at-monthpicker>
+  <input class="at-input at-monthpicker__input" id="mp-ro" type="month" placeholder="yyyy-mm" pattern="[0-9]{4}-[0-9]{2}" value="2026-11" readonly>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="mp-inv">Tháng lỗi</label>
+<div class="at-monthpicker" data-at-monthpicker>
+  <input class="at-input at-monthpicker__input" id="mp-inv" type="month" placeholder="yyyy-mm" pattern="[0-9]{4}-[0-9]{2}" value="2020-01" aria-invalid="true" aria-describedby="mp-inv-e">
+</div>
+<p class="at-field__error" id="mp-inv-e">Chỉ chọn được từ tháng này.</p>
+</div>
 ```
 
 ## React
@@ -83,6 +96,15 @@ export default function Example() {
         <label className="at-field__label" htmlFor="mp-3">Đã khoá</label>
         <MonthPicker id="mp-3" defaultValue="2026-11" disabled />
       </div>
+      <div className="at-field">
+        <label className="at-field__label" htmlFor="mp-ro">Chỉ đọc</label>
+        <MonthPicker id="mp-ro" defaultValue="2026-11" readOnly />
+      </div>
+      <div className="at-field">
+        <label className="at-field__label" htmlFor="mp-inv">Tháng lỗi</label>
+        <MonthPicker id="mp-inv" defaultValue="2020-01" aria-invalid="true" aria-describedby="mp-inv-e" />
+        <p className="at-field__error" id="mp-inv-e">Chỉ chọn được từ tháng này.</p>
+      </div>
     </>
   );
 }
@@ -111,9 +133,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 ## States
 
-- No special states.
-
-Missing states: disabled, readonly, invalid (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
 ## Accessibility
 
@@ -123,7 +145,7 @@ Missing states: disabled, readonly, invalid (do not draw them yourself; report t
 
 ## Without JavaScript
 
-<input type="month"> where supported; the value is yyyy-mm.
+<input type="month"> where supported; the value is yyyy-mm. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.
 
 ## Common mistakes
 

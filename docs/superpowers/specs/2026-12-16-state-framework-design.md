@@ -91,9 +91,9 @@ Ba state này nằm trong bảng để đủ bộ từ vựng, nhưng **không**
 
 | id | Markup | Nghĩa |
 |---|---|---|
-| `empty` | Phần tử con `at-empty-state` (hoặc biến thể nhỏ của component) đặt trong vùng dữ liệu | Không có dữ liệu, hoặc lọc ra không còn gì |
+| `empty` | Phần tử con `at-empty` (sửa ở bước 2: bản đầu ghi nhầm `at-empty`) (hoặc biến thể nhỏ của component) đặt trong vùng dữ liệu | Không có dữ liệu, hoặc lọc ra không còn gì |
 | `skeleton` | `aria-busy="true"` trên vùng dữ liệu + `at-skeleton` thay chỗ nội dung | Tải lần đầu |
-| `error` | Phần tử con `at-alert` màu danger (hoặc `at-empty-state` có nút "Thử lại") trong vùng dữ liệu | Tải lỗi |
+| `error` | Phần tử con `at-alert` màu danger (hoặc `at-empty` có nút "Thử lại") trong vùng dữ liệu | Tải lỗi |
 | `overflow` | Không có markup riêng; dùng ví dụ `longtext` mà mọi component đã có (`data-at-longtext`, harness đã hỗ trợ) | Chữ dài, nhiều dòng, số lớn |
 
 ### State riêng của component
