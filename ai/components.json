@@ -4018,6 +4018,716 @@
         "companions": []
       }
     },
+    "inline-edit": {
+      "group": "input",
+      "title": "Inline edit",
+      "root": "at-inline-edit",
+      "modifiers": [],
+      "elements": [
+        "value",
+        "edit",
+        "form",
+        "error"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "The pencil is a disabled button: the value cannot be changed now"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the input, with at-inline-edit__error linked by aria-describedby; the form stays open"
+        },
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the Save button while the value is being saved"
+        },
+        {
+          "id": "custom",
+          "attr": "data-state",
+          "values": [
+            "editing"
+          ],
+          "meaning": "Set by the behavior while the form is shown"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-inline-edit__edit",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "The pencil needs a name with the field and the value, e.g. \"Sửa Tên playlist: Khuyến mãi Tết\"."
+        },
+        {
+          "selector": ".at-inline-edit__form .at-input",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "The inline edit input needs a name (the field), e.g. aria-label=\"Tên playlist\"."
+        }
+      ],
+      "parents": [],
+      "behavior": "inline-edit",
+      "noJs": "The pencil is a link to the edit page; the form stays hidden (data-at-js-only).",
+      "files": {
+        "doc": "components/inline-edit.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "in-table.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "InlineEdit"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "description": "The saved value shown as text."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Name of the field, e.g. \"Tên playlist\": names the input and the pencil (\"Sửa Tên playlist: …\")."
+          },
+          {
+            "name": "editHref",
+            "type": "string",
+            "required": false,
+            "description": "The edit page: the pencil links there without JavaScript."
+          },
+          {
+            "name": "formAction",
+            "type": "string",
+            "required": false,
+            "description": "Where the form posts when there is no onSave."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onSave",
+            "type": "(value: string) => Promise<void> | void",
+            "required": false,
+            "description": "Saves the value; while pending Save is busy; a rejection shows its message and keeps the form open."
+          },
+          {
+            "name": "maxLength",
+            "type": "number",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "required",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "The pencil is a disabled button."
+          },
+          {
+            "name": "readOnly",
+            "type": "boolean",
+            "required": false,
+            "description": "Plain text, no pencil."
+          },
+          {
+            "name": "draft",
+            "type": "string",
+            "required": false,
+            "description": "Render the form open (e.g. after a failed post), with this text in the input."
+          },
+          {
+            "name": "error",
+            "type": "string",
+            "required": false,
+            "description": "Error under the input (aria-invalid); renders the form open."
+          },
+          {
+            "name": "errorId",
+            "type": "string",
+            "required": false,
+            "description": "Id of the error text (default generated)."
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "Save button busy (aria-busy); renders the form open."
+          },
+          {
+            "name": "valueProps",
+            "type": "HTMLAttributes<HTMLSpanElement> & Record<`data-${string}`, string>",
+            "required": false,
+            "description": "Props for the value text (at-inline-edit__value)."
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDivElement>, \"onChange\">"
+        ],
+        "companions": []
+      }
+    },
+    "transfer": {
+      "group": "input",
+      "title": "Transfer",
+      "root": "at-transfer",
+      "modifiers": [],
+      "elements": [
+        "legend",
+        "error",
+        "list",
+        "panes",
+        "pane",
+        "head",
+        "title",
+        "count",
+        "tools",
+        "search",
+        "all",
+        "item",
+        "empty",
+        "moves",
+        "arrow-x",
+        "arrow-y"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "The fieldset is disabled: nothing can move and nothing submits"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the fieldset, with an at-transfer__error linked by aria-describedby (\"Chọn ít nhất một màn hình\")"
+        },
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the fieldset while a remote search (data-at-remote) is on its way"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": "div.at-transfer",
+          "requires": [
+            "aria-labelledby"
+          ],
+          "message": "A transfer that is not a fieldset with a legend needs aria-labelledby."
+        }
+      ],
+      "parents": [],
+      "behavior": "transfer",
+      "noJs": "One list of real checkboxes in a fieldset: the ticked items are the selection and submit as name[].",
+      "files": {
+        "doc": "components/transfer.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Transfer"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "description": "Field name of the checkboxes, e.g. \"screens[]\"."
+          },
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true,
+            "description": "The legend."
+          },
+          {
+            "name": "items",
+            "type": "TransferItem[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "value",
+            "type": "string[]",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: string[]) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "titles",
+            "type": "[string, string]",
+            "required": false,
+            "description": "Pane titles (default \"Có thể chọn\", \"Đã chọn\")."
+          },
+          {
+            "name": "noun",
+            "type": "string",
+            "required": false,
+            "description": "Noun in the announcement \"Đã thêm 3 màn hình\" (default \"mục\")."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "error",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Error under the panes (aria-invalid on the fieldset)."
+          },
+          {
+            "name": "errorId",
+            "type": "string",
+            "required": false,
+            "description": "Id of the error text (default generated)."
+          },
+          {
+            "name": "remote",
+            "type": "boolean",
+            "required": false,
+            "description": "Remote search: no filtering in the browser, onSearch gets the query; replace items with the results."
+          },
+          {
+            "name": "onSearch",
+            "type": "(query: string, pane: \"source\" | \"target\") => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "aria-busy while remote results load."
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "labelProps",
+            "type": "(item: TransferItem) => Record<string, string> | undefined",
+            "required": false,
+            "description": "Props for an item's label text, by value (e.g. data-at-longtext)."
+          }
+        ],
+        "extends": [],
+        "companions": []
+      }
+    },
+    "tree-select": {
+      "group": "input",
+      "title": "Tree select",
+      "root": "at-tree-select",
+      "modifiers": [],
+      "elements": [
+        "control",
+        "tags",
+        "more",
+        "trigger",
+        "placeholder",
+        "content",
+        "search",
+        "empty"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "On the trigger (and the tree's checkboxes): the field cannot change"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the trigger: tags are readable, the popup does not open, tags have no remove button"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the trigger, with an at-field__error linked by aria-describedby"
+        },
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the content while remote results (data-at-remote) load"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-tree-select .at-tree",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "The tree in a tree select needs a name: without JS it is the field."
+        },
+        {
+          "selector": ".at-tree-select__trigger",
+          "requires": [
+            "role",
+            "aria-haspopup",
+            "aria-expanded"
+          ],
+          "message": "The tree select trigger needs role=\"combobox\", aria-haspopup=\"tree\" and aria-expanded."
+        }
+      ],
+      "parents": [],
+      "behavior": "tree-select",
+      "noJs": "The control (data-at-js-only) stays hidden; the checkbox tree sits on the page and submits the ticked leaves as name[].",
+      "files": {
+        "doc": "components/tree-select.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "TreeSelect"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "Id of the trigger: point the field's <label htmlFor> at it."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "description": "Field name of the leaf checkboxes, e.g. \"screens[]\"."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Names the tree and the search box (the visible label is the field's own <label>)."
+          },
+          {
+            "name": "items",
+            "type": "TreeSelectItem[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "value",
+            "type": "string[]",
+            "required": false,
+            "description": "Picked leaf values."
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: string[]) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "required": false,
+            "description": "Trigger text when nothing is picked (default \"Chọn…\")."
+          },
+          {
+            "name": "searchPlaceholder",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "invalid",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "\"aria-describedby\"",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "readOnly",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "remote",
+            "type": "boolean",
+            "required": false,
+            "description": "Remote search: no filtering in the browser, onSearch gets the query; replace items with the results."
+          },
+          {
+            "name": "onSearch",
+            "type": "(query: string) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "aria-busy on the popup while remote results load."
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [],
+        "companions": []
+      }
+    },
+    "cascader": {
+      "group": "input",
+      "title": "Cascader",
+      "root": "at-cascader",
+      "modifiers": [],
+      "elements": [
+        "legend",
+        "error",
+        "next",
+        "control",
+        "path",
+        "placeholder",
+        "content",
+        "column",
+        "option"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "On the fieldset: every level select and the control are disabled"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the level selects (native selects have no readonly): the control shows the path, the popup does not open"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the fieldset, with an at-cascader__error linked by aria-describedby; the control takes both"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-cascader select",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "Each level select of a cascader needs its own name (aria-label=\"Nhóm\")."
+        }
+      ],
+      "parents": [],
+      "behavior": "cascader",
+      "noJs": "One native select per level in a fieldset, each option of a deeper level grouped under its parent (optgroup) and marked data-parent; \"Nạp tầng tiếp\" (at-cascader__next) submits so the server can narrow the next level. With JS the selects and that button hide behind one control.",
+      "files": {
+        "doc": "components/cascader.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Cascader"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "description": "Base field name: level k submits as `${name}[k]`."
+          },
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true,
+            "description": "The legend."
+          },
+          {
+            "name": "levels",
+            "type": "string[]",
+            "required": true,
+            "description": "Name of each level (\"Ngành\", \"Nhóm\", \"Loại\"): one select per entry."
+          },
+          {
+            "name": "placeholders",
+            "type": "string[]",
+            "required": false,
+            "description": "Empty option of each level (default \"Chọn <level>\")."
+          },
+          {
+            "name": "items",
+            "type": "CascaderItem[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "value",
+            "type": "string[]",
+            "required": false,
+            "description": "The picked path, e.g. [\"retail\", \"supermarket\", \"convenience\"]."
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: string[]) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "readOnly",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "error",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Error under the field (aria-invalid on the fieldset)."
+          },
+          {
+            "name": "errorId",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "nextLabel",
+            "type": "string",
+            "required": false,
+            "description": "Label of the no-JS button that asks the server for the next level (default \"Nạp tầng tiếp\")."
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "legendProps",
+            "type": "Record<string, string>",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [],
+        "companions": []
+      }
+    },
     "skip-link": {
       "group": "layout",
       "title": "Skip link",

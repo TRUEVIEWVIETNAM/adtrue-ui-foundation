@@ -11,7 +11,7 @@ Every Ant Design and Carbon component and where it stands in AdTRUE UI. Before b
 | Typography.Link | ant | have | [link](../components/link.md) |
 | Typography.Paragraph | ant | have | [prose](../components/prose.md) |
 | Typography.Title | ant | dropped | Headings are covered by page-header, card__title and at-prose; no separate Title component. |
-| Typography (editable) | ant | 3b |  |
+| Typography (editable) | ant | have | [inline-edit](../components/inline-edit.md) |
 | Divider | ant | have | [divider](../components/divider.md) |
 | Flex | ant | have | [stack](../components/stack.md) |
 | Grid | ant | have | [grid](../components/grid.md) |
@@ -26,7 +26,7 @@ Every Ant Design and Carbon component and where it stands in AdTRUE UI. Before b
 | Steps | ant | have | [stepper](../components/stepper.md) |
 | Tabs | ant | have | [tabs](../components/tabs.md) |
 | AutoComplete | ant | have | [combobox](../components/combobox.md) |
-| Cascader | ant | 3b |  |
+| Cascader | ant | have | [cascader](../components/cascader.md) |
 | Checkbox | ant | have | [checkbox](../components/checkbox.md) |
 | ColorPicker | ant | 3d |  |
 | DatePicker | ant | have | [date-picker](../components/date-picker.md) |
@@ -44,8 +44,8 @@ Every Ant Design and Carbon component and where it stands in AdTRUE UI. Before b
 | Slider | ant | have | [slider](../components/slider.md) |
 | Switch | ant | have | [switch](../components/switch.md) |
 | TimePicker | ant | have | [time-picker](../components/time-picker.md) |
-| Transfer | ant | 3b |  |
-| TreeSelect | ant | 3b |  |
+| Transfer | ant | have | [transfer](../components/transfer.md) |
+| TreeSelect | ant | have | [tree-select](../components/tree-select.md) |
 | Upload | ant | have | [file-upload](../components/file-upload.md) |
 | Avatar | ant | have | [avatar](../components/avatar.md) |
 | Badge | ant | have | [badge](../components/badge.md) |

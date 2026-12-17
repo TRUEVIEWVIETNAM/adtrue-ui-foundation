@@ -18,6 +18,8 @@ Pick several values shown as tags; Backspace removes the last one.
 ## Do not use when
 
 - A few short options with room to show them all (use a checkbox group)
+- Options in a hierarchy (use tree-select)
+- Reviewing hundreds of picked items (use transfer)
 
 ## HTML
 

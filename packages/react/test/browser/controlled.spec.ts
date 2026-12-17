@@ -315,3 +315,35 @@ test("Popconfirm: pressing Enter again while busy does not confirm twice", async
   await page.keyboard.press("Enter");
   expect(await page.evaluate(() => window.__calls)).toBe(1);
 });
+
+test("InlineEdit: onSave rejects → the input is invalid, the form stays open, Save is not busy", async ({ page }) => {
+  await page.goto(fixture("inline-edit-save"));
+  await ready(page);
+  await page.locator(".at-inline-edit__edit").click();
+  await page.locator(".at-inline-edit__form input").fill("Khuyến mãi hè");
+  await page.keyboard.press("Enter");
+  const input = page.locator(".at-inline-edit__form input");
+  await expect(input).toHaveAttribute("aria-invalid", "true");
+  await expect(page.locator(".at-inline-edit__form")).toBeVisible();
+  await expect(page.locator('.at-inline-edit__form button[type="submit"]')).not.toHaveAttribute("aria-busy", "true");
+  await expect(page.locator(".at-inline-edit__error")).toHaveText("Tên đã tồn tại");
+});
+
+test("Transfer controlled: a move is reported and reverts when the parent keeps value", async ({ page }) => {
+  await page.goto(fixture("transfer-controlled"));
+  await ready(page);
+  await page.locator('.at-transfer__pane[data-pane="source"] .at-transfer__list .at-checkbox__input').first().check({ force: true });
+  await page.locator('[data-move="add"]').click();
+  await expect.poll(() => page.evaluate(() => window.__values.at(-1)?.length)).toBe(2);
+  await expect(page.locator('.at-transfer__pane[data-pane="target"] .at-transfer__item')).toHaveCount(1);
+});
+
+test("TreeSelect controlled: a tick is reported and reverts when the parent keeps value", async ({ page }) => {
+  await page.goto(fixture("tree-select-controlled"));
+  await ready(page);
+  await page.locator(".at-tree-select__trigger").click();
+  await page.locator(".at-tree-select .at-tree__item:has(> .at-tree__group) > .at-tree__check").nth(1).check({ force: true });
+  await expect.poll(() => page.evaluate(() => window.__values.at(-1))).toEqual(["royal", "landmark"]);
+  await expect(page.locator(".at-tree-select .at-tag")).toHaveCount(1);
+  await expect(page.locator(".at-tree-select .at-tag")).toContainText("Royal City · LCD 04");
+});

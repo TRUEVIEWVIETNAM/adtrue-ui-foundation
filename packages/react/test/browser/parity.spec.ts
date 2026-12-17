@@ -24,6 +24,8 @@ const OPEN: Record<string, (page: Page) => Promise<void>> = {
   combobox: (p) => p.locator(".at-combobox__input").first().fill("a"),
   "time-picker": (p) => p.locator(".at-timepicker__input").first().click(),
   "multi-select": (p) => p.locator(".at-multiselect__input").first().click(),
+  "tree-select": (p) => p.locator(".at-tree-select__trigger").first().click(),
+  cascader: (p) => p.locator(".at-cascader__control").first().click(),
   tabs: (p) => p.locator(".at-tabs__tab").nth(1).click(),
 };
 

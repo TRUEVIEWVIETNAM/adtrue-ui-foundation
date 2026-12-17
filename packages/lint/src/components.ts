@@ -2,7 +2,7 @@ import { parseHTML } from "linkedom";
 import { allClasses, BANNED_STATE_MODIFIERS, components, satisfies, stateSpec, type ComponentMeta, type StateId } from "@adtrue/css/registry";
 
 export interface ComponentFinding {
-  ruleId: "AT-CLASS-01" | "AT-STATE-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01" | "AT-TOPBAR-01" | "AT-TABS-01" | "AT-DEPRECATED-01" | "AT-LINK-01" | "AT-TEXT-01" | "AT-RESULT-01";
+  ruleId: "AT-CLASS-01" | "AT-STATE-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01" | "AT-TOPBAR-01" | "AT-TABS-01" | "AT-DEPRECATED-01" | "AT-LINK-01" | "AT-TEXT-01" | "AT-RESULT-01" | "AT-INLINE-EDIT-01";
   offset: number;
   message?: string;
   fix?: string;
@@ -176,6 +176,7 @@ export function checkStructure(source: string, opts: { nesting: boolean } = { ne
   checkLinks(document, pos, out);
   checkText(document, pos, out);
   checkResult(document, pos, out);
+  checkInlineEdit(document, pos, out);
   if (!opts.nesting) return out;
   for (const el of document.querySelectorAll("[class*='at-']")) {
     for (const cls of [...el.classList].filter((x) => x.startsWith("at-"))) {
@@ -258,6 +259,13 @@ function checkResult(document: Document, pos: (el: Element) => number, out: Comp
   for (const r of document.querySelectorAll(".at-result")) {
     if (!r.querySelector(".at-result__title")) out.push({ ruleId: "AT-RESULT-01", offset: pos(r), message: "at-result needs an at-result__title saying what happened." });
     if (!r.querySelector(".at-result__actions :is(a, button)")) out.push({ ruleId: "AT-RESULT-01", offset: pos(r), message: "at-result needs at least one link or button in at-result__actions: a result always offers the next step." });
+  }
+}
+
+/** AT-INLINE-EDIT-01 (spec 2026-12-17-components-3b-design.md §4): an inline edit carries its own <form>, so it must not sit in another one. */
+function checkInlineEdit(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const r of document.querySelectorAll(".at-inline-edit")) {
+    if (r.parentElement?.closest("form")) out.push({ ruleId: "AT-INLINE-EDIT-01", offset: pos(r), message: "at-inline-edit has its own form and must not be inside another <form>: nested forms are invalid HTML and Save would submit the outer form. Move it out of the page form, or use a plain field in that form." });
   }
 }
 

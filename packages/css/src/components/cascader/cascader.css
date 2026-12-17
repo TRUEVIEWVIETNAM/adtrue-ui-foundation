@@ -1,0 +1,172 @@
+/* Cascader (spec 2026-12-17-components-3b-design.md §2): pick one leaf of a fixed, deep tree. */
+.at-cascader {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--at-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--at-font-sans);
+}
+.at-cascader__legend {
+  float: none;
+  width: auto;
+  margin-block-end: var(--at-space-2);
+  padding: 0;
+  color: var(--at-color-text);
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-sm);
+  overflow-wrap: anywhere;
+}
+/* Without JS: the level selects side by side. */
+.at-cascader > .at-select {
+  flex: 1 1 160px;
+  width: auto;
+}
+.at-cascader > [hidden] {
+  display: none;
+}
+.at-cascader__next {
+  flex: none;
+}
+.at-cascader__error {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--at-color-danger-light-text);
+  font-size: var(--at-font-size-xs);
+  line-height: var(--at-line-height-xs);
+}
+/* With JS: one control like at-select. */
+.at-cascader__control {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: var(--at-space-2);
+  min-width: 0;
+  height: var(--at-size-control-md);
+  margin: 0;
+  padding: 0 var(--at-space-3);
+  border: 1px solid var(--at-color-border-input);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text);
+  font: inherit;
+  font-size: var(--at-font-size-md);
+  text-align: start;
+  cursor: pointer;
+}
+.at-cascader__control:focus-visible,
+.at-cascader__control[aria-expanded="true"] {
+  border-color: var(--at-color-primary);
+  box-shadow: var(--at-shadow-focus);
+  outline: 2px solid transparent;
+}
+.at-cascader__control > .at-icon {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--at-color-text-muted);
+}
+/* A long path is cut at its start: the last item stays in view (the <bdi> keeps the text in reading order). */
+.at-cascader__path {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  direction: rtl;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.at-cascader__placeholder {
+  color: var(--at-color-text-muted);
+}
+.at-cascader__control[aria-invalid="true"] {
+  border-color: var(--at-color-danger);
+}
+.at-cascader__control:disabled {
+  background-color: var(--at-color-surface-subtle);
+  color: var(--at-color-text-muted);
+  cursor: not-allowed;
+}
+.at-cascader__control[aria-readonly="true"] {
+  border-color: transparent;
+  background-color: var(--at-color-bg-readonly);
+  cursor: default;
+}
+.at-cascader__control[aria-readonly="true"] > .at-icon {
+  visibility: hidden;
+}
+/* The popup: columns that open to the right. */
+.at-cascader__content {
+  box-sizing: border-box;
+  z-index: var(--at-z-dropdown);
+  display: flex;
+  max-width: calc(100vw - 16px);
+  overflow-x: auto;
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-md);
+  color: var(--at-color-text);
+}
+.at-cascader__content[hidden] {
+  display: none;
+}
+.at-cascader__column {
+  box-sizing: border-box;
+  flex: none;
+  min-width: 180px;
+  max-width: 280px;
+  max-height: 280px;
+  margin: 0;
+  padding: var(--at-space-1);
+  overflow-y: auto;
+  list-style: none;
+}
+.at-cascader__column + .at-cascader__column {
+  border-inline-start: 1px solid var(--at-color-border);
+}
+.at-cascader__option {
+  display: flex;
+  align-items: center;
+  gap: var(--at-space-2);
+  padding: var(--at-space-2) var(--at-space-3);
+  border-radius: var(--at-radius-sm);
+  font-size: var(--at-font-size-md);
+  line-height: var(--at-line-height-sm);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.at-cascader__option > .at-icon {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--at-color-text-muted);
+}
+.at-cascader__option:hover,
+.at-cascader__option[data-active] {
+  background-color: var(--at-color-surface-hover);
+}
+.at-cascader__option[aria-selected="true"] {
+  background-color: var(--at-color-surface-selected);
+  color: var(--at-color-primary-light-text);
+  font-weight: var(--at-font-weight-medium);
+}
+.at-cascader__option:focus-visible {
+  outline: 2px solid var(--at-color-primary);
+  outline-offset: -2px;
+}
+@media (forced-colors: active) {
+  .at-cascader__control,
+  .at-cascader__content {
+    border-color: CanvasText;
+  }
+  .at-cascader__option[aria-selected="true"] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}

@@ -21,10 +21,12 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "Danh sách phẳng (dùng list)"
+      "Danh sách phẳng (dùng list)",
+      "Chọn nhiều mục của cây trong một ô của form (dùng tree-select; cần rà lại danh sách đã chọn dài thì dùng transfer)"
     ],
     "en": [
-      "Flat lists (use list)"
+      "Flat lists (use list)",
+      "Picking several items of a tree in one form field (use tree-select; to review a long selection use transfer)"
     ]
   },
   "root": "at-tree",

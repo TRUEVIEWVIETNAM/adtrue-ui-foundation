@@ -1,0 +1,158 @@
+/* Transfer (spec 2026-12-17-components-3b-design.md §3): move items between "available" and "selected". */
+.at-transfer {
+  container-type: inline-size;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.at-transfer__legend {
+  /* Bootstrap / Tabler float legends left at full width: keep it a plain block. */
+  float: none;
+  width: auto;
+  margin-block-end: var(--at-space-2);
+  padding: 0;
+  color: var(--at-color-text);
+  font-size: var(--at-font-size-md);
+  overflow-wrap: anywhere;
+  font-weight: var(--at-font-weight-medium);
+  line-height: var(--at-line-height-sm);
+}
+.at-transfer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Without JS: one checkbox list, the ticked items are the selection. */
+.at-transfer > .at-transfer__list {
+  display: grid;
+  gap: var(--at-space-2);
+}
+.at-transfer > .at-transfer__list[hidden] {
+  display: none;
+}
+.at-transfer__panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--at-space-3);
+  align-items: stretch;
+}
+.at-transfer__pane {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+}
+.at-transfer__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--at-space-1) var(--at-space-2);
+  padding: var(--at-space-2) var(--at-space-3);
+  border-bottom: 1px solid var(--at-color-border);
+}
+.at-transfer__title {
+  margin: 0;
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-md);
+}
+.at-transfer__count {
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+.at-transfer__tools {
+  display: grid;
+  gap: var(--at-space-2);
+  padding: var(--at-space-2) var(--at-space-3);
+}
+.at-transfer__pane > .at-transfer__list {
+  box-sizing: border-box;
+  height: 320px;
+  overflow: auto;
+  padding: var(--at-space-1) var(--at-space-3) var(--at-space-2);
+  overscroll-behavior: contain;
+}
+.at-transfer__item {
+  padding-block: var(--at-space-1);
+}
+.at-transfer__item[hidden] {
+  display: none;
+}
+.at-transfer__item .at-checkbox__label {
+  overflow-wrap: anywhere;
+}
+.at-transfer__empty {
+  margin: 0;
+  padding: var(--at-space-2) var(--at-space-3) var(--at-space-3);
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+}
+.at-transfer__empty[hidden] {
+  display: none;
+}
+.at-transfer__moves {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--at-space-2);
+}
+.at-transfer__moves .at-btn {
+  white-space: nowrap;
+}
+.at-transfer__arrow-y {
+  display: none;
+}
+/* Busy: results of a remote search are on their way. */
+.at-transfer[aria-busy="true"] .at-transfer__pane > .at-transfer__list {
+  opacity: 0.6;
+  cursor: progress;
+}
+.at-transfer[aria-invalid="true"] .at-transfer__pane {
+  border-color: var(--at-color-danger);
+}
+.at-transfer:disabled .at-transfer__pane,
+.at-transfer[disabled] .at-transfer__pane {
+  background-color: var(--at-color-surface-subtle);
+  color: var(--at-color-text-muted);
+  cursor: not-allowed;
+}
+.at-transfer__error {
+  margin: var(--at-space-2) 0 0;
+  color: var(--at-color-danger-light-text);
+  font-size: var(--at-font-size-xs);
+  line-height: var(--at-line-height-xs);
+}
+.at-transfer__search {
+  width: 100%;
+}
+.at-transfer__all .at-checkbox__label {
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+}
+/* Narrow: the panes stack, the buttons point down and up. */
+@container (max-width: 640px) {
+  .at-transfer__panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .at-transfer__moves {
+    flex-direction: row;
+    justify-content: center;
+  }
+  .at-transfer__arrow-x {
+    display: none;
+  }
+  .at-transfer__arrow-y {
+    display: inline;
+  }
+}
+@media (forced-colors: active) {
+  .at-transfer__pane {
+    border-color: CanvasText;
+  }
+}

@@ -19,7 +19,7 @@ Sửa dùng cùng form với [Create](/scenarios/create/), chỉ khác là đã 
 - **Đặt tên nút lưu theo bản ghi.** "Lưu playlist" xác nhận thứ đang được lưu; "OK" hay "Gửi" thì không.
 - **Để nút Huỷ nhẹ nhàng.** Huỷ là link subtle gray để không tranh chỗ với nút lưu filled duy nhất.
 - **Hỏi trước khi bỏ thay đổi chưa lưu.** Mất mười phút sắp xếp vì một cú bấm nhầm là lỗi khó chịu nhất khi sửa.
-- **Chỉ sửa tại chỗ khi chỉ có một giá trị.** Đổi tên một ô ngay trên dòng thì được; nhiều ô cần form đầy đủ để kiểm tra và lưu ở một chỗ.
+- **Chỉ sửa tại chỗ khi chỉ có một giá trị.** Đổi tên một ô ngay trên dòng thì được, bằng [Inline edit](/components/inline-edit/); nhiều ô cần form đầy đủ để kiểm tra và lưu ở một chỗ.
 
 ## Nên và không nên
 

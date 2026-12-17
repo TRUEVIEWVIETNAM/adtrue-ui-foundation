@@ -520,6 +520,28 @@ Good:
 
 **Fix:** Write a title that says what happened and add the next step in at-result__actions.
 
+### AT-INLINE-EDIT-01: An inline edit is not inside another form
+
+**Level:** error
+
+An `at-inline-edit` MUST NOT be inside a `<form>`: it carries its own `at-inline-edit__form`.
+
+*Why:* Nested forms are invalid HTML. Browsers drop the inner form, so Save and Enter submit the outer form with every field on the page.
+
+Bad:
+
+```html
+<form method="post" action="/playlists/12"><div class="at-inline-edit" data-at-inline-edit><span class="at-inline-edit__value">Khuyến mãi Tết</span></div></form>
+```
+
+Good:
+
+```html
+<div class="at-inline-edit" data-at-inline-edit><span class="at-inline-edit__value">Khuyến mãi Tết</span></div>
+```
+
+**Fix:** Move the inline edit out of the page form, or edit the value as a normal field of that form.
+
 ## Icon
 
 ### AT-ICON-01: Icons are Tabler Icons; #at-icon names must be in the AdTRUE sprite

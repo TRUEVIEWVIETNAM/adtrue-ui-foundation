@@ -21,11 +21,9 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "Ít lựa chọn (dùng select / radio)"
-    ],
+      "Ít lựa chọn (dùng select / radio)", "Lựa chọn nhiều tầng mà người dùng đi theo từng tầng (dùng cascader)"],
     "en": [
-      "Few options (use select / radio)"
-    ]
+      "Few options (use select / radio)", "Options in several levels that people walk level by level (use cascader)"]
   },
   "root": "at-combobox",
   "mantine": "core/autocomplete",

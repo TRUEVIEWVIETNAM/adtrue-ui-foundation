@@ -20,11 +20,9 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "Hơn 15 lựa chọn hoặc cần tìm (dùng combobox)"
-    ],
+      "Hơn 15 lựa chọn hoặc cần tìm (dùng combobox)", "Lựa chọn nhiều tầng, chọn một mục cuối (dùng cascader)"],
     "en": [
-      "More than 15 options or search (use combobox)"
-    ]
+      "More than 15 options or search (use combobox)", "Options in several levels, picking one leaf (use cascader)"]
   },
   "root": "at-select",
   "mantine": "core/native-select",

@@ -94,6 +94,10 @@ import inlineLoadingMeta from "./inline-loading/meta";
 import resultMeta from "./result/meta";
 import toggletipMeta from "./toggletip/meta";
 import popconfirmMeta from "./popconfirm/meta";
+import inlineEditMeta from "./inline-edit/meta";
+import transferMeta from "./transfer/meta";
+import treeSelectMeta from "./tree-select/meta";
+import cascaderMeta from "./cascader/meta";
 import skipLinkMeta from "./skip-link/meta";
 import formActionsMeta from "./form-actions/meta";
 import metricMeta from "./metric/meta";
@@ -152,6 +156,10 @@ export const components: ComponentMeta[] = [
   resultMeta,
   toggletipMeta,
   popconfirmMeta,
+  inlineEditMeta,
+  transferMeta,
+  treeSelectMeta,
+  cascaderMeta,
   skipLinkMeta,
   formActionsMeta,
   metricMeta,

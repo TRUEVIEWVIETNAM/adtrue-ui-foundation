@@ -160,6 +160,11 @@ export const STATE_DEBT: Record<string, string[]> = debt;
 /** States whose styling comes from base.css or the native control, not the component's own CSS: English reason. */
 export const STYLED_ELSEWHERE: Record<string, Partial<Record<StateId, string>>> = {
   breadcrumb: { selected: "The current page is drawn by the at-breadcrumb__current element." },
+  "inline-edit": {
+    disabled: "The pencil is an at-icon-btn; .at-icon-btn:disabled draws it.",
+    invalid: "The input is an at-input; .at-input[aria-invalid=\"true\"] draws it.",
+    loading: "The Save button is an at-icon-btn; .at-icon-btn[aria-busy=\"true\"] draws it.",
+  },
   popconfirm: { loading: "The confirm button is an at-btn; .at-btn[aria-busy=\"true\"] draws it." },
   "dropdown-menu": { expanded: "The native <details> shows and hides the menu content; the open menu needs no style of its own." },
   "pin-input": {

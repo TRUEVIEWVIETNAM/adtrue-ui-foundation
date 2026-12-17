@@ -12,7 +12,7 @@ export interface CatalogRow {
 }
 
 /** Components added from step 3: each must have refs (catalog.test.ts). */
-export const STEP3_COMPONENTS: readonly string[] = ["link", "text", "inline-loading", "result", "toggletip", "popconfirm"];
+export const STEP3_COMPONENTS: readonly string[] = ["link", "text", "inline-loading", "result", "toggletip", "popconfirm", "inline-edit", "transfer", "tree-select", "cascader"];
 
 export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "Button", status: "have", adtrue: "button" },
@@ -21,7 +21,7 @@ export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "Typography.Link", status: "have", adtrue: "link" },
   { source: "ant", name: "Typography.Paragraph", status: "have", adtrue: "prose" },
   { source: "ant", name: "Typography.Title", status: "dropped", reason: { vi: "Tiêu đề đã có page-header, card__title và at-prose; không cần component Title riêng.", en: "Headings are covered by page-header, card__title and at-prose; no separate Title component." } },
-  { source: "ant", name: "Typography (editable)", status: "3b" },
+  { source: "ant", name: "Typography (editable)", status: "have", adtrue: "inline-edit" },
   { source: "ant", name: "Divider", status: "have", adtrue: "divider" },
   { source: "ant", name: "Flex", status: "have", adtrue: "stack" },
   { source: "ant", name: "Grid", status: "have", adtrue: "grid" },
@@ -36,7 +36,7 @@ export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "Steps", status: "have", adtrue: "stepper" },
   { source: "ant", name: "Tabs", status: "have", adtrue: "tabs" },
   { source: "ant", name: "AutoComplete", status: "have", adtrue: "combobox" },
-  { source: "ant", name: "Cascader", status: "3b" },
+  { source: "ant", name: "Cascader", status: "have", adtrue: "cascader" },
   { source: "ant", name: "Checkbox", status: "have", adtrue: "checkbox" },
   { source: "ant", name: "ColorPicker", status: "3d" },
   { source: "ant", name: "DatePicker", status: "have", adtrue: "date-picker" },
@@ -54,8 +54,8 @@ export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "Slider", status: "have", adtrue: "slider" },
   { source: "ant", name: "Switch", status: "have", adtrue: "switch" },
   { source: "ant", name: "TimePicker", status: "have", adtrue: "time-picker" },
-  { source: "ant", name: "Transfer", status: "3b" },
-  { source: "ant", name: "TreeSelect", status: "3b" },
+  { source: "ant", name: "Transfer", status: "have", adtrue: "transfer" },
+  { source: "ant", name: "TreeSelect", status: "have", adtrue: "tree-select" },
   { source: "ant", name: "Upload", status: "have", adtrue: "file-upload" },
   { source: "ant", name: "Avatar", status: "have", adtrue: "avatar" },
   { source: "ant", name: "Badge", status: "have", adtrue: "badge" },

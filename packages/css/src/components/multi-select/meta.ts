@@ -21,10 +21,14 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "Vài lựa chọn ngắn mà form còn chỗ để hiện hết (dùng nhóm checkbox)"
+      "Vài lựa chọn ngắn mà form còn chỗ để hiện hết (dùng nhóm checkbox)",
+      "Lựa chọn có nhiều tầng (dùng tree-select)",
+      "Cần rà lại hàng trăm mục đã chọn (dùng transfer)"
     ],
     "en": [
-      "A few short options with room to show them all (use a checkbox group)"
+      "A few short options with room to show them all (use a checkbox group)",
+      "Options in a hierarchy (use tree-select)",
+      "Reviewing hundreds of picked items (use transfer)"
     ]
   },
   "root": "at-multiselect",

@@ -18,6 +18,7 @@ The browser's native select with a theme-colored arrow.
 ## Do not use when
 
 - More than 15 options or search (use combobox)
+- Options in several levels, picking one leaf (use cascader)
 
 ## HTML
 

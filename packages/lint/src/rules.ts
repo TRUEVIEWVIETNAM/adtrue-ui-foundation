@@ -381,3 +381,17 @@ rules.push({
   exampleFile: "x.html",
 });
 ruleById.set("AT-RESULT-01", rules[rules.length - 1]);
+
+rules.push({
+  id: "AT-INLINE-EDIT-01",
+  level: "error",
+  category: "style",
+  title: "An inline edit is not inside another form",
+  statement: "An `at-inline-edit` MUST NOT be inside a `<form>`: it carries its own `at-inline-edit__form`.",
+  rationale: "Nested forms are invalid HTML. Browsers drop the inner form, so Save and Enter submit the outer form with every field on the page.",
+  bad: '<form method="post" action="/playlists/12"><div class="at-inline-edit" data-at-inline-edit><span class="at-inline-edit__value">Khuyến mãi Tết</span></div></form>',
+  good: '<div class="at-inline-edit" data-at-inline-edit><span class="at-inline-edit__value">Khuyến mãi Tết</span></div>',
+  fix: "Move the inline edit out of the page form, or edit the value as a normal field of that form.",
+  exampleFile: "x.html",
+});
+ruleById.set("AT-INLINE-EDIT-01", rules[rules.length - 1]);

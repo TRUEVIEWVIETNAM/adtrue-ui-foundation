@@ -18,6 +18,7 @@ Type to filter suggestions; diacritic-insensitive.
 ## Do not use when
 
 - Few options (use select / radio)
+- Options in several levels that people walk level by level (use cascader)
 
 ## HTML
 

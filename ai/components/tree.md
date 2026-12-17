@@ -18,6 +18,7 @@ Expandable hierarchy built on <details>.
 ## Do not use when
 
 - Flat lists (use list)
+- Picking several items of a tree in one form field (use tree-select; to review a long selection use transfer)
 
 ## HTML
 

@@ -183,6 +183,15 @@ describe("docs site build", () => {
     expect(h1("scenarios")).toBe("Scenarios");
   });
 
+  it("Forms allows inline edit of one value and links to the component (spec 2026-12-17-components-3b §4)", () => {
+    for (const f of ["ui-patterns/forms", "vi/ui-patterns/forms"]) {
+      const html = readFileSync(join(outRoot, f, "index.html"), "utf8");
+      expect(html, f).not.toContain("rather than turning text into an input in place");
+      expect(html, f).not.toContain("thay vì biến chữ thành ô nhập tại chỗ");
+      expect(html, f).toMatch(/href="[^"]*components\/inline-edit\/"/);
+    }
+  });
+
   it("Overflow content and Status indicators pages (spec 2026-12-17-missing-components §4.7–4.8): both locales, placed in the sidebar", () => {
     const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
     for (const [slug, title] of [["overflow-content", "Overflow content"], ["status-indicators", "Status indicators"]]) {
@@ -192,6 +201,17 @@ describe("docs site build", () => {
       const labels = [...doc(f).querySelectorAll("#starlight__sidebar a")].map((a) => norm(a.textContent ?? ""));
       expect(labels.indexOf("Overflow content"), f).toBe(labels.indexOf("Empty states") + 1);
       expect(labels.indexOf("Status indicators"), f).toBe(labels.indexOf("Notification messaging") + 1);
+    }
+  });
+
+  it("Common actions page (spec 2026-12-17-components-3b §5): both locales, right after Data tables, with the 17 standard labels", () => {
+    const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+    for (const f of ["ui-patterns/common-actions", "vi/ui-patterns/common-actions"]) {
+      expect(norm(doc(f).querySelector("h1")?.textContent ?? ""), f).toBe("Common actions");
+      const labels = [...doc(f).querySelectorAll("#starlight__sidebar a")].map((a) => norm(a.textContent ?? ""));
+      expect(labels.indexOf("Common actions"), f).toBe(labels.indexOf("Data tables & lists") + 1);
+      const text = doc(f).querySelector("main")?.textContent ?? "";
+      for (const label of ["Thêm", "Tạo", "Sửa", "Lưu", "Huỷ", "Xoá", "Gỡ", "Đóng", "Xuất", "Nhập", "Lọc", "Tìm", "Làm mới", "Đặt lại", "Nhân bản", "Chép", "Gửi duyệt"]) expect(text, `${f}: ${label}`).toContain(label);
     }
   });
 

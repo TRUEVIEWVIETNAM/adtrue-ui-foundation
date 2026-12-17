@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { Preset, PresetItem, SwatchPicker, SectionNav, SectionNavLink, QuickFilter, QuickFilterItem, QuickFilterMore, DropdownMenu, MenuItem, AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Metric, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction, MediaThumb, Link, Text, InlineLoading, Result } from "../src";
+import { Preset, PresetItem, SwatchPicker, SectionNav, SectionNavLink, QuickFilter, QuickFilterItem, QuickFilterMore, DropdownMenu, MenuItem, AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Metric, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction, MediaThumb, Link, Text, InlineLoading, Result, InlineEdit, Transfer, TreeSelect, Cascader } from "../src";
 import type { InputProps } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -779,5 +779,70 @@ describe("InlineLoading and Result (spec 2026-12-17-missing-components §4.3, §
     const p = renderToStaticMarkup(<Result processing title="Đang xử lý video" />);
     expect(p).toContain('role="status"');
     expect(p).toContain("at-spinner");
+  });
+});
+
+describe("InlineEdit (spec 2026-12-17-components-3b-design.md §4)", () => {
+  it("renders the value, a pencil link named with field and value, and a hidden JS-only form", () => {
+    const html = renderToStaticMarkup(<InlineEdit value="Khuyến mãi Tết" label="Tên playlist" editHref="/playlists/12/edit" formAction="/playlists/12/rename" name="name" />);
+    expect(html).toContain('<span class="at-inline-edit__value"');
+    expect(html).toContain('href="/playlists/12/edit"');
+    expect(html).toContain('aria-label="Sửa Tên playlist: Khuyến mãi Tết"');
+    expect(html).toMatch(/<form class="at-inline-edit__form"[^>]*hidden=""/);
+    expect(html).toContain('aria-label="Tên playlist"');
+  });
+  it("disabled: the pencil is a disabled button; readOnly: no pencil", () => {
+    expect(renderToStaticMarkup(<InlineEdit value="A" label="Tên" editHref="/e" disabled />)).toMatch(/<button[^>]*at-inline-edit__edit[^>]*disabled=""/);
+    expect(renderToStaticMarkup(<InlineEdit value="A" label="Tên" editHref="/e" readOnly />)).not.toContain("at-inline-edit__edit");
+  });
+});
+
+describe("Transfer (spec 2026-12-17-components-3b-design.md §3)", () => {
+  it("renders one named checkbox list in a fieldset; the picked items start ticked", () => {
+    const html = renderToStaticMarkup(<Transfer name="screens[]" label="Màn hình" items={[{ value: "a", label: "A" }, { value: "b", label: "B", disabled: true }]} defaultValue={["a"]} />);
+    expect(html).toMatch(/^<fieldset class="at-transfer" data-at-transfer="">/);
+    expect(html).toContain('<legend class="at-transfer__legend">Màn hình</legend>');
+    expect(html).toMatch(/name="screens\[\]" checked="" value="a"/);
+    expect(html).toMatch(/<input[^>]*disabled=""[^>]*value="b"|<input[^>]*value="b"[^>]*disabled=""/);
+  });
+  it("error links aria-describedby; loading sets aria-busy", () => {
+    const html = renderToStaticMarkup(<Transfer name="s" label="M" items={[]} error="Chọn một" errorId="e1" loading />);
+    expect(html).toContain('aria-invalid="true" aria-describedby="e1" aria-busy="true"');
+    expect(html).toContain('<p class="at-transfer__error" id="e1">Chọn một</p>');
+  });
+});
+
+describe("TreeSelect (spec 2026-12-17-components-3b-design.md §1)", () => {
+  const items = [{ value: "hn", label: "Hà Nội", children: [{ value: "a", label: "A" }, { value: "b", label: "B" }] }];
+  it("renders a JS-only combobox trigger and the checkbox tree with leaf counts", () => {
+    const html = renderToStaticMarkup(<TreeSelect id="t" name="s[]" label="Màn hình" items={items} defaultValue={["b"]} />);
+    expect(html).toMatch(/<div class="at-tree-select__control" data-at-js-only="" hidden="">/);
+    expect(html).toContain('role="combobox" aria-haspopup="tree" aria-expanded="false"');
+    expect(html).toContain('<ul class="at-tree" data-at-tree="" data-at-tree-check="" aria-label="Màn hình">');
+    expect(html).toContain('<span class="at-tree__count">2</span>');
+    expect(html).toMatch(/name="s\[\]" checked="" value="b"/);
+  });
+  it("readOnly and invalid go on the trigger; loading on the content", () => {
+    const html = renderToStaticMarkup(<TreeSelect id="t" name="s" label="M" items={items} readOnly invalid loading />);
+    expect(html).toContain('aria-readonly="true" aria-invalid="true"');
+    expect(html).toContain('<div class="at-tree-select__content" aria-busy="true">');
+  });
+});
+
+describe("Cascader (spec 2026-12-17-components-3b-design.md §2)", () => {
+  const items = [{ value: "retail", label: "Bán lẻ", children: [{ value: "supermarket", label: "Siêu thị" }] }, { value: "other", label: "Khác" }];
+  it("renders one named select per level, deeper options grouped by parent with data-parent", () => {
+    const html = renderToStaticMarkup(<Cascader name="industry" label="Ngành hàng" levels={["Ngành", "Nhóm"]} items={items} defaultValue={["retail"]} />);
+    expect(html).toMatch(/^<fieldset class="at-cascader" data-at-cascader="">/);
+    expect(html).toContain('<select class="at-select__control" name="industry[0]" aria-label="Ngành">');
+    expect(html).toContain('<option value="">Chọn ngành</option>');
+    expect(html).toContain('<optgroup label="Bán lẻ"><option value="supermarket" data-parent="retail">Siêu thị</option></optgroup>');
+    expect(html).toContain('<option value="retail" selected="">Bán lẻ</option>');
+    expect(html).toMatch(/<button class="at-btn at-btn--sm at-cascader__next"[^>]*type="submit"[^>]*>Nạp tầng tiếp<\/button>/);
+  });
+  it("readOnly marks each select; error sets aria-invalid on the fieldset", () => {
+    const html = renderToStaticMarkup(<Cascader name="i" label="N" levels={["Ngành"]} items={items} readOnly error="Sai" errorId="e" />);
+    expect(html).toContain('aria-invalid="true" aria-describedby="e"');
+    expect(html).toContain('aria-label="Ngành" aria-readonly="true"');
   });
 });
