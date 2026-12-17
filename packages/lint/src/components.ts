@@ -2,7 +2,7 @@ import { parseHTML } from "linkedom";
 import { allClasses, BANNED_STATE_MODIFIERS, components, satisfies, stateSpec, type ComponentMeta, type StateId } from "@adtrue/css/registry";
 
 export interface ComponentFinding {
-  ruleId: "AT-CLASS-01" | "AT-STATE-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01" | "AT-TOPBAR-01" | "AT-TABS-01";
+  ruleId: "AT-CLASS-01" | "AT-STATE-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01" | "AT-TOPBAR-01" | "AT-TABS-01" | "AT-DEPRECATED-01";
   offset: number;
   message?: string;
   fix?: string;
@@ -172,6 +172,7 @@ export function checkStructure(source: string, opts: { nesting: boolean } = { ne
   checkActions(document, pos, out);
   checkTopbar(document, text, pos, out);
   checkTabs(document, pos, out);
+  checkDeprecated(document, pos, out);
   if (!opts.nesting) return out;
   for (const el of document.querySelectorAll("[class*='at-']")) {
     for (const cls of [...el.classList].filter((x) => x.startsWith("at-"))) {
@@ -224,6 +225,20 @@ function checkActions(document: Document, pos: (el: Element) => number, out: Com
       out.push({ ruleId: "AT-ACTIONS-01", offset: pos(box), message: `${btns.length} buttons in .${cls}: keep one primary action and move the rest into an at-menu ("Thao tác").` });
     if (filled >= 2) out.push({ ruleId: "AT-ACTIONS-01", offset: pos(box), message: `${filled} filled buttons in .${cls}: one primary action per area.` });
   }
+}
+
+/** Deprecated modifiers that a rule of their own already reports with a better fix. */
+const DEPRECATED_HANDLED = new Set(["at-tabs--pills"]);
+
+/** AT-DEPRECATED-01: a modifier listed in a component's `deprecated` (spec 2026-12-16-state-debt-design.md §9). */
+function checkDeprecated(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const c of components)
+    for (const d of c.deprecated ?? []) {
+      const cls = `${c.root}--${d.modifier}`;
+      if (DEPRECATED_HANDLED.has(cls)) continue;
+      for (const el of document.querySelectorAll(`.${cls}`))
+        out.push({ ruleId: "AT-DEPRECATED-01", offset: pos(el), message: `${cls} is deprecated since ${d.since}: ${d.use.en}.` });
+    }
 }
 
 /** AT-TABS-01: tabs used as a range switch, a filter or buttons (pills, aria-pressed, inside role=group). */

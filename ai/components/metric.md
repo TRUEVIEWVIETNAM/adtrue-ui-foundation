@@ -34,6 +34,9 @@ One large figure with its label, total and change, placed in a card body.
 <section class="at-card" aria-labelledby="ms-2"><header class="at-card__header"><h2 class="at-card__title" id="ms-2">Giảm</h2></header><div class="at-card__body"><div class="at-metric"><p class="at-metric__label">Tỉ lệ phát đúng lịch</p><p class="at-metric__value">94,2%</p><p class="at-metric__delta at-metric__delta--down">-1,3 điểm so với tuần trước</p></div></div></section>
 <section class="at-card" aria-labelledby="ms-3"><header class="at-card__header"><h2 class="at-card__title" id="ms-3">Có tổng</h2></header><div class="at-card__body"><div class="at-metric"><p class="at-metric__label">Lịch chờ duyệt</p><p class="at-metric__value">2 <span class="at-metric__total">/ 142</span></p></div></div></section>
 <section class="at-card" aria-labelledby="ms-4"><header class="at-card__header"><h2 class="at-card__title" id="ms-4">Không có so sánh</h2></header><div class="at-card__body"><div class="at-metric at-metric--display"><p class="at-metric__label">Hoạt động trong ngày</p><p class="at-metric__value">1.032</p></div></div></section>
+<section class="at-card" aria-labelledby="ms-empty"><header class="at-card__header"><h2 class="at-card__title" id="ms-empty">Rỗng</h2></header><div class="at-card__body"><div class="at-empty"><p class="at-empty__title">Chưa có doanh thu</p><p class="at-empty__text">Số liệu hiện sau ngày phát đầu tiên.</p></div></div></section>
+<section class="at-card" aria-labelledby="ms-busy"><header class="at-card__header"><h2 class="at-card__title" id="ms-busy">Đang tải</h2></header><div class="at-card__body"><div class="at-skeleton-group" role="region" aria-busy="true" aria-label="Đang tải doanh thu"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></div></div></section>
+<section class="at-card" aria-labelledby="ms-err"><header class="at-card__header"><h2 class="at-card__title" id="ms-err">Lỗi tải</h2></header><div class="at-card__body"><div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được doanh thu</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div></div></section>
 </div>
 ```
 
@@ -69,7 +72,8 @@ export default function Example() {
 ### Up, down, with a total (React)
 
 ```tsx
-import { Card, CardBody, CardHeader, CardTitle, Grid, Metric } from "@adtrue/react";
+import { Card, CardBody, CardHeader, CardTitle, EmptyState, Grid, Metric, Skeleton, SkeletonGroup } from "@adtrue/react";
+import { LoadError } from "../_shared/data-states";
 
 export default function Example() {
   return (
@@ -78,6 +82,9 @@ export default function Example() {
       <Card aria-labelledby="ms-2"><CardHeader><CardTitle id="ms-2">Giảm</CardTitle></CardHeader><CardBody><Metric label="Tỉ lệ phát đúng lịch" value="94,2%" delta="-1,3 điểm so với tuần trước" trend="down" /></CardBody></Card>
       <Card aria-labelledby="ms-3"><CardHeader><CardTitle id="ms-3">Có tổng</CardTitle></CardHeader><CardBody><Metric label="Lịch chờ duyệt" value="2" total="/ 142" /></CardBody></Card>
       <Card aria-labelledby="ms-4"><CardHeader><CardTitle id="ms-4">Không có so sánh</CardTitle></CardHeader><CardBody><Metric display label="Hoạt động trong ngày" value="1.032" /></CardBody></Card>
+      <Card aria-labelledby="ms-empty"><CardHeader><CardTitle id="ms-empty">Rỗng</CardTitle></CardHeader><CardBody><EmptyState title="Chưa có doanh thu" description="Số liệu hiện sau ngày phát đầu tiên." /></CardBody></Card>
+      <Card aria-labelledby="ms-busy"><CardHeader><CardTitle id="ms-busy">Đang tải</CardTitle></CardHeader><CardBody><SkeletonGroup label="Đang tải doanh thu"><Skeleton variant="text" /><Skeleton variant="text" /></SkeletonGroup></CardBody></Card>
+      <Card aria-labelledby="ms-err"><CardHeader><CardTitle id="ms-err">Lỗi tải</CardTitle></CardHeader><CardBody><LoadError title="Không tải được doanh thu">Kiểm tra kết nối rồi thử lại.</LoadError></CardBody></Card>
     </Grid>
   );
 }
@@ -95,6 +102,30 @@ export default function Example() {
       <Card as="a" href="?status=pending"><Metric label="Khách hàng chờ duyệt" value="12" hint="Cần duyệt và gán công ty" /></Card>
       <Card as="a" href="?status=today"><Metric label="Lượt phát hôm nay" value="12.480" delta="+8% so với hôm qua" trend="up" hint="Cập nhật 5 phút trước" /></Card>
     </Grid>
+  );
+}
+```
+
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
   );
 }
 ```
@@ -121,9 +152,9 @@ Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "children">` (passed to the 
 
 ## States
 
-- No special states.
-
-Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **empty**: `at-empty`: No data: at-empty in the card body, in place of at-metric
+- **skeleton**: `at-skeleton`: Loading: a bar for the label and a block the height of the value, in the card body
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button in at-alert__body, in the card body, in place of at-metric
 
 ## Accessibility
 

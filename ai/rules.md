@@ -432,6 +432,28 @@ Good:
 
 **Fix:** Use a rule ID listed in ai/rules.md, or no ID to skip every rule on the next line.
 
+### AT-DEPRECATED-01: Deprecated modifiers still work but have a replacement
+
+**Level:** warn
+
+A modifier listed as deprecated in the component registry (`at-media--processing`, `at-media--error` since 1.22.0) SHOULD be replaced by what the registry names: state belongs in attributes such as `data-state`, not in classes.
+
+*Why:* Deprecated modifiers keep drawing for existing markup, but they will leave in a major version, and a state written as a class is invisible to assistive tech and to the state checks.
+
+Bad:
+
+```html
+<figure class="at-media at-media--error"><div class="at-media__frame"><span class="at-media__status" role="status">Lỗi file</span></div></figure>
+```
+
+Good:
+
+```html
+<figure class="at-media" data-state="error"><div class="at-media__frame"><span class="at-media__status" role="status">Lỗi file</span></div></figure>
+```
+
+**Fix:** Replace the modifier with what the message names (data-state on at-media).
+
 ## Icon
 
 ### AT-ICON-01: Icons are Tabler Icons; #at-icon names must be in the AdTRUE sprite

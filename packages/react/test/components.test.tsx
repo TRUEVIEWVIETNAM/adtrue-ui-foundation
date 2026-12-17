@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { Preset, PresetItem, SwatchPicker, SectionNav, SectionNavLink, QuickFilter, QuickFilterItem, QuickFilterMore, DropdownMenu, MenuItem, AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Metric, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction } from "../src";
+import { Preset, PresetItem, SwatchPicker, SectionNav, SectionNavLink, QuickFilter, QuickFilterItem, QuickFilterMore, DropdownMenu, MenuItem, AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Metric, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction, MediaThumb } from "../src";
 import type { InputProps } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -722,5 +722,13 @@ describe("Preset", () => {
     const html = renderToStaticMarkup(<Preset label="Ngày" size="sm" tiles inline><PresetItem values={{ days: ["6", "7"] }}>T7, CN</PresetItem></Preset>);
     expect(html).toContain('class="at-preset at-preset--sm at-preset--tiles at-preset--inline"');
     expect(html).toContain("&quot;days&quot;:[&quot;6&quot;,&quot;7&quot;]");
+  });
+});
+
+describe("MediaThumb state (state-debt §9)", () => {
+  it("status writes data-state, not the deprecated modifier", () => {
+    const html = renderToStaticMarkup(<MediaThumb status="error" />);
+    expect(html).toContain('data-state="error"');
+    expect(html).not.toContain("at-media--error");
   });
 });

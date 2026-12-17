@@ -1,7 +1,28 @@
-import { Button, DataTable, StatusDot, Table, TableBody, TableBulk, TableBulkCount, TableCaption, TableCell, TableColumnToggle, TableColumns, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableToolbar } from "@adtrue/react";
+import { Button, DataTable, EmptyState, Prose, Skeleton, StatusDot, Table, TableBody, TableBulk, TableBulkCount, TableCaption, TableCell, TableColumnToggle, TableColumns, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableToolbar } from "@adtrue/react";
+import type { ReactNode } from "react";
+import { LoadError } from "../_shared/data-states";
+
+function States({ caption, busy, children }: { caption: string; busy?: boolean; children: ReactNode }) {
+  return (
+    <DataTable>
+      <Table aria-busy={busy || undefined}>
+        <TableCaption className="at-sr-only">{caption}</TableCaption>
+        <TableHead>
+          <TableRow>
+            <TableHeaderCell>Chiến dịch</TableHeaderCell>
+            <TableHeaderCell>Trạng thái</TableHeaderCell>
+            <TableHeaderCell kind="num">Lượt phát</TableHeaderCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>{children}</TableBody>
+      </Table>
+    </DataTable>
+  );
+}
 
 export default function Example() {
   return (
+    <>
     <DataTable>
       <TableToolbar>
         <TableColumns legend="Hiện cột"><TableColumnToggle column="plays" label="Lượt phát" /></TableColumns>
@@ -47,5 +68,24 @@ export default function Example() {
         </TableBody>
       </Table>
     </DataTable>
+    <Prose><h3>Rỗng</h3></Prose>
+    <States caption="Chiến dịch đang chạy">
+      <TableRow><TableCell kind="empty" colSpan={3}><EmptyState title="Chưa có chiến dịch nào đang chạy" description="Chiến dịch sẽ hiện ở đây khi đến giờ phát." /></TableCell></TableRow>
+    </States>
+    <Prose><h3>Đang tải</h3></Prose>
+    <States caption="Chiến dịch đang chạy (đang tải)" busy>
+      {[0, 1, 2].map((i) => (
+        <TableRow key={i}>
+          <TableCell label="Chiến dịch"><Skeleton variant="text" /></TableCell>
+          <TableCell label="Trạng thái"><Skeleton variant="text" /></TableCell>
+          <TableCell kind="num" label="Lượt phát"><Skeleton variant="text" /></TableCell>
+        </TableRow>
+      ))}
+    </States>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <States caption="Chiến dịch đang chạy (lỗi tải)">
+      <TableRow><TableCell kind="empty" colSpan={3}><LoadError title="Không tải được danh sách chiến dịch">Kiểm tra kết nối rồi thử lại.</LoadError></TableCell></TableRow>
+    </States>
+    </>
   );
 }

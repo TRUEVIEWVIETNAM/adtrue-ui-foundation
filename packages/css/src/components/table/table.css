@@ -422,3 +422,11 @@
 .at-table tr[data-drop="inside"] > td {
   background-color: var(--at-color-primary-light);
 }
+/* A load error in the data region keeps the alert's own alignment (spec 2026-12-16-state-debt-design.md §8). */
+.at-table td.at-table__empty > .at-alert {
+  text-align: start;
+}
+/* Skeleton rows keep the height of text rows: the bar stays 12px, its margins fill one line box. */
+.at-table td > .at-skeleton--text {
+  margin-block: calc((1lh - var(--at-space-3)) / 2);
+}

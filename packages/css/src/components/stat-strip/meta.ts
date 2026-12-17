@@ -48,7 +48,11 @@ export default defineComponent({
     "at-stats__delta--down"
   ],
   "requiredStates": ["empty", "skeleton", "error"],
-  "states": [],
+  "states": [
+    { "id": "empty", "attr": "at-empty", "meaning": "No data: at-empty in place of the whole at-stats" },
+    { "id": "skeleton", "attr": "at-skeleton", "meaning": "Loading: aria-busy on at-stats; labels stay, at-skeleton in each value and delta (same height)" },
+    { "id": "error", "attr": "at-alert", "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole at-stats" }
+  ],
   "aria": [],
   "parents": [],
   "mistakes": [],

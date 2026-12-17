@@ -90,6 +90,30 @@ Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; b
 </tbody>
 </table>
 </div>
+<div class="at-prose"><h3>Rỗng</h3></div>
+<div class="at-table-wrap" data-at-table>
+<table class="at-table">
+<caption class="at-sr-only">Chiến dịch đang chạy</caption>
+<thead><tr><th scope="col">Chiến dịch</th><th scope="col">Trạng thái</th><th scope="col" class="at-table__num">Lượt phát</th></tr></thead>
+<tbody><tr><td class="at-table__empty" colspan="3"><div class="at-empty"><p class="at-empty__title">Chưa có chiến dịch nào đang chạy</p><p class="at-empty__text">Chiến dịch sẽ hiện ở đây khi đến giờ phát.</p></div></td></tr></tbody>
+</table>
+</div>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<div class="at-table-wrap" data-at-table>
+<table class="at-table" aria-busy="true">
+<caption class="at-sr-only">Chiến dịch đang chạy (đang tải)</caption>
+<thead><tr><th scope="col">Chiến dịch</th><th scope="col">Trạng thái</th><th scope="col" class="at-table__num">Lượt phát</th></tr></thead>
+<tbody><tr><td data-label="Chiến dịch"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td data-label="Trạng thái"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td class="at-table__num" data-label="Lượt phát"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td></tr><tr><td data-label="Chiến dịch"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td data-label="Trạng thái"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td class="at-table__num" data-label="Lượt phát"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td></tr><tr><td data-label="Chiến dịch"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td data-label="Trạng thái"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td class="at-table__num" data-label="Lượt phát"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td></tr></tbody>
+</table>
+</div>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<div class="at-table-wrap" data-at-table>
+<table class="at-table">
+<caption class="at-sr-only">Chiến dịch đang chạy (lỗi tải)</caption>
+<thead><tr><th scope="col">Chiến dịch</th><th scope="col">Trạng thái</th><th scope="col" class="at-table__num">Lượt phát</th></tr></thead>
+<tbody><tr><td class="at-table__empty" colspan="3"><div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được danh sách chiến dịch</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div></td></tr></tbody>
+</table>
+</div>
 ```
 
 ### Sticky first column (roles × permissions)
@@ -277,10 +301,31 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Button, DataTable, StatusDot, Table, TableBody, TableBulk, TableBulkCount, TableCaption, TableCell, TableColumnToggle, TableColumns, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableToolbar } from "@adtrue/react";
+import { Button, DataTable, EmptyState, Prose, Skeleton, StatusDot, Table, TableBody, TableBulk, TableBulkCount, TableCaption, TableCell, TableColumnToggle, TableColumns, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableToolbar } from "@adtrue/react";
+import type { ReactNode } from "react";
+import { LoadError } from "../_shared/data-states";
+
+function States({ caption, busy, children }: { caption: string; busy?: boolean; children: ReactNode }) {
+  return (
+    <DataTable>
+      <Table aria-busy={busy || undefined}>
+        <TableCaption className="at-sr-only">{caption}</TableCaption>
+        <TableHead>
+          <TableRow>
+            <TableHeaderCell>Chiến dịch</TableHeaderCell>
+            <TableHeaderCell>Trạng thái</TableHeaderCell>
+            <TableHeaderCell kind="num">Lượt phát</TableHeaderCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>{children}</TableBody>
+      </Table>
+    </DataTable>
+  );
+}
 
 export default function Example() {
   return (
+    <>
     <DataTable>
       <TableToolbar>
         <TableColumns legend="Hiện cột"><TableColumnToggle column="plays" label="Lượt phát" /></TableColumns>
@@ -326,6 +371,25 @@ export default function Example() {
         </TableBody>
       </Table>
     </DataTable>
+    <Prose><h3>Rỗng</h3></Prose>
+    <States caption="Chiến dịch đang chạy">
+      <TableRow><TableCell kind="empty" colSpan={3}><EmptyState title="Chưa có chiến dịch nào đang chạy" description="Chiến dịch sẽ hiện ở đây khi đến giờ phát." /></TableCell></TableRow>
+    </States>
+    <Prose><h3>Đang tải</h3></Prose>
+    <States caption="Chiến dịch đang chạy (đang tải)" busy>
+      {[0, 1, 2].map((i) => (
+        <TableRow key={i}>
+          <TableCell label="Chiến dịch"><Skeleton variant="text" /></TableCell>
+          <TableCell label="Trạng thái"><Skeleton variant="text" /></TableCell>
+          <TableCell kind="num" label="Lượt phát"><Skeleton variant="text" /></TableCell>
+        </TableRow>
+      ))}
+    </States>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <States caption="Chiến dịch đang chạy (lỗi tải)">
+      <TableRow><TableCell kind="empty" colSpan={3}><LoadError title="Không tải được danh sách chiến dịch">Kiểm tra kết nối rồi thử lại.</LoadError></TableCell></TableRow>
+    </States>
+    </>
   );
 }
 ```
@@ -501,6 +565,30 @@ export default function Example() {
 }
 ```
 
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
+  );
+}
+```
+
 ### Props of `Table`
 
 | Prop | Type | Required | Description |
@@ -521,11 +609,11 @@ Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying 
 
 ## States
 
+- **skeleton**: `at-skeleton`: Loading: aria-busy="true" on the data region, at-skeleton in the shape of the data (3 rows, same row height)
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button (at-btn--sm) in at-alert__body, in place of the data
 - **empty**: `at-empty`: No data, or the filter left nothing: at-empty inside the data region
 - **custom**: `aria-sort` = `none` / `ascending` / `descending`: Sort state of a column
 - **selected**: `aria-selected` = `true`: Selected row (set by JS)
-
-Missing states: skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

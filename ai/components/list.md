@@ -33,6 +33,12 @@ Rows with a title, meta and actions.
   <li class="at-list__item" role="option" aria-selected="true" tabindex="0"><div class="at-list__body"><span class="at-list__title">Đang chọn</span><span class="at-list__meta">12 video</span></div></li>
   <li class="at-list__item" role="option" aria-selected="false" tabindex="-1"><div class="at-list__body"><span class="at-list__title">Chưa chọn</span><span class="at-list__meta">4 video</span></div></li>
 </ul>
+<div class="at-prose"><h3>Rỗng</h3></div>
+<div class="at-empty"><p class="at-empty__title">Chưa có playlist nào</p><p class="at-empty__text">Tạo playlist để gom video phát theo lịch.</p></div>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<div class="at-skeleton-group" role="region" aria-busy="true" aria-label="Đang tải playlist"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></div>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được playlist</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div>
 ```
 
 ### Linked rows
@@ -71,14 +77,23 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { List, ListBody, ListItem, ListMeta, ListTitle } from "@adtrue/react";
+import { EmptyState, List, ListBody, ListItem, ListMeta, ListTitle, Prose, Skeleton, SkeletonGroup } from "@adtrue/react";
+import { LoadError } from "../_shared/data-states";
 
 export default function Example() {
   return (
+    <>
     <List role="listbox" aria-label="Chọn playlist">
       <ListItem role="option" aria-selected="true" tabIndex={0}><ListBody><ListTitle>Đang chọn</ListTitle><ListMeta>12 video</ListMeta></ListBody></ListItem>
       <ListItem role="option" aria-selected="false" tabIndex={-1}><ListBody><ListTitle>Chưa chọn</ListTitle><ListMeta>4 video</ListMeta></ListBody></ListItem>
     </List>
+    <Prose><h3>Rỗng</h3></Prose>
+    <EmptyState title="Chưa có playlist nào" description="Tạo playlist để gom video phát theo lịch." />
+    <Prose><h3>Đang tải</h3></Prose>
+    <SkeletonGroup label="Đang tải playlist"><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /></SkeletonGroup>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <LoadError title="Không tải được playlist">Kiểm tra kết nối rồi thử lại.</LoadError>
+    </>
   );
 }
 ```
@@ -106,6 +121,30 @@ export default function Example() {
 }
 ```
 
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
+  );
+}
+```
+
 ### Props of `List`
 
 No own props.
@@ -117,9 +156,10 @@ No own props.
 
 ## States
 
+- **empty**: `at-empty`: No data: at-empty in place of the whole list (an empty list means nothing to screen readers)
+- **skeleton**: `at-skeleton`: Loading: an at-skeleton-group (aria-busy) of text bars in place of the whole list (an empty list means nothing to screen readers)
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole list (an empty list means nothing to screen readers)
 - **selected**: `aria-selected` = `true`: Selected row in an interactive list
-
-Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

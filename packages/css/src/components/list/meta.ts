@@ -41,6 +41,9 @@ export default defineComponent({
   ],
   "requiredStates": ["empty", "skeleton", "error"],
   "states": [
+    { "id": "empty", "attr": "at-empty", "meaning": "No data: at-empty in place of the whole list (an empty list means nothing to screen readers)" },
+    { "id": "skeleton", "attr": "at-skeleton", "meaning": "Loading: an at-skeleton-group (aria-busy) of text bars in place of the whole list (an empty list means nothing to screen readers)" },
+    { "id": "error", "attr": "at-alert", "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole list (an empty list means nothing to screen readers)" },
     {
       "id": "selected", "attr": "aria-selected",
       "values": [

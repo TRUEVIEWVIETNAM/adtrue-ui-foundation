@@ -188,3 +188,12 @@
 .at-chart--tiles .at-chart-status-warning {
   --series-color: var(--at-color-warning);
 }
+/* Skeleton and load error in place of the canvas (spec 2026-12-16-state-debt-design.md §8). */
+.at-chart__empty > .at-skeleton--block {
+  flex: 1;
+  min-height: 160px;
+}
+.at-chart__empty > .at-alert {
+  align-self: stretch;
+  text-align: start;
+}

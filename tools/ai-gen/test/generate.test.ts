@@ -133,19 +133,17 @@ describe("states (spec 2026-12-16-state-framework)", () => {
     expect(md).toContain("## Missing today");
   });
 
-  it("component files name canonical states and list what is missing", () => {
-    // table still owes skeleton / error (batch 3); checkbox paid all its debt in batch 2.
-    expect(files["components/table.md"]).toContain("Missing states:");
-    expect(files["components/table.md"]).toContain("skeleton");
-    expect(files["components/input.md"]).not.toContain("Missing states:");
+  it("component files name canonical states; nothing is missing once the debt is paid (1.22.0)", () => {
+    expect(Object.entries(files).filter(([f, t]) => f.startsWith("components/") && t.includes("Missing states:")).map(([f]) => f)).toEqual([]);
+    expect(files["foundations/states.md"]).toMatch(/## Missing today\n\n- None\./);
+    expect(files["components/table.md"]).toContain("**skeleton**");
     expect(files["components/input.md"]).toContain("**readonly**");
     expect(files["components/input.md"]).toContain("**invalid**");
-    expect(files["components/button-group.md"]).not.toContain("Missing states:");
   });
 
   it("components.json carries state ids and missingStates", () => {
     const json = JSON.parse(files["components.json"]);
-    expect(json.components.table.missingStates).toContain("skeleton");
+    for (const [name, c] of Object.entries(json.components) as [string, { missingStates: string[] }][]) expect(c.missingStates, name).toEqual([]);
     expect(json.components.input.missingStates).toEqual([]);
     expect(json.components.input.states[0].id).toBeTruthy();
   });

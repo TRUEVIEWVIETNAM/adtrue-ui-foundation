@@ -546,6 +546,28 @@ Good:
 
 **Fix:** Use a rule ID listed in ai/rules.md, or no ID to skip every rule on the next line.
 
+### AT-DEPRECATED-01: Deprecated modifiers still work but have a replacement
+
+**Level:** warn
+
+A modifier listed as deprecated in the component registry (`at-media--processing`, `at-media--error` since 1.22.0) SHOULD be replaced by what the registry names: state belongs in attributes such as `data-state`, not in classes.
+
+*Why:* Deprecated modifiers keep drawing for existing markup, but they will leave in a major version, and a state written as a class is invisible to assistive tech and to the state checks.
+
+Bad:
+
+```html
+<figure class="at-media at-media--error"><div class="at-media__frame"><span class="at-media__status" role="status">Lỗi file</span></div></figure>
+```
+
+Good:
+
+```html
+<figure class="at-media" data-state="error"><div class="at-media__frame"><span class="at-media__status" role="status">Lỗi file</span></div></figure>
+```
+
+**Fix:** Replace the modifier with what the message names (data-state on at-media).
+
 ## Icon
 
 ### AT-ICON-01: Icons are Tabler Icons; #at-icon names must be in the AdTRUE sprite
@@ -11072,6 +11094,9 @@ One large figure with its label, total and change, placed in a card body.
 <section class="at-card" aria-labelledby="ms-2"><header class="at-card__header"><h2 class="at-card__title" id="ms-2">Giảm</h2></header><div class="at-card__body"><div class="at-metric"><p class="at-metric__label">Tỉ lệ phát đúng lịch</p><p class="at-metric__value">94,2%</p><p class="at-metric__delta at-metric__delta--down">-1,3 điểm so với tuần trước</p></div></div></section>
 <section class="at-card" aria-labelledby="ms-3"><header class="at-card__header"><h2 class="at-card__title" id="ms-3">Có tổng</h2></header><div class="at-card__body"><div class="at-metric"><p class="at-metric__label">Lịch chờ duyệt</p><p class="at-metric__value">2 <span class="at-metric__total">/ 142</span></p></div></div></section>
 <section class="at-card" aria-labelledby="ms-4"><header class="at-card__header"><h2 class="at-card__title" id="ms-4">Không có so sánh</h2></header><div class="at-card__body"><div class="at-metric at-metric--display"><p class="at-metric__label">Hoạt động trong ngày</p><p class="at-metric__value">1.032</p></div></div></section>
+<section class="at-card" aria-labelledby="ms-empty"><header class="at-card__header"><h2 class="at-card__title" id="ms-empty">Rỗng</h2></header><div class="at-card__body"><div class="at-empty"><p class="at-empty__title">Chưa có doanh thu</p><p class="at-empty__text">Số liệu hiện sau ngày phát đầu tiên.</p></div></div></section>
+<section class="at-card" aria-labelledby="ms-busy"><header class="at-card__header"><h2 class="at-card__title" id="ms-busy">Đang tải</h2></header><div class="at-card__body"><div class="at-skeleton-group" role="region" aria-busy="true" aria-label="Đang tải doanh thu"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></div></div></section>
+<section class="at-card" aria-labelledby="ms-err"><header class="at-card__header"><h2 class="at-card__title" id="ms-err">Lỗi tải</h2></header><div class="at-card__body"><div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được doanh thu</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div></div></section>
 </div>
 ```
 
@@ -11107,7 +11132,8 @@ export default function Example() {
 ### Up, down, with a total (React)
 
 ```tsx
-import { Card, CardBody, CardHeader, CardTitle, Grid, Metric } from "@adtrue/react";
+import { Card, CardBody, CardHeader, CardTitle, EmptyState, Grid, Metric, Skeleton, SkeletonGroup } from "@adtrue/react";
+import { LoadError } from "../_shared/data-states";
 
 export default function Example() {
   return (
@@ -11116,6 +11142,9 @@ export default function Example() {
       <Card aria-labelledby="ms-2"><CardHeader><CardTitle id="ms-2">Giảm</CardTitle></CardHeader><CardBody><Metric label="Tỉ lệ phát đúng lịch" value="94,2%" delta="-1,3 điểm so với tuần trước" trend="down" /></CardBody></Card>
       <Card aria-labelledby="ms-3"><CardHeader><CardTitle id="ms-3">Có tổng</CardTitle></CardHeader><CardBody><Metric label="Lịch chờ duyệt" value="2" total="/ 142" /></CardBody></Card>
       <Card aria-labelledby="ms-4"><CardHeader><CardTitle id="ms-4">Không có so sánh</CardTitle></CardHeader><CardBody><Metric display label="Hoạt động trong ngày" value="1.032" /></CardBody></Card>
+      <Card aria-labelledby="ms-empty"><CardHeader><CardTitle id="ms-empty">Rỗng</CardTitle></CardHeader><CardBody><EmptyState title="Chưa có doanh thu" description="Số liệu hiện sau ngày phát đầu tiên." /></CardBody></Card>
+      <Card aria-labelledby="ms-busy"><CardHeader><CardTitle id="ms-busy">Đang tải</CardTitle></CardHeader><CardBody><SkeletonGroup label="Đang tải doanh thu"><Skeleton variant="text" /><Skeleton variant="text" /></SkeletonGroup></CardBody></Card>
+      <Card aria-labelledby="ms-err"><CardHeader><CardTitle id="ms-err">Lỗi tải</CardTitle></CardHeader><CardBody><LoadError title="Không tải được doanh thu">Kiểm tra kết nối rồi thử lại.</LoadError></CardBody></Card>
     </Grid>
   );
 }
@@ -11133,6 +11162,30 @@ export default function Example() {
       <Card as="a" href="?status=pending"><Metric label="Khách hàng chờ duyệt" value="12" hint="Cần duyệt và gán công ty" /></Card>
       <Card as="a" href="?status=today"><Metric label="Lượt phát hôm nay" value="12.480" delta="+8% so với hôm qua" trend="up" hint="Cập nhật 5 phút trước" /></Card>
     </Grid>
+  );
+}
+```
+
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
   );
 }
 ```
@@ -11159,9 +11212,9 @@ Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "children">` (passed to the 
 
 ## States
 
-- No special states.
-
-Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **empty**: `at-empty`: No data: at-empty in the card body, in place of at-metric
+- **skeleton**: `at-skeleton`: Loading: a bar for the label and a block the height of the value, in the card body
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button in at-alert__body, in the card body, in place of at-metric
 
 ## Accessibility
 
@@ -12215,6 +12268,21 @@ A 24-hour timeline in lanes: each block is a playback slot placed by minute of t
   <div class="at-schedule__lane"><span class="at-schedule__label" id="ss-4">Khoảng trống</span><ul class="at-schedule__track" aria-labelledby="ss-4"><li class="at-schedule__block at-schedule__block--gap" style="--at-start: 360; --at-end: 480"><span class="at-schedule__time">06:00–08:00</span><span class="at-schedule__name">Chưa có lịch</span></li><li class="at-schedule__block" data-series="3" style="--at-start: 480; --at-end: 960"><span class="at-schedule__time">08:00–16:00</span><span class="at-schedule__name">Thông báo nội bộ</span></li></ul></div>
   <div class="at-schedule__lane"><span class="at-schedule__label" id="ss-5">Màu người dùng chọn</span><ul class="at-schedule__track" aria-labelledby="ss-5"><li class="at-schedule__block" style="--at-start: 600; --at-end: 900; --at-schedule-block: var(--at-color-category-5); --at-schedule-block-on: var(--at-color-category-on)"><span class="at-schedule__time">10:00–15:00</span><span class="at-schedule__name">Lịch khách hàng Aeon</span></li></ul></div>
 </div>
+<div class="at-prose"><h3>Rỗng</h3></div>
+<div class="at-schedule" data-ticks="1" role="region" aria-label="Lịch phát hôm nay (rỗng)" tabindex="0">
+  <div class="at-schedule__scale" aria-hidden="true"><span class="at-schedule__hour" style="--at-start: 0">00:00</span><span class="at-schedule__hour" style="--at-start: 180">03:00</span><span class="at-schedule__hour" style="--at-start: 360">06:00</span><span class="at-schedule__hour" style="--at-start: 540">09:00</span><span class="at-schedule__hour" style="--at-start: 720">12:00</span><span class="at-schedule__hour" style="--at-start: 900">15:00</span><span class="at-schedule__hour" style="--at-start: 1080">18:00</span><span class="at-schedule__hour" style="--at-start: 1260">21:00</span></div>
+  <div class="at-empty"><p class="at-empty__title">Chưa có lịch phát hôm nay</p><p class="at-empty__text">Thêm khối lịch để màn hình bắt đầu phát.</p></div>
+</div>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<div class="at-schedule" data-ticks="1" role="region" aria-label="Lịch phát hôm nay (đang tải)" tabindex="0">
+  <div class="at-schedule__scale" aria-hidden="true"><span class="at-schedule__hour" style="--at-start: 0">00:00</span><span class="at-schedule__hour" style="--at-start: 180">03:00</span><span class="at-schedule__hour" style="--at-start: 360">06:00</span><span class="at-schedule__hour" style="--at-start: 540">09:00</span><span class="at-schedule__hour" style="--at-start: 720">12:00</span><span class="at-schedule__hour" style="--at-start: 900">15:00</span><span class="at-schedule__hour" style="--at-start: 1080">18:00</span><span class="at-schedule__hour" style="--at-start: 1260">21:00</span></div>
+  <div class="at-skeleton-group" role="region" aria-busy="true" aria-label="Đang tải lịch phát"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></div>
+</div>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<div class="at-schedule" data-ticks="1" role="region" aria-label="Lịch phát hôm nay (lỗi tải)" tabindex="0">
+  <div class="at-schedule__scale" aria-hidden="true"><span class="at-schedule__hour" style="--at-start: 0">00:00</span><span class="at-schedule__hour" style="--at-start: 180">03:00</span><span class="at-schedule__hour" style="--at-start: 360">06:00</span><span class="at-schedule__hour" style="--at-start: 540">09:00</span><span class="at-schedule__hour" style="--at-start: 720">12:00</span><span class="at-schedule__hour" style="--at-start: 900">15:00</span><span class="at-schedule__hour" style="--at-start: 1080">18:00</span><span class="at-schedule__hour" style="--at-start: 1260">21:00</span></div>
+  <div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được lịch phát</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div>
+</div>
 ```
 
 ## React
@@ -12246,10 +12314,12 @@ export default function Example() {
 
 ```tsx
 import type { CSSProperties } from "react";
-import { Schedule, ScheduleBlock, ScheduleLane } from "@adtrue/react";
+import { EmptyState, Prose, Schedule, ScheduleBlock, ScheduleLane, Skeleton, SkeletonGroup } from "@adtrue/react";
+import { LoadError } from "../_shared/data-states";
 
 export default function Example() {
   return (
+    <>
     <Schedule ticks={1} label="Trạng thái khối lịch">
       <ScheduleLane label="Đã duyệt" labelId="ss-1">
         <ScheduleBlock start={480} end={720} series={1}>Khuyến mãi Tết</ScheduleBlock>
@@ -12268,6 +12338,37 @@ export default function Example() {
         <ScheduleBlock start={600} end={900} style={{ "--at-schedule-block": "var(--at-color-category-5)", "--at-schedule-block-on": "var(--at-color-category-on)" } as CSSProperties}>Lịch khách hàng Aeon</ScheduleBlock>
       </ScheduleLane>
     </Schedule>
+    <Prose><h3>Rỗng</h3></Prose>
+    <Schedule ticks={1} label="Lịch phát hôm nay (rỗng)"><EmptyState title="Chưa có lịch phát hôm nay" description="Thêm khối lịch để màn hình bắt đầu phát." /></Schedule>
+    <Prose><h3>Đang tải</h3></Prose>
+    <Schedule ticks={1} label="Lịch phát hôm nay (đang tải)"><SkeletonGroup label="Đang tải lịch phát"><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /></SkeletonGroup></Schedule>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <Schedule ticks={1} label="Lịch phát hôm nay (lỗi tải)"><LoadError title="Không tải được lịch phát">Kiểm tra kết nối rồi thử lại.</LoadError></Schedule>
+    </>
+  );
+}
+```
+
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
   );
 }
 ```
@@ -12290,10 +12391,11 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
+- **empty**: `at-empty`: No data: at-empty in the schedule grid under the hour scale
+- **skeleton**: `at-skeleton`: Loading: text bars under the hour scale
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button in at-alert__body, in the schedule grid under the hour scale
 - **custom**: `data-series` = `1` / `2` / `3` / `4` / `5` / `6` / `7` / `8`: Block colour: chart-N fill, chart-N-on text
 - **custom**: `data-ticks` = `1` / `3`: On at-schedule: a tick every hour or every 3 hours
-
-Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -12962,6 +13064,17 @@ Key figures in one frame separated by thin lines (mockup E).
   <div class="at-stats__item"><dt class="at-stats__label">Đạt kế hoạch phát</dt><dd class="at-stats__value">1,4%</dd><dd class="at-stats__delta at-stats__delta--down">223 / 15.442 lượt</dd></div>
   <div class="at-stats__item"><dt class="at-stats__label" data-at-longtext>Lỗi phát</dt><dd class="at-stats__value">0</dd><dd class="at-stats__delta">Không đổi</dd></div>
 </dl>
+<div class="at-prose"><h3>Rỗng</h3></div>
+<div class="at-empty"><p class="at-empty__title">Chưa có số liệu hôm nay</p><p class="at-empty__text">Số liệu cập nhật sau lượt phát đầu tiên trong ngày.</p></div>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<dl class="at-stats" aria-busy="true" aria-label="Đang tải số liệu hôm nay">
+  <div class="at-stats__item"><dt class="at-stats__label">Màn hình online</dt><dd class="at-stats__value"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd><dd class="at-stats__delta"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd></div>
+  <div class="at-stats__item"><dt class="at-stats__label">Phát thành công</dt><dd class="at-stats__value"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd><dd class="at-stats__delta"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd></div>
+  <div class="at-stats__item"><dt class="at-stats__label">Đạt kế hoạch phát</dt><dd class="at-stats__value"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd><dd class="at-stats__delta"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd></div>
+  <div class="at-stats__item"><dt class="at-stats__label">Lỗi phát</dt><dd class="at-stats__value"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd><dd class="at-stats__delta"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd></div>
+</dl>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được số liệu hôm nay</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div>
 ```
 
 ## React
@@ -12987,16 +13100,54 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Stat, StatDelta, StatLabel, StatStrip, StatTotal, StatValue } from "@adtrue/react";
+import { EmptyState, Prose, Skeleton, Stat, StatDelta, StatLabel, StatStrip, StatTotal, StatValue } from "@adtrue/react";
+import { LoadError } from "../_shared/data-states";
 
 export default function Example() {
   return (
+    <>
     <StatStrip>
       <Stat><StatLabel>Màn hình online</StatLabel><StatValue>2 <StatTotal>/ 43</StatTotal></StatValue><StatDelta trend="up">+1 so với hôm qua</StatDelta></Stat>
       <Stat><StatLabel>Phát thành công</StatLabel><StatValue>100%</StatValue><StatDelta>64 lượt phát</StatDelta></Stat>
       <Stat><StatLabel>Đạt kế hoạch phát</StatLabel><StatValue>1,4%</StatValue><StatDelta trend="down">223 / 15.442 lượt</StatDelta></Stat>
       <Stat><StatLabel data-at-longtext="">Lỗi phát</StatLabel><StatValue>0</StatValue><StatDelta>Không đổi</StatDelta></Stat>
     </StatStrip>
+    <Prose><h3>Rỗng</h3></Prose>
+    <EmptyState title="Chưa có số liệu hôm nay" description="Số liệu cập nhật sau lượt phát đầu tiên trong ngày." />
+    <Prose><h3>Đang tải</h3></Prose>
+    <StatStrip aria-busy aria-label="Đang tải số liệu hôm nay">
+        <Stat><StatLabel>Màn hình online</StatLabel><StatValue><Skeleton variant="text" /></StatValue><StatDelta><Skeleton variant="text" /></StatDelta></Stat>
+        <Stat><StatLabel>Phát thành công</StatLabel><StatValue><Skeleton variant="text" /></StatValue><StatDelta><Skeleton variant="text" /></StatDelta></Stat>
+        <Stat><StatLabel>Đạt kế hoạch phát</StatLabel><StatValue><Skeleton variant="text" /></StatValue><StatDelta><Skeleton variant="text" /></StatDelta></Stat>
+        <Stat><StatLabel>Lỗi phát</StatLabel><StatValue><Skeleton variant="text" /></StatValue><StatDelta><Skeleton variant="text" /></StatDelta></Stat>
+    </StatStrip>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <LoadError title="Không tải được số liệu hôm nay">Kiểm tra kết nối rồi thử lại.</LoadError>
+    </>
+  );
+}
+```
+
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
   );
 }
 ```
@@ -13017,9 +13168,9 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
-- No special states.
-
-Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **empty**: `at-empty`: No data: at-empty in place of the whole at-stats
+- **skeleton**: `at-skeleton`: Loading: aria-busy on at-stats; labels stay, at-skeleton in each value and delta (same height)
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole at-stats
 
 ## Accessibility
 
@@ -13067,6 +13218,12 @@ Rows with a title, meta and actions.
   <li class="at-list__item" role="option" aria-selected="true" tabindex="0"><div class="at-list__body"><span class="at-list__title">Đang chọn</span><span class="at-list__meta">12 video</span></div></li>
   <li class="at-list__item" role="option" aria-selected="false" tabindex="-1"><div class="at-list__body"><span class="at-list__title">Chưa chọn</span><span class="at-list__meta">4 video</span></div></li>
 </ul>
+<div class="at-prose"><h3>Rỗng</h3></div>
+<div class="at-empty"><p class="at-empty__title">Chưa có playlist nào</p><p class="at-empty__text">Tạo playlist để gom video phát theo lịch.</p></div>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<div class="at-skeleton-group" role="region" aria-busy="true" aria-label="Đang tải playlist"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></div>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được playlist</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div>
 ```
 
 ### Linked rows
@@ -13105,14 +13262,23 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { List, ListBody, ListItem, ListMeta, ListTitle } from "@adtrue/react";
+import { EmptyState, List, ListBody, ListItem, ListMeta, ListTitle, Prose, Skeleton, SkeletonGroup } from "@adtrue/react";
+import { LoadError } from "../_shared/data-states";
 
 export default function Example() {
   return (
+    <>
     <List role="listbox" aria-label="Chọn playlist">
       <ListItem role="option" aria-selected="true" tabIndex={0}><ListBody><ListTitle>Đang chọn</ListTitle><ListMeta>12 video</ListMeta></ListBody></ListItem>
       <ListItem role="option" aria-selected="false" tabIndex={-1}><ListBody><ListTitle>Chưa chọn</ListTitle><ListMeta>4 video</ListMeta></ListBody></ListItem>
     </List>
+    <Prose><h3>Rỗng</h3></Prose>
+    <EmptyState title="Chưa có playlist nào" description="Tạo playlist để gom video phát theo lịch." />
+    <Prose><h3>Đang tải</h3></Prose>
+    <SkeletonGroup label="Đang tải playlist"><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /></SkeletonGroup>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <LoadError title="Không tải được playlist">Kiểm tra kết nối rồi thử lại.</LoadError>
+    </>
   );
 }
 ```
@@ -13140,6 +13306,30 @@ export default function Example() {
 }
 ```
 
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
+  );
+}
+```
+
 ### Props of `List`
 
 No own props.
@@ -13151,9 +13341,10 @@ No own props.
 
 ## States
 
+- **empty**: `at-empty`: No data: at-empty in place of the whole list (an empty list means nothing to screen readers)
+- **skeleton**: `at-skeleton`: Loading: an at-skeleton-group (aria-busy) of text bars in place of the whole list (an empty list means nothing to screen readers)
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole list (an empty list means nothing to screen readers)
 - **selected**: `aria-selected` = `true`: Selected row in an interactive list
-
-Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -13205,6 +13396,16 @@ Label–value pairs in two columns (one on phones).
   <div class="at-dl__row"><dt class="at-dl__term">Vị trí</dt><dd class="at-dl__detail" data-at-longtext>Vincom Bà Triệu</dd></div>
   <div class="at-dl__row"><dt class="at-dl__term">Độ phân giải</dt><dd class="at-dl__detail">1920 × 1080</dd></div>
 </dl>
+<div class="at-prose"><h3>Rỗng</h3></div>
+<div class="at-empty"><p class="at-empty__title">Chưa có thông tin màn hình</p><p class="at-empty__text">Thông tin hiện sau khi màn hình kết nối lần đầu.</p></div>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<dl class="at-dl" aria-busy="true" aria-label="Đang tải thông tin màn hình">
+  <div class="at-dl__row"><dt class="at-dl__term">Mã màn hình</dt><dd class="at-dl__detail"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd></div>
+  <div class="at-dl__row"><dt class="at-dl__term">Vị trí</dt><dd class="at-dl__detail"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd></div>
+  <div class="at-dl__row"><dt class="at-dl__term">Độ phân giải</dt><dd class="at-dl__detail"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd></div>
+</dl>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được thông tin màn hình</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div>
 ```
 
 ## React
@@ -13229,15 +13430,52 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { DescriptionDetail, DescriptionList, DescriptionRow, DescriptionTerm } from "@adtrue/react";
+import { DescriptionDetail, DescriptionList, DescriptionRow, DescriptionTerm, EmptyState, Prose, Skeleton } from "@adtrue/react";
+import { LoadError } from "../_shared/data-states";
 
 export default function Example() {
   return (
+    <>
     <DescriptionList>
       <DescriptionRow><DescriptionTerm>Mã màn hình</DescriptionTerm><DescriptionDetail>LED-HN-001</DescriptionDetail></DescriptionRow>
       <DescriptionRow><DescriptionTerm>Vị trí</DescriptionTerm><DescriptionDetail data-at-longtext="">Vincom Bà Triệu</DescriptionDetail></DescriptionRow>
       <DescriptionRow><DescriptionTerm>Độ phân giải</DescriptionTerm><DescriptionDetail>1920 × 1080</DescriptionDetail></DescriptionRow>
     </DescriptionList>
+    <Prose><h3>Rỗng</h3></Prose>
+    <EmptyState title="Chưa có thông tin màn hình" description="Thông tin hiện sau khi màn hình kết nối lần đầu." />
+    <Prose><h3>Đang tải</h3></Prose>
+    <DescriptionList aria-busy aria-label="Đang tải thông tin màn hình">
+      <DescriptionRow><DescriptionTerm>Mã màn hình</DescriptionTerm><DescriptionDetail><Skeleton variant="text" /></DescriptionDetail></DescriptionRow>
+      <DescriptionRow><DescriptionTerm>Vị trí</DescriptionTerm><DescriptionDetail><Skeleton variant="text" /></DescriptionDetail></DescriptionRow>
+      <DescriptionRow><DescriptionTerm>Độ phân giải</DescriptionTerm><DescriptionDetail><Skeleton variant="text" /></DescriptionDetail></DescriptionRow>
+    </DescriptionList>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <LoadError title="Không tải được thông tin màn hình">Kiểm tra kết nối rồi thử lại.</LoadError>
+    </>
+  );
+}
+```
+
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
   );
 }
 ```
@@ -13253,9 +13491,9 @@ No own props.
 
 ## States
 
-- No special states.
-
-Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **empty**: `at-empty`: No data: at-empty in place of the whole at-dl
+- **skeleton**: `at-skeleton`: Loading: aria-busy on at-dl; terms stay, at-skeleton in each detail
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole at-dl
 
 ## Accessibility
 
@@ -13696,6 +13934,12 @@ Events in time order with status dots.
   <li class="at-timeline__item at-timeline__item--danger"><span class="at-timeline__dot" aria-hidden="true"></span><div class="at-timeline__body"><p class="at-timeline__title">Mất kết nối</p><time class="at-timeline__time" datetime="2026-11-30T09:10">09:10</time></div></li>
   <li class="at-timeline__item"><span class="at-timeline__dot" aria-hidden="true"></span><div class="at-timeline__body"><p class="at-timeline__title">Kết nối lại</p><time class="at-timeline__time" datetime="2026-11-30T09:15">09:15</time></div></li>
 </ol>
+<div class="at-prose"><h3>Rỗng</h3></div>
+<div class="at-empty"><p class="at-empty__title">Chưa có hoạt động</p><p class="at-empty__text">Hoạt động của màn hình sẽ hiện ở đây.</p></div>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<div class="at-skeleton-group" role="region" aria-busy="true" aria-label="Đang tải hoạt động"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></div>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được lịch sử hoạt động</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div>
 ```
 
 ## React
@@ -13720,15 +13964,48 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Timeline, TimelineItem, TimelineTime, TimelineTitle } from "@adtrue/react";
+import { EmptyState, Prose, Skeleton, SkeletonGroup, Timeline, TimelineItem, TimelineTime, TimelineTitle } from "@adtrue/react";
+import { LoadError } from "../_shared/data-states";
 
 export default function Example() {
   return (
+    <>
     <Timeline>
       <TimelineItem status="success"><TimelineTitle data-at-longtext="">Bắt đầu phát playlist</TimelineTitle><TimelineTime dateTime="2026-11-30T08:30">08:30</TimelineTime></TimelineItem>
       <TimelineItem status="danger"><TimelineTitle>Mất kết nối</TimelineTitle><TimelineTime dateTime="2026-11-30T09:10">09:10</TimelineTime></TimelineItem>
       <TimelineItem><TimelineTitle>Kết nối lại</TimelineTitle><TimelineTime dateTime="2026-11-30T09:15">09:15</TimelineTime></TimelineItem>
     </Timeline>
+    <Prose><h3>Rỗng</h3></Prose>
+    <EmptyState title="Chưa có hoạt động" description="Hoạt động của màn hình sẽ hiện ở đây." />
+    <Prose><h3>Đang tải</h3></Prose>
+    <SkeletonGroup label="Đang tải hoạt động"><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /></SkeletonGroup>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <LoadError title="Không tải được lịch sử hoạt động">Kiểm tra kết nối rồi thử lại.</LoadError>
+    </>
+  );
+}
+```
+
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
   );
 }
 ```
@@ -13749,9 +14026,9 @@ Also accepts: `LiHTMLAttributes<HTMLLIElement>` (passed to the underlying elemen
 
 ## States
 
-- No special states.
-
-Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **empty**: `at-empty`: No data: at-empty in place of the whole list (an empty list means nothing to screen readers)
+- **skeleton**: `at-skeleton`: Loading: an at-skeleton-group (aria-busy) of text bars in place of the whole list (an empty list means nothing to screen readers)
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole list (an empty list means nothing to screen readers)
 
 ## Accessibility
 
@@ -13799,8 +14076,8 @@ Video or image preview in 16:9, square or portrait.
 <div class="at-grid at-grid--cols-3">
   <figure class="at-media"><div class="at-media__frame"><video class="at-media__image" aria-label="Xem trước Khuyến mãi Tết 2027.mp4" poster="/adtrue-ui/brand/logo.png" controls preload="none"></video></div><figcaption class="at-media__title">Khuyến mãi Tết 2027.mp4</figcaption></figure>
   <figure class="at-media at-media--audio"><div class="at-media__frame"><audio class="at-media__image" aria-label="Nghe thử Nhạc nền sảnh.mp3" controls preload="none"></audio></div><figcaption class="at-media__title">Nhạc nền sảnh.mp3</figcaption></figure>
-  <figure class="at-media at-media--processing"><div class="at-media__frame"><span class="at-media__status" role="status"><span class="at-spinner" aria-hidden="true"></span>Đang transcode</span></div><figcaption class="at-media__title">Video sự kiện.mov</figcaption></figure>
-  <figure class="at-media at-media--error"><div class="at-media__frame"><span class="at-media__status" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg>Không transcode được</span></div><figcaption class="at-media__title">Clip lỗi.avi</figcaption></figure>
+  <figure class="at-media" data-state="processing"><div class="at-media__frame"><span class="at-media__status" role="status"><span class="at-spinner" aria-hidden="true"></span>Đang transcode</span></div><figcaption class="at-media__title">Video sự kiện.mov</figcaption></figure>
+  <figure class="at-media" data-state="error"><div class="at-media__frame"><span class="at-media__status" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg>Không transcode được</span></div><figcaption class="at-media__title">Clip lỗi.avi</figcaption></figure>
 </div>
 ```
 
@@ -13889,11 +14166,13 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 ## Variants
 
 - Modifiers: `at-media--square`, `at-media--portrait`, `at-media--audio`, `at-media--processing`, `at-media--error`
+- Deprecated: `at-media--processing` since 1.22.0, kept for existing markup; use data-state="processing" on at-media.
+- Deprecated: `at-media--error` since 1.22.0, kept for existing markup; use data-state="error" on at-media.
 - Elements: `at-media__frame`, `at-media__image`, `at-media__badge`, `at-media__status`, `at-media__title`
 
 ## States
 
-- No special states.
+- **custom**: `data-state` = `processing` / `error`: File state: processing (transcode, dashed frame) or error (danger frame); pair it with at-media__status inside the frame
 
 ## Accessibility
 
@@ -14001,6 +14280,30 @@ Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; b
 <tbody>
 <tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Vincom Bà Triệu · LED 01" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Màn hình" data-col="name" data-sort-value="Vincom Bà Triệu · LED 01"><span>Vincom Bà Triệu · LED 01</span></td><td data-label="Nhóm" data-col="group">Hà Nội</td><td data-label="Trạng thái" data-col="status"><span class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Online</span></span></td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="1204">1.204</td><td class="at-table__actions" data-label="Thao tác"><a href="#">Xem</a></td></tr><tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Aeon Tân Phú · Kiosk 03" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Màn hình" data-col="name" data-sort-value="Aeon Tân Phú · Kiosk 03"><span>Aeon Tân Phú · Kiosk 03</span></td><td data-label="Nhóm" data-col="group">TP.HCM</td><td data-label="Trạng thái" data-col="status"><span class="at-status at-status--danger"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Offline 3 giờ</span></span></td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="0">0</td><td class="at-table__actions" data-label="Thao tác"><a href="#">Xem</a></td></tr><tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Big C Đà Nẵng · LCD 12" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Màn hình" data-col="name" data-sort-value="Big C Đà Nẵng · LCD 12"><span>Big C Đà Nẵng · LCD 12</span></td><td data-label="Nhóm" data-col="group">Miền Trung</td><td data-label="Trạng thái" data-col="status"><span class="at-status at-status--warning"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Lỗi file</span></span></td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="87">87</td><td class="at-table__actions" data-label="Thao tác"><a href="#">Xem</a></td></tr>
 </tbody>
+</table>
+</div>
+<div class="at-prose"><h3>Rỗng</h3></div>
+<div class="at-table-wrap" data-at-table>
+<table class="at-table">
+<caption class="at-sr-only">Chiến dịch đang chạy</caption>
+<thead><tr><th scope="col">Chiến dịch</th><th scope="col">Trạng thái</th><th scope="col" class="at-table__num">Lượt phát</th></tr></thead>
+<tbody><tr><td class="at-table__empty" colspan="3"><div class="at-empty"><p class="at-empty__title">Chưa có chiến dịch nào đang chạy</p><p class="at-empty__text">Chiến dịch sẽ hiện ở đây khi đến giờ phát.</p></div></td></tr></tbody>
+</table>
+</div>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<div class="at-table-wrap" data-at-table>
+<table class="at-table" aria-busy="true">
+<caption class="at-sr-only">Chiến dịch đang chạy (đang tải)</caption>
+<thead><tr><th scope="col">Chiến dịch</th><th scope="col">Trạng thái</th><th scope="col" class="at-table__num">Lượt phát</th></tr></thead>
+<tbody><tr><td data-label="Chiến dịch"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td data-label="Trạng thái"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td class="at-table__num" data-label="Lượt phát"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td></tr><tr><td data-label="Chiến dịch"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td data-label="Trạng thái"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td class="at-table__num" data-label="Lượt phát"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td></tr><tr><td data-label="Chiến dịch"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td data-label="Trạng thái"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td class="at-table__num" data-label="Lượt phát"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td></tr></tbody>
+</table>
+</div>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<div class="at-table-wrap" data-at-table>
+<table class="at-table">
+<caption class="at-sr-only">Chiến dịch đang chạy (lỗi tải)</caption>
+<thead><tr><th scope="col">Chiến dịch</th><th scope="col">Trạng thái</th><th scope="col" class="at-table__num">Lượt phát</th></tr></thead>
+<tbody><tr><td class="at-table__empty" colspan="3"><div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được danh sách chiến dịch</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div></td></tr></tbody>
 </table>
 </div>
 ```
@@ -14190,10 +14493,31 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Button, DataTable, StatusDot, Table, TableBody, TableBulk, TableBulkCount, TableCaption, TableCell, TableColumnToggle, TableColumns, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableToolbar } from "@adtrue/react";
+import { Button, DataTable, EmptyState, Prose, Skeleton, StatusDot, Table, TableBody, TableBulk, TableBulkCount, TableCaption, TableCell, TableColumnToggle, TableColumns, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableToolbar } from "@adtrue/react";
+import type { ReactNode } from "react";
+import { LoadError } from "../_shared/data-states";
+
+function States({ caption, busy, children }: { caption: string; busy?: boolean; children: ReactNode }) {
+  return (
+    <DataTable>
+      <Table aria-busy={busy || undefined}>
+        <TableCaption className="at-sr-only">{caption}</TableCaption>
+        <TableHead>
+          <TableRow>
+            <TableHeaderCell>Chiến dịch</TableHeaderCell>
+            <TableHeaderCell>Trạng thái</TableHeaderCell>
+            <TableHeaderCell kind="num">Lượt phát</TableHeaderCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>{children}</TableBody>
+      </Table>
+    </DataTable>
+  );
+}
 
 export default function Example() {
   return (
+    <>
     <DataTable>
       <TableToolbar>
         <TableColumns legend="Hiện cột"><TableColumnToggle column="plays" label="Lượt phát" /></TableColumns>
@@ -14239,6 +14563,25 @@ export default function Example() {
         </TableBody>
       </Table>
     </DataTable>
+    <Prose><h3>Rỗng</h3></Prose>
+    <States caption="Chiến dịch đang chạy">
+      <TableRow><TableCell kind="empty" colSpan={3}><EmptyState title="Chưa có chiến dịch nào đang chạy" description="Chiến dịch sẽ hiện ở đây khi đến giờ phát." /></TableCell></TableRow>
+    </States>
+    <Prose><h3>Đang tải</h3></Prose>
+    <States caption="Chiến dịch đang chạy (đang tải)" busy>
+      {[0, 1, 2].map((i) => (
+        <TableRow key={i}>
+          <TableCell label="Chiến dịch"><Skeleton variant="text" /></TableCell>
+          <TableCell label="Trạng thái"><Skeleton variant="text" /></TableCell>
+          <TableCell kind="num" label="Lượt phát"><Skeleton variant="text" /></TableCell>
+        </TableRow>
+      ))}
+    </States>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <States caption="Chiến dịch đang chạy (lỗi tải)">
+      <TableRow><TableCell kind="empty" colSpan={3}><LoadError title="Không tải được danh sách chiến dịch">Kiểm tra kết nối rồi thử lại.</LoadError></TableCell></TableRow>
+    </States>
+    </>
   );
 }
 ```
@@ -14414,6 +14757,30 @@ export default function Example() {
 }
 ```
 
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
+  );
+}
+```
+
 ### Props of `Table`
 
 | Prop | Type | Required | Description |
@@ -14434,11 +14801,11 @@ Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying 
 
 ## States
 
+- **skeleton**: `at-skeleton`: Loading: aria-busy="true" on the data region, at-skeleton in the shape of the data (3 rows, same row height)
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button (at-btn--sm) in at-alert__body, in place of the data
 - **empty**: `at-empty`: No data, or the filter left nothing: at-empty inside the data region
 - **custom**: `aria-sort` = `none` / `ascending` / `descending`: Sort state of a column
 - **selected**: `aria-selected` = `true`: Selected row (set by JS)
-
-Missing states: skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 
@@ -17005,6 +17372,12 @@ Expandable hierarchy built on <details>.
       <li class="at-tree__item"><a class="at-tree__leaf" href="#">Aeon Tân Phú · Kiosk 03</a></li>
     </ul></details></li>
 </ul>
+<div class="at-prose"><h3>Rỗng</h3></div>
+<div class="at-empty"><p class="at-empty__title">Chưa có nhóm màn hình</p><p class="at-empty__text">Tạo nhóm để quản lý màn hình theo khu vực.</p></div>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<div class="at-skeleton-group" role="region" aria-busy="true" aria-label="Đang tải nhóm màn hình"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></div>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được nhóm màn hình</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div>
 ```
 
 ### Checks and row actions
@@ -17066,10 +17439,12 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Tree, TreeGroup, TreeLeaf } from "@adtrue/react";
+import { EmptyState, Prose, Skeleton, SkeletonGroup, Tree, TreeGroup, TreeLeaf } from "@adtrue/react";
+import { LoadError } from "../_shared/data-states";
 
 export default function Example() {
   return (
+    <>
     <Tree aria-label="Nhóm màn hình">
       <TreeGroup label="Hà Nội" defaultOpen>
         <TreeLeaf href="#" data-at-longtext="">Vincom Bà Triệu · LED 01</TreeLeaf>
@@ -17079,6 +17454,13 @@ export default function Example() {
         <TreeLeaf href="#">Aeon Tân Phú · Kiosk 03</TreeLeaf>
       </TreeGroup>
     </Tree>
+    <Prose><h3>Rỗng</h3></Prose>
+    <EmptyState title="Chưa có nhóm màn hình" description="Tạo nhóm để quản lý màn hình theo khu vực." />
+    <Prose><h3>Đang tải</h3></Prose>
+    <SkeletonGroup label="Đang tải nhóm màn hình"><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /></SkeletonGroup>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <LoadError title="Không tải được nhóm màn hình">Kiểm tra kết nối rồi thử lại.</LoadError>
+    </>
   );
 }
 ```
@@ -17131,6 +17513,30 @@ export default function Example() {
 }
 ```
 
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
+  );
+}
+```
+
 ### Props of `Tree`
 
 | Prop | Type | Required | Description |
@@ -17149,9 +17555,9 @@ Also accepts: `HTMLAttributes<HTMLUListElement>` (passed to the underlying eleme
 
 ## States
 
-- No special states.
-
-Missing states: empty, skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
+- **empty**: `at-empty`: No data: at-empty in place of the whole list (an empty list means nothing to screen readers)
+- **skeleton**: `at-skeleton`: Loading: an at-skeleton-group (aria-busy) of text bars in place of the whole list (an empty list means nothing to screen readers)
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole list (an empty list means nothing to screen readers)
 
 ## Accessibility
 
@@ -18285,6 +18691,16 @@ Frame for charts: title, canvas, legend, empty state and the series palette 1–
   <div class="at-chart__empty at-empty"><p class="at-empty__title">Chưa có dữ liệu</p><p class="at-empty__text">Dữ liệu sẽ hiện sau lượt phát đầu tiên.</p></div>
   <ul class="at-chart__legend" aria-label="Chú thích"><li class="at-chart__legend-item at-chart-series-1"><span class="at-chart__swatch" aria-hidden="true"></span>Lượt phát</li><li class="at-chart__legend-item at-chart-series-2"><span class="at-chart__swatch" aria-hidden="true"></span>Kế hoạch</li></ul>
 </section>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<section class="at-chart at-card" aria-labelledby="ch-sk">
+  <header class="at-chart__header"><h2 class="at-chart__title" id="ch-sk">Lượt phát hôm nay</h2><span class="at-chart__meta">7 ngày qua</span></header>
+  <div class="at-chart__empty at-skeleton-group" role="region" aria-busy="true" aria-label="Đang tải biểu đồ"><span class="at-skeleton at-skeleton--block" aria-hidden="true"></span></div>
+</section>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<section class="at-chart at-card" aria-labelledby="ch-err">
+  <header class="at-chart__header"><h2 class="at-chart__title" id="ch-err">Lượt phát hôm nay</h2><span class="at-chart__meta">7 ngày qua</span></header>
+  <div class="at-chart__empty"><div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được biểu đồ</p><p class="at-alert__text">Máy chủ báo cáo đang bận. Thử lại sau ít phút.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div></div>
+</section>
 ```
 
 ### Heatmap
@@ -18338,11 +18754,25 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Chart } from "@adtrue/react";
+import { Chart, Prose } from "@adtrue/react";
+import { Skeleton, SkeletonGroup } from "@adtrue/react";
+import type { ReactNode } from "react";
 import { chartLegend } from "../_shared/chart";
+import { LoadError } from "../_shared/data-states";
+
+/** Chart has no slot for a skeleton or an error: the frame is written out (spec §8, no new React props). */
+function Frame({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <section className="at-chart at-card" aria-labelledby={id}>
+      <header className="at-chart__header"><h2 className="at-chart__title" id={id}>Lượt phát hôm nay</h2><span className="at-chart__meta">7 ngày qua</span></header>
+      {children}
+    </section>
+  );
+}
 
 export default function Example() {
   return (
+    <>
     <Chart
       title="Lượt phát hôm nay"
       titleId="ch-01"
@@ -18355,6 +18785,11 @@ export default function Example() {
         </>
       }
     />
+    <Prose><h3>Đang tải</h3></Prose>
+    <Frame id="ch-sk"><SkeletonGroup label="Đang tải biểu đồ" className="at-chart__empty"><Skeleton variant="block" /></SkeletonGroup></Frame>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <Frame id="ch-err"><div className="at-chart__empty"><LoadError title="Không tải được biểu đồ">Máy chủ báo cáo đang bận. Thử lại sau ít phút.</LoadError></div></Frame>
+    </>
   );
 }
 ```
@@ -18495,6 +18930,30 @@ export function DemoBars() {
 }
 ```
 
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
+  );
+}
+```
+
 ### Props of `Chart`
 
 | Prop | Type | Required | Description |
@@ -18520,9 +18979,9 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title" | "type">` (passed to t
 
 ## States
 
+- **skeleton**: `at-skeleton`: Loading: aria-busy="true" on the data region, at-skeleton in the shape of the data (a block the size of the canvas)
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button (at-btn--sm) in at-alert__body, in place of the data
 - **empty**: `at-empty`: No data, or the filter left nothing: at-empty inside the data region
-
-Missing states: skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

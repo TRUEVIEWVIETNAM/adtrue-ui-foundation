@@ -58,6 +58,8 @@ export default defineComponent({
   ],
   "requiredStates": ["empty", "skeleton", "error"],
   "states": [
+    { "id": "skeleton", "attr": "at-skeleton", "meaning": "Loading: aria-busy=\"true\" on the data region, at-skeleton in the shape of the data (3 rows, same row height)" },
+    { "id": "error", "attr": "at-alert", "meaning": "Load failed: a danger at-alert with a Retry button (at-btn--sm) in at-alert__body, in place of the data" },
     { "id": "empty", "attr": "at-empty", "meaning": "No data, or the filter left nothing: at-empty inside the data region" },
     {
       "id": "custom", "attr": "aria-sort",

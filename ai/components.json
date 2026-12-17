@@ -3494,12 +3494,24 @@
         "at-metric__delta--up",
         "at-metric__delta--down"
       ],
-      "states": [],
-      "missingStates": [
-        "empty",
-        "skeleton",
-        "error"
+      "states": [
+        {
+          "id": "empty",
+          "attr": "at-empty",
+          "meaning": "No data: at-empty in the card body, in place of at-metric"
+        },
+        {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: a bar for the label and a block the height of the value, in the card body"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in the card body, in place of at-metric"
+        }
       ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -4124,6 +4136,21 @@
       ],
       "states": [
         {
+          "id": "empty",
+          "attr": "at-empty",
+          "meaning": "No data: at-empty in the schedule grid under the hour scale"
+        },
+        {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: text bars under the hour scale"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in the schedule grid under the hour scale"
+        },
+        {
           "id": "custom",
           "attr": "data-series",
           "values": [
@@ -4148,11 +4175,7 @@
           "meaning": "On at-schedule: a tick every hour or every 3 hours"
         }
       ],
-      "missingStates": [
-        "empty",
-        "skeleton",
-        "error"
-      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-schedule",
@@ -4592,12 +4615,24 @@
         "at-stats__delta--up",
         "at-stats__delta--down"
       ],
-      "states": [],
-      "missingStates": [
-        "empty",
-        "skeleton",
-        "error"
+      "states": [
+        {
+          "id": "empty",
+          "attr": "at-empty",
+          "meaning": "No data: at-empty in place of the whole at-stats"
+        },
+        {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: aria-busy on at-stats; labels stay, at-skeleton in each value and delta (same height)"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole at-stats"
+        }
       ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -4652,6 +4687,21 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "empty",
+          "attr": "at-empty",
+          "meaning": "No data: at-empty in place of the whole list (an empty list means nothing to screen readers)"
+        },
+        {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: an at-skeleton-group (aria-busy) of text bars in place of the whole list (an empty list means nothing to screen readers)"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole list (an empty list means nothing to screen readers)"
+        },
+        {
           "id": "selected",
           "attr": "aria-selected",
           "values": [
@@ -4660,11 +4710,7 @@
           "meaning": "Selected row in an interactive list"
         }
       ],
-      "missingStates": [
-        "empty",
-        "skeleton",
-        "error"
-      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-list[role='listbox'] .at-list__item",
@@ -4717,12 +4763,24 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
-      "missingStates": [
-        "empty",
-        "skeleton",
-        "error"
+      "states": [
+        {
+          "id": "empty",
+          "attr": "at-empty",
+          "meaning": "No data: at-empty in place of the whole at-dl"
+        },
+        {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: aria-busy on at-dl; terms stay, at-skeleton in each detail"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole at-dl"
+        }
       ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -5074,12 +5132,24 @@
         "at-timeline__item--danger",
         "at-timeline__item--info"
       ],
-      "states": [],
-      "missingStates": [
-        "empty",
-        "skeleton",
-        "error"
+      "states": [
+        {
+          "id": "empty",
+          "attr": "at-empty",
+          "meaning": "No data: at-empty in place of the whole list (an empty list means nothing to screen readers)"
+        },
+        {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: an at-skeleton-group (aria-busy) of text bars in place of the whole list (an empty list means nothing to screen readers)"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole list (an empty list means nothing to screen readers)"
+        }
       ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -5135,7 +5205,17 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "custom",
+          "attr": "data-state",
+          "values": [
+            "processing",
+            "error"
+          ],
+          "meaning": "File state: processing (transcode, dashed frame) or error (danger frame); pair it with at-media__status inside the frame"
+        }
+      ],
       "missingStates": [],
       "aria": [
         {
@@ -5232,6 +5312,16 @@
       ],
       "states": [
         {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: aria-busy=\"true\" on the data region, at-skeleton in the shape of the data (3 rows, same row height)"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button (at-btn--sm) in at-alert__body, in place of the data"
+        },
+        {
           "id": "empty",
           "attr": "at-empty",
           "meaning": "No data, or the filter left nothing: at-empty inside the data region"
@@ -5255,10 +5345,7 @@
           "meaning": "Selected row (set by JS)"
         }
       ],
-      "missingStates": [
-        "skeleton",
-        "error"
-      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-table th",
@@ -7212,12 +7299,24 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
-      "missingStates": [
-        "empty",
-        "skeleton",
-        "error"
+      "states": [
+        {
+          "id": "empty",
+          "attr": "at-empty",
+          "meaning": "No data: at-empty in place of the whole list (an empty list means nothing to screen readers)"
+        },
+        {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: an at-skeleton-group (aria-busy) of text bars in place of the whole list (an empty list means nothing to screen readers)"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole list (an empty list means nothing to screen readers)"
+        }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-tree",
@@ -8280,15 +8379,22 @@
       ],
       "states": [
         {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: aria-busy=\"true\" on the data region, at-skeleton in the shape of the data (a block the size of the canvas)"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button (at-btn--sm) in at-alert__body, in place of the data"
+        },
+        {
           "id": "empty",
           "attr": "at-empty",
           "meaning": "No data, or the filter left nothing: at-empty inside the data region"
         }
       ],
-      "missingStates": [
-        "skeleton",
-        "error"
-      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-chart__canvas",

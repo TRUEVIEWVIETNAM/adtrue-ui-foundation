@@ -143,7 +143,9 @@ describe("state coverage", () => {
   it("no state classes as modifiers", () => {
     const gaps: string[] = [];
     for (const c of components)
-      for (const m of c.modifiers) if (BANNED_STATE_MODIFIERS.includes(m) && !(STATE_DEBT[c.name] ?? []).includes(`--${m}`)) gaps.push(`${c.root}--${m}`);
+      for (const m of c.modifiers)
+        if (BANNED_STATE_MODIFIERS.includes(m) && !(STATE_DEBT[c.name] ?? []).includes(`--${m}`) && !(c.deprecated ?? []).some((d) => d.modifier === m))
+          gaps.push(`${c.root}--${m}`);
     expect(gaps).toEqual([]);
   });
 
@@ -168,8 +170,7 @@ describe("state coverage", () => {
     }
   });
 
-  it("the debt list never covers agent components and keeps the media modifier until batch 3", () => {
-    expect(STATE_DEBT["media-thumb"]).toContain("--error");
+  it("the debt list never covers agent components", () => {
     for (const c of components.filter((x) => x.group === "agent")) expect(STATE_DEBT[c.name], c.name).toBeUndefined();
   });
 });
@@ -228,3 +229,23 @@ describe("state debt batch 2 (spec 2026-12-16-state-debt-design.md)", () => {
   });
 });
 
+
+describe("state debt batch 3 (spec 2026-12-16-state-debt-design.md)", () => {
+  const doneData = (name: string) => {
+    const c = components.find((x) => x.name === name)!;
+    for (const id of ["empty", "skeleton", "error"] as StateId[]) {
+      const ok = declaredStates(c).includes(id) || (c.stateExemptions ?? []).some((e) => e.id === id);
+      expect(ok, `${name}: ${id}`).toBe(true);
+      expect(STATE_DEBT[name] ?? [], `${name} debt`).not.toContain(id);
+    }
+  };
+  it("table and chart (§8)", () => ["table", "chart"].forEach(doneData));
+  it("metric, stat-strip, schedule (§8)", () => ["metric", "stat-strip", "schedule"].forEach(doneData));
+  it("media-thumb uses data-state and owes nothing (§9); the debt list is empty", () => {
+    expect(STATE_DEBT).toEqual({});
+    const media = components.find((x) => x.name === "media-thumb")!;
+    expect(media.states.some((s) => s.attr === "data-state")).toBe(true);
+    expect((media.deprecated ?? []).map((d) => d.modifier).sort()).toEqual(["error", "processing"]);
+  });
+  it("list, tree, timeline, description-list (§8)", () => ["list", "tree", "timeline", "description-list"].forEach(doneData));
+});

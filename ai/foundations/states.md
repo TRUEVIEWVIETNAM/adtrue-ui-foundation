@@ -40,12 +40,4 @@ A component may add required states or exempt one with a reason (see `components
 
 ## Missing today
 
-- [metric](../components/metric.md): empty, skeleton, error
-- [schedule](../components/schedule.md): empty, skeleton, error
-- [stat-strip](../components/stat-strip.md): empty, skeleton, error
-- [list](../components/list.md): empty, skeleton, error
-- [description-list](../components/description-list.md): empty, skeleton, error
-- [timeline](../components/timeline.md): empty, skeleton, error
-- [table](../components/table.md): skeleton, error
-- [tree](../components/tree.md): empty, skeleton, error
-- [chart](../components/chart.md): skeleton, error
+- None.

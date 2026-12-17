@@ -75,6 +75,9 @@ export default defineComponent({
   "modifiers": [],
   "requiredStates": ["empty", "skeleton", "error"],
   "states": [
+    { "id": "empty", "attr": "at-empty", "meaning": "No data: at-empty in the schedule grid under the hour scale" },
+    { "id": "skeleton", "attr": "at-skeleton", "meaning": "Loading: text bars under the hour scale" },
+    { "id": "error", "attr": "at-alert", "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in the schedule grid under the hour scale" },
     {
       "id": "custom", "attr": "data-series",
       "values": ["1", "2", "3", "4", "5", "6", "7", "8"],

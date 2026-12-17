@@ -40,7 +40,11 @@ export default defineComponent({
   ],
   "modifiers": [],
   "requiredStates": ["empty", "skeleton", "error"],
-  "states": [],
+  "states": [
+    { "id": "empty", "attr": "at-empty", "meaning": "No data: at-empty in place of the whole at-dl" },
+    { "id": "skeleton", "attr": "at-skeleton", "meaning": "Loading: aria-busy on at-dl; terms stay, at-skeleton in each detail" },
+    { "id": "error", "attr": "at-alert", "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole at-dl" }
+  ],
   "aria": [],
   "parents": [],
   "mistakes": [],

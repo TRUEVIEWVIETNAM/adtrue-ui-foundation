@@ -87,3 +87,9 @@
     line-height: var(--at-line-height-2xl);
   }
 }
+/* Loading (spec 2026-12-16-state-debt-design.md §8): bars sit in the line box, so the strip keeps its height. */
+.at-stats__value > .at-skeleton--text,
+.at-stats__delta > .at-skeleton--text {
+  display: inline-block;
+  vertical-align: middle;
+}

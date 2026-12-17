@@ -285,3 +285,48 @@ test.describe("loading (aria-busy) on icon-button and search fields", () => {
     });
   }
 });
+
+test.describe("data states", () => {
+  for (const theme of ["light", "dark"] as const) {
+    test(`table skeleton keeps the height of three real rows (${theme})`, async ({ page }) => {
+      await load(page, "table", theme, true);
+      // The same table with text in place of each skeleton: what people see once the data arrives.
+      const [busy, real] = await page.locator('.at-table[aria-busy="true"]').first().evaluate((t) => {
+        const copy = t.cloneNode(true) as HTMLElement;
+        copy.removeAttribute("aria-busy");
+        copy.querySelectorAll(".at-skeleton").forEach((s) => s.replaceWith("Vincom Bà Triệu"));
+        t.after(copy);
+        return [t, copy].map((x) => x.querySelector("tbody")!.getBoundingClientRect().height);
+      });
+      expect(Math.abs(real - busy)).toBeLessThanOrEqual(4);
+    });
+  }
+
+  for (const theme of ["light", "dark"] as const) {
+    test(`stat-strip skeleton keeps the height of the loaded strip (${theme})`, async ({ page }) => {
+      await load(page, "stat-strip", theme, true);
+      const [busy, real] = await page.locator('.at-stats[aria-busy="true"]').first().evaluate((t) => {
+        const copy = t.cloneNode(true) as HTMLElement;
+        copy.removeAttribute("aria-busy");
+        copy.querySelectorAll(".at-skeleton").forEach((s) => s.replaceWith("1.204"));
+        t.after(copy);
+        return [t, copy].map((x) => x.getBoundingClientRect().height);
+      });
+      expect(Math.abs(real - busy)).toBeLessThanOrEqual(4);
+    });
+  }
+
+  test("at-media data-state draws processing and error like the old modifiers", async ({ page }) => {
+    await load(page, "media-thumb", "light", false, "video.html");
+    const tok = await page.evaluate(() => {
+      const p = document.createElement("i");
+      p.style.color = "var(--at-color-danger)";
+      document.body.append(p);
+      const c = getComputedStyle(p).color;
+      p.remove();
+      return c;
+    });
+    expect(await page.locator('.at-media[data-state="error"] .at-media__frame').evaluate((e) => getComputedStyle(e).borderTopColor)).toBe(tok);
+    expect(await page.locator('.at-media[data-state="processing"] .at-media__frame').evaluate((e) => getComputedStyle(e).borderTopStyle)).toBe("dashed");
+  });
+});

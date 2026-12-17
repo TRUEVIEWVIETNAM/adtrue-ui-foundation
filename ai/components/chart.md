@@ -34,6 +34,16 @@ Frame for charts: title, canvas, legend, empty state and the series palette 1–
   <div class="at-chart__empty at-empty"><p class="at-empty__title">Chưa có dữ liệu</p><p class="at-empty__text">Dữ liệu sẽ hiện sau lượt phát đầu tiên.</p></div>
   <ul class="at-chart__legend" aria-label="Chú thích"><li class="at-chart__legend-item at-chart-series-1"><span class="at-chart__swatch" aria-hidden="true"></span>Lượt phát</li><li class="at-chart__legend-item at-chart-series-2"><span class="at-chart__swatch" aria-hidden="true"></span>Kế hoạch</li></ul>
 </section>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<section class="at-chart at-card" aria-labelledby="ch-sk">
+  <header class="at-chart__header"><h2 class="at-chart__title" id="ch-sk">Lượt phát hôm nay</h2><span class="at-chart__meta">7 ngày qua</span></header>
+  <div class="at-chart__empty at-skeleton-group" role="region" aria-busy="true" aria-label="Đang tải biểu đồ"><span class="at-skeleton at-skeleton--block" aria-hidden="true"></span></div>
+</section>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<section class="at-chart at-card" aria-labelledby="ch-err">
+  <header class="at-chart__header"><h2 class="at-chart__title" id="ch-err">Lượt phát hôm nay</h2><span class="at-chart__meta">7 ngày qua</span></header>
+  <div class="at-chart__empty"><div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được biểu đồ</p><p class="at-alert__text">Máy chủ báo cáo đang bận. Thử lại sau ít phút.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div></div>
+</section>
 ```
 
 ### Heatmap
@@ -87,11 +97,25 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Chart } from "@adtrue/react";
+import { Chart, Prose } from "@adtrue/react";
+import { Skeleton, SkeletonGroup } from "@adtrue/react";
+import type { ReactNode } from "react";
 import { chartLegend } from "../_shared/chart";
+import { LoadError } from "../_shared/data-states";
+
+/** Chart has no slot for a skeleton or an error: the frame is written out (spec §8, no new React props). */
+function Frame({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <section className="at-chart at-card" aria-labelledby={id}>
+      <header className="at-chart__header"><h2 className="at-chart__title" id={id}>Lượt phát hôm nay</h2><span className="at-chart__meta">7 ngày qua</span></header>
+      {children}
+    </section>
+  );
+}
 
 export default function Example() {
   return (
+    <>
     <Chart
       title="Lượt phát hôm nay"
       titleId="ch-01"
@@ -104,6 +128,11 @@ export default function Example() {
         </>
       }
     />
+    <Prose><h3>Đang tải</h3></Prose>
+    <Frame id="ch-sk"><SkeletonGroup label="Đang tải biểu đồ" className="at-chart__empty"><Skeleton variant="block" /></SkeletonGroup></Frame>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <Frame id="ch-err"><div className="at-chart__empty"><LoadError title="Không tải được biểu đồ">Máy chủ báo cáo đang bận. Thử lại sau ít phút.</LoadError></div></Frame>
+    </>
   );
 }
 ```
@@ -244,6 +273,30 @@ export function DemoBars() {
 }
 ```
 
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
+  );
+}
+```
+
 ### Props of `Chart`
 
 | Prop | Type | Required | Description |
@@ -269,9 +322,9 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title" | "type">` (passed to t
 
 ## States
 
+- **skeleton**: `at-skeleton`: Loading: aria-busy="true" on the data region, at-skeleton in the shape of the data (a block the size of the canvas)
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button (at-btn--sm) in at-alert__body, in place of the data
 - **empty**: `at-empty`: No data, or the filter left nothing: at-empty inside the data region
-
-Missing states: skeleton, error (do not draw them yourself; report the gap). See [States](../foundations/states.md).
 
 ## Accessibility
 

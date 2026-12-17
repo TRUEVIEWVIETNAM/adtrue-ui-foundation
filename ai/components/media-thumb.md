@@ -33,8 +33,8 @@ Video or image preview in 16:9, square or portrait.
 <div class="at-grid at-grid--cols-3">
   <figure class="at-media"><div class="at-media__frame"><video class="at-media__image" aria-label="Xem trước Khuyến mãi Tết 2027.mp4" poster="/adtrue-ui/brand/logo.png" controls preload="none"></video></div><figcaption class="at-media__title">Khuyến mãi Tết 2027.mp4</figcaption></figure>
   <figure class="at-media at-media--audio"><div class="at-media__frame"><audio class="at-media__image" aria-label="Nghe thử Nhạc nền sảnh.mp3" controls preload="none"></audio></div><figcaption class="at-media__title">Nhạc nền sảnh.mp3</figcaption></figure>
-  <figure class="at-media at-media--processing"><div class="at-media__frame"><span class="at-media__status" role="status"><span class="at-spinner" aria-hidden="true"></span>Đang transcode</span></div><figcaption class="at-media__title">Video sự kiện.mov</figcaption></figure>
-  <figure class="at-media at-media--error"><div class="at-media__frame"><span class="at-media__status" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg>Không transcode được</span></div><figcaption class="at-media__title">Clip lỗi.avi</figcaption></figure>
+  <figure class="at-media" data-state="processing"><div class="at-media__frame"><span class="at-media__status" role="status"><span class="at-spinner" aria-hidden="true"></span>Đang transcode</span></div><figcaption class="at-media__title">Video sự kiện.mov</figcaption></figure>
+  <figure class="at-media" data-state="error"><div class="at-media__frame"><span class="at-media__status" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg>Không transcode được</span></div><figcaption class="at-media__title">Clip lỗi.avi</figcaption></figure>
 </div>
 ```
 
@@ -123,11 +123,13 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 ## Variants
 
 - Modifiers: `at-media--square`, `at-media--portrait`, `at-media--audio`, `at-media--processing`, `at-media--error`
+- Deprecated: `at-media--processing` since 1.22.0, kept for existing markup; use data-state="processing" on at-media.
+- Deprecated: `at-media--error` since 1.22.0, kept for existing markup; use data-state="error" on at-media.
 - Elements: `at-media__frame`, `at-media__image`, `at-media__badge`, `at-media__status`, `at-media__title`
 
 ## States
 
-- No special states.
+- **custom**: `data-state` = `processing` / `error`: File state: processing (transcode, dashed frame) or error (danger frame); pair it with at-media__status inside the frame
 
 ## Accessibility
 
