@@ -5,6 +5,8 @@ Class root: `at-tags-input` · group: input · JS behavior: `data-at-tags-input`
 
 Visual reference: Mantine [TagsInput](https://mantine.dev/core/tags-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine TagsInput. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Type and press Enter or comma to add a tag; submits a comma-separated string.

@@ -69,3 +69,17 @@ describe("final review: hover card", () => {
     expect(dropdown.hidden).toBe(true);
   });
 });
+
+describe("text (spec 2026-12-17-missing-components §4.2)", () => {
+  it("attaches without ResizeObserver and keeps an author title", () => {
+    const RO = globalThis.ResizeObserver;
+    // @ts-expect-error: simulate an environment without ResizeObserver
+    delete globalThis.ResizeObserver;
+    try {
+      const el = mount('<span class="at-text at-text--truncate" data-at-text title="Tên đầy đủ">Vincom</span>');
+      expect(el.getAttribute("title")).toBe("Tên đầy đủ");
+    } finally {
+      globalThis.ResizeObserver = RO;
+    }
+  });
+});

@@ -5,6 +5,8 @@ Class root: `at-grid` · group: layout
 
 Visual reference: Mantine [Grid](https://mantine.dev/core/grid/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Grid. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A 2–4 column grid that becomes one column on phones.

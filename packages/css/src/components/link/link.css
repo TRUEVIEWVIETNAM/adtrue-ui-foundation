@@ -1,0 +1,49 @@
+/* Link (spec 2026-12-17-missing-components-design.md §4.1): a standalone link outside at-prose. */
+.at-link {
+  display: inline;
+  color: var(--at-color-link);
+  font-weight: var(--at-font-weight-medium);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+  border-radius: var(--at-radius-sm);
+}
+.at-link:hover {
+  text-decoration: underline;
+}
+.at-link:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+/* Inside a sentence: always underlined, so the link does not rely on colour alone (WCAG 1.4.1). */
+.at-link--inline {
+  font-weight: inherit;
+  text-decoration: underline;
+}
+.at-link--dimmed {
+  color: var(--at-color-text-muted);
+  font-weight: inherit;
+}
+.at-link__icon {
+  display: inline-block;
+  vertical-align: -0.15em;
+  margin-inline-end: var(--at-space-1);
+}
+/* The external-link icon follows the text (it sits just before the "(mở tab mới)" hint). */
+.at-link__icon:has(+ .at-sr-only) {
+  margin-inline: var(--at-space-1) 0;
+}
+/* Disabled: no href (a link with aria-disabled and an href still navigates). */
+.at-link[aria-disabled="true"] {
+  color: var(--at-color-text-subtle);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .at-link {
+    color: LinkText;
+  }
+  .at-link[aria-disabled="true"] {
+    color: GrayText;
+  }
+}

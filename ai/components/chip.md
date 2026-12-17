@@ -5,6 +5,8 @@ Class root: `at-chip` · group: input
 
 Visual reference: Mantine [Chip](https://mantine.dev/core/chip/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Chip. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Checkbox or radio drawn as a pill; fills when checked.

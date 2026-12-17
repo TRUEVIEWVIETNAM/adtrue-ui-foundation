@@ -5,6 +5,8 @@ Class root: `at-select` · group: input
 
 Visual reference: Mantine [NativeSelect](https://mantine.dev/core/native-select/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine NativeSelect. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 The browser's native select with a theme-colored arrow.

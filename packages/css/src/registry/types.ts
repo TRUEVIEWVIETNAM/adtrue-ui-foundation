@@ -78,6 +78,11 @@ export interface ComponentMeta {
   parents: string[];
   /** Name of the @adtrue/js behavior, if any (data-at-<behavior>). */
   behavior?: string;
+  /**
+   * Equivalent component in other systems (spec 2026-12-17-missing-components-design.md §1.1); "—" = looked, none.
+   * Mantine stays in `mantine`. Required for components added from step 3 (catalog.ts STEP3_COMPONENTS).
+   */
+  refs?: { carbon?: string; ant?: string; polaris?: string; own?: Bilingual };
   /** Matching Mantine page after https://mantine.dev/ (e.g. "core/button"): the visual reference, never a dependency. */
   mantine?: string;
   /** English: what works without JavaScript. */

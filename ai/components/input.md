@@ -5,6 +5,8 @@ Class root: `at-input` · group: input
 
 Visual reference: Mantine [TextInput](https://mantine.dev/core/text-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine TextInput. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Single-line text input, optionally with a prefix or suffix.

@@ -4,7 +4,8 @@ import { combobox } from "./behaviors/combobox";
 import { command } from "./behaviors/command";
 import { datepicker } from "./behaviors/datepicker";
 import { daterange } from "./behaviors/daterange";
-import { menu, popover } from "./behaviors/details-overlay";
+import { menu, popconfirm, popover, toggletip } from "./behaviors/details-overlay";
+import { text } from "./behaviors/text";
 import { dialog, dialogElement } from "./behaviors/dialog";
 import { multiselect } from "./behaviors/multiselect";
 import { search } from "./behaviors/search";
@@ -38,7 +39,7 @@ import { preset } from "./behaviors/preset";
 import { sectionNav } from "./behaviors/section-nav";
 import { watchColorScheme } from "./scheme";
 
-for (const b of [shell, search, table, menu, popover, tooltip, dialog, dialogElement, toastBehavior, tabs, tree, command, combobox, multiselect, timepicker, datepicker, daterange, upload, chat, composer, feedback, copy, numberInput, passwordInput, reveal, pinInput, tagsInput, datetimepicker, monthpicker, rangeslider, accordion, spoiler, hovercard, notification, scheme, quickFilter, sectionNav, preset]) define(b);
+for (const b of [shell, search, table, menu, popover, tooltip, dialog, dialogElement, toastBehavior, tabs, tree, command, combobox, multiselect, timepicker, datepicker, daterange, upload, chat, composer, feedback, copy, numberInput, passwordInput, reveal, pinInput, tagsInput, datetimepicker, monthpicker, rangeslider, accordion, spoiler, hovercard, notification, scheme, quickFilter, sectionNav, preset, text, toggletip, popconfirm]) define(b);
 // Light / dark chosen in another tab applies here too, with or without a toggle on the page.
 watchColorScheme();
 

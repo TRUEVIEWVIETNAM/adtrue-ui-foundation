@@ -5,6 +5,8 @@ Class root: `at-switch` · group: input
 
 Visual reference: Mantine [Switch](https://mantine.dev/core/switch/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Switch. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Turns a setting on or off immediately.

@@ -5,6 +5,8 @@ Class root: `at-stack` · group: layout
 
 Visual reference: Mantine [Stack](https://mantine.dev/core/stack/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Stack. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Lays out items vertically or horizontally with token spacing.

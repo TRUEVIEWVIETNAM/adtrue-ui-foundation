@@ -5,6 +5,8 @@ Class root: `at-badge` · group: data
 
 Visual reference: Mantine [Badge](https://mantine.dev/core/badge/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Badge. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Small pill label for status or category; never solid-filled.

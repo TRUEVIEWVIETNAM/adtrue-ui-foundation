@@ -124,6 +124,18 @@ describe("generateAi", () => {
   });
 });
 
+describe("coverage (spec 2026-12-17-missing-components-design §1.2)", () => {
+  it("writes foundations/coverage.md from the catalog, linked from llms.txt", () => {
+    const md = files["foundations/coverage.md"];
+    expect(md).toContain("# Coverage");
+    expect(md).toContain("| Popconfirm | ant | have | [popconfirm](../components/popconfirm.md) |");
+    expect(md).toContain("| Cascader | ant | 3b |");
+    expect(md).toContain("| Rate | ant | dropped |");
+    expect(md).toMatch(/\| Steps \| ant \| have \| \[stepper\]\(\.\.\/components\/stepper\.md\) \|/);
+    expect(files["llms.txt"]).toContain("foundations/coverage.md");
+  });
+});
+
 describe("states (spec 2026-12-16-state-framework)", () => {
   it("writes foundations/states.md with vocabulary, matrix and debt", () => {
     const md = files["foundations/states.md"];

@@ -5,6 +5,8 @@ Class root: `at-loading-overlay` · group: feedback
 
 Visual reference: Mantine [LoadingOverlay](https://mantine.dev/core/loading-overlay/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine LoadingOverlay. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Dims an area and shows a spinner while aria-busy="true".

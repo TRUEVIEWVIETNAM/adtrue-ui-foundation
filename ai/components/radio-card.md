@@ -5,6 +5,8 @@ Class root: `at-radio-card` · group: input
 
 Visual reference: Mantine [Radio](https://mantine.dev/core/radio/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Radio. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Pick one of several options, each with a title and a description; the whole card is clickable.

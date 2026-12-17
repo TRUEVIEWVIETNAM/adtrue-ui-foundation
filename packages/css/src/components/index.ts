@@ -88,6 +88,12 @@ import indicatorMeta from "./indicator/meta";
 import themeIconMeta from "./theme-icon/meta";
 import ringProgressMeta from "./ring-progress/meta";
 import kbdMeta from "./kbd/meta";
+import linkMeta from "./link/meta";
+import textMeta from "./text/meta";
+import inlineLoadingMeta from "./inline-loading/meta";
+import resultMeta from "./result/meta";
+import toggletipMeta from "./toggletip/meta";
+import popconfirmMeta from "./popconfirm/meta";
 import skipLinkMeta from "./skip-link/meta";
 import formActionsMeta from "./form-actions/meta";
 import metricMeta from "./metric/meta";
@@ -140,6 +146,12 @@ export const components: ComponentMeta[] = [
   themeIconMeta,
   ringProgressMeta,
   kbdMeta,
+  linkMeta,
+  textMeta,
+  inlineLoadingMeta,
+  resultMeta,
+  toggletipMeta,
+  popconfirmMeta,
   skipLinkMeta,
   formActionsMeta,
   metricMeta,

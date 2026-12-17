@@ -5,6 +5,8 @@ Class root: `at-search` · group: input · JS behavior: `data-at-search`
 
 Visual reference: Mantine [TextInput](https://mantine.dev/core/text-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine TextInput. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Search field with an icon and a clear button (with JS).

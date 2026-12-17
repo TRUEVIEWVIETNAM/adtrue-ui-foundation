@@ -5,6 +5,8 @@ Class root: `at-monthpicker` · group: input · JS behavior: `data-at-monthpicke
 
 Visual reference: Mantine [MonthPickerInput](https://mantine.dev/dates/month-picker-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine MonthPickerInput. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 mm/yyyy field with a 12-month grid; submits yyyy-mm.

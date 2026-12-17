@@ -1,0 +1,26 @@
+/* Inline loading (spec 2026-12-17-missing-components-design.md §4.3): the progress of one small action, next to it. */
+.at-inline-loading {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--at-space-2);
+  max-width: 100%;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+  line-height: var(--at-line-height-sm);
+  vertical-align: middle;
+}
+/* Centred on the first line of text, however many lines follow. */
+.at-inline-loading__indicator {
+  flex: none;
+  margin-block-start: calc((1lh - var(--at-space-4)) / 2);
+}
+.at-inline-loading__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.at-inline-loading[data-state="success"] {
+  color: var(--at-color-success-light-text);
+}
+.at-inline-loading[data-state="error"] {
+  color: var(--at-color-danger-light-text);
+}

@@ -5,6 +5,8 @@ Class root: `at-drawer` · group: overlay · JS behavior: `data-at-dialog`
 
 Visual reference: Mantine [Drawer](https://mantine.dev/core/drawer/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Drawer. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Panel sliding from the right, 400px wide (full screen on phones).

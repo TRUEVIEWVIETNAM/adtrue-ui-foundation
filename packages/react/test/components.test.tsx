@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { Preset, PresetItem, SwatchPicker, SectionNav, SectionNavLink, QuickFilter, QuickFilterItem, QuickFilterMore, DropdownMenu, MenuItem, AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Metric, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction, MediaThumb } from "../src";
+import { Preset, PresetItem, SwatchPicker, SectionNav, SectionNavLink, QuickFilter, QuickFilterItem, QuickFilterMore, DropdownMenu, MenuItem, AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Metric, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction, MediaThumb, Link, Text, InlineLoading, Result } from "../src";
 import type { InputProps } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -730,5 +730,54 @@ describe("MediaThumb state (state-debt §9)", () => {
     const html = renderToStaticMarkup(<MediaThumb status="error" />);
     expect(html).toContain('data-state="error"');
     expect(html).not.toContain("at-media--error");
+  });
+});
+
+describe("Link (spec 2026-12-17-missing-components §4.1)", () => {
+  it("disabled drops href even when one is passed", () => {
+    const html = renderToStaticMarkup(<Link href="/x" disabled>Xem</Link>);
+    expect(html).not.toContain("href=");
+    expect(html).toContain('aria-disabled="true"');
+  });
+  it("external adds target, rel, the icon and the screen-reader hint", () => {
+    const html = renderToStaticMarkup(<Link href="/x" external>Hướng dẫn</Link>);
+    for (const s of ['target="_blank"', 'rel="noopener noreferrer"', "(mở tab mới)", "at-icon-external-link"]) expect(html).toContain(s);
+  });
+  it("modifiers", () => {
+    expect(renderToStaticMarkup(<Link href="/x" inline dimmed>Xem</Link>)).toContain('class="at-link at-link--inline at-link--dimmed"');
+  });
+});
+
+describe("Text (spec 2026-12-17-missing-components §4.2)", () => {
+  it("truncate and lines map to modifiers, data-at-text and --at-lines", () => {
+    expect(renderToStaticMarkup(<Text truncate tone="dimmed">Vincom</Text>)).toBe('<span class="at-text at-text--truncate at-text--dimmed" data-at-text="">Vincom</span>');
+    const html = renderToStaticMarkup(<Text lines={3}>Mô tả</Text>);
+    expect(html).toContain("at-text--clamp");
+    expect(html).toContain("--at-lines:3");
+  });
+  it("copyable renders a wrap and a copy button pointing at the text", () => {
+    const html = renderToStaticMarkup(<Text mono copyable copyLabel="Chép stream key" id="k1">abc</Text>);
+    expect(html).toContain('class="at-text__wrap"');
+    expect(html).toContain('data-at-copy="k1"');
+    expect(html).toContain('aria-label="Chép stream key"');
+  });
+});
+
+describe("InlineLoading and Result (spec 2026-12-17-missing-components §4.3, §4.6)", () => {
+  it("InlineLoading picks the indicator from status", () => {
+    const l = renderToStaticMarkup(<InlineLoading status="loading">Đang lưu…</InlineLoading>);
+    expect(l).toContain('role="status"');
+    expect(l).toContain('data-state="loading"');
+    expect(l).toContain("at-spinner");
+    expect(renderToStaticMarkup(<InlineLoading status="success">Đã lưu</InlineLoading>)).toContain("at-icon-check");
+    expect(renderToStaticMarkup(<InlineLoading status="error">Không lưu được</InlineLoading>)).toContain("at-icon-alert-circle");
+  });
+  it("Result: colour modifier, heading level, processing", () => {
+    const r = renderToStaticMarkup(<Result color="success" icon="circle-check" title="Đã gửi duyệt" titleAs="h2" actions={<a className="at-btn" href="/">Về danh sách</a>} />);
+    expect(r).toContain('class="at-result at-result--success"');
+    expect(r).toContain('<h2 class="at-result__title">Đã gửi duyệt</h2>');
+    const p = renderToStaticMarkup(<Result processing title="Đang xử lý video" />);
+    expect(p).toContain('role="status"');
+    expect(p).toContain("at-spinner");
   });
 });

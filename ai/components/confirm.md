@@ -5,6 +5,8 @@ Class root: `at-confirm` · group: overlay · JS behavior: `data-at-dialog`
 
 Visual reference: Mantine [Modals](https://mantine.dev/x/modals/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Modals. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Asks before a hard-to-undo action; focus starts on Cancel.

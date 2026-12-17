@@ -5,6 +5,8 @@ Class root: `at-radio` · group: input
 
 Visual reference: Mantine [Radio](https://mantine.dev/core/radio/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Radio. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Pick exactly one of a few options.

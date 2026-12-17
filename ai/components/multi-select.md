@@ -5,6 +5,8 @@ Class root: `at-multiselect` · group: input · JS behavior: `data-at-multiselec
 
 Visual reference: Mantine [MultiSelect](https://mantine.dev/core/multi-select/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine MultiSelect. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Pick several values shown as tags; Backspace removes the last one.

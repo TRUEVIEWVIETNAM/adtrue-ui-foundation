@@ -9,6 +9,7 @@
 
 1. [Rules](./rules.md): normative MUST / MUST NOT rules with IDs, plus the visual direction.
    [States](./foundations/states.md): the attribute for every state (disabled, readonly, invalid, loading, empty…) and which states each component still lacks.
+   [Coverage](./foundations/coverage.md): every Ant Design and Carbon component and the AdTRUE component to use, or the batch it is planned for.
 2. [Tokens](./tokens.md): every semantic token with light/dark values and when to use it; icons.
 3. [Decision tree](./decision-tree.md): which component fits the job.
 4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript). React / Next.js: use `@adtrue/react` instead (section React / Next.js in rules.md); every `components/<name>.md` has its React code and props.
@@ -29,7 +30,9 @@ Why AdTRUE screens look and behave the way they do. When no component or screen 
 - [UI pattern: Loading](./ui-patterns/loading.md): Skeleton, spinner, loading overlay or progress, chosen by the wait and the work.
 - [UI pattern: Saving](./ui-patterns/saving.md): Explicit save or autosave; saving, saved and failed states; leaving with unsaved changes.
 - [UI pattern: Empty states](./ui-patterns/empty-states.md): Nothing yet, no results, failed to load: always with a next action.
+- [UI pattern: Overflow content](./ui-patterns/overflow-content.md): Text longer than its space: when to truncate, wrap, clamp, expand or move into a "…" menu.
 - [UI pattern: Notification messaging](./ui-patterns/notification-messaging.md): Choosing between in-page alert, temporary notification/toast and blocking dialog; severity colours and wording.
+- [UI pattern: Status indicators](./ui-patterns/status-indicators.md): Choosing a status dot, badge, alert or inline loading; AdTRUE's standard statuses with their colour and icon.
 - [UI pattern: Degraded experiences](./ui-patterns/degraded-experiences.md): Working without JavaScript, offline, without permission or with partial data.
 - [UI pattern: Progressive disclosure](./ui-patterns/progressive-disclosure.md): Accordion, spoiler, "Advanced" sections and hover card: hide what is rarely needed, never what is required.
 - [UI pattern: Data visualization](./ui-patterns/data-visualization.md): When to use a chart, stat strip, ring progress or just a number or table; series colours and number formats.

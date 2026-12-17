@@ -5,6 +5,8 @@ Class root: `at-range-slider` · group: input · JS behavior: `data-at-range-sli
 
 Visual reference: Mantine [RangeSlider](https://mantine.dev/core/range-slider/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine RangeSlider. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Pick a range (from, to) on one track with two thumbs.

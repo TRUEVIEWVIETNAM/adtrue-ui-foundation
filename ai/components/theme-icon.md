@@ -5,6 +5,8 @@ Class root: `at-theme-icon` · group: data
 
 Visual reference: Mantine [ThemeIcon](https://mantine.dev/core/theme-icon/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine ThemeIcon. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 An icon in a tinted square marking a kind of content.

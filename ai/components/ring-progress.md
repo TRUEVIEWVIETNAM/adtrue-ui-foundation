@@ -5,6 +5,8 @@ Class root: `at-ring-progress` · group: feedback
 
 Visual reference: Mantine [RingProgress](https://mantine.dev/core/ring-progress/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine RingProgress. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Circular progress with a label in the middle.

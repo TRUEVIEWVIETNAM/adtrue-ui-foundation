@@ -5,6 +5,8 @@ Class root: `at-icon-btn` · group: action
 
 Visual reference: Mantine [ActionIcon](https://mantine.dev/core/action-icon/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine ActionIcon. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A square, icon-only button, transparent by default.

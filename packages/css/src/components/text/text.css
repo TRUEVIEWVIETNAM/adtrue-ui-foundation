@@ -1,0 +1,65 @@
+/* Text (spec 2026-12-17-missing-components-design.md §4.2): short text that is cut, clamped, toned or copied. */
+.at-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* One line, cut with "…". In an auto-layout table cell give it a width: style="--at-text-max: 16rem". */
+.at-text--truncate {
+  display: block;
+  max-width: var(--at-text-max, 100%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+/* Several lines, cut with "…": style="--at-lines: 3" (default 2). */
+.at-text--clamp {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--at-lines, 2);
+  line-clamp: var(--at-lines, 2);
+}
+.at-text--mono {
+  font-family: var(--at-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.at-text--dimmed {
+  color: var(--at-color-text-muted);
+}
+.at-text--danger {
+  color: var(--at-color-danger-light-text);
+}
+.at-text--success {
+  color: var(--at-color-success-light-text);
+}
+.at-text--warning {
+  color: var(--at-color-warning-light-text);
+}
+.at-text--xs {
+  font-size: var(--at-font-size-xs);
+  line-height: var(--at-line-height-xs);
+}
+.at-text--sm {
+  font-size: var(--at-font-size-sm);
+  line-height: var(--at-line-height-sm);
+}
+.at-text--lg {
+  font-size: var(--at-font-size-lg);
+  line-height: var(--at-line-height-lg);
+}
+/* Text + copy button: the button stays outside the cut area. */
+.at-text__wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--at-space-1);
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+}
+.at-text__wrap > .at-text {
+  flex: 0 1 auto;
+}
+.at-text__copy {
+  flex: none;
+}

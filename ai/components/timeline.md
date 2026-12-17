@@ -5,6 +5,8 @@ Class root: `at-timeline` · group: data
 
 Visual reference: Mantine [Timeline](https://mantine.dev/core/timeline/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Timeline. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Events in time order with status dots.

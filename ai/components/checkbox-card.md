@@ -5,6 +5,8 @@ Class root: `at-checkbox-card` · group: input
 
 Visual reference: Mantine [Checkbox](https://mantine.dev/core/checkbox/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Checkbox. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Turn independent options on or off, each with a title and a description; the whole card is clickable.

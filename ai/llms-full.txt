@@ -9,6 +9,7 @@
 
 1. [Rules](./rules.md): normative MUST / MUST NOT rules with IDs, plus the visual direction.
    [States](./foundations/states.md): the attribute for every state (disabled, readonly, invalid, loading, empty…) and which states each component still lacks.
+   [Coverage](./foundations/coverage.md): every Ant Design and Carbon component and the AdTRUE component to use, or the batch it is planned for.
 2. [Tokens](./tokens.md): every semantic token with light/dark values and when to use it; icons.
 3. [Decision tree](./decision-tree.md): which component fits the job.
 4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript). React / Next.js: use `@adtrue/react` instead (section React / Next.js in rules.md); every `components/<name>.md` has its React code and props.
@@ -29,7 +30,9 @@ Why AdTRUE screens look and behave the way they do. When no component or screen 
 - [UI pattern: Loading](./ui-patterns/loading.md): Skeleton, spinner, loading overlay or progress, chosen by the wait and the work.
 - [UI pattern: Saving](./ui-patterns/saving.md): Explicit save or autosave; saving, saved and failed states; leaving with unsaved changes.
 - [UI pattern: Empty states](./ui-patterns/empty-states.md): Nothing yet, no results, failed to load: always with a next action.
+- [UI pattern: Overflow content](./ui-patterns/overflow-content.md): Text longer than its space: when to truncate, wrap, clamp, expand or move into a "…" menu.
 - [UI pattern: Notification messaging](./ui-patterns/notification-messaging.md): Choosing between in-page alert, temporary notification/toast and blocking dialog; severity colours and wording.
+- [UI pattern: Status indicators](./ui-patterns/status-indicators.md): Choosing a status dot, badge, alert or inline loading; AdTRUE's standard statuses with their colour and icon.
 - [UI pattern: Degraded experiences](./ui-patterns/degraded-experiences.md): Working without JavaScript, offline, without permission or with partial data.
 - [UI pattern: Progressive disclosure](./ui-patterns/progressive-disclosure.md): Accordion, spoiler, "Advanced" sections and hover card: hide what is rarely needed, never what is required.
 - [UI pattern: Data visualization](./ui-patterns/data-visualization.md): When to use a chart, stat strip, ring progress or just a number or table; series colours and number formats.
@@ -568,6 +571,72 @@ Good:
 
 **Fix:** Replace the modifier with what the message names (data-state on at-media).
 
+### AT-LINK-01: A link that opens a new tab says so
+
+**Level:** error
+
+An `at-link` with `target="_blank"` MUST have `rel="noopener noreferrer"` and a visually hidden hint (`<span class="at-sr-only">(mở tab mới)</span>`) next to the `external-link` icon.
+
+*Why:* A new tab that opens without warning disorients screen-reader and keyboard users, and without noopener the new page can control the opener.
+
+Bad:
+
+```html
+<a class="at-link" href="https://example.vn/huong-dan" target="_blank">Hướng dẫn</a>
+```
+
+Good:
+
+```html
+<a class="at-link" href="https://example.vn/huong-dan" target="_blank" rel="noopener noreferrer">Hướng dẫn<svg class="at-icon at-link__icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-external-link"/></svg><span class="at-sr-only">(mở tab mới)</span></a>
+```
+
+**Fix:** Add rel="noopener noreferrer", the external-link icon and a visually hidden "(mở tab mới)"; or with React use <Link external>.
+
+### AT-TEXT-01: Text copy buttons name their field and point at the text
+
+**Level:** warn
+
+An `at-text__copy` button MUST have `data-at-copy` with the id of the text on the page and an `aria-label` naming the field ("Chép stream key"). `--at-lines` only works with `at-text--clamp`.
+
+*Why:* A copy button without a target copies nothing, and one without a name is announced as "button" only.
+
+Bad:
+
+```html
+<span class="at-text__wrap"><span class="at-text at-text--mono">live_8f3a…</span><button class="at-icon-btn at-icon-btn--sm at-text__copy" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-copy"/></svg></button></span>
+```
+
+Good:
+
+```html
+<span class="at-text__wrap"><span class="at-text at-text--mono" id="key">live_8f3a…</span><button class="at-icon-btn at-icon-btn--sm at-text__copy" type="button" aria-label="Chép stream key" data-at-copy="key" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-copy"/></svg></button></span>
+```
+
+**Fix:** Give the text an id, point data-at-copy at it and add aria-label="Chép <field>"; or with React use <Text copyable copyLabel>.
+
+### AT-RESULT-01: A result says what happened and offers the next step
+
+**Level:** warn
+
+An `at-result` SHOULD have an `at-result__title` saying what happened and at least one link or button in `at-result__actions`.
+
+*Why:* A result screen is the end of a flow: without a next step people are left on a dead end and use the back button.
+
+Bad:
+
+```html
+<section class="at-result at-result--success"><h1 class="at-result__title">Thành công</h1></section>
+```
+
+Good:
+
+```html
+<section class="at-result at-result--success"><h1 class="at-result__title">Đã gửi duyệt chiến dịch</h1><div class="at-result__actions"><a class="at-btn at-btn--filled" href="/campaigns">Về danh sách chiến dịch</a></div></section>
+```
+
+**Fix:** Write a title that says what happened and add the next step in at-result__actions.
+
 ## Icon
 
 ### AT-ICON-01: Icons are Tabler Icons; #at-icon names must be in the AdTRUE sprite
@@ -1058,7 +1127,7 @@ Where an `<svg>` cannot go (labels whose markup a CMS filters, `::before` icons)
 <span class="at-icon-mask" style="--at-icon: var(--at-icon-pencil)" aria-hidden="true"></span>
 ```
 
-Available names: `layout-dashboard`, `robot`, `photo-video`, `playlist`, `calendar-month`, `inbox`, `device-desktop`, `devices`, `chart-bar`, `settings`, `user`, `users`, `building`, `history`, `search`, `plus`, `pencil`, `trash`, `download`, `upload`, `filter`, `dots-vertical`, `chevron-left`, `chevron-right`, `chevron-down`, `chevron-up`, `bell`, `x`, `check`, `info-circle`, `alert-triangle`, `alert-circle`, `circle-check`, `menu-2`, `eye`, `eye-off`, `send`, `player-stop`, `paperclip`, `copy`, `thumb-up`, `thumb-down`, `tool`, `file-text`, `table`, `file-type-pdf`, `file`, `dots`, `calendar-time`, `calendar-event`, `id`, `login-2`, `shield-check`, `mail`, `player-play`, `layout-sidebar-left-collapse`, `logout`, `sun`, `moon`, `grip-vertical`.
+Available names: `layout-dashboard`, `robot`, `photo-video`, `playlist`, `calendar-month`, `inbox`, `device-desktop`, `devices`, `chart-bar`, `settings`, `user`, `users`, `building`, `history`, `search`, `plus`, `pencil`, `trash`, `download`, `upload`, `filter`, `dots-vertical`, `chevron-left`, `chevron-right`, `chevron-down`, `chevron-up`, `bell`, `x`, `check`, `info-circle`, `alert-triangle`, `alert-circle`, `circle-check`, `menu-2`, `eye`, `eye-off`, `send`, `player-stop`, `paperclip`, `copy`, `thumb-up`, `thumb-down`, `tool`, `file-text`, `table`, `file-type-pdf`, `file`, `dots`, `calendar-time`, `calendar-event`, `id`, `login-2`, `shield-check`, `mail`, `player-play`, `layout-sidebar-left-collapse`, `logout`, `sun`, `moon`, `grip-vertical`, `external-link`.
 
 ## Primitive scales (do not use directly)
 
@@ -2640,6 +2709,118 @@ A title with no explanation and no action leaves people at a dead end.
 - [Filter](../scenarios/filter.md): Narrow a list by attributes: labelled filters, a clear statement of what is applied, always a way to clear them.
 - [Search](../scenarios/search.md): Find a record by typed text: say what can be searched, echo the query, never leave an empty result without a way out.
 
+components: [text, spoiler, dropdown-menu, table, tooltip]
+---
+<!-- generated by tools/ai-gen; do not edit; version 1.18.0 -->
+# UI pattern: Overflow content
+
+> Text longer than its space: when to truncate, wrap, clamp, expand or move into a "…" menu.
+
+## Intent
+
+AdTRUE screens are full of text that does not fit: campaign names with three malls in them, stream keys, notes from the building manager. This page decides, for each kind of text, whether it is cut, wrapped, clamped, expanded on demand or moved into a menu, so the same kind of text behaves the same way on every screen.
+
+## Anatomy
+
+| Text | Treatment | Component |
+|---|---|---|
+| Name of a campaign, screen or playlist in a table or list | Cut to one line with "…"; the full name in `title` | [Text](../components/text.md) `at-text--truncate` with `data-at-text` |
+| Number, ID, code, stream key | Never cut. Monospace; a copy button for long codes | [Text](../components/text.md) `at-text--mono` + `at-text__copy` |
+| Description, note | Clamped to 2 lines | [Text](../components/text.md) `at-text--clamp` |
+| Long content people may need in full (terms, a log) | Short preview, "Xem thêm" expands it | [Spoiler](../components/spoiler.md) |
+| Row actions beyond the first two | Moved into a "…" menu | [Dropdown menu](../components/dropdown-menu.md) |
+| Button label | Never cut: write a shorter label | [Button](../components/button.md) |
+| Heading, form label, error message | Wraps | — |
+
+### Choosing
+
+| If the text… | Then |
+|---|---|
+| is read to compare or copy (numbers, codes) | show it in full; let the column grow or wrap the line |
+| identifies a row and the row opens a detail page | cut to one line; the detail page shows it in full |
+| explains something and the first lines carry the gist | clamp to 2 lines |
+| must be readable in full on this page | wrap, or a spoiler when it is longer than ~6 lines |
+| is an action | keep the label short; move rare actions into the menu |
+
+## Rules
+
+- **Never cut numbers, IDs, codes or stream keys.** A cut "LED-HN-00…" can be LED-HN-001 or LED-HN-009; people compare and copy these.
+- **Long codes use `at-text--mono` with a copy button.** Monospace keeps similar characters apart (0/O, 1/l), and copying beats retyping 32 characters.
+- **Cut a name in a table to one line and keep the full name reachable.** `data-at-text` sets `title` while the text is cut; the detail page always shows it in full. Set the column width with `--at-text-max`.
+- **Clamp descriptions to 2 lines.** The first two lines carry the gist; the detail page or a spoiler shows the rest.
+- **Never cut a button label.** Write a shorter label ("Xuất" instead of "Xuất báo cáo dạng PDF") or move the action into the menu.
+- **Show at most 2 actions on a table row; the rest go into a "…" menu.** The common actions stay one click away and the row keeps its height.
+- **Every example of a component that holds text has a long-text example.** That is the `overflow` state on the [States](../foundations/states.md) page.
+
+## Do and don't
+
+The name gives way; the code, the number and the two main actions stay whole.
+
+```html
+<!-- DO -->
+<div class="at-table-wrap">
+<table class="at-table">
+<caption class="at-sr-only">Chiến dịch đang chạy</caption>
+<thead><tr><th scope="col">Chiến dịch</th><th scope="col">Mã</th><th scope="col" class="at-table__num">Lượt phát</th><th scope="col"><span class="at-sr-only">Thao tác</span></th></tr></thead>
+<tbody>
+<tr><td data-label="Chiến dịch"><span class="at-text at-text--truncate" style="--at-text-max: 240px" data-at-text>Chiến dịch Tết Nguyên Đán 2027 · Vincom Bà Triệu, Vincom Royal City và Aeon Mall Long Biên</span></td><td data-label="Mã"><span class="at-text at-text--mono">CP-2027-0142</span></td><td class="at-table__num" data-label="Lượt phát">1.284.630</td><td data-label="Thao tác"><div class="at-stack at-stack--row at-stack--center at-stack--gap-1"><a class="at-btn at-btn--sm at-btn--subtle" href="#">Sửa</a><a class="at-btn at-btn--sm at-btn--subtle" href="#">Báo cáo</a><details class="at-menu at-menu--end" data-at-menu><summary class="at-menu__trigger at-icon-btn at-icon-btn--sm" aria-haspopup="menu" aria-label="Thao tác khác: Tết Nguyên Đán 2027"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dots-vertical"/></svg></summary><div class="at-menu__content" role="menu" aria-label="Thao tác khác: Tết Nguyên Đán 2027"><a class="at-menu__item" role="menuitem" href="#">Nhân bản</a><a class="at-menu__item" role="menuitem" href="#">Xuất báo cáo</a><a class="at-menu__item" role="menuitem" href="#">Lưu trữ</a></div></details></div></td></tr>
+<tr><td data-label="Chiến dịch"><span class="at-text at-text--truncate" style="--at-text-max: 240px" data-at-text>Khuyến mãi hè</span></td><td data-label="Mã"><span class="at-text at-text--mono">CP-2027-0151</span></td><td class="at-table__num" data-label="Lượt phát">86.400</td><td data-label="Thao tác"><div class="at-stack at-stack--row at-stack--center at-stack--gap-1"><a class="at-btn at-btn--sm at-btn--subtle" href="#">Sửa</a><a class="at-btn at-btn--sm at-btn--subtle" href="#">Báo cáo</a><details class="at-menu at-menu--end" data-at-menu><summary class="at-menu__trigger at-icon-btn at-icon-btn--sm" aria-haspopup="menu" aria-label="Thao tác khác: Khuyến mãi hè"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dots-vertical"/></svg></summary><div class="at-menu__content" role="menu" aria-label="Thao tác khác: Khuyến mãi hè"><a class="at-menu__item" role="menuitem" href="#">Nhân bản</a><a class="at-menu__item" role="menuitem" href="#">Xuất báo cáo</a><a class="at-menu__item" role="menuitem" href="#">Lưu trữ</a></div></details></div></td></tr>
+</tbody>
+</table>
+</div>
+```
+
+```html
+<!-- DO -->
+<dl class="at-dl">
+  <div class="at-dl__row"><dt class="at-dl__term">Stream key</dt><dd class="at-dl__detail"><span class="at-text__wrap"><span class="at-text at-text--mono" id="oc-key">live_8f3a2c91d7e04b6a9c1e5f20a7b3d4c8</span><button class="at-icon-btn at-icon-btn--sm at-text__copy" type="button" aria-label="Chép stream key" data-at-copy="oc-key" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-copy"/></svg></button></span></dd></div>
+</dl>
+```
+
+```html
+<!-- DO -->
+<p><span class="at-text at-text--clamp" data-at-text>Chiến dịch Tết Nguyên Đán 2027 gồm 4 video 15 giây, phát xen kẽ với playlist mặc định của từng toà nhà trong khung giờ vàng 18:00–22:00. Lịch phát tự dừng khi màn hình báo lỗi nhiệt độ hoặc mất kết nối quá 15 phút, và tự chạy lại khi kết nối ổn định.</span></p>
+```
+
+```html
+<!-- DON'T: Two different stream keys look the same, and nobody can copy or compare the hidden part. Breaks: none -->
+<dl class="at-dl">
+  <div class="at-dl__row"><dt class="at-dl__term">Stream key</dt><dd class="at-dl__detail"><span class="at-text at-text--mono at-text--truncate" style="--at-text-max: 120px">live_8f3a2c91d7e04b6a9c1e5f20a7b3d4c8</span></dd></div>
+</dl>
+```
+
+```html
+<!-- DON'T: The main action drowns among rare ones, and the row wraps on narrow screens. Breaks: none -->
+<div class="at-stack at-stack--row at-stack--wrap at-stack--gap-1"><a class="at-btn at-btn--sm at-btn--subtle" href="#">Sửa</a><a class="at-btn at-btn--sm at-btn--subtle" href="#">Báo cáo</a><a class="at-btn at-btn--sm at-btn--subtle" href="#">Nhân bản</a><a class="at-btn at-btn--sm at-btn--subtle" href="#">Xuất báo cáo</a><a class="at-btn at-btn--sm at-btn--subtle" href="#">Lưu trữ</a></div>
+```
+
+## Accessibility
+
+- Cut text is still in the DOM in full, so screen readers read the whole name; `title` is for mouse users, never the only way to the full text.
+- The "…" menu trigger is a button named for its row ("Thao tác khác: Tết Nguyên Đán 2027"), not a bare "…".
+- The copy button has an `aria-label` saying what it copies, and shows only when JavaScript runs (`data-at-js-only`).
+- Clamped text keeps its full content for screen readers; if the rest matters, offer a way to show it to everybody (a spoiler or a detail page).
+
+## Extending
+
+- **Text that changes width with the screen** (a sidebar that collapses): keep `data-at-text` on it, it re-checks on resize.
+- **A list of tags that does not fit:** show the first few and a "+3" badge that opens the rest in a [Popover](../components/popover.md).
+- **A new kind of text:** decide from the Choosing table whether people compare it, identify a row with it, or read it; add a row to Anatomy.
+
+## Built from
+
+- [Text](../components/text.md)
+- [Spoiler](../components/spoiler.md)
+- [Dropdown menu](../components/dropdown-menu.md)
+- [Data table](../components/table.md)
+- [Tooltip](../components/tooltip.md)
+
+## Related
+
+- [Data tables & lists](../ui-patterns/data-tables.md): Filter row, table, pagination, bulk selection; when a list or media grid fits better.
+- [Progressive disclosure](../ui-patterns/progressive-disclosure.md): Accordion, spoiler, "Advanced" sections and hover card: hide what is rarely needed, never what is required.
+- [Content](../foundations/content.md): Voice and formatting: address, buttons, error messages, numbers, dates, times, money, units, capitalisation.
+
 components: [alert, toast, notification, confirm, dialog]
 ---
 <!-- generated by tools/ai-gen; do not edit; version 1.18.0 -->
@@ -2761,6 +2942,109 @@ An alert without a role is not announced when it appears.
 - [Empty states](../ui-patterns/empty-states.md): Nothing yet, no results, failed to load: always with a next action.
 - [Content](../foundations/content.md): Voice and formatting: address, buttons, error messages, numbers, dates, times, money, units, capitalisation.
 - [Delete](../scenarios/delete.md): Delete or remove a record: keep the action hard to hit by accident, confirm when the impact is large, offer undo when possible.
+
+components: [status-dot, badge, alert, inline-loading]
+---
+<!-- generated by tools/ai-gen; do not edit; version 1.18.0 -->
+# UI pattern: Status indicators
+
+> Choosing a status dot, badge, alert or inline loading; AdTRUE's standard statuses with their colour and icon.
+
+## Intent
+
+A screen in a mall goes offline, a campaign waits for approval, a sync runs in the background. People act on these statuses, so each one must look the same on every screen and be readable without colour. This page says which component shows which kind of status, and fixes AdTRUE's standard statuses with their colour and icon.
+
+## Anatomy
+
+| Status of… | Component | Example |
+|---|---|---|
+| A system, always changing (a screen online or offline) | [Status dot](../components/status-dot.md) `at-status` | "Đang phát", "Mất kết nối 3 giờ" |
+| A record, changed by people (a campaign, a schedule) | [Badge](../components/badge.md) `at-badge` | "Chờ duyệt", "Đã lên lịch" |
+| The whole page or a group of records | [Alert](../components/alert.md) `at-alert` | "3 màn hình đang mất kết nối" |
+| One action the person just started | [Inline loading](../components/inline-loading.md) `at-inline-loading` | "Đang đồng bộ…", "Đã lưu lúc 14:30" |
+
+### AdTRUE standard statuses
+
+| Status | Colour | Tabler icon | Component |
+|---|---|---|---|
+| "Đang phát" | success | `player-play` | status dot (screen), badge (campaign) |
+| "Tạm dừng" | gray (status dot: neutral) | `player-pause` | status dot, badge |
+| "Lỗi phát" | danger | `alert-circle` | status dot, badge |
+| "Mất kết nối" | danger | `wifi-off` | status dot |
+| "Nháp" | gray | `pencil` | badge |
+| "Chờ duyệt" | warning | `clock` | badge |
+| "Đã duyệt" | info | `circle-check` | badge |
+| "Từ chối" | danger | `x` | badge |
+| "Đã lên lịch" | info | `calendar-time` | badge |
+| "Kết thúc" | gray | `player-stop` | badge |
+
+The text is the status name above, word for word; add a detail after it when it helps ("Mất kết nối 3 giờ"). The icon is optional on a badge and used when the status stands alone (a detail page header).
+
+## Rules
+
+- **Never rely on colour alone: every status has its text, an icon is extra.** About 1 in 12 men cannot tell the green dot from the red one.
+- **Use the standard table above; the same status has the same colour and name on every screen.** People learn "warning = waiting for someone" once and read it everywhere.
+- **At most 5 status colours on one screen** (success, warning, danger, info, gray). More colours stop meaning anything; primary is for actions and the selected item, never for a status.
+- **Pick the component by what the status belongs to.** A badge on a screen that goes offline every few minutes would be a record status that is not one; a status dot for "Chờ duyệt" hides that someone has to act.
+- **A status that needs action says what to do or links to it.** "Mất kết nối" in an alert links to the screens.
+- **Statuses that change while the page is open are announced politely.** Inline loading has `role="status"`; a status dot that updates live sits in an `aria-live="polite"` region.
+
+## Do and don't
+
+```html
+<!-- DO -->
+<ul class="at-stack at-stack--gap-1" aria-label="Trạng thái màn hình"><li class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Đang phát</span></li><li class="at-status at-status--danger"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Mất kết nối 3 giờ</span></li><li class="at-status at-status--danger"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Lỗi phát: file hỏng</span></li><li class="at-status at-status--neutral"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Tạm dừng</span></li></ul>
+```
+
+```html
+<!-- DO -->
+<p class="at-stack at-stack--row at-stack--wrap at-stack--gap-2"><span class="at-badge">Nháp</span><span class="at-badge at-badge--warning">Chờ duyệt</span><span class="at-badge at-badge--info">Đã duyệt</span><span class="at-badge at-badge--danger">Từ chối</span><span class="at-badge at-badge--info">Đã lên lịch</span><span class="at-badge at-badge--success">Đang phát</span><span class="at-badge">Kết thúc</span></p>
+```
+
+```html
+<!-- DO -->
+<div class="at-alert at-alert--warning" role="status"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg><div class="at-alert__body"><p class="at-alert__title">3 màn hình của chiến dịch đang mất kết nối</p><p class="at-alert__text">Lượt phát của 3 màn hình này chưa được tính. <a class="at-link" href="#">Xem màn hình</a></p></div></div>
+```
+
+```html
+<!-- Example: Progress of one action: inline loading -->
+<div class="at-stack at-stack--row at-stack--center at-stack--gap-3"><button class="at-btn at-btn--sm" type="button">Đồng bộ lịch phát</button><span class="at-inline-loading" role="status" data-state="loading"><span class="at-spinner at-spinner--sm at-inline-loading__indicator" aria-hidden="true"></span><span class="at-inline-loading__text">Đang đồng bộ xuống 12 màn hình…</span></span></div>
+```
+
+```html
+<!-- DON'T: Colour-blind people and screen readers cannot tell which screen is failing; the green and red dots look alike. Breaks: none -->
+<ul class="at-stack at-stack--row at-stack--gap-2" aria-label="Trạng thái màn hình"><li class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span></li><li class="at-status at-status--danger"><span class="at-status__dot" aria-hidden="true"></span></li><li class="at-status at-status--warning"><span class="at-status__dot" aria-hidden="true"></span></li></ul>
+```
+
+```html
+<!-- DON'T: Primary looks clickable, a filled badge steals attention from the main action, and a yellow "Đang phát" contradicts every other screen. Breaks: none -->
+<p class="at-stack at-stack--row at-stack--wrap at-stack--gap-2"><span class="at-badge at-badge--primary">Chờ duyệt</span><span class="at-badge at-badge--filled at-badge--success">Đã duyệt</span><span class="at-badge at-badge--warning">Đang phát</span></p>
+```
+
+## Accessibility
+
+- The status text is real text, not only a colour or an icon; the dot and the icon are `aria-hidden`.
+- Colour pairs reach WCAG AA: the light badge and status text 4.5:1, the dot 3:1 against the surface.
+- Live changes use `role="status"` or an `aria-live="polite"` region; do not announce every heartbeat of a screen, only changes people act on.
+
+## Extending
+
+- **A new status:** first check that none of the ten above fits. If it is truly new, pick one of the five colours by meaning (success done or running, warning waiting, danger failed, info planned, gray inactive), a Tabler icon, and add it to this table before it ships.
+- **A status with progress** (uploading 40%): use [Progress](../components/progress.md) next to the badge, not a new colour.
+- **Statuses in charts:** use the same colour per status as here, so a red bar and a red badge mean the same thing.
+
+## Built from
+
+- [Status dot](../components/status-dot.md)
+- [Badge](../components/badge.md)
+- [Alert](../components/alert.md)
+- [Inline loading](../components/inline-loading.md)
+
+## Related
+
+- [Notification messaging](../ui-patterns/notification-messaging.md): Choosing between in-page alert, temporary notification/toast and blocking dialog; severity colours and wording.
+- [Loading](../ui-patterns/loading.md): Skeleton, spinner, loading overlay or progress, chosen by the wait and the work.
+- [Data tables & lists](../ui-patterns/data-tables.md): Filter row, table, pagination, bulk selection; when a list or media grid fits better.
 
 components: [app-shell, dropdown-menu, tabs, dialog, alert, error-page, stat-strip, button]
 ---
@@ -6037,6 +6321,8 @@ Class root: `at-divider` · group: layout
 
 Visual reference: Mantine [Divider](https://mantine.dev/core/divider/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Divider. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A 1px line that separates groups of content.
@@ -6139,6 +6425,8 @@ Fully static.
 Class root: `at-shell` · group: layout · JS behavior: `data-at-shell`
 
 Visual reference: Mantine [AppShell](https://mantine.dev/core/app-shell/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine AppShell. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -6863,6 +7151,8 @@ Class root: `at-scheme` · group: navigation · JS behavior: `data-at-scheme`
 
 Visual reference: Mantine [ColorSchemes](https://mantine.dev/theming/color-schemes/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine ColorSchemes. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Topbar button opening a Light / Dark / System menu; remembers the choice in localStorage and a cookie.
@@ -6998,6 +7288,8 @@ The toggle carries data-at-js-only hidden: without JS it stays hidden and the pa
 Class root: `at-breadcrumb` · group: navigation
 
 Visual reference: Mantine [Breadcrumbs](https://mantine.dev/core/breadcrumbs/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Breadcrumbs. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -7267,6 +7559,8 @@ Class root: `at-container` · group: layout
 
 Visual reference: Mantine [Container](https://mantine.dev/core/container/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Container. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Limits content width (max 1440px) and sets side padding.
@@ -7348,6 +7642,8 @@ Fully static.
 Class root: `at-grid` · group: layout
 
 Visual reference: Mantine [Grid](https://mantine.dev/core/grid/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Grid. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -7503,6 +7799,8 @@ Class root: `at-stack` · group: layout
 
 Visual reference: Mantine [Stack](https://mantine.dev/core/stack/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Stack. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Lays out items vertically or horizontally with token spacing.
@@ -7620,6 +7918,8 @@ Fully static.
 Class root: `at-btn` · group: action
 
 Visual reference: Mantine [Button](https://mantine.dev/core/button/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Button. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -7743,6 +8043,8 @@ Class root: `at-icon-btn` · group: action
 
 Visual reference: Mantine [ActionIcon](https://mantine.dev/core/action-icon/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine ActionIcon. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A square, icon-only button, transparent by default.
@@ -7844,6 +8146,8 @@ Fully static (native control).
 Class root: `at-btn-group` · group: action
 
 Visual reference: Mantine [Button](https://mantine.dev/core/button/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Button. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -7990,6 +8294,8 @@ Fully static (native control).
 Class root: `at-input` · group: input
 
 Visual reference: Mantine [TextInput](https://mantine.dev/core/text-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine TextInput. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -8210,6 +8516,8 @@ Class root: `at-textarea` · group: input
 
 Visual reference: Mantine [Textarea](https://mantine.dev/core/textarea/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Textarea. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Multi-line input, vertically resizable.
@@ -8313,6 +8621,8 @@ Fully static (native control).
 Class root: `at-select` · group: input
 
 Visual reference: Mantine [NativeSelect](https://mantine.dev/core/native-select/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine NativeSelect. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -8434,6 +8744,8 @@ Fully static (native control). A read-only select (aria-readonly="true") needs @
 Class root: `at-checkbox` · group: input
 
 Visual reference: Mantine [Checkbox](https://mantine.dev/core/checkbox/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Checkbox. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -8566,6 +8878,8 @@ Class root: `at-radio` · group: input
 
 Visual reference: Mantine [Radio](https://mantine.dev/core/radio/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Radio. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Pick exactly one of a few options.
@@ -8678,6 +8992,8 @@ Class root: `at-switch` · group: input
 
 Visual reference: Mantine [Switch](https://mantine.dev/core/switch/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Switch. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Turns a setting on or off immediately.
@@ -8783,6 +9099,8 @@ Class root: `at-slider` · group: input
 
 Visual reference: Mantine [Slider](https://mantine.dev/core/slider/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Slider. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Pick a value within a range.
@@ -8878,6 +9196,8 @@ Fully static (native control). Read-only needs @adtrue/js to block changes; with
 Class root: `at-field` · group: input
 
 Visual reference: Mantine [Input](https://mantine.dev/core/input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Input. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -8991,6 +9311,8 @@ Class root: `at-search` · group: input · JS behavior: `data-at-search`
 
 Visual reference: Mantine [TextInput](https://mantine.dev/core/text-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine TextInput. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Search field with an icon and a clear button (with JS).
@@ -9095,6 +9417,8 @@ type="search" keeps the browser's own clear control; the AdTRUE clear button sta
 Class root: `at-number-input` · group: input · JS behavior: `data-at-number-input`
 
 Visual reference: Mantine [NumberInput](https://mantine.dev/core/number-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine NumberInput. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -9232,6 +9556,8 @@ Class root: `at-password-input` · group: input · JS behavior: `data-at-passwor
 
 Visual reference: Mantine [PasswordInput](https://mantine.dev/core/password-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine PasswordInput. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Password field with a show / hide toggle.
@@ -9366,6 +9692,8 @@ Plain <input type="password">; the toggle appears with JS.
 Class root: `at-pin-input` · group: input · JS behavior: `data-at-pin-input`
 
 Visual reference: Mantine [PinInput](https://mantine.dev/core/pin-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine PinInput. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -9504,6 +9832,8 @@ One field (.at-pin-input__single) with maxlength and autocomplete="one-time-code
 Class root: `at-tags-input` · group: input · JS behavior: `data-at-tags-input`
 
 Visual reference: Mantine [TagsInput](https://mantine.dev/core/tags-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine TagsInput. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -9652,6 +9982,8 @@ A text input with the comma-separated value; with JS it is hidden and kept in sy
 Class root: `at-chip` · group: input
 
 Visual reference: Mantine [Chip](https://mantine.dev/core/chip/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Chip. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -9814,6 +10146,8 @@ Class root: `at-fieldset` · group: input
 
 Visual reference: Mantine [Fieldset](https://mantine.dev/core/fieldset/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Fieldset. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Groups related fields under a legend.
@@ -9962,6 +10296,8 @@ Class root: `at-range-slider` · group: input · JS behavior: `data-at-range-sli
 
 Visual reference: Mantine [RangeSlider](https://mantine.dev/core/range-slider/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine RangeSlider. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Pick a range (from, to) on one track with two thumbs.
@@ -10072,6 +10408,8 @@ Two native range inputs, each with its own name and label; with JS they share on
 Class root: `at-datetimepicker` · group: input · JS behavior: `data-at-datetimepicker`
 
 Visual reference: Mantine [DateTimePicker](https://mantine.dev/dates/date-time-picker/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine DateTimePicker. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -10226,6 +10564,8 @@ Class root: `at-monthpicker` · group: input · JS behavior: `data-at-monthpicke
 
 Visual reference: Mantine [MonthPickerInput](https://mantine.dev/dates/month-picker-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine MonthPickerInput. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 mm/yyyy field with a 12-month grid; submits yyyy-mm.
@@ -10378,6 +10718,8 @@ Class root: `at-accordion` · group: data · JS behavior: `data-at-accordion`
 
 Visual reference: Mantine [Accordion](https://mantine.dev/core/accordion/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Accordion. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Collapsible sections built on <details>.
@@ -10472,6 +10814,8 @@ Native <details>: every item opens and closes on its own.
 Class root: `at-indicator` · group: data
 
 Visual reference: Mantine [Indicator](https://mantine.dev/core/indicator/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Indicator. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -10570,6 +10914,8 @@ Fully static.
 Class root: `at-theme-icon` · group: data
 
 Visual reference: Mantine [ThemeIcon](https://mantine.dev/core/theme-icon/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine ThemeIcon. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -10674,6 +11020,8 @@ Class root: `at-ring-progress` · group: feedback
 
 Visual reference: Mantine [RingProgress](https://mantine.dev/core/ring-progress/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine RingProgress. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Circular progress with a label in the middle.
@@ -10770,6 +11118,8 @@ Class root: `at-kbd` · group: data
 
 Visual reference: Mantine [Kbd](https://mantine.dev/core/kbd/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Kbd. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Shows a keyboard key.
@@ -10855,6 +11205,863 @@ Fully static.
 ## Common mistakes
 
 - Inventing classes or inline styles instead of the classes above (AT-CLASS-01, AT-STYLE-01).
+
+# Link
+
+Class root: `at-link` · group: navigation
+
+Visual reference: Mantine [Anchor](https://mantine.dev/core/anchor/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Ant Typography.Link · Carbon Link · Polaris Link · Mantine Anchor. See [Coverage](../foundations/coverage.md).
+
+## Purpose
+
+A standalone link outside running text: see more, download, open an outside page.
+
+## Use when
+
+- See all, download a template, a link in a table cell or a meta line
+- A link inside a sentence (at-link--inline)
+- Opening an outside page in a new tab
+
+## Do not use when
+
+- An action that does not change page (use button with at-btn--subtle)
+- Links in long running text (at-prose styles them)
+- The selected item of a navigation (use tabs, section-nav, sidebar)
+
+## HTML
+
+```html
+<p><a class="at-link" href="#">Xem tất cả chiến dịch</a></p>
+<p><a class="at-link" href="#"><svg class="at-icon at-link__icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg>Tải mẫu CSV</a></p>
+<p>Màn hình mất kết nối quá 15 phút sẽ được báo qua email. <a class="at-link at-link--inline" href="#">Đổi cách nhận thông báo</a>.</p>
+<p><a class="at-link at-link--dimmed" href="#">Cập nhật lúc 14:30 bởi Minh Anh</a></p>
+```
+
+### Opens a new tab
+
+```html
+<p><a class="at-link" href="#" target="_blank" rel="noopener noreferrer">Hướng dẫn kết nối màn hình<svg class="at-icon at-link__icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-external-link"/></svg><span class="at-sr-only">(mở tab mới)</span></a></p>
+```
+
+### States
+
+```html
+<p><a class="at-link" href="#">Xem lịch phát</a></p>
+<p><a class="at-link at-link--dimmed" href="#">Xem lịch sử</a></p>
+<p>Lịch đã khoá vì chiến dịch đang chạy. <a class="at-link at-link--inline" href="#">Xem chiến dịch</a>.</p>
+<p><a class="at-link" aria-disabled="true" tabindex="0">Xuất báo cáo (cần quyền quản trị)</a></p>
+```
+
+## React
+
+Import from `@adtrue/react`: `Link`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Link } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <p><Link href="#">Xem tất cả chiến dịch</Link></p>
+      <p><Link href="#" icon="download">Tải mẫu CSV</Link></p>
+      <p>Màn hình mất kết nối quá 15 phút sẽ được báo qua email. <Link href="#" inline>Đổi cách nhận thông báo</Link>.</p>
+      <p><Link href="#" dimmed>Cập nhật lúc 14:30 bởi Minh Anh</Link></p>
+    </>
+  );
+}
+```
+
+### Opens a new tab (React)
+
+```tsx
+import { Link } from "@adtrue/react";
+
+export default function Example() {
+  return <p><Link href="#" external>Hướng dẫn kết nối màn hình</Link></p>;
+}
+```
+
+### States (React)
+
+```tsx
+import { Link } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <p><Link href="#">Xem lịch phát</Link></p>
+      <p><Link href="#" dimmed>Xem lịch sử</Link></p>
+      <p>Lịch đã khoá vì chiến dịch đang chạy. <Link href="#" inline>Xem chiến dịch</Link>.</p>
+      <p><Link disabled tabIndex={0}>Xuất báo cáo (cần quyền quản trị)</Link></p>
+    </>
+  );
+}
+```
+
+### Props of `Link`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `external` | `boolean` | no | Opens a new tab: adds target, rel, the external-link icon and a visually hidden "(mở tab mới)". |
+| `disabled` | `boolean` | no | Not available: renders without href and with aria-disabled="true". |
+| `dimmed` | `boolean` | no | Muted text colour, for meta lines. |
+| `inline` | `boolean` | no | Always underlined, for a link inside a sentence. |
+| `icon` | `"id" \| "layout-dashboard" \| "robot" \| "photo-video" \| "playlist" \| "calendar-month" \| "inbox" \| "device-desktop" \| "devices" \| "chart-bar" \| "settings" \| "user" \| "users" \| "building" \| "history" \| "search" \| "plus" \| "pencil" \| "trash" \| "download" \| "upload" \| "filter" \| "dots-vertical" \| "chevron-left" \| "chevron-right" \| "chevron-down" \| "chevron-up" \| "bell" \| "x" \| "check" \| "info-circle" \| "alert-triangle" \| "alert-circle" \| "circle-check" \| "menu-2" \| "eye" \| "eye-off" \| "send" \| "player-stop" \| "paperclip" \| "copy" \| "thumb-up" \| "thumb-down" \| "tool" \| "file-text" \| "table" \| "file-type-pdf" \| "file" \| "dots" \| "calendar-time" \| "calendar-event" \| "login-2" \| "shield-check" \| "mail" \| "player-play" \| "layout-sidebar-left-collapse" \| "logout" \| "sun" \| "moon" \| "grip-vertical" \| "external-link"` | no | Tabler icon before the text. |
+| `children` | `ReactNode` | no |  |
+
+Also accepts: `AnchorHTMLAttributes<HTMLAnchorElement>` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: `at-link--inline`, `at-link--dimmed`
+- Elements: `at-link__icon`
+
+## States
+
+- **disabled**: `aria-disabled` = `true`: Not available: no href, subtle text, not-allowed cursor
+
+## Accessibility
+
+- A disabled link has no href and aria-disabled="true"; give it tabindex="0" only when the reason must be reachable.
+- A link that opens a new tab says so: target="_blank", rel="noopener", the external-link icon and a visually hidden "(mở tab mới)" (AT-LINK-01).
+- A link inside a sentence is underlined (at-link--inline) so it does not rely on colour alone.
+- MUST: `.at-link[aria-disabled="true"]` has  — A disabled link must not have href: it would still navigate. (AT-ARIA-01)
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Wrong: `<a class="at-link" href="/report" aria-disabled="true">Xuất báo cáo</a>`
+  Right: `<a class="at-link" aria-disabled="true" tabindex="0">Xuất báo cáo</a>`
+  Why: With href the link still opens on click and Enter.
+
+# Text
+
+Class root: `at-text` · group: data · JS behavior: `data-at-text`
+
+Visual reference: Mantine [Text](https://mantine.dev/core/text/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Ant Typography.Text · Carbon — · Polaris Text · Mantine Text. See [Coverage](../foundations/coverage.md).
+
+## Purpose
+
+Short text that is cut with "…", clamped to lines, toned or copied.
+
+## Use when
+
+- Campaign or screen names in a table cell (one line, cut)
+- A short description clamped to 2–3 lines
+- Codes, stream keys, URLs with a copy button
+- Secondary text, short success / error / warning text
+
+## Do not use when
+
+- Long running text (use prose)
+- Content to expand / collapse (use spoiler)
+- Cutting numbers or codes: never; use at-text--mono and a copy button
+- Messages that need an action (use alert)
+
+## HTML
+
+```html
+<div class="at-stack">
+  <p><span class="at-text at-text--lg">Chiến dịch Tết 2027</span></p>
+  <p><span class="at-text">Đang phát trên 120 màn hình</span> · <span class="at-text at-text--dimmed">cập nhật lúc 14:30</span></p>
+  <p><span class="at-text at-text--sm at-text--mono">LED-HN-001</span></p>
+  <p><span class="at-text at-text--success">Đạt 98% kế hoạch phát</span> · <span class="at-text at-text--danger">3 màn hình mất kết nối</span> · <span class="at-text at-text--warning">Sắp hết dung lượng</span></p>
+  <p><span class="at-text at-text--xs at-text--dimmed">Số liệu tính đến 00:00 hôm nay</span></p>
+</div>
+```
+
+### With a copy button
+
+```html
+<dl class="at-dl">
+  <div class="at-dl__row"><dt class="at-dl__term">Stream key</dt><dd class="at-dl__detail"><span class="at-text__wrap"><span class="at-text at-text--mono at-text--truncate" id="tx-key" data-at-text>live_8f3a2c91d7e04b6a9c1e5f20a7b3d4c8</span><button class="at-icon-btn at-icon-btn--sm at-text__copy" type="button" aria-label="Chép stream key" data-at-copy="tx-key" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-copy"/></svg></button></span></dd></div>
+  <div class="at-dl__row"><dt class="at-dl__term">Mã màn hình</dt><dd class="at-dl__detail"><span class="at-text__wrap"><span class="at-text at-text--mono" id="tx-id">LED-HN-001</span><button class="at-icon-btn at-icon-btn--sm at-text__copy" type="button" aria-label="Chép mã màn hình" data-at-copy="tx-id" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-copy"/></svg></button></span></dd></div>
+</dl>
+```
+
+### States
+
+```html
+<p><span class="at-text at-text--dimmed">Cập nhật lúc 14:30</span> · <span class="at-text at-text--danger">Lỗi phát</span> · <span class="at-text at-text--success">Đã duyệt</span> · <span class="at-text at-text--warning">Chờ duyệt</span></p>
+<section class="at-card" aria-labelledby="tx-card"><header class="at-card__header"><h2 class="at-card__title" id="tx-card">Trong card</h2></header><div class="at-card__body">
+  <p><span class="at-text at-text--dimmed">Cập nhật lúc 14:30</span> · <span class="at-text at-text--danger">Lỗi phát</span> · <span class="at-text at-text--success">Đã duyệt</span> · <span class="at-text at-text--warning">Chờ duyệt</span></p>
+</div></section>
+```
+
+## React
+
+Import from `@adtrue/react`: `Text`.
+Client component (`"use client"`): it attaches the `text` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Stack, Text } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack>
+      <p><Text size="lg">Chiến dịch Tết 2027</Text></p>
+      <p><Text>Đang phát trên 120 màn hình</Text> · <Text tone="dimmed">cập nhật lúc 14:30</Text></p>
+      <p><Text size="sm" mono>LED-HN-001</Text></p>
+      <p><Text tone="success">Đạt 98% kế hoạch phát</Text> · <Text tone="danger">3 màn hình mất kết nối</Text> · <Text tone="warning">Sắp hết dung lượng</Text></p>
+      <p><Text size="xs" tone="dimmed">Số liệu tính đến 00:00 hôm nay</Text></p>
+    </Stack>
+  );
+}
+```
+
+### With a copy button (React)
+
+```tsx
+import { DescriptionDetail, DescriptionList, DescriptionRow, DescriptionTerm, Text } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <DescriptionList>
+      <DescriptionRow><DescriptionTerm>Stream key</DescriptionTerm><DescriptionDetail><Text mono truncate copyable copyLabel="Chép stream key" id="tx-key">live_8f3a2c91d7e04b6a9c1e5f20a7b3d4c8</Text></DescriptionDetail></DescriptionRow>
+      <DescriptionRow><DescriptionTerm>Mã màn hình</DescriptionTerm><DescriptionDetail><Text mono copyable copyLabel="Chép mã màn hình" id="tx-id">LED-HN-001</Text></DescriptionDetail></DescriptionRow>
+    </DescriptionList>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Card, CardBody, CardHeader, CardTitle, Text } from "@adtrue/react";
+
+const Tones = () => (
+  <p><Text tone="dimmed">Cập nhật lúc 14:30</Text> · <Text tone="danger">Lỗi phát</Text> · <Text tone="success">Đã duyệt</Text> · <Text tone="warning">Chờ duyệt</Text></p>
+);
+
+export default function Example() {
+  return (
+    <>
+      <Tones />
+      <Card aria-labelledby="tx-card"><CardHeader><CardTitle id="tx-card">Trong card</CardTitle></CardHeader><CardBody>
+        <Tones />
+      </CardBody></Card>
+    </>
+  );
+}
+```
+
+### Props of `Text`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `as` | `"div" \| "p" \| "span" \| "strong"` | no | Element to render (default span). |
+| `truncate` | `boolean` | no | One line, cut with "…"; the full text shows as a tooltip (title) while cut. |
+| `lines` | `number` | no | Clamp to this many lines, cut with "…". |
+| `tone` | `"success" \| "warning" \| "danger" \| "dimmed"` | no |  |
+| `size` | `"sm" \| "lg" \| "xs"` | no |  |
+| `mono` | `boolean` | no | Monospace with tabular figures, for codes and keys. |
+| `copyable` | `boolean` | no | Adds a copy button after the text. |
+| `copyLabel` | `string` | no | Accessible name of the copy button, e.g. "Chép stream key". |
+
+Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: `at-text--truncate`, `at-text--clamp`, `at-text--mono`, `at-text--dimmed`, `at-text--danger`, `at-text--success`, `at-text--warning`, `at-text--xs`, `at-text--sm`, `at-text--lg`
+- Elements: `at-text__wrap`, `at-text__copy`
+- May sit outside `at-text`: `at-text__wrap`, `at-text__copy`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- CSS only hides the cut part: screen readers read the whole text.
+- data-at-text sets title to the full text while the text is cut, for mouse users; an author title is kept.
+- The copy button has an aria-label naming the field ("Chép stream key") and says "Đã chép" through role=status.
+
+## Without JavaScript
+
+Cutting and clamping are CSS. Without JS there is no title with the full text and the copy button stays hidden (data-at-js-only).
+
+## Common mistakes
+
+- Wrong: `<span class="at-text at-text--truncate">live_8f3a2c91d7e04b6a9c1e5f20a7b3d4c8</span>`
+  Right: `<span class="at-text__wrap"><span class="at-text at-text--mono" id="key">live_8f3a…</span><button class="at-icon-btn at-icon-btn--sm at-text__copy" type="button" aria-label="Chép stream key" data-at-copy="key" data-at-js-only hidden>…</button></span>`
+  Why: A cut key cannot be read or copied by hand; codes are never cut.
+
+# Inline loading
+
+Class root: `at-inline-loading` · group: feedback
+
+Equivalents: Ant — · Carbon Inline loading. See [Coverage](../foundations/coverage.md).
+
+## Purpose
+
+The progress of one small action, right next to it: saving, saved, failed.
+
+## Use when
+
+- "Saving… → Saved" next to a Save button or a switch
+- The state of a table row just edited
+- Autosave state next to an editor title
+
+## Do not use when
+
+- A whole area loading (use skeleton or loading-overlay)
+- A message to read later (use toast or alert)
+- A busy button (use aria-busy on at-btn)
+
+## HTML
+
+```html
+<div class="at-stack at-stack--row at-stack--gap-3">
+  <button class="at-btn at-btn--filled" type="button">Lưu lịch phát</button>
+  <span class="at-inline-loading" role="status" data-state="loading"><span class="at-spinner at-spinner--sm at-inline-loading__indicator" aria-hidden="true"></span><span class="at-inline-loading__text">Đang lưu…</span></span>
+</div>
+```
+
+### States
+
+```html
+<p><span class="at-inline-loading" role="status" data-state="loading"><span class="at-spinner at-spinner--sm at-inline-loading__indicator" aria-hidden="true"></span><span class="at-inline-loading__text">Đang lưu…</span></span></p>
+<p><span class="at-inline-loading" role="status" data-state="success"><svg class="at-icon at-inline-loading__indicator" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg><span class="at-inline-loading__text">Đã lưu lúc 14:30</span></span></p>
+<p><span class="at-inline-loading" role="status" data-state="error"><svg class="at-icon at-inline-loading__indicator" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><span class="at-inline-loading__text">Không lưu được. Thử lại sau ít phút.</span></span></p>
+```
+
+## React
+
+Import from `@adtrue/react`: `InlineLoading`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Button, InlineLoading, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack direction="row" gap={3}>
+      <Button variant="filled">Lưu lịch phát</Button>
+      <InlineLoading status="loading">Đang lưu…</InlineLoading>
+    </Stack>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { InlineLoading } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <p><InlineLoading status="loading">Đang lưu…</InlineLoading></p>
+      <p><InlineLoading status="success">Đã lưu lúc 14:30</InlineLoading></p>
+      <p><InlineLoading status="error">Không lưu được. Thử lại sau ít phút.</InlineLoading></p>
+    </>
+  );
+}
+```
+
+### Props of `InlineLoading`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `status` | `"success" \| "loading" \| "error"` | yes |  |
+| `textProps` | `HTMLAttributes<HTMLSpanElement> & Record<`data-${string}`, string>` | no | Props for the text span (at-inline-loading__text). |
+
+Also accepts: `HTMLAttributes<HTMLSpanElement>` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: none
+- Elements: `at-inline-loading__indicator`, `at-inline-loading__text`
+
+## States
+
+- **custom**: `data-state` = `loading` / `success` / `error`: loading: at-spinner--sm indicator, muted text; success: check icon, success text; error: alert-circle icon, danger text
+
+## Accessibility
+
+- role="status" announces each new text politely.
+- The indicator is decorative (aria-hidden); the text carries the meaning, not the colour.
+- Keep "Đã lưu" for about 2 seconds, then clear the text or show the save time (ui-patterns/saving).
+- MUST: `.at-inline-loading` has `role` — Inline loading needs role="status" so the change is announced. (AT-ARIA-01)
+
+## Without JavaScript
+
+Static: the server renders the state; scripts change data-state, the indicator and the text.
+
+## Common mistakes
+
+- Wrong: `<span class="at-inline-loading" data-state="success" style="color: green">✓</span>`
+  Right: `<span class="at-inline-loading" role="status" data-state="success"><svg class="at-icon at-inline-loading__indicator" …></svg><span class="at-inline-loading__text">Đã lưu</span></span>`
+  Why: A tick without text and role=status says nothing to screen readers.
+
+# Result
+
+Class root: `at-result` · group: feedback
+
+Equivalents: Ant Result · Carbon — · Polaris —. See [Coverage](../foundations/coverage.md).
+
+## Purpose
+
+The end of a flow: success, failure, warning or processing, with the next step.
+
+## Use when
+
+- After submitting for review, importing a file, exporting a report
+- An import that finished with skipped rows (the extra area lists them)
+- Long processing the person may leave
+
+## Do not use when
+
+- HTTP 403, 404, 500 errors (use error-page)
+- No data yet (use empty-state)
+- An error inside one block of a page (use alert)
+- Confirming a small change in place (use toast)
+
+## HTML
+
+```html
+<section class="at-result at-result--success" aria-labelledby="rs-1">
+  <span class="at-result__icon" aria-hidden="true"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-circle-check"/></svg></span>
+  <h2 class="at-result__title" id="rs-1">Đã gửi duyệt chiến dịch</h2>
+  <p class="at-result__text">Chiến dịch Tết 2027 sẽ được duyệt trong 1 ngày làm việc. Bạn sẽ nhận email khi có kết quả.</p>
+  <div class="at-result__actions"><a class="at-btn at-btn--filled" href="#">Về danh sách chiến dịch</a><a class="at-btn" href="#">Tạo chiến dịch khác</a></div>
+</section>
+```
+
+### States
+
+```html
+<section class="at-result at-result--success" aria-labelledby="rs-ok">
+  <span class="at-result__icon" aria-hidden="true"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-circle-check"/></svg></span>
+  <h2 class="at-result__title" id="rs-ok">Nhập xong 120 màn hình</h2>
+  <div class="at-result__actions"><a class="at-btn at-btn--filled" href="#">Xem danh sách màn hình</a></div>
+</section>
+<section class="at-result at-result--danger" aria-labelledby="rs-err">
+  <span class="at-result__icon" aria-hidden="true"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg></span>
+  <h2 class="at-result__title" id="rs-err">Không gửi được chiến dịch</h2>
+  <p class="at-result__text">Máy chủ duyệt đang bận. Dữ liệu chiến dịch vẫn được giữ nguyên.</p>
+  <div class="at-result__actions"><button class="at-btn at-btn--filled" type="button">Gửi lại</button><a class="at-btn" href="#">Về bản nháp</a></div>
+</section>
+<section class="at-result at-result--warning" aria-labelledby="rs-warn">
+  <span class="at-result__icon" aria-hidden="true"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg></span>
+  <h2 class="at-result__title" id="rs-warn">Nhập xong, 3 màn hình bị bỏ qua</h2>
+  <p class="at-result__text">117 màn hình đã được thêm. 3 dòng thiếu mã màn hình.</p>
+  <div class="at-result__actions"><a class="at-btn at-btn--filled" href="#">Tải file lỗi</a><a class="at-btn" href="#">Xem danh sách màn hình</a></div>
+  <div class="at-result__extra">
+    <ul class="at-list" aria-label="Dòng bị bỏ qua"><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Dòng 14</span><span class="at-list__meta">Thiếu mã màn hình</span></div></li><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Dòng 52</span><span class="at-list__meta">Thiếu mã màn hình</span></div></li><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Dòng 97</span><span class="at-list__meta">Thiếu mã màn hình</span></div></li></ul>
+  </div>
+</section>
+<section class="at-result at-result--info" aria-labelledby="rs-info">
+  <span class="at-result__icon" aria-hidden="true"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-info-circle"/></svg></span>
+  <h2 class="at-result__title" id="rs-info">Đã lên lịch xuất báo cáo</h2>
+  <p class="at-result__text">File sẽ được gửi qua email khi xong.</p>
+  <div class="at-result__actions"><a class="at-btn at-btn--filled" href="#">Về báo cáo</a></div>
+</section>
+<section class="at-result" role="status" aria-labelledby="rs-busy">
+  <span class="at-result__icon" aria-hidden="true"><span class="at-spinner at-spinner--lg" aria-hidden="true"></span></span>
+  <h2 class="at-result__title" id="rs-busy">Đang xử lý video</h2>
+  <p class="at-result__text">Video 1080p thường xử lý xong trong 2–3 phút. Bạn có thể rời trang này.</p>
+  <div class="at-result__actions"><a class="at-btn" href="#">Về thư viện</a></div>
+</section>
+```
+
+### In a card
+
+```html
+<section class="at-card" aria-labelledby="rs-card-title"><header class="at-card__header"><h2 class="at-card__title" id="rs-card-title">Nhập màn hình từ file</h2></header><div class="at-card__body">
+<div class="at-result at-result--success">
+  <span class="at-result__icon" aria-hidden="true"><svg class="at-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-circle-check"/></svg></span>
+  <h3 class="at-result__title">Nhập xong 120 màn hình</h3>
+  <div class="at-result__actions"><a class="at-btn at-btn--filled" href="#">Xem danh sách màn hình</a><button class="at-btn" type="button">Nhập file khác</button></div>
+</div>
+</div></section>
+```
+
+## React
+
+Import from `@adtrue/react`: `Result`.
+Server-safe: no hooks and no JavaScript; use it in React Server Components.
+
+```tsx
+import { Result } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Result
+      color="success"
+      icon="circle-check"
+      title="Đã gửi duyệt chiến dịch"
+      titleAs="h2"
+      titleId="rs-1"
+      aria-labelledby="rs-1"
+      actions={<><a className="at-btn at-btn--filled" href="#">Về danh sách chiến dịch</a><a className="at-btn" href="#">Tạo chiến dịch khác</a></>}
+    >
+      Chiến dịch Tết 2027 sẽ được duyệt trong 1 ngày làm việc. Bạn sẽ nhận email khi có kết quả.
+    </Result>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { List, ListBody, ListItem, ListMeta, ListTitle, Result } from "@adtrue/react";
+
+const skipped = ["Dòng 14", "Dòng 52", "Dòng 97"];
+
+export default function Example() {
+  return (
+    <>
+      <Result color="success" icon="circle-check" title="Nhập xong 120 màn hình" titleAs="h2" titleId="rs-ok" aria-labelledby="rs-ok" actions={<a className="at-btn at-btn--filled" href="#">Xem danh sách màn hình</a>} />
+      <Result color="danger" icon="alert-circle" title="Không gửi được chiến dịch" titleAs="h2" titleId="rs-err" aria-labelledby="rs-err" actions={<><button className="at-btn at-btn--filled" type="button">Gửi lại</button><a className="at-btn" href="#">Về bản nháp</a></>}>
+        Máy chủ duyệt đang bận. Dữ liệu chiến dịch vẫn được giữ nguyên.
+      </Result>
+      <Result
+        color="warning"
+        icon="alert-triangle"
+        title="Nhập xong, 3 màn hình bị bỏ qua"
+        titleAs="h2"
+        titleId="rs-warn"
+        aria-labelledby="rs-warn"
+        actions={<><a className="at-btn at-btn--filled" href="#">Tải file lỗi</a><a className="at-btn" href="#">Xem danh sách màn hình</a></>}
+        extra={<List aria-label="Dòng bị bỏ qua">{skipped.map((r) => <ListItem key={r}><ListBody><ListTitle>{r}</ListTitle><ListMeta>Thiếu mã màn hình</ListMeta></ListBody></ListItem>)}</List>}
+      >
+        117 màn hình đã được thêm. 3 dòng thiếu mã màn hình.
+      </Result>
+      <Result color="info" icon="info-circle" title="Đã lên lịch xuất báo cáo" titleAs="h2" titleId="rs-info" aria-labelledby="rs-info" actions={<a className="at-btn at-btn--filled" href="#">Về báo cáo</a>}>
+        File sẽ được gửi qua email khi xong.
+      </Result>
+      <Result processing title="Đang xử lý video" titleAs="h2" titleId="rs-busy" aria-labelledby="rs-busy" actions={<a className="at-btn" href="#">Về thư viện</a>}>
+        Video 1080p thường xử lý xong trong 2–3 phút. Bạn có thể rời trang này.
+      </Result>
+    </>
+  );
+}
+```
+
+### In a card (React)
+
+```tsx
+import { Card, CardBody, CardHeader, CardTitle, Result } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Card aria-labelledby="rs-card-title">
+      <CardHeader><CardTitle id="rs-card-title">Nhập màn hình từ file</CardTitle></CardHeader>
+      <CardBody>
+        <Result as="div" color="success" icon="circle-check" title="Nhập xong 120 màn hình" titleAs="h3" actions={<><a className="at-btn at-btn--filled" href="#">Xem danh sách màn hình</a><button className="at-btn" type="button">Nhập file khác</button></>} />
+      </CardBody>
+    </Card>
+  );
+}
+```
+
+### Props of `Result`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `color` | `"info" \| "success" \| "warning" \| "danger"` | no |  |
+| `processing` | `boolean` | no | Shows a spinner in the icon slot and role="status"; no colour. |
+| `icon` | `IconSource` | no |  |
+| `title` | `ReactNode` | yes |  |
+| `titleAs` | `"h1" \| "h2" \| "h3"` | no | h1 when the result is the whole page (default), h2 / h3 inside a card. |
+| `titleId` | `string` | no | Id of the title, e.g. for aria-labelledby on the section. |
+| `actions` | `ReactNode` | no | Links or buttons: the next step. |
+| `extra` | `ReactNode` | no | Extra content under the actions, e.g. the list of skipped rows. |
+| `as` | `"section" \| "div"` | no | Root element (default section). |
+
+Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: `at-result--success`, `at-result--danger`, `at-result--warning`, `at-result--info`
+- Elements: `at-result__icon`, `at-result__title`, `at-result__text`, `at-result__actions`, `at-result__extra`
+
+## States
+
+- **custom**: `role` = `status`: Processing: no colour modifier, an at-spinner--lg in at-result__icon, role="status" on at-result
+
+## Accessibility
+
+- The title is the page's h1 when the result is the whole page, an h2 / h3 inside a card.
+- The icon is decorative (aria-hidden): the title says what happened.
+- Processing: role="status" on at-result and an at-spinner (aria-hidden) in the icon slot.
+
+## Without JavaScript
+
+Fully static.
+
+## Common mistakes
+
+- Wrong: `<section class="at-result at-result--success"><h1 class="at-result__title">Thành công</h1></section>`
+  Right: `<section class="at-result at-result--success"><h1 class="at-result__title">Đã gửi duyệt chiến dịch</h1><div class="at-result__actions"><a class="at-btn at-btn--filled" href="/campaigns">Về danh sách chiến dịch</a></div></section>`
+  Why: A result says what happened and always offers the next step (AT-RESULT-01).
+
+# Toggletip
+
+Class root: `at-toggletip` · group: overlay · JS behavior: `data-at-toggletip`
+
+Equivalents: Ant — · Carbon Toggletip. See [Coverage](../foundations/coverage.md).
+
+## Purpose
+
+A short explanation next to a label, opened by clicking an ⓘ; may hold a link.
+
+## Use when
+
+- Explaining a metric or a field (plays, reach)
+- An explanation with a "see how it is counted" link
+
+## Do not use when
+
+- The name of an icon button (use tooltip)
+- Long content or a form (use popover)
+- Information needed to complete the task (put it on the page)
+
+## HTML
+
+```html
+<div class="at-stack at-stack--row at-stack--gap-1"><span>Lượt phát</span><details class="at-toggletip" data-at-toggletip><summary class="at-toggletip__trigger" aria-label="Giải thích Lượt phát"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-info-circle"/></svg></summary><div class="at-toggletip__content" role="note"><p>Lượt phát được tính khi video chạy đủ 5 giây.</p><p><a class="at-link" href="#">Xem cách tính</a></p></div></details></div>
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--row at-stack--gap-1"><span>Tỷ lệ phát thành công</span><details class="at-toggletip" data-at-toggletip><summary class="at-toggletip__trigger" aria-label="Giải thích Tỷ lệ phát thành công"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-info-circle"/></svg></summary><div class="at-toggletip__content" role="note"><p>Số lượt phát đủ thời lượng chia cho số lượt theo lịch.</p></div></details></div>
+<div class="at-stack at-stack--row at-stack--gap-1"><span>Độ phủ</span><details class="at-toggletip" data-at-toggletip open><summary class="at-toggletip__trigger" aria-label="Giải thích Độ phủ"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-info-circle"/></svg></summary><div class="at-toggletip__content" role="note"><p>Số màn hình đã phát ít nhất một lần trong khung giờ.</p></div></details></div>
+```
+
+## React
+
+Import from `@adtrue/react`: `Toggletip`.
+Client component (`"use client"`): it attaches the `toggletip` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Link, Toggletip } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <div className="at-stack at-stack--row at-stack--gap-1">
+      <span>Lượt phát</span>
+      <Toggletip label="Giải thích Lượt phát">
+        <p>Lượt phát được tính khi video chạy đủ 5 giây.</p>
+        <p><Link href="#">Xem cách tính</Link></p>
+      </Toggletip>
+    </div>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Toggletip } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <div className="at-stack at-stack--row at-stack--gap-1">
+        <span>Tỷ lệ phát thành công</span>
+        <Toggletip label="Giải thích Tỷ lệ phát thành công"><p>Số lượt phát đủ thời lượng chia cho số lượt theo lịch.</p></Toggletip>
+      </div>
+      <div className="at-stack at-stack--row at-stack--gap-1">
+        <span>Độ phủ</span>
+        <Toggletip label="Giải thích Độ phủ" defaultOpen><p>Số màn hình đã phát ít nhất một lần trong khung giờ.</p></Toggletip>
+      </div>
+    </>
+  );
+}
+```
+
+### Props of `Toggletip`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `label` | `string` | yes | Name of the ⓘ trigger: what it explains, e.g. "Giải thích Lượt phát". |
+| `open` | `boolean` | no |  |
+| `defaultOpen` | `boolean` | no |  |
+| `onOpenChange` | `(open: boolean) => void` | no |  |
+| `align` | `"end" \| "start"` | no |  |
+| `children` | `ReactNode` | no |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "onToggle">` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: `at-toggletip--end`
+- Elements: `at-toggletip__trigger`, `at-toggletip__content`
+
+## States
+
+- No special states.
+
+## Accessibility
+
+- The trigger is a <summary> with an aria-label naming what it explains ("Giải thích Lượt phát"); the hit area is at least 24×24px.
+- Enter / Space opens, Tab moves into the content, Esc closes and returns focus to the ⓘ, a click outside closes.
+- The content has role="note".
+- MUST: `.at-toggletip__trigger` has `aria-label` or `aria-labelledby` — The ⓘ trigger needs a name saying what it explains. (AT-ARIA-01)
+- MUST: `.at-toggletip__content` has `role` — The toggletip content needs role="note". (AT-ARIA-01)
+
+## Without JavaScript
+
+<details>/<summary> opens and closes it in place.
+
+## Common mistakes
+
+- Wrong: `<span class="at-tooltip">ⓘ<span class="at-tooltip__content">Xem <a href="/doc">cách tính</a></span></span>`
+  Right: `<details class="at-toggletip" data-at-toggletip><summary class="at-toggletip__trigger" aria-label="Giải thích Lượt phát">…</summary><div class="at-toggletip__content" role="note">… <a class="at-link" href="/doc">Xem cách tính</a></div></details>`
+  Why: A hover tooltip disappears before the link can be reached and does not open by touch.
+
+# Popconfirm
+
+Class root: `at-popconfirm` · group: overlay · JS behavior: `data-at-popconfirm`
+
+Equivalents: Ant Popconfirm · Carbon —. See [Coverage](../foundations/coverage.md).
+
+## Purpose
+
+A small confirmation right at the button, for a reversible action.
+
+## Use when
+
+- Removing a video from a playlist, cancelling one time slot
+- A reversible action that is annoying to trigger by mistake
+
+## Do not use when
+
+- Irreversible or bulk actions: deleting a campaign, bulk delete (use confirm)
+- Actions that need no question: do it and show a toast with "Undo"
+
+## HTML
+
+```html
+<details class="at-popconfirm" data-at-popconfirm>
+  <summary class="at-popconfirm__trigger at-btn at-btn--sm at-btn--subtle">Gỡ</summary>
+  <div class="at-popconfirm__content" role="dialog" aria-labelledby="pc-1-t">
+    <p class="at-popconfirm__title" id="pc-1-t">Gỡ video khỏi playlist?</p>
+    <p class="at-popconfirm__text">Video vẫn còn trong thư viện.</p>
+    <form class="at-popconfirm__actions" method="post" action="#">
+      <button class="at-btn at-btn--sm" type="button" data-at-close data-at-js-only hidden>Huỷ</button>
+      <button class="at-btn at-btn--sm at-btn--filled at-btn--danger" type="submit">Gỡ</button>
+    </form>
+  </div>
+</details>
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--row at-stack--gap-3">
+<details class="at-popconfirm" data-at-popconfirm>
+  <summary class="at-popconfirm__trigger at-btn at-btn--sm at-btn--subtle">Huỷ lịch</summary>
+  <div class="at-popconfirm__content" role="dialog" aria-labelledby="pc-s1-t">
+    <p class="at-popconfirm__title" id="pc-s1-t">Huỷ lịch phát 18:00–20:00?</p>
+    <p class="at-popconfirm__text">Có thể thêm lại khung giờ này sau.</p>
+    <form class="at-popconfirm__actions" method="post" action="#">
+      <button class="at-btn at-btn--sm" type="button" data-at-close data-at-js-only hidden>Huỷ</button>
+      <button class="at-btn at-btn--sm at-btn--filled" type="submit">Huỷ lịch</button>
+    </form>
+  </div>
+</details>
+<details class="at-popconfirm" data-at-popconfirm open>
+  <summary class="at-popconfirm__trigger at-btn at-btn--sm at-btn--subtle">Gỡ</summary>
+  <div class="at-popconfirm__content" role="dialog" aria-labelledby="pc-s2-t">
+    <p class="at-popconfirm__title" id="pc-s2-t">Gỡ video khỏi playlist?</p>
+    <p class="at-popconfirm__text">Video vẫn còn trong thư viện.</p>
+    <form class="at-popconfirm__actions" method="post" action="#">
+      <button class="at-btn at-btn--sm" type="button" data-at-close data-at-js-only hidden>Huỷ</button>
+      <button class="at-btn at-btn--sm at-btn--filled at-btn--danger" type="submit" aria-busy="true" aria-live="polite">Đang gỡ</button>
+    </form>
+  </div>
+</details>
+</div>
+```
+
+## React
+
+Import from `@adtrue/react`: `Popconfirm`.
+Client component (`"use client"`): it attaches the `popconfirm` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Popconfirm } from "@adtrue/react";
+
+export default function Example() {
+  return <Popconfirm trigger="Gỡ" title="Gỡ video khỏi playlist?" titleId="pc-1-t" text="Video vẫn còn trong thư viện." confirmLabel="Gỡ" formAction="#" />;
+}
+```
+
+### States (React)
+
+```tsx
+import { Popconfirm, Stack } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <Stack direction="row" gap={3}>
+      <Popconfirm trigger="Huỷ lịch" title="Huỷ lịch phát 18:00–20:00?" titleId="pc-s1-t" text="Có thể thêm lại khung giờ này sau." confirmLabel="Huỷ lịch" tone="primary" formAction="#" />
+      <Popconfirm trigger="Gỡ" title="Gỡ video khỏi playlist?" titleId="pc-s2-t" text="Video vẫn còn trong thư viện." confirmLabel="Gỡ" formAction="#" defaultOpen loading loadingLabel="Đang gỡ" />
+    </Stack>
+  );
+}
+```
+
+### Props of `Popconfirm`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `trigger` | `ReactNode` | yes | Trigger content: the action, e.g. "Gỡ". |
+| `triggerClassName` | `string` | no | Classes of the trigger button besides at-btn at-btn--sm (default at-btn--subtle). |
+| `title` | `ReactNode` | yes |  |
+| `titleId` | `string` | no | Id of the title (default generated). |
+| `text` | `ReactNode` | no |  |
+| `confirmLabel` | `ReactNode` | yes |  |
+| `cancelLabel` | `ReactNode` | no |  |
+| `tone` | `"primary" \| "danger"` | no | danger (default): filled danger confirm button; primary: filled primary. |
+| `onConfirm` | `() => void \| Promise<void>` | no | Runs on confirm; while its promise is pending the confirm button is busy, then the popconfirm closes. |
+| `loading` | `boolean` | no | Confirm button busy (aria-busy), e.g. while your own request runs. |
+| `loadingLabel` | `ReactNode` | no | Label of the confirm button while busy (default: confirmLabel), announced through aria-live. |
+| `formAction` | `string` | no | Without onConfirm: where the form posts (works without JavaScript). |
+| `open` | `boolean` | no |  |
+| `defaultOpen` | `boolean` | no |  |
+| `onOpenChange` | `(open: boolean) => void` | no |  |
+| `align` | `"end" \| "start"` | no |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "title" | "onToggle">` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: `at-popconfirm--end`
+- Elements: `at-popconfirm__trigger`, `at-popconfirm__content`, `at-popconfirm__title`, `at-popconfirm__text`, `at-popconfirm__actions`
+
+## States
+
+- **loading**: `aria-busy` = `true`: On the confirm button while the action runs; the popconfirm stays open until it ends
+
+## Accessibility
+
+- The content is role="dialog" labelled by its title (aria-labelledby).
+- Opening moves focus to Cancel so a stray Enter does not confirm; Cancel and Esc close and return focus to the trigger.
+- A dangerous confirmation is a filled danger button, like confirm.
+- MUST: `.at-popconfirm__content` has `role`, `aria-labelledby` — The popconfirm content needs role="dialog" and aria-labelledby pointing at its title. (AT-ARIA-01)
+
+## Without JavaScript
+
+<details>/<summary> opens it; the actions are a form that posts; Cancel (data-at-js-only) stays hidden and clicking the trigger again closes it.
+
+## Common mistakes
+
+- Wrong: `<details class="at-popconfirm" data-at-popconfirm><summary class="at-popconfirm__trigger at-btn">Xoá chiến dịch</summary>…</details>`
+  Right: `<button class="at-btn at-btn--danger" type="button" data-at-dialog-open="del">Xoá chiến dịch</button> + at-confirm`
+  Why: Deleting a campaign cannot be undone: it needs the full confirm dialog, not a small popconfirm.
 
 # Skip link
 
@@ -12426,6 +13633,8 @@ Class root: `at-spoiler` · group: data · JS behavior: `data-at-spoiler`
 
 Visual reference: Mantine [Spoiler](https://mantine.dev/core/spoiler/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Spoiler. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Shows the start of long content with Show more / Hide.
@@ -12519,6 +13728,8 @@ Also accepts: `HTMLAttributes<HTMLDetailsElement>` (passed to the underlying ele
 Class root: `at-hover-card` · group: feedback · JS behavior: `data-at-hover-card`
 
 Visual reference: Mantine [HoverCard](https://mantine.dev/core/hover-card/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine HoverCard. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -12627,6 +13838,8 @@ Class root: `at-loading-overlay` · group: feedback
 
 Visual reference: Mantine [LoadingOverlay](https://mantine.dev/core/loading-overlay/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine LoadingOverlay. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Dims an area and shows a spinner while aria-busy="true".
@@ -12722,6 +13935,8 @@ Fully static: remove aria-busy to hide the layer.
 Class root: `at-notification` · group: feedback · JS behavior: `data-at-notification`
 
 Visual reference: Mantine [Notification](https://mantine.dev/core/notification/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Notification. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -12826,6 +14041,8 @@ Fully static; the close button needs JS (leave it out, or use a link that reload
 Class root: `at-card` · group: data
 
 Visual reference: Mantine [Card](https://mantine.dev/core/card/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Card. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -13031,6 +14248,8 @@ Class root: `at-stats` · group: data
 
 Visual reference: Mantine [Paper](https://mantine.dev/core/paper/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Paper. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Key figures in one frame separated by thin lines (mockup E).
@@ -13189,6 +14408,8 @@ Fully static.
 Class root: `at-list` · group: data
 
 Visual reference: Mantine [List](https://mantine.dev/core/list/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine List. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -13366,6 +14587,8 @@ Class root: `at-dl` · group: data
 
 Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Table. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Label–value pairs in two columns (one on phones).
@@ -13512,6 +14735,8 @@ Fully static.
 Class root: `at-badge` · group: data
 
 Visual reference: Mantine [Badge](https://mantine.dev/core/badge/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Badge. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -13711,6 +14936,8 @@ Class root: `at-tag` · group: data
 
 Visual reference: Mantine [Pill](https://mantine.dev/core/pill/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Pill. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Removable label for active filters and selected values.
@@ -13803,6 +15030,8 @@ The remove control is a real <button>; inside a form it can submit to remove the
 Class root: `at-avatar` · group: data
 
 Visual reference: Mantine [Avatar](https://mantine.dev/core/avatar/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Avatar. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -13903,6 +15132,8 @@ Fully static.
 Class root: `at-timeline` · group: data
 
 Visual reference: Mantine [Timeline](https://mantine.dev/core/timeline/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Timeline. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -14159,7 +15390,7 @@ export default function Example() {
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `shape` | `"square" \| "portrait" \| "audio"` | no | Frame shape. "audio" drops the ratio for an <audio> player. |
-| `status` | `"processing" \| "error"` | no | Processing (transcode) or error: pair it with MediaStatus inside the frame. |
+| `status` | `"error" \| "processing"` | no | Processing (transcode) or error: pair it with MediaStatus inside the frame. |
 
 Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
@@ -14196,6 +15427,8 @@ Fully static.
 Class root: `at-table` · group: data · JS behavior: `data-at-table`
 
 Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Table. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -14842,6 +16075,8 @@ Class root: `at-alert` · group: feedback
 
 Visual reference: Mantine [Alert](https://mantine.dev/core/alert/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Alert. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 In-page message: subtle background, status text color, 3px left border.
@@ -14941,6 +16176,8 @@ Class root: `at-progress` · group: feedback
 
 Visual reference: Mantine [Progress](https://mantine.dev/core/progress/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Progress. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A 6px bar showing percentage complete.
@@ -15037,6 +16274,8 @@ Class root: `at-spinner` · group: feedback
 
 Visual reference: Mantine [Loader](https://mantine.dev/core/loader/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Loader. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A rotating ring while loading; slow fade under reduced motion.
@@ -15127,6 +16366,8 @@ Fully static.
 Class root: `at-skeleton` · group: feedback
 
 Visual reference: Mantine [Skeleton](https://mantine.dev/core/skeleton/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Skeleton. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -15222,6 +16463,8 @@ Fully static.
 Class root: `at-empty` · group: feedback
 
 Visual reference: Mantine [Paper](https://mantine.dev/core/paper/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Paper. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -15414,6 +16657,8 @@ Class root: `at-menu` · group: navigation · JS behavior: `data-at-menu`
 
 Visual reference: Mantine [Menu](https://mantine.dev/core/menu/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Menu. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A list of actions opened from a button; built on <details> so it works without JS.
@@ -15561,6 +16806,8 @@ Class root: `at-popover` · group: overlay · JS behavior: `data-at-popover`
 
 Visual reference: Mantine [Popover](https://mantine.dev/core/popover/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Popover. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A floating box with free content (filters, quick details).
@@ -15672,6 +16919,8 @@ Class root: `at-tooltip` · group: overlay · JS behavior: `data-at-tooltip`
 
 Visual reference: Mantine [Tooltip](https://mantine.dev/core/tooltip/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Tooltip. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A short hint on hover or focus; CSS-only, JS adds delay and Esc.
@@ -15764,6 +17013,8 @@ Shows on :hover and :focus-within with CSS.
 Class root: `at-dialog` · group: overlay · JS behavior: `data-at-dialog`
 
 Visual reference: Mantine [Modal](https://mantine.dev/core/modal/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Modal. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -15886,6 +17137,8 @@ The trigger links to a route that renders <dialog open> in the page flow.
 Class root: `at-confirm` · group: overlay · JS behavior: `data-at-dialog`
 
 Visual reference: Mantine [Modals](https://mantine.dev/x/modals/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Modals. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -16014,6 +17267,8 @@ Class root: `at-drawer` · group: overlay · JS behavior: `data-at-dialog`
 
 Visual reference: Mantine [Drawer](https://mantine.dev/core/drawer/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Drawer. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Panel sliding from the right, 400px wide (full screen on phones).
@@ -16124,6 +17379,8 @@ Class root: `at-toast` · group: feedback · JS behavior: `data-at-toast`
 
 Visual reference: Mantine [Notifications](https://mantine.dev/x/notifications/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Notifications. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A brief notice in a corner, auto-hides after 5s (paused on hover or focus).
@@ -16219,6 +17476,8 @@ Render the message server-side as an at-alert (flash message).
 Class root: `at-tabs` · group: navigation · JS behavior: `data-at-tabs`
 
 Visual reference: Mantine [Tabs](https://mantine.dev/core/tabs/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Tabs. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -16367,6 +17626,8 @@ Tabs are links (?tab=…); the server renders the active panel and marks the tab
 Class root: `at-segmented` · group: input
 
 Visual reference: Mantine [SegmentedControl](https://mantine.dev/core/segmented-control/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine SegmentedControl. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -16775,6 +18036,8 @@ Class root: `at-radio-card` · group: input
 
 Visual reference: Mantine [Radio](https://mantine.dev/core/radio/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Radio. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Pick one of several options, each with a title and a description; the whole card is clickable.
@@ -16896,6 +18159,8 @@ Class root: `at-checkbox-card` · group: input
 
 Visual reference: Mantine [Checkbox](https://mantine.dev/core/checkbox/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Checkbox. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Turn independent options on or off, each with a title and a description; the whole card is clickable.
@@ -17012,6 +18277,8 @@ Fully static: a native checkbox inside a label; the checked look comes from :has
 Class root: `at-pagination` · group: navigation
 
 Visual reference: Mantine [Pagination](https://mantine.dev/core/pagination/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Pagination. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -17233,6 +18500,8 @@ Class root: `at-stepper` · group: navigation
 
 Visual reference: Mantine [Stepper](https://mantine.dev/core/stepper/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Stepper. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Steps of a process; horizontal on desktop, vertical on phones.
@@ -17329,6 +18598,8 @@ Fully static.
 Class root: `at-tree` · group: data · JS behavior: `data-at-tree`
 
 Visual reference: Mantine [Tree](https://mantine.dev/core/tree/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Tree. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -17581,6 +18852,8 @@ Class root: `at-command` · group: navigation · JS behavior: `data-at-command`
 
 Visual reference: Mantine [Spotlight](https://mantine.dev/x/spotlight/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Spotlight. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Quick search for pages and actions, Ctrl/⌘+K. Needs JS; without it the trigger links to the search page.
@@ -17703,6 +18976,8 @@ The trigger is a link to the search page; the palette (data-at-js-only) is never
 Class root: `at-combobox` · group: input · JS behavior: `data-at-combobox`
 
 Visual reference: Mantine [Autocomplete](https://mantine.dev/core/autocomplete/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine Autocomplete. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -17903,6 +19178,8 @@ Class root: `at-multiselect` · group: input · JS behavior: `data-at-multiselec
 
 Visual reference: Mantine [MultiSelect](https://mantine.dev/core/multi-select/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine MultiSelect. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Pick several values shown as tags; Backspace removes the last one.
@@ -18067,6 +19344,8 @@ Class root: `at-datepicker` · group: input · JS behavior: `data-at-datepicker`
 
 Visual reference: Mantine [DatePickerInput](https://mantine.dev/dates/date-picker-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine DatePickerInput. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 dd/mm/yyyy date input with a calendar popup; weeks start on Monday.
@@ -18216,6 +19495,8 @@ Class root: `at-timepicker` · group: input · JS behavior: `data-at-timepicker`
 
 Visual reference: Mantine [TimePicker](https://mantine.dev/dates/time-picker/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine TimePicker. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 HH:mm input with a stepped list (15 minutes by default).
@@ -18361,6 +19642,8 @@ Class root: `at-daterange` · group: input · JS behavior: `data-at-daterange`
 
 Visual reference: Mantine [DatePickerInput](https://mantine.dev/dates/date-picker-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine DatePickerInput. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Pick start and end dates with presets (Today, 7 days, 30 days, This month).
@@ -18502,6 +19785,8 @@ Two <input type="date"> fields (from, to). Read-only blocks the popup only with 
 Class root: `at-upload` · group: input · JS behavior: `data-at-upload`
 
 Visual reference: Mantine [FileInput](https://mantine.dev/core/file-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine FileInput. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 
@@ -19526,6 +20811,8 @@ Fully static.
 Class root: `at-code` · group: agent · JS behavior: `data-at-copy`
 
 Visual reference: Mantine [CodeHighlight](https://mantine.dev/x/code-highlight/) (look only; build with the AdTRUE classes on this page, never Mantine's).
+
+Equivalents: Mantine CodeHighlight. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

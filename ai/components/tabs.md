@@ -5,6 +5,8 @@ Class root: `at-tabs` · group: navigation · JS behavior: `data-at-tabs`
 
 Visual reference: Mantine [Tabs](https://mantine.dev/core/tabs/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Tabs. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Switch between sections of one page; without JS each tab is a link.

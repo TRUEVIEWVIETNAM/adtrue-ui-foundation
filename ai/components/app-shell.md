@@ -5,6 +5,8 @@ Class root: `at-shell` · group: layout · JS behavior: `data-at-shell`
 
 Visual reference: Mantine [AppShell](https://mantine.dev/core/app-shell/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine AppShell. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Page frame with the navy sidebar, a top bar and the content area. Collapses to a rail on tablets and a drawer on phones.

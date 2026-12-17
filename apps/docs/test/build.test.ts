@@ -183,6 +183,18 @@ describe("docs site build", () => {
     expect(h1("scenarios")).toBe("Scenarios");
   });
 
+  it("Overflow content and Status indicators pages (spec 2026-12-17-missing-components §4.7–4.8): both locales, placed in the sidebar", () => {
+    const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+    for (const [slug, title] of [["overflow-content", "Overflow content"], ["status-indicators", "Status indicators"]]) {
+      for (const f of [`ui-patterns/${slug}`, `vi/ui-patterns/${slug}`]) expect(norm(doc(f).querySelector("h1")?.textContent ?? ""), f).toBe(title);
+    }
+    for (const f of ["ui-patterns/overflow-content", "vi/ui-patterns/overflow-content"]) {
+      const labels = [...doc(f).querySelectorAll("#starlight__sidebar a")].map((a) => norm(a.textContent ?? ""));
+      expect(labels.indexOf("Overflow content"), f).toBe(labels.indexOf("Empty states") + 1);
+      expect(labels.indexOf("Status indicators"), f).toBe(labels.indexOf("Notification messaging") + 1);
+    }
+  });
+
   it("guide sections use the page language; Built from and Related close the page", () => {
     const en = readFileSync(join(outRoot, "ui-patterns", "navigation", "index.html"), "utf8");
     const vi = readFileSync(join(outRoot, "vi", "ui-patterns", "navigation", "index.html"), "utf8");
@@ -201,6 +213,18 @@ describe("docs site build", () => {
     expect(labels.indexOf("Icons")).toBeLessThan(labels.indexOf("UI patterns"));
     expect(labels.indexOf("Navigation")).toBeGreaterThan(labels.indexOf("UI patterns"));
     expect(labels.indexOf("Scenarios")).toBeLessThan(labels.indexOf("Components"));
+  });
+
+  it("Coverage page (spec 2026-12-17-missing-components): both locales, right after States, rows from the catalog", () => {
+    const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+    for (const f of ["foundations/coverage", "vi/foundations/coverage"]) {
+      expect(norm(doc(f).querySelector("h1")?.textContent ?? ""), f).toBe("Coverage");
+      const labels = [...doc(f).querySelectorAll("#starlight__sidebar a")].map((a) => norm(a.textContent ?? ""));
+      expect(labels.indexOf("Coverage"), f).toBe(labels.indexOf("States") + 1);
+    }
+    expect(norm(doc("foundations/coverage").querySelector('[data-coverage-row="ant:Rate"] [data-coverage-status]')?.textContent ?? "")).toBe("Dropped");
+    expect(norm(doc("vi/foundations/coverage").querySelector('[data-coverage-row="ant:Rate"] [data-coverage-status]')?.textContent ?? "")).toBe("Bỏ");
+    expect(doc("foundations/coverage").querySelector('[data-coverage-row="ant:Steps"] a')?.getAttribute("href")).toBe("/components/stepper/");
   });
 
   it("States page (spec 2026-12-16-state-framework): both locales, after Typography, grid shows no missing state and the exemptions", () => {

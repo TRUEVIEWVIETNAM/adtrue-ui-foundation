@@ -5,6 +5,8 @@ Class root: `at-empty` · group: feedback
 
 Visual reference: Mantine [Paper](https://mantine.dev/core/paper/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Paper. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Shown when there is no data yet, with the next action.

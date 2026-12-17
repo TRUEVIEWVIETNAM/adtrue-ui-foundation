@@ -116,7 +116,7 @@ export default function Example() {
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `shape` | `"square" \| "portrait" \| "audio"` | no | Frame shape. "audio" drops the ratio for an <audio> player. |
-| `status` | `"processing" \| "error"` | no | Processing (transcode) or error: pair it with MediaStatus inside the frame. |
+| `status` | `"error" \| "processing"` | no | Processing (transcode) or error: pair it with MediaStatus inside the frame. |
 
 Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 

@@ -1,0 +1,69 @@
+/* Result (spec 2026-12-17-missing-components-design.md §4.6): the end of a flow. Colour is the color axis, not a state. */
+.at-result {
+  --at-result-tint: var(--at-color-primary-light);
+  --at-result-on: var(--at-color-primary-light-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--at-space-3);
+  max-width: 560px;
+  margin-inline: auto;
+  padding-block: var(--at-space-8);
+  text-align: center;
+}
+.at-result--success {
+  --at-result-tint: var(--at-color-success-light);
+  --at-result-on: var(--at-color-success-light-text);
+}
+.at-result--danger {
+  --at-result-tint: var(--at-color-danger-light);
+  --at-result-on: var(--at-color-danger-light-text);
+}
+.at-result--warning {
+  --at-result-tint: var(--at-color-warning-light);
+  --at-result-on: var(--at-color-warning-light-text);
+}
+.at-result--info {
+  --at-result-tint: var(--at-color-info-light);
+  --at-result-on: var(--at-color-info-light-text);
+}
+.at-result__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-block-end: var(--at-space-2);
+  color: var(--at-result-on);
+  border-radius: var(--at-radius-full);
+  background-color: var(--at-result-tint);
+}
+.at-result__title {
+  margin: 0;
+  font-size: var(--at-font-size-xl);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-xl);
+  overflow-wrap: anywhere;
+}
+.at-result__text {
+  margin: 0;
+  color: var(--at-color-text-muted);
+  overflow-wrap: anywhere;
+}
+.at-result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--at-space-2);
+  margin-block-start: var(--at-space-2);
+}
+.at-result__extra {
+  align-self: stretch;
+  margin-block-start: var(--at-space-4);
+  text-align: start;
+}
+@media (forced-colors: active) {
+  .at-result__icon {
+    border: 1px solid CanvasText;
+  }
+}

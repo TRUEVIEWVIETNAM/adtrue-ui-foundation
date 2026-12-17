@@ -3389,6 +3389,635 @@
         "companions": []
       }
     },
+    "link": {
+      "group": "navigation",
+      "title": "Link",
+      "root": "at-link",
+      "modifiers": [
+        "inline",
+        "dimmed"
+      ],
+      "elements": [
+        "icon"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "aria-disabled",
+          "values": [
+            "true"
+          ],
+          "meaning": "Not available: no href, subtle text, not-allowed cursor"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-link[aria-disabled=\"true\"]",
+          "requires": [],
+          "forbids": [
+            "href"
+          ],
+          "message": "A disabled link must not have href: it would still navigate."
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/link.md",
+        "examples": [
+          "basic.html",
+          "external.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Link"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "external",
+            "type": "boolean",
+            "required": false,
+            "description": "Opens a new tab: adds target, rel, the external-link icon and a visually hidden \"(mở tab mới)\"."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Not available: renders without href and with aria-disabled=\"true\"."
+          },
+          {
+            "name": "dimmed",
+            "type": "boolean",
+            "required": false,
+            "description": "Muted text colour, for meta lines."
+          },
+          {
+            "name": "inline",
+            "type": "boolean",
+            "required": false,
+            "description": "Always underlined, for a link inside a sentence."
+          },
+          {
+            "name": "icon",
+            "type": "\"id\" | \"layout-dashboard\" | \"robot\" | \"photo-video\" | \"playlist\" | \"calendar-month\" | \"inbox\" | \"device-desktop\" | \"devices\" | \"chart-bar\" | \"settings\" | \"user\" | \"users\" | \"building\" | \"history\" | \"search\" | \"plus\" | \"pencil\" | \"trash\" | \"download\" | \"upload\" | \"filter\" | \"dots-vertical\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"chevron-up\" | \"bell\" | \"x\" | \"check\" | \"info-circle\" | \"alert-triangle\" | \"alert-circle\" | \"circle-check\" | \"menu-2\" | \"eye\" | \"eye-off\" | \"send\" | \"player-stop\" | \"paperclip\" | \"copy\" | \"thumb-up\" | \"thumb-down\" | \"tool\" | \"file-text\" | \"table\" | \"file-type-pdf\" | \"file\" | \"dots\" | \"calendar-time\" | \"calendar-event\" | \"login-2\" | \"shield-check\" | \"mail\" | \"player-play\" | \"layout-sidebar-left-collapse\" | \"logout\" | \"sun\" | \"moon\" | \"grip-vertical\" | \"external-link\"",
+            "required": false,
+            "description": "Tabler icon before the text."
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "AnchorHTMLAttributes<HTMLAnchorElement>"
+        ],
+        "companions": []
+      }
+    },
+    "text": {
+      "group": "data",
+      "title": "Text",
+      "root": "at-text",
+      "modifiers": [
+        "truncate",
+        "clamp",
+        "mono",
+        "dimmed",
+        "danger",
+        "success",
+        "warning",
+        "xs",
+        "sm",
+        "lg"
+      ],
+      "elements": [
+        "wrap",
+        "copy"
+      ],
+      "freeElements": [
+        "wrap",
+        "copy"
+      ],
+      "extraClasses": [],
+      "states": [],
+      "missingStates": [],
+      "aria": [],
+      "parents": [],
+      "behavior": "text",
+      "noJs": "Cutting and clamping are CSS. Without JS there is no title with the full text and the copy button stays hidden (data-at-js-only).",
+      "files": {
+        "doc": "components/text.md",
+        "examples": [
+          "basic.html",
+          "copy.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Text"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "as",
+            "type": "\"div\" | \"p\" | \"span\" | \"strong\"",
+            "required": false,
+            "description": "Element to render (default span)."
+          },
+          {
+            "name": "truncate",
+            "type": "boolean",
+            "required": false,
+            "description": "One line, cut with \"…\"; the full text shows as a tooltip (title) while cut."
+          },
+          {
+            "name": "lines",
+            "type": "number",
+            "required": false,
+            "description": "Clamp to this many lines, cut with \"…\"."
+          },
+          {
+            "name": "tone",
+            "type": "\"success\" | \"warning\" | \"danger\" | \"dimmed\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"lg\" | \"xs\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "mono",
+            "type": "boolean",
+            "required": false,
+            "description": "Monospace with tabular figures, for codes and keys."
+          },
+          {
+            "name": "copyable",
+            "type": "boolean",
+            "required": false,
+            "description": "Adds a copy button after the text."
+          },
+          {
+            "name": "copyLabel",
+            "type": "string",
+            "required": false,
+            "description": "Accessible name of the copy button, e.g. \"Chép stream key\"."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLElement>"
+        ],
+        "companions": []
+      }
+    },
+    "inline-loading": {
+      "group": "feedback",
+      "title": "Inline loading",
+      "root": "at-inline-loading",
+      "modifiers": [],
+      "elements": [
+        "indicator",
+        "text"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "custom",
+          "attr": "data-state",
+          "values": [
+            "loading",
+            "success",
+            "error"
+          ],
+          "meaning": "loading: at-spinner--sm indicator, muted text; success: check icon, success text; error: alert-circle icon, danger text"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-inline-loading",
+          "requires": [
+            "role"
+          ],
+          "message": "Inline loading needs role=\"status\" so the change is announced."
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Static: the server renders the state; scripts change data-state, the indicator and the text.",
+      "files": {
+        "doc": "components/inline-loading.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "InlineLoading"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "status",
+            "type": "\"success\" | \"loading\" | \"error\"",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "textProps",
+            "type": "HTMLAttributes<HTMLSpanElement> & Record<`data-${string}`, string>",
+            "required": false,
+            "description": "Props for the text span (at-inline-loading__text)."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLSpanElement>"
+        ],
+        "companions": []
+      }
+    },
+    "result": {
+      "group": "feedback",
+      "title": "Result",
+      "root": "at-result",
+      "modifiers": [
+        "success",
+        "danger",
+        "warning",
+        "info"
+      ],
+      "elements": [
+        "icon",
+        "title",
+        "text",
+        "actions",
+        "extra"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "custom",
+          "attr": "role",
+          "values": [
+            "status"
+          ],
+          "meaning": "Processing: no colour modifier, an at-spinner--lg in at-result__icon, role=\"status\" on at-result"
+        }
+      ],
+      "missingStates": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/result.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "in-card.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Result"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "color",
+            "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "processing",
+            "type": "boolean",
+            "required": false,
+            "description": "Shows a spinner in the icon slot and role=\"status\"; no colour."
+          },
+          {
+            "name": "icon",
+            "type": "IconSource",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "titleAs",
+            "type": "\"h1\" | \"h2\" | \"h3\"",
+            "required": false,
+            "description": "h1 when the result is the whole page (default), h2 / h3 inside a card."
+          },
+          {
+            "name": "titleId",
+            "type": "string",
+            "required": false,
+            "description": "Id of the title, e.g. for aria-labelledby on the section."
+          },
+          {
+            "name": "actions",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Links or buttons: the next step."
+          },
+          {
+            "name": "extra",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Extra content under the actions, e.g. the list of skipped rows."
+          },
+          {
+            "name": "as",
+            "type": "\"section\" | \"div\"",
+            "required": false,
+            "description": "Root element (default section)."
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLElement>, \"title\">"
+        ],
+        "companions": []
+      }
+    },
+    "toggletip": {
+      "group": "overlay",
+      "title": "Toggletip",
+      "root": "at-toggletip",
+      "modifiers": [
+        "end"
+      ],
+      "elements": [
+        "trigger",
+        "content"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-toggletip__trigger",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "The ⓘ trigger needs a name saying what it explains."
+        },
+        {
+          "selector": ".at-toggletip__content",
+          "requires": [
+            "role"
+          ],
+          "message": "The toggletip content needs role=\"note\"."
+        }
+      ],
+      "parents": [],
+      "behavior": "toggletip",
+      "noJs": "<details>/<summary> opens and closes it in place.",
+      "files": {
+        "doc": "components/toggletip.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Toggletip"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Name of the ⓘ trigger: what it explains, e.g. \"Giải thích Lượt phát\"."
+          },
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultOpen",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "align",
+            "type": "\"end\" | \"start\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDetailsElement>, \"onToggle\">"
+        ],
+        "companions": []
+      }
+    },
+    "popconfirm": {
+      "group": "overlay",
+      "title": "Popconfirm",
+      "root": "at-popconfirm",
+      "modifiers": [
+        "end"
+      ],
+      "elements": [
+        "trigger",
+        "content",
+        "title",
+        "text",
+        "actions"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the confirm button while the action runs; the popconfirm stays open until it ends"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-popconfirm__content",
+          "requires": [
+            "role",
+            "aria-labelledby"
+          ],
+          "message": "The popconfirm content needs role=\"dialog\" and aria-labelledby pointing at its title."
+        }
+      ],
+      "parents": [],
+      "behavior": "popconfirm",
+      "noJs": "<details>/<summary> opens it; the actions are a form that posts; Cancel (data-at-js-only) stays hidden and clicking the trigger again closes it.",
+      "files": {
+        "doc": "components/popconfirm.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Popconfirm"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "trigger",
+            "type": "ReactNode",
+            "required": true,
+            "description": "Trigger content: the action, e.g. \"Gỡ\"."
+          },
+          {
+            "name": "triggerClassName",
+            "type": "string",
+            "required": false,
+            "description": "Classes of the trigger button besides at-btn at-btn--sm (default at-btn--subtle)."
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "titleId",
+            "type": "string",
+            "required": false,
+            "description": "Id of the title (default generated)."
+          },
+          {
+            "name": "text",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "confirmLabel",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "cancelLabel",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "tone",
+            "type": "\"primary\" | \"danger\"",
+            "required": false,
+            "description": "danger (default): filled danger confirm button; primary: filled primary."
+          },
+          {
+            "name": "onConfirm",
+            "type": "() => void | Promise<void>",
+            "required": false,
+            "description": "Runs on confirm; while its promise is pending the confirm button is busy, then the popconfirm closes."
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "Confirm button busy (aria-busy), e.g. while your own request runs."
+          },
+          {
+            "name": "loadingLabel",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Label of the confirm button while busy (default: confirmLabel), announced through aria-live."
+          },
+          {
+            "name": "formAction",
+            "type": "string",
+            "required": false,
+            "description": "Without onConfirm: where the form posts (works without JavaScript)."
+          },
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultOpen",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "align",
+            "type": "\"end\" | \"start\"",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDetailsElement>, \"title\" | \"onToggle\">"
+        ],
+        "companions": []
+      }
+    },
     "skip-link": {
       "group": "layout",
       "title": "Skip link",
@@ -5267,7 +5896,7 @@
           },
           {
             "name": "status",
-            "type": "\"processing\" | \"error\"",
+            "type": "\"error\" | \"processing\"",
             "required": false,
             "description": "Processing (transcode) or error: pair it with MediaStatus inside the frame."
           }

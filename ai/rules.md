@@ -454,6 +454,72 @@ Good:
 
 **Fix:** Replace the modifier with what the message names (data-state on at-media).
 
+### AT-LINK-01: A link that opens a new tab says so
+
+**Level:** error
+
+An `at-link` with `target="_blank"` MUST have `rel="noopener noreferrer"` and a visually hidden hint (`<span class="at-sr-only">(mở tab mới)</span>`) next to the `external-link` icon.
+
+*Why:* A new tab that opens without warning disorients screen-reader and keyboard users, and without noopener the new page can control the opener.
+
+Bad:
+
+```html
+<a class="at-link" href="https://example.vn/huong-dan" target="_blank">Hướng dẫn</a>
+```
+
+Good:
+
+```html
+<a class="at-link" href="https://example.vn/huong-dan" target="_blank" rel="noopener noreferrer">Hướng dẫn<svg class="at-icon at-link__icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-external-link"/></svg><span class="at-sr-only">(mở tab mới)</span></a>
+```
+
+**Fix:** Add rel="noopener noreferrer", the external-link icon and a visually hidden "(mở tab mới)"; or with React use <Link external>.
+
+### AT-TEXT-01: Text copy buttons name their field and point at the text
+
+**Level:** warn
+
+An `at-text__copy` button MUST have `data-at-copy` with the id of the text on the page and an `aria-label` naming the field ("Chép stream key"). `--at-lines` only works with `at-text--clamp`.
+
+*Why:* A copy button without a target copies nothing, and one without a name is announced as "button" only.
+
+Bad:
+
+```html
+<span class="at-text__wrap"><span class="at-text at-text--mono">live_8f3a…</span><button class="at-icon-btn at-icon-btn--sm at-text__copy" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-copy"/></svg></button></span>
+```
+
+Good:
+
+```html
+<span class="at-text__wrap"><span class="at-text at-text--mono" id="key">live_8f3a…</span><button class="at-icon-btn at-icon-btn--sm at-text__copy" type="button" aria-label="Chép stream key" data-at-copy="key" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-copy"/></svg></button></span>
+```
+
+**Fix:** Give the text an id, point data-at-copy at it and add aria-label="Chép <field>"; or with React use <Text copyable copyLabel>.
+
+### AT-RESULT-01: A result says what happened and offers the next step
+
+**Level:** warn
+
+An `at-result` SHOULD have an `at-result__title` saying what happened and at least one link or button in `at-result__actions`.
+
+*Why:* A result screen is the end of a flow: without a next step people are left on a dead end and use the back button.
+
+Bad:
+
+```html
+<section class="at-result at-result--success"><h1 class="at-result__title">Thành công</h1></section>
+```
+
+Good:
+
+```html
+<section class="at-result at-result--success"><h1 class="at-result__title">Đã gửi duyệt chiến dịch</h1><div class="at-result__actions"><a class="at-btn at-btn--filled" href="/campaigns">Về danh sách chiến dịch</a></div></section>
+```
+
+**Fix:** Write a title that says what happened and add the next step in at-result__actions.
+
 ## Icon
 
 ### AT-ICON-01: Icons are Tabler Icons; #at-icon names must be in the AdTRUE sprite

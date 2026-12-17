@@ -49,6 +49,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const usedIn = guides.filter((g) => g.meta.components.includes(c.name));
 /** Visual reference on mantine.dev (meta field `mantine`, e.g. "core/action-icon" → ActionIcon). */
 const mantine = c.mantine && { name: c.mantine.split("/").pop()!.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(""), url: `https://mantine.dev/${c.mantine}/` };
+/** Equivalent components elsewhere (meta field `refs`, spec 2026-12-17-missing-components-design.md §1.1). */
+const refs = [c.refs?.ant && `Ant ${c.refs.ant}`, c.refs?.carbon && `Carbon ${c.refs.carbon}`, c.refs?.polaris && `Polaris ${c.refs.polaris}`].filter(Boolean) as string[];
 ---
 {section === "intro" && (
   <>
@@ -58,6 +60,11 @@ const mantine = c.mantine && { name: c.mantine.split("/").pop()!.split("-").map(
         {lang === "vi" ? "Tham khảo giao diện: Mantine " : "Visual reference: Mantine "}
         <a href={mantine.url} rel="external">{mantine.name}</a>
         {lang === "vi" ? " (chỉ tham khảo, dùng class AdTRUE)." : " (look only; use AdTRUE classes)."}
+      </p>
+    )}
+    {refs.length > 0 && (
+      <p class="at-doc-ref" data-equivalents>
+        {lang === "vi" ? "Tương đương: " : "Equivalents: "}{refs.join(" · ")}{c.refs?.own ? ` · ${lang === "vi" ? "Riêng AdTRUE" : "AdTRUE only"}: ${c.refs.own[lang]}` : ""} (<a href={`${base}${lang === "vi" ? "/vi" : ""}/foundations/coverage/`}>Coverage</a>)
       </p>
     )}
     {usedIn.length > 0 && (

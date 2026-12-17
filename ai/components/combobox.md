@@ -5,6 +5,8 @@ Class root: `at-combobox` · group: input · JS behavior: `data-at-combobox`
 
 Visual reference: Mantine [Autocomplete](https://mantine.dev/core/autocomplete/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Autocomplete. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Type to filter suggestions; diacritic-insensitive.

@@ -5,6 +5,8 @@ Class root: `at-btn-group` · group: action
 
 Visual reference: Mantine [Button](https://mantine.dev/core/button/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Button. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Related buttons joined together.

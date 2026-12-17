@@ -5,6 +5,8 @@ Class root: `at-scheme` · group: navigation · JS behavior: `data-at-scheme`
 
 Visual reference: Mantine [ColorSchemes](https://mantine.dev/theming/color-schemes/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine ColorSchemes. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Topbar button opening a Light / Dark / System menu; remembers the choice in localStorage and a cookie.

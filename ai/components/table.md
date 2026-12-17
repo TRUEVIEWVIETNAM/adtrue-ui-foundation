@@ -5,6 +5,8 @@ Class root: `at-table` · group: data · JS behavior: `data-at-table`
 
 Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Table. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 14px table with sorting, row selection and column toggles; becomes cards on phones.

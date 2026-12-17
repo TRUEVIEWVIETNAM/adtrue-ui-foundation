@@ -5,6 +5,8 @@ Class root: `at-datetimepicker` · group: input · JS behavior: `data-at-datetim
 
 Visual reference: Mantine [DateTimePicker](https://mantine.dev/dates/date-time-picker/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine DateTimePicker. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 dd/mm/yyyy hh:mm field with a calendar and time input; submits yyyy-mm-ddTHH:mm.

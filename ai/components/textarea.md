@@ -5,6 +5,8 @@ Class root: `at-textarea` · group: input
 
 Visual reference: Mantine [Textarea](https://mantine.dev/core/textarea/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Textarea. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Multi-line input, vertically resizable.

@@ -160,6 +160,7 @@ export const STATE_DEBT: Record<string, string[]> = debt;
 /** States whose styling comes from base.css or the native control, not the component's own CSS: English reason. */
 export const STYLED_ELSEWHERE: Record<string, Partial<Record<StateId, string>>> = {
   breadcrumb: { selected: "The current page is drawn by the at-breadcrumb__current element." },
+  popconfirm: { loading: "The confirm button is an at-btn; .at-btn[aria-busy=\"true\"] draws it." },
   "dropdown-menu": { expanded: "The native <details> shows and hides the menu content; the open menu needs no style of its own." },
   "pin-input": {
     readonly: "Each cell is an at-input; .at-input[readonly] styles it (the behavior copies readonly to the cells).",

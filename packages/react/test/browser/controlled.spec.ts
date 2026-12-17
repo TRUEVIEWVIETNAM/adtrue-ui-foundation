@@ -289,3 +289,29 @@ test("Preset fills a controlled input through React state and reports onApply", 
   await expect(page.locator(".at-preset__item")).toHaveAttribute("aria-pressed", "true");
   expect(await page.evaluate(() => window.__applied)).toEqual([{ budget: "5000000" }]);
 });
+
+test("Popconfirm: onConfirm promise keeps the confirm button busy, then closes", async ({ page }) => {
+  await page.goto(fixture("popconfirm-async"));
+  await ready(page);
+  await page.locator(".at-popconfirm__trigger").click();
+  await expect(page.locator(".at-popconfirm [data-at-close]")).toBeFocused();
+  const confirm = page.locator('.at-popconfirm button[type="submit"]');
+  await confirm.click();
+  await expect(confirm).toHaveAttribute("aria-busy", "true");
+  await expect(page.locator(".at-popconfirm")).toHaveAttribute("open", "");
+  await page.evaluate(() => window.__resolve?.());
+  await expect(page.locator(".at-popconfirm")).not.toHaveAttribute("open", "");
+  expect(await page.evaluate(() => window.__confirmed)).toBe(1);
+});
+
+test("Popconfirm: pressing Enter again while busy does not confirm twice", async ({ page }) => {
+  await page.goto(fixture("popconfirm-async"));
+  await ready(page);
+  await page.locator(".at-popconfirm__trigger").click();
+  const confirm = page.locator('.at-popconfirm button[type="submit"]');
+  await confirm.focus();
+  await page.keyboard.press("Enter");
+  await expect(confirm).toHaveAttribute("aria-busy", "true");
+  await page.keyboard.press("Enter");
+  expect(await page.evaluate(() => window.__calls)).toBe(1);
+});

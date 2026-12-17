@@ -5,6 +5,8 @@ Class root: `at-list` · group: data
 
 Visual reference: Mantine [List](https://mantine.dev/core/list/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine List. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Rows with a title, meta and actions.

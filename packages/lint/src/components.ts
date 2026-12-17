@@ -2,7 +2,7 @@ import { parseHTML } from "linkedom";
 import { allClasses, BANNED_STATE_MODIFIERS, components, satisfies, stateSpec, type ComponentMeta, type StateId } from "@adtrue/css/registry";
 
 export interface ComponentFinding {
-  ruleId: "AT-CLASS-01" | "AT-STATE-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01" | "AT-TOPBAR-01" | "AT-TABS-01" | "AT-DEPRECATED-01";
+  ruleId: "AT-CLASS-01" | "AT-STATE-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01" | "AT-TOPBAR-01" | "AT-TABS-01" | "AT-DEPRECATED-01" | "AT-LINK-01" | "AT-TEXT-01" | "AT-RESULT-01";
   offset: number;
   message?: string;
   fix?: string;
@@ -173,6 +173,9 @@ export function checkStructure(source: string, opts: { nesting: boolean } = { ne
   checkTopbar(document, text, pos, out);
   checkTabs(document, pos, out);
   checkDeprecated(document, pos, out);
+  checkLinks(document, pos, out);
+  checkText(document, pos, out);
+  checkResult(document, pos, out);
   if (!opts.nesting) return out;
   for (const el of document.querySelectorAll("[class*='at-']")) {
     for (const cls of [...el.classList].filter((x) => x.startsWith("at-"))) {
@@ -224,6 +227,37 @@ function checkActions(document: Document, pos: (el: Element) => number, out: Com
     if (btns.length >= 3)
       out.push({ ruleId: "AT-ACTIONS-01", offset: pos(box), message: `${btns.length} buttons in .${cls}: keep one primary action and move the rest into an at-menu ("Thao tác").` });
     if (filled >= 2) out.push({ ruleId: "AT-ACTIONS-01", offset: pos(box), message: `${filled} filled buttons in .${cls}: one primary action per area.` });
+  }
+}
+
+/** AT-LINK-01: an at-link that opens a new tab needs rel="noopener" and a visually hidden hint (spec 2026-12-17-missing-components-design.md §4.1). */
+function checkLinks(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const a of document.querySelectorAll('.at-link[target="_blank"]')) {
+    const rel = (a.getAttribute("rel") ?? "").split(/\s+/);
+    if (!rel.includes("noopener") && !rel.includes("noreferrer"))
+      out.push({ ruleId: "AT-LINK-01", offset: pos(a), message: 'An at-link with target="_blank" needs rel="noopener noreferrer".' });
+    if (!a.querySelector(".at-sr-only"))
+      out.push({ ruleId: "AT-LINK-01", offset: pos(a), message: 'An at-link with target="_blank" needs a visually hidden hint: <span class="at-sr-only">(mở tab mới)</span>.' });
+  }
+}
+
+/** AT-TEXT-01: at-text copy buttons and --at-lines (spec 2026-12-17-missing-components-design.md §4.2). */
+function checkText(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const b of document.querySelectorAll(".at-text__copy")) {
+    const target = b.getAttribute("data-at-copy");
+    if (!target) out.push({ ruleId: "AT-TEXT-01", offset: pos(b), message: "at-text__copy needs data-at-copy with the id of the text to copy." });
+    else if (!document.getElementById(target)) out.push({ ruleId: "AT-TEXT-01", offset: pos(b), message: `at-text__copy points at #${target}, which is not on the page.` });
+    if (!b.getAttribute("aria-label")?.trim()) out.push({ ruleId: "AT-TEXT-01", offset: pos(b), message: 'at-text__copy needs an aria-label naming the field, e.g. "Chép stream key".' });
+  }
+  for (const el of document.querySelectorAll('.at-text[style*="--at-lines"]:not(.at-text--clamp)'))
+    out.push({ ruleId: "AT-TEXT-01", offset: pos(el), message: "--at-lines only works with at-text--clamp." });
+}
+
+/** AT-RESULT-01: a result says what happened and offers the next step (spec 2026-12-17-missing-components-design.md §4.6). */
+function checkResult(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const r of document.querySelectorAll(".at-result")) {
+    if (!r.querySelector(".at-result__title")) out.push({ ruleId: "AT-RESULT-01", offset: pos(r), message: "at-result needs an at-result__title saying what happened." });
+    if (!r.querySelector(".at-result__actions :is(a, button)")) out.push({ ruleId: "AT-RESULT-01", offset: pos(r), message: "at-result needs at least one link or button in at-result__actions: a result always offers the next step." });
   }
 }
 

@@ -5,6 +5,8 @@ Class root: `at-menu` · group: navigation · JS behavior: `data-at-menu`
 
 Visual reference: Mantine [Menu](https://mantine.dev/core/menu/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Menu. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A list of actions opened from a button; built on <details> so it works without JS.

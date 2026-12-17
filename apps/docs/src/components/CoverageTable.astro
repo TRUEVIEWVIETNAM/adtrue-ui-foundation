@@ -1,0 +1,29 @@
+---
+/** The Coverage foundation page (spec 2026-12-17-missing-components-design.md §1.2): Ant Design and Carbon against AdTRUE UI. */
+import { CATALOG } from "@adtrue/css/registry";
+interface Props { lang: "vi" | "en" }
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const L = lang === "vi"
+  ? { component: "Component", status: "Trạng thái", adtrue: "AdTRUE / lý do", have: "Đã có", dropped: "Bỏ", planned: "Đợt", ant: "Ant Design", carbon: "Carbon" }
+  : { component: "Component", status: "Status", adtrue: "AdTRUE / reason", have: "Have", dropped: "Dropped", planned: "Batch", ant: "Ant Design", carbon: "Carbon" };
+const label = (s: string) => (s === "have" ? L.have : s === "dropped" ? L.dropped : `${L.planned} ${s}`);
+const sources = ["ant", "carbon"] as const;
+---
+{sources.map((src) => (
+  <>
+    <h2 id={`coverage-${src}`}>{L[src]}</h2>
+    <div class="at-doc-scroll" tabindex="0" role="region" aria-label={L[src]}>
+      <table class="at-doc-table">
+        <thead><tr><th>{L.component}</th><th>{L.status}</th><th>{L.adtrue}</th></tr></thead>
+        <tbody>{CATALOG.filter((r) => r.source === src).map((r) => (
+          <tr data-coverage-row={`${r.source}:${r.name}`}>
+            <td>{r.name}</td>
+            <td data-coverage-status>{label(r.status)}</td>
+            <td>{r.adtrue ? <a href={`${base}${lang === "vi" ? "/vi" : ""}/components/${r.adtrue}/`}><code>{r.adtrue}</code></a> : (r.reason?.[lang] ?? "")}</td>
+          </tr>
+        ))}</tbody>
+      </table>
+    </div>
+  </>
+))}

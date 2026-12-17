@@ -5,6 +5,8 @@ Class root: `at-command` · group: navigation · JS behavior: `data-at-command`
 
 Visual reference: Mantine [Spotlight](https://mantine.dev/x/spotlight/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Spotlight. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Quick search for pages and actions, Ctrl/⌘+K. Needs JS; without it the trigger links to the search page.

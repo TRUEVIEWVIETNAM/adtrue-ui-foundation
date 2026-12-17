@@ -5,6 +5,8 @@ Class root: `at-container` · group: layout
 
 Visual reference: Mantine [Container](https://mantine.dev/core/container/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Mantine Container. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Limits content width (max 1440px) and sets side padding.

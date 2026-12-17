@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readdirSync } from "node:fs";
-import { COMPONENT_GROUPS, GROUP_RECOMMENDED, GROUP_REQUIRED, STATE_SPECS, components as cssComponents, stateDebt, type ComponentMeta } from "@adtrue/css/registry";
+import { CATALOG, COMPONENT_GROUPS, GROUP_RECOMMENDED, GROUP_REQUIRED, STATE_SPECS, components as cssComponents, stateDebt, type ComponentMeta } from "@adtrue/css/registry";
 import { rules as lintRules, type Rule } from "@adtrue/lint";
 import { EXAMPLE_MARKER, KIND_DIR, SECTIONS, loadAllGuides, type Guide } from "@adtrue/guides";
 import type { TokenJson } from "@adtrue/tokens";
@@ -176,6 +176,7 @@ function componentMd(c: ComponentMeta, examples: Record<string, string>, version
   const fence = (html: string) => ["```html", html.trim(), "```"].join("\n");
   const out = [header(version), `# ${c.title.en}`, "", `Class root: \`${c.root}\` · group: ${c.group}${c.behavior ? ` · JS behavior: \`data-at-${c.behavior}\`` : ""}`, "",
     ...(c.mantine ? [`Visual reference: Mantine [${mantineName(c.mantine)}](${mantineUrl(c.mantine)}) (look only; build with the AdTRUE classes on this page, never Mantine's).`, ""] : []),
+    ...(equivalents(c) ? [`Equivalents: ${equivalents(c)}. See [Coverage](../foundations/coverage.md).`, ""] : []),
     "## Purpose", "", c.summary.en, "",
     "## Use when", "", ...c.use.en.map((u) => `- ${u}`), "",
     "## Do not use when", "", ...c.avoid.en.map((u) => `- ${u}`), "",
@@ -439,6 +440,28 @@ function tokensMd(input: AiInput): string {
   return out.join("\n");
 }
 
+/** "Ant Popconfirm · Carbon — · Mantine Anchor" from refs + mantine (spec 2026-12-17-missing-components-design.md §1.1). */
+export function equivalents(c: ComponentMeta): string {
+  const parts = [
+    c.refs?.ant && `Ant ${c.refs.ant}`,
+    c.refs?.carbon && `Carbon ${c.refs.carbon}`,
+    c.refs?.polaris && `Polaris ${c.refs.polaris}`,
+    c.mantine && `Mantine ${mantineName(c.mantine)}`,
+  ].filter(Boolean);
+  if (c.refs?.own) parts.push(`AdTRUE only: ${c.refs.own.en}`);
+  return parts.join(" · ");
+}
+
+/** ai/foundations/coverage.md: the Ant Design / Carbon catalog (spec 2026-12-17-missing-components-design.md §1.2). */
+function coverageMd(input: AiInput): string {
+  const out = [header(input.version), "# Coverage", "",
+    "Every Ant Design and Carbon component and where it stands in AdTRUE UI. Before building something yourself, look it up here: `have` names the AdTRUE component to use; `3a`–`3d` is planned (report the need, do not invent classes); `dropped` says why it is not planned.", "",
+    "| Component | Source | Status | AdTRUE / reason |", "|---|---|---|---|",
+    ...CATALOG.map((r) => `| ${r.name} | ${r.source} | ${r.status} | ${r.adtrue ? `[${r.adtrue}](../components/${r.adtrue}.md)` : r.reason?.en ?? ""} |`),
+    ""];
+  return out.join("\n");
+}
+
 /** ai/foundations/states.md (spec 2026-12-16-state-framework-design.md). */
 function statesMd(input: AiInput): string {
   const ids = (xs: string[]) => (xs.length ? xs.map((x) => `\`${x}\``).join(", ") : "none");
@@ -471,6 +494,7 @@ function llmsTxt(input: AiInput): string {
     "",
     "1. [Rules](./rules.md): normative MUST / MUST NOT rules with IDs, plus the visual direction.",
     "   [States](./foundations/states.md): the attribute for every state (disabled, readonly, invalid, loading, empty…) and which states each component still lacks.",
+    "   [Coverage](./foundations/coverage.md): every Ant Design and Carbon component and the AdTRUE component to use, or the batch it is planned for.",
     "2. [Tokens](./tokens.md): every semantic token with light/dark values and when to use it; icons.",
     "3. [Decision tree](./decision-tree.md): which component fits the job.",
     "4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript). React / Next.js: use `@adtrue/react` instead (section React / Next.js in rules.md); every `components/<name>.md` has its React code and props.",
@@ -630,6 +654,7 @@ export function generateAi(input: AiInput): Record<string, string> {
     "components.json": JSON.stringify(componentsJson(input), null, 2) + "\n",
     "decision-tree.md": tree,
     "foundations/states.md": statesMd(input),
+    "foundations/coverage.md": coverageMd(input),
     "llms.txt": llms,
     "rules.md": rules,
     "tokens.md": tokens,
