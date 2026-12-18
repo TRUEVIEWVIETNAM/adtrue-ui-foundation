@@ -1,25 +1,10 @@
 import { controllers, emit, generated, type Behavior } from "../core";
-import { restoreFocus } from "../focus";
+import { focusable, restoreFocus } from "../focus";
 import { float } from "../overlay";
+import { storageGet, storageSet } from "../storage";
 
 const DEFAULT_PERSIST_KEY = "at-sidebar-collapsed";
 const HOVER_DELAY = 150;
-
-function storageGet(key: string): string | null {
-  try {
-    return window.localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
-function storageSet(key: string, value: string): void {
-  try {
-    window.localStorage.setItem(key, value);
-  } catch {
-    // Ignore storage quota or disabled storage errors.
-  }
-}
 
 /** App shell: mobile drawer, desktop sidebar collapse/persist, and floating rail tooltips. */
 export const shell: Behavior = {
@@ -276,6 +261,107 @@ export const shell: Behavior = {
       panel.removeEventListener("focusout", onFocusOut);
       panel.removeEventListener("click", hideTip);
       document.removeEventListener("keydown", onKey);
+    };
+  },
+};
+
+const NARROW = "(max-width: 767px)";
+
+/**
+ * Right panel of the app shell (spec 2026-12-17-components-3c-design.md §2). The shell carries data-panel="open|closed";
+ * toggles ([data-at-panel-toggle], aria-controls = panel id) open and close it, Esc and [data-at-panel-close] close it.
+ * Focus goes to the title on open and back to the toggle on close; it is trapped only below 768px (the panel covers the screen).
+ */
+export const shellPanel: Behavior = {
+  name: "shell-panel",
+  selector: ".at-shell > .at-shell__panel[id]",
+  attach(panel) {
+    const shell = panel.parentElement!;
+    const id = panel.id;
+    const toggles = () => [...document.querySelectorAll<HTMLElement>("[data-at-panel-toggle]")].filter((t) => t.getAttribute("aria-controls") === id || t.getAttribute("href") === `#${id}`);
+    // The title takes focus on open: the panel's own title, or (a chat as the whole panel) the element that names the panel.
+    const named = document.getElementById(panel.getAttribute("aria-labelledby") ?? "");
+    const title = panel.querySelector<HTMLElement>(".at-shell__panel-title") ?? (named && panel.contains(named) ? named : null);
+    const hadTabindex = title?.hasAttribute("tabindex") ?? false;
+    if (title && !hadTabindex) title.tabIndex = -1;
+    const key = panel.getAttribute("data-at-persist");
+    const storeKey = key ? `at-panel:${key}` : null;
+    const media = window.matchMedia(NARROW);
+    let opener: HTMLElement | null = null;
+    const isOpen = () => shell.getAttribute("data-panel") === "open";
+    // Below 768px the panel covers the page: Tab cycles inside it. Checked on each key, so a resize while open needs no listener.
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || !isOpen() || !media.matches) return;
+      const items = focusable(panel);
+      if (!items.length) return;
+      const active = document.activeElement;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && (active === first || !items.includes(active as HTMLElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !panel.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    const sync = (open: boolean) => {
+      shell.setAttribute("data-panel", open ? "open" : "closed");
+      for (const t of toggles()) t.setAttribute("aria-expanded", String(open));
+    };
+    const setOpen = (open: boolean, opts: { focus?: boolean; quiet?: boolean } = {}) => {
+      if (open === isOpen()) return;
+      const hadFocus = panel.contains(document.activeElement);
+      if (open && !opener) opener = document.activeElement instanceof HTMLElement && !panel.contains(document.activeElement) ? document.activeElement : null;
+      sync(open);
+      if (storeKey) storageSet(storeKey, open ? "1" : "0");
+      if (open && opts.focus !== false) (title ?? panel).focus();
+      if (!open) {
+        const back = opener && opener.isConnected ? opener : toggles()[0] ?? null;
+        opener = null;
+        if (hadFocus || opts.focus) restoreFocus(back);
+      }
+      if (!opts.quiet) emit(panel, "at:openchange", { open });
+    };
+
+    // Start: the server's data-panel wins, then the stored choice, then the URL hash (a no-JS link followed before JS ran).
+    const server = shell.getAttribute("data-panel");
+    const stored = storeKey ? storageGet(storeKey) : null;
+    sync(server ? server === "open" : stored !== null ? stored === "1" : location.hash === `#${id}`);
+
+    const onClick = (e: MouseEvent) => {
+      const t = (e.target as Element).closest<HTMLElement>("[data-at-panel-toggle], [data-at-panel-close]");
+      if (!t) return;
+      if (t.hasAttribute("data-at-panel-close")) {
+        if (!panel.contains(t)) return;
+        e.preventDefault();
+        setOpen(false, { focus: true });
+        return;
+      }
+      if (!toggles().includes(t)) return;
+      e.preventDefault();
+      if (!isOpen()) opener = t;
+      setOpen(!isOpen(), { focus: true });
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isOpen() && !e.defaultPrevented) {
+        e.preventDefault();
+        setOpen(false, { focus: true });
+      }
+    };
+    document.addEventListener("click", onClick);
+    panel.addEventListener("keydown", onKey);
+    panel.addEventListener("keydown", onTab);
+    controllers.set(panel, { setOpen: (open) => setOpen(Boolean(open), { quiet: true }) });
+    return () => {
+      controllers.delete(panel);
+      document.removeEventListener("click", onClick);
+      panel.removeEventListener("keydown", onKey);
+      panel.removeEventListener("keydown", onTab);
+      if (title && !hadTabindex) title.removeAttribute("tabindex");
+      if (server === null) shell.removeAttribute("data-panel");
+      else shell.setAttribute("data-panel", server);
+      for (const t of toggles()) t.removeAttribute("aria-expanded");
     };
   },
 };

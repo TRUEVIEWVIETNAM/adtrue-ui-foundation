@@ -15,6 +15,7 @@ Page frame with the navy sidebar, a top bar and the content area. Collapses to a
 
 - Every signed-in admin page
 - Chat or full-height pages (map, editor): add at-shell--fit
+- Content opened on demand next to the page (assistant, details, help): add the right panel (at-shell__panel)
 
 ## Do not use when
 
@@ -101,9 +102,70 @@ Page frame with the navy sidebar, a top bar and the content area. Collapses to a
 </div>
 ```
 
+### Right panel
+
+```html
+<div class="at-shell" data-at-shell>
+<a class="at-skip-link" href="#content">Bỏ qua tới nội dung</a>
+<div class="at-shell__sidebar">
+<aside class="at-sidebar" id="at-nav" aria-label="Điều hướng chính">
+  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"><img class="at-sidebar__logo-mark" src="/adtrue-ui/brand/logo-mark.png" alt="AdTRUE"></div>
+  <nav class="at-sidebar__nav" aria-label="Menu">
+    <a class="at-sidebar__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-dashboard"/></svg><span class="at-sidebar__label" data-at-longtext>Tổng quan</span></a>
+    <p class="at-sidebar__section">Nội dung</p>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-photo-video"/></svg><span class="at-sidebar__label">Thư viện media</span></a>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-playlist"/></svg><span class="at-sidebar__label">Playlists</span><span class="at-sidebar__count">12</span></a>
+    <p class="at-sidebar__section">Thiết bị</p>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg><span class="at-sidebar__label">Màn hình</span></a>
+  </nav>
+  <div class="at-sidebar__footer">
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-settings"/></svg><span class="at-sidebar__label">Cài đặt</span></a>
+    <button class="at-sidebar__toggle" type="button" aria-controls="at-nav" aria-expanded="true" aria-label="Thu gọn menu" data-at-label-collapse="Thu gọn menu" data-at-label-expand="Mở rộng menu" data-at-js-only hidden><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-sidebar-left-collapse"/></svg><span class="at-sidebar__label">Thu gọn</span></button>
+  </div>
+  <a class="at-sidebar__close" href="#">Đóng menu</a>
+</aside>
+</div>
+<div class="at-shell__topbar">
+<header class="at-topbar">
+  <a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu-2"/></svg></a>
+  <span class="at-topbar__title" data-at-longtext>Công ty ATT Việt Nam</span>
+  <span class="at-topbar__spacer"></span>
+  <a class="at-topbar__action" href="#at-panel" aria-controls="at-panel" aria-label="Chi tiết màn hình" data-at-panel-toggle><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-info-circle"/></svg></a>
+  <a class="at-topbar__action" href="#" aria-label="Tài khoản"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-user"/></svg></a>
+</header>
+</div>
+<div class="at-shell__main" id="content">
+
+<div class="at-page-header">
+  <div class="at-page-header__main">
+    <h1 class="at-page-header__title" data-at-longtext>Màn hình</h1>
+    <p class="at-page-header__description">43 màn hình · 2 đang online</p>
+  </div>
+  <div class="at-page-header__actions">
+    <a class="at-page-header__link" href="#">Xuất báo cáo</a>
+  </div>
+</div>
+</div>
+<aside class="at-shell__panel" id="at-panel" aria-labelledby="at-panel-title">
+  <div class="at-shell__panel-head">
+    <h2 class="at-shell__panel-title" id="at-panel-title">LED-HN-001</h2>
+    <a class="at-icon-btn at-icon-btn--sm" href="#" aria-label="Đóng chi tiết màn hình" data-at-panel-close><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></a>
+  </div>
+  <div class="at-shell__panel-body">
+    <dl class="at-dl">
+      <div class="at-dl__row"><dt class="at-dl__term">Vị trí</dt><dd class="at-dl__detail" data-at-longtext>Vincom Bà Triệu, tầng 1, sảnh chính</dd></div>
+      <div class="at-dl__row"><dt class="at-dl__term">Độ phân giải</dt><dd class="at-dl__detail">1920 × 1080</dd></div>
+      <div class="at-dl__row"><dt class="at-dl__term">Playlist</dt><dd class="at-dl__detail">Khuyến mãi Tết</dd></div>
+    </dl>
+    <p><a class="at-link" href="#">Mở trang màn hình</a></p>
+  </div>
+</aside>
+</div>
+```
+
 ## React
 
-Import from `@adtrue/react`: `AppShell`, `AppShellSidebar`, `AppShellTopbar`, `AppShellMain`.
+Import from `@adtrue/react`: `AppShell`, `AppShellSidebar`, `AppShellTopbar`, `AppShellMain`, `AppShellPanel`.
 Client component (`"use client"`): it attaches the `shell` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
 
 ```tsx
@@ -133,6 +195,56 @@ export default function Example() {
       <AppShellSidebar><DemoSidebar /></AppShellSidebar>
       <AppShellTopbar><DemoTopbar /></AppShellTopbar>
       <AppShellMain><p>Drawer đang mở (trên điện thoại).</p></AppShellMain>
+    </AppShell>
+  );
+}
+```
+
+### Right panel (React)
+
+```tsx
+import {
+  AppShell,
+  AppShellMain,
+  AppShellPanel,
+  AppShellSidebar,
+  AppShellTopbar,
+  DescriptionList,
+  DescriptionDetail,
+  DescriptionRow,
+  DescriptionTerm,
+  Link,
+  Topbar,
+  TopbarAction,
+  TopbarMenu,
+  TopbarPanelToggle,
+  TopbarSpacer,
+  TopbarTitle,
+} from "@adtrue/react";
+import { DemoPageHeader, DemoSidebar } from "../_shared/layout";
+
+export default function Example() {
+  return (
+    <AppShell>
+      <AppShellSidebar><DemoSidebar /></AppShellSidebar>
+      <AppShellTopbar>
+        <Topbar>
+          <TopbarMenu label="Mở menu" />
+          <TopbarTitle data-at-longtext="">Công ty ATT Việt Nam</TopbarTitle>
+          <TopbarSpacer />
+          <TopbarPanelToggle panel="at-panel" label="Chi tiết màn hình" icon="info-circle" />
+          <TopbarAction href="#" label="Tài khoản" icon="user" />
+        </Topbar>
+      </AppShellTopbar>
+      <AppShellMain><DemoPageHeader /></AppShellMain>
+      <AppShellPanel id="at-panel" title="LED-HN-001" closeLabel="Đóng chi tiết màn hình">
+        <DescriptionList>
+          <DescriptionRow><DescriptionTerm>Vị trí</DescriptionTerm><DescriptionDetail data-at-longtext="">Vincom Bà Triệu, tầng 1, sảnh chính</DescriptionDetail></DescriptionRow>
+          <DescriptionRow><DescriptionTerm>Độ phân giải</DescriptionTerm><DescriptionDetail>1920 × 1080</DescriptionDetail></DescriptionRow>
+          <DescriptionRow><DescriptionTerm>Playlist</DescriptionTerm><DescriptionDetail>Khuyến mãi Tết</DescriptionDetail></DescriptionRow>
+        </DescriptionList>
+        <p><Link href="#">Mở trang màn hình</Link></p>
+      </AppShellPanel>
     </AppShell>
   );
 }
@@ -213,28 +325,34 @@ export function DemoPageHeader({ title = "Màn hình" }: { title?: string }) {
 | `bottomNav` | `boolean` | no | The page has a BottomNav (phones): keeps the end of the page above the bar. |
 | `skipLink` | `string \| false` | no | Label of the skip link printed first ("Bỏ qua tới nội dung"), or false to leave it out. |
 | `mainId` | `string` | no | Id of AppShellMain, the skip link target (default "content"). AppShellMain takes it unless it has its own id. No other element of the page may use it: pass another mainId if the host page already has an id="content". |
+| `defaultPanelOpen` | `boolean` | no | Render the right panel (AppShellPanel) open on the server, e.g. from a cookie (sets data-panel="open"). |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
 - Modifiers: `at-shell--fit`, `at-shell--bottom-nav`
-- Elements: `at-shell__sidebar`, `at-shell__topbar`, `at-shell__main`
+- Elements: `at-shell__sidebar`, `at-shell__topbar`, `at-shell__main`, `at-shell__panel`, `at-shell__panel-head`, `at-shell__panel-title`, `at-shell__panel-body`
+- Also: `at-shell__panel--wide`
 
 ## States
 
 - **custom**: `data-state` = `open` / `closed`: Mobile drawer open (set by JS); without JS the sidebar opens via :target
 - **custom**: `data-collapsed` = `true` / `false`: Desktop sidebar collapsed to rail (set by JS and persisted in localStorage "at-sidebar-collapsed"; set by server from cookie to prevent flicker; control with data-at-persist)
+- **custom**: `data-panel` = `open` / `closed`: Right panel open (set by JS, or by the server to render it open; persisted under "at-panel:<key>" with data-at-persist on the panel); without JS the panel opens via :target
 
 ## Accessibility
 
 - The sidebar is an <aside> with aria-label; the menu link has an aria-label.
+- The right panel is an <aside> named by its title; its toggle has aria-controls and aria-expanded. Opening moves focus to the title, Esc closes it and returns focus to the toggle. Focus is trapped only below 768px, where the panel covers the screen.
 - On tablets and collapsed desktop rails, labels stay in the accessibility tree while visually hidden; @adtrue/js shows floating tooltips on hover and keyboard focus.
+- MUST: `.at-shell__panel` has `aria-labelledby` or `aria-label` — The right panel needs a name: aria-labelledby on its title. (AT-ARIA-01)
+- MUST: `[data-at-panel-toggle]` has `aria-controls`, `aria-label` or `aria-labelledby` — A right panel toggle needs aria-controls on the panel and a name. (AT-ARIA-01)
 - MUST: `.at-shell__main` has `id` — main content needs an id for skip links (AT-ARIA-01)
 
 ## Without JavaScript
 
-Below 768px the menu link (href="#at-nav") opens the sidebar via :target and the close link (href="#") hides it. The desktop collapse toggle carries data-at-js-only hidden so it stays hidden without JS; if the server renders data-collapsed="true" from a cookie, the rail layout applies immediately without flicker.
+Below 768px the menu link (href="#at-nav") opens the sidebar via :target and the close link (href="#") hides it. The desktop collapse toggle carries data-at-js-only hidden so it stays hidden without JS; if the server renders data-collapsed="true" from a cookie, the rail layout applies immediately without flicker. The right panel opens by :target from its toggle (href="#at-panel") and its close link (href="#") hides it.
 
 ## Common mistakes
 

@@ -215,6 +215,22 @@ describe("docs site build", () => {
     }
   });
 
+  it("Dialogs and Global header pages (spec 2026-12-17-components-3c §4–5): both locales, placed in the sidebar; Topbar anatomy moved off Navigation", () => {
+    const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+    for (const [f, h1] of [["ui-patterns/dialogs", "Dialogs"], ["vi/ui-patterns/dialogs", "Dialogs"], ["ui-patterns/global-header", "Global header"], ["vi/ui-patterns/global-header", "Global header"]]) {
+      expect(norm(doc(f).querySelector("h1")?.textContent ?? ""), f).toBe(h1);
+      const labels = [...doc(f).querySelectorAll("#starlight__sidebar a")].map((a) => norm(a.textContent ?? ""));
+      expect(labels.indexOf("Global header"), f).toBe(labels.indexOf("Navigation") + 1);
+      expect(labels.indexOf("Dialogs"), f).toBe(labels.indexOf("Common actions") + 1);
+    }
+    for (const [f, h3, link] of [["ui-patterns/navigation", "Topbar anatomy", "/ui-patterns/global-header/"], ["vi/ui-patterns/navigation", "Cấu trúc Topbar chuẩn", "/vi/ui-patterns/global-header/"]]) {
+      const d = doc(f);
+      expect([...d.querySelectorAll("main h3")].map((h) => norm(h.textContent ?? "")), f).not.toContain(h3);
+      expect(d.querySelector(`main a[href="${link}"]`), f).not.toBeNull();
+    }
+    for (const f of ["ui-patterns/global-header", "vi/ui-patterns/global-header"]) expect(doc(f).querySelector("main")?.textContent ?? "", f).toContain("AT-TOPBAR-01");
+  });
+
   it("guide sections use the page language; Built from and Related close the page", () => {
     const en = readFileSync(join(outRoot, "ui-patterns", "navigation", "index.html"), "utf8");
     const vi = readFileSync(join(outRoot, "vi", "ui-patterns", "navigation", "index.html"), "utf8");

@@ -36,7 +36,8 @@ export default defineComponent({
     "bordered",
     "sticky-header",
     "sticky-first-col",
-    "sticky-last-col"
+    "sticky-last-col",
+    "resizable"
   ],
   "elements": [
     "toolbar",
@@ -48,7 +49,11 @@ export default defineComponent({
     "num",
     "actions",
     "sub",
-    "empty"
+    "empty",
+    "summary",
+    "expand",
+    "detail",
+    "resize"
   ],
   "extraClasses": [
     "at-table-wrap",
@@ -80,6 +85,11 @@ export default defineComponent({
   ],
   "aria": [
     {
+      "selector": ".at-table__expand",
+      "requires": ["aria-expanded", "aria-controls", "aria-label|aria-labelledby"],
+      "message": "A row expand button needs aria-expanded, aria-controls on its detail row and a name (\"Lịch phát của Khuyến mãi Tết\")."
+    },
+    {
       "selector": ".at-table th",
       "requires": [
         "scope"
@@ -87,7 +97,7 @@ export default defineComponent({
       "message": "every th needs scope"
     },
     {
-      "selector": ".at-table:not(.at-table--no-stack) tbody td:not(.at-table__empty)",
+      "selector": ".at-table:not(.at-table--no-stack) tbody tr:not(.at-table__detail) > td:not(.at-table__empty)",
       "requires": [
         "data-label"
       ],
@@ -100,6 +110,9 @@ export default defineComponent({
     "Give the table a <caption> (visually hidden with at-sr-only if needed).",
     "Sortable headers carry aria-sort.",
     "Row checkboxes have aria-label naming the row.",
+    "Expandable rows: a button.at-table__expand (aria-expanded, aria-controls on the detail row, a name such as \"Lịch phát của Khuyến mãi Tết\") opens a tr.at-table__detail placed right after its row (data-detail-for = the row id) with one cell spanning every column. Without JS the details show and the buttons stay hidden; client sort keeps each detail under its row.",
+    "Column settings: at-table--resizable gets a separator handle per th[data-col] (← → 16px, Home to the floor of 64px or 80px for figures, double click resets, hidden on phones). A disabled column toggle marks a required column; the last visible column's toggle locks. data-at-persist=\"<key>\" on the wrapper remembers hidden columns and widths under \"at-table:<key>\"; a [data-at-col-reset] button clears them. Changes emit at:columnschange { hidden, widths }.",
+    "A total row is a <tfoot class=\"at-table__summary\"> whose first cell is <th scope=\"row\">; the server computes it (filters and pagination change it). Its cells keep data-col and data-label, so column toggles and stacked cards cover it; with at-table--sticky-header it sticks to the bottom.",
     "A coloured figure (at-table__num--success|warning|danger) keeps its sign (+12, -3) or a header that says what the colour means: colour never carries the meaning alone.",
     "An empty table keeps its header row; the one cell of the empty row is td.at-table__empty with colspan covering every column (it needs no data-label)."
   ],
@@ -191,6 +204,33 @@ export default defineComponent({
         "en": "Coloured figures"
       },
       "file": "num-tones.html"
+    },
+    {
+      "id": "summary",
+      "title": {
+        "vi": "Dòng tổng",
+        "en": "Summary row"
+      },
+      "file": "summary.html",
+      "interactive": true
+    },
+    {
+      "id": "expandable",
+      "title": {
+        "vi": "Dòng mở rộng",
+        "en": "Expandable rows"
+      },
+      "file": "expandable.html",
+      "interactive": true
+    },
+    {
+      "id": "resizable",
+      "title": {
+        "vi": "Kéo độ rộng và lưu cột",
+        "en": "Resizable and saved columns"
+      },
+      "file": "resizable.html",
+      "interactive": true
     }
   ]
 });

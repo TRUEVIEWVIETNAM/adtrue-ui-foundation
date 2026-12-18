@@ -18,6 +18,7 @@ A 2–4 column grid that becomes one column on phones.
 ## Do not use when
 
 - Tabular data (use a table)
+- Two panes people need to resize (use splitter)
 
 ## HTML
 

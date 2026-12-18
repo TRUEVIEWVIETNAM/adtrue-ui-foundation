@@ -12,7 +12,7 @@ export interface CatalogRow {
 }
 
 /** Components added from step 3: each must have refs (catalog.test.ts). */
-export const STEP3_COMPONENTS: readonly string[] = ["link", "text", "inline-loading", "result", "toggletip", "popconfirm", "inline-edit", "transfer", "tree-select", "cascader"];
+export const STEP3_COMPONENTS: readonly string[] = ["link", "text", "inline-loading", "result", "toggletip", "popconfirm", "inline-edit", "transfer", "tree-select", "cascader", "splitter"];
 
 export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "Button", status: "have", adtrue: "button" },
@@ -27,7 +27,7 @@ export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "Grid", status: "have", adtrue: "grid" },
   { source: "ant", name: "Layout", status: "have", adtrue: "app-shell" },
   { source: "ant", name: "Space", status: "have", adtrue: "stack" },
-  { source: "ant", name: "Splitter", status: "3c" },
+  { source: "ant", name: "Splitter", status: "have", adtrue: "splitter" },
   { source: "ant", name: "Anchor", status: "have", adtrue: "section-nav" },
   { source: "ant", name: "Breadcrumb", status: "have", adtrue: "breadcrumb" },
   { source: "ant", name: "Dropdown", status: "have", adtrue: "dropdown-menu" },
@@ -72,9 +72,9 @@ export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "Segmented", status: "have", adtrue: "segmented" },
   { source: "ant", name: "Statistic", status: "have", adtrue: "metric" },
   { source: "ant", name: "Table", status: "have", adtrue: "table" },
-  { source: "ant", name: "Table (expandable rows)", status: "3c" },
-  { source: "ant", name: "Table (column settings)", status: "3c" },
-  { source: "ant", name: "Table (summary row)", status: "3c" },
+  { source: "ant", name: "Table (expandable rows)", status: "have", adtrue: "table" },
+  { source: "ant", name: "Table (column settings)", status: "have", adtrue: "table" },
+  { source: "ant", name: "Table (summary row)", status: "have", adtrue: "table" },
   { source: "ant", name: "Tag", status: "have", adtrue: "tag" },
   { source: "ant", name: "Timeline", status: "have", adtrue: "timeline" },
   { source: "ant", name: "Tooltip", status: "have", adtrue: "tooltip" },
@@ -145,7 +145,7 @@ export const CATALOG: CatalogRow[] = [
   { source: "carbon", name: "Tree view", status: "have", adtrue: "tree" },
   { source: "carbon", name: "UI shell header", status: "have", adtrue: "topbar" },
   { source: "carbon", name: "UI shell left panel", status: "have", adtrue: "sidebar" },
-  { source: "carbon", name: "UI shell right panel", status: "3c" },
+  { source: "carbon", name: "UI shell right panel", status: "have", adtrue: "app-shell" },
 ];
 
 /** Errors where the catalog and the registry disagree; [] when they match. */

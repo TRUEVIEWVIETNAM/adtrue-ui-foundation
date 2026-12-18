@@ -17,7 +17,7 @@ Every Ant Design and Carbon component and where it stands in AdTRUE UI. Before b
 | Grid | ant | have | [grid](../components/grid.md) |
 | Layout | ant | have | [app-shell](../components/app-shell.md) |
 | Space | ant | have | [stack](../components/stack.md) |
-| Splitter | ant | 3c |  |
+| Splitter | ant | have | [splitter](../components/splitter.md) |
 | Anchor | ant | have | [section-nav](../components/section-nav.md) |
 | Breadcrumb | ant | have | [breadcrumb](../components/breadcrumb.md) |
 | Dropdown | ant | have | [dropdown-menu](../components/dropdown-menu.md) |
@@ -62,9 +62,9 @@ Every Ant Design and Carbon component and where it stands in AdTRUE UI. Before b
 | Segmented | ant | have | [segmented](../components/segmented.md) |
 | Statistic | ant | have | [metric](../components/metric.md) |
 | Table | ant | have | [table](../components/table.md) |
-| Table (expandable rows) | ant | 3c |  |
-| Table (column settings) | ant | 3c |  |
-| Table (summary row) | ant | 3c |  |
+| Table (expandable rows) | ant | have | [table](../components/table.md) |
+| Table (column settings) | ant | have | [table](../components/table.md) |
+| Table (summary row) | ant | have | [table](../components/table.md) |
 | Tag | ant | have | [tag](../components/tag.md) |
 | Timeline | ant | have | [timeline](../components/timeline.md) |
 | Tooltip | ant | have | [tooltip](../components/tooltip.md) |
@@ -135,4 +135,4 @@ Every Ant Design and Carbon component and where it stands in AdTRUE UI. Before b
 | Tree view | carbon | have | [tree](../components/tree.md) |
 | UI shell header | carbon | have | [topbar](../components/topbar.md) |
 | UI shell left panel | carbon | have | [sidebar](../components/sidebar.md) |
-| UI shell right panel | carbon | 3c |  |
+| UI shell right panel | carbon | have | [app-shell](../components/app-shell.md) |

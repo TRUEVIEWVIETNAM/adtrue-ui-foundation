@@ -21,10 +21,12 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "Bảng dữ liệu (dùng table)"
+      "Bảng dữ liệu (dùng table)",
+      "Hai vùng người dùng cần kéo để đổi tỉ lệ (dùng splitter)"
     ],
     "en": [
-      "Tabular data (use a table)"
+      "Tabular data (use a table)",
+      "Two panes people need to resize (use splitter)"
     ]
   },
   "root": "at-grid",

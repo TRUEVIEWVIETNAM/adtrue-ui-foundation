@@ -4,6 +4,8 @@ import layoutFoundation from "./foundations/layout/meta";
 import responsiveFoundation from "./foundations/responsive/meta";
 import contentFoundation from "./foundations/content/meta";
 import navigationPattern from "./ui-patterns/navigation/meta";
+import globalHeaderPattern from "./ui-patterns/global-header/meta";
+import dialogsPattern from "./ui-patterns/dialogs/meta";
 import formsPattern from "./ui-patterns/forms/meta";
 import dataTablesPattern from "./ui-patterns/data-tables/meta";
 import loadingPattern from "./ui-patterns/loading/meta";
@@ -25,4 +27,4 @@ import viewScenario from "./scenarios/view/meta";
 import signInScenario from "./scenarios/sign-in/meta";
 
 /** Every guide's meta.ts, imported statically so loading stays synchronous (order comes from order.ts). */
-export const guideMetas: GuideMeta[] = [principlesFoundation, layoutFoundation, responsiveFoundation, contentFoundation, navigationPattern, formsPattern, dataTablesPattern, commonActionsPattern, loadingPattern, savingPattern, emptyStatesPattern, overflowContentPattern, notificationMessagingPattern, statusIndicatorsPattern, degradedExperiencesPattern, progressiveDisclosurePattern, dataVisualizationPattern, createScenario, editScenario, deleteScenario, filterScenario, searchScenario, viewScenario, signInScenario];
+export const guideMetas: GuideMeta[] = [principlesFoundation, layoutFoundation, responsiveFoundation, contentFoundation, navigationPattern, globalHeaderPattern, formsPattern, dataTablesPattern, commonActionsPattern, dialogsPattern, loadingPattern, savingPattern, emptyStatesPattern, overflowContentPattern, notificationMessagingPattern, statusIndicatorsPattern, degradedExperiencesPattern, progressiveDisclosurePattern, dataVisualizationPattern, createScenario, editScenario, deleteScenario, filterScenario, searchScenario, viewScenario, signInScenario];

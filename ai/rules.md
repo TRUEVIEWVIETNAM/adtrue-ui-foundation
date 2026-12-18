@@ -384,7 +384,7 @@ Good:
 <header class="at-topbar"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__spacer"></span><details class="at-menu at-menu--end" data-at-menu><summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary><div class="at-menu__content" role="menu" aria-label="Tài khoản"><p class="at-menu__label">user@attvietnam.vn</p><hr class="at-menu__separator"><form method="post" action="/logout"><button class="at-menu__item at-menu__item--danger" role="menuitem" type="submit">Đăng xuất</button></form></div></details></header>
 ```
 
-**Fix:** Add .at-topbar__title or .at-topbar__crumb on the left, move page actions to .at-page-header__actions, and move account / sign-out into details.at-menu.at-menu--end (see ui-patterns/navigation).
+**Fix:** Add .at-topbar__title or .at-topbar__crumb on the left, move page actions to .at-page-header__actions, and move account / sign-out into details.at-menu.at-menu--end (see ui-patterns/global-header).
 
 ### AT-TABS-01: Tabs move between sections, they are not filters or buttons
 

@@ -70,7 +70,7 @@ Class root: `at-topbar` · group: navigation
 
 ## React
 
-Import from `@adtrue/react`: `Topbar`, `TopbarTitle`, `TopbarCrumb`, `TopbarSep`, `TopbarCurrent`, `TopbarSpacer`, `TopbarMenu`, `TopbarAction`, `TopbarSearch`, `TopbarAccount`.
+Import from `@adtrue/react`: `Topbar`, `TopbarTitle`, `TopbarCrumb`, `TopbarSep`, `TopbarCurrent`, `TopbarSpacer`, `TopbarMenu`, `TopbarAction`, `TopbarSearch`, `TopbarPanelToggle`, `TopbarAccount`.
 Server-safe: no hooks and no JavaScript; use it in React Server Components.
 
 ```tsx

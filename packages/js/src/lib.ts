@@ -9,11 +9,12 @@ import { inlineEdit } from "./behaviors/inline-edit";
 import { transfer } from "./behaviors/transfer";
 import { treeSelect } from "./behaviors/tree-select";
 import { cascader } from "./behaviors/cascader";
+import { splitter } from "./behaviors/splitter";
 import { text } from "./behaviors/text";
 import { dialog, dialogElement } from "./behaviors/dialog";
 import { multiselect } from "./behaviors/multiselect";
 import { search } from "./behaviors/search";
-import { shell } from "./behaviors/shell";
+import { shell, shellPanel } from "./behaviors/shell";
 import { table } from "./behaviors/table";
 import { tabs } from "./behaviors/tabs";
 import { timepicker } from "./behaviors/timepicker";
@@ -43,7 +44,7 @@ import { preset } from "./behaviors/preset";
 import { sectionNav } from "./behaviors/section-nav";
 import { watchColorScheme } from "./scheme";
 
-for (const b of [shell, search, table, menu, popover, tooltip, dialog, dialogElement, toastBehavior, tabs, tree, command, combobox, multiselect, timepicker, datepicker, daterange, upload, chat, composer, feedback, copy, numberInput, passwordInput, reveal, pinInput, tagsInput, datetimepicker, monthpicker, rangeslider, accordion, spoiler, hovercard, notification, scheme, quickFilter, sectionNav, preset, text, toggletip, popconfirm, inlineEdit, transfer, treeSelect, cascader]) define(b);
+for (const b of [shell, search, table, menu, popover, tooltip, dialog, dialogElement, toastBehavior, tabs, tree, command, combobox, multiselect, timepicker, datepicker, daterange, upload, chat, composer, feedback, copy, numberInput, passwordInput, reveal, pinInput, tagsInput, datetimepicker, monthpicker, rangeslider, accordion, spoiler, hovercard, notification, scheme, quickFilter, sectionNav, preset, text, toggletip, popconfirm, inlineEdit, transfer, treeSelect, cascader, splitter, shellPanel]) define(b);
 // Light / dark chosen in another tab applies here too, with or without a toggle on the page.
 watchColorScheme();
 

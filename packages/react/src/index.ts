@@ -58,6 +58,7 @@ export * from "./components/inline-edit";
 export * from "./components/transfer";
 export * from "./components/tree-select";
 export * from "./components/cascader";
+export * from "./components/splitter";
 export * from "./components/spoiler";
 export * from "./components/hover-card";
 export * from "./components/loading-overlay";

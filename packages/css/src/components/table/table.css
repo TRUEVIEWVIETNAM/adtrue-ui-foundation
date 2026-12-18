@@ -235,6 +235,118 @@
     transform: none;
   }
 }
+/*
+ * Summary (total) row (spec 2026-12-17-components-3c-design.md §3.2): a tfoot computed by the server. A heavier top line
+ * and bold figures set it apart; with a sticky header it sticks to the bottom of the viewport too.
+ */
+.at-table__summary th,
+.at-table__summary td {
+  border-top: 2px solid var(--at-color-border-strong);
+  border-bottom: 0;
+  background-color: var(--at-color-surface-subtle);
+  color: var(--at-color-text);
+  font-size: var(--at-font-size-table);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-sm);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.at-table__summary tr:last-child > :first-child {
+  border-bottom-left-radius: var(--at-radius-md);
+}
+.at-table__summary tr:last-child > :last-child {
+  border-bottom-right-radius: var(--at-radius-md);
+}
+.at-table--sticky-header .at-table__summary th,
+.at-table--sticky-header .at-table__summary td {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+/* Expandable rows (§3.1): a chevron button opens a detail row placed right after its row. */
+.at-table td:has(> .at-table__expand) {
+  width: var(--at-space-10);
+  padding-right: 0;
+}
+.at-table__expand {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--at-size-control-xs);
+  height: var(--at-size-control-xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--at-radius-sm);
+  background-color: transparent;
+  color: var(--at-color-text-muted);
+  cursor: pointer;
+}
+.at-table__expand[hidden] {
+  display: none;
+}
+.at-table__expand:hover {
+  background-color: var(--at-color-surface-hover);
+  color: var(--at-color-text);
+}
+.at-table__expand:focus-visible {
+  outline: 2px solid var(--at-color-primary);
+  outline-offset: 1px;
+}
+.at-table__expand .at-icon {
+  transition: transform var(--at-duration-fast) var(--at-easing-standard);
+}
+.at-table__expand[aria-expanded="true"] .at-icon {
+  transform: rotate(90deg);
+}
+.at-table tbody tr.at-table__detail,
+.at-table tbody tr.at-table__detail:hover {
+  background-color: var(--at-color-surface-subtle);
+}
+.at-table .at-table__detail > td {
+  height: auto;
+  padding: var(--at-space-3) var(--at-space-4) var(--at-space-4);
+}
+/*
+ * Resizable columns (§3.3): @adtrue/js adds a separator handle at the end of each th[data-col]. Widths are px on the th;
+ * the other columns share what is left (auto layout keeps them readable). A wider table scrolls inside its wrapper.
+ */
+:where(.at-table--resizable thead th[data-col]) {
+  position: relative;
+}
+.at-table__resize {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: var(--at-space-2);
+  cursor: col-resize;
+  touch-action: none;
+}
+.at-table__resize::after {
+  content: "";
+  position: absolute;
+  top: var(--at-space-2);
+  right: 0;
+  bottom: var(--at-space-2);
+  width: 2px;
+  border-radius: var(--at-radius-xs);
+  background-color: transparent;
+}
+.at-table thead th:hover > .at-table__resize::after {
+  background-color: var(--at-color-border-strong);
+}
+.at-table__resize:hover::after,
+.at-table__resize[data-dragging]::after,
+.at-table__resize:focus-visible::after {
+  background-color: var(--at-color-primary);
+}
+.at-table__resize:focus-visible {
+  outline: 2px solid var(--at-color-primary);
+  outline-offset: -2px;
+}
 /* Phones: each row becomes a card; cells show their data-label. */
 @media (max-width: 767px) {
   .at-table:not(.at-table--no-stack) {
@@ -248,8 +360,38 @@
     display: none;
   }
   .at-table:not(.at-table--no-stack) tbody,
+  .at-table:not(.at-table--no-stack) tfoot,
   .at-table:not(.at-table--no-stack) tr {
     display: block;
+  }
+  .at-table:not(.at-table--no-stack) tfoot tr {
+    padding: var(--at-space-2) var(--at-space-3);
+    border: 2px solid var(--at-color-border-strong);
+    border-radius: var(--at-radius-md);
+    background-color: var(--at-color-surface-subtle);
+  }
+  .at-table:not(.at-table--no-stack) .at-table__summary th,
+  .at-table:not(.at-table--no-stack) .at-table__summary td {
+    position: static;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--at-space-3);
+    height: auto;
+    min-height: 36px;
+    padding: var(--at-space-1) 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    text-align: right;
+  }
+  .at-table:not(.at-table--no-stack) .at-table__summary td::before {
+    content: attr(data-label);
+    flex: none;
+    max-width: 50%;
+    color: var(--at-color-text-muted);
+    font-size: var(--at-font-size-xs);
+    font-weight: var(--at-font-weight-regular);
+    text-align: left;
   }
   .at-table:not(.at-table--no-stack) tbody tr {
     margin: 0 0 var(--at-space-3);
@@ -278,6 +420,32 @@
     text-align: left;
   }
   .at-table:not(.at-table--no-stack) td.at-table__select::before {
+    content: none;
+  }
+  .at-table:not(.at-table--no-stack) .at-table__resize {
+    display: none;
+  }
+  .at-table:not(.at-table--no-stack) td:has(> .at-table__expand) {
+    width: auto;
+  }
+  /* An open detail joins its row's card. */
+  .at-table:not(.at-table--no-stack) tbody tr:has(+ tr.at-table__detail:not([hidden])) {
+    margin-bottom: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  .at-table:not(.at-table--no-stack) tbody tr.at-table__detail {
+    padding: 0;
+    border-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+  .at-table:not(.at-table--no-stack) .at-table__detail > td {
+    display: block;
+    padding: var(--at-space-3);
+    text-align: left;
+  }
+  .at-table:not(.at-table--no-stack) .at-table__detail > td::before {
     content: none;
   }
   .at-table:not(.at-table--no-stack) td.at-table__actions {

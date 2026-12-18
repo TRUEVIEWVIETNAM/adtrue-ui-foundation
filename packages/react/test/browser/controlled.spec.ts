@@ -347,3 +347,22 @@ test("TreeSelect controlled: a tick is reported and reverts when the parent keep
   await expect(page.locator(".at-tree-select .at-tag")).toHaveCount(1);
   await expect(page.locator(".at-tree-select .at-tag")).toContainText("Royal City · LCD 04");
 });
+
+test("Splitter controlled: a key press is reported and the size goes back when the parent keeps size", async ({ page }) => {
+  await page.goto(fixture("splitter-controlled"));
+  await ready(page);
+  const h = page.locator(".at-splitter__handle");
+  await h.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => page.evaluate(() => window.__values.at(-1))).toBe(45);
+  await expect(h).toHaveAttribute("aria-valuenow", "40");
+});
+
+test("AppShellPanel controlled: the toggle reports open and the panel stays closed while the parent keeps open={false}", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(fixture("shell-panel-controlled"));
+  await ready(page);
+  await page.locator("[data-at-panel-toggle]").click();
+  await expect.poll(() => page.evaluate(() => window.__open.at(-1))).toBe(true);
+  await expect(page.locator(".at-shell__panel")).toBeHidden();
+});

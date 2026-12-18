@@ -98,6 +98,7 @@ import inlineEditMeta from "./inline-edit/meta";
 import transferMeta from "./transfer/meta";
 import treeSelectMeta from "./tree-select/meta";
 import cascaderMeta from "./cascader/meta";
+import splitterMeta from "./splitter/meta";
 import skipLinkMeta from "./skip-link/meta";
 import formActionsMeta from "./form-actions/meta";
 import metricMeta from "./metric/meta";
@@ -160,6 +161,7 @@ export const components: ComponentMeta[] = [
   transferMeta,
   treeSelectMeta,
   cascaderMeta,
+  splitterMeta,
   skipLinkMeta,
   formActionsMeta,
   metricMeta,

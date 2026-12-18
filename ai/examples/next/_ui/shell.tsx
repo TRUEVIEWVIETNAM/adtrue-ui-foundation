@@ -4,7 +4,7 @@ import {
   AppShell, AppShellMain, ColorSchemeToggle, AppShellSidebar, AppShellTopbar, CommandPalette,
   PageHeader, PageHeaderActions, PageHeaderDescription, PageHeaderMain, PageHeaderTitle,
   Sidebar, SidebarBrand, SidebarClose, SidebarFooter, SidebarItem, SidebarLogo, SidebarLogoMark, SidebarNav, SidebarSection, SidebarToggle,
-  Topbar, TopbarAccount, TopbarAction, TopbarCrumb, TopbarCurrent, TopbarMenu, TopbarSearch, TopbarSep, TopbarSpacer, TopbarTitle,
+  Topbar, TopbarAccount, TopbarAction, TopbarCrumb, TopbarPanelToggle, TopbarCurrent, TopbarMenu, TopbarSearch, TopbarSep, TopbarSpacer, TopbarTitle,
 } from "@adtrue/react";
 
 /** Pages of the demo (relative links, like the static screens). */
@@ -41,7 +41,8 @@ const CMD_ITEMS = [
 ];
 
 /** App shell shared by every demo screen: navy sidebar, topbar, the page's <main>. */
-export function DemoShell({ current, crumb, children, after, fit }: { current: Route; crumb?: string; children: ReactNode; after?: ReactNode; fit?: boolean }) {
+/** `panel`: a right panel (AppShellPanel id="as-panel"); the topbar assistant button then opens it instead of the assistant page. */
+export function DemoShell({ current, crumb, children, after, fit, panel }: { current: Route; crumb?: string; children: ReactNode; after?: ReactNode; fit?: boolean; panel?: ReactNode }) {
   return (
     <>
       <AppShell fit={fit}>
@@ -71,7 +72,7 @@ export function DemoShell({ current, crumb, children, after, fit }: { current: R
             </TopbarCrumb>
             <TopbarSpacer />
             <TopbarSearch href="list" target="at-cmd" label="Tìm nhanh" shortcut="⌘K" />
-            <TopbarAction href="assistant" label="Trợ lý AI" icon="robot" />
+            {panel ? <TopbarPanelToggle panel="as-panel" label="Mở trợ lý AI" icon="robot" /> : <TopbarAction href="assistant" label="Trợ lý AI" icon="robot" />}
             <ColorSchemeToggle />
             <TopbarAccount initials="DK" name="Duy Khánh" email="khanh.bui@attvietnam.vn">
               <a className="at-menu__item" role="menuitem" href="settings">Cài đặt tài khoản</a>
@@ -85,6 +86,7 @@ export function DemoShell({ current, crumb, children, after, fit }: { current: R
           </Topbar>
         </AppShellTopbar>
         <AppShellMain as="main" id="content">{children}</AppShellMain>
+        {panel}
       </AppShell>
       {after}
       <CommandPalette id="at-cmd" searchHref="list" triggerLabel="Tìm nhanh" hideTrigger items={CMD_ITEMS} />

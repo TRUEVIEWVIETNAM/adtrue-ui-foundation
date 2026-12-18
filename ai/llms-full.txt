@@ -25,9 +25,11 @@ Why AdTRUE screens look and behave the way they do. When no component or screen 
 - [Foundation: Responsive](./foundations/responsive.md): The official breakpoints, tables as cards on phones, drawer or bottom nav, 44px touch targets.
 - [Foundation: Content](./foundations/content.md): Voice and formatting: address, buttons, error messages, numbers, dates, times, money, units, capitalisation.
 - [UI pattern: Navigation](./ui-patterns/navigation.md): Sidebar on desktop, drawer or bottom nav on phones, breadcrumb and tabs.
+- [UI pattern: Global header](./ui-patterns/global-header.md): The 56px topbar: the fixed order of context, search, icon buttons and the account menu; how many buttons fit; how it shrinks on phones.
 - [UI pattern: Forms](./ui-patterns/forms.md): Labels above inputs, one column, errors at the field, one primary button.
 - [UI pattern: Data tables & lists](./ui-patterns/data-tables.md): Filter row, table, pagination, bulk selection; when a list or media grid fits better.
 - [UI pattern: Common actions](./ui-patterns/common-actions.md): Which action leads, where it sits and what it is called: button hierarchy and the standard labels of 17 common actions.
+- [UI pattern: Dialogs](./ui-patterns/dialogs.md): Pick the right overlay (confirm, popconfirm, dialog, drawer, right panel, popover) and how each one opens, closes and lays out its buttons.
 - [UI pattern: Loading](./ui-patterns/loading.md): Skeleton, spinner, loading overlay or progress, chosen by the wait and the work.
 - [UI pattern: Saving](./ui-patterns/saving.md): Explicit save or autosave; saving, saved and failed states; leaving with unsaved changes.
 - [UI pattern: Empty states](./ui-patterns/empty-states.md): Nothing yet, no results, failed to load: always with a next action.
@@ -502,7 +504,7 @@ Good:
 <header class="at-topbar"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__spacer"></span><details class="at-menu at-menu--end" data-at-menu><summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary><div class="at-menu__content" role="menu" aria-label="Tài khoản"><p class="at-menu__label">user@attvietnam.vn</p><hr class="at-menu__separator"><form method="post" action="/logout"><button class="at-menu__item at-menu__item--danger" role="menuitem" type="submit">Đăng xuất</button></form></div></details></header>
 ```
 
-**Fix:** Add .at-topbar__title or .at-topbar__crumb on the left, move page actions to .at-page-header__actions, and move account / sign-out into details.at-menu.at-menu--end (see ui-patterns/navigation).
+**Fix:** Add .at-topbar__title or .at-topbar__crumb on the left, move page actions to .at-page-header__actions, and move account / sign-out into details.at-menu.at-menu--end (see ui-patterns/global-header).
 
 ### AT-TABS-01: Tabs move between sections, they are not filters or buttons
 
@@ -1876,55 +1878,7 @@ On phones the topbar menu link opens the sidebar as a drawer. It points at the s
 </header>
 ```
 
-### Topbar anatomy
-
-The 56px topbar is split by `at-topbar__spacer` into two calm zones — never left empty on the left and never filled with page CTAs or raw account rows:
-
-- **Left:** `at-topbar__menu` (phones only) + context (`at-topbar__title`, or `at-topbar__crumb` wrapping title + `at-topbar__sep` + `at-topbar__current`). Below 600px, `.at-topbar__crumb` hides automatically because the page header right below already shows the page title.
-- **Right:** global tools (`at-topbar__search`, `at-topbar__action` icon links) and the account menu (`details.at-menu.at-menu--end`, or `<TopbarAccount>` in React) holding user name/email in `.at-menu__label` and a `<form method="post">` sign-out button. Products may also add compact global status/switcher items (`at-indicator`, `at-tooltip`, `at-badge`, `at-status`, `at-select`, `at-combobox`, `at-segmented`, `at-search`, `at-popover`, `at-icon-btn`).
-- **Light / dark:** every app with a topbar places the Color scheme toggle (`details.at-menu.at-scheme` with `data-at-scheme`, or `<ColorSchemeToggle>` in React) right before the account menu. It offers Light / Dark / System and remembers the choice in `localStorage` and the at-color-scheme cookie. Every page, sign-in and error pages without a topbar included, loads `adtrue-scheme.js` in `<head>` (no `defer`; `<ColorSchemeScript />` in React) so the choice applies before the first paint, without a flash. Servers (Go, Next) may read the cookie to render `data-theme` on `<html>` up front.
-- **Keep off the topbar:** primary/page action buttons (`at-btn` belongs in `.at-page-header__actions`), secondary `<nav>` bars, `<h1>`–`<h6>` headings, bare text/email spans, and bare sign-out links or forms (`AT-TOPBAR-01`).
-
-```html
-<!-- DO -->
-<!-- DO -->
-<header class="at-topbar">
-  <a class="at-topbar__menu" href="#nav-sidebar" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu-2"/></svg></a>
-  <span class="at-topbar__crumb"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__sep" aria-hidden="true">/</span><span class="at-topbar__current">Màn hình</span></span>
-  <span class="at-topbar__spacer"></span>
-  <a class="at-topbar__search" href="#" aria-label="Tìm nhanh"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span class="at-topbar__search-label">Tìm nhanh</span><kbd class="at-kbd">⌘K</kbd></a>
-  <a class="at-topbar__action" href="#" aria-label="Trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-robot"/></svg></a>
-  <details class="at-menu at-menu--end at-scheme" data-at-menu data-at-scheme data-at-js-only hidden>
-    <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Giao diện"><svg class="at-icon at-scheme__icon at-scheme__icon--light" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-sun"/></svg><svg class="at-icon at-scheme__icon at-scheme__icon--dark" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg><svg class="at-icon at-scheme__icon at-scheme__icon--system" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg></summary>
-    <div class="at-menu__content" role="menu" aria-label="Giao diện">
-      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="light"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-sun"/></svg>Sáng<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
-      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="dark"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg>Tối<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
-      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="system"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg>Theo hệ thống<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
-    </div>
-  </details>
-  <details class="at-menu at-menu--end" data-at-menu>
-    <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary>
-    <div class="at-menu__content" role="menu" aria-label="Tài khoản">
-      <p class="at-menu__label">Duy Khánh<br>khanh.bui@attvietnam.vn</p>
-      <hr class="at-menu__separator">
-      <a class="at-menu__item" role="menuitem" href="#">Cài đặt tài khoản</a>
-      <form method="post" action="/logout">
-        <button class="at-menu__item at-menu__item--danger" role="menuitem" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-logout"/></svg>Đăng xuất</button>
-      </form>
-    </div>
-  </details>
-</header>
-```
-
-```html
-<!-- DON'T: Leaving the left side empty hides product context, and placing raw email and sign-out controls directly on the bar crowds narrow screens; keep company/breadcrumb on the left and put user info and sign-out inside an account menu (at-menu--end). Breaks: AT-TOPBAR-01 -->
-<!-- DON'T -->
-<header class="at-topbar">
-  <span class="at-topbar__spacer"></span>
-  <span>khanh.bui@attvietnam.vn</span>
-  <form method="post" action="/logout"><button class="at-btn" type="submit">Đăng xuất</button></form>
-</header>
-```
+The topbar — what goes on it, in which order and how it shrinks on phones — has its own page: [Global header](../ui-patterns/global-header.md).
 
 For a product used mainly on phones, a bottom nav keeps the four most used destinations one tap away, and "Thêm" leads to the full menu page.
 
@@ -2036,6 +1990,193 @@ Both can live together: with a bottom nav, the drawer is still there for the ful
 - [Layout](../foundations/layout.md): App shell, content width, grid, spacing between blocks and the page header.
 - [Responsive](../foundations/responsive.md): The official breakpoints, tables as cards on phones, drawer or bottom nav, 44px touch targets.
 - [Degraded experiences](../ui-patterns/degraded-experiences.md): Working without JavaScript, offline, without permission or with partial data.
+
+components: [topbar, app-shell, search, command-palette, indicator, dropdown-menu, color-scheme, breadcrumb, alert]
+---
+<!-- generated by tools/ai-gen; do not edit; version 1.18.0 -->
+# UI pattern: Global header
+
+> The 56px topbar: the fixed order of context, search, icon buttons and the account menu; how many buttons fit; how it shrinks on phones.
+
+## Intent
+
+The topbar is the one bar every AdTRUE screen shares. People look at it to know which company and section they are in, to search, and to reach their account; they do not read it. That only works if each item is always in the same place and the bar stays short. This page fixes what goes on the 56px [Topbar](../components/topbar.md), in what order, how many buttons fit and how it shrinks on phones.
+
+## Anatomy
+
+`at-topbar__spacer` splits the bar into two zones. The left is never empty; the right never holds page actions or bare account rows.
+
+| Zone | Order | Classes |
+|---|---|---|
+| Left | Menu button (phones only), then the title or the breadcrumb | `at-topbar__menu`; `at-topbar__title`, or `at-topbar__crumb` wrapping the company name + `at-topbar__sep` + `at-topbar__current` |
+| Right | Global search, assistant or right panel, notifications, help, Color scheme toggle, account menu | `at-topbar__search`, `at-topbar__action` icon links, `details.at-menu.at-scheme`, `details.at-menu.at-menu--end` |
+
+- **Left context:** below 600px `.at-topbar__crumb` hides by itself, because the [Page header](../components/page-header.md) right below already shows the page title.
+- **Account menu:** `details.at-menu.at-menu--end` (or `<TopbarAccount>` in React) holds the name and email in `.at-menu__label`, then account links, then sign-out as a button inside `<form method="post">`.
+- **Light / dark:** every app with a topbar places the Color scheme toggle (`details.at-menu.at-scheme` with `data-at-scheme`, or `<ColorSchemeToggle>` in React) right before the account menu. It offers Light / Dark / System and remembers the choice in `localStorage` and the at-color-scheme cookie. Every page, sign-in and error pages without a topbar included, loads `adtrue-scheme.js` in `<head>` (no `defer`; `<ColorSchemeScript />` in React) so the choice applies before the first paint, without a flash. Servers (Go, Next) may read the cookie to render `data-theme` on `<html>` up front.
+- **Other compact items** a product may add on the right: `at-indicator`, `at-tooltip`, `at-badge`, `at-status`, `at-select`, `at-combobox`, `at-segmented`, `at-search`, `at-popover`, `at-icon-btn`.
+
+## Rules
+
+- **Keep the fixed order.** Left: menu button, then title or breadcrumb. Right: search, assistant, notifications (with an [Indicator](../components/indicator.md) count), help, then Color scheme and the account menu.
+- **At most 4 icon buttons before the account menu.** A fifth goes into the account menu or a "…" menu.
+- **Switching company or workspace lives in the account menu.** Put it on the bar only when people switch many times a day.
+- **Global search finds any object and opens the [Command palette](../components/command-palette.md);** filtering a list stays in the page header or the table toolbar, never on the topbar.
+- **Below 600px only the menu button, the title, search (shrunk to an icon button) and the account menu remain;** the other buttons move into the account menu.
+- **Mark a non-production environment** (staging, demo) with a thin [Alert](../components/alert.md) banner (`at-alert--banner`) above the topbar; never recolor the topbar.
+- **Keep off the topbar:** page action buttons (`at-btn` belongs in `.at-page-header__actions`), a second `<nav>`, `<h1>`–`<h6>` headings, bare text or email, and bare sign-out links or forms. The linter reports these as `AT-TOPBAR-01`.
+
+## Do and don't
+
+```html
+<!-- DO -->
+<!-- DO -->
+<header class="at-topbar">
+  <a class="at-topbar__menu" href="#nav-sidebar" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu-2"/></svg></a>
+  <span class="at-topbar__crumb"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__sep" aria-hidden="true">/</span><span class="at-topbar__current">Màn hình</span></span>
+  <span class="at-topbar__spacer"></span>
+  <a class="at-topbar__search" href="#" aria-label="Tìm nhanh"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span class="at-topbar__search-label">Tìm nhanh</span><kbd class="at-kbd">⌘K</kbd></a>
+  <a class="at-topbar__action" href="#" aria-label="Trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-robot"/></svg></a>
+  <details class="at-menu at-menu--end at-scheme" data-at-menu data-at-scheme data-at-js-only hidden>
+    <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Giao diện"><svg class="at-icon at-scheme__icon at-scheme__icon--light" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-sun"/></svg><svg class="at-icon at-scheme__icon at-scheme__icon--dark" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg><svg class="at-icon at-scheme__icon at-scheme__icon--system" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg></summary>
+    <div class="at-menu__content" role="menu" aria-label="Giao diện">
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="light"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-sun"/></svg>Sáng<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="dark"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-moon"/></svg>Tối<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+      <button class="at-menu__item" type="button" role="menuitemradio" aria-checked="false" data-at-scheme-value="system"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg>Theo hệ thống<svg class="at-icon at-scheme__check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
+    </div>
+  </details>
+  <details class="at-menu at-menu--end" data-at-menu>
+    <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary>
+    <div class="at-menu__content" role="menu" aria-label="Tài khoản">
+      <p class="at-menu__label">Duy Khánh<br>khanh.bui@attvietnam.vn</p>
+      <hr class="at-menu__separator">
+      <a class="at-menu__item" role="menuitem" href="#">Cài đặt tài khoản</a>
+      <form method="post" action="/logout">
+        <button class="at-menu__item at-menu__item--danger" role="menuitem" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-logout"/></svg>Đăng xuất</button>
+      </form>
+    </div>
+  </details>
+</header>
+```
+
+```html
+<!-- DO -->
+<header class="at-topbar">
+  <a class="at-topbar__menu" href="#nav-sidebar" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu-2"/></svg></a>
+  <span class="at-topbar__crumb"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__sep" aria-hidden="true">/</span><span class="at-topbar__current">Màn hình</span></span>
+  <span class="at-topbar__spacer"></span>
+  <a class="at-topbar__search" href="#" aria-label="Tìm nhanh"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span class="at-topbar__search-label">Tìm nhanh</span><kbd class="at-kbd">⌘K</kbd></a>
+  <a class="at-topbar__action" href="#" aria-label="Trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-robot"/></svg></a>
+  <a class="at-topbar__action" href="#" aria-label="Thông báo"><span class="at-indicator at-indicator--danger"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-bell"/></svg><span class="at-indicator__dot" aria-hidden="true">3</span><span class="at-sr-only">3 thông báo mới</span></span></a>
+  <a class="at-topbar__action" href="#" aria-label="Trợ giúp"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-info-circle"/></svg></a>
+  <details class="at-menu at-menu--end" data-at-menu>
+    <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary>
+    <div class="at-menu__content" role="menu" aria-label="Tài khoản">
+      <p class="at-menu__label">Duy Khánh<br>khanh.bui@attvietnam.vn</p>
+      <hr class="at-menu__separator">
+      <a class="at-menu__item" role="menuitem" href="#">Đổi công ty</a>
+      <a class="at-menu__item" role="menuitem" href="#">Cài đặt tài khoản</a>
+      <form method="post" action="#">
+        <button class="at-menu__item at-menu__item--danger" role="menuitem" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-logout"/></svg>Đăng xuất</button>
+      </form>
+    </div>
+  </details>
+</header>
+```
+
+```html
+<!-- DO -->
+<div>
+<div class="at-alert at-alert--warning at-alert--banner" role="note"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg><div class="at-alert__body"><p class="at-alert__text">Môi trường thử nghiệm (staging): dữ liệu không phát lên màn hình thật.</p></div></div>
+<header class="at-topbar">
+  <a class="at-topbar__menu" href="#nav-sidebar" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu-2"/></svg></a>
+  <span class="at-topbar__crumb"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__sep" aria-hidden="true">/</span><span class="at-topbar__current">Màn hình</span></span>
+  <span class="at-topbar__spacer"></span>
+  <a class="at-topbar__search" href="#" aria-label="Tìm nhanh"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span class="at-topbar__search-label">Tìm nhanh</span><kbd class="at-kbd">⌘K</kbd></a>
+  <details class="at-menu at-menu--end" data-at-menu>
+    <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary>
+    <div class="at-menu__content" role="menu" aria-label="Tài khoản">
+      <p class="at-menu__label">Duy Khánh<br>khanh.bui@attvietnam.vn</p>
+      <hr class="at-menu__separator">
+      <a class="at-menu__item" role="menuitem" href="#">Đổi công ty</a>
+      <a class="at-menu__item" role="menuitem" href="#">Cài đặt tài khoản</a>
+      <form method="post" action="#">
+        <button class="at-menu__item at-menu__item--danger" role="menuitem" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-logout"/></svg>Đăng xuất</button>
+      </form>
+    </div>
+  </details>
+</header>
+</div>
+```
+
+```html
+<!-- DON'T: Leaving the left side empty hides product context, and placing raw email and sign-out controls directly on the bar crowds narrow screens; keep company/breadcrumb on the left and put user info and sign-out inside an account menu (at-menu--end). Breaks: AT-TOPBAR-01 -->
+<!-- DON'T -->
+<header class="at-topbar">
+  <span class="at-topbar__spacer"></span>
+  <span>khanh.bui@attvietnam.vn</span>
+  <form method="post" action="/logout"><button class="at-btn" type="submit">Đăng xuất</button></form>
+</header>
+```
+
+```html
+<!-- DON'T: Nobody remembers what each icon in a long row does, and on narrow screens they push the title out. Keep at most four, put the rest in the account menu; switching company lives there too. Breaks: none -->
+<header class="at-topbar">
+  <a class="at-topbar__menu" href="#nav-sidebar" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu-2"/></svg></a>
+  <span class="at-topbar__crumb"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__sep" aria-hidden="true">/</span><span class="at-topbar__current">Màn hình</span></span>
+  <span class="at-topbar__spacer"></span>
+  <a class="at-topbar__search" href="#" aria-label="Tìm nhanh"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-search"/></svg><span class="at-topbar__search-label">Tìm nhanh</span><kbd class="at-kbd">⌘K</kbd></a>
+  <a class="at-topbar__action" href="#" aria-label="Trợ lý AI"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-robot"/></svg></a>
+  <a class="at-topbar__action" href="#" aria-label="Thông báo"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-bell"/></svg></a>
+  <a class="at-topbar__action" href="#" aria-label="Trợ giúp"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-info-circle"/></svg></a>
+  <a class="at-topbar__action" href="#" aria-label="Công ty"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-building"/></svg></a>
+  <a class="at-topbar__action" href="#" aria-label="Báo cáo"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chart-bar"/></svg></a>
+  <a class="at-topbar__action" href="#" aria-label="Tải xuống"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg></a>
+  <a class="at-topbar__action" href="#" aria-label="Cài đặt"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-settings"/></svg></a>
+  <details class="at-menu at-menu--end" data-at-menu>
+    <summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary>
+    <div class="at-menu__content" role="menu" aria-label="Tài khoản">
+      <p class="at-menu__label">Duy Khánh<br>khanh.bui@attvietnam.vn</p>
+      <hr class="at-menu__separator">
+      <a class="at-menu__item" role="menuitem" href="#">Đổi công ty</a>
+      <a class="at-menu__item" role="menuitem" href="#">Cài đặt tài khoản</a>
+      <form method="post" action="#">
+        <button class="at-menu__item at-menu__item--danger" role="menuitem" type="submit"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-logout"/></svg>Đăng xuất</button>
+      </form>
+    </div>
+  </details>
+</header>
+```
+
+## Accessibility
+
+- The topbar is a `header` landmark; it holds no `h1` (the page title is in the page header) and no second `nav`.
+- Every icon button has an `aria-label` that names where it leads ("Thông báo", "Trợ giúp"); a count on an icon is repeated in `.at-sr-only` text ("3 thông báo mới").
+- The menu button, the account menu and the Color scheme toggle are reachable by keyboard in the visual order; menus close with Esc and return focus to their trigger.
+- The environment strip uses `role="note"`, not an alert, so it is not announced again on every page.
+
+## Extending
+
+- **A new global tool** (a language switcher, a status of the screen network): check the four-button limit first; if the bar is full, the tool goes into the account menu. Add it to the order above before shipping it.
+
+## Built from
+
+- [Top bar](../components/topbar.md)
+- [App shell](../components/app-shell.md)
+- [Search](../components/search.md)
+- [Command palette](../components/command-palette.md)
+- [Indicator](../components/indicator.md)
+- [Dropdown menu](../components/dropdown-menu.md)
+- [Color scheme toggle](../components/color-scheme.md)
+- [Breadcrumb](../components/breadcrumb.md)
+- [Alert](../components/alert.md)
+
+## Related
+
+- [Navigation](../ui-patterns/navigation.md): Sidebar on desktop, drawer or bottom nav on phones, breadcrumb and tabs.
+- [Dialogs](../ui-patterns/dialogs.md): Pick the right overlay (confirm, popconfirm, dialog, drawer, right panel, popover) and how each one opens, closes and lays out its buttons.
+- [Search](../scenarios/search.md): Find a record by typed text: say what can be searched, echo the query, never leave an empty result without a way out.
+- [Layout](../foundations/layout.md): App shell, content width, grid, spacing between blocks and the page header.
 
 components: [form-field, input, select, textarea, fieldset, grid, stack, alert, button]
 ---
@@ -2486,6 +2627,173 @@ The same action is called "Lưu", "Cập nhật" and "OK" on three screens, two 
 - [Overflow content](../ui-patterns/overflow-content.md): Text longer than its space: when to truncate, wrap, clamp, expand or move into a "…" menu.
 - [Delete](../scenarios/delete.md): Delete or remove a record: keep the action hard to hit by accident, confirm when the impact is large, offer undo when possible.
 - [Content](../foundations/content.md): Voice and formatting: address, buttons, error messages, numbers, dates, times, money, units, capitalisation.
+
+components: [dialog, drawer, confirm, popconfirm, popover, toggletip, app-shell]
+---
+<!-- generated by tools/ai-gen; do not edit; version 1.18.0 -->
+# UI pattern: Dialogs
+
+> Pick the right overlay (confirm, popconfirm, dialog, drawer, right panel, popover) and how each one opens, closes and lays out its buttons.
+
+## Intent
+
+An overlay interrupts the page. Picked well, it keeps people on their task: a quick "are you sure" next to a button, a short form that ends where it started, a detail that leaves the list in view. Picked badly, it stacks windows, hides the save button or makes a permanent delete one careless click. This page says which overlay fits which job and how every overlay opens, closes and lays out its buttons.
+
+## Anatomy
+
+| If… | Use |
+|---|---|
+| people confirm something that cannot be undone | [Confirm](../components/confirm.md) |
+| people quickly confirm a small action, right next to its button | [Popconfirm](../components/popconfirm.md) |
+| a short task with few fields must be finished before going back to the page | [Dialog](../components/dialog.md) |
+| a longer form, or a detail viewed while keeping the list in context | [Drawer](../components/drawer.md) |
+| a work area used side by side with the page, which stays usable | the right panel of the [App shell](../components/app-shell.md) |
+| short information without any action | [Popover](../components/popover.md) or [Toggletip](../components/toggletip.md) |
+| a task of several steps that needs its own URL to share or come back to | its own page |
+
+Every dialog and drawer has the same three parts: a header with the title and a close button, a body that scrolls, and a footer with the actions that stays in place.
+
+## Rules
+
+- **Never open a dialog from a dialog.** The only exception is the [Confirm](../components/confirm.md) that asks before closing with unsaved changes.
+- **The title is a verb plus a noun, the same as the button that opened it** ("Thêm màn hình" opens "Thêm màn hình").
+- **Buttons follow [Common actions](../ui-patterns/common-actions.md):** secondary first, main last, one filled button.
+- **Size by content:** `at-dialog--sm` for confirmations, `at-dialog--md` for forms, `at-dialog--lg` for a table or a preview. Below 600px a dialog covers the screen.
+- **The body scrolls; the header and the footer stay.** The main action is always in view.
+- **Esc, the close button and a click outside never drop typed data silently.** With unsaved changes, ask with a [Confirm](../components/confirm.md).
+- **Never open a dialog by itself when a page loads.** The one exception is an expired session.
+- **Focus goes to the first field when it opens, or to the least dangerous button of a confirmation;** it goes back to the opening button when it closes.
+
+## Do and don't
+
+```html
+<!-- DO -->
+<button class="at-btn at-btn--filled at-btn--danger" type="button" data-at-dialog-open="dg-cf" aria-haspopup="dialog">Xoá playlist</button>
+<dialog class="at-dialog at-dialog--sm at-confirm" id="dg-cf" role="alertdialog" aria-labelledby="dg-cf-t" aria-describedby="dg-cf-d">
+  <div class="at-confirm__icon"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg></div>
+  <h2 class="at-confirm__title" id="dg-cf-t">Xoá playlist “Khuyến mãi Tết”?</h2>
+  <p class="at-confirm__text" id="dg-cf-d">Playlist sẽ bị gỡ khỏi 12 màn hình. Không thể hoàn tác.</p>
+  <div class="at-confirm__actions"><button class="at-btn" type="button" data-at-dialog-close autofocus>Huỷ</button><button class="at-btn at-btn--filled at-btn--danger" type="button">Xoá playlist</button></div>
+</dialog>
+```
+
+```html
+<!-- DO -->
+<details class="at-popconfirm" data-at-popconfirm>
+  <summary class="at-popconfirm__trigger at-btn at-btn--sm at-btn--subtle">Gỡ khỏi playlist</summary>
+  <div class="at-popconfirm__content" role="dialog" aria-labelledby="dg-pc-t">
+    <p class="at-popconfirm__title" id="dg-pc-t">Gỡ video “Tết 2027 · 15 giây” khỏi playlist?</p>
+    <p class="at-popconfirm__text">Video vẫn còn trong thư viện.</p>
+    <form class="at-popconfirm__actions" method="post" action="#">
+      <button class="at-btn at-btn--sm" type="button" data-at-close data-at-js-only hidden>Huỷ</button>
+      <button class="at-btn at-btn--sm at-btn--filled at-btn--danger" type="submit">Gỡ</button>
+    </form>
+  </div>
+</details>
+```
+
+```html
+<!-- DO -->
+<button class="at-btn at-btn--filled" type="button" data-at-dialog-open="dg-add" aria-haspopup="dialog">Thêm màn hình</button>
+<dialog class="at-dialog at-dialog--md" id="dg-add" aria-labelledby="dg-add-t">
+  <header class="at-dialog__header"><h2 class="at-dialog__title" id="dg-add-t">Thêm màn hình</h2><button class="at-icon-btn" type="button" aria-label="Đóng" data-at-dialog-close><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></header>
+  <form class="at-dialog__body at-stack" id="dg-add-f" method="post" action="#">
+    <div class="at-field"><label class="at-field__label" for="dg-add-code">Mã màn hình</label><div class="at-field__control"><input class="at-input" id="dg-add-code" name="dg-add-code"></div></div>
+    <div class="at-field"><label class="at-field__label" for="dg-add-place">Vị trí</label><div class="at-field__control"><input class="at-input" id="dg-add-place" name="dg-add-place"></div></div>
+  </form>
+  <footer class="at-dialog__footer"><button class="at-btn" type="button" data-at-dialog-close>Huỷ</button><button class="at-btn at-btn--filled" type="submit" form="dg-add-f">Thêm màn hình</button></footer>
+</dialog>
+```
+
+```html
+<!-- DO -->
+<button class="at-btn" type="button" data-at-dialog-open="dg-dr" aria-haspopup="dialog">Sửa màn hình LED 01</button>
+<dialog class="at-drawer" id="dg-dr" aria-labelledby="dg-dr-t">
+  <header class="at-drawer__header"><h2 class="at-drawer__title" id="dg-dr-t">Sửa màn hình LED 01</h2><button class="at-icon-btn" type="button" aria-label="Đóng" data-at-dialog-close><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></header>
+  <form class="at-drawer__body at-stack" id="dg-dr-f" method="post" action="#">
+    <div class="at-field"><label class="at-field__label" for="dg-dr-name">Tên màn hình</label><div class="at-field__control"><input class="at-input" id="dg-dr-name" name="dg-dr-name"></div></div>
+    <div class="at-field"><label class="at-field__label" for="dg-dr-place">Vị trí</label><div class="at-field__control"><input class="at-input" id="dg-dr-place" name="dg-dr-place"></div></div>
+    <div class="at-field"><label class="at-field__label" for="dg-dr-res">Độ phân giải</label><div class="at-field__control"><input class="at-input" id="dg-dr-res" name="dg-dr-res"></div></div>
+    <div class="at-field"><label class="at-field__label" for="dg-dr-hours">Giờ hoạt động</label><div class="at-field__control"><input class="at-input" id="dg-dr-hours" name="dg-dr-hours"></div></div>
+    <div class="at-field"><label class="at-field__label" for="dg-dr-group">Nhóm</label><div class="at-field__control"><input class="at-input" id="dg-dr-group" name="dg-dr-group"></div></div>
+    <div class="at-field"><label class="at-field__label" for="dg-dr-note">Ghi chú</label><div class="at-field__control"><input class="at-input" id="dg-dr-note" name="dg-dr-note"></div></div>
+  </form>
+  <footer class="at-drawer__footer"><button class="at-btn" type="button" data-at-dialog-close>Huỷ</button><button class="at-btn at-btn--filled" type="submit" form="dg-dr-f">Lưu màn hình</button></footer>
+</dialog>
+```
+
+```html
+<!-- DON'T: Two stacked overlays: people lose track of where they are, and which one Esc closes is unclear. Pick the playlist inside the form (combobox, multi-select) or move the task to its own page. Breaks: none -->
+<button class="at-btn at-btn--filled" type="button" data-at-dialog-open="dg-n1" aria-haspopup="dialog">Tạo chiến dịch</button>
+<dialog class="at-dialog at-dialog--md" id="dg-n1" aria-labelledby="dg-n1-t">
+  <header class="at-dialog__header"><h2 class="at-dialog__title" id="dg-n1-t">Tạo chiến dịch</h2><button class="at-icon-btn" type="button" aria-label="Đóng" data-at-dialog-close><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></header>
+  <div class="at-dialog__body at-stack">
+    <div class="at-field"><label class="at-field__label" for="dg-n1-name">Tên chiến dịch</label><div class="at-field__control"><input class="at-input" id="dg-n1-name" name="dg-n1-name"></div></div>
+    <button class="at-btn" type="button" data-at-dialog-open="dg-n2" aria-haspopup="dialog">Chọn playlist</button>
+  </div>
+  <footer class="at-dialog__footer"><button class="at-btn" type="button" data-at-dialog-close>Huỷ</button><button class="at-btn at-btn--filled" type="button">Tạo chiến dịch</button></footer>
+</dialog>
+<dialog class="at-dialog at-dialog--md" id="dg-n2" aria-labelledby="dg-n2-t">
+  <header class="at-dialog__header"><h2 class="at-dialog__title" id="dg-n2-t">Chọn playlist</h2><button class="at-icon-btn" type="button" aria-label="Đóng" data-at-dialog-close><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></header>
+  <div class="at-dialog__body"><p>Khuyến mãi Tết · Thông báo nội bộ · Quảng cáo Vinamilk</p></div>
+  <footer class="at-dialog__footer"><button class="at-btn" type="button" data-at-dialog-close>Huỷ</button><button class="at-btn at-btn--filled" type="button">Chọn playlist</button></footer>
+</dialog>
+```
+
+```html
+<!-- DON'T: The narrow dialog scrolls on and on, the save button is out of sight and the list behind is hidden. Long forms go in a drawer or a page. Breaks: none -->
+<button class="at-btn at-btn--filled" type="button" data-at-dialog-open="dg-lf" aria-haspopup="dialog">Thêm màn hình</button>
+<dialog class="at-dialog at-dialog--sm" id="dg-lf" aria-labelledby="dg-lf-t">
+  <header class="at-dialog__header"><h2 class="at-dialog__title" id="dg-lf-t">Thêm màn hình</h2><button class="at-icon-btn" type="button" aria-label="Đóng" data-at-dialog-close><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button></header>
+  <form class="at-dialog__body at-stack" id="dg-lf-f" method="post" action="#">
+    <div class="at-field"><label class="at-field__label" for="dg-lf-1">Mã màn hình</label><div class="at-field__control"><input class="at-input" id="dg-lf-1" name="dg-lf-1"></div></div><div class="at-field"><label class="at-field__label" for="dg-lf-2">Tên màn hình</label><div class="at-field__control"><input class="at-input" id="dg-lf-2" name="dg-lf-2"></div></div><div class="at-field"><label class="at-field__label" for="dg-lf-3">Vị trí</label><div class="at-field__control"><input class="at-input" id="dg-lf-3" name="dg-lf-3"></div></div><div class="at-field"><label class="at-field__label" for="dg-lf-4">Tầng</label><div class="at-field__control"><input class="at-input" id="dg-lf-4" name="dg-lf-4"></div></div><div class="at-field"><label class="at-field__label" for="dg-lf-5">Độ phân giải</label><div class="at-field__control"><input class="at-input" id="dg-lf-5" name="dg-lf-5"></div></div><div class="at-field"><label class="at-field__label" for="dg-lf-6">Hướng màn hình</label><div class="at-field__control"><input class="at-input" id="dg-lf-6" name="dg-lf-6"></div></div><div class="at-field"><label class="at-field__label" for="dg-lf-7">Giờ mở</label><div class="at-field__control"><input class="at-input" id="dg-lf-7" name="dg-lf-7"></div></div><div class="at-field"><label class="at-field__label" for="dg-lf-8">Giờ tắt</label><div class="at-field__control"><input class="at-input" id="dg-lf-8" name="dg-lf-8"></div></div><div class="at-field"><label class="at-field__label" for="dg-lf-9">Nhóm</label><div class="at-field__control"><input class="at-input" id="dg-lf-9" name="dg-lf-9"></div></div><div class="at-field"><label class="at-field__label" for="dg-lf-10">Người phụ trách</label><div class="at-field__control"><input class="at-input" id="dg-lf-10" name="dg-lf-10"></div></div><div class="at-field"><label class="at-field__label" for="dg-lf-11">Số điện thoại</label><div class="at-field__control"><input class="at-input" id="dg-lf-11" name="dg-lf-11"></div></div><div class="at-field"><label class="at-field__label" for="dg-lf-12">Ghi chú</label><div class="at-field__control"><input class="at-input" id="dg-lf-12" name="dg-lf-12"></div></div>
+  </form>
+  <footer class="at-dialog__footer"><button class="at-btn" type="button" data-at-dialog-close>Huỷ</button><button class="at-btn at-btn--filled" type="submit" form="dg-lf-f">Thêm màn hình</button></footer>
+</dialog>
+```
+
+```html
+<!-- DON'T: A popconfirm is small, easy to click through and has no room to say what goes. Actions that cannot be undone use a confirm that names the item and the consequence. Breaks: none -->
+<details class="at-popconfirm" data-at-popconfirm>
+  <summary class="at-popconfirm__trigger at-btn at-btn--sm at-btn--subtle at-btn--danger">Xoá</summary>
+  <div class="at-popconfirm__content" role="dialog" aria-labelledby="dg-pd-t">
+    <p class="at-popconfirm__title" id="dg-pd-t">Xoá chiến dịch?</p>
+    <form class="at-popconfirm__actions" method="post" action="#">
+      <button class="at-btn at-btn--sm" type="button" data-at-close data-at-js-only hidden>Huỷ</button>
+      <button class="at-btn at-btn--sm at-btn--filled at-btn--danger" type="submit">Xoá</button>
+    </form>
+  </div>
+</details>
+```
+
+## Accessibility
+
+- Dialogs are native `<dialog>` elements opened as modals: focus stays inside, the page behind is inert and Esc closes them. A confirmation is `role="alertdialog"` with `aria-describedby` on its text.
+- Each overlay is named by its title through `aria-labelledby`; the opening button has `aria-haspopup="dialog"`.
+- The right panel is not modal on wide screens (Tab can leave it); below 768px it covers the screen and keeps focus inside.
+- A popover or toggletip holds no action and no form field: anything people must act on goes in a dialog.
+
+## Extending
+
+- **A new kind of overlay** (a sheet from the bottom, a full-screen editor): add it to the table above with the job it does and the overlay it replaces, then build it from [Dialog](../components/dialog.md) or [Drawer](../components/drawer.md).
+
+## Built from
+
+- [Dialog](../components/dialog.md)
+- [Drawer](../components/drawer.md)
+- [Confirm](../components/confirm.md)
+- [Popconfirm](../components/popconfirm.md)
+- [Popover](../components/popover.md)
+- [Toggletip](../components/toggletip.md)
+- [App shell](../components/app-shell.md)
+
+## Related
+
+- [Common actions](../ui-patterns/common-actions.md): Which action leads, where it sits and what it is called: button hierarchy and the standard labels of 17 common actions.
+- [Forms](../ui-patterns/forms.md): Labels above inputs, one column, errors at the field, one primary button.
+- [Progressive disclosure](../ui-patterns/progressive-disclosure.md): Accordion, spoiler, "Advanced" sections and hover card: hide what is rarely needed, never what is required.
+- [Delete](../scenarios/delete.md): Delete or remove a record: keep the action hard to hit by accident, confirm when the impact is large, offer undo when possible.
+- [Edit](../scenarios/edit.md): Change an existing record: see the current values, know what a change affects, save or discard.
 
 components: [skeleton, spinner, button, loading-overlay, progress, card, stack]
 ---
@@ -6593,6 +6901,7 @@ Page frame with the navy sidebar, a top bar and the content area. Collapses to a
 
 - Every signed-in admin page
 - Chat or full-height pages (map, editor): add at-shell--fit
+- Content opened on demand next to the page (assistant, details, help): add the right panel (at-shell__panel)
 
 ## Do not use when
 
@@ -6679,9 +6988,70 @@ Page frame with the navy sidebar, a top bar and the content area. Collapses to a
 </div>
 ```
 
+### Right panel
+
+```html
+<div class="at-shell" data-at-shell>
+<a class="at-skip-link" href="#content">Bỏ qua tới nội dung</a>
+<div class="at-shell__sidebar">
+<aside class="at-sidebar" id="at-nav" aria-label="Điều hướng chính">
+  <div class="at-sidebar__brand"><img class="at-sidebar__logo" src="/adtrue-ui/brand/logo.png" alt="AdTRUE"><img class="at-sidebar__logo-mark" src="/adtrue-ui/brand/logo-mark.png" alt="AdTRUE"></div>
+  <nav class="at-sidebar__nav" aria-label="Menu">
+    <a class="at-sidebar__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-dashboard"/></svg><span class="at-sidebar__label" data-at-longtext>Tổng quan</span></a>
+    <p class="at-sidebar__section">Nội dung</p>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-photo-video"/></svg><span class="at-sidebar__label">Thư viện media</span></a>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-playlist"/></svg><span class="at-sidebar__label">Playlists</span><span class="at-sidebar__count">12</span></a>
+    <p class="at-sidebar__section">Thiết bị</p>
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg><span class="at-sidebar__label">Màn hình</span></a>
+  </nav>
+  <div class="at-sidebar__footer">
+    <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-settings"/></svg><span class="at-sidebar__label">Cài đặt</span></a>
+    <button class="at-sidebar__toggle" type="button" aria-controls="at-nav" aria-expanded="true" aria-label="Thu gọn menu" data-at-label-collapse="Thu gọn menu" data-at-label-expand="Mở rộng menu" data-at-js-only hidden><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-sidebar-left-collapse"/></svg><span class="at-sidebar__label">Thu gọn</span></button>
+  </div>
+  <a class="at-sidebar__close" href="#">Đóng menu</a>
+</aside>
+</div>
+<div class="at-shell__topbar">
+<header class="at-topbar">
+  <a class="at-topbar__menu" href="#at-nav" aria-label="Mở menu"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-menu-2"/></svg></a>
+  <span class="at-topbar__title" data-at-longtext>Công ty ATT Việt Nam</span>
+  <span class="at-topbar__spacer"></span>
+  <a class="at-topbar__action" href="#at-panel" aria-controls="at-panel" aria-label="Chi tiết màn hình" data-at-panel-toggle><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-info-circle"/></svg></a>
+  <a class="at-topbar__action" href="#" aria-label="Tài khoản"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-user"/></svg></a>
+</header>
+</div>
+<div class="at-shell__main" id="content">
+
+<div class="at-page-header">
+  <div class="at-page-header__main">
+    <h1 class="at-page-header__title" data-at-longtext>Màn hình</h1>
+    <p class="at-page-header__description">43 màn hình · 2 đang online</p>
+  </div>
+  <div class="at-page-header__actions">
+    <a class="at-page-header__link" href="#">Xuất báo cáo</a>
+  </div>
+</div>
+</div>
+<aside class="at-shell__panel" id="at-panel" aria-labelledby="at-panel-title">
+  <div class="at-shell__panel-head">
+    <h2 class="at-shell__panel-title" id="at-panel-title">LED-HN-001</h2>
+    <a class="at-icon-btn at-icon-btn--sm" href="#" aria-label="Đóng chi tiết màn hình" data-at-panel-close><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></a>
+  </div>
+  <div class="at-shell__panel-body">
+    <dl class="at-dl">
+      <div class="at-dl__row"><dt class="at-dl__term">Vị trí</dt><dd class="at-dl__detail" data-at-longtext>Vincom Bà Triệu, tầng 1, sảnh chính</dd></div>
+      <div class="at-dl__row"><dt class="at-dl__term">Độ phân giải</dt><dd class="at-dl__detail">1920 × 1080</dd></div>
+      <div class="at-dl__row"><dt class="at-dl__term">Playlist</dt><dd class="at-dl__detail">Khuyến mãi Tết</dd></div>
+    </dl>
+    <p><a class="at-link" href="#">Mở trang màn hình</a></p>
+  </div>
+</aside>
+</div>
+```
+
 ## React
 
-Import from `@adtrue/react`: `AppShell`, `AppShellSidebar`, `AppShellTopbar`, `AppShellMain`.
+Import from `@adtrue/react`: `AppShell`, `AppShellSidebar`, `AppShellTopbar`, `AppShellMain`, `AppShellPanel`.
 Client component (`"use client"`): it attaches the `shell` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
 
 ```tsx
@@ -6711,6 +7081,56 @@ export default function Example() {
       <AppShellSidebar><DemoSidebar /></AppShellSidebar>
       <AppShellTopbar><DemoTopbar /></AppShellTopbar>
       <AppShellMain><p>Drawer đang mở (trên điện thoại).</p></AppShellMain>
+    </AppShell>
+  );
+}
+```
+
+### Right panel (React)
+
+```tsx
+import {
+  AppShell,
+  AppShellMain,
+  AppShellPanel,
+  AppShellSidebar,
+  AppShellTopbar,
+  DescriptionList,
+  DescriptionDetail,
+  DescriptionRow,
+  DescriptionTerm,
+  Link,
+  Topbar,
+  TopbarAction,
+  TopbarMenu,
+  TopbarPanelToggle,
+  TopbarSpacer,
+  TopbarTitle,
+} from "@adtrue/react";
+import { DemoPageHeader, DemoSidebar } from "../_shared/layout";
+
+export default function Example() {
+  return (
+    <AppShell>
+      <AppShellSidebar><DemoSidebar /></AppShellSidebar>
+      <AppShellTopbar>
+        <Topbar>
+          <TopbarMenu label="Mở menu" />
+          <TopbarTitle data-at-longtext="">Công ty ATT Việt Nam</TopbarTitle>
+          <TopbarSpacer />
+          <TopbarPanelToggle panel="at-panel" label="Chi tiết màn hình" icon="info-circle" />
+          <TopbarAction href="#" label="Tài khoản" icon="user" />
+        </Topbar>
+      </AppShellTopbar>
+      <AppShellMain><DemoPageHeader /></AppShellMain>
+      <AppShellPanel id="at-panel" title="LED-HN-001" closeLabel="Đóng chi tiết màn hình">
+        <DescriptionList>
+          <DescriptionRow><DescriptionTerm>Vị trí</DescriptionTerm><DescriptionDetail data-at-longtext="">Vincom Bà Triệu, tầng 1, sảnh chính</DescriptionDetail></DescriptionRow>
+          <DescriptionRow><DescriptionTerm>Độ phân giải</DescriptionTerm><DescriptionDetail>1920 × 1080</DescriptionDetail></DescriptionRow>
+          <DescriptionRow><DescriptionTerm>Playlist</DescriptionTerm><DescriptionDetail>Khuyến mãi Tết</DescriptionDetail></DescriptionRow>
+        </DescriptionList>
+        <p><Link href="#">Mở trang màn hình</Link></p>
+      </AppShellPanel>
     </AppShell>
   );
 }
@@ -6791,28 +7211,34 @@ export function DemoPageHeader({ title = "Màn hình" }: { title?: string }) {
 | `bottomNav` | `boolean` | no | The page has a BottomNav (phones): keeps the end of the page above the bar. |
 | `skipLink` | `string \| false` | no | Label of the skip link printed first ("Bỏ qua tới nội dung"), or false to leave it out. |
 | `mainId` | `string` | no | Id of AppShellMain, the skip link target (default "content"). AppShellMain takes it unless it has its own id. No other element of the page may use it: pass another mainId if the host page already has an id="content". |
+| `defaultPanelOpen` | `boolean` | no | Render the right panel (AppShellPanel) open on the server, e.g. from a cookie (sets data-panel="open"). |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
 - Modifiers: `at-shell--fit`, `at-shell--bottom-nav`
-- Elements: `at-shell__sidebar`, `at-shell__topbar`, `at-shell__main`
+- Elements: `at-shell__sidebar`, `at-shell__topbar`, `at-shell__main`, `at-shell__panel`, `at-shell__panel-head`, `at-shell__panel-title`, `at-shell__panel-body`
+- Also: `at-shell__panel--wide`
 
 ## States
 
 - **custom**: `data-state` = `open` / `closed`: Mobile drawer open (set by JS); without JS the sidebar opens via :target
 - **custom**: `data-collapsed` = `true` / `false`: Desktop sidebar collapsed to rail (set by JS and persisted in localStorage "at-sidebar-collapsed"; set by server from cookie to prevent flicker; control with data-at-persist)
+- **custom**: `data-panel` = `open` / `closed`: Right panel open (set by JS, or by the server to render it open; persisted under "at-panel:<key>" with data-at-persist on the panel); without JS the panel opens via :target
 
 ## Accessibility
 
 - The sidebar is an <aside> with aria-label; the menu link has an aria-label.
+- The right panel is an <aside> named by its title; its toggle has aria-controls and aria-expanded. Opening moves focus to the title, Esc closes it and returns focus to the toggle. Focus is trapped only below 768px, where the panel covers the screen.
 - On tablets and collapsed desktop rails, labels stay in the accessibility tree while visually hidden; @adtrue/js shows floating tooltips on hover and keyboard focus.
+- MUST: `.at-shell__panel` has `aria-labelledby` or `aria-label` — The right panel needs a name: aria-labelledby on its title. (AT-ARIA-01)
+- MUST: `[data-at-panel-toggle]` has `aria-controls`, `aria-label` or `aria-labelledby` — A right panel toggle needs aria-controls on the panel and a name. (AT-ARIA-01)
 - MUST: `.at-shell__main` has `id` — main content needs an id for skip links (AT-ARIA-01)
 
 ## Without JavaScript
 
-Below 768px the menu link (href="#at-nav") opens the sidebar via :target and the close link (href="#") hides it. The desktop collapse toggle carries data-at-js-only hidden so it stays hidden without JS; if the server renders data-collapsed="true" from a cookie, the rail layout applies immediately without flicker.
+Below 768px the menu link (href="#at-nav") opens the sidebar via :target and the close link (href="#") hides it. The desktop collapse toggle carries data-at-js-only hidden so it stays hidden without JS; if the server renders data-collapsed="true" from a cookie, the rail layout applies immediately without flicker. The right panel opens by :target from its toggle (href="#at-panel") and its close link (href="#") hides it.
 
 ## Common mistakes
 
@@ -7135,7 +7561,7 @@ Class root: `at-topbar` · group: navigation
 
 ## React
 
-Import from `@adtrue/react`: `Topbar`, `TopbarTitle`, `TopbarCrumb`, `TopbarSep`, `TopbarCurrent`, `TopbarSpacer`, `TopbarMenu`, `TopbarAction`, `TopbarSearch`, `TopbarAccount`.
+Import from `@adtrue/react`: `Topbar`, `TopbarTitle`, `TopbarCrumb`, `TopbarSep`, `TopbarCurrent`, `TopbarSpacer`, `TopbarMenu`, `TopbarAction`, `TopbarSearch`, `TopbarPanelToggle`, `TopbarAccount`.
 Server-safe: no hooks and no JavaScript; use it in React Server Components.
 
 ```tsx
@@ -7813,6 +8239,7 @@ A 2–4 column grid that becomes one column on phones.
 ## Do not use when
 
 - Tabular data (use a table)
+- Two panes people need to resize (use splitter)
 
 ## HTML
 
@@ -13064,6 +13491,202 @@ One native select per level in a fieldset, each option of a deeper level grouped
   Right: `<fieldset class="at-cascader" data-at-cascader>…một select cho mỗi tầng…</fieldset>`
   Why: One flat list of every path repeats each parent and grows with every leaf.
 
+# Splitter
+
+Class root: `at-splitter` · group: layout · JS behavior: `data-at-splitter`
+
+Equivalents: Ant Splitter · Carbon —. See [Coverage](../foundations/coverage.md).
+
+## Purpose
+
+Two panes side by side (or stacked) that people drag to resize.
+
+## Use when
+
+- A playlist list on the left, its content on the right
+- A schedule on top, a preview below
+
+## Do not use when
+
+- A fixed layout nobody needs to resize (use grid or stack)
+- A side area opened on demand next to the page (use the app-shell right panel)
+- Navigation (use sidebar)
+
+## HTML
+
+```html
+<div class="at-splitter" data-at-splitter style="--at-splitter-start: 40%">
+  <section class="at-splitter__pane" id="sp-list" aria-label="Danh sách playlist"><ul class="at-list" aria-label="Playlist"><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Khuyến mãi Tết</span><span class="at-list__meta">12 video · 08:30</span></div></li><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Thông báo nội bộ</span><span class="at-list__meta">4 video · 02:10</span></div></li><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Quảng cáo đối tác</span><span class="at-list__meta">9 video · 05:45</span></div></li></ul></section>
+  <div class="at-splitter__handle" role="separator" aria-orientation="vertical" aria-controls="sp-list" aria-label="Đổi độ rộng danh sách playlist" tabindex="0" data-at-js-only hidden></div>
+  <section class="at-splitter__pane" aria-label="Nội dung playlist"><h2 class="at-text at-text--lg">Khuyến mãi Tết</h2><p class="at-text at-text--dimmed">12 video · phát lặp từ 08:00 đến 22:00 tại 18 màn hình.</p></section>
+</div>
+```
+
+### Vertical
+
+```html
+<div class="at-splitter at-splitter--vertical" data-at-splitter style="--at-splitter-start: 60%; --at-splitter-height: 480px">
+  <section class="at-splitter__pane" id="sp-schedule" aria-label="Lịch phát"><ul class="at-list" aria-label="Playlist"><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Khuyến mãi Tết</span><span class="at-list__meta">12 video · 08:30</span></div></li><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Thông báo nội bộ</span><span class="at-list__meta">4 video · 02:10</span></div></li><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Quảng cáo đối tác</span><span class="at-list__meta">9 video · 05:45</span></div></li></ul></section>
+  <div class="at-splitter__handle" role="separator" aria-orientation="horizontal" aria-controls="sp-schedule" aria-label="Đổi chiều cao lịch phát" tabindex="0" data-at-js-only hidden></div>
+  <section class="at-splitter__pane" aria-label="Xem trước"><h2 class="at-text at-text--lg">Khuyến mãi Tết</h2><p class="at-text at-text--dimmed">12 video · phát lặp từ 08:00 đến 22:00 tại 18 màn hình.</p></section>
+</div>
+```
+
+### States
+
+```html
+<div class="at-stack at-stack--gap-6">
+<div class="at-splitter" data-at-splitter data-at-persist="playlists" style="--at-splitter-start: 40%">
+  <section class="at-splitter__pane" id="sp-saved" aria-label="Danh sách playlist (nhớ độ rộng)"><ul class="at-list" aria-label="Playlist"><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Khuyến mãi Tết</span><span class="at-list__meta">12 video · 08:30</span></div></li><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Thông báo nội bộ</span><span class="at-list__meta">4 video · 02:10</span></div></li><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Quảng cáo đối tác</span><span class="at-list__meta">9 video · 05:45</span></div></li></ul></section>
+  <div class="at-splitter__handle" role="separator" aria-orientation="vertical" aria-controls="sp-saved" aria-label="Đổi độ rộng danh sách playlist (nhớ độ rộng)" tabindex="0" data-at-js-only hidden></div>
+  <section class="at-splitter__pane" aria-label="Nội dung playlist"><h2 class="at-text at-text--lg">Khuyến mãi Tết</h2><p class="at-text at-text--dimmed">12 video · phát lặp từ 08:00 đến 22:00 tại 18 màn hình.</p></section>
+</div>
+<div class="at-splitter" data-at-splitter style="--at-splitter-start: 30%">
+  <section class="at-splitter__pane" id="sp-locked" aria-label="Danh sách playlist (cố định)"><ul class="at-list" aria-label="Playlist"><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Khuyến mãi Tết</span><span class="at-list__meta">12 video · 08:30</span></div></li><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Thông báo nội bộ</span><span class="at-list__meta">4 video · 02:10</span></div></li><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Quảng cáo đối tác</span><span class="at-list__meta">9 video · 05:45</span></div></li></ul></section>
+  <div class="at-splitter__handle" role="separator" aria-orientation="vertical" aria-controls="sp-locked" aria-label="Đổi độ rộng danh sách playlist (đang khoá)" tabindex="0" aria-disabled="true" data-at-js-only hidden></div>
+  <section class="at-splitter__pane" aria-label="Nội dung playlist"><h2 class="at-text at-text--lg">Khuyến mãi Tết</h2><p class="at-text at-text--dimmed">12 video · phát lặp từ 08:00 đến 22:00 tại 18 màn hình.</p></section>
+</div>
+</div>
+```
+
+## React
+
+Import from `@adtrue/react`: `Splitter`, `SplitterPane`.
+Client component (`"use client"`): it attaches the `splitter` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
+
+```tsx
+import { Splitter, SplitterPane } from "@adtrue/react";
+import { PlaylistDetail, PlaylistList } from "../_shared/playlists";
+
+export default function Example() {
+  return (
+    <Splitter defaultSize={40} handleLabel="Đổi độ rộng danh sách playlist">
+      <SplitterPane id="sp-list" label="Danh sách playlist"><PlaylistList /></SplitterPane>
+      <SplitterPane label="Nội dung playlist"><PlaylistDetail /></SplitterPane>
+    </Splitter>
+  );
+}
+```
+
+### Vertical (React)
+
+```tsx
+import { Splitter, SplitterPane } from "@adtrue/react";
+import { PlaylistDetail, PlaylistList } from "../_shared/playlists";
+
+export default function Example() {
+  return (
+    <Splitter vertical defaultSize={60} height="480px" handleLabel="Đổi chiều cao lịch phát">
+      <SplitterPane id="sp-schedule" label="Lịch phát"><PlaylistList /></SplitterPane>
+      <SplitterPane label="Xem trước"><PlaylistDetail /></SplitterPane>
+    </Splitter>
+  );
+}
+```
+
+### States (React)
+
+```tsx
+import { Splitter, SplitterPane, Stack } from "@adtrue/react";
+import { PlaylistDetail, PlaylistList } from "../_shared/playlists";
+
+export default function Example() {
+  return (
+    <Stack gap={6}>
+      <Splitter defaultSize={40} persist="playlists" handleLabel="Đổi độ rộng danh sách playlist (nhớ độ rộng)">
+        <SplitterPane id="sp-saved" label="Danh sách playlist (nhớ độ rộng)"><PlaylistList /></SplitterPane>
+        <SplitterPane label="Nội dung playlist"><PlaylistDetail /></SplitterPane>
+      </Splitter>
+      <Splitter defaultSize={30} disabled handleLabel="Đổi độ rộng danh sách playlist (đang khoá)">
+        <SplitterPane id="sp-locked" label="Danh sách playlist (cố định)"><PlaylistList /></SplitterPane>
+        <SplitterPane label="Nội dung playlist"><PlaylistDetail /></SplitterPane>
+      </Splitter>
+    </Stack>
+  );
+}
+```
+
+### Helper used by the examples above (`_shared/playlists.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+const items = [
+  ["Khuyến mãi Tết", "12 video · 08:30"],
+  ["Thông báo nội bộ", "4 video · 02:10"],
+  ["Quảng cáo đối tác", "9 video · 05:45"],
+];
+
+export function PlaylistList({ long }: { long?: boolean }) {
+  const rows = long ? [["Khuyến mãi Tết Nguyên Đán 2027 cho chuỗi Vincom Bà Triệu, Royal City và Aeon Mall Long Biên", "24 video · 18:30"]] : items;
+  return (
+    <ul className="at-list" aria-label="Playlist">
+      {rows.map(([title, meta]) => (
+        <li className="at-list__item" key={title}>
+          <div className="at-list__body">
+            <span className="at-list__title">{title}</span>
+            <span className="at-list__meta">{meta}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function PlaylistDetail() {
+  return (
+    <>
+      <h2 className="at-text at-text--lg">Khuyến mãi Tết</h2>
+      <p className="at-text at-text--dimmed">12 video · phát lặp từ 08:00 đến 22:00 tại 18 màn hình.</p>
+    </>
+  );
+}
+```
+
+### Props of `Splitter`
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `defaultSize` | `number` | no | First pane size in percent on first render (default 50). |
+| `size` | `number` | no | Controlled first pane size in percent. |
+| `onSizeChange` | `(size: number) => void` | no |  |
+| `min` | `number` | no | Minimum of each pane in px (default 240; 120 tall when vertical). |
+| `vertical` | `boolean` | no | Panes on top of each other (give the splitter a height). |
+| `height` | `string` | no | Height of a vertical splitter (CSS length). |
+| `persist` | `string` | no | Remember the size in localStorage under this key. |
+| `disabled` | `boolean` | no |  |
+| `handleLabel` | `string` | yes | Name of the handle, e.g. "Đổi độ rộng danh sách playlist". |
+| `children` | `ReactNode` | yes | Two SplitterPane. |
+
+Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "onChange">` (passed to the underlying element).
+
+## Variants
+
+- Modifiers: `at-splitter--vertical`
+- Elements: `at-splitter__pane`, `at-splitter__handle`
+
+## States
+
+- **disabled**: `aria-disabled` = `true`: On the handle: the ratio is fixed, the handle still shows
+- **custom**: `data-state` = `collapsed`: On the root while the first pane is collapsed (set by JS)
+
+## Accessibility
+
+- The handle is a focusable role="separator" (APG window splitter) named after the pane it resizes, with aria-controls on that pane; aria-valuenow is the first pane's size in percent.
+- ← → (↑ ↓ when vertical) change the size by 5%; Home and End go to the smallest and largest size; Enter collapses the first pane and restores it.
+- Each pane keeps at least --at-splitter-min (240px; 120px tall when vertical); narrower than 640px, side-by-side panes stack and the handle hides.
+- MUST: `.at-splitter__handle` has `aria-label` or `aria-labelledby`, `aria-controls` — A splitter handle needs a name ("Đổi độ rộng danh sách playlist") and aria-controls on the pane it resizes. (AT-ARIA-01)
+
+## Without JavaScript
+
+The panes keep their start ratio (--at-splitter-start) and the handle (data-at-js-only) stays hidden.
+
+## Common mistakes
+
+- Wrong: `<div style="display:flex"><div style="width:40%">…</div><div>…</div></div>`
+  Right: `<div class="at-splitter" data-at-splitter style="--at-splitter-start: 40%">…</div>`
+  Why: A hand-made split cannot be resized, does not stack on phones and has no keyboard handle.
+
 # Skip link
 
 Class root: `at-skip-link` · group: layout
@@ -16625,9 +17248,104 @@ Equivalents: Mantine Table. See [Coverage](../foundations/coverage.md).
 </div>
 ```
 
+### Summary row
+
+```html
+<div class="at-table-wrap" data-at-table>
+<div class="at-table__toolbar" hidden data-at-js-only>
+  <fieldset class="at-table__columns"><legend class="at-sr-only">Hiện cột</legend>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked data-at-col-toggle="code"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Mã</span></label>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked data-at-col-toggle="plays"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Lượt phát</span></label>
+  </fieldset>
+</div>
+<table class="at-table at-table--sticky-header">
+<caption class="at-sr-only">Lượt phát theo chiến dịch, tháng 11/2026</caption>
+<thead><tr>
+<th scope="col" data-col="code">Mã</th>
+<th scope="col" data-col="name">Chiến dịch</th>
+<th scope="col" class="at-table__num" data-col="screens">Màn hình</th>
+<th scope="col" class="at-table__num" data-col="plays">Lượt phát</th>
+<th scope="col" class="at-table__num" data-col="rate">Tỉ lệ phát đúng</th>
+</tr></thead>
+<tbody>
+<tr><td data-label="Mã" data-col="code">KM-TET</td><td data-label="Chiến dịch" data-col="name">Khuyến mãi Tết</td><td class="at-table__num" data-label="Màn hình" data-col="screens">18</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">24.800</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">98,2%</td></tr>
+<tr><td data-label="Mã" data-col="code">TB-NB</td><td data-label="Chiến dịch" data-col="name">Thông báo nội bộ</td><td class="at-table__num" data-label="Màn hình" data-col="screens">43</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">9.120</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">99,6%</td></tr>
+<tr><td data-label="Mã" data-col="code">QC-VIN</td><td data-label="Chiến dịch" data-col="name">Quảng cáo Vinamilk</td><td class="at-table__num" data-label="Màn hình" data-col="screens">12</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">15.430</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">97,4%</td></tr>
+<tr><td data-label="Mã" data-col="code">QC-HL</td><td data-label="Chiến dịch" data-col="name">Quảng cáo Highlands</td><td class="at-table__num" data-label="Màn hình" data-col="screens">9</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">7.210</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">96,8%</td></tr>
+<tr><td data-label="Mã" data-col="code">SK-8-3</td><td data-label="Chiến dịch" data-col="name">Sự kiện 8/3</td><td class="at-table__num" data-label="Màn hình" data-col="screens">6</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">3.380</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">99,1%</td></tr>
+<tr><td data-label="Mã" data-col="code">QC-TPB</td><td data-label="Chiến dịch" data-col="name">Quảng cáo TPBank</td><td class="at-table__num" data-label="Màn hình" data-col="screens">14</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">11.960</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">98,7%</td></tr>
+<tr><td data-label="Mã" data-col="code">HD-AT</td><td data-label="Chiến dịch" data-col="name">Hướng dẫn an toàn</td><td class="at-table__num" data-label="Màn hình" data-col="screens">43</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">6.450</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">100%</td></tr>
+<tr><td data-label="Mã" data-col="code">QC-GRAB</td><td data-label="Chiến dịch" data-col="name">Quảng cáo Grab</td><td class="at-table__num" data-label="Màn hình" data-col="screens">10</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">8.840</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">97,9%</td></tr>
+</tbody>
+<tfoot class="at-table__summary">
+<tr><th scope="row" data-label="Tổng" data-col="code">Tổng</th><td data-label="Chiến dịch" data-col="name">8 chiến dịch</td><td class="at-table__num" data-label="Màn hình" data-col="screens">43</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">87.190</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">98,4%</td></tr>
+</tfoot>
+</table>
+</div>
+```
+
+### Expandable rows
+
+```html
+<div class="at-table-wrap" data-at-table data-at-sort="client">
+<div class="at-table__bulk" hidden data-at-js-only><span>Đã chọn <span class="at-table__bulk-count">0</span></span><button class="at-btn at-btn--sm at-btn--light" type="button">Tạm dừng</button></div>
+<table class="at-table">
+<caption class="at-sr-only">Chiến dịch đang chạy</caption>
+<thead><tr>
+<th scope="col" class="at-table__select"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn tất cả" data-at-select-all><span class="at-checkbox__box"></span></label></th>
+<th scope="col"><span class="at-sr-only">Chi tiết</span></th>
+<th scope="col" data-col="name" aria-sort="none"><a class="at-table__sort" href="?sort=name">Chiến dịch<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter"/></svg></a></th>
+<th scope="col" class="at-table__num" data-col="screens">Màn hình</th>
+<th scope="col" class="at-table__num" data-col="plays" aria-sort="none"><a class="at-table__sort" href="?sort=plays">Lượt phát<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter"/></svg></a></th>
+</tr></thead>
+<tbody>
+<tr id="cp-tet"><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Khuyến mãi Tết" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Chi tiết"><button class="at-table__expand" type="button" aria-expanded="false" aria-controls="cp-tet-detail" aria-label="Lịch phát của Khuyến mãi Tết" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></button></td><td data-label="Chiến dịch" data-col="name">Khuyến mãi Tết</td><td class="at-table__num" data-label="Màn hình" data-col="screens">18</td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="24800">24.800</td></tr>
+<tr class="at-table__detail" id="cp-tet-detail" data-detail-for="cp-tet"><td colspan="5"><ul class="at-list" aria-label="Lịch phát của Khuyến mãi Tết"><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Vincom Bà Triệu · LED 01</span><span class="at-list__meta">08:00–22:00 · 1.420 lượt</span></div></li><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Royal City · LED 04</span><span class="at-list__meta">09:00–21:00 · 1.180 lượt</span></div></li></ul></td></tr>
+<tr id="cp-vin"><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Quảng cáo Vinamilk" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Chi tiết"><button class="at-table__expand" type="button" aria-expanded="true" aria-controls="cp-vin-detail" aria-label="Lịch phát của Quảng cáo Vinamilk" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></button></td><td data-label="Chiến dịch" data-col="name">Quảng cáo Vinamilk</td><td class="at-table__num" data-label="Màn hình" data-col="screens">12</td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="15430">15.430</td></tr>
+<tr class="at-table__detail" id="cp-vin-detail" data-detail-for="cp-vin"><td colspan="5"><ul class="at-list" aria-label="Lịch phát của Quảng cáo Vinamilk"><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Aeon Long Biên · Kiosk 02</span><span class="at-list__meta">10:00–20:00 · 860 lượt</span></div></li><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Big C Thăng Long · LCD 07</span><span class="at-list__meta">08:00–22:00 · 1.050 lượt</span></div></li></ul></td></tr>
+<tr id="cp-nb"><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Thông báo nội bộ" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Chi tiết"><button class="at-table__expand" type="button" aria-expanded="false" aria-controls="cp-nb-detail" aria-label="Lịch phát của Thông báo nội bộ" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></button></td><td data-label="Chiến dịch" data-col="name">Thông báo nội bộ</td><td class="at-table__num" data-label="Màn hình" data-col="screens">43</td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="9120">9.120</td></tr>
+<tr class="at-table__detail" id="cp-nb-detail" data-detail-for="cp-nb"><td colspan="5"><ul class="at-list" aria-label="Lịch phát của Thông báo nội bộ"><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Tất cả màn hình</span><span class="at-list__meta">07:30–08:00 · 9.120 lượt</span></div></li></ul></td></tr>
+<tr id="cp-grab"><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Quảng cáo Grab" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Chi tiết"><button class="at-table__expand" type="button" aria-expanded="false" aria-controls="cp-grab-detail" aria-label="Lịch phát của Quảng cáo Grab" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></button></td><td data-label="Chiến dịch" data-col="name">Quảng cáo Grab</td><td class="at-table__num" data-label="Màn hình" data-col="screens">10</td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="8840">8.840</td></tr>
+<tr class="at-table__detail" id="cp-grab-detail" data-detail-for="cp-grab"><td colspan="5"><ul class="at-list" aria-label="Lịch phát của Quảng cáo Grab"><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Vincom Đồng Khởi · LED 02</span><span class="at-list__meta">11:00–14:00 · 640 lượt</span></div></li></ul></td></tr>
+</tbody>
+</table>
+</div>
+```
+
+### Resizable and saved columns
+
+```html
+<div class="at-table-wrap" data-at-table data-at-persist="campaigns">
+<div class="at-table__toolbar" hidden data-at-js-only>
+  <fieldset class="at-table__columns"><legend class="at-sr-only">Hiện cột</legend>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked data-at-col-toggle="code"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Mã</span></label>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked disabled data-at-col-toggle="name"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Chiến dịch</span></label>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked data-at-col-toggle="screens"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Màn hình</span></label>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked data-at-col-toggle="plays"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Lượt phát</span></label>
+  </fieldset>
+  <button class="at-btn at-btn--subtle at-btn--sm" type="button" data-at-col-reset>Đặt lại cột</button>
+</div>
+<table class="at-table at-table--resizable">
+<caption class="at-sr-only">Chiến dịch đang chạy</caption>
+<thead><tr>
+<th scope="col" data-col="code">Mã</th>
+<th scope="col" data-col="name">Chiến dịch</th>
+<th scope="col" class="at-table__num" data-col="screens">Màn hình</th>
+<th scope="col" class="at-table__num" data-col="plays">Lượt phát</th>
+</tr></thead>
+<tbody>
+<tr><td data-label="Mã" data-col="code">KM-TET</td><td data-label="Chiến dịch" data-col="name">Khuyến mãi Tết</td><td class="at-table__num" data-label="Màn hình" data-col="screens">18</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">24.800</td></tr>
+<tr><td data-label="Mã" data-col="code">TB-NB</td><td data-label="Chiến dịch" data-col="name">Thông báo nội bộ</td><td class="at-table__num" data-label="Màn hình" data-col="screens">43</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">9.120</td></tr>
+<tr><td data-label="Mã" data-col="code">QC-VIN</td><td data-label="Chiến dịch" data-col="name">Quảng cáo Vinamilk</td><td class="at-table__num" data-label="Màn hình" data-col="screens">12</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">15.430</td></tr>
+<tr><td data-label="Mã" data-col="code">QC-GRAB</td><td data-label="Chiến dịch" data-col="name">Quảng cáo Grab</td><td class="at-table__num" data-label="Màn hình" data-col="screens">10</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">8.840</td></tr>
+</tbody>
+</table>
+</div>
+```
+
 ## React
 
-Import from `@adtrue/react`: `DataTable`, `Table`, `TableCaption`, `TableHead`, `TableBody`, `TableRow`, `TableToolbar`, `TableBulkCount`, `TableBulk`, `TableColumns`, `TableColumnToggle`, `TableHeaderCell`, `TableCell`, `TableSelectAll`, `TableSelectRow`, `TableSub`.
+Import from `@adtrue/react`: `DataTable`, `Table`, `TableCaption`, `TableHead`, `TableBody`, `TableRow`, `TableToolbar`, `TableBulkCount`, `TableBulk`, `TableColumns`, `TableColumnToggle`, `TableColumnsReset`, `TableHeaderCell`, `TableCell`, `TableSelectAll`, `TableSelectRow`, `TableSub`, `TableSummary`, `TableExpandCell`, `TableDetailRow`.
 Client component (`"use client"`): it attaches the `table` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
 
 ```tsx
@@ -16991,6 +17709,178 @@ export default function Example() {
 }
 ```
 
+### Summary row (React)
+
+```tsx
+import { DataTable, Table, TableCell, TableColumns, TableColumnToggle, TableHeaderCell, TableSummary, TableToolbar } from "@adtrue/react";
+
+const rows = [
+  ["KM-TET", "Khuyến mãi Tết", 18, 24800, "98,2%"],
+  ["TB-NB", "Thông báo nội bộ", 43, 9120, "99,6%"],
+  ["QC-VIN", "Quảng cáo Vinamilk", 12, 15430, "97,4%"],
+  ["QC-HL", "Quảng cáo Highlands", 9, 7210, "96,8%"],
+  ["SK-8-3", "Sự kiện 8/3", 6, 3380, "99,1%"],
+  ["QC-TPB", "Quảng cáo TPBank", 14, 11960, "98,7%"],
+  ["HD-AT", "Hướng dẫn an toàn", 43, 6450, "100%"],
+  ["QC-GRAB", "Quảng cáo Grab", 10, 8840, "97,9%"],
+] as const;
+const fmt = (n: number) => n.toLocaleString("vi-VN");
+const total = rows.reduce((t, r) => t + r[3], 0);
+
+export default function Example() {
+  return (
+    <DataTable>
+      <TableToolbar hidden data-at-js-only="">
+        <TableColumns legend="Hiện cột">
+          <TableColumnToggle column="code" label="Mã" />
+          <TableColumnToggle column="plays" label="Lượt phát" />
+        </TableColumns>
+      </TableToolbar>
+      <Table stickyHeader>
+        <caption className="at-sr-only">Lượt phát theo chiến dịch, tháng 11/2026</caption>
+        <thead>
+          <tr>
+            <TableHeaderCell column="code">Mã</TableHeaderCell>
+            <TableHeaderCell column="name">Chiến dịch</TableHeaderCell>
+            <TableHeaderCell column="screens" kind="num">Màn hình</TableHeaderCell>
+            <TableHeaderCell column="plays" kind="num">Lượt phát</TableHeaderCell>
+            <TableHeaderCell column="rate" kind="num">Tỉ lệ phát đúng</TableHeaderCell>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([code, name, screens, plays, rate]) => (
+            <tr key={code}>
+              <TableCell label="Mã" column="code">{code}</TableCell>
+              <TableCell label="Chiến dịch" column="name">{name}</TableCell>
+              <TableCell label="Màn hình" column="screens" kind="num">{screens}</TableCell>
+              <TableCell label="Lượt phát" column="plays" kind="num">{fmt(plays)}</TableCell>
+              <TableCell label="Tỉ lệ phát đúng" column="rate" kind="num">{rate}</TableCell>
+            </tr>
+          ))}
+        </tbody>
+        <TableSummary>
+          <tr>
+            <th scope="row" data-label="Tổng" data-col="code">Tổng</th>
+            <TableCell label="Chiến dịch" column="name">8 chiến dịch</TableCell>
+            <TableCell label="Màn hình" column="screens" kind="num">43</TableCell>
+            <TableCell label="Lượt phát" column="plays" kind="num">{fmt(total)}</TableCell>
+            <TableCell label="Tỉ lệ phát đúng" column="rate" kind="num">98,4%</TableCell>
+          </tr>
+        </TableSummary>
+      </Table>
+    </DataTable>
+  );
+}
+```
+
+### Expandable rows (React)
+
+```tsx
+import { Button, DataTable, Table, TableBulk, TableBulkCount, TableCell, TableDetailRow, TableExpandCell, TableHeaderCell, TableSelectAll, TableSelectRow } from "@adtrue/react";
+import { Fragment } from "react";
+
+const campaigns = [
+  { id: "cp-tet", name: "Khuyến mãi Tết", screens: 18, plays: 24800, schedule: [["Vincom Bà Triệu · LED 01", "08:00–22:00", "1.420"], ["Royal City · LED 04", "09:00–21:00", "1.180"]] },
+  { id: "cp-vin", name: "Quảng cáo Vinamilk", screens: 12, plays: 15430, open: true, schedule: [["Aeon Long Biên · Kiosk 02", "10:00–20:00", "860"], ["Big C Thăng Long · LCD 07", "08:00–22:00", "1.050"]] },
+  { id: "cp-nb", name: "Thông báo nội bộ", screens: 43, plays: 9120, schedule: [["Tất cả màn hình", "07:30–08:00", "9.120"]] },
+  { id: "cp-grab", name: "Quảng cáo Grab", screens: 10, plays: 8840, schedule: [["Vincom Đồng Khởi · LED 02", "11:00–14:00", "640"]] },
+];
+const fmt = (n: number) => n.toLocaleString("vi-VN");
+
+export default function Example() {
+  return (
+    <DataTable clientSort>
+      <TableBulk><span>Đã chọn <TableBulkCount>0</TableBulkCount></span><Button size="sm" variant="light">Tạm dừng</Button></TableBulk>
+      <Table>
+        <caption className="at-sr-only">Chiến dịch đang chạy</caption>
+        <thead>
+          <tr>
+            <TableHeaderCell kind="select"><TableSelectAll label="Chọn tất cả" /></TableHeaderCell>
+            <TableHeaderCell><span className="at-sr-only">Chi tiết</span></TableHeaderCell>
+            <TableHeaderCell column="name" sort="none" sortHref="?sort=name">Chiến dịch</TableHeaderCell>
+            <TableHeaderCell column="screens" kind="num">Màn hình</TableHeaderCell>
+            <TableHeaderCell column="plays" kind="num" sort="none" sortHref="?sort=plays">Lượt phát</TableHeaderCell>
+          </tr>
+        </thead>
+        <tbody>
+          {campaigns.map((c) => (
+            <Fragment key={c.id}>
+              <tr id={c.id}>
+                <TableCell kind="select" label="Chọn"><TableSelectRow label={`Chọn ${c.name}`} /></TableCell>
+                <TableExpandCell controls={`${c.id}-detail`} label={`Lịch phát của ${c.name}`} defaultExpanded={c.open} />
+                <TableCell label="Chiến dịch" column="name">{c.name}</TableCell>
+                <TableCell label="Màn hình" column="screens" kind="num">{c.screens}</TableCell>
+                <TableCell label="Lượt phát" column="plays" kind="num" sortValue={c.plays}>{fmt(c.plays)}</TableCell>
+              </tr>
+              <TableDetailRow id={`${c.id}-detail`} for={c.id} colSpan={5}>
+                <ul className="at-list" aria-label={`Lịch phát của ${c.name}`}>
+                  {c.schedule.map(([screen, time, plays]) => (
+                    <li className="at-list__item" key={screen}>
+                      <div className="at-list__body"><span className="at-list__title">{screen}</span><span className="at-list__meta">{time} · {plays} lượt</span></div>
+                    </li>
+                  ))}
+                </ul>
+              </TableDetailRow>
+            </Fragment>
+          ))}
+        </tbody>
+      </Table>
+    </DataTable>
+  );
+}
+```
+
+### Resizable and saved columns (React)
+
+```tsx
+import { DataTable, Table, TableCell, TableColumns, TableColumnsReset, TableColumnToggle, TableHeaderCell, TableToolbar } from "@adtrue/react";
+
+const rows = [
+  ["KM-TET", "Khuyến mãi Tết", 18, 24800],
+  ["TB-NB", "Thông báo nội bộ", 43, 9120],
+  ["QC-VIN", "Quảng cáo Vinamilk", 12, 15430],
+  ["QC-GRAB", "Quảng cáo Grab", 10, 8840],
+] as const;
+const fmt = (n: number) => n.toLocaleString("vi-VN");
+
+export default function Example() {
+  return (
+    <DataTable persist="campaigns">
+      <TableToolbar hidden data-at-js-only="">
+        <TableColumns legend="Hiện cột">
+          <TableColumnToggle column="code" label="Mã" />
+          <TableColumnToggle column="name" label="Chiến dịch" required />
+          <TableColumnToggle column="screens" label="Màn hình" />
+          <TableColumnToggle column="plays" label="Lượt phát" />
+        </TableColumns>
+        <TableColumnsReset label="Đặt lại cột" />
+      </TableToolbar>
+      <Table resizable>
+        <caption className="at-sr-only">Chiến dịch đang chạy</caption>
+        <thead>
+          <tr>
+            <TableHeaderCell column="code">Mã</TableHeaderCell>
+            <TableHeaderCell column="name">Chiến dịch</TableHeaderCell>
+            <TableHeaderCell column="screens" kind="num">Màn hình</TableHeaderCell>
+            <TableHeaderCell column="plays" kind="num">Lượt phát</TableHeaderCell>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([code, name, screens, plays]) => (
+            <tr key={code}>
+              <TableCell label="Mã" column="code">{code}</TableCell>
+              <TableCell label="Chiến dịch" column="name">{name}</TableCell>
+              <TableCell label="Màn hình" column="screens" kind="num">{screens}</TableCell>
+              <TableCell label="Lượt phát" column="plays" kind="num">{fmt(plays)}</TableCell>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+    </DataTable>
+  );
+}
+```
+
 ### Helper used by the examples above (`_shared/data-states.tsx`)
 
 These are docs helpers, not part of @adtrue/react: copy the parts you need.
@@ -17024,13 +17914,14 @@ export function LoadError({ title, children }: { title: ReactNode; children: Rea
 | `stickyHeader` | `boolean` | no | Header row stays at the top while the table scrolls. |
 | `stickyFirstCol` | `boolean` | no | First column (and the select column before it) stays while the table scrolls sideways (768px and up). |
 | `stickyLastCol` | `boolean` | no | Last column (usually the actions column) stays at the right edge while the table scrolls sideways (768px and up). |
+| `resizable` | `boolean` | no | Columns (th with column) get a drag handle; widths can be remembered with DataTable persist. |
 
 Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-table--compact`, `at-table--no-stack`, `at-table--striped`, `at-table--bordered`, `at-table--sticky-header`, `at-table--sticky-first-col`, `at-table--sticky-last-col`
-- Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`, `at-table__sub`, `at-table__empty`
+- Modifiers: `at-table--compact`, `at-table--no-stack`, `at-table--striped`, `at-table--bordered`, `at-table--sticky-header`, `at-table--sticky-first-col`, `at-table--sticky-last-col`, `at-table--resizable`
+- Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`, `at-table__sub`, `at-table__empty`, `at-table__summary`, `at-table__expand`, `at-table__detail`, `at-table__resize`
 - Also: `at-table-wrap`, `at-table__num--success`, `at-table__num--warning`, `at-table__num--danger`
 
 ## States
@@ -17046,10 +17937,14 @@ Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying 
 - Give the table a <caption> (visually hidden with at-sr-only if needed).
 - Sortable headers carry aria-sort.
 - Row checkboxes have aria-label naming the row.
+- Expandable rows: a button.at-table__expand (aria-expanded, aria-controls on the detail row, a name such as "Lịch phát của Khuyến mãi Tết") opens a tr.at-table__detail placed right after its row (data-detail-for = the row id) with one cell spanning every column. Without JS the details show and the buttons stay hidden; client sort keeps each detail under its row.
+- Column settings: at-table--resizable gets a separator handle per th[data-col] (← → 16px, Home to the floor of 64px or 80px for figures, double click resets, hidden on phones). A disabled column toggle marks a required column; the last visible column's toggle locks. data-at-persist="<key>" on the wrapper remembers hidden columns and widths under "at-table:<key>"; a [data-at-col-reset] button clears them. Changes emit at:columnschange { hidden, widths }.
+- A total row is a <tfoot class="at-table__summary"> whose first cell is <th scope="row">; the server computes it (filters and pagination change it). Its cells keep data-col and data-label, so column toggles and stacked cards cover it; with at-table--sticky-header it sticks to the bottom.
 - A coloured figure (at-table__num--success|warning|danger) keeps its sign (+12, -3) or a header that says what the colour means: colour never carries the meaning alone.
 - An empty table keeps its header row; the one cell of the empty row is td.at-table__empty with colspan covering every column (it needs no data-label).
+- MUST: `.at-table__expand` has `aria-expanded`, `aria-controls`, `aria-label` or `aria-labelledby` — A row expand button needs aria-expanded, aria-controls on its detail row and a name ("Lịch phát của Khuyến mãi Tết"). (AT-ARIA-01)
 - MUST: `.at-table th` has `scope` — every th needs scope (AT-ARIA-01)
-- MUST: `.at-table:not(.at-table--no-stack) tbody td:not(.at-table__empty)` has `data-label` — cells need data-label so the phone card layout can label them (AT-ARIA-01)
+- MUST: `.at-table:not(.at-table--no-stack) tbody tr:not(.at-table__detail) > td:not(.at-table__empty)` has `data-label` — cells need data-label so the phone card layout can label them (AT-ARIA-01)
 
 ## Without JavaScript
 

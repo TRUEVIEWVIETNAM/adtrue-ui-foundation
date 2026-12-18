@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { Preset, PresetItem, SwatchPicker, SectionNav, SectionNavLink, QuickFilter, QuickFilterItem, QuickFilterMore, DropdownMenu, MenuItem, AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Metric, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction, MediaThumb, Link, Text, InlineLoading, Result, InlineEdit, Transfer, TreeSelect, Cascader } from "../src";
+import { Preset, PresetItem, SwatchPicker, SectionNav, SectionNavLink, QuickFilter, QuickFilterItem, QuickFilterMore, DropdownMenu, MenuItem, AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Metric, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction, MediaThumb, Link, Text, InlineLoading, Result, InlineEdit, Transfer, TreeSelect, Cascader, Splitter, SplitterPane, AppShell, AppShellPanel, TopbarPanelToggle, TableSummary, TableExpandCell, TableDetailRow, DataTable, Table, TableColumnToggle, TableColumnsReset } from "../src";
 import type { InputProps } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -844,5 +844,85 @@ describe("Cascader (spec 2026-12-17-components-3b-design.md §2)", () => {
     const html = renderToStaticMarkup(<Cascader name="i" label="N" levels={["Ngành"]} items={items} readOnly error="Sai" errorId="e" />);
     expect(html).toContain('aria-invalid="true" aria-describedby="e"');
     expect(html).toContain('aria-label="Ngành" aria-readonly="true"');
+  });
+});
+
+describe("Splitter (spec 2026-12-17-components-3c-design.md §1)", () => {
+  it("renders two panes with a JS-only separator between them, controlling the first pane", () => {
+    const html = renderToStaticMarkup(
+      <Splitter defaultSize={40} handleLabel="Đổi độ rộng danh sách">
+        <SplitterPane id="p1" label="Danh sách">A</SplitterPane>
+        <SplitterPane label="Nội dung">B</SplitterPane>
+      </Splitter>,
+    );
+    expect(html).toContain('class="at-splitter" data-at-splitter="" style="--at-splitter-start:40%"');
+    expect(html).toContain('<section class="at-splitter__pane" aria-label="Danh sách" id="p1">A</section>');
+    expect(html).toMatch(/<div class="at-splitter__handle" role="separator" aria-orientation="vertical" aria-controls="p1" aria-label="Đổi độ rộng danh sách" tabindex="0" data-at-js-only="" hidden=""><\/div>/);
+  });
+  it("vertical, disabled and persist", () => {
+    const html = renderToStaticMarkup(
+      <Splitter vertical disabled persist="k" height="480px" handleLabel="H">
+        <SplitterPane id="p1" label="A">A</SplitterPane>
+        <SplitterPane label="B">B</SplitterPane>
+      </Splitter>,
+    );
+    expect(html).toContain('class="at-splitter at-splitter--vertical" data-at-splitter="" data-at-persist="k"');
+    expect(html).toContain("--at-splitter-height:480px");
+    expect(html).toContain('aria-orientation="horizontal"');
+    expect(html).toContain('aria-disabled="true"');
+  });
+});
+
+describe("AppShellPanel (spec 2026-12-17-components-3c-design.md §2)", () => {
+  it("renders an aside named by its title, a close link and the body; the toggle links to it", () => {
+    const html = renderToStaticMarkup(
+      <AppShell skipLink={false} defaultPanelOpen>
+        <TopbarPanelToggle panel="p" label="Trợ lý" icon="robot" />
+        <AppShellPanel id="p" title="Trợ lý AdTRUE" closeLabel="Đóng trợ lý" wide persist="assistant">Chat</AppShellPanel>
+      </AppShell>,
+    );
+    expect(html).toContain('data-panel="open"');
+    expect(html).toContain('<a class="at-topbar__action" href="#p" aria-controls="p" aria-label="Trợ lý" data-at-panel-toggle="">');
+    expect(html).toContain('<aside id="p" class="at-shell__panel at-shell__panel--wide" aria-labelledby="p-title" data-at-persist="assistant">');
+    expect(html).toContain('<h2 class="at-shell__panel-title" id="p-title">Trợ lý AdTRUE</h2>');
+    expect(html).toContain('<a class="at-icon-btn at-icon-btn--sm" href="#" aria-label="Đóng trợ lý" data-at-panel-close="">');
+    expect(html).toContain('<div class="at-shell__panel-body">Chat</div>');
+  });
+});
+
+describe("TableSummary (spec 2026-12-17-components-3c-design.md §3.2)", () => {
+  it("renders the total row footer", () => {
+    expect(renderToStaticMarkup(<table><TableSummary><tr><th scope="row">Tổng</th></tr></TableSummary></table>)).toBe(
+      '<table><tfoot class="at-table__summary"><tr><th scope="row">Tổng</th></tr></tfoot></table>',
+    );
+  });
+});
+
+describe("Table expandable rows (spec 2026-12-17-components-3c-design.md §3.1)", () => {
+  it("the expand cell holds a JS-only chevron button that controls the detail row", () => {
+    const html = renderToStaticMarkup(<table><tbody><tr id="r1"><TableExpandCell controls="r1-detail" label="Lịch phát của A" defaultExpanded /></tr></tbody></table>);
+    expect(html).toContain('<td data-label="Chi tiết"><button class="at-table__expand" type="button" aria-expanded="true" aria-controls="r1-detail" aria-label="Lịch phát của A" data-at-js-only="" hidden="">');
+    expect(html).toContain("#at-icon-chevron-right");
+  });
+  it("the detail row follows its row and spans the columns", () => {
+    expect(renderToStaticMarkup(<table><tbody><TableDetailRow id="r1-detail" for="r1" colSpan={5}>D</TableDetailRow></tbody></table>)).toBe(
+      '<table><tbody><tr class="at-table__detail" id="r1-detail" data-detail-for="r1"><td colSpan="5">D</td></tr></tbody></table>',
+    );
+  });
+});
+
+describe("Table column settings (spec 2026-12-17-components-3c-design.md §3.3–3.4)", () => {
+  it("DataTable persist, Table resizable, a required toggle and the reset button", () => {
+    const html = renderToStaticMarkup(
+      <DataTable persist="campaigns">
+        <TableColumnToggle column="name" label="Chiến dịch" required />
+        <TableColumnsReset label="Đặt lại cột" />
+        <Table resizable />
+      </DataTable>,
+    );
+    expect(html).toContain('data-at-table="" data-at-persist="campaigns"');
+    expect(html).toMatch(/<input class="at-checkbox__input" type="checkbox" (?=[^>]*checked="")(?=[^>]*disabled="")[^>]*data-at-col-toggle="name"/);
+    expect(html).toContain('<button class="at-btn at-btn--subtle at-btn--sm" type="button" data-at-col-reset="">');
+    expect(html).toContain('class="at-table at-table--resizable"');
   });
 });

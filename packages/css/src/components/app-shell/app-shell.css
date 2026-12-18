@@ -254,3 +254,114 @@
     padding-block-end: calc(var(--at-size-control-xl) + var(--at-space-4) + env(safe-area-inset-bottom));
   }
 }
+
+/*
+ * Right panel (spec 2026-12-17-components-3c-design.md §2): an aside opened on demand next to the page
+ * (assistant, details, help). Without JS it opens by :target; with JS the shell carries data-panel="open|closed".
+ * ≥1280px it pushes main; 768–1279px it floats over main (no scrim); below 768px it covers the screen under the topbar.
+ * 56px is the topbar's min-height.
+ */
+.at-shell__panel {
+  --at-shell-panel-width: 360px;
+  box-sizing: border-box;
+  display: none;
+  flex-direction: column;
+  position: fixed;
+  top: 56px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--at-z-overlay);
+  min-height: 0;
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text);
+}
+.at-shell__panel--wide {
+  --at-shell-panel-width: 480px;
+}
+.at-shell:not([data-panel]) > .at-shell__panel:target,
+.at-shell[data-panel="open"] > .at-shell__panel {
+  display: flex;
+}
+.at-shell__panel-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--at-space-2);
+  box-sizing: border-box;
+  min-height: 56px;
+  padding: var(--at-space-2) var(--at-space-3) var(--at-space-2) var(--at-space-4);
+  border-bottom: 1px solid var(--at-color-border);
+}
+.at-shell__panel-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-md);
+  overflow-wrap: anywhere;
+}
+.at-shell__panel-title:focus {
+  outline: none;
+}
+.at-shell__panel-title:focus-visible {
+  outline: 2px solid var(--at-color-primary);
+  outline-offset: 2px;
+}
+.at-shell__panel-body {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--at-space-4);
+  overflow-y: auto;
+}
+/* A chat can be the whole panel (it brings its own head and close button). */
+.at-shell__panel > .at-chat {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.at-shell__panel-body > :last-child:not(:first-child),
+.at-shell__panel-body > :only-child {
+  flex: 1 1 auto;
+}
+@media (min-width: 768px) {
+  .at-shell__panel {
+    left: auto;
+    width: min(var(--at-shell-panel-width), 100vw - var(--at-space-16));
+    border-inline-start: 1px solid var(--at-color-border);
+    box-shadow: var(--at-shadow-xl);
+  }
+}
+@media (min-width: 1280px) {
+  .at-shell:is([data-panel="open"], :not([data-panel]):has(> .at-shell__panel:target)) {
+    grid-template-columns: var(--at-space-16) minmax(0, 1fr) var(--at-shell-panel-cols, 360px);
+    grid-template-areas: "sidebar topbar topbar" "sidebar main panel";
+  }
+  .at-shell:not([data-collapsed="true"]):is([data-panel="open"], :not([data-panel]):has(> .at-shell__panel:target)) {
+    grid-template-columns: 240px minmax(0, 1fr) var(--at-shell-panel-cols, 360px);
+  }
+  .at-shell:has(> .at-shell__panel--wide) {
+    --at-shell-panel-cols: 480px;
+  }
+  .at-shell__panel {
+    grid-area: panel;
+    position: sticky;
+    top: 56px;
+    z-index: auto;
+    width: auto;
+    height: calc(100vh - 56px);
+    box-shadow: none;
+  }
+  .at-shell--fit > .at-shell__panel {
+    position: static;
+    height: auto;
+  }
+}
+@media (forced-colors: active) {
+  .at-shell__panel {
+    border-inline-start: 1px solid CanvasText;
+  }
+}

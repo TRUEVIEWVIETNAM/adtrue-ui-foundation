@@ -52,6 +52,10 @@
   border-color: var(--at-color-border);
   background-color: var(--at-color-surface-subtle);
 }
+/* Disabled and checked (a required option, a locked column): the tick stays visible on the muted box. */
+.at-checkbox__input:disabled:is(:checked, :indeterminate) + .at-checkbox__box {
+  color: var(--at-color-text-muted);
+}
 .at-checkbox__input:disabled ~ .at-checkbox__label {
   color: var(--at-color-text-muted);
   cursor: not-allowed;

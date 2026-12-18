@@ -36,7 +36,7 @@ export function AssistantChat({ n, panel }: { n: string; panel?: boolean }) {
     }, 600);
   };
   const tools: ReactNode = panel ? (
-    <><IconButton size="sm" label="Hội thoại mới" icon="plus" /><IconButton size="sm" label="Đóng trợ lý" icon="x" data-at-dialog-close="" /></>
+    <><IconButton size="sm" label="Hội thoại mới" icon="plus" /><IconButton size="sm" label="Đóng trợ lý" icon="x" data-at-panel-close="" /></>
   ) : (
     <><IconButton size="sm" label="Hội thoại mới" icon="plus" /><IconButton size="sm" label="Lịch sử hội thoại" icon="history" data-at-dialog-open="as-history" aria-haspopup="dialog" /></>
   );

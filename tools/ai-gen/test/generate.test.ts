@@ -130,7 +130,8 @@ describe("coverage (spec 2026-12-17-missing-components-design §1.2)", () => {
     expect(md).toContain("# Coverage");
     expect(md).toContain("| Popconfirm | ant | have | [popconfirm](../components/popconfirm.md) |");
     expect(md).toContain("| Cascader | ant | have | [cascader](../components/cascader.md) |");
-    expect(md).toContain("| Splitter | ant | 3c |");
+    expect(md).toContain("| Splitter | ant | have | [splitter](../components/splitter.md) |");
+    expect(md).toContain("| ColorPicker | ant | 3d |");
     expect(md).toContain("| Rate | ant | dropped |");
     expect(md).toMatch(/\| Steps \| ant \| have \| \[stepper\]\(\.\.\/components\/stepper\.md\) \|/);
     expect(files["llms.txt"]).toContain("foundations/coverage.md");

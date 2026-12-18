@@ -108,7 +108,7 @@ export function setInputValue(input: HTMLInputElement | HTMLTextAreaElement, val
 }
 
 /** Dispatch a bubbling AdTRUE event (`at:change` / `at:openchange`) from a component root. */
-export function emit(el: Element, type: "at:change" | "at:openchange" | "at:sort" | "at:submit" | "at:stop" | "at:apply" | "at:search", detail: unknown): void {
+export function emit(el: Element, type: "at:change" | "at:openchange" | "at:sort" | "at:submit" | "at:stop" | "at:apply" | "at:search" | "at:expand" | "at:columnschange", detail: unknown): void {
   el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail }));
 }
 

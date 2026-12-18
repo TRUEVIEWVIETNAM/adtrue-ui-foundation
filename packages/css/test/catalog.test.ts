@@ -14,9 +14,9 @@ describe("catalog (spec 2026-12-17-missing-components-design.md §1.2)", () => {
   it("covers both sources and the planned batches", () => {
     expect(CATALOG.filter((r) => r.source === "ant").length).toBeGreaterThan(40);
     expect(CATALOG.filter((r) => r.source === "carbon").length).toBeGreaterThan(30);
-    // Batch 3b is done (no row left in it); 3c and 3d are still planned.
-    for (const s of ["3c", "3d", "dropped"]) expect(CATALOG.some((r) => r.status === s), s).toBe(true);
-    expect(CATALOG.some((r) => r.status === "3b")).toBe(false);
+    // Batches 3b and 3c are done (no row left in them); 3d is still planned.
+    for (const s of ["3d", "dropped"]) expect(CATALOG.some((r) => r.status === s), s).toBe(true);
+    for (const s of ["3b", "3c"]) expect(CATALOG.some((r) => r.status === s), s).toBe(false);
   });
   it("one row per source and name", () => {
     const keys = CATALOG.map((r) => `${r.source}:${r.name}`);

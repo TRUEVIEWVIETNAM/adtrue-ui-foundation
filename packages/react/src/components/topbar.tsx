@@ -58,3 +58,18 @@ export function TopbarSearch({ label = "Tìm nhanh", shortcut = "⌘K", target, 
     </Search>
   );
 }
+
+export interface TopbarPanelToggleProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  /** Id of the AppShellPanel it opens. */
+  panel: string;
+  label: string;
+  icon: IconSource;
+}
+/** Topbar button that opens and closes the app shell right panel (no JS: a link to #panel, opened by :target). */
+export function TopbarPanelToggle({ panel, label, icon, ...rest }: TopbarPanelToggleProps) {
+  return (
+    <Action href={`#${panel}`} aria-controls={panel} aria-label={label} data-at-panel-toggle="" {...rest}>
+      {renderIcon(icon, 20)}
+    </Action>
+  );
+}

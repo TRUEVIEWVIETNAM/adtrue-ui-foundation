@@ -77,10 +77,16 @@
       "elements": [
         "sidebar",
         "topbar",
-        "main"
+        "main",
+        "panel",
+        "panel-head",
+        "panel-title",
+        "panel-body"
       ],
       "freeElements": [],
-      "extraClasses": [],
+      "extraClasses": [
+        "at-shell__panel--wide"
+      ],
       "states": [
         {
           "id": "custom",
@@ -99,10 +105,34 @@
             "false"
           ],
           "meaning": "Desktop sidebar collapsed to rail (set by JS and persisted in localStorage \"at-sidebar-collapsed\"; set by server from cookie to prevent flicker; control with data-at-persist)"
+        },
+        {
+          "id": "custom",
+          "attr": "data-panel",
+          "values": [
+            "open",
+            "closed"
+          ],
+          "meaning": "Right panel open (set by JS, or by the server to render it open; persisted under \"at-panel:<key>\" with data-at-persist on the panel); without JS the panel opens via :target"
         }
       ],
       "missingStates": [],
       "aria": [
+        {
+          "selector": ".at-shell__panel",
+          "requires": [
+            "aria-labelledby|aria-label"
+          ],
+          "message": "The right panel needs a name: aria-labelledby on its title."
+        },
+        {
+          "selector": "[data-at-panel-toggle]",
+          "requires": [
+            "aria-controls",
+            "aria-label|aria-labelledby"
+          ],
+          "message": "A right panel toggle needs aria-controls on the panel and a name."
+        },
         {
           "selector": ".at-shell__main",
           "requires": [
@@ -113,13 +143,14 @@
       ],
       "parents": [],
       "behavior": "shell",
-      "noJs": "Below 768px the menu link (href=\"#at-nav\") opens the sidebar via :target and the close link (href=\"#\") hides it. The desktop collapse toggle carries data-at-js-only hidden so it stays hidden without JS; if the server renders data-collapsed=\"true\" from a cookie, the rail layout applies immediately without flicker.",
+      "noJs": "Below 768px the menu link (href=\"#at-nav\") opens the sidebar via :target and the close link (href=\"#\") hides it. The desktop collapse toggle carries data-at-js-only hidden so it stays hidden without JS; if the server renders data-collapsed=\"true\" from a cookie, the rail layout applies immediately without flicker. The right panel opens by :target from its toggle (href=\"#at-panel\") and its close link (href=\"#\") hides it.",
       "files": {
         "doc": "components/app-shell.md",
         "examples": [
           "basic.html",
           "states.html",
-          "longtext.html"
+          "longtext.html",
+          "panel.html"
         ]
       },
       "react": {
@@ -128,7 +159,8 @@
           "AppShell",
           "AppShellSidebar",
           "AppShellTopbar",
-          "AppShellMain"
+          "AppShellMain",
+          "AppShellPanel"
         ],
         "client": true,
         "props": [
@@ -191,6 +223,12 @@
             "type": "string",
             "required": false,
             "description": "Id of AppShellMain, the skip link target (default \"content\"). AppShellMain takes it unless it has its own id. No other element of the page may use it: pass another mainId if the host page already has an id=\"content\"."
+          },
+          {
+            "name": "defaultPanelOpen",
+            "type": "boolean",
+            "required": false,
+            "description": "Render the right panel (AppShellPanel) open on the server, e.g. from a cookie (sets data-panel=\"open\")."
           }
         ],
         "extends": [
@@ -397,6 +435,7 @@
           "TopbarMenu",
           "TopbarAction",
           "TopbarSearch",
+          "TopbarPanelToggle",
           "TopbarAccount"
         ],
         "client": false,
@@ -4728,6 +4767,135 @@
         "companions": []
       }
     },
+    "splitter": {
+      "group": "layout",
+      "title": "Splitter",
+      "root": "at-splitter",
+      "modifiers": [
+        "vertical"
+      ],
+      "elements": [
+        "pane",
+        "handle"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "aria-disabled",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the handle: the ratio is fixed, the handle still shows"
+        },
+        {
+          "id": "custom",
+          "attr": "data-state",
+          "values": [
+            "collapsed"
+          ],
+          "meaning": "On the root while the first pane is collapsed (set by JS)"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-splitter__handle",
+          "requires": [
+            "aria-label|aria-labelledby",
+            "aria-controls"
+          ],
+          "message": "A splitter handle needs a name (\"Đổi độ rộng danh sách playlist\") and aria-controls on the pane it resizes."
+        }
+      ],
+      "parents": [],
+      "behavior": "splitter",
+      "noJs": "The panes keep their start ratio (--at-splitter-start) and the handle (data-at-js-only) stays hidden.",
+      "files": {
+        "doc": "components/splitter.md",
+        "examples": [
+          "basic.html",
+          "vertical.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Splitter",
+          "SplitterPane"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "defaultSize",
+            "type": "number",
+            "required": false,
+            "description": "First pane size in percent on first render (default 50)."
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "required": false,
+            "description": "Controlled first pane size in percent."
+          },
+          {
+            "name": "onSizeChange",
+            "type": "(size: number) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "min",
+            "type": "number",
+            "required": false,
+            "description": "Minimum of each pane in px (default 240; 120 tall when vertical)."
+          },
+          {
+            "name": "vertical",
+            "type": "boolean",
+            "required": false,
+            "description": "Panes on top of each other (give the splitter a height)."
+          },
+          {
+            "name": "height",
+            "type": "string",
+            "required": false,
+            "description": "Height of a vertical splitter (CSS length)."
+          },
+          {
+            "name": "persist",
+            "type": "string",
+            "required": false,
+            "description": "Remember the size in localStorage under this key."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "handleLabel",
+            "type": "string",
+            "required": true,
+            "description": "Name of the handle, e.g. \"Đổi độ rộng danh sách playlist\"."
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true,
+            "description": "Two SplitterPane."
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDivElement>, \"onChange\">"
+        ],
+        "companions": []
+      }
+    },
     "skip-link": {
       "group": "layout",
       "title": "Skip link",
@@ -6628,7 +6796,8 @@
         "bordered",
         "sticky-header",
         "sticky-first-col",
-        "sticky-last-col"
+        "sticky-last-col",
+        "resizable"
       ],
       "elements": [
         "toolbar",
@@ -6640,7 +6809,11 @@
         "num",
         "actions",
         "sub",
-        "empty"
+        "empty",
+        "summary",
+        "expand",
+        "detail",
+        "resize"
       ],
       "freeElements": [],
       "extraClasses": [
@@ -6687,6 +6860,15 @@
       "missingStates": [],
       "aria": [
         {
+          "selector": ".at-table__expand",
+          "requires": [
+            "aria-expanded",
+            "aria-controls",
+            "aria-label|aria-labelledby"
+          ],
+          "message": "A row expand button needs aria-expanded, aria-controls on its detail row and a name (\"Lịch phát của Khuyến mãi Tết\")."
+        },
+        {
           "selector": ".at-table th",
           "requires": [
             "scope"
@@ -6694,7 +6876,7 @@
           "message": "every th needs scope"
         },
         {
-          "selector": ".at-table:not(.at-table--no-stack) tbody td:not(.at-table__empty)",
+          "selector": ".at-table:not(.at-table--no-stack) tbody tr:not(.at-table__detail) > td:not(.at-table__empty)",
           "requires": [
             "data-label"
           ],
@@ -6714,7 +6896,10 @@
           "sticky-first-col.html",
           "sticky-last-col.html",
           "empty.html",
-          "num-tones.html"
+          "num-tones.html",
+          "summary.html",
+          "expandable.html",
+          "resizable.html"
         ]
       },
       "react": {
@@ -6731,11 +6916,15 @@
           "TableBulk",
           "TableColumns",
           "TableColumnToggle",
+          "TableColumnsReset",
           "TableHeaderCell",
           "TableCell",
           "TableSelectAll",
           "TableSelectRow",
-          "TableSub"
+          "TableSub",
+          "TableSummary",
+          "TableExpandCell",
+          "TableDetailRow"
         ],
         "client": true,
         "props": [
@@ -6768,6 +6957,12 @@
             "type": "boolean",
             "required": false,
             "description": "Last column (usually the actions column) stays at the right edge while the table scrolls sideways (768px and up)."
+          },
+          {
+            "name": "resizable",
+            "type": "boolean",
+            "required": false,
+            "description": "Columns (th with column) get a drag handle; widths can be remembered with DataTable persist."
           }
         ],
         "extends": [

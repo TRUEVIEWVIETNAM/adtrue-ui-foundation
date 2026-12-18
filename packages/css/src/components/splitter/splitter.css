@@ -1,0 +1,122 @@
+/* Splitter (spec 2026-12-17-components-3c-design.md §1): two panes side by side (or stacked), the first one resizable. */
+.at-splitter {
+  box-sizing: border-box;
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  min-width: 0;
+}
+.at-splitter__pane {
+  box-sizing: border-box;
+  padding: var(--at-space-4);
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+.at-splitter__pane:first-child {
+  flex: 0 0 var(--at-splitter-size, var(--at-splitter-start, 50%));
+  min-width: var(--at-splitter-min, 240px);
+}
+.at-splitter__pane:last-child {
+  flex: 1 1 0;
+  min-width: var(--at-splitter-min, 240px);
+}
+/* The handle: a thin line with a grip; the grip carries the 3:1 contrast at rest. */
+.at-splitter__handle {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex: 0 0 var(--at-space-2);
+  align-items: center;
+  justify-content: center;
+  cursor: col-resize;
+  touch-action: none;
+}
+.at-splitter__handle[hidden] {
+  display: none;
+}
+.at-splitter__handle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin-inline: auto;
+  width: 1px;
+  background-color: var(--at-color-border);
+}
+.at-splitter__handle::after {
+  content: "";
+  position: relative;
+  width: 4px;
+  height: 24px;
+  border-radius: var(--at-radius-xs);
+  background-color: var(--at-color-border-strong);
+}
+.at-splitter__handle:hover::before,
+.at-splitter__handle[data-dragging]::before,
+.at-splitter__handle:focus-visible::before {
+  width: 2px;
+  background-color: var(--at-color-primary);
+}
+.at-splitter__handle:hover::after,
+.at-splitter__handle[data-dragging]::after,
+.at-splitter__handle:focus-visible::after {
+  background-color: var(--at-color-primary);
+}
+.at-splitter__handle:focus-visible {
+  outline: 2px solid var(--at-color-primary);
+  outline-offset: 0;
+}
+.at-splitter__handle[aria-disabled="true"] {
+  cursor: default;
+}
+.at-splitter__handle[aria-disabled="true"]::after {
+  opacity: 0.5;
+}
+/* Vertical: panes on top of each other inside a frame of known height. */
+.at-splitter--vertical {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  height: var(--at-splitter-height, 100%);
+}
+.at-splitter--vertical > .at-splitter__pane:first-child,
+.at-splitter--vertical > .at-splitter__pane:last-child {
+  min-width: 0;
+  min-height: var(--at-splitter-min, 120px);
+}
+.at-splitter--vertical > .at-splitter__handle {
+  cursor: row-resize;
+}
+.at-splitter--vertical > .at-splitter__handle::before {
+  margin-inline: 0;
+  margin-block: auto;
+  width: auto;
+  height: 1px;
+}
+.at-splitter--vertical > .at-splitter__handle:hover::before,
+.at-splitter--vertical > .at-splitter__handle[data-dragging]::before,
+.at-splitter--vertical > .at-splitter__handle:focus-visible::before {
+  width: auto;
+  height: 2px;
+}
+.at-splitter--vertical > .at-splitter__handle::after {
+  width: 24px;
+  height: 4px;
+}
+/* Narrow: side-by-side panes stack at their natural height; the handle hides. */
+@container (max-width: 639px) {
+  .at-splitter:not(.at-splitter--vertical) > .at-splitter__pane {
+    flex: 1 1 100%;
+    min-width: 0;
+    overflow: visible;
+  }
+  .at-splitter:not(.at-splitter--vertical) > .at-splitter__handle {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .at-splitter__handle::before,
+  .at-splitter__handle::after {
+    background-color: CanvasText;
+  }
+}
