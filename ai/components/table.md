@@ -296,9 +296,28 @@ Equivalents: Mantine Table. See [Coverage](../foundations/coverage.md).
 </div>
 ```
 
+### Pick one row (structured list)
+
+```html
+<form class="at-stack" method="post" action="#">
+<div class="at-table-wrap">
+<table class="at-table at-table--choice">
+  <caption>Chọn gói phát</caption>
+  <thead><tr><th scope="col" class="at-table__choice"><span class="at-sr-only">Chọn</span></th><th scope="col">Gói</th><th scope="col" class="at-table__num">Số màn hình</th><th scope="col" class="at-table__num">Dung lượng</th><th scope="col" class="at-table__num">Giá mỗi tháng</th><th scope="col"><span class="at-sr-only">Chi tiết</span></th></tr></thead>
+  <tbody>
+    <tr><td class="at-table__choice" data-label="Chọn"><label class="at-radio"><input class="at-radio__input" type="radio" name="plan" value="basic" aria-label="Cơ bản" checked><span class="at-radio__box"></span></label></td><td data-label="Gói">Cơ bản</td><td data-label="Số màn hình" class="at-table__num">10</td><td data-label="Dung lượng" class="at-table__num">20 GB</td><td data-label="Giá mỗi tháng" class="at-table__num">1.500.000 ₫</td><td data-label="Chi tiết"><a class="at-link" href="#">Xem chi tiết</a></td></tr>
+    <tr><td class="at-table__choice" data-label="Chọn"><label class="at-radio"><input class="at-radio__input" type="radio" name="plan" value="standard" aria-label="Tiêu chuẩn"><span class="at-radio__box"></span></label></td><td data-label="Gói">Tiêu chuẩn</td><td data-label="Số màn hình" class="at-table__num">50</td><td data-label="Dung lượng" class="at-table__num">100 GB</td><td data-label="Giá mỗi tháng" class="at-table__num">6.000.000 ₫</td><td data-label="Chi tiết"><a class="at-link" href="#">Xem chi tiết</a></td></tr>
+    <tr><td class="at-table__choice" data-label="Chọn"><label class="at-radio"><input class="at-radio__input" type="radio" name="plan" value="enterprise" aria-label="Doanh nghiệp"><span class="at-radio__box"></span></label></td><td data-label="Gói">Doanh nghiệp</td><td data-label="Số màn hình" class="at-table__num">200</td><td data-label="Dung lượng" class="at-table__num">500 GB</td><td data-label="Giá mỗi tháng" class="at-table__num">20.000.000 ₫</td><td data-label="Chi tiết"><a class="at-link" href="#">Xem chi tiết</a></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="at-form-actions"><button class="at-btn at-btn--filled" type="submit">Đổi gói</button></div>
+</form>
+```
+
 ## React
 
-Import from `@adtrue/react`: `DataTable`, `Table`, `TableCaption`, `TableHead`, `TableBody`, `TableRow`, `TableToolbar`, `TableBulkCount`, `TableBulk`, `TableColumns`, `TableColumnToggle`, `TableColumnsReset`, `TableHeaderCell`, `TableCell`, `TableSelectAll`, `TableSelectRow`, `TableSub`, `TableSummary`, `TableExpandCell`, `TableDetailRow`.
+Import from `@adtrue/react`: `DataTable`, `Table`, `TableCaption`, `TableHead`, `TableBody`, `TableRow`, `TableToolbar`, `TableBulkCount`, `TableBulk`, `TableColumns`, `TableColumnToggle`, `TableColumnsReset`, `TableHeaderCell`, `TableCell`, `TableSelectAll`, `TableSelectRow`, `TableSub`, `TableSummary`, `TableExpandCell`, `TableDetailRow`, `TableChoiceCell`.
 Client component (`"use client"`): it attaches the `table` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
 
 ```tsx
@@ -834,6 +853,53 @@ export default function Example() {
 }
 ```
 
+### Pick one row (structured list) (React)
+
+```tsx
+import { Button, FormActions, Link, Table, TableBody, TableCaption, TableCell, TableChoiceCell, TableHead, TableHeaderCell, TableRow } from "@adtrue/react";
+
+const plans = [
+  { value: "basic", name: "Cơ bản", screens: 10, storage: "20 GB", price: "1.500.000 ₫" },
+  { value: "standard", name: "Tiêu chuẩn", screens: 50, storage: "100 GB", price: "6.000.000 ₫" },
+  { value: "enterprise", name: "Doanh nghiệp", screens: 200, storage: "500 GB", price: "20.000.000 ₫" },
+];
+
+export default function Example() {
+  return (
+    <form className="at-stack" method="post" action="#">
+      <div className="at-table-wrap">
+        <Table choice>
+          <TableCaption>Chọn gói phát</TableCaption>
+          <TableHead>
+            <TableRow>
+              <TableHeaderCell kind="choice"><span className="at-sr-only">Chọn</span></TableHeaderCell>
+              <TableHeaderCell>Gói</TableHeaderCell>
+              <TableHeaderCell kind="num">Số màn hình</TableHeaderCell>
+              <TableHeaderCell kind="num">Dung lượng</TableHeaderCell>
+              <TableHeaderCell kind="num">Giá mỗi tháng</TableHeaderCell>
+              <TableHeaderCell><span className="at-sr-only">Chi tiết</span></TableHeaderCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {plans.map((p, i) => (
+              <TableRow key={p.value}>
+                <TableChoiceCell name="plan" value={p.value} label={p.name} defaultChecked={i === 0} />
+                <TableCell label="Gói">{p.name}</TableCell>
+                <TableCell label="Số màn hình" kind="num">{p.screens}</TableCell>
+                <TableCell label="Dung lượng" kind="num">{p.storage}</TableCell>
+                <TableCell label="Giá mỗi tháng" kind="num">{p.price}</TableCell>
+                <TableCell label="Chi tiết"><Link href="#">Xem chi tiết</Link></TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+      <FormActions><Button variant="filled" type="submit">Đổi gói</Button></FormActions>
+    </form>
+  );
+}
+```
+
 ### Helper used by the examples above (`_shared/data-states.tsx`)
 
 These are docs helpers, not part of @adtrue/react: copy the parts you need.
@@ -868,13 +934,14 @@ export function LoadError({ title, children }: { title: ReactNode; children: Rea
 | `stickyFirstCol` | `boolean` | no | First column (and the select column before it) stays while the table scrolls sideways (768px and up). |
 | `stickyLastCol` | `boolean` | no | Last column (usually the actions column) stays at the right edge while the table scrolls sideways (768px and up). |
 | `resizable` | `boolean` | no | Columns (th with column) get a drag handle; widths can be remembered with DataTable persist. |
+| `choice` | `boolean` | no | Pick one row: each row starts with a TableChoiceCell (Carbon structured list). |
 
 Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-table--compact`, `at-table--no-stack`, `at-table--striped`, `at-table--bordered`, `at-table--sticky-header`, `at-table--sticky-first-col`, `at-table--sticky-last-col`, `at-table--resizable`
-- Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`, `at-table__sub`, `at-table__empty`, `at-table__summary`, `at-table__expand`, `at-table__detail`, `at-table__resize`
+- Modifiers: `at-table--compact`, `at-table--no-stack`, `at-table--striped`, `at-table--bordered`, `at-table--sticky-header`, `at-table--sticky-first-col`, `at-table--sticky-last-col`, `at-table--resizable`, `at-table--choice`
+- Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`, `at-table__sub`, `at-table__empty`, `at-table__summary`, `at-table__expand`, `at-table__detail`, `at-table__resize`, `at-table__choice`
 - Also: `at-table-wrap`, `at-table__num--success`, `at-table__num--warning`, `at-table__num--danger`
 
 ## States
@@ -890,6 +957,7 @@ Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying 
 - Give the table a <caption> (visually hidden with at-sr-only if needed).
 - Sortable headers carry aria-sort.
 - Row checkboxes have aria-label naming the row.
+- A choice table (at-table--choice, Carbon structured list) starts each row with a native radio named after the row (aria-label); the radio's label covers the row, so a click anywhere picks it, and arrow keys move the choice. Use it for up to about 10 options compared by a few columns.
 - Expandable rows: a button.at-table__expand (aria-expanded, aria-controls on the detail row, a name such as "Lịch phát của Khuyến mãi Tết") opens a tr.at-table__detail placed right after its row (data-detail-for = the row id) with one cell spanning every column. Without JS the details show and the buttons stay hidden; client sort keeps each detail under its row.
 - Column settings: at-table--resizable gets a separator handle per th[data-col] (← → 16px, Home to the floor of 64px or 80px for figures, double click resets, hidden on phones). A disabled column toggle marks a required column; the last visible column's toggle locks. data-at-persist="<key>" on the wrapper remembers hidden columns and widths under "at-table:<key>"; a [data-at-col-reset] button clears them. Changes emit at:columnschange { hidden, widths }.
 - A total row is a <tfoot class="at-table__summary"> whose first cell is <th scope="row">; the server computes it (filters and pagination change it). Its cells keep data-col and data-label, so column toggles and stacked cards cover it; with at-table--sticky-header it sticks to the bottom.

@@ -50,7 +50,7 @@ export function loadInputs(repo: string): AiInput {
     examples: Object.fromEntries(
       cssComponents.map((c) => {
         const dir = join(repo, "packages", "css", "src", "components", c.name, "examples");
-        return [c.name, Object.fromEntries(readdirSync(dir).sort().map((f) => [f, readFileSync(join(dir, f), "utf8")]))];
+        return [c.name, Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith(".html")).sort().map((f) => [f, readFileSync(join(dir, f), "utf8")]))];
       }),
     ),
     react: loadReact(join(repo, "packages", "react")),
@@ -455,7 +455,7 @@ export function equivalents(c: ComponentMeta): string {
 /** ai/foundations/coverage.md: the Ant Design / Carbon catalog (spec 2026-12-17-missing-components-design.md §1.2). */
 function coverageMd(input: AiInput): string {
   const out = [header(input.version), "# Coverage", "",
-    "Every Ant Design and Carbon component and where it stands in AdTRUE UI. Before building something yourself, look it up here: `have` names the AdTRUE component to use; `3a`–`3d` is planned (report the need, do not invent classes); `dropped` says why it is not planned.", "",
+    "Every Ant Design and Carbon component and where it stands in AdTRUE UI. Before building something yourself, look it up here: `have` names the AdTRUE component to use; `3a`–`3e` is planned (report the need, do not invent classes); `dropped` says why it is not planned.", "",
     "| Component | Source | Status | AdTRUE / reason |", "|---|---|---|---|",
     ...CATALOG.map((r) => `| ${r.name} | ${r.source} | ${r.status} | ${r.adtrue ? `[${r.adtrue}](../components/${r.adtrue}.md)` : r.reason?.en ?? ""} |`),
     ""];

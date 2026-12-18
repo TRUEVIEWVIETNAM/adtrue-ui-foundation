@@ -366,3 +366,13 @@ test("AppShellPanel controlled: the toggle reports open and the panel stays clos
   await expect.poll(() => page.evaluate(() => window.__open.at(-1))).toBe(true);
   await expect(page.locator(".at-shell__panel")).toBeHidden();
 });
+
+test("ImagePreview controlled: → is reported and the counter stays 1 / 3 while the parent keeps index={0}", async ({ page }) => {
+  await page.goto(fixture("image-preview-controlled"));
+  await ready(page);
+  const count = page.locator("dialog.at-image-preview .at-image-preview__count");
+  await expect(count).toHaveText("1 / 3");
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => page.evaluate(() => window.__index.at(-1))).toBe(1);
+  await expect(count).toHaveText("1 / 3");
+});

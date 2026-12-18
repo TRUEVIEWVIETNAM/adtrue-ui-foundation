@@ -85,12 +85,13 @@ export default function Example() {
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `required` | `boolean` | no | Shows a decorative asterisk; also set `required` on the control. |
+| `ai` | `boolean` | no | Filled in by AI (at-field--ai): drop it once a person edits the value. Pair it with an AILabel in the label row. |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-field--required`
+- Modifiers: `at-field--required`, `at-field--ai`
 - Elements: `at-field__label`, `at-field__control`, `at-field__hint`, `at-field__error`
 
 ## States

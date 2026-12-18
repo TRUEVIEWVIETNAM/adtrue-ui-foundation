@@ -1,0 +1,53 @@
+/*
+ * Back to top (spec 2026-12-18-components-3d-design.md §6): a round button fixed bottom right that takes people back to #top.
+ * With data-at-back-to-top it needs JS (data-at-js-only) and shows only past two screens of scrolling (data-state="visible").
+ */
+.at-back-to-top {
+  box-sizing: border-box;
+  position: fixed;
+  inset-block-end: var(--at-space-4);
+  inset-inline-end: var(--at-space-4);
+  z-index: var(--at-z-sticky);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--at-size-control-touch);
+  height: var(--at-size-control-touch);
+  margin: 0;
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-full);
+  background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-sm);
+  color: var(--at-color-text);
+  text-decoration: none;
+  transition: opacity var(--at-duration-fast), visibility var(--at-duration-fast);
+}
+.at-back-to-top:hover {
+  background-color: var(--at-color-surface-hover);
+}
+.at-back-to-top:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+.at-back-to-top[data-at-back-to-top]:not([data-state="visible"]) {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+/* Phones in a shell with a bottom nav: stand above the bar (same offset the shell gives its main area). */
+@media (max-width: 767.98px) {
+  .at-back-to-top:where(.at-shell--bottom-nav *) {
+    inset-block-end: calc(var(--at-size-control-xl) + var(--at-space-4) + env(safe-area-inset-bottom));
+  }
+}
+/* An open right panel: move left of it. */
+@media (min-width: 768px) {
+  .at-back-to-top:where(.at-shell[data-panel="open"] *) {
+    inset-inline-end: calc(min(var(--at-shell-panel-width, 360px), 100vw - var(--at-space-16)) + var(--at-space-4));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-back-to-top {
+    transition: none;
+  }
+}

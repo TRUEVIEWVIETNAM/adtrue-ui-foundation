@@ -63,6 +63,8 @@ body { font-size: var(--sl-text-body); font-feature-settings: "tnum" 1; }
 .at-doc-demo .at-toaster { position: static; width: auto; max-width: 360px; }
 /* The bottom nav is fixed to the phone screen and hidden on desktop: in a demo, show it in place at phone width. */
 .at-doc-demo .at-bottom-nav { position: static; display: flex; max-width: 400px; }
+/* Back to top is fixed to the window in an app; in a demo it stays in place after the content. */
+.at-doc-demo .at-back-to-top { position: static; margin-block-start: var(--at-space-4); }
 /* The auth layout fills the window on a real page; in a demo it only needs its card. */
 .at-doc-demo .at-auth { min-height: 0; }
 

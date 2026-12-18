@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { Preset, PresetItem, SwatchPicker, SectionNav, SectionNavLink, QuickFilter, QuickFilterItem, QuickFilterMore, DropdownMenu, MenuItem, AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Metric, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction, MediaThumb, Link, Text, InlineLoading, Result, InlineEdit, Transfer, TreeSelect, Cascader, Splitter, SplitterPane, AppShell, AppShellPanel, TopbarPanelToggle, TableSummary, TableExpandCell, TableDetailRow, DataTable, Table, TableColumnToggle, TableColumnsReset } from "../src";
+import { Preset, PresetItem, SwatchPicker, SectionNav, SectionNavLink, QuickFilter, QuickFilterItem, QuickFilterMore, DropdownMenu, MenuItem, AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Metric, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction, MediaThumb, Link, Text, InlineLoading, Result, InlineEdit, Transfer, TreeSelect, Cascader, Splitter, SplitterPane, AppShell, AppShellPanel, TopbarPanelToggle, TableSummary, TableExpandCell, TableDetailRow, DataTable, Table, TableColumnToggle, TableColumnsReset, EventCalendar } from "../src";
 import type { InputProps } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -924,5 +924,34 @@ describe("Table column settings (spec 2026-12-17-components-3c-design.md §3.3�
     expect(html).toMatch(/<input class="at-checkbox__input" type="checkbox" (?=[^>]*checked="")(?=[^>]*disabled="")[^>]*data-at-col-toggle="name"/);
     expect(html).toContain('<button class="at-btn at-btn--subtle at-btn--sm" type="button" data-at-col-reset="">');
     expect(html).toContain('class="at-table at-table--resizable"');
+  });
+});
+
+describe("EventCalendar (spec 2026-12-18-components-3d-design.md §1)", () => {
+  const cell = (doc: Document, date: string) => doc.querySelector(`time[datetime="${date}"]`)?.closest("td");
+  const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
+  it("a multi-day event across the month edge is in every day it covers, outside days too (review focus 2)", () => {
+    const doc = parse(renderToStaticMarkup(<EventCalendar month="2027-01" events={[{ id: "tet", title: "Khuyến mãi Tết", start: "2026-12-28", end: "2027-01-03", href: "#tet" }]} />));
+    for (const d of ["2026-12-28", "2026-12-31", "2027-01-01", "2027-01-03"]) expect(cell(doc, d)?.textContent, d).toContain("Khuyến mãi Tết");
+    expect(cell(doc, "2026-12-28")?.hasAttribute("data-outside")).toBe(true);
+    expect(cell(doc, "2027-01-04")?.textContent).not.toContain("Khuyến mãi Tết");
+  });
+  it("more than maxPerDay: 3 shown and +N sự kiện listing all; today gets aria-current", () => {
+    const events = [1, 2, 3, 4, 5].map((n) => ({ id: `e${n}`, title: `Chiến dịch ${n}`, start: "2027-01-15", href: `#e${n}` }));
+    const doc = parse(renderToStaticMarkup(<EventCalendar month="2027-01" today="2027-01-15" events={events} />));
+    const td = cell(doc, "2027-01-15")!;
+    expect(td.getAttribute("aria-current")).toBe("date");
+    expect([...td.children].find((c) => c.matches("ul.at-event-calendar__events"))!.querySelectorAll(".at-event-calendar__event")).toHaveLength(3);
+    expect(td.querySelector(".at-event-calendar__more summary")?.textContent).toContain("+2 sự kiện");
+    expect(td.querySelectorAll(".at-event-calendar__more .at-event-calendar__event")).toHaveLength(5);
+  });
+  it("links to ?month= without onMonthChange, buttons with it", () => {
+    const links = parse(renderToStaticMarkup(<EventCalendar month="2027-01" today="2027-01-15" events={[]} />));
+    expect(links.querySelector('a[aria-label="Tháng trước"]')?.getAttribute("href")).toBe("?month=2026-12");
+    expect(links.querySelector('a[aria-label="Tháng sau"]')?.getAttribute("href")).toBe("?month=2027-02");
+    const months: string[] = [];
+    const { el } = mount(<EventCalendar month="2027-01" events={[]} onMonthChange={(m) => months.push(m)} />);
+    act(() => el.querySelector<HTMLButtonElement>('button[aria-label="Tháng sau"]')!.click());
+    expect(months).toEqual(["2027-02"]);
   });
 });

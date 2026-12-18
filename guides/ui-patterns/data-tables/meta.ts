@@ -5,7 +5,7 @@ const meta: GuideMeta = {
   kind: "ui-pattern",
   title: "Data tables & lists",
   summary: { vi: "Hàng lọc, bảng, phân trang, chọn nhiều; khi nào dùng danh sách hay lưới media.", en: "Filter row, table, pagination, bulk selection; when a list or media grid fits better." },
-  components: ["search", "form-field", "select", "button", "stack", "table", "checkbox", "status-dot", "pagination", "grid", "media-thumb", "list"],
+  components: ["search", "form-field", "select", "button", "stack", "table", "checkbox", "status-dot", "pagination", "grid", "media-thumb", "list", "event-calendar", "schedule", "timeline"],
   related: ["scenario/filter", "scenario/search", "ui-pattern/empty-states", "ui-pattern/loading", "foundation/responsive"],
   examples: [
     { id: "filter-row", file: "filter-row.html", title: { vi: "Hàng lọc trên bảng", en: "Filter row above the table" }, kind: "do" },

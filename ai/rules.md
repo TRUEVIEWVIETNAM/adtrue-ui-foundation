@@ -542,6 +542,28 @@ Good:
 
 **Fix:** Move the inline edit out of the page form, or edit the value as a normal field of that form.
 
+### AT-AI-01: An AI label names itself and explains what the AI did
+
+**Level:** warn
+
+An `at-ai-label` SHOULD have a trigger whose `aria-label` starts with "Nội dung do AI" (or "AI-generated") and a non-empty explanation in `at-toggletip__content`.
+
+*Why:* People need to know which content an AI made and how far to trust it. A bare "AI" is read out as two letters and says nothing about what was generated.
+
+Bad:
+
+```html
+<details class="at-toggletip at-ai-label" data-at-toggletip><summary class="at-toggletip__trigger at-ai-label__trigger">AI</summary><div class="at-toggletip__content" role="note"></div></details>
+```
+
+Good:
+
+```html
+<details class="at-toggletip at-ai-label" data-at-toggletip><summary class="at-toggletip__trigger at-ai-label__trigger" aria-label="Nội dung do AI tạo: xem giải thích">AI</summary><div class="at-toggletip__content" role="note"><p>Trợ lý AI tóm tắt từ số liệu 7 ngày. Hãy kiểm tra lại trước khi dùng.</p></div></details>
+```
+
+**Fix:** Name the trigger "Nội dung do AI tạo: xem giải thích" and say in the content what the AI did, when, and that people should check it.
+
 ## Icon
 
 ### AT-ICON-01: Icons are Tabler Icons; #at-icon names must be in the AdTRUE sprite

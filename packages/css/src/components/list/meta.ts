@@ -30,7 +30,9 @@ export default defineComponent({
   "root": "at-list",
   "mantine": "core/list",
   "noJs": "Fully static.",
-  "a11y": [],
+  "a11y": [
+    "A contained list (Carbon contained list) is an at-list right inside an at-card--flush: the card header names it (aria-labelledby on the list) and holds its actions; with --at-list-max-height the list scrolls under a header that stays put."
+  ],
   "elements": [
     "item",
     "body",
@@ -104,6 +106,14 @@ export default defineComponent({
         "en": "Linked rows"
       },
       "file": "linked.html"
+    },
+    {
+      "id": "contained",
+      "title": {
+        "vi": "Trong thẻ có header (contained list)",
+        "en": "In a card with a header (contained list)"
+      },
+      "file": "contained.html"
     }
   ]
 });

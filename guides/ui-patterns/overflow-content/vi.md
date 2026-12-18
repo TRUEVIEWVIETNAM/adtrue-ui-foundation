@@ -33,6 +33,7 @@ Màn hình AdTRUE đầy chữ không vừa chỗ: tên chiến dịch có ba tr
 - **Không bao giờ cắt nhãn nút.** Viết nhãn ngắn hơn ("Xuất" thay cho "Xuất báo cáo dạng PDF") hoặc dồn hành động vào menu.
 - **Mỗi dòng bảng hiện tối đa 2 hành động; phần còn lại vào menu "…".** Hành động hay dùng vẫn chỉ cách một cú bấm, và dòng giữ nguyên chiều cao.
 - **Component nào chứa chữ cũng có ví dụ chữ dài.** Đó là state `overflow` trên trang [States](/foundations/states/).
+- **Trang dài hơn ba màn hình có [Back to top](/components/back-to-top/).** Nút hiện khi đã cuộn quá hai màn hình và đưa focus về tiêu đề đầu trang; không dùng trên trang ngắn, trong dialog, drawer hay vùng cuộn riêng.
 
 ## Nên và không nên
 

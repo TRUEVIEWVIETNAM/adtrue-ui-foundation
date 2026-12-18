@@ -33,6 +33,7 @@ AdTRUE screens are full of text that does not fit: campaign names with three mal
 - **Never cut a button label.** Write a shorter label ("Xuất" instead of "Xuất báo cáo dạng PDF") or move the action into the menu.
 - **Show at most 2 actions on a table row; the rest go into a "…" menu.** The common actions stay one click away and the row keeps its height.
 - **Every example of a component that holds text has a long-text example.** That is the `overflow` state on the [States](/foundations/states/) page.
+- **Pages longer than three screens get [Back to top](/components/back-to-top/).** The button shows past two screens of scrolling and moves focus back to the first heading; do not use it on short pages, in a dialog, a drawer or a scroll area of its own.
 
 ## Do and don't
 

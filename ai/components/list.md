@@ -53,6 +53,26 @@ Rows with a title, meta and actions.
 </ul>
 ```
 
+### In a card with a header (contained list)
+
+```html
+<section class="at-card at-card--flush" aria-labelledby="cl-t">
+  <header class="at-card__header"><h2 class="at-card__title" id="cl-t">Màn hình trong nhóm Tầng 1</h2><div class="at-card__actions"><button class="at-btn at-btn--sm" type="button">Thêm màn hình</button></div></header>
+  <ul class="at-list" aria-labelledby="cl-t" style="--at-list-max-height: 240px">
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 01 · Sảnh chính</span><span class="at-list__meta">Đang phát</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 02 · Thang máy A</span><span class="at-list__meta">Đang phát</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 03 · Thang máy B</span><span class="at-list__meta">Mất kết nối</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 04 · Quầy lễ tân</span><span class="at-list__meta">Đang phát</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 05 · Cửa Đông</span><span class="at-list__meta">Đang phát</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 06 · Cửa Tây</span><span class="at-list__meta">Tạm dừng</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 07 · Khu ẩm thực</span><span class="at-list__meta">Đang phát</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 08 · Bãi xe B1</span><span class="at-list__meta">Đang phát</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 09 · Bãi xe B2</span><span class="at-list__meta">Mất kết nối</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 10 · Hành lang</span><span class="at-list__meta">Đang phát</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  </ul>
+</section>
+```
+
 ## React
 
 Import from `@adtrue/react`: `List`, `ListItem`, `ListBody`, `ListBodyLink`, `ListTitle`, `ListMeta`, `ListActions`, `ListLink`.
@@ -123,6 +143,37 @@ export default function Example() {
 }
 ```
 
+### In a card with a header (contained list) (React)
+
+```tsx
+import type { CSSProperties } from "react";
+import { Button, Card, CardActions, CardHeader, CardTitle, List, ListActions, ListBody, ListItem, ListLink, ListMeta, ListTitle } from "@adtrue/react";
+
+const screens = [
+  ["LED 01 · Sảnh chính", "Đang phát"], ["LED 02 · Thang máy A", "Đang phát"], ["LED 03 · Thang máy B", "Mất kết nối"], ["LED 04 · Quầy lễ tân", "Đang phát"], ["LED 05 · Cửa Đông", "Đang phát"],
+  ["LED 06 · Cửa Tây", "Tạm dừng"], ["LED 07 · Khu ẩm thực", "Đang phát"], ["LED 08 · Bãi xe B1", "Đang phát"], ["LED 09 · Bãi xe B2", "Mất kết nối"], ["LED 10 · Hành lang", "Đang phát"],
+];
+
+export default function Example() {
+  return (
+    <Card flush aria-labelledby="cl-t">
+      <CardHeader>
+        <CardTitle id="cl-t">Màn hình trong nhóm Tầng 1</CardTitle>
+        <CardActions><Button size="sm" type="button">Thêm màn hình</Button></CardActions>
+      </CardHeader>
+      <List aria-labelledby="cl-t" style={{ "--at-list-max-height": "240px" } as CSSProperties}>
+        {screens.map(([t, m]) => (
+          <ListItem key={t}>
+            <ListBody><ListTitle>{t}</ListTitle><ListMeta>{m}</ListMeta></ListBody>
+            <ListActions><ListLink href="#">Sửa</ListLink></ListActions>
+          </ListItem>
+        ))}
+      </List>
+    </Card>
+  );
+}
+```
+
 ### Helper used by the examples above (`_shared/data-states.tsx`)
 
 These are docs helpers, not part of @adtrue/react: copy the parts you need.
@@ -165,6 +216,7 @@ No own props.
 
 ## Accessibility
 
+- A contained list (Carbon contained list) is an at-list right inside an at-card--flush: the card header names it (aria-labelledby on the list) and holds its actions; with --at-list-max-height the list scrolls under a header that stays put.
 - MUST: `.at-list[role='listbox'] .at-list__item` has `role`, `aria-selected` — listbox items need role=option and aria-selected (AT-ARIA-01)
 
 ## Without JavaScript

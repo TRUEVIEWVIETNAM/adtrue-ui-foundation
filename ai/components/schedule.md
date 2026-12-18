@@ -15,7 +15,7 @@ A 24-hour timeline in lanes: each block is a playback slot placed by minute of t
 ## Do not use when
 
 - An ordered list of events (use timeline)
-- Multi-day month views (use a calendar)
+- Multi-day month views (use event-calendar)
 
 ## HTML
 

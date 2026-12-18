@@ -37,7 +37,8 @@ export default defineComponent({
     "sticky-header",
     "sticky-first-col",
     "sticky-last-col",
-    "resizable"
+    "resizable",
+    "choice"
   ],
   "elements": [
     "toolbar",
@@ -53,7 +54,8 @@ export default defineComponent({
     "summary",
     "expand",
     "detail",
-    "resize"
+    "resize",
+    "choice"
   ],
   "extraClasses": [
     "at-table-wrap",
@@ -110,6 +112,7 @@ export default defineComponent({
     "Give the table a <caption> (visually hidden with at-sr-only if needed).",
     "Sortable headers carry aria-sort.",
     "Row checkboxes have aria-label naming the row.",
+    "A choice table (at-table--choice, Carbon structured list) starts each row with a native radio named after the row (aria-label); the radio's label covers the row, so a click anywhere picks it, and arrow keys move the choice. Use it for up to about 10 options compared by a few columns.",
     "Expandable rows: a button.at-table__expand (aria-expanded, aria-controls on the detail row, a name such as \"Lịch phát của Khuyến mãi Tết\") opens a tr.at-table__detail placed right after its row (data-detail-for = the row id) with one cell spanning every column. Without JS the details show and the buttons stay hidden; client sort keeps each detail under its row.",
     "Column settings: at-table--resizable gets a separator handle per th[data-col] (← → 16px, Home to the floor of 64px or 80px for figures, double click resets, hidden on phones). A disabled column toggle marks a required column; the last visible column's toggle locks. data-at-persist=\"<key>\" on the wrapper remembers hidden columns and widths under \"at-table:<key>\"; a [data-at-col-reset] button clears them. Changes emit at:columnschange { hidden, widths }.",
     "A total row is a <tfoot class=\"at-table__summary\"> whose first cell is <th scope=\"row\">; the server computes it (filters and pagination change it). Its cells keep data-col and data-label, so column toggles and stacked cards cover it; with at-table--sticky-header it sticks to the bottom.",
@@ -230,6 +233,15 @@ export default defineComponent({
         "en": "Resizable and saved columns"
       },
       "file": "resizable.html",
+      "interactive": true
+    },
+    {
+      "id": "choice",
+      "title": {
+        "vi": "Chọn một dòng (structured list)",
+        "en": "Pick one row (structured list)"
+      },
+      "file": "choice.html",
       "interactive": true
     }
   ]

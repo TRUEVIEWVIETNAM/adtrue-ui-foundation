@@ -4,7 +4,7 @@ import type { Bilingual, ComponentMeta } from "./types";
 export interface CatalogRow {
   source: "ant" | "carbon";
   name: string;
-  status: "have" | "3a" | "3b" | "3c" | "3d" | "dropped";
+  status: "have" | "3a" | "3b" | "3c" | "3d" | "3e" | "dropped";
   /** The AdTRUE component, for status "have". */
   adtrue?: string;
   /** Why it is dropped. */
@@ -12,11 +12,11 @@ export interface CatalogRow {
 }
 
 /** Components added from step 3: each must have refs (catalog.test.ts). */
-export const STEP3_COMPONENTS: readonly string[] = ["link", "text", "inline-loading", "result", "toggletip", "popconfirm", "inline-edit", "transfer", "tree-select", "cascader", "splitter"];
+export const STEP3_COMPONENTS: readonly string[] = ["link", "text", "inline-loading", "result", "toggletip", "popconfirm", "inline-edit", "transfer", "tree-select", "cascader", "splitter", "back-to-top", "ai-label", "image-preview", "event-calendar"];
 
 export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "Button", status: "have", adtrue: "button" },
-  { source: "ant", name: "FloatButton", status: "3d" },
+  { source: "ant", name: "FloatButton", status: "dropped", reason: { vi: "Nút nổi kiểu app di động không hợp màn quản trị; nút lên đầu trang dùng Back to top.", en: "App-style floating buttons do not fit admin screens; use Back to top to return to the top." } },
   { source: "ant", name: "Typography.Text", status: "have", adtrue: "text" },
   { source: "ant", name: "Typography.Link", status: "have", adtrue: "link" },
   { source: "ant", name: "Typography.Paragraph", status: "have", adtrue: "prose" },
@@ -38,7 +38,7 @@ export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "AutoComplete", status: "have", adtrue: "combobox" },
   { source: "ant", name: "Cascader", status: "have", adtrue: "cascader" },
   { source: "ant", name: "Checkbox", status: "have", adtrue: "checkbox" },
-  { source: "ant", name: "ColorPicker", status: "3d" },
+  { source: "ant", name: "ColorPicker", status: "3e" },
   { source: "ant", name: "DatePicker", status: "have", adtrue: "date-picker" },
   { source: "ant", name: "DatePicker.RangePicker", status: "have", adtrue: "date-range-picker" },
   { source: "ant", name: "Form", status: "have", adtrue: "form-field" },
@@ -46,7 +46,7 @@ export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "Input.Password", status: "have", adtrue: "password-input" },
   { source: "ant", name: "Input.OTP", status: "have", adtrue: "pin-input" },
   { source: "ant", name: "InputNumber", status: "have", adtrue: "number-input" },
-  { source: "ant", name: "Mentions", status: "3d" },
+  { source: "ant", name: "Mentions", status: "3e" },
   { source: "ant", name: "Radio", status: "have", adtrue: "radio" },
   { source: "ant", name: "Rate", status: "dropped", reason: { vi: "Chưa có màn AdTRUE nào cần chấm sao.", en: "No AdTRUE screen rates items with stars." } },
   { source: "ant", name: "Select", status: "have", adtrue: "select" },
@@ -59,13 +59,13 @@ export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "Upload", status: "have", adtrue: "file-upload" },
   { source: "ant", name: "Avatar", status: "have", adtrue: "avatar" },
   { source: "ant", name: "Badge", status: "have", adtrue: "badge" },
-  { source: "ant", name: "Calendar", status: "3d" },
+  { source: "ant", name: "Calendar", status: "have", adtrue: "event-calendar" },
   { source: "ant", name: "Card", status: "have", adtrue: "card" },
-  { source: "ant", name: "Carousel", status: "3d" },
+  { source: "ant", name: "Carousel", status: "dropped", reason: { vi: "Sản phẩm không có màn xem trước playlist chạy lần lượt.", en: "No AdTRUE screen plays a playlist preview in turn." } },
   { source: "ant", name: "Collapse", status: "have", adtrue: "accordion" },
   { source: "ant", name: "Descriptions", status: "have", adtrue: "description-list" },
   { source: "ant", name: "Empty", status: "have", adtrue: "empty-state" },
-  { source: "ant", name: "Image", status: "3d" },
+  { source: "ant", name: "Image", status: "have", adtrue: "image-preview" },
   { source: "ant", name: "List", status: "have", adtrue: "list" },
   { source: "ant", name: "Popover", status: "have", adtrue: "popover" },
   { source: "ant", name: "QRCode", status: "dropped", reason: { vi: "Chưa có màn AdTRUE nào cần mã QR.", en: "No AdTRUE screen needs a QR code." } },
@@ -78,7 +78,7 @@ export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "Tag", status: "have", adtrue: "tag" },
   { source: "ant", name: "Timeline", status: "have", adtrue: "timeline" },
   { source: "ant", name: "Tooltip", status: "have", adtrue: "tooltip" },
-  { source: "ant", name: "Tour", status: "3d" },
+  { source: "ant", name: "Tour", status: "3e" },
   { source: "ant", name: "Tree", status: "have", adtrue: "tree" },
   { source: "ant", name: "Alert", status: "have", adtrue: "alert" },
   { source: "ant", name: "Drawer", status: "have", adtrue: "drawer" },
@@ -98,13 +98,13 @@ export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "ConfigProvider", status: "dropped", reason: { vi: "Tiện ích kỹ thuật của React, không phải component giao diện.", en: "A React technical utility, not a UI component." } },
   { source: "ant", name: "Util", status: "dropped", reason: { vi: "Tiện ích kỹ thuật của React, không phải component giao diện.", en: "A React technical utility, not a UI component." } },
   { source: "carbon", name: "Accordion", status: "have", adtrue: "accordion" },
-  { source: "carbon", name: "AI label", status: "3d" },
+  { source: "carbon", name: "AI label", status: "have", adtrue: "ai-label" },
   { source: "carbon", name: "Breadcrumb", status: "have", adtrue: "breadcrumb" },
   { source: "carbon", name: "Button", status: "have", adtrue: "button" },
   { source: "carbon", name: "Checkbox", status: "have", adtrue: "checkbox" },
   { source: "carbon", name: "Code snippet", status: "have", adtrue: "code-block" },
   { source: "carbon", name: "Combo box", status: "have", adtrue: "combobox" },
-  { source: "carbon", name: "Contained list", status: "3d" },
+  { source: "carbon", name: "Contained list", status: "have", adtrue: "list" },
   { source: "carbon", name: "Content switcher", status: "have", adtrue: "segmented" },
   { source: "carbon", name: "Data table", status: "have", adtrue: "table" },
   { source: "carbon", name: "Date picker", status: "have", adtrue: "date-picker" },
@@ -132,7 +132,7 @@ export const CATALOG: CatalogRow[] = [
   { source: "carbon", name: "Select", status: "have", adtrue: "select" },
   { source: "carbon", name: "Skeleton", status: "have", adtrue: "skeleton" },
   { source: "carbon", name: "Slider", status: "have", adtrue: "slider" },
-  { source: "carbon", name: "Structured list", status: "3d" },
+  { source: "carbon", name: "Structured list", status: "have", adtrue: "table" },
   { source: "carbon", name: "Tabs", status: "have", adtrue: "tabs" },
   { source: "carbon", name: "Tag", status: "have", adtrue: "tag" },
   { source: "carbon", name: "Text area", status: "have", adtrue: "textarea" },

@@ -5,7 +5,7 @@ const meta: GuideMeta = {
   kind: "ui-pattern",
   title: "Overflow content",
   summary: { vi: "Chữ dài hơn chỗ: khi nào cắt, xuống dòng, kẹp dòng, mở rộng hay dồn vào menu \"…\".", en: "Text longer than its space: when to truncate, wrap, clamp, expand or move into a \"…\" menu." },
-  components: ["text", "spoiler", "dropdown-menu", "table", "tooltip"],
+  components: ["text", "spoiler", "dropdown-menu", "table", "tooltip", "back-to-top"],
   related: ["ui-pattern/data-tables", "ui-pattern/progressive-disclosure", "foundation/content"],
   examples: [
     { id: "table-row", file: "table-row.html", title: { vi: "Dòng bảng: tên cắt một dòng, mã và số hiện đủ, tối đa 2 hành động", en: "Table row: name cut to one line, code and number in full, at most 2 actions" }, kind: "do" },

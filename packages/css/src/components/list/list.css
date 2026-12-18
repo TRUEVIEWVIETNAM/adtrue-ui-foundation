@@ -104,3 +104,13 @@
 .at-list__item[data-drop="inside"] {
   background-color: var(--at-color-primary-light);
 }
+
+/* Contained list (spec 2026-12-18-components-3d-design.md §4): a list right inside a flush card scrolls on its own below
+   the card header, up to --at-list-max-height (set by the app); the card draws the frame. */
+.at-list:where(.at-card--flush > *) {
+  max-height: var(--at-list-max-height, none);
+  overflow-y: auto;
+}
+.at-list__item:where(.at-card--flush > .at-list > *) {
+  padding-inline: var(--at-space-5);
+}

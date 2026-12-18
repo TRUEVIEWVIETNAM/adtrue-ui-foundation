@@ -2,7 +2,7 @@ import { parseHTML } from "linkedom";
 import { allClasses, BANNED_STATE_MODIFIERS, components, satisfies, stateSpec, type ComponentMeta, type StateId } from "@adtrue/css/registry";
 
 export interface ComponentFinding {
-  ruleId: "AT-CLASS-01" | "AT-STATE-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01" | "AT-TOPBAR-01" | "AT-TABS-01" | "AT-DEPRECATED-01" | "AT-LINK-01" | "AT-TEXT-01" | "AT-RESULT-01" | "AT-INLINE-EDIT-01";
+  ruleId: "AT-CLASS-01" | "AT-STATE-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01" | "AT-TOPBAR-01" | "AT-TABS-01" | "AT-DEPRECATED-01" | "AT-LINK-01" | "AT-TEXT-01" | "AT-RESULT-01" | "AT-INLINE-EDIT-01" | "AT-AI-01";
   offset: number;
   message?: string;
   fix?: string;
@@ -176,6 +176,8 @@ export function checkStructure(source: string, opts: { nesting: boolean } = { ne
   checkLinks(document, pos, out);
   checkText(document, pos, out);
   checkResult(document, pos, out);
+  checkAiLabel(document, pos, out);
+  checkEventCalendar(document, pos, out);
   checkInlineEdit(document, pos, out);
   if (!opts.nesting) return out;
   for (const el of document.querySelectorAll("[class*='at-']")) {
@@ -259,6 +261,32 @@ function checkResult(document: Document, pos: (el: Element) => number, out: Comp
   for (const r of document.querySelectorAll(".at-result")) {
     if (!r.querySelector(".at-result__title")) out.push({ ruleId: "AT-RESULT-01", offset: pos(r), message: "at-result needs an at-result__title saying what happened." });
     if (!r.querySelector(".at-result__actions :is(a, button)")) out.push({ ruleId: "AT-RESULT-01", offset: pos(r), message: "at-result needs at least one link or button in at-result__actions: a result always offers the next step." });
+  }
+}
+
+/** AT-AI-01 (spec 2026-12-18-components-3d-design.md §5): an AI label says it is AI content and explains what the AI did. */
+/** Event calendar (spec 2026-12-18-components-3d-design.md §1): weekday headers th scope="col", each day a time[datetime]. */
+function checkEventCalendar(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const grid of document.querySelectorAll(".at-event-calendar__grid")) {
+    const ths = [...grid.querySelectorAll("thead th")];
+    if (ths.length !== 7 || ths.some((th) => th.getAttribute("scope") !== "col"))
+      out.push({ ruleId: "AT-ARIA-01", offset: pos(grid), message: 'event-calendar: the grid needs a thead with 7 th scope="col" (T2 … CN), so screen readers say the weekday of each cell.' });
+    for (const td of grid.querySelectorAll("tbody td")) {
+      const time = [...td.children].find((c) => c.matches("time.at-event-calendar__date"));
+      // React writes dateTime; linkedom keeps the attribute's case.
+      if (!(time?.getAttribute("datetime") || time?.getAttribute("dateTime")))
+        out.push({ ruleId: "AT-ARIA-01", offset: pos(td), message: 'event-calendar: each day cell starts with <time class="at-event-calendar__date" datetime="YYYY-MM-DD">.' });
+    }
+  }
+}
+
+function checkAiLabel(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const r of document.querySelectorAll(".at-ai-label")) {
+    const name = r.querySelector(":scope > summary")?.getAttribute("aria-label")?.trim() ?? "";
+    if (!/^(Nội dung do AI|AI-generated)/i.test(name))
+      out.push({ ruleId: "AT-AI-01", offset: pos(r), message: 'The AI label trigger needs an aria-label that starts with "Nội dung do AI" (or "AI-generated"), e.g. "Nội dung do AI tạo: xem giải thích".' });
+    if (!r.querySelector(":scope > .at-toggletip__content")?.textContent?.trim())
+      out.push({ ruleId: "AT-AI-01", offset: pos(r), message: "The AI label needs an explanation in at-toggletip__content: what the AI did, when, and a reminder to check it." });
   }
 }
 

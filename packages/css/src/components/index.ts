@@ -99,6 +99,10 @@ import transferMeta from "./transfer/meta";
 import treeSelectMeta from "./tree-select/meta";
 import cascaderMeta from "./cascader/meta";
 import splitterMeta from "./splitter/meta";
+import backToTopMeta from "./back-to-top/meta";
+import aiLabelMeta from "./ai-label/meta";
+import imagePreviewMeta from "./image-preview/meta";
+import eventCalendarMeta from "./event-calendar/meta";
 import skipLinkMeta from "./skip-link/meta";
 import formActionsMeta from "./form-actions/meta";
 import metricMeta from "./metric/meta";
@@ -162,6 +166,10 @@ export const components: ComponentMeta[] = [
   treeSelectMeta,
   cascaderMeta,
   splitterMeta,
+  backToTopMeta,
+  aiLabelMeta,
+  imagePreviewMeta,
+  eventCalendarMeta,
   skipLinkMeta,
   formActionsMeta,
   metricMeta,

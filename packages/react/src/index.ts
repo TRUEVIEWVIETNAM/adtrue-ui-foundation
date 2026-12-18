@@ -119,3 +119,7 @@ export * from "./components/conversation-list";
 export * from "./components/chat";
 export * from "./components/drag-handle";
 export * from "./components/schedule";
+export * from "./components/back-to-top";
+export * from "./components/ai-label";
+export * from "./components/image-preview";
+export * from "./components/event-calendar";

@@ -1962,7 +1962,8 @@
       "title": "Form field",
       "root": "at-field",
       "modifiers": [
-        "required"
+        "required",
+        "ai"
       ],
       "elements": [
         "label",
@@ -2035,6 +2036,12 @@
             "type": "boolean",
             "required": false,
             "description": "Shows a decorative asterisk; also set `required` on the control."
+          },
+          {
+            "name": "ai",
+            "type": "boolean",
+            "required": false,
+            "description": "Filled in by AI (at-field--ai): drop it once a person edits the value. Pair it with an AILabel in the label row."
           }
         ],
         "extends": [
@@ -3507,7 +3514,7 @@
           },
           {
             "name": "icon",
-            "type": "\"id\" | \"layout-dashboard\" | \"robot\" | \"photo-video\" | \"playlist\" | \"calendar-month\" | \"inbox\" | \"device-desktop\" | \"devices\" | \"chart-bar\" | \"settings\" | \"user\" | \"users\" | \"building\" | \"history\" | \"search\" | \"plus\" | \"pencil\" | \"trash\" | \"download\" | \"upload\" | \"filter\" | \"dots-vertical\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"chevron-up\" | \"bell\" | \"x\" | \"check\" | \"info-circle\" | \"alert-triangle\" | \"alert-circle\" | \"circle-check\" | \"menu-2\" | \"eye\" | \"eye-off\" | \"send\" | \"player-stop\" | \"paperclip\" | \"copy\" | \"thumb-up\" | \"thumb-down\" | \"tool\" | \"file-text\" | \"table\" | \"file-type-pdf\" | \"file\" | \"dots\" | \"calendar-time\" | \"calendar-event\" | \"login-2\" | \"shield-check\" | \"mail\" | \"player-play\" | \"layout-sidebar-left-collapse\" | \"logout\" | \"sun\" | \"moon\" | \"grip-vertical\" | \"external-link\"",
+            "type": "\"id\" | \"layout-dashboard\" | \"robot\" | \"photo-video\" | \"playlist\" | \"calendar-month\" | \"inbox\" | \"device-desktop\" | \"devices\" | \"chart-bar\" | \"settings\" | \"user\" | \"users\" | \"building\" | \"history\" | \"search\" | \"plus\" | \"pencil\" | \"trash\" | \"download\" | \"upload\" | \"filter\" | \"dots-vertical\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"chevron-up\" | \"bell\" | \"x\" | \"check\" | \"info-circle\" | \"alert-triangle\" | \"alert-circle\" | \"circle-check\" | \"menu-2\" | \"eye\" | \"eye-off\" | \"send\" | \"player-stop\" | \"paperclip\" | \"copy\" | \"thumb-up\" | \"thumb-down\" | \"tool\" | \"file-text\" | \"table\" | \"file-type-pdf\" | \"file\" | \"dots\" | \"calendar-time\" | \"calendar-event\" | \"login-2\" | \"shield-check\" | \"mail\" | \"player-play\" | \"layout-sidebar-left-collapse\" | \"logout\" | \"sun\" | \"moon\" | \"grip-vertical\" | \"external-link\" | \"arrow-up\"",
             "required": false,
             "description": "Tabler icon before the text."
           },
@@ -4896,6 +4903,347 @@
         "companions": []
       }
     },
+    "back-to-top": {
+      "group": "navigation",
+      "title": "Back to top",
+      "root": "at-back-to-top",
+      "modifiers": [],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "custom",
+          "attr": "data-state",
+          "values": [
+            "visible"
+          ],
+          "meaning": "Shown (set by JS past two screens of scrolling; set it in markup to show it always)"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-back-to-top",
+          "requires": [
+            "aria-label"
+          ],
+          "message": "Back to top is an icon link: name it with aria-label (\"Lên đầu trang\")."
+        }
+      ],
+      "parents": [],
+      "behavior": "back-to-top",
+      "noJs": "With data-at-back-to-top the button needs JS (data-at-js-only) and stays hidden; people still have the Home key. Without that attribute it always shows.",
+      "files": {
+        "doc": "components/back-to-top.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "BackToTop"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "target",
+            "type": "string",
+            "required": false,
+            "description": "Id of the element to go back to (the page's first heading, with tabIndex={-1})."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": false,
+            "description": "Accessible name (default \"Lên đầu trang\")."
+          },
+          {
+            "name": "visible",
+            "type": "boolean",
+            "required": false,
+            "description": "Always show it (no scroll threshold, no JS needed)."
+          }
+        ],
+        "extends": [
+          "AnchorHTMLAttributes<HTMLAnchorElement>"
+        ],
+        "companions": []
+      }
+    },
+    "ai-label": {
+      "group": "feedback",
+      "title": "AI label",
+      "root": "at-ai-label",
+      "modifiers": [
+        "sm"
+      ],
+      "elements": [
+        "trigger"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-ai-label__trigger",
+          "requires": [
+            "aria-label"
+          ],
+          "message": "The AI label trigger needs aria-label, e.g. \"Nội dung do AI tạo: xem giải thích\"."
+        }
+      ],
+      "parents": [],
+      "behavior": "toggletip",
+      "noJs": "A native <details>: the explanation opens and closes on click without JS; with JS it is placed to stay on screen and closes on Esc or a click outside.",
+      "files": {
+        "doc": "components/ai-label.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "AILabel"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true,
+            "description": "What the AI did, when, and a reminder to check it."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\"",
+            "required": false,
+            "description": "16px pill for field labels and table cells."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": false,
+            "description": "Name of the pill (must start with \"Nội dung do AI\" or \"AI-generated\")."
+          },
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultOpen",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDetailsElement>, \"onToggle\">"
+        ],
+        "companions": []
+      }
+    },
+    "image-preview": {
+      "group": "data",
+      "title": "Image preview",
+      "root": "at-image-preview",
+      "modifiers": [],
+      "elements": [
+        "bar",
+        "count",
+        "stage",
+        "image",
+        "spinner",
+        "error",
+        "caption",
+        "original",
+        "prev",
+        "next"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": "[data-at-preview]:not(a[href])",
+          "requires": [],
+          "forbids": [
+            "data-at-preview"
+          ],
+          "message": "data-at-preview goes on the thumbnail's link to the original image (a.at-media__frame with href), so it still works without JS."
+        }
+      ],
+      "parents": [],
+      "behavior": "preview",
+      "noJs": "Each thumbnail frame is a link to the original file, so without JS a click opens the image itself.",
+      "files": {
+        "doc": "components/image-preview.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "ImagePreview"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "images",
+            "type": "ImagePreviewImage[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": false,
+            "description": "Controlled open."
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "index",
+            "type": "number",
+            "required": false,
+            "description": "Controlled image index (from 0)."
+          },
+          {
+            "name": "onIndexChange",
+            "type": "(index: number) => void",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [],
+        "companions": []
+      }
+    },
+    "event-calendar": {
+      "group": "data",
+      "title": "Event calendar",
+      "root": "at-event-calendar",
+      "modifiers": [],
+      "elements": [
+        "header",
+        "title",
+        "nav",
+        "grid",
+        "date",
+        "day-label",
+        "events",
+        "event",
+        "more",
+        "more-trigger",
+        "empty"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "missingStates": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Rendered on the server: month navigation is links (?month=YYYY-MM) and \"+N sự kiện\" is a <details> that opens natively. With JS the popover behavior closes it on an outside click or Esc.",
+      "files": {
+        "doc": "components/event-calendar.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "EventCalendar"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "month",
+            "type": "string",
+            "required": true,
+            "description": "\"YYYY-MM\"."
+          },
+          {
+            "name": "events",
+            "type": "CalendarEvent[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "today",
+            "type": "string",
+            "required": false,
+            "description": "\"YYYY-MM-DD\": gets aria-current=\"date\"; also the month of the \"Hôm nay\" link."
+          },
+          {
+            "name": "maxPerDay",
+            "type": "number",
+            "required": false,
+            "description": "Events listed in a day before \"+N sự kiện\" (default 3)."
+          },
+          {
+            "name": "labels",
+            "type": "EventCalendarLabels",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onMonthChange",
+            "type": "(month: string) => void",
+            "required": false,
+            "description": "Navigation becomes buttons calling this; without it they are ?month= links."
+          },
+          {
+            "name": "titleId",
+            "type": "string",
+            "required": false,
+            "description": "Id of the month title (default \"ec-<month>\")."
+          },
+          {
+            "name": "actions",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Extra content in the header after the navigation (e.g. a filter)."
+          },
+          {
+            "name": "eventProps",
+            "type": "(e: CalendarEvent) => AnchorHTMLAttributes<HTMLAnchorElement> & Record<`data-${string}`, string>",
+            "required": false,
+            "description": "Extra attributes for each event link (data attributes, target…)."
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLElement>, \"title\">"
+        ],
+        "companions": []
+      }
+    },
     "skip-link": {
       "group": "layout",
       "title": "Skip link",
@@ -6237,7 +6585,8 @@
           "basic.html",
           "states.html",
           "longtext.html",
-          "linked.html"
+          "linked.html",
+          "contained.html"
         ]
       },
       "react": {
@@ -6797,7 +7146,8 @@
         "sticky-header",
         "sticky-first-col",
         "sticky-last-col",
-        "resizable"
+        "resizable",
+        "choice"
       ],
       "elements": [
         "toolbar",
@@ -6813,7 +7163,8 @@
         "summary",
         "expand",
         "detail",
-        "resize"
+        "resize",
+        "choice"
       ],
       "freeElements": [],
       "extraClasses": [
@@ -6899,7 +7250,8 @@
           "num-tones.html",
           "summary.html",
           "expandable.html",
-          "resizable.html"
+          "resizable.html",
+          "choice.html"
         ]
       },
       "react": {
@@ -6924,7 +7276,8 @@
           "TableSub",
           "TableSummary",
           "TableExpandCell",
-          "TableDetailRow"
+          "TableDetailRow",
+          "TableChoiceCell"
         ],
         "client": true,
         "props": [
@@ -6963,6 +7316,12 @@
             "type": "boolean",
             "required": false,
             "description": "Columns (th with column) get a drag handle; widths can be remembered with DataTable persist."
+          },
+          {
+            "name": "choice",
+            "type": "boolean",
+            "required": false,
+            "description": "Pick one row: each row starts with a TableChoiceCell (Carbon structured list)."
           }
         ],
         "extends": [

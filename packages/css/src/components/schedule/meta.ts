@@ -23,11 +23,11 @@ export default defineComponent({
   "avoid": {
     "vi": [
       "Dòng sự kiện theo thứ tự (dùng timeline)",
-      "Lịch nhiều ngày dạng tháng (dùng lịch)"
+      "Lịch nhiều ngày dạng tháng (dùng event-calendar)"
     ],
     "en": [
       "An ordered list of events (use timeline)",
-      "Multi-day month views (use a calendar)"
+      "Multi-day month views (use event-calendar)"
     ]
   },
   "root": "at-schedule",

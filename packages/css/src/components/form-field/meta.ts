@@ -35,7 +35,8 @@ export default defineComponent({
     "The required asterisk is decorative; also set the required attribute."
   ],
   "modifiers": [
-    "required"
+    "required",
+    "ai"
   ],
   "elements": [
     "label",

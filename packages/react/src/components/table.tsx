@@ -44,10 +44,12 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
   stickyLastCol?: boolean;
   /** Columns (th with column) get a drag handle; widths can be remembered with DataTable persist. */
   resizable?: boolean;
+  /** Pick one row: each row starts with a TableChoiceCell (Carbon structured list). */
+  choice?: boolean;
 }
 /** 14px data table; rows become labelled cards under 768px (cells need `label`). */
-export function Table({ compact, noStack, stickyHeader, stickyFirstCol, stickyLastCol, resizable, className, ...rest }: TableProps) {
-  return <table className={cx("at-table", mods("at-table", { compact, "no-stack": noStack, "sticky-header": stickyHeader, "sticky-first-col": stickyFirstCol, "sticky-last-col": stickyLastCol, resizable }), className)} {...rest} />;
+export function Table({ compact, noStack, stickyHeader, stickyFirstCol, stickyLastCol, resizable, choice, className, ...rest }: TableProps) {
+  return <table className={cx("at-table", mods("at-table", { compact, "no-stack": noStack, "sticky-header": stickyHeader, "sticky-first-col": stickyFirstCol, "sticky-last-col": stickyLastCol, resizable, choice }), className)} {...rest} />;
 }
 export const TableCaption = part("", "caption", "TableCaption");
 export const TableHead = part("", "thead", "TableHead");
@@ -84,7 +86,7 @@ export function TableColumnsReset({ label }: { label: ReactNode }) {
 }
 
 /** empty: the one cell of an empty table's row (give it colSpan = the number of columns; it needs no label). */
-type Kind = "num" | "select" | "actions" | "empty";
+type Kind = "num" | "select" | "actions" | "empty" | "choice";
 const kindClass = (k?: Kind) => (k ? `at-table__${k}` : undefined);
 
 export interface TableHeaderCellProps extends ThHTMLAttributes<HTMLTableCellElement> {
@@ -169,5 +171,29 @@ export function TableDetailRow({ id, for: rowId, colSpan, className, children, .
     <tr className={cx("at-table__detail", className)} id={id} data-detail-for={rowId} {...rest}>
       <td colSpan={colSpan}>{children}</td>
     </tr>
+  );
+}
+
+export interface TableChoiceCellProps {
+  /** Radio group name (one per table). */
+  name: string;
+  value: string;
+  /** Names the row for screen readers, e.g. "Tiêu chuẩn". */
+  label: string;
+  defaultChecked?: boolean;
+  checked?: boolean;
+  onChange?: (value: string) => void;
+  /** Label shown when rows stack into cards (default "Chọn"). */
+  cellLabel?: string;
+}
+/** First cell of a choice table row: a radio whose label covers the row (spec 2026-12-18-components-3d-design.md §3). */
+export function TableChoiceCell({ name, value, label, defaultChecked, checked, onChange, cellLabel = "Chọn" }: TableChoiceCellProps) {
+  return (
+    <td className="at-table__choice" data-label={cellLabel}>
+      <label className="at-radio">
+        <input className="at-radio__input" type="radio" name={name} value={value} aria-label={label} defaultChecked={defaultChecked} checked={checked} onChange={onChange ? (e) => e.target.checked && onChange(value) : undefined} />
+        <span className="at-radio__box" />
+      </label>
+    </td>
   );
 }

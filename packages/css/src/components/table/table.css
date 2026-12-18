@@ -97,6 +97,13 @@
   color: var(--at-color-text-muted);
   text-align: center;
 }
+/* A visible caption keeps the browser's place and look even when a host CSS (Tabler: bottom, padded, muted) restyles caption. */
+.at-table caption {
+  caption-side: top;
+  padding: 0;
+  color: inherit;
+  text-align: center;
+}
 .at-table__select {
   width: var(--at-space-10);
 }
@@ -348,6 +355,42 @@
   outline-offset: -2px;
 }
 /* Phones: each row becomes a card; cells show their data-label. */
+/*
+ * Choice table (spec 2026-12-18-components-3d-design.md §3, Carbon structured list): pick one row with the radio in
+ * td.at-table__choice. The radio's label covers the row, so a click anywhere in it picks it; links and buttons in the
+ * row stay above that layer.
+ */
+.at-table__choice {
+  width: var(--at-space-10);
+}
+.at-table th.at-table__choice,
+.at-table td.at-table__choice {
+  padding-right: 0;
+}
+.at-table--choice tbody tr {
+  position: relative;
+}
+.at-table--choice .at-table__choice .at-radio {
+  position: static;
+  padding: 0;
+}
+.at-table--choice .at-table__choice .at-radio::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.at-table--choice tbody :is(a, button, input:not([type="radio"]), select, textarea, summary) {
+  position: relative;
+  z-index: 1;
+}
+.at-table--choice tbody tr:has(.at-table__choice input:checked) {
+  background-color: var(--at-color-surface-selected);
+}
+.at-table--choice tbody tr:has(.at-table__choice input:checked) > :first-child {
+  box-shadow: inset 2px 0 0 var(--at-color-primary);
+}
+
 @media (max-width: 767px) {
   .at-table:not(.at-table--no-stack) {
     border: 0;
@@ -419,7 +462,8 @@
     font-size: var(--at-font-size-xs);
     text-align: left;
   }
-  .at-table:not(.at-table--no-stack) td.at-table__select::before {
+  .at-table:not(.at-table--no-stack) td.at-table__select::before,
+  .at-table:not(.at-table--no-stack) td.at-table__choice::before {
     content: none;
   }
   .at-table:not(.at-table--no-stack) .at-table__resize {
@@ -433,6 +477,13 @@
     margin-bottom: 0;
     border-bottom-right-radius: 0;
     border-bottom-left-radius: 0;
+  }
+  /* A chosen card: its border turns primary instead of the 2px bar on the first cell. */
+  .at-table--choice:not(.at-table--no-stack) tbody tr:has(.at-table__choice input:checked) {
+    border-color: var(--at-color-primary);
+  }
+  .at-table--choice:not(.at-table--no-stack) tbody tr:has(.at-table__choice input:checked) > :first-child {
+    box-shadow: none;
   }
   .at-table:not(.at-table--no-stack) tbody tr.at-table__detail {
     padding: 0;

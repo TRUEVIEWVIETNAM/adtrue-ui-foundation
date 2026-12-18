@@ -21,10 +21,12 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "Khoảng ngày (dùng date-range-picker)"
+      "Khoảng ngày (dùng date-range-picker)",
+      "Xem chiến dịch theo tháng (dùng event-calendar)"
     ],
     "en": [
-      "A date range (use date-range-picker)"
+      "A date range (use date-range-picker)",
+      "Seeing campaigns across a month (use event-calendar)"
     ]
   },
   "root": "at-datepicker",

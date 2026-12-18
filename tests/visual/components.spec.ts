@@ -19,3 +19,17 @@ for (const c of components) {
     }
   }
 }
+
+// Image preview open on image 2 (spec 2026-12-18-components-3d-design.md §2): the dialog only exists once opened.
+for (const theme of ["light", "dark"] as const) {
+  for (const width of [360, 1280]) {
+    test(`@visual image-preview open ${theme} ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(harnessUrl("image-preview", "basic.html", { js: true, theme }));
+      await page.waitForSelector("main[data-ready]", { state: "attached" });
+      await page.locator("[data-at-preview]").nth(1).click();
+      await page.waitForFunction(() => document.querySelector("dialog.at-image-preview")?.getAttribute("data-state") === null);
+      await expect(page).toHaveScreenshot(`image-preview-open-${theme}-${width}.png`, { animations: "disabled", maxDiffPixelRatio: 0.002 });
+    });
+  }
+}

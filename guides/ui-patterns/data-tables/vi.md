@@ -64,6 +64,18 @@ Mọi link trang lặp lại bộ lọc (`?status=online&page=…`), nên chuy�
 
 ## Mở rộng
 
+### Hiện dữ liệu theo thời gian
+
+| Người dùng cần xem… | Dùng |
+|---|---|
+| danh sách dài, lọc và sắp xếp được (chiến dịch, nhật ký) | [Table](/components/table/) |
+| chiến dịch hay lịch phát theo ngày trong một tháng | [Event calendar](/components/event-calendar/) |
+| lịch phát theo giờ trong một ngày | [Schedule](/components/schedule/) |
+| chuỗi sự việc theo thứ tự (lịch sử thay đổi) | [Timeline](/components/timeline/) |
+
+- **Chọn một trong vài lựa chọn có nhiều cột (gói dịch vụ, cấu hình màn hình): dùng `at-table--choice` (Structured list).** Mỗi dòng bắt đầu bằng radio mang tên dòng, bấm đâu trên dòng cũng chọn; tối đa khoảng 10 dòng, nhiều hơn thì dùng bảng thường có chọn nhiều.
+- **Danh sách nằm trong thẻ có tiêu đề và nút: đặt `at-list` ngay trong `at-card--flush` (Contained list).** Tiêu đề thẻ đặt tên cho danh sách (`aria-labelledby`); với `--at-list-max-height` danh sách tự cuộn còn tiêu đề đứng yên.
+
 - **Loại cột foundation chưa có** (ảnh thu nhỏ, tiến độ theo hàng): đặt component có sẵn vào ô (`at-media` cỡ nhỏ, `at-progress`) và giữ `data-label`. Không thêm class ô mới.
 - **Nhiều thao tác theo hàng**: giữ thao tác dùng nhiều nhất là link chữ, phần còn lại cho vào `at-menu` (dropdown menu) với các mục `role="menuitem"`; mục phá huỷ dùng `at-menu__item--danger` và mở hộp xác nhận.
 - **Bảng rộng**: mặc định ẩn các cột ít dùng bằng nút ẩn hiện cột trong `at-table__toolbar`, thay vì để bảng cuộn ngang trên máy tính. Chỉ dùng `at-table--no-stack` cho bảng buộc phải giữ dạng lưới trên điện thoại (một lịch nhỏ), khi đó để `at-table-wrap` cuộn.

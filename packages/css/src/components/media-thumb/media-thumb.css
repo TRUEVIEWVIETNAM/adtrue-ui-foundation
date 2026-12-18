@@ -86,3 +86,13 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* A frame that is a link to the original (Image preview, spec 2026-12-18-components-3d-design.md §2). */
+.at-media__frame[href] {
+  display: block;
+  color: inherit;
+  cursor: zoom-in;
+}
+.at-media__frame[href]:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}

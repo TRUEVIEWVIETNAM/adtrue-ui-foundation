@@ -48,7 +48,7 @@ describe("component checks from the registry", () => {
   it("all component examples are clean", () => {
     const root = join(__dirname, "..", "..", "css", "src", "components");
     for (const c of readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory())) {
-      for (const f of readdirSync(join(root, c.name, "examples"))) {
+      for (const f of readdirSync(join(root, c.name, "examples")).filter((n) => n.endsWith(".html"))) {
         const file = join(root, c.name, "examples", f);
         expect(scanFile(file, readFileSync(file, "utf8")), file).toEqual([]);
       }

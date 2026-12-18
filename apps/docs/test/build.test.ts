@@ -192,6 +192,19 @@ describe("docs site build", () => {
     }
   });
 
+  it("batch 3d guides (spec 2026-12-18-components-3d §7): time views table, Back to top, AI content", () => {
+    const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+    for (const f of ["ui-patterns/data-tables", "vi/ui-patterns/data-tables"]) {
+      const tables = [...doc(f).querySelectorAll("main table")];
+      const timeTable = tables.find((t) => t.querySelector('a[href$="components/event-calendar/"]') && t.querySelector('a[href$="components/schedule/"]'));
+      expect(timeTable, `${f}: one table links Event calendar and Schedule`).toBeTruthy();
+      const html = doc(f).querySelector("main")!.innerHTML;
+      expect(html, f).toContain("at-table--choice");
+    }
+    for (const f of ["ui-patterns/overflow-content", "vi/ui-patterns/overflow-content"]) expect(doc(f).querySelector('main a[href$="components/back-to-top/"]'), f).not.toBeNull();
+    for (const f of ["foundations/content", "vi/foundations/content"]) expect(doc(f).querySelector('main a[href$="components/ai-label/"]'), f).not.toBeNull();
+  });
+
   it("Overflow content and Status indicators pages (spec 2026-12-17-missing-components §4.7–4.8): both locales, placed in the sidebar", () => {
     const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
     for (const [slug, title] of [["overflow-content", "Overflow content"], ["status-indicators", "Status indicators"]]) {

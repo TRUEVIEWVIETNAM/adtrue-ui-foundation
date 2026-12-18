@@ -18,6 +18,7 @@ dd/mm/yyyy date input with a calendar popup; weeks start on Monday.
 ## Do not use when
 
 - A date range (use date-range-picker)
+- Seeing campaigns across a month (use event-calendar)
 
 ## HTML
 
