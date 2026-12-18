@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readdirSync } from "node:fs";
-import { CATALOG, COMPONENT_GROUPS, type CatalogRow, GROUP_RECOMMENDED, GROUP_REQUIRED, STATE_SPECS, components as cssComponents, stateDebt, type ComponentMeta } from "@adtrue/css/registry";
+import { CATALOG, COMPONENT_GROUPS, type CatalogRow, GROUP_RECOMMENDED, GROUP_REQUIRED, STATE_SPECS, components as cssComponents, refNames, stateDebt, type ComponentMeta } from "@adtrue/css/registry";
 import { rules as lintRules, type Rule } from "@adtrue/lint";
 import { EXAMPLE_MARKER, KIND_DIR, SECTIONS, loadAllGuides, type Guide } from "@adtrue/guides";
 import type { TokenJson } from "@adtrue/tokens";
@@ -174,7 +174,13 @@ export const mantineUrl = (path: string) => `https://mantine.dev/${path}/`;
 
 function componentMd(c: ComponentMeta, examples: Record<string, string>, version: string, react?: AiInput["react"][string], shared?: Record<string, string>): string {
   const fence = (html: string) => ["```html", html.trim(), "```"].join("\n");
-  const out = [header(version), `# ${c.title.en}`, "", `Class root: \`${c.root}\` · group: ${c.group}${c.behavior ? ` · JS behavior: \`data-at-${c.behavior}\`` : ""}`, "",
+  const dc = c.deprecatedComponent;
+  const target = dc && cssComponents.find((x) => x.root === dc.map[c.root]);
+  const deprecatedLines = dc
+    ? [`Deprecated since ${dc.since}: use ${target ? `[${target.name}](./${target.name}.md)` : dc.map[c.root]} (${dc.use.en}). Existing markup still works; it leaves in a major version.`, "",
+       "| Old class | New class |", "| --- | --- |", ...Object.entries(dc.map).map(([a, b]) => `| \`${a}\` | \`${b}\` |`), ""]
+    : [];
+  const out = [header(version), `# ${c.title.en}`, "", ...deprecatedLines, `Class root: \`${c.root}\` · group: ${c.group}${c.behavior ? ` · JS behavior: \`data-at-${c.behavior}\`` : ""}`, "",
     ...(c.mantine ? [`Visual reference: Mantine [${mantineName(c.mantine)}](${mantineUrl(c.mantine)}) (look only; build with the AdTRUE classes on this page, never Mantine's).`, ""] : []),
     ...(equivalents(c) ? [`Equivalents: ${equivalents(c)}. See [Coverage](../foundations/coverage.md).`, ""] : []),
     "## Purpose", "", c.summary.en, "",
@@ -443,9 +449,9 @@ function tokensMd(input: AiInput): string {
 /** "Ant Popconfirm · Carbon — · Mantine Anchor" from refs + mantine (spec 2026-12-17-missing-components-design.md §1.1). */
 export function equivalents(c: ComponentMeta): string {
   const parts = [
-    c.refs?.ant && `Ant ${c.refs.ant}`,
-    c.refs?.carbon && `Carbon ${c.refs.carbon}`,
-    c.refs?.polaris && `Polaris ${c.refs.polaris}`,
+    c.refs?.ant && `Ant ${refNames(c.refs.ant).join(" / ")}`,
+    c.refs?.carbon && `Carbon ${refNames(c.refs.carbon).join(" / ")}`,
+    c.refs?.polaris && `Polaris ${refNames(c.refs.polaris).join(" / ")}`,
     c.mantine && `Mantine ${mantineName(c.mantine)}`,
   ].filter(Boolean);
   if (c.refs?.own) parts.push(`AdTRUE only: ${c.refs.own.en}`);
@@ -472,6 +478,18 @@ function coverageMd(input: AiInput): string {
     coverageIntro(CATALOG).page, "",
     "| Component | Source | Status | AdTRUE / reason |", "|---|---|---|---|",
     ...CATALOG.map((r) => `| ${r.name} | ${r.source} | ${r.status} | ${r.adtrue ? `[${r.adtrue}](../components/${r.adtrue}.md)` : r.reason?.en ?? ""} |`),
+    "",
+    // Spec 2026-12-18-own-components-review-design.md §4.
+    "## AdTRUE only", "", "Components with no Ant Design or Carbon equivalent, and why AdTRUE needs them.", "",
+    "| Component | Reason |", "|---|---|",
+    ...input.components.filter((c) => c.refs?.own).sort((a, b) => a.name.localeCompare(b.name)).map((c) => `| [${c.name}](../components/${c.name}.md) | ${c.refs!.own!.en} |`),
+    "",
+    "## Deprecated", "", "Kept for existing markup, replaced, and removed in a major version. Never use them in new work.", "",
+    "| Component | Since | Use instead |", "|---|---|---|",
+    ...input.components.filter((c) => c.deprecatedComponent).map((c) => {
+      const to = input.components.find((x) => x.root === c.deprecatedComponent!.map[c.root]);
+      return `| [${c.name}](../components/${c.name}.md) | ${c.deprecatedComponent!.since} | ${to ? `[${to.name}](../components/${to.name}.md)` : c.deprecatedComponent!.map[c.root]} |`;
+    }),
     ""];
   return out.join("\n");
 }

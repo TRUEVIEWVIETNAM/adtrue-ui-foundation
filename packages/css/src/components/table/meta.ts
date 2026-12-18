@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-table",
+  "refs": { "ant": ["Table", "Table (expandable rows)", "Table (column settings)", "Table (summary row)"], "carbon": ["Data table", "Structured list"] },
   "mantine": "core/table",
   "modifiers": [
     "compact",

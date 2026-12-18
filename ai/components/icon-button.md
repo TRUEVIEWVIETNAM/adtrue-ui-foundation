@@ -5,7 +5,7 @@ Class root: `at-icon-btn` · group: action
 
 Visual reference: Mantine [ActionIcon](https://mantine.dev/core/action-icon/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine ActionIcon. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant — · Carbon — · Mantine ActionIcon · AdTRUE only: An icon-only button with a required aria-label and a full touch target; in Ant and Carbon it is a Button option.. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

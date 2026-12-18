@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-indicator",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Chấm hoặc số nhỏ gắn lên góc một phần tử; gần Badge dạng count của Ant.", "en": "A dot or small count on the corner of an element; close to Ant's count Badge." } },
   "mantine": "core/indicator",
   "group": "data",
   "noJs": "Fully static.",

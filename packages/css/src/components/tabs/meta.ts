@@ -34,6 +34,7 @@ export default defineComponent({
     ]
   },
   "root": "at-tabs",
+  "refs": { "ant": "Tabs", "carbon": "Tabs" },
   "mantine": "core/tabs",
   "noJs": "Tabs are links (?tab=…); the server renders the active panel and marks the tab aria-current=\"page\".",
   "a11y": [

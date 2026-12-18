@@ -5,7 +5,7 @@ Class root: `at-pin-input` · group: input · JS behavior: `data-at-pin-input`
 
 Visual reference: Mantine [PinInput](https://mantine.dev/core/pin-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine PinInput. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Input.OTP · Carbon — · Mantine PinInput. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

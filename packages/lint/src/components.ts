@@ -328,8 +328,17 @@ function checkInlineEdit(document: Document, pos: (el: Element) => number, out: 
 /** Deprecated modifiers that a rule of their own already reports with a better fix. */
 const DEPRECATED_HANDLED = new Set(["at-tabs--pills"]);
 
-/** AT-DEPRECATED-01: a modifier listed in a component's `deprecated` (spec 2026-12-16-state-debt-design.md §9). */
+/**
+ * AT-DEPRECATED-01: a modifier listed in a component's `deprecated` (spec 2026-12-16-state-debt-design.md §9), or the root
+ * of a component with `deprecatedComponent` (spec 2026-12-18-own-components-review-design.md §3.2): one warning per root.
+ */
 function checkDeprecated(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const c of components) {
+    const dc = c.deprecatedComponent;
+    if (dc)
+      for (const el of document.querySelectorAll(`.${c.root}`))
+        out.push({ ruleId: "AT-DEPRECATED-01", offset: pos(el), message: `${c.root} is deprecated since ${dc.since}: ${dc.use.en}.` });
+  }
   for (const c of components)
     for (const d of c.deprecated ?? []) {
       const cls = `${c.root}--${d.modifier}`;

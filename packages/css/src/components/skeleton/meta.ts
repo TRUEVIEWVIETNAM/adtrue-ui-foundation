@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-skeleton",
+  "refs": { "ant": "Skeleton", "carbon": "Skeleton" },
   "mantine": "core/skeleton",
   "noJs": "Fully static.",
   "a11y": [

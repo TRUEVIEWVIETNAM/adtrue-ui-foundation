@@ -30,6 +30,7 @@ export default defineComponent({
     ]
   },
   "root": "at-grid",
+  "refs": { "ant": "Grid", "carbon": "—" },
   "mantine": "core/grid",
   "modifiers": [
     "cols-2",

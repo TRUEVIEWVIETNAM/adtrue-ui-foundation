@@ -5,7 +5,7 @@ Class root: `at-empty` · group: feedback
 
 Visual reference: Mantine [Paper](https://mantine.dev/core/paper/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Paper. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Empty · Carbon — · Mantine Paper. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

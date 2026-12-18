@@ -5,7 +5,7 @@ Class root: `at-fieldset` · group: input
 
 Visual reference: Mantine [Fieldset](https://mantine.dev/core/fieldset/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Fieldset. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant — · Carbon — · Mantine Fieldset · AdTRUE only: Groups form fields under a legend; Ant and Carbon use Form and FormGroup for this.. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

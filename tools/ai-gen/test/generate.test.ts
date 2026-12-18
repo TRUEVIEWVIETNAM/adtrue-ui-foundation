@@ -142,6 +142,20 @@ describe("coverage (spec 2026-12-17-missing-components-design §1.2)", () => {
     expect(md).toContain("| Calendar | ant | have | [event-calendar](../components/event-calendar.md) |");
     expect(md).toContain("| Tour | ant | dropped |");
     expect(md).toContain("| Mentions | ant | have | [mentions](../components/mentions.md) |");
+    // Coverage: AdTRUE only and Deprecated (spec 2026-12-18-own-components-review §4).
+    expect(md).toContain("## AdTRUE only");
+    expect(md).toMatch(/\| \[quick-filter\]\(\.\.\/components\/quick-filter\.md\) \| Filters a list/);
+    expect(md).toContain("## Deprecated");
+    expect(md).toContain("| [error-page](../components/error-page.md) | 1.22.0 | [result](../components/result.md) |");
+    // Deprecated component (spec 2026-12-18-own-components-review §3.2).
+    const ep = readFileSync(join(repo, "ai", "components", "error-page.md"), "utf8");
+    expect(ep).toMatch(/# Error page\n\nDeprecated since 1\.22\.0: use \[result\]\(\.\/result\.md\)/);
+    expect(ep).toContain("| `at-error-page__code` | `at-result__code` |");
+    const tree = readFileSync(join(repo, "ai", "decision-tree.md"), "utf8");
+    expect(tree).toContain("403 / 404 / 500 → [result](./components/result.md)");
+    expect(tree).not.toContain("components/error-page.md");
+    // One component, several Ant entries (spec 2026-12-18-own-components-review §2).
+    expect(readFileSync(join(repo, "ai", "components", "table.md"), "utf8")).toContain("Ant Table / Table (expandable rows)");
     expect(md).toContain("Step 3 is complete");
     expect(md).toContain("| Rate | ant | dropped |");
     expect(md).toMatch(/\| Steps \| ant \| have \| \[stepper\]\(\.\.\/components\/stepper\.md\) \|/);

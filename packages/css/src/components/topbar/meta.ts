@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-topbar",
+  "refs": { "ant": "—", "carbon": "UI shell header" },
   "elements": [
     "menu",
     "title",

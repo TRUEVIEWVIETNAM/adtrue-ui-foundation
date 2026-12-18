@@ -3,6 +3,8 @@
 
 Class root: `at-section-nav` · group: navigation · JS behavior: `data-at-section-nav`
 
+Equivalents: Ant Anchor · Carbon —. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 The table of contents of one long page or form (settings): a sticky column from 1024px, one row of links on phones.

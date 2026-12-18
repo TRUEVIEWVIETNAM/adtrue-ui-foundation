@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-pin-input",
+  "refs": { "ant": "Input.OTP", "carbon": "—" },
   "mantine": "core/pin-input",
   "group": "input",
   "noJs": "One field (.at-pin-input__single) with maxlength and autocomplete=\"one-time-code\" holds the whole code; with JS it is hidden and still submits the joined value.",

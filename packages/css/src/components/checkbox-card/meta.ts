@@ -17,6 +17,7 @@ export default defineComponent({
     en: ["A setting that applies at once (use switch)", "Long lists (use checkbox or multi-select)"],
   },
   root: "at-checkbox-card",
+  refs: { "ant": "—", "carbon": "—", "own": { "vi": "Lựa chọn nhiều dạng thẻ, mỗi thẻ có dòng mô tả; gần Selectable tile của Carbon.", "en": "Multiple choice as cards, each with a description line; close to Carbon's selectable tile." } },
   mantine: "core/checkbox",
   noJs: "Fully static: a native checkbox inside a label; the checked look comes from :has(:checked). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
   a11y: [

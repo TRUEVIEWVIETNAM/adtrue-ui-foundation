@@ -32,6 +32,7 @@ export default defineComponent({
     ]
   },
   "root": "at-shell",
+  "refs": { "ant": "Layout", "carbon": "UI shell right panel" },
   "mantine": "core/app-shell",
   "elements": [
     "sidebar",

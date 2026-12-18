@@ -5,7 +5,7 @@ Class root: `at-datetimepicker` · group: input · JS behavior: `data-at-datetim
 
 Visual reference: Mantine [DateTimePicker](https://mantine.dev/dates/date-time-picker/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine DateTimePicker. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant — · Carbon — · Mantine DateTimePicker · AdTRUE only: Date and time in one field for broadcast schedules; in Ant it is DatePicker with showTime.. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

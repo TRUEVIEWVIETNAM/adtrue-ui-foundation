@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-breadcrumb",
+  "refs": { "ant": "Breadcrumb", "carbon": "Breadcrumb" },
   "mantine": "core/breadcrumbs",
   "elements": [
     "list",

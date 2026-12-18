@@ -5,7 +5,7 @@ Class root: `at-pagination` · group: navigation
 
 Visual reference: Mantine [Pagination](https://mantine.dev/core/pagination/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Pagination. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Pagination · Carbon Pagination · Mantine Pagination. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

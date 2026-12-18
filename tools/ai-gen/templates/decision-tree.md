@@ -68,7 +68,7 @@ Answer the questions top to bottom; each leaf links to the component file.
 - A short task without leaving the page → [dialog](./components/dialog.md); details or quick edit beside a list → [drawer](./components/drawer.md)
 - Small floating content (filters, quick details) → [popover](./components/popover.md); details on hovering a link → [hover-card](./components/hover-card.md)
 - Loading: inside a button → busy [button](./components/button.md); a region's first load → [skeleton](./components/skeleton.md); an unknown short wait → [spinner](./components/spinner.md); a region reloading → [loading-overlay](./components/loading-overlay.md); known progress → [progress](./components/progress.md)
-- Nothing to show yet → [empty-state](./components/empty-state.md); 403 / 404 / 500 → [error-page](./components/error-page.md)
+- Nothing to show yet → [empty-state](./components/empty-state.md); 403 / 404 / 500 → [result](./components/result.md) with `at-result__code`
 
 ## Building an AI assistant UI
 

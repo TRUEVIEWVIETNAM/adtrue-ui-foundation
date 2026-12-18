@@ -3,6 +3,8 @@
 
 Class root: `at-composer` · group: agent · JS behavior: `data-at-composer`
 
+Equivalents: Ant — · Carbon — · AdTRUE only: The AI assistant's input with attachments and @ suggestions; Ant and Carbon have none.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Where the user writes to the assistant: auto-growing, Enter sends, Shift+Enter adds a line, Stop while the assistant answers, "/" command menu, attachments.

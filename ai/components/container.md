@@ -5,7 +5,7 @@ Class root: `at-container` · group: layout
 
 Visual reference: Mantine [Container](https://mantine.dev/core/container/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Container. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant — · Carbon — · Mantine Container · AdTRUE only: Caps content width on the AdTRUE grid; Ant and Carbon use their Grid for this.. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

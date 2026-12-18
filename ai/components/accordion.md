@@ -5,7 +5,7 @@ Class root: `at-accordion` · group: data · JS behavior: `data-at-accordion`
 
 Visual reference: Mantine [Accordion](https://mantine.dev/core/accordion/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Accordion. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Collapse · Carbon Accordion · Mantine Accordion. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

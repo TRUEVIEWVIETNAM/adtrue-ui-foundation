@@ -5,7 +5,7 @@ Class root: `at-popover` · group: overlay · JS behavior: `data-at-popover`
 
 Visual reference: Mantine [Popover](https://mantine.dev/core/popover/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Popover. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Popover · Carbon Popover · Mantine Popover. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

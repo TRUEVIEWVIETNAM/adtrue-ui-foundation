@@ -3,6 +3,8 @@
 
 Class root: `at-quick-filter` · group: navigation · JS behavior: `data-at-quick-filter`
 
+Equivalents: Ant — · Carbon — · AdTRUE only: Filters a list by one value with counts, more than 5 items; Segmented has no counts and at most 5 items, Tabs switch parts of a page rather than filter.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A row that picks one filter of a list, each item with its count (All 22 · Offline 20).

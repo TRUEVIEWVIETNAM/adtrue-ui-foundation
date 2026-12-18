@@ -5,7 +5,7 @@ Class root: `at-upload` · group: input · JS behavior: `data-at-upload`
 
 Visual reference: Mantine [FileInput](https://mantine.dev/core/file-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine FileInput. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Upload · Carbon File uploader · Mantine FileInput. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

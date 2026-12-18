@@ -5,7 +5,7 @@ Class root: `at-grid` · group: layout
 
 Visual reference: Mantine [Grid](https://mantine.dev/core/grid/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Grid. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Grid · Carbon — · Mantine Grid. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-spoiler",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Thu gọn đoạn nội dung dài kèm nút Xem thêm; gần Typography ellipsis expandable của Ant.", "en": "Collapses long content behind a Show more button; close to Ant's Typography ellipsis expandable." } },
   "mantine": "core/spoiler",
   "group": "data",
   "noJs": "<details>: the content hides behind the summary (\"Xem thêm\").",

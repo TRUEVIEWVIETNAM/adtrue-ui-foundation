@@ -5,7 +5,7 @@ Class root: `at-number-input` · group: input · JS behavior: `data-at-number-in
 
 Visual reference: Mantine [NumberInput](https://mantine.dev/core/number-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine NumberInput. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant InputNumber · Carbon Number input · Mantine NumberInput. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

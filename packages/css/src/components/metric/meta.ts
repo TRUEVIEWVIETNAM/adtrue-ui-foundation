@@ -29,6 +29,7 @@ export default defineComponent({
     ]
   },
   "root": "at-metric",
+  "refs": { "ant": "Statistic", "carbon": "—" },
   "group": "data",
   "noJs": "Fully static.",
   "a11y": [

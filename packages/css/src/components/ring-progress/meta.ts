@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-ring-progress",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Vòng tiến độ có số ở giữa cho tỉ lệ lấp đầy; gần Progress type circle của Ant.", "en": "A progress ring with a figure inside for fill rates; close to Ant's Progress type circle." } },
   "mantine": "core/ring-progress",
   "group": "feedback",
   "noJs": "Fully static SVG; the geometry comes from ringPath() in @adtrue/js.",

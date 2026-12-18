@@ -5,7 +5,7 @@ Class root: `at-scheme` · group: navigation · JS behavior: `data-at-scheme`
 
 Visual reference: Mantine [ColorSchemes](https://mantine.dev/theming/color-schemes/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine ColorSchemes. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant — · Carbon — · Mantine ColorSchemes · AdTRUE only: Light / Dark / System switch on the topbar; Ant and Carbon leave it to the app.. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

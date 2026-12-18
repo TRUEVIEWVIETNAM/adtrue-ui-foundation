@@ -30,6 +30,7 @@ export default defineComponent({
     ]
   },
   "root": "at-stack",
+  "refs": { "ant": ["Flex", "Space"], "carbon": "—" },
   "mantine": "core/stack",
   "modifiers": [
     "row",

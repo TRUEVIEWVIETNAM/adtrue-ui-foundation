@@ -5,7 +5,7 @@ Class root: `at-avatar` · group: data
 
 Visual reference: Mantine [Avatar](https://mantine.dev/core/avatar/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Avatar. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Avatar · Carbon — · Mantine Avatar. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

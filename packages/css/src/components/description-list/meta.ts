@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-dl",
+  "refs": { "ant": "Descriptions", "carbon": "—" },
   "mantine": "core/table",
   "noJs": "Fully static.",
   "a11y": [

@@ -3,6 +3,8 @@
 
 Class root: `at-status` · group: data
 
+Equivalents: Ant — · Carbon — · AdTRUE only: A dot with text, the default way to show status in tables; close to Ant's status Badge, while the AdTRUE Badge is a pill.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 An 8px dot with text: the default way to show status.

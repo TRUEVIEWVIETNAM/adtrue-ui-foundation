@@ -5,7 +5,7 @@ Class root: `at-loading-overlay` · group: feedback
 
 Visual reference: Mantine [LoadingOverlay](https://mantine.dev/core/loading-overlay/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine LoadingOverlay. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant — · Carbon — · Mantine LoadingOverlay · AdTRUE only: A loading layer over a block that already has content; close to Ant's Spin wrapping content.. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

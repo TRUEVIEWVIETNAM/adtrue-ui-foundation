@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-stepper",
+  "refs": { "ant": "Steps", "carbon": "Progress indicator" },
   "mantine": "core/stepper",
   "noJs": "Fully static.",
   "a11y": [],

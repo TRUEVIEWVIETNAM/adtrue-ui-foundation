@@ -3,6 +3,8 @@
 
 Class root: `at-topbar` · group: navigation
 
+Equivalents: Ant — · Carbon UI shell header. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 56px bar above the content: menu button (phones), company, search, account.

@@ -3,6 +3,8 @@
 
 Class root: `at-media` · group: data
 
+Equivalents: Ant — · Carbon — · AdTRUE only: A preview of an ad video or image in DOOH screen ratios, with its processing state.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Video or image preview in 16:9, square or portrait.

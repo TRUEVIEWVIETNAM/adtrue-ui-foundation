@@ -33,6 +33,7 @@ export default defineComponent({
     ]
   },
   "root": "at-chip",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Checkbox hoặc radio dạng viên thuốc cho vài lựa chọn ngắn; gần Tag.CheckableTag của Ant.", "en": "Pill-shaped checkbox or radio for a few short options; close to Ant's Tag.CheckableTag." } },
   "mantine": "core/chip",
   "group": "input",
   "noJs": "Fully static: a real checkbox or radio inside the label. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",

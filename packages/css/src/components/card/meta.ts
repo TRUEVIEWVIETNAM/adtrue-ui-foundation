@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-card",
+  "refs": { "ant": "Card", "carbon": "Tile" },
   "mantine": "core/card",
   "noJs": "Fully static.",
   "a11y": [

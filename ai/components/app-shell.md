@@ -5,7 +5,7 @@ Class root: `at-shell` · group: layout · JS behavior: `data-at-shell`
 
 Visual reference: Mantine [AppShell](https://mantine.dev/core/app-shell/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine AppShell. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Layout · Carbon UI shell right panel · Mantine AppShell. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

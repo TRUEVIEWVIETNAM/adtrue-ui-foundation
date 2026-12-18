@@ -26,6 +26,7 @@ export default defineComponent({
       "Few options (use select / radio)", "Options in several levels that people walk level by level (use cascader)"]
   },
   "root": "at-combobox",
+  "refs": { "ant": "AutoComplete", "carbon": "Combo box" },
   "mantine": "core/autocomplete",
   "a11y": [
     "With JS: role=combobox, aria-expanded, aria-controls, aria-activedescendant; options role=option.",

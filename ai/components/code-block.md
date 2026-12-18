@@ -5,7 +5,7 @@ Class root: `at-code` · group: agent · JS behavior: `data-at-copy`
 
 Visual reference: Mantine [CodeHighlight](https://mantine.dev/x/code-highlight/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine CodeHighlight. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant — · Carbon Code snippet · Mantine CodeHighlight. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

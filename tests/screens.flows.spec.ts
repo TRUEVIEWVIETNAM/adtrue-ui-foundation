@@ -95,9 +95,9 @@ test("media: thumbnails grid is 2 columns at 360 and at least 4 at 1280; dropzon
 for (const code of ["403", "404", "500"]) {
   test(`error page ${code}: status code, message and a way back home`, async ({ page }) => {
     await openScreen(page, `error-${code}.html`);
-    await expect(page.locator(".at-error-page__code")).toHaveText(code);
-    await expect(page.locator("h1.at-error-page__title")).not.toBeEmpty();
-    await expect(page.locator('.at-error-page__actions a[href="dashboard.html"]')).toHaveCount(1);
+    await expect(page.locator(".at-result__code")).toHaveText(code);
+    await expect(page.locator("h1.at-result__title")).not.toBeEmpty();
+    await expect(page.locator('.at-result__actions a[href="dashboard.html"]')).toHaveCount(1);
   });
 }
 

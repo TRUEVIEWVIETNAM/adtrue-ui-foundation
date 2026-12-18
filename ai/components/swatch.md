@@ -3,6 +3,8 @@
 
 Class root: `at-swatch` · group: input
 
+Equivalents: Ant — · Carbon — · AdTRUE only: Picks one of the 8 data category colors; a free color uses Color picker.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A row of round colour swatches that picks one colour (the eight category colours, or the stored colours of older data); native radios, each colour named for screen readers.

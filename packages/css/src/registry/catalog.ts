@@ -1,4 +1,4 @@
-import type { Bilingual, ComponentMeta } from "./types";
+import type { Bilingual, ComponentMeta, RefName } from "./types";
 
 /** One component of Ant Design or Carbon and where it stands in AdTRUE UI (spec 2026-12-17-missing-components-design.md §1.2). */
 export interface CatalogRow {
@@ -16,6 +16,7 @@ export const STEP3_COMPONENTS: readonly string[] = ["link", "text", "inline-load
 
 export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "Button", status: "have", adtrue: "button" },
+  { source: "ant", name: "FloatButton.BackTop", status: "have", adtrue: "back-to-top" },
   { source: "ant", name: "FloatButton", status: "dropped", reason: { vi: "Nút nổi kiểu app di động không hợp màn quản trị; nút lên đầu trang dùng Back to top.", en: "App-style floating buttons do not fit admin screens; use Back to top to return to the top." } },
   { source: "ant", name: "Typography.Text", status: "have", adtrue: "text" },
   { source: "ant", name: "Typography.Link", status: "have", adtrue: "link" },
@@ -149,6 +150,11 @@ export const CATALOG: CatalogRow[] = [
 ];
 
 /** Errors where the catalog and the registry disagree; [] when they match. */
+/** The names in one `refs` entry, as a list. */
+export function refNames(v: RefName | undefined): string[] {
+  return v === undefined ? [] : Array.isArray(v) ? v : [v];
+}
+
 export function validateCatalog(components: ComponentMeta[], catalog: CatalogRow[]): string[] {
   const byName = new Map(components.map((c) => [c.name, c]));
   const errors: string[] = [];
@@ -157,11 +163,11 @@ export function validateCatalog(components: ComponentMeta[], catalog: CatalogRow
     if (r.status === "have") {
       const c = r.adtrue ? byName.get(r.adtrue) : undefined;
       if (!c) errors.push(`${key}: "have" needs an existing adtrue component (got ${r.adtrue ?? "none"})`);
-      else if (c.refs?.[r.source] && c.refs[r.source] !== r.name) errors.push(`${key}: ${c.name}.refs.${r.source} is "${c.refs[r.source]}"`);
+      else if (c.refs?.[r.source] && !refNames(c.refs[r.source]).includes(r.name)) errors.push(`${key}: ${c.name}.refs.${r.source} is "${refNames(c.refs[r.source]).join(" / ")}"`);
     } else if (r.status === "dropped") {
       if (!r.reason) errors.push(`${key}: "dropped" needs a reason`);
     } else {
-      const c = components.find((x) => x.refs?.[r.source] === r.name);
+      const c = components.find((x) => refNames(x.refs?.[r.source]).includes(r.name));
       if (c) errors.push(`${key}: ${c.name} now exists; change the row to "have"`);
     }
   }

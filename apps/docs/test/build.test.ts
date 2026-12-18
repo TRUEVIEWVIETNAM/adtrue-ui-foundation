@@ -192,6 +192,45 @@ describe("docs site build", () => {
     }
   });
 
+  it("deprecated error-page (spec 2026-12-18-own-components-review §3.2, review focus 5)", () => {
+    for (const f of ["components/error-page", "vi/components/error-page"]) {
+      const d = parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+      expect(d.querySelector("h1")?.textContent?.trim(), f).toBe("Error page");
+      const warn = [...d.querySelectorAll(".at-alert--warning")].find((a) => a.querySelector('a[href$="components/result/"]'));
+      expect(warn, `${f}: a warning links to Result`).toBeTruthy();
+      expect(warn!.textContent, f).toContain("1.22.0");
+    }
+    const sidebar = JSON.parse(readFileSync(join(__dirname, "..", "src", "component-sidebar.json"), "utf8")) as { items: { link: string; badge?: { text: string } }[] }[];
+    const item = sidebar.flatMap((g) => g.items).find((i) => i.link === "/components/error-page/");
+    expect(item?.badge?.text).toBe("Deprecated");
+  });
+
+  it("Coverage lists AdTRUE-only and deprecated components (spec 2026-12-18-own-components-review §4)", () => {
+    for (const [f, own, dep] of [["foundations/coverage", "AdTRUE only", "Deprecated"], ["vi/foundations/coverage", "Riêng AdTRUE", "Đã bỏ"]] as const) {
+      const d = parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+      const table = (h: string) => {
+        const h2 = [...d.querySelectorAll("main h2")].find((x) => x.textContent?.trim() === h);
+        expect(h2, `${f}: h2 ${h}`).toBeTruthy();
+        let el = h2!.nextElementSibling;
+        while (el && !el.querySelector("table") && el.tagName !== "TABLE") el = el.nextElementSibling;
+        return el!;
+      };
+      const ownRow = [...table(own).querySelectorAll("tr")].find((tr) => tr.querySelector('a[href$="components/quick-filter/"]'));
+      expect(ownRow?.textContent, f).toContain("Segmented");
+      const depRow = [...table(dep).querySelectorAll("tr")].find((tr) => tr.querySelector('a[href$="components/error-page/"]'));
+      expect(depRow?.textContent, f).toContain("1.22.0");
+      expect(depRow?.querySelector('a[href$="components/result/"]'), f).toBeTruthy();
+    }
+  });
+
+  it("equivalents list every name of one system (spec 2026-12-18-own-components-review §2)", () => {
+    for (const f of ["components/dropdown-menu", "vi/components/dropdown-menu"]) {
+      const line = parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document.querySelector("[data-equivalents]")?.textContent ?? "";
+      expect(line, f).toContain("Menu buttons");
+      expect(line, f).toContain("Overflow menu");
+    }
+  });
+
   it("batch 3e guides (spec 2026-12-18-components-3e §4): Forms picks colors and mentions; Coverage says step 3 is done", () => {
     const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
     for (const f of ["ui-patterns/forms", "vi/ui-patterns/forms"]) {

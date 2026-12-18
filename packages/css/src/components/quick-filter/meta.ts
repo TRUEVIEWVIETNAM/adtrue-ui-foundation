@@ -35,6 +35,7 @@ export default defineComponent({
     ]
   },
   "root": "at-quick-filter",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Lọc danh sách theo một giá trị kèm số đếm, hơn 5 mục; Segmented không có số đếm và tối đa 5 mục, Tabs đổi phần của trang chứ không lọc.", "en": "Filters a list by one value with counts, more than 5 items; Segmented has no counts and at most 5 items, Tabs switch parts of a page rather than filter." } },
   "group": "navigation",
   "behavior": "quick-filter",
   "noJs": "Links work as plain links (each filter is a query of the page). The button form needs your own script or @adtrue/js to move aria-pressed; on phones the swipeable row does not bring the selected item into view.",

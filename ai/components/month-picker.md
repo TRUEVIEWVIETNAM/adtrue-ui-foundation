@@ -5,7 +5,7 @@ Class root: `at-monthpicker` · group: input · JS behavior: `data-at-monthpicke
 
 Visual reference: Mantine [MonthPickerInput](https://mantine.dev/dates/month-picker-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine MonthPickerInput. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant — · Carbon — · Mantine MonthPickerInput · AdTRUE only: Picks a month for reports; in Ant it is DatePicker with picker month.. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

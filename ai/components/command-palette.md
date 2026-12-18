@@ -5,7 +5,7 @@ Class root: `at-command` · group: navigation · JS behavior: `data-at-command`
 
 Visual reference: Mantine [Spotlight](https://mantine.dev/x/spotlight/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Spotlight. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant — · Carbon — · Mantine Spotlight · AdTRUE only: Quick search for every screen and command (⌘K); Ant and Carbon have none.. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

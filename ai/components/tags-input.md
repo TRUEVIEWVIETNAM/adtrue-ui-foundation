@@ -5,7 +5,7 @@ Class root: `at-tags-input` · group: input · JS behavior: `data-at-tags-input`
 
 Visual reference: Mantine [TagsInput](https://mantine.dev/core/tags-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine TagsInput. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant — · Carbon — · Mantine TagsInput · AdTRUE only: Free keywords typed into tags; close to Ant's Select in tags mode but without a list of options.. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

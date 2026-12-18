@@ -5,7 +5,7 @@ Class root: `at-field` · group: input
 
 Visual reference: Mantine [Input](https://mantine.dev/core/input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Input. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Form · Carbon Form · Mantine Input. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

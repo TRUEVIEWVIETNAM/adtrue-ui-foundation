@@ -5,7 +5,7 @@ Class root: `at-notification` · group: feedback · JS behavior: `data-at-notifi
 
 Visual reference: Mantine [Notification](https://mantine.dev/core/notification/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Notification. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Notification · Carbon — · Mantine Notification. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

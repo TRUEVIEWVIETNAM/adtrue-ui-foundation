@@ -3,6 +3,8 @@
 
 Class root: `at-form-actions` · group: input
 
+Equivalents: Ant — · Carbon — · AdTRUE only: The row of buttons ending a form, sticky for long forms; Ant and Carbon leave it to the app.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 The row of buttons that ends a form, aligned to the end; a sticky variant for long forms.

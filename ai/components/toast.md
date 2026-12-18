@@ -5,7 +5,7 @@ Class root: `at-toast` · group: feedback · JS behavior: `data-at-toast`
 
 Visual reference: Mantine [Notifications](https://mantine.dev/x/notifications/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Notifications. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Message · Carbon — · Mantine Notifications. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

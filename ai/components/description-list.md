@@ -5,7 +5,7 @@ Class root: `at-dl` · group: data
 
 Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Table. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Descriptions · Carbon — · Mantine Table. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

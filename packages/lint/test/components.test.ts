@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { components } from "@adtrue/css/registry";
 import { scanFile } from "../src/scan";
 
 const find = (file: string, html: string, id: string) => scanFile(file, html).filter((f) => f.ruleId === id);
@@ -50,7 +51,9 @@ describe("component checks from the registry", () => {
     for (const c of readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory())) {
       for (const f of readdirSync(join(root, c.name, "examples")).filter((n) => n.endsWith(".html"))) {
         const file = join(root, c.name, "examples", f);
-        expect(scanFile(file, readFileSync(file, "utf8")), file).toEqual([]);
+        // A deprecated component's own page still shows its old markup (spec 2026-12-18-own-components-review §3.2).
+        const own = components.find((x) => x.name === c.name)?.deprecatedComponent;
+        expect(scanFile(file, readFileSync(file, "utf8")).filter((x) => !(own && x.ruleId === "AT-DEPRECATED-01")), file).toEqual([]);
       }
     }
   });

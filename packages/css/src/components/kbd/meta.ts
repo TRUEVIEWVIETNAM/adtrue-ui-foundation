@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-kbd",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Hiện phím tắt (⌘K) trong chữ và tooltip; Ant và Carbon không có component riêng.", "en": "Shows a keyboard shortcut (⌘K) in text and tooltips; Ant and Carbon have no component for it." } },
   "mantine": "core/kbd",
   "group": "data",
   "noJs": "Fully static.",

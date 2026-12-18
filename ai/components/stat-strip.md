@@ -5,7 +5,7 @@ Class root: `at-stats` · group: data
 
 Visual reference: Mantine [Paper](https://mantine.dev/core/paper/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Paper. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant — · Carbon — · Mantine Paper · AdTRUE only: A row of headline figures in one frame, split by thin rules; one figure in a card uses Metric (Ant Statistic).. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

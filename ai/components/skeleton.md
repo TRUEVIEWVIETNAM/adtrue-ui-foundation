@@ -5,7 +5,7 @@ Class root: `at-skeleton` · group: feedback
 
 Visual reference: Mantine [Skeleton](https://mantine.dev/core/skeleton/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Skeleton. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Skeleton · Carbon Skeleton · Mantine Skeleton. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

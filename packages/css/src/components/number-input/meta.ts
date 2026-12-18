@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-number-input",
+  "refs": { "ant": "InputNumber", "carbon": "Number input" },
   "mantine": "core/number-input",
   "group": "input",
   "noJs": "Native <input type=\"number\"> with the browser's own spinner; the AdTRUE step buttons appear with JS.",

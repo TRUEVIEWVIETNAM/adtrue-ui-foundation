@@ -33,6 +33,7 @@ export default defineComponent({
     ]
   },
   "root": "at-preset",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Hàng giá trị điền sẵn cho ô của form (khoảng ngày, khung giờ, thứ); preset của Ant nằm trong ô chọn ngày.", "en": "A row of ready values for form fields (date ranges, time slots, weekdays); Ant's presets live inside the date picker." } },
   "group": "input",
   "behavior": "preset",
   "noJs": "Hidden without JS (data-at-js-only hidden): the buttons need a script to fill the fields, and the fields are still typed by hand. With @adtrue/js a click sets every field named in data-at-preset-values (through the picker when the field belongs to one), fires input and change on it, keeps focus on the button and emits at:apply { values }; aria-pressed follows whether the fields still hold the button's values.",

@@ -5,7 +5,7 @@ Class root: `at-ring-progress` · group: feedback
 
 Visual reference: Mantine [RingProgress](https://mantine.dev/core/ring-progress/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine RingProgress. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant — · Carbon — · Mantine RingProgress · AdTRUE only: A progress ring with a figure inside for fill rates; close to Ant's Progress type circle.. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

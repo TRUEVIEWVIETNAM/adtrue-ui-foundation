@@ -30,6 +30,7 @@ export default defineComponent({
     ]
   },
   "root": "at-attachment",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "File đính kèm trong ô nhập của trợ lý AI trước khi gửi.", "en": "A file attached in the AI assistant's composer before sending." } },
   "modifiers": [
     "image"
   ],

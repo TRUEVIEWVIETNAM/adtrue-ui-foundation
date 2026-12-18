@@ -3,6 +3,8 @@
 
 Class root: `at-drag-handle` · group: data
 
+Equivalents: Ant — · Carbon — · AdTRUE only: A handle to reorder rows that also works from the keyboard; Ant and Carbon leave it to drag-and-drop libraries.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A grip button to reorder rows of a table, list or tree.

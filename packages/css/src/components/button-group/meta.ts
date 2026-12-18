@@ -29,6 +29,7 @@ export default defineComponent({
     ]
   },
   "root": "at-btn-group",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Các nút liên quan đặt sát nhau; ở Ant và Carbon đây là cách dùng của Button (Space.Compact, ButtonSet).", "en": "Related buttons placed together; Ant and Carbon treat it as a Button layout (Space.Compact, ButtonSet)." } },
   "mantine": "core/button",
   "group": "action",
   "noJs": "Fully static (native control).",

@@ -5,7 +5,7 @@ Class root: `at-checkbox` · group: input
 
 Visual reference: Mantine [Checkbox](https://mantine.dev/core/checkbox/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Checkbox. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Checkbox · Carbon Checkbox · Mantine Checkbox. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

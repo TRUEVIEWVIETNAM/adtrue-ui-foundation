@@ -3,6 +3,8 @@
 
 Class root: `at-attachment` · group: agent
 
+Equivalents: Ant — · Carbon — · AdTRUE only: A file attached in the AI assistant's composer before sending.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A file attached to a question (in the composer or in a message): icon or thumbnail, name, size, upload progress, remove button.

@@ -29,6 +29,7 @@ export default defineComponent({
     ]
   },
   "root": "at-input",
+  "refs": { "ant": "Input", "carbon": "Text input" },
   "mantine": "core/text-input",
   "group": "input",
   "noJs": "Native control. Copy / reveal actions (data-at-copy, data-at-reveal) need @adtrue/js; mark them data-at-js-only hidden so they stay hidden without JS.",

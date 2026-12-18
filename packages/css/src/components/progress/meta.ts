@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-progress",
+  "refs": { "ant": "Progress", "carbon": "Progress bar" },
   "mantine": "core/progress",
   "noJs": "Fully static.",
   "a11y": [

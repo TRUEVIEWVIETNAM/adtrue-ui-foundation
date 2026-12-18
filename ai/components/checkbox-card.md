@@ -5,7 +5,7 @@ Class root: `at-checkbox-card` · group: input
 
 Visual reference: Mantine [Checkbox](https://mantine.dev/core/checkbox/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Checkbox. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant — · Carbon — · Mantine Checkbox · AdTRUE only: Multiple choice as cards, each with a description line; close to Carbon's selectable tile.. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

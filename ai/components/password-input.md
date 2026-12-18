@@ -5,7 +5,7 @@ Class root: `at-password-input` · group: input · JS behavior: `data-at-passwor
 
 Visual reference: Mantine [PasswordInput](https://mantine.dev/core/password-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine PasswordInput. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Input.Password · Carbon — · Mantine PasswordInput. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

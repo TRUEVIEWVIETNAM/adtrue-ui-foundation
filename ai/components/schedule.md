@@ -3,6 +3,8 @@
 
 Class root: `at-schedule` · group: data
 
+Equivalents: Ant — · Carbon — · AdTRUE only: DOOH broadcast schedule in 24-hour lanes; the Ant and Carbon calendars are month calendars.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A 24-hour timeline in lanes: each block is a playback slot placed by minute of the day.

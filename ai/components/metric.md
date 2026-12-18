@@ -3,6 +3,8 @@
 
 Class root: `at-metric` · group: data
 
+Equivalents: Ant Statistic · Carbon —. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 One large figure with its label, total and change, placed in a card body.

@@ -3,6 +3,8 @@
 
 Class root: `at-page-header` · group: layout
 
+Equivalents: Ant — · Carbon — · AdTRUE only: Page title with description and main actions on every screen; Ant's old PageHeader moved to Pro components.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 The h1 title, a short description and the page's main actions.

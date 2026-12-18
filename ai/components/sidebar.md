@@ -3,6 +3,8 @@
 
 Class root: `at-sidebar` · group: navigation
 
+Equivalents: Ant Menu · Carbon UI shell left panel. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 The navy main navigation that carries the AdTRUE identity.

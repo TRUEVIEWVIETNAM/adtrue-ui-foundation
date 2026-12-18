@@ -31,6 +31,7 @@ export default defineComponent({
     ]
   },
   "root": "at-schedule",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Lịch phát DOOH theo làn 24 giờ; lịch của Ant và Carbon là lịch tháng.", "en": "DOOH broadcast schedule in 24-hour lanes; the Ant and Carbon calendars are month calendars." } },
   "group": "data",
   "noJs": "Fully static: positions come from --at-start / --at-end (minutes, 0–1440) in the style attribute.",
   "a11y": [

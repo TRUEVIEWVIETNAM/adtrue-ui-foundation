@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-icon-btn",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Nút chỉ có icon, bắt buộc aria-label và vùng chạm đủ lớn; ở Ant và Carbon đây là một kiểu của Button.", "en": "An icon-only button with a required aria-label and a full touch target; in Ant and Carbon it is a Button option." } },
   "mantine": "core/action-icon",
   "group": "action",
   "noJs": "Fully static (native control).",

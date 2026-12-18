@@ -3,6 +3,8 @@
 
 Class root: `at-chart` · group: data
 
+Equivalents: Ant — · Carbon — · AdTRUE only: A chart frame on Chart.js with AdTRUE colors and type; Ant and Carbon keep charts in separate libraries (Ant Charts, Carbon Charts).. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Frame for charts: title, canvas, legend, empty state and the series palette 1–8 from tokens.

@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-textarea",
+  "refs": { "ant": "—", "carbon": "Text area" },
   "mantine": "core/textarea",
   "group": "input",
   "noJs": "Fully static (native control).",

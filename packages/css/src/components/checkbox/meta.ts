@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-checkbox",
+  "refs": { "ant": "Checkbox", "carbon": "Checkbox" },
   "mantine": "core/checkbox",
   "group": "input",
   "noJs": "Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",

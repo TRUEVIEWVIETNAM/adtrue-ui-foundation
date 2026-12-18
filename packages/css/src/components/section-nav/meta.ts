@@ -29,6 +29,7 @@ export default defineComponent({
     ]
   },
   "root": "at-section-nav",
+  "refs": { "ant": "Anchor", "carbon": "—" },
   "group": "navigation",
   "behavior": "section-nav",
   "noJs": "Plain anchor links: they jump to each section. Nothing is marked as current unless the server sets aria-current.",

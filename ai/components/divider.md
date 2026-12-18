@@ -5,7 +5,7 @@ Class root: `at-divider` · group: layout
 
 Visual reference: Mantine [Divider](https://mantine.dev/core/divider/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Divider. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Divider · Carbon — · Mantine Divider. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

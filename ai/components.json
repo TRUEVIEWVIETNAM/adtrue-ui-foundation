@@ -3715,6 +3715,7 @@
       ],
       "elements": [
         "icon",
+        "code",
         "title",
         "text",
         "actions",
@@ -3743,6 +3744,7 @@
           "basic.html",
           "states.html",
           "in-card.html",
+          "http-errors.html",
           "longtext.html"
         ]
       },
@@ -3770,6 +3772,12 @@
             "type": "IconSource",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "code",
+            "type": "string | number",
+            "required": false,
+            "description": "HTTP error code (403, 404, 500): shown big instead of the icon; the result becomes the error page."
           },
           {
             "name": "title",

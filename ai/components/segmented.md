@@ -5,7 +5,7 @@ Class root: `at-segmented` · group: input
 
 Visual reference: Mantine [SegmentedControl](https://mantine.dev/core/segmented-control/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine SegmentedControl. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Segmented · Carbon Content switcher · Mantine SegmentedControl. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

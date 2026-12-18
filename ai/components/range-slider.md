@@ -5,7 +5,7 @@ Class root: `at-range-slider` · group: input · JS behavior: `data-at-range-sli
 
 Visual reference: Mantine [RangeSlider](https://mantine.dev/core/range-slider/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine RangeSlider. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant — · Carbon — · Mantine RangeSlider · AdTRUE only: A slider with two thumbs for a range; in Ant it is Slider with range.. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

@@ -3,6 +3,8 @@
 
 Class root: `at-conversations` · group: agent
 
+Equivalents: Ant — · Carbon — · AdTRUE only: The list of chats with the AI assistant.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Past assistant conversations: title, time, the open one, delete button.

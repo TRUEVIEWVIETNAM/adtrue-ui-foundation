@@ -57,6 +57,31 @@
   gap: var(--at-space-2);
   margin-block-start: var(--at-space-2);
 }
+/*
+ * HTTP error page (spec 2026-12-18-own-components-review-design.md §3.1): a code replaces the icon and the result takes
+ * the whole page, the layout at-error-page had. The code is only used for a whole page, so no modifier is needed.
+ */
+.at-result__code {
+  margin: 0;
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-3xl);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-3xl);
+  font-feature-settings: "tnum" 1;
+}
+.at-result:has(> .at-result__code) {
+  box-sizing: border-box;
+  justify-content: center;
+  gap: var(--at-space-2);
+  min-height: 60vh;
+  padding: var(--at-space-12) var(--at-space-4);
+}
+.at-result:has(> .at-result__code) > .at-result__text {
+  max-width: 480px;
+}
+.at-result:has(> .at-result__code) > .at-result__actions {
+  margin-block-start: var(--at-space-4);
+}
 .at-result__extra {
   align-self: stretch;
   margin-block-start: var(--at-space-4);

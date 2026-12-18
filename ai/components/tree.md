@@ -5,7 +5,7 @@ Class root: `at-tree` · group: data · JS behavior: `data-at-tree`
 
 Visual reference: Mantine [Tree](https://mantine.dev/core/tree/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Tree. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Tree · Carbon Tree view · Mantine Tree. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

@@ -34,6 +34,7 @@ export default defineComponent({
     ]
   },
   "root": "at-segmented",
+  "refs": { "ant": "Segmented", "carbon": "Content switcher" },
   "mantine": "core/segmented-control",
   "noJs": "Fully static. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
   "a11y": [

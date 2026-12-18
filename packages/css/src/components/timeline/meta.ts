@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-timeline",
+  "refs": { "ant": "Timeline", "carbon": "—" },
   "mantine": "core/timeline",
   "noJs": "Fully static.",
   "a11y": [

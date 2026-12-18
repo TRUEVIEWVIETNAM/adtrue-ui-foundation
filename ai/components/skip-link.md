@@ -3,6 +3,8 @@
 
 Class root: `at-skip-link` · group: layout
 
+Equivalents: Ant — · Carbon — · AdTRUE only: "Skip to content" link for keyboard users; Carbon has it inside the UI shell, Ant has none.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 The first link of the page, shown only on keyboard focus, jumping straight to the main content.

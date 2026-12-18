@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-proposal",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Đề xuất thay đổi của trợ lý AI để người dùng duyệt hoặc bỏ.", "en": "A change the AI assistant proposes for the user to approve or discard." } },
   "elements": [
     "title",
     "reason",

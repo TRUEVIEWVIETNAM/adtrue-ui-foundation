@@ -30,6 +30,7 @@ export default defineComponent({
     ]
   },
   "root": "at-chat",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Khung trò chuyện với trợ lý AI của AdTRUE, ghép từ Message, Composer và Suggestions.", "en": "The chat with the AdTRUE AI assistant, built from Message, Composer and Suggestions." } },
   "modifiers": [
     "panel"
   ],

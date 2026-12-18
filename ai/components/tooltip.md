@@ -5,7 +5,7 @@ Class root: `at-tooltip` · group: overlay · JS behavior: `data-at-tooltip`
 
 Visual reference: Mantine [Tooltip](https://mantine.dev/core/tooltip/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Tooltip. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Tooltip · Carbon Tooltip · Mantine Tooltip. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-theme-icon",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Icon trong ô màu cho thẻ số liệu và danh sách; Ant và Carbon không có component riêng.", "en": "An icon in a tinted square for stat cards and lists; Ant and Carbon have no component for it." } },
   "mantine": "core/theme-icon",
   "group": "data",
   "noJs": "Fully static.",

@@ -5,7 +5,7 @@ Class root: `at-stepper` · group: navigation
 
 Visual reference: Mantine [Stepper](https://mantine.dev/core/stepper/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Stepper. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Steps · Carbon Progress indicator · Mantine Stepper. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

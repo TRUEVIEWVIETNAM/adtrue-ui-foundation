@@ -32,6 +32,7 @@ export default defineComponent({
     ]
   },
   "root": "at-scheme",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Nút đổi Sáng / Tối / Theo hệ thống trên topbar; Ant và Carbon để việc này cho ứng dụng.", "en": "Light / Dark / System switch on the topbar; Ant and Carbon leave it to the app." } },
   "mantine": "theming/color-schemes",
   "modifiers": [],
   "elements": [

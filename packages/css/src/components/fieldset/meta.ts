@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-fieldset",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Nhóm các ô của form kèm legend; Ant và Carbon dùng Form và FormGroup cho việc này.", "en": "Groups form fields under a legend; Ant and Carbon use Form and FormGroup for this." } },
   "mantine": "core/fieldset",
   "group": "input",
   "noJs": "Fully static.",

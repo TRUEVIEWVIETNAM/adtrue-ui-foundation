@@ -29,6 +29,7 @@ export default defineComponent({
     ]
   },
   "root": "at-range-slider",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Thanh kéo chọn một khoảng, hai núm; ở Ant đây là Slider range.", "en": "A slider with two thumbs for a range; in Ant it is Slider with range." } },
   "mantine": "core/range-slider",
   "group": "input",
   "noJs": "Two native range inputs, each with its own name and label; with JS they share one track and never cross. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",

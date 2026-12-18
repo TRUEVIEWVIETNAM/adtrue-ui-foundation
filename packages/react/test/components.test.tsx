@@ -772,6 +772,12 @@ describe("InlineLoading and Result (spec 2026-12-17-missing-components §4.3, §
     expect(renderToStaticMarkup(<InlineLoading status="success">Đã lưu</InlineLoading>)).toContain("at-icon-check");
     expect(renderToStaticMarkup(<InlineLoading status="error">Không lưu được</InlineLoading>)).toContain("at-icon-alert-circle");
   });
+  it("Result code: an error page shows the code and no icon (spec 2026-12-18-own-components-review §3.1)", () => {
+    const r = renderToStaticMarkup(<Result code={404} icon="alert-circle" title="Không tìm thấy trang" actions={<a className="at-btn" href="/">Về trang tổng quan</a>} />);
+    expect(r).toContain('<p class="at-result__code">404</p>');
+    expect(r).not.toContain("at-result__icon");
+    expect(r).toMatch(/<h1 class="at-result__title"/);
+  });
   it("Result: colour modifier, heading level, processing", () => {
     const r = renderToStaticMarkup(<Result color="success" icon="circle-check" title="Đã gửi duyệt" titleAs="h2" actions={<a className="at-btn" href="/">Về danh sách</a>} />);
     expect(r).toContain('class="at-result at-result--success"');

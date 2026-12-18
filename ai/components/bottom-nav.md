@@ -3,6 +3,8 @@
 
 Class root: `at-bottom-nav` · group: navigation
 
+Equivalents: Ant — · Carbon — · AdTRUE only: The bottom navigation bar on phones for the operations app; Ant and Carbon have none.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Main navigation on phones: up to five links fixed to the bottom edge, hidden from 768px.

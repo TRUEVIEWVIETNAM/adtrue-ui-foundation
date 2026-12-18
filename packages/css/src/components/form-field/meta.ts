@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-field",
+  "refs": { "ant": "Form", "carbon": "Form" },
   "mantine": "core/input",
   "group": "input",
   "noJs": "Fully static (native control).",

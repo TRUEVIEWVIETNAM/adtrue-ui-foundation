@@ -50,7 +50,7 @@ for (const [lang, dir, depth] of [["en", "components", 3], ["vi", "vi/components
 const sidebar = COMPONENT_GROUPS.map((g) => ({
   label: g.en,
   collapsed: false,
-  items: components.filter((c) => c.group === g.id).map((c) => ({ label: c.title.en, link: `/components/${c.name}/` })),
+  items: components.filter((c) => c.group === g.id).map((c) => ({ label: c.title.en, link: `/components/${c.name}/`, ...(c.deprecatedComponent ? { badge: { text: "Deprecated", variant: "caution" } } : {}) })),
 }));
 writeFileSync(join(docs, "..", "..", "component-sidebar.json"), JSON.stringify(sidebar, null, 2));
 console.log(`docs: ${components.length} component pages × 2 locales`);

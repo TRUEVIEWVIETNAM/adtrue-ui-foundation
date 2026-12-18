@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-tags-input",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Ô nhập nhiều từ khoá tự do thành thẻ; gần Select mode tags của Ant nhưng không cần danh sách gợi ý.", "en": "Free keywords typed into tags; close to Ant's Select in tags mode but without a list of options." } },
   "mantine": "core/tags-input",
   "group": "input",
   "noJs": "A text input with the comma-separated value; with JS it is hidden and kept in sync.",

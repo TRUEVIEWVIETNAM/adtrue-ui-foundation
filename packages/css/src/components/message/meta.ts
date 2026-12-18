@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-message",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Một tin nhắn trong khung trò chuyện với trợ lý AI của AdTRUE.", "en": "One message in the chat with the AdTRUE AI assistant." } },
   "modifiers": [
     "user",
     "assistant",

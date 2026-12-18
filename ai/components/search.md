@@ -5,7 +5,7 @@ Class root: `at-search` · group: input · JS behavior: `data-at-search`
 
 Visual reference: Mantine [TextInput](https://mantine.dev/core/text-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine TextInput. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant — · Carbon Search · Mantine TextInput. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

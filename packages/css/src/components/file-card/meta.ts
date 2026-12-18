@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-file-card",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "File trợ lý AI tạo ra hoặc nhận được, hiện trong tin nhắn.", "en": "A file the AI assistant made or received, shown in a message." } },
   "elements": [
     "icon",
     "text",

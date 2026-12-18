@@ -5,7 +5,7 @@ Class root: `at-radio-card` · group: input
 
 Visual reference: Mantine [Radio](https://mantine.dev/core/radio/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Radio. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant — · Carbon — · Mantine Radio · AdTRUE only: Single choice as cards, each with a description line; Ant and Carbon have none (Carbon's selectable tile is close).. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

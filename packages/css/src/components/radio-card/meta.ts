@@ -17,6 +17,7 @@ export default defineComponent({
     en: ["Short self-explanatory options (use radio)", "More than six options (use select)"],
   },
   root: "at-radio-card",
+  refs: { "ant": "—", "carbon": "—", "own": { "vi": "Lựa chọn một dạng thẻ, mỗi thẻ có dòng mô tả; Ant và Carbon không có (Carbon có Selectable tile gần giống).", "en": "Single choice as cards, each with a description line; Ant and Carbon have none (Carbon's selectable tile is close)." } },
   mantine: "core/radio",
   noJs: "Fully static: a native radio inside a label; the checked look comes from :has(:checked). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
   a11y: [

@@ -30,6 +30,7 @@ export default defineComponent({
     ]
   },
   "root": "at-stats",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Một hàng chỉ số tổng quan chung một khung, ngăn bằng đường kẻ; một số trong thẻ dùng Metric (Ant Statistic).", "en": "A row of headline figures in one frame, split by thin rules; one figure in a card uses Metric (Ant Statistic)." } },
   "mantine": "core/paper",
   "noJs": "Fully static.",
   "a11y": [

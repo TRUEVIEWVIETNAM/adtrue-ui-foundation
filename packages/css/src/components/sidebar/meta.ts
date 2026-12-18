@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-sidebar",
+  "refs": { "ant": "Menu", "carbon": "UI shell left panel" },
   "elements": [
     "brand",
     "logo",

@@ -25,6 +25,7 @@ export default defineComponent({
       "More than 15 options or search (use combobox)", "Options in several levels, picking one leaf (use cascader)"]
   },
   "root": "at-select",
+  "refs": { "ant": "Select", "carbon": ["Dropdown", "Select"] },
   "mantine": "core/native-select",
   "group": "input",
   "noJs": "Fully static (native control). A read-only select (aria-readonly=\"true\") needs @adtrue/js to block changes; without it, render the value as read-only text (at-input readonly).",

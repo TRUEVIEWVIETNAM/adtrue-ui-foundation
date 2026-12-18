@@ -30,6 +30,7 @@ export default defineComponent({
     ]
   },
   "root": "at-prose",
+  "refs": { "ant": "Typography.Paragraph", "carbon": "—" },
   "noJs": "Fully static.",
   "a11y": [
     "Headings inside answers start at h3 so they never outrank the page's h1/h2.",

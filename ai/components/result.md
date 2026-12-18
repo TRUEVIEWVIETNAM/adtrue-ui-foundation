@@ -14,10 +14,10 @@ The end of a flow: success, failure, warning or processing, with the next step.
 - After submitting for review, importing a file, exporting a report
 - An import that finished with skipped rows (the extra area lists them)
 - Long processing the person may leave
+- The 403, 404, 500 error page: at-result__code instead of the icon, an h1 title
 
 ## Do not use when
 
-- HTTP 403, 404, 500 errors (use error-page)
 - No data yet (use empty-state)
 - An error inside one block of a page (use alert)
 - Confirming a small change in place (use toast)
@@ -80,6 +80,29 @@ The end of a flow: success, failure, warning or processing, with the next step.
   <div class="at-result__actions"><a class="at-btn at-btn--filled" href="#">Xem danh sách màn hình</a><button class="at-btn" type="button">Nhập file khác</button></div>
 </div>
 </div></section>
+```
+
+### HTTP errors
+
+```html
+<section class="at-result" aria-labelledby="rs-403">
+  <p class="at-result__code">403</p>
+  <h1 class="at-result__title" id="rs-403">Bạn không có quyền xem trang này</h1>
+  <p class="at-result__text">Liên hệ quản trị viên công ty để được cấp quyền.</p>
+  <div class="at-result__actions"><a class="at-btn at-btn--filled" href="#">Về trang tổng quan</a></div>
+</section>
+<section class="at-result" aria-labelledby="rs-404">
+  <p class="at-result__code">404</p>
+  <h1 class="at-result__title" id="rs-404">Không tìm thấy trang</h1>
+  <p class="at-result__text">Đường dẫn có thể đã thay đổi hoặc trang đã bị xoá.</p>
+  <div class="at-result__actions"><a class="at-btn at-btn--filled" href="#">Về trang tổng quan</a></div>
+</section>
+<section class="at-result" aria-labelledby="rs-500">
+  <p class="at-result__code">500</p>
+  <h1 class="at-result__title" id="rs-500">Hệ thống đang gặp sự cố</h1>
+  <p class="at-result__text">Vui lòng thử lại sau ít phút.</p>
+  <div class="at-result__actions"><a class="at-btn at-btn--filled" href="#">Thử lại</a><a class="at-btn" href="#">Về trang tổng quan</a></div>
+</section>
 ```
 
 ## React
@@ -161,6 +184,30 @@ export default function Example() {
 }
 ```
 
+### HTTP errors (React)
+
+```tsx
+import { Result } from "@adtrue/react";
+
+const home = <a className="at-btn at-btn--filled" href="#">Về trang tổng quan</a>;
+
+export default function Example() {
+  return (
+    <>
+      <Result code={403} title="Bạn không có quyền xem trang này" titleId="rs-403" aria-labelledby="rs-403" actions={home}>
+        Liên hệ quản trị viên công ty để được cấp quyền.
+      </Result>
+      <Result code={404} title="Không tìm thấy trang" titleId="rs-404" aria-labelledby="rs-404" actions={home}>
+        Đường dẫn có thể đã thay đổi hoặc trang đã bị xoá.
+      </Result>
+      <Result code={500} title="Hệ thống đang gặp sự cố" titleId="rs-500" aria-labelledby="rs-500" actions={<><a className="at-btn at-btn--filled" href="#">Thử lại</a><a className="at-btn" href="#">Về trang tổng quan</a></>}>
+        Vui lòng thử lại sau ít phút.
+      </Result>
+    </>
+  );
+}
+```
+
 ### Props of `Result`
 
 | Prop | Type | Required | Description |
@@ -168,6 +215,7 @@ export default function Example() {
 | `color` | `"info" \| "success" \| "warning" \| "danger"` | no |  |
 | `processing` | `boolean` | no | Shows a spinner in the icon slot and role="status"; no colour. |
 | `icon` | `IconSource` | no |  |
+| `code` | `string \| number` | no | HTTP error code (403, 404, 500): shown big instead of the icon; the result becomes the error page. |
 | `title` | `ReactNode` | yes |  |
 | `titleAs` | `"h1" \| "h2" \| "h3"` | no | h1 when the result is the whole page (default), h2 / h3 inside a card. |
 | `titleId` | `string` | no | Id of the title, e.g. for aria-labelledby on the section. |
@@ -180,7 +228,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underl
 ## Variants
 
 - Modifiers: `at-result--success`, `at-result--danger`, `at-result--warning`, `at-result--info`
-- Elements: `at-result__icon`, `at-result__title`, `at-result__text`, `at-result__actions`, `at-result__extra`
+- Elements: `at-result__icon`, `at-result__code`, `at-result__title`, `at-result__text`, `at-result__actions`, `at-result__extra`
 
 ## States
 

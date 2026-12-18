@@ -24,6 +24,11 @@ describe("component registry", () => {
     expect(folders.sort()).toEqual([...names].sort());
   });
 
+  it("validateRegistry needs both languages in deprecatedComponent (spec 2026-12-18-own-components-review §3.2)", () => {
+    const c = { ...components.find((x) => x.name === "result")!, deprecatedComponent: { since: "1.22.0", use: { vi: "dùng x", en: "" }, map: {} } };
+    expect(validateRegistry([c], css, readExample).join("\n")).toContain("deprecatedComponent");
+  });
+
   it("validateRegistry reports no errors", () => {
     expect(validateRegistry(components, css, readExample)).toEqual([]);
   });
@@ -53,7 +58,9 @@ describe("component registry", () => {
       for (const ex of c.examples) {
         const file = join(src, c.name, "examples", ex.file);
         expect(existsSync(file), file).toBe(true);
-        expect(scanFile(file, readFileSync(file, "utf8")), file).toEqual([]);
+        // A deprecated component's own examples keep their old markup (spec 2026-12-18-own-components-review §3.2).
+        const found = scanFile(file, readFileSync(file, "utf8")).filter((x) => !(c.deprecatedComponent && x.ruleId === "AT-DEPRECATED-01"));
+        expect(found, file).toEqual([]);
       }
     }
   });

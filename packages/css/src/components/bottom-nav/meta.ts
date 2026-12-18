@@ -17,6 +17,7 @@ export default defineComponent({
     en: ["More than five items (use the app shell drawer)", "On desktop (the sidebar does this)", "Actions on the page (use buttons)"],
   },
   root: "at-bottom-nav",
+  refs: { "ant": "—", "carbon": "—", "own": { "vi": "Thanh điều hướng dưới đáy màn hình điện thoại cho ứng dụng vận hành; Ant và Carbon không có.", "en": "The bottom navigation bar on phones for the operations app; Ant and Carbon have none." } },
   noJs: "Fully static: plain links; the current page carries aria-current=\"page\".",
   a11y: [
     "A <nav> with an aria-label.",

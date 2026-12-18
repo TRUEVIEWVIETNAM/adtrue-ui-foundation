@@ -5,7 +5,7 @@ Class root: `at-timepicker` · group: input · JS behavior: `data-at-timepicker`
 
 Visual reference: Mantine [TimePicker](https://mantine.dev/dates/time-picker/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine TimePicker. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant TimePicker · Carbon Time picker · Mantine TimePicker. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

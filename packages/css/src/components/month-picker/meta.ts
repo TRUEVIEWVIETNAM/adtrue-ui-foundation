@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-monthpicker",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Chọn tháng cho báo cáo; ở Ant đây là DatePicker picker month.", "en": "Picks a month for reports; in Ant it is DatePicker with picker month." } },
   "mantine": "dates/month-picker-input",
   "group": "input",
   "noJs": "<input type=\"month\"> where supported; the value is yyyy-mm. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.",

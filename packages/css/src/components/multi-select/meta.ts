@@ -32,6 +32,7 @@ export default defineComponent({
     ]
   },
   "root": "at-multiselect",
+  "refs": { "ant": "Select (multiple)", "carbon": "Multiselect" },
   "mantine": "core/multi-select",
   "a11y": [
     "With JS: input role=combobox; listbox aria-multiselectable=true; tags have remove buttons."

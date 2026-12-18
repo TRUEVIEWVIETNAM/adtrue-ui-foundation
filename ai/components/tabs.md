@@ -5,7 +5,7 @@ Class root: `at-tabs` · group: navigation · JS behavior: `data-at-tabs`
 
 Visual reference: Mantine [Tabs](https://mantine.dev/core/tabs/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Tabs. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Tabs · Carbon Tabs · Mantine Tabs. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

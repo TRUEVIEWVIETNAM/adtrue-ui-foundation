@@ -5,7 +5,7 @@ Class root: `at-select` · group: input
 
 Visual reference: Mantine [NativeSelect](https://mantine.dev/core/native-select/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine NativeSelect. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Select · Carbon Dropdown / Select · Mantine NativeSelect. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

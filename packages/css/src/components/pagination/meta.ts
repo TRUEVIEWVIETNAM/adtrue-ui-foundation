@@ -30,6 +30,7 @@ export default defineComponent({
     ]
   },
   "root": "at-pagination",
+  "refs": { "ant": "Pagination", "carbon": "Pagination" },
   "mantine": "core/pagination",
   "noJs": "Fully static.",
   "a11y": [

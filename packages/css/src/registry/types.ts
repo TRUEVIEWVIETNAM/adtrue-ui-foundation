@@ -48,6 +48,9 @@ export interface ComponentState {
   meaning: string;
 }
 
+/** One equivalent name, or several when one AdTRUE component covers several entries. */
+export type RefName = string | string[];
+
 export interface ComponentMeta {
   /** kebab-case, also the folder name */
   name: string;
@@ -80,9 +83,12 @@ export interface ComponentMeta {
   behavior?: string;
   /**
    * Equivalent component in other systems (spec 2026-12-17-missing-components-design.md §1.1); "—" = looked, none.
-   * Mantine stays in `mantine`. Required for components added from step 3 (catalog.ts STEP3_COMPONENTS).
+   * Mantine stays in `mantine`. A list when one AdTRUE component covers several entries of that system. `own` says why
+   * AdTRUE needs it when neither Carbon nor Ant has one (spec 2026-12-18-own-components-review-design.md §2).
    */
-  refs?: { carbon?: string; ant?: string; polaris?: string; own?: Bilingual };
+  refs?: { carbon?: RefName; ant?: RefName; polaris?: RefName; own?: Bilingual };
+  /** The whole component is kept for existing markup but replaced (spec 2026-12-18-own-components-review-design.md §3.2). */
+  deprecatedComponent?: { since: string; use: Bilingual; /** old class → new class */ map: Record<string, string> };
   /** Matching Mantine page after https://mantine.dev/ (e.g. "core/button"): the visual reference, never a dependency. */
   mantine?: string;
   /** English: what works without JavaScript. */

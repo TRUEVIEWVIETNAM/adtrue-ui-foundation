@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-datetimepicker",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Chọn ngày kèm giờ trong một ô cho lịch phát; ở Ant đây là DatePicker showTime.", "en": "Date and time in one field for broadcast schedules; in Ant it is DatePicker with showTime." } },
   "mantine": "dates/date-time-picker",
   "group": "input",
   "noJs": "<input type=\"datetime-local\"> with the browser's own picker; the value is ISO yyyy-mm-ddTHH:mm. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.",

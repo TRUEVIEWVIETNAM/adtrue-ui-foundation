@@ -3,6 +3,8 @@
 
 Class root: `at-preset` · group: input · JS behavior: `data-at-preset`
 
+Equivalents: Ant — · Carbon — · AdTRUE only: A row of ready values for form fields (date ranges, time slots, weekdays); Ant's presets live inside the date picker.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A row of buttons that fill one or more form fields with a common value ("7 ngày tới", "Sáng", "T2–T6").

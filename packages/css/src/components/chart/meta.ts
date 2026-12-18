@@ -30,6 +30,7 @@ export default defineComponent({
     ]
   },
   "root": "at-chart",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Khung biểu đồ dùng Chart.js với màu và chữ của AdTRUE; Ant và Carbon để biểu đồ cho thư viện riêng (Ant Charts, Carbon Charts).", "en": "A chart frame on Chart.js with AdTRUE colors and type; Ant and Carbon keep charts in separate libraries (Ant Charts, Carbon Charts)." } },
   "elements": [
     "header",
     "title",

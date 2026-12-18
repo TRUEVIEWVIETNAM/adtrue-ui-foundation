@@ -11,7 +11,7 @@ The order is always the same: build the screen so it works with HTML and a serve
 | JavaScript | Navigation, menus, tabs, dialogs, forms | `:target` drawer, `<details>` menus, link tabs, dialog route (`<dialog open>` in the page), plain forms |
 | A control that truly needs JavaScript | The rest of the page; the control is not shown | `data-at-js-only` with `hidden` |
 | The network, or one request | What was already loaded; the failed part says so | `at-alert` with a retry, values shown as "—" |
-| A permission | Everything the role may see; the forbidden page explains why | `at-error-page` (403) |
+| A permission | Everything the role may see; the forbidden page explains why | `at-result` with `at-result__code` (403) |
 | Part of the data | The parts that loaded | Per-widget message instead of a whole-page error |
 
 ## Rules
@@ -59,7 +59,7 @@ Tabs as buttons with no URL: without JavaScript the other panels can never be re
 
 <!-- example: offline -->
 
-- **Missing permission.** A whole page people may not see renders `at-error-page` with code 403, a title that names what they cannot see, and who can grant access. Inside a page, hide actions the role cannot take instead of disabling them without a reason; if the role can see that the action exists, keep it disabled with a hint that says why.
+- **Missing permission.** A whole page people may not see renders [Result](/components/result/) with `at-result__code` 403, a title that names what they cannot see, and who can grant access. Inside a page, hide actions the role cannot take instead of disabling them without a reason; if the role can see that the action exists, keep it disabled with a hint that says why.
 
 <!-- example: forbidden -->
 

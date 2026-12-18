@@ -3,6 +3,8 @@
 
 Class root: `at-chat` · group: agent · JS behavior: `data-at-chat`
 
+Equivalents: Ant — · Carbon — · AdTRUE only: The chat with the AdTRUE AI assistant, built from Message, Composer and Suggestions.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 The assistant conversation: header, message log, composer, note. As a page, or as a panel inside a drawer opened by a floating button.

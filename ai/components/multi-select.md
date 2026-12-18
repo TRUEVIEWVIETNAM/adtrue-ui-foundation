@@ -5,7 +5,7 @@ Class root: `at-multiselect` · group: input · JS behavior: `data-at-multiselec
 
 Visual reference: Mantine [MultiSelect](https://mantine.dev/core/multi-select/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine MultiSelect. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Select (multiple) · Carbon Multiselect · Mantine MultiSelect. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

@@ -3,6 +3,8 @@
 
 Class root: `at-message` · group: agent
 
+Equivalents: Ant — · Carbon — · AdTRUE only: One message in the chat with the AdTRUE AI assistant.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 One message in an assistant conversation: user, assistant or system; with streaming and error states.

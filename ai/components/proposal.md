@@ -3,6 +3,8 @@
 
 Class root: `at-proposal` · group: agent
 
+Equivalents: Ant — · Carbon — · AdTRUE only: A change the AI assistant proposes for the user to approve or discard.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 The assistant proposes a change that needs human approval (create a schedule, send a command to screens): reason, scope, Approve / Skip, outcome.

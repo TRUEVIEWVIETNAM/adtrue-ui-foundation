@@ -29,6 +29,7 @@ export default defineComponent({
     ]
   },
   "root": "at-swatch",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Chọn một trong 8 màu phân loại dữ liệu; màu tự do dùng Color picker.", "en": "Picks one of the 8 data category colors; a free color uses Color picker." } },
   "group": "input",
   "noJs": "Fully static: native radios, arrow keys move the choice. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
   "a11y": [

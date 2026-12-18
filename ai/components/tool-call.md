@@ -3,6 +3,8 @@
 
 Class root: `at-tool-call` · group: agent
 
+Equivalents: Ant — · Carbon — · AdTRUE only: A step where the AI assistant calls a tool, with status and result, in the chat.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 One step where the assistant calls a tool, as a plain line: status icon, readable name, tool name, duration; expands to show input and output.

@@ -48,3 +48,15 @@ for (const theme of ["light", "dark"] as const) {
     });
   }
 }
+
+// Result as the 403 / 404 / 500 page (spec 2026-12-18-own-components-review-design.md §3.1).
+for (const theme of ["light", "dark"] as const) {
+  for (const width of [360, 1280]) {
+    test(`@visual result http-errors ${theme} ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(harnessUrl("result", "http-errors.html", { js: true, theme }));
+      await page.waitForSelector("main[data-ready]", { state: "attached" });
+      await expect(page).toHaveScreenshot(`result-http-errors-${theme}-${width}.png`, { fullPage: true, animations: "disabled", maxDiffPixelRatio: 0.002 });
+    });
+  }
+}

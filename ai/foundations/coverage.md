@@ -6,6 +6,7 @@ Every Ant Design and Carbon component and where it stands in AdTRUE UI. Before b
 | Component | Source | Status | AdTRUE / reason |
 |---|---|---|---|
 | Button | ant | have | [button](../components/button.md) |
+| FloatButton.BackTop | ant | have | [back-to-top](../components/back-to-top.md) |
 | FloatButton | ant | dropped | App-style floating buttons do not fit admin screens; use Back to top to return to the top. |
 | Typography.Text | ant | have | [text](../components/text.md) |
 | Typography.Link | ant | have | [link](../components/link.md) |
@@ -136,3 +137,64 @@ Every Ant Design and Carbon component and where it stands in AdTRUE UI. Before b
 | UI shell header | carbon | have | [topbar](../components/topbar.md) |
 | UI shell left panel | carbon | have | [sidebar](../components/sidebar.md) |
 | UI shell right panel | carbon | have | [app-shell](../components/app-shell.md) |
+
+## AdTRUE only
+
+Components with no Ant Design or Carbon equivalent, and why AdTRUE needs them.
+
+| Component | Reason |
+|---|---|
+| [attachment](../components/attachment.md) | A file attached in the AI assistant's composer before sending. |
+| [auth-layout](../components/auth-layout.md) | The AdTRUE sign-in layout; Ant and Carbon have none. |
+| [bottom-nav](../components/bottom-nav.md) | The bottom navigation bar on phones for the operations app; Ant and Carbon have none. |
+| [button-group](../components/button-group.md) | Related buttons placed together; Ant and Carbon treat it as a Button layout (Space.Compact, ButtonSet). |
+| [chart](../components/chart.md) | A chart frame on Chart.js with AdTRUE colors and type; Ant and Carbon keep charts in separate libraries (Ant Charts, Carbon Charts). |
+| [chat](../components/chat.md) | The chat with the AdTRUE AI assistant, built from Message, Composer and Suggestions. |
+| [checkbox-card](../components/checkbox-card.md) | Multiple choice as cards, each with a description line; close to Carbon's selectable tile. |
+| [chip](../components/chip.md) | Pill-shaped checkbox or radio for a few short options; close to Ant's Tag.CheckableTag. |
+| [color-scheme](../components/color-scheme.md) | Light / Dark / System switch on the topbar; Ant and Carbon leave it to the app. |
+| [command-palette](../components/command-palette.md) | Quick search for every screen and command (⌘K); Ant and Carbon have none. |
+| [composer](../components/composer.md) | The AI assistant's input with attachments and @ suggestions; Ant and Carbon have none. |
+| [confirm](../components/confirm.md) | Asks before an action that is hard to undo; in Ant it is Modal.confirm, in Carbon a danger Modal. |
+| [container](../components/container.md) | Caps content width on the AdTRUE grid; Ant and Carbon use their Grid for this. |
+| [conversation-list](../components/conversation-list.md) | The list of chats with the AI assistant. |
+| [date-time-picker](../components/date-time-picker.md) | Date and time in one field for broadcast schedules; in Ant it is DatePicker with showTime. |
+| [drag-handle](../components/drag-handle.md) | A handle to reorder rows that also works from the keyboard; Ant and Carbon leave it to drag-and-drop libraries. |
+| [error-page](../components/error-page.md) | The 403, 404, 500 page; replaced by Result with an error code (Ant Result). |
+| [feedback](../components/feedback.md) | Thumbs up / down and comments on an AI assistant answer. |
+| [fieldset](../components/fieldset.md) | Groups form fields under a legend; Ant and Carbon use Form and FormGroup for this. |
+| [file-card](../components/file-card.md) | A file the AI assistant made or received, shown in a message. |
+| [form-actions](../components/form-actions.md) | The row of buttons ending a form, sticky for long forms; Ant and Carbon leave it to the app. |
+| [hover-card](../components/hover-card.md) | A quick preview card on hovering a screen or person name; close to Ant's hover Popover. |
+| [icon-button](../components/icon-button.md) | An icon-only button with a required aria-label and a full touch target; in Ant and Carbon it is a Button option. |
+| [indicator](../components/indicator.md) | A dot or small count on the corner of an element; close to Ant's count Badge. |
+| [kbd](../components/kbd.md) | Shows a keyboard shortcut (⌘K) in text and tooltips; Ant and Carbon have no component for it. |
+| [loading-overlay](../components/loading-overlay.md) | A loading layer over a block that already has content; close to Ant's Spin wrapping content. |
+| [media-thumb](../components/media-thumb.md) | A preview of an ad video or image in DOOH screen ratios, with its processing state. |
+| [message](../components/message.md) | One message in the chat with the AdTRUE AI assistant. |
+| [month-picker](../components/month-picker.md) | Picks a month for reports; in Ant it is DatePicker with picker month. |
+| [page-header](../components/page-header.md) | Page title with description and main actions on every screen; Ant's old PageHeader moved to Pro components. |
+| [preset](../components/preset.md) | A row of ready values for form fields (date ranges, time slots, weekdays); Ant's presets live inside the date picker. |
+| [proposal](../components/proposal.md) | A change the AI assistant proposes for the user to approve or discard. |
+| [quick-filter](../components/quick-filter.md) | Filters a list by one value with counts, more than 5 items; Segmented has no counts and at most 5 items, Tabs switch parts of a page rather than filter. |
+| [radio-card](../components/radio-card.md) | Single choice as cards, each with a description line; Ant and Carbon have none (Carbon's selectable tile is close). |
+| [range-slider](../components/range-slider.md) | A slider with two thumbs for a range; in Ant it is Slider with range. |
+| [ring-progress](../components/ring-progress.md) | A progress ring with a figure inside for fill rates; close to Ant's Progress type circle. |
+| [schedule](../components/schedule.md) | DOOH broadcast schedule in 24-hour lanes; the Ant and Carbon calendars are month calendars. |
+| [skip-link](../components/skip-link.md) | "Skip to content" link for keyboard users; Carbon has it inside the UI shell, Ant has none. |
+| [spoiler](../components/spoiler.md) | Collapses long content behind a Show more button; close to Ant's Typography ellipsis expandable. |
+| [stat-strip](../components/stat-strip.md) | A row of headline figures in one frame, split by thin rules; one figure in a card uses Metric (Ant Statistic). |
+| [status-dot](../components/status-dot.md) | A dot with text, the default way to show status in tables; close to Ant's status Badge, while the AdTRUE Badge is a pill. |
+| [suggestions](../components/suggestions.md) | Suggested prompts to start a chat with the AI assistant. |
+| [swatch](../components/swatch.md) | Picks one of the 8 data category colors; a free color uses Color picker. |
+| [tags-input](../components/tags-input.md) | Free keywords typed into tags; close to Ant's Select in tags mode but without a list of options. |
+| [theme-icon](../components/theme-icon.md) | An icon in a tinted square for stat cards and lists; Ant and Carbon have no component for it. |
+| [tool-call](../components/tool-call.md) | A step where the AI assistant calls a tool, with status and result, in the chat. |
+
+## Deprecated
+
+Kept for existing markup, replaced, and removed in a major version. Never use them in new work.
+
+| Component | Since | Use instead |
+|---|---|---|
+| [error-page](../components/error-page.md) | 1.22.0 | [result](../components/result.md) |

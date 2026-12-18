@@ -3,6 +3,8 @@
 
 Class root: `at-suggestions` · group: agent
 
+Equivalents: Ant — · Carbon — · AdTRUE only: Suggested prompts to start a chat with the AI assistant.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A row of quick prompts; clicking one fills the composer.

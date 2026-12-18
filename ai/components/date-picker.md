@@ -5,7 +5,7 @@ Class root: `at-datepicker` · group: input · JS behavior: `data-at-datepicker`
 
 Visual reference: Mantine [DatePickerInput](https://mantine.dev/dates/date-picker-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine DatePickerInput. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant DatePicker · Carbon Date picker · Mantine DatePickerInput. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

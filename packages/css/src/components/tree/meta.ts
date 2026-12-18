@@ -30,6 +30,7 @@ export default defineComponent({
     ]
   },
   "root": "at-tree",
+  "refs": { "ant": "Tree", "carbon": "Tree view" },
   "mantine": "core/tree",
   "noJs": "<details>/<summary> expand and collapse; leaves are links.",
   "a11y": [

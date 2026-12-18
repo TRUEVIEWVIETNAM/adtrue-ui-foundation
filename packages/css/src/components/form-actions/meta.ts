@@ -29,6 +29,7 @@ export default defineComponent({
     ]
   },
   "root": "at-form-actions",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Hàng nút kết thúc form, có bản dính đáy cho form dài; Ant và Carbon để việc này cho ứng dụng.", "en": "The row of buttons ending a form, sticky for long forms; Ant and Carbon leave it to the app." } },
   "group": "input",
   "noJs": "Fully static.",
   "a11y": [

@@ -5,7 +5,7 @@ Class root: `at-breadcrumb` · group: navigation
 
 Visual reference: Mantine [Breadcrumbs](https://mantine.dev/core/breadcrumbs/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Breadcrumbs. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Breadcrumb · Carbon Breadcrumb · Mantine Breadcrumbs. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

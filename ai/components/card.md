@@ -5,7 +5,7 @@ Class root: `at-card` · group: data
 
 Visual reference: Mantine [Card](https://mantine.dev/core/card/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Card. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Card · Carbon Tile · Mantine Card. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

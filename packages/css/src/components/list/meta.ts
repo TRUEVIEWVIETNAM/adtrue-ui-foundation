@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-list",
+  "refs": { "ant": "List", "carbon": ["Contained list", "List"] },
   "mantine": "core/list",
   "noJs": "Fully static.",
   "a11y": [

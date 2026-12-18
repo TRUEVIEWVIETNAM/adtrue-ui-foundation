@@ -29,6 +29,7 @@ export default defineComponent({
     ]
   },
   "root": "at-password-input",
+  "refs": { "ant": "Input.Password", "carbon": "—" },
   "mantine": "core/password-input",
   "group": "input",
   "noJs": "Plain <input type=\"password\">; the toggle appears with JS.",

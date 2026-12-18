@@ -5,7 +5,7 @@ Class root: `at-alert` · group: feedback
 
 Visual reference: Mantine [Alert](https://mantine.dev/core/alert/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
-Equivalents: Mantine Alert. See [Coverage](../foundations/coverage.md).
+Equivalents: Ant Alert · Carbon Notification · Mantine Alert. See [Coverage](../foundations/coverage.md).
 
 ## Purpose
 

@@ -30,6 +30,7 @@ export default defineComponent({
     ]
   },
   "root": "at-auth",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Bố cục màn đăng nhập của AdTRUE; Ant và Carbon không có.", "en": "The AdTRUE sign-in layout; Ant and Carbon have none." } },
   "noJs": "Fully static; the form posts normally.",
   "a11y": [
     "Put the page's <main> around .at-auth__main (or make .at-auth__main the <main>); the brand panel is decoration around the logo's alt text.",
