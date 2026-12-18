@@ -179,6 +179,8 @@ export function checkStructure(source: string, opts: { nesting: boolean } = { ne
   checkAiLabel(document, pos, out);
   checkEventCalendar(document, pos, out);
   checkInlineEdit(document, pos, out);
+  checkColorPicker(document, pos, out);
+  checkMentions(document, pos, out);
   if (!opts.nesting) return out;
   for (const el of document.querySelectorAll("[class*='at-']")) {
     for (const cls of [...el.classList].filter((x) => x.startsWith("at-"))) {
@@ -287,6 +289,32 @@ function checkAiLabel(document: Document, pos: (el: Element) => number, out: Com
       out.push({ ruleId: "AT-AI-01", offset: pos(r), message: 'The AI label trigger needs an aria-label that starts with "Nội dung do AI" (or "AI-generated"), e.g. "Nội dung do AI tạo: xem giải thích".' });
     if (!r.querySelector(":scope > .at-toggletip__content")?.textContent?.trim())
       out.push({ ruleId: "AT-AI-01", offset: pos(r), message: "The AI label needs an explanation in at-toggletip__content: what the AI did, when, and a reminder to check it." });
+  }
+}
+
+/** Color picker (spec 2026-12-18-components-3e-design.md §1): a named colour input, and a contrast line when asked for. */
+function checkColorPicker(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const r of document.querySelectorAll(".at-color-picker")) {
+    const native = r.querySelector(".at-color-picker__native");
+    const id = native?.getAttribute("id");
+    const labelled = native?.getAttribute("aria-label")?.trim() || (id && [...document.querySelectorAll("label[for]")].some((l) => l.getAttribute("for") === id));
+    if (native && !labelled)
+      out.push({ ruleId: "AT-ARIA-01", offset: pos(native), message: 'color-picker: the colour input needs a name: a <label for> pointing at its id, or aria-label in a fieldset.' });
+    if (r.hasAttribute("data-at-contrast-with") && !r.querySelector(".at-color-picker__contrast"))
+      out.push({ ruleId: "AT-ARIA-01", offset: pos(r), message: 'color-picker: data-at-contrast-with needs a <p class="at-field__hint at-color-picker__contrast" aria-live="polite"> to write the ratio into.' });
+  }
+}
+
+/** Mentions (spec 2026-12-18-components-3e-design.md §2): a textarea and a datalist of people with ids. */
+function checkMentions(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const r of document.querySelectorAll(".at-mentions")) {
+    const input = r.querySelector(".at-mentions__input");
+    if (input && input.tagName.toLowerCase() !== "textarea")
+      out.push({ ruleId: "AT-ARIA-01", offset: pos(input), message: "mentions: at-mentions__input must be a <textarea> (the list follows the caret's line)." });
+    const people = r.querySelector("datalist.at-mentions__people");
+    if (!people) out.push({ ruleId: "AT-ARIA-01", offset: pos(r), message: 'mentions: put the people in <datalist class="at-mentions__people"> inside at-mentions.' });
+    for (const o of people?.querySelectorAll("option") ?? [])
+      if (!o.getAttribute("data-id")) out.push({ ruleId: "AT-ARIA-01", offset: pos(o), message: 'mentions: each person needs data-id (sent in mentions[]); the value is the name shown.' });
   }
 }
 

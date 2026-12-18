@@ -13,7 +13,7 @@ A row of round colour swatches that picks one colour (the eight category colours
 
 ## Do not use when
 
-- Free colour input (typing a hex code, a full colour picker): not supported
+- Free colour input (typing a hex code, a full colour picker): use Color picker
 - Colour that is decoration only and carries no meaning
 
 ## HTML

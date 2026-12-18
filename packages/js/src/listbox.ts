@@ -30,6 +30,19 @@ export interface ListboxOptions {
   highlight?: boolean;
   /** Keep open after picking (multi-select). */
   stayOpen?: boolean;
+  /**
+   * The query at the caret, or null when the list should be closed (Mentions: the text after "@"). Without it the
+   * whole input is the query and arrow keys open the list; with it arrows only move inside an open list.
+   */
+  query?: () => string | null;
+  /** Row shown (not an option) when nothing matches; without it the list closes instead. */
+  empty?: string;
+  /** Second line under an option's label (a person's department). */
+  describe?: (value: string) => string | undefined;
+  /** Tab picks the active option too (Mentions). */
+  tabPicks?: boolean;
+  /** Same width as the input (default); false lets CSS size the list. */
+  matchWidth?: boolean;
 }
 
 /** A combobox popup listbox: filtering, aria-activedescendant, keyboard, outside click. */
@@ -96,6 +109,13 @@ export function listbox(o: ListboxOptions) {
         mark.textContent = label.slice(at, at + q.length);
         li.append(label.slice(0, at), mark, label.slice(at + q.length));
       } else li.textContent = label;
+      const extra = o.describe?.(value);
+      if (extra) {
+        const d = document.createElement("span");
+        d.className = `${o.root}__description`;
+        d.textContent = extra;
+        li.append(d);
+      }
       list.append(li);
     });
     if (shown.length < all.length && o.moreLabel) {
@@ -105,17 +125,25 @@ export function listbox(o: ListboxOptions) {
       more.textContent = o.moreLabel.replace("{n}", String(all.length - shown.length));
       list.append(more);
     }
+    if (!shown.length && o.empty) {
+      const none = document.createElement("li");
+      none.className = `${o.root}__empty`;
+      none.setAttribute("role", "presentation");
+      none.textContent = o.empty;
+      list.append(none);
+    }
     active = -1;
     o.input.removeAttribute("aria-activedescendant");
   };
+  const current = () => (o.query ? o.query() : o.input.value);
   const open = (query = "") => {
-    if (isLocked(o.input)) return;
+    if (isLocked(o.input) || (o.query && (o.input.readOnly || o.input.disabled))) return;
     render(query);
     // Nothing matches (free text): an empty popup would only cover the page.
-    if (!opts().length) return close();
+    if (!opts().length && !o.empty) return close();
     list.hidden = false;
     o.input.setAttribute("aria-expanded", "true");
-    stopFloat ??= float(o.input.closest(`.${o.root}__control`) as HTMLElement ?? o.input, list, "bottom-start", true);
+    stopFloat ??= float(o.input.closest(`.${o.root}__control`) as HTMLElement ?? o.input, list, "bottom-start", o.matchWidth ?? true);
   };
   const close = () => {
     list.hidden = true;
@@ -130,20 +158,26 @@ export function listbox(o: ListboxOptions) {
     o.onPick(el.dataset.value!);
     if (o.stayOpen) {
       const keep = active;
-      render(o.input.value);
+      render(current() ?? "");
       setActive(keep);
     } else close();
   };
   const onKey = (e: KeyboardEvent) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      // With a caret query (a textarea) arrows move the caret until the list is open.
+      if (list.hidden && o.query) return;
       if (list.hidden) open(o.input.value);
       setActive(active + (e.key === "ArrowDown" ? 1 : -1));
-    } else if (e.key === "Enter" && !list.hidden && active >= 0) pick(opts()[active]);
+    } else if ((e.key === "Enter" || (e.key === "Tab" && o.tabPicks)) && !list.hidden && active >= 0) pick(opts()[active]);
     else if (e.key === "Escape" && !list.hidden) close();
     else return;
     e.preventDefault();
   };
-  const onInput = () => open(o.input.value);
+  const onInput = () => {
+    const q = current();
+    if (q === null) close();
+    else open(q);
+  };
   const onClick = (e: Event) => pick((e.target as Element).closest<HTMLElement>(`.${o.root}__option`) ?? undefined);
   const field: HTMLElement = o.input;
   field.addEventListener("keydown", onKey);

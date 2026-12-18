@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { generateAi, loadInputs } from "../src/generate";
+import { coverageIntro, generateAi, loadInputs } from "../src/generate";
 
 const repo = join(__dirname, "..", "..", "..");
 const input = loadInputs(repo);
@@ -125,14 +125,24 @@ describe("generateAi", () => {
 });
 
 describe("coverage (spec 2026-12-17-missing-components-design §1.2)", () => {
+  it("says step 3 is complete once no row is in a batch (spec 2026-12-18-components-3e §3)", () => {
+    const done = coverageIntro([{ source: "ant", name: "Tour", status: "dropped", reason: { vi: "x", en: "x" } }]);
+    expect(done.page).toContain("Step 3 is complete");
+    expect(done.page).not.toContain("planned");
+    expect(done.index).not.toContain("planned");
+    const open = coverageIntro([{ source: "ant", name: "Mentions", status: "3e" }]);
+    expect(open.page).toContain("`3a`–`3e` is planned");
+    expect(open.index).toContain("the batch it is planned for");
+  });
   it("writes foundations/coverage.md from the catalog, linked from llms.txt", () => {
     const md = files["foundations/coverage.md"];
     expect(md).toContain("# Coverage");
     expect(md).toContain("| Popconfirm | ant | have | [popconfirm](../components/popconfirm.md) |");
     expect(md).toContain("| Cascader | ant | have | [cascader](../components/cascader.md) |");
     expect(md).toContain("| Calendar | ant | have | [event-calendar](../components/event-calendar.md) |");
-    expect(md).toContain("| Tour | ant | 3e |");
-    expect(md).toContain("`3a`–`3e` is planned");
+    expect(md).toContain("| Tour | ant | dropped |");
+    expect(md).toContain("| Mentions | ant | have | [mentions](../components/mentions.md) |");
+    expect(md).toContain("Step 3 is complete");
     expect(md).toContain("| Rate | ant | dropped |");
     expect(md).toMatch(/\| Steps \| ant \| have \| \[stepper\]\(\.\.\/components\/stepper\.md\) \|/);
     expect(files["llms.txt"]).toContain("foundations/coverage.md");

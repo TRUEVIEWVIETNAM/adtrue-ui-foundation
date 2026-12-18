@@ -376,3 +376,25 @@ test("ImagePreview controlled: → is reported and the counter stays 1 / 3 while
   await expect.poll(() => page.evaluate(() => window.__index.at(-1))).toBe(1);
   await expect(count).toHaveText("1 / 3");
 });
+
+test("ColorPicker controlled: a typed code is reported and the colour goes back when the parent keeps value", async ({ page }) => {
+  await page.goto(fixture("color-picker-controlled"));
+  await ready(page);
+  await page.locator(".at-color-picker__input").fill("#0e7490");
+  await expect.poll(() => page.evaluate(() => window.__values.at(-1))).toBe("#0e7490");
+  await expect(page.locator(".at-color-picker__native")).toHaveValue("#5b3cc4");
+});
+
+test("Mentions controlled: a pick reports the id; a new value from the parent drops it (review focus 4)", async ({ page }) => {
+  await page.goto(fixture("mentions-controlled"));
+  await ready(page);
+  await page.locator(".at-mentions__input").pressSequentially("@ng");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect.poll(() => page.evaluate(() => window.__values.at(-1))).toEqual(["u-12"]);
+  await expect(page.locator('.at-mentions input[type="hidden"]')).toHaveCount(1);
+  await page.getByRole("button", { name: "Đặt lại" }).click();
+  await expect(page.locator(".at-mentions__input")).toHaveValue("Không nhắc ai");
+  await expect(page.locator('.at-mentions input[type="hidden"]')).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => window.__values.at(-1))).toEqual([]);
+});

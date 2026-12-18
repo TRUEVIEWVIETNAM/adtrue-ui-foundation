@@ -192,6 +192,24 @@ describe("docs site build", () => {
     }
   });
 
+  it("batch 3e guides (spec 2026-12-18-components-3e §4): Forms picks colors and mentions; Coverage says step 3 is done", () => {
+    const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+    for (const f of ["ui-patterns/forms", "vi/ui-patterns/forms"]) {
+      const items = [...doc(f).querySelectorAll("main li")];
+      const colors = items.find((li) => li.querySelector('a[href$="components/color-picker/"]') && li.querySelector('a[href$="components/swatch/"]'));
+      expect(colors, `${f}: one rule links Color picker and Swatch`).toBeTruthy();
+      expect(colors!.textContent, f).toContain("data-at-contrast-with");
+      const mention = items.find((li) => li.querySelector('a[href$="components/mentions/"]'));
+      expect(mention, `${f}: a rule links Mentions`).toBeTruthy();
+      expect(mention!.textContent, f).toContain("mentions[]");
+    }
+    for (const f of ["foundations/coverage", "vi/foundations/coverage"]) {
+      const html = readFileSync(join(outRoot, f, "index.html"), "utf8");
+      expect(html, f).not.toContain("3a–3e");
+      expect(html, f).not.toContain("Batch 3");
+    }
+  });
+
   it("batch 3d guides (spec 2026-12-18-components-3d §7): time views table, Back to top, AI content", () => {
     const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
     for (const f of ["ui-patterns/data-tables", "vi/ui-patterns/data-tables"]) {

@@ -33,3 +33,18 @@ for (const theme of ["light", "dark"] as const) {
     });
   }
 }
+
+// Mentions with its list open after "@nguy" (spec 2026-12-18-components-3e-design.md §5): the list only exists once typed.
+for (const theme of ["light", "dark"] as const) {
+  for (const width of [360, 1280]) {
+    test(`@visual mentions open ${theme} ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(harnessUrl("mentions", "basic.html", { js: true, theme }));
+      await page.waitForSelector("main[data-ready]", { state: "attached" });
+      await page.locator(".at-mentions__input").pressSequentially("Nhờ @nguy");
+      await page.keyboard.press("ArrowDown");
+      await page.waitForFunction(() => document.querySelector(".at-mentions__listbox")?.hasAttribute("data-at-placed"));
+      await expect(page).toHaveScreenshot(`mentions-open-${theme}-${width}.png`, { animations: "disabled", caret: "hide", maxDiffPixelRatio: 0.002 });
+    });
+  }
+}

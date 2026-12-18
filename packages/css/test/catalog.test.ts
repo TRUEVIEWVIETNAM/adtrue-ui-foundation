@@ -14,18 +14,20 @@ describe("catalog (spec 2026-12-17-missing-components-design.md §1.2)", () => {
   it("covers both sources and the planned batches", () => {
     expect(CATALOG.filter((r) => r.source === "ant").length).toBeGreaterThan(40);
     expect(CATALOG.filter((r) => r.source === "carbon").length).toBeGreaterThan(30);
-    // Batches 3b, 3c and 3d are done (no row left in them); 3e is still planned.
-    for (const s of ["3e", "dropped"]) expect(CATALOG.some((r) => r.status === s), s).toBe(true);
-    for (const s of ["3b", "3c", "3d"]) expect(CATALOG.some((r) => r.status === s), s).toBe(false);
+    // Step 3 is done (spec 2026-12-18-components-3e §3): no row is left in a batch.
+    expect(CATALOG.some((r) => r.status === "dropped")).toBe(true);
+    expect(CATALOG.filter((r) => /^3[a-e]$/.test(r.status)).map((r) => r.name)).toEqual([]);
   });
   it("batch 3d cleanup (spec 2026-12-18-components-3d §Mục tiêu 3): three rows moved to 3e, Carousel and FloatButton dropped", () => {
-    expect(CATALOG.filter((r) => r.status === "3e").map((r) => `${r.source}:${r.name}`).sort()).toEqual(["ant:ColorPicker", "ant:Mentions", "ant:Tour"]);
-    for (const name of ["Carousel", "FloatButton"]) {
+    for (const name of ["Carousel", "FloatButton", "Tour"]) {
       const r = CATALOG.find((x) => x.source === "ant" && x.name === name)!;
       expect(r.status, name).toBe("dropped");
       expect(r.reason?.vi && r.reason?.en, name).toBeTruthy();
     }
     expect(CATALOG.find((x) => x.name === "FloatButton")!.reason!.vi).toContain("Back to top");
+  });
+  it("batch 3e (spec 2026-12-18-components-3e §3): Tour dropped, pointing at Toggletip", () => {
+    expect(CATALOG.find((x) => x.source === "ant" && x.name === "Tour")!.reason!.vi).toContain("Toggletip");
   });
   it("one row per source and name", () => {
     const keys = CATALOG.map((r) => `${r.source}:${r.name}`);

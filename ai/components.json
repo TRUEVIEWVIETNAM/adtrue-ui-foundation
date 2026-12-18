@@ -5244,6 +5244,331 @@
         "companions": []
       }
     },
+    "color-picker": {
+      "group": "input",
+      "title": "Color picker",
+      "root": "at-color-picker",
+      "modifiers": [
+        "sm",
+        "lg"
+      ],
+      "elements": [
+        "native",
+        "input",
+        "presets",
+        "preset",
+        "contrast"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "On the colour input, the hex field and every preset"
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "On the hex field (a colour input ignores readonly, and aria-readonly is not allowed on the wrapper): @adtrue/js turns the presets off and keeps the colour dialog shut. Without JS the colour box still opens, so the server must ignore the value"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the hex field while the typed code is wrong (JS), or on the colour input when the server rejects the colour"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-color-picker__preset",
+          "requires": [
+            "aria-label"
+          ],
+          "message": "color-picker: a preset is a disc only; name it with its code and colour (aria-label=\"#5B3CC4 · Tím AdTRUE\")."
+        }
+      ],
+      "parents": [],
+      "behavior": "color-picker",
+      "noJs": "Only the colour box shows (the hex field, presets and contrast line are data-at-js-only); it opens the system colour dialog, which has its own hex field, and the form still sends a valid #rrggbb.",
+      "files": {
+        "doc": "components/color-picker.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "ColorPicker"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "description": "Id of the colour input (the field's <label for>)."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "description": "Controlled value (\"#5b3cc4\"): the colour goes back to it unless the parent updates it from onChange."
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onChange",
+            "type": "(value: string) => void",
+            "required": false,
+            "description": "Called with the new colour, lower case (\"#0e7490\")."
+          },
+          {
+            "name": "presets",
+            "type": "ColorPickerPreset[]",
+            "required": false,
+            "description": "Preset discs (JS only), up to 12."
+          },
+          {
+            "name": "contrastWith",
+            "type": "string",
+            "required": false,
+            "description": "Background the colour is read against: shows the contrast line (\"Tương phản 7,1:1 với nền: đạt\")."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"lg\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "readOnly",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "invalid",
+            "type": "boolean",
+            "required": false,
+            "description": "aria-invalid on the colour input (a server error); point aria-describedby at the message."
+          },
+          {
+            "name": "\"aria-describedby\"",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "\"aria-label\"",
+            "type": "string",
+            "required": false,
+            "description": "Name of the colour input when it has no <label for> (inside a fieldset)."
+          },
+          {
+            "name": "labels",
+            "type": "{ hex?: string; presets?: string; }",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [],
+        "companions": []
+      }
+    },
+    "mentions": {
+      "group": "input",
+      "title": "Mentions",
+      "root": "at-mentions",
+      "modifiers": [],
+      "elements": [
+        "input",
+        "people",
+        "listbox",
+        "option",
+        "match",
+        "description",
+        "empty"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "On the textarea; the list never opens"
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "On the textarea; the list never opens"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the textarea, with aria-describedby to the error"
+        },
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "On at-mentions while the app fetches people (after at:search): a spinner in the corner"
+        }
+      ],
+      "missingStates": [],
+      "aria": [],
+      "parents": [],
+      "behavior": "mentions",
+      "noJs": "A plain textarea: people type \"@Name\" themselves and the form sends the text only, no mentions[] ids; the server may look names up if it wants.",
+      "files": {
+        "doc": "components/mentions.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Mentions"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "people",
+            "type": "MentionsPerson[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "description": "The text. When it changes, ids whose \"@Name\" left the text are dropped (and onMentionsChange fires)."
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onChange",
+            "type": "(text: string) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onMentionsChange",
+            "type": "(ids: string[]) => void",
+            "required": false,
+            "description": "Ids of the people mentioned, from picks only."
+          },
+          {
+            "name": "onSearch",
+            "type": "(query: string) => void",
+            "required": false,
+            "description": "The text after \"@\" while it changes: fetch people and pass them in `people`."
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "aria-busy while people load."
+          },
+          {
+            "name": "mentionsName",
+            "type": "string",
+            "required": false,
+            "description": "Name of the hidden id inputs."
+          },
+          {
+            "name": "rows",
+            "type": "number",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "readOnly",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "invalid",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "\"aria-describedby\"",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [],
+        "companions": []
+      }
+    },
     "skip-link": {
       "group": "layout",
       "title": "Skip link",

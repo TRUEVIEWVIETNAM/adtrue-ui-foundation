@@ -5,7 +5,7 @@ const meta: GuideMeta = {
   kind: "ui-pattern",
   title: "Forms",
   summary: { vi: "Nhãn trên ô, xếp dọc, lỗi ngay tại ô, một nút chính.", en: "Labels above inputs, one column, errors at the field, one primary button." },
-  components: ["form-field", "input", "select", "textarea", "fieldset", "grid", "stack", "alert", "button"],
+  components: ["form-field", "input", "select", "textarea", "color-picker", "mentions", "fieldset", "grid", "stack", "alert", "button"],
   related: ["ui-pattern/saving", "foundation/content", "scenario/create", "scenario/edit"],
   examples: [
     { id: "labels-above", file: "labels-above.html", title: { vi: "Nhãn trên ô, bắt buộc và không bắt buộc", en: "Labels above, required and optional" }, kind: "do" },

@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readdirSync } from "node:fs";
-import { CATALOG, COMPONENT_GROUPS, GROUP_RECOMMENDED, GROUP_REQUIRED, STATE_SPECS, components as cssComponents, stateDebt, type ComponentMeta } from "@adtrue/css/registry";
+import { CATALOG, COMPONENT_GROUPS, type CatalogRow, GROUP_RECOMMENDED, GROUP_REQUIRED, STATE_SPECS, components as cssComponents, stateDebt, type ComponentMeta } from "@adtrue/css/registry";
 import { rules as lintRules, type Rule } from "@adtrue/lint";
 import { EXAMPLE_MARKER, KIND_DIR, SECTIONS, loadAllGuides, type Guide } from "@adtrue/guides";
 import type { TokenJson } from "@adtrue/tokens";
@@ -452,10 +452,24 @@ export function equivalents(c: ComponentMeta): string {
   return parts.join(" · ");
 }
 
+/**
+ * The Coverage intro and its llms.txt line: the batch sentence shows only while a row is still in a batch
+ * (spec 2026-12-18-components-3e §3).
+ */
+export function coverageIntro(rows: readonly CatalogRow[]): { page: string; index: string } {
+  const planned = rows.some((r) => /^3[a-e]$/.test(r.status));
+  const base = "Every Ant Design and Carbon component and where it stands in AdTRUE UI. Before building something yourself, look it up here: `have` names the AdTRUE component to use;";
+  return {
+    page: planned ? BATCH_PAGE : `${base} \`dropped\` says why it is not built. Step 3 is complete: every row is \`have\` or \`dropped\`.`,
+    index: `   [Coverage](./foundations/coverage.md): every Ant Design and Carbon component and the AdTRUE component to use${planned ? ", or the batch it is planned for" : ""}.`,
+  };
+}
+const BATCH_PAGE = "Every Ant Design and Carbon component and where it stands in AdTRUE UI. Before building something yourself, look it up here: `have` names the AdTRUE component to use; `3a`–`3e` is planned (report the need, do not invent classes); `dropped` says why it is not planned.";
+
 /** ai/foundations/coverage.md: the Ant Design / Carbon catalog (spec 2026-12-17-missing-components-design.md §1.2). */
 function coverageMd(input: AiInput): string {
   const out = [header(input.version), "# Coverage", "",
-    "Every Ant Design and Carbon component and where it stands in AdTRUE UI. Before building something yourself, look it up here: `have` names the AdTRUE component to use; `3a`–`3e` is planned (report the need, do not invent classes); `dropped` says why it is not planned.", "",
+    coverageIntro(CATALOG).page, "",
     "| Component | Source | Status | AdTRUE / reason |", "|---|---|---|---|",
     ...CATALOG.map((r) => `| ${r.name} | ${r.source} | ${r.status} | ${r.adtrue ? `[${r.adtrue}](../components/${r.adtrue}.md)` : r.reason?.en ?? ""} |`),
     ""];
@@ -494,7 +508,7 @@ function llmsTxt(input: AiInput): string {
     "",
     "1. [Rules](./rules.md): normative MUST / MUST NOT rules with IDs, plus the visual direction.",
     "   [States](./foundations/states.md): the attribute for every state (disabled, readonly, invalid, loading, empty…) and which states each component still lacks.",
-    "   [Coverage](./foundations/coverage.md): every Ant Design and Carbon component and the AdTRUE component to use, or the batch it is planned for.",
+    coverageIntro(CATALOG).index,
     "2. [Tokens](./tokens.md): every semantic token with light/dark values and when to use it; icons.",
     "3. [Decision tree](./decision-tree.md): which component fits the job.",
     "4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript). React / Next.js: use `@adtrue/react` instead (section React / Next.js in rules.md); every `components/<name>.md` has its React code and props.",

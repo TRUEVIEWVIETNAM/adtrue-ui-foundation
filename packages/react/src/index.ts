@@ -57,6 +57,8 @@ export * from "./components/popconfirm";
 export * from "./components/inline-edit";
 export * from "./components/transfer";
 export * from "./components/tree-select";
+export * from "./components/color-picker";
+export * from "./components/mentions";
 export * from "./components/cascader";
 export * from "./components/splitter";
 export * from "./components/spoiler";

@@ -165,6 +165,11 @@ export const STYLED_ELSEWHERE: Record<string, Partial<Record<StateId, string>>> 
     invalid: "The input is an at-input; .at-input[aria-invalid=\"true\"] draws it.",
     loading: "The Save button is an at-icon-btn; .at-icon-btn[aria-busy=\"true\"] draws it.",
   },
+  mentions: {
+    disabled: "The input is an at-textarea; .at-textarea:disabled draws it.",
+    readonly: "The input is an at-textarea; .at-textarea[readonly] draws it.",
+    invalid: "The input is an at-textarea; .at-textarea[aria-invalid=\"true\"] draws it.",
+  },
   popconfirm: { loading: "The confirm button is an at-btn; .at-btn[aria-busy=\"true\"] draws it." },
   "dropdown-menu": { expanded: "The native <details> shows and hides the menu content; the open menu needs no style of its own." },
   "pin-input": {

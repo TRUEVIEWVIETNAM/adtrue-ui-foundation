@@ -12,7 +12,7 @@ export interface CatalogRow {
 }
 
 /** Components added from step 3: each must have refs (catalog.test.ts). */
-export const STEP3_COMPONENTS: readonly string[] = ["link", "text", "inline-loading", "result", "toggletip", "popconfirm", "inline-edit", "transfer", "tree-select", "cascader", "splitter", "back-to-top", "ai-label", "image-preview", "event-calendar"];
+export const STEP3_COMPONENTS: readonly string[] = ["link", "text", "inline-loading", "result", "toggletip", "popconfirm", "inline-edit", "transfer", "tree-select", "cascader", "splitter", "back-to-top", "ai-label", "image-preview", "event-calendar", "color-picker", "mentions"];
 
 export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "Button", status: "have", adtrue: "button" },
@@ -38,7 +38,7 @@ export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "AutoComplete", status: "have", adtrue: "combobox" },
   { source: "ant", name: "Cascader", status: "have", adtrue: "cascader" },
   { source: "ant", name: "Checkbox", status: "have", adtrue: "checkbox" },
-  { source: "ant", name: "ColorPicker", status: "3e" },
+  { source: "ant", name: "ColorPicker", status: "have", adtrue: "color-picker" },
   { source: "ant", name: "DatePicker", status: "have", adtrue: "date-picker" },
   { source: "ant", name: "DatePicker.RangePicker", status: "have", adtrue: "date-range-picker" },
   { source: "ant", name: "Form", status: "have", adtrue: "form-field" },
@@ -46,7 +46,7 @@ export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "Input.Password", status: "have", adtrue: "password-input" },
   { source: "ant", name: "Input.OTP", status: "have", adtrue: "pin-input" },
   { source: "ant", name: "InputNumber", status: "have", adtrue: "number-input" },
-  { source: "ant", name: "Mentions", status: "3e" },
+  { source: "ant", name: "Mentions", status: "have", adtrue: "mentions" },
   { source: "ant", name: "Radio", status: "have", adtrue: "radio" },
   { source: "ant", name: "Rate", status: "dropped", reason: { vi: "Chưa có màn AdTRUE nào cần chấm sao.", en: "No AdTRUE screen rates items with stars." } },
   { source: "ant", name: "Select", status: "have", adtrue: "select" },
@@ -78,7 +78,7 @@ export const CATALOG: CatalogRow[] = [
   { source: "ant", name: "Tag", status: "have", adtrue: "tag" },
   { source: "ant", name: "Timeline", status: "have", adtrue: "timeline" },
   { source: "ant", name: "Tooltip", status: "have", adtrue: "tooltip" },
-  { source: "ant", name: "Tour", status: "3e" },
+  { source: "ant", name: "Tour", status: "dropped", reason: { vi: "Sản phẩm không có màn hướng dẫn lần đầu; gợi ý tính năng mới dùng Toggletip hoặc Alert.", en: "AdTRUE has no first-run walkthrough; point out a new feature with a Toggletip or an Alert." } },
   { source: "ant", name: "Tree", status: "have", adtrue: "tree" },
   { source: "ant", name: "Alert", status: "have", adtrue: "alert" },
   { source: "ant", name: "Drawer", status: "have", adtrue: "drawer" },

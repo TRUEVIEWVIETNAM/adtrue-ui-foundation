@@ -12,6 +12,8 @@ import { cascader } from "./behaviors/cascader";
 import { splitter } from "./behaviors/splitter";
 import { backToTop } from "./behaviors/back-to-top";
 import { imagePreview } from "./behaviors/image-preview";
+import { colorPicker } from "./behaviors/color-picker";
+import { mentions } from "./behaviors/mentions";
 import { text } from "./behaviors/text";
 import { dialog, dialogElement } from "./behaviors/dialog";
 import { multiselect } from "./behaviors/multiselect";
@@ -46,7 +48,7 @@ import { preset } from "./behaviors/preset";
 import { sectionNav } from "./behaviors/section-nav";
 import { watchColorScheme } from "./scheme";
 
-for (const b of [shell, search, table, menu, popover, tooltip, dialog, dialogElement, toastBehavior, tabs, tree, command, combobox, multiselect, timepicker, datepicker, daterange, upload, chat, composer, feedback, copy, numberInput, passwordInput, reveal, pinInput, tagsInput, datetimepicker, monthpicker, rangeslider, accordion, spoiler, hovercard, notification, scheme, quickFilter, sectionNav, preset, text, toggletip, popconfirm, inlineEdit, transfer, treeSelect, cascader, splitter, shellPanel, backToTop, imagePreview]) define(b);
+for (const b of [shell, search, table, menu, popover, tooltip, dialog, dialogElement, toastBehavior, tabs, tree, command, combobox, multiselect, timepicker, datepicker, daterange, upload, chat, composer, feedback, copy, numberInput, passwordInput, reveal, pinInput, tagsInput, datetimepicker, monthpicker, rangeslider, accordion, spoiler, hovercard, notification, scheme, quickFilter, sectionNav, preset, text, toggletip, popconfirm, inlineEdit, transfer, treeSelect, cascader, splitter, shellPanel, backToTop, imagePreview, colorPicker, mentions]) define(b);
 // Light / dark chosen in another tab applies here too, with or without a toggle on the page.
 watchColorScheme();
 
@@ -56,6 +58,7 @@ export { focusable, restoreFocus, trapFocus } from "./focus";
 export { toast, type ToastOptions } from "./behaviors/toast";
 export { alert, confirm, type AlertOptions, type ConfirmOptions } from "./confirm";
 export { fold } from "./text";
+export { contrastRatio, formatRatio, normalizeHex } from "./color";
 export { ringPath } from "./ring";
 export { COLOR_SCHEME_KEY, colorSchemeScript, getColorScheme, setColorScheme, type ColorScheme } from "./scheme";
 export const version = "1.18.0";

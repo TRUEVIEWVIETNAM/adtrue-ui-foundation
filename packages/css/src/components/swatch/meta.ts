@@ -20,11 +20,11 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "Nhập màu tự do (ô nhập mã hex, bảng màu đầy đủ): không hỗ trợ",
+      "Nhập màu tự do (ô nhập mã hex, bảng màu đầy đủ): dùng Color picker",
       "Màu chỉ để trang trí, không mang nghĩa"
     ],
     "en": [
-      "Free colour input (typing a hex code, a full colour picker): not supported",
+      "Free colour input (typing a hex code, a full colour picker): use Color picker",
       "Colour that is decoration only and carries no meaning"
     ]
   },

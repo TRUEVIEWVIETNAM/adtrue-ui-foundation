@@ -103,6 +103,8 @@ import backToTopMeta from "./back-to-top/meta";
 import aiLabelMeta from "./ai-label/meta";
 import imagePreviewMeta from "./image-preview/meta";
 import eventCalendarMeta from "./event-calendar/meta";
+import colorPickerMeta from "./color-picker/meta";
+import mentionsMeta from "./mentions/meta";
 import skipLinkMeta from "./skip-link/meta";
 import formActionsMeta from "./form-actions/meta";
 import metricMeta from "./metric/meta";
@@ -170,6 +172,8 @@ export const components: ComponentMeta[] = [
   aiLabelMeta,
   imagePreviewMeta,
   eventCalendarMeta,
+  colorPickerMeta,
+  mentionsMeta,
   skipLinkMeta,
   formActionsMeta,
   metricMeta,
