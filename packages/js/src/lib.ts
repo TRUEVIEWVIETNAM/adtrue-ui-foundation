@@ -61,4 +61,4 @@ export { fold } from "./text";
 export { contrastRatio, formatRatio, normalizeHex } from "./color";
 export { ringPath } from "./ring";
 export { COLOR_SCHEME_KEY, colorSchemeScript, getColorScheme, setColorScheme, type ColorScheme } from "./scheme";
-export const version = "1.18.0";
+export const version = "1.19.0";

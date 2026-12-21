@@ -10,6 +10,56 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.19.0 (2026-12-21)
+
+Làm giàu design system để các team không còn thiếu component hay thiếu state: bộ state chuẩn và test độ phủ, trả hết nợ state, 17 component và 5 pattern còn thiếu so với Carbon và Ant Design, rà các component tự chế. Không có breaking change: thứ không còn khuyên dùng vẫn chạy tới bản 2.0.
+
+**Thay đổi giao diện**
+
+- Ô `readonly` của họ ô nhập (input, textarea, select, search, number, password, pin, tags, các picker, combobox) có nền `--at-color-bg-readonly` (sáng `#f6f8fb`, tối `#161b28`) và viền trong suốt thay cho nền trắng; phần tương tác (nút tăng giảm, hiện mật khẩu, xoá, mở lịch, mũi tên select) ẩn đi.
+- Control chọn chỉ đọc (checkbox, switch, chip, radio, card, segmented, slider, swatch) giữ màu primary của dấu tích, không hover, không mờ như disabled.
+- Checkbox bị tắt mà vẫn được chọn hiện dấu tích màu chữ phụ thay vì trông như chưa chọn.
+- Tree select chỉ xem: checkbox của cây bị `disabled` (không đổi được trước khi JS chạy), mỗi mục đã chọn có một input ẩn để form vẫn gửi giá trị.
+
+**Khung state**
+
+- 13 state chuẩn, mỗi state một cách viết HTML cố định: `disabled`, `readonly`, `loading`, `selected`, `indeterminate`, `expanded`, `invalid`, `warning`, `success` (thuộc tính mới `data-validation`), `empty`, `skeleton`, `error`, `overflow`. Mỗi nhóm component có state bắt buộc; test độ phủ trong `pnpm check`, danh sách nợ state đã rỗng.
+- State dữ liệu (rỗng, đang tải, lỗi tải kèm "Thử lại") cho table, chart, metric, stat-strip, schedule, list, tree, timeline, description-list; skeleton cao bằng dòng có chữ.
+- Read-only, invalid, disabled, loading cho các ô nhập và control chọn; `aria-readonly` đặt trên nhóm `role="radiogroup"` với radio, radio-card, segmented, swatch. `warning` / `success` qua `data-validation` và `at-field__hint[data-validation]`.
+- Mục điều hướng bị khoá: `<a role="link" aria-disabled="true">` không có `href`; menu có dấu tích `at-menu__check`.
+- Docs: trang **States** (Foundations) có lưới component × state.
+
+**Component mới**
+
+- Link, Text (cắt chữ, nút chép), Inline loading, Toggletip, Popconfirm (lời lỗi `at-popconfirm__error`), Result (`at-result__code` cho trang 403, 404, 500).
+- Inline edit, Transfer, Tree select, Cascader: cả bốn chạy được khi tắt JS; tìm từ xa qua `data-at-remote` và sự kiện `at:search`.
+- Splitter; right panel của app shell (`at-shell__panel`); bảng có dòng tổng, dòng mở rộng, đổi độ rộng cột, nhớ cài đặt cột, Structured list (`at-table--choice`); Contained list.
+- Event calendar, Image preview, AI label (`at-field--ai`), Back to top.
+- Color picker (ô màu gốc, mã hex, màu gợi ý, dòng tương phản), Mentions (gõ @ để nhắc đồng nghiệp, id gửi trong `mentions[]`).
+- React tương ứng: `Link`, `Text`, `InlineLoading`, `Toggletip`, `Popconfirm`, `Result`, `InlineEdit`, `Transfer`, `TreeSelect`, `Cascader`, `Splitter`, `AppShellPanel`, `TableSummary`, `TableExpandCell`, `TableDetailRow`, `EventCalendar`, `ImagePreview`, `AILabel`, `BackToTop`, `ColorPicker`, `Mentions` và các prop `readOnly`, `invalid`, `loading`, `disabled` mới trên component có sẵn.
+- Icon mới: `external-link`, `arrow-up`.
+
+**Không còn khuyên dùng (vẫn chạy tới 2.0)**
+
+- `at-error-page`: dùng `at-result` với `at-result__code`. Trang docs có bảng đổi class; React `ErrorPage` đánh dấu `@deprecated`.
+- `at-media--processing`, `at-media--error`: dùng `data-state="processing"` / `"error"` trên `at-media`.
+
+**JS (`@adtrue/js`)**
+
+- Behavior mới: `text`, `toggletip`, `popconfirm`, `inline-edit`, `transfer`, `tree-select`, `cascader`, `splitter`, `shellPanel`, `backToTop`, `imagePreview`, `colorPicker`, `mentions`. Hàm mới `isLocked`, `lockedBy`, `normalizeHex`, `contrastRatio`, `formatRatio`.
+- Control bị khoá không đổi giá trị: chặn click, phím, kéo; `<select>` chỉ xem chặn cả Alt+↓ / F4 và trả lại giá trị nếu vẫn đổi.
+- Danh sách của Combobox, Mentions, Tree select đóng khi Tab ra khỏi ô.
+
+**Checker (`@adtrue/lint`)**
+
+- Rule mới: `AT-STATE-01` (class trạng thái tự chế), `AT-DEPRECATED-01` (cảnh báo modifier hoặc component đã bỏ, gợi ý đổi từng class), `AT-LINK-01`, `AT-TEXT-01`, `AT-RESULT-01`, `AT-INLINE-EDIT-01`, `AT-AI-01`. `AT-ARIA-01` kiểm thêm mục điều hướng bị khoá còn `href`, `aria-readonly` đặt sai chỗ trên radio và các component mới.
+
+**Tài liệu**
+
+- Trang **Coverage**: đối chiếu từng component của Carbon và Ant Design với AdTRUE (đã có hay bỏ và vì sao), mục "Riêng AdTRUE" và "Đã bỏ". Mỗi trang component có dòng "Equivalents".
+- Pattern mới: Overflow content, Status indicators, Common actions, Dialogs, Global header. Guide Forms, Data tables, Content, Degraded experiences, Empty states cập nhật.
+- Khung ví dụ trong docs giữ overlay đang mở (popover, menu, popconfirm, toggletip) bên trong.
+
 ## 1.18.0 (2026-12-15)
 
 Đợt 3 góp ý từ việc migrate AdTRUE Cloud, nhóm G và H (mục 83–92): component chọn nhanh điền sẵn ô của form, drawer và dialog không để trang phía sau cuộn theo, `at-tabs--pills` không còn khuyên dùng, checker có cách viết sạch cho class ghép.
