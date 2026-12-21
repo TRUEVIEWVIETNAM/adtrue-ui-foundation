@@ -67,6 +67,26 @@ body { font-size: var(--sl-text-body); font-feature-settings: "tnum" 1; }
 .at-doc-demo .at-back-to-top { position: static; margin-block-start: var(--at-space-4); }
 /* The auth layout fills the window on a real page; in a demo it only needs its card. */
 .at-doc-demo .at-auth { min-height: 0; }
+/* Popover, menu, popconfirm and toggletip float against the window (fixed, flipping above their trigger near its
+   bottom edge). In an example frame an open one sits in the flow under its trigger instead, so the frame grows to
+   hold it and it never covers the example's title or code tabs. !important: the behavior writes its place inline. */
+.at-doc-demo .at-popover[open] > .at-popover__content,
+.at-doc-demo .at-menu[open] > .at-menu__content,
+.at-doc-demo .at-popconfirm[open] > .at-popconfirm__content,
+.at-doc-demo .at-toggletip[open] > .at-toggletip__content {
+  position: relative !important;
+  inset: auto !important;
+  margin-top: var(--at-space-1);
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+/* A row holding one: the triggers keep one top line while the open overlay grows its own item. */
+.at-doc-demo .at-stack--row:has(> .at-popover[open]),
+.at-doc-demo .at-stack--row:has(> .at-menu[open]),
+.at-doc-demo .at-stack--row:has(> .at-popconfirm[open]),
+.at-doc-demo .at-stack--row:has(> .at-toggletip[open]) {
+  align-items: flex-start;
+}
 
 
 /* The chat launcher floats bottom-right in an app; inside an example frame it stays in the flow. */
