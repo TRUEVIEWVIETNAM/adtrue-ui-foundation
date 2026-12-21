@@ -51,7 +51,15 @@ export const cascader: Behavior = {
       }
       return path;
     };
-    const labelOf = (k: number, v: string) => data[k]?.find((n) => n.value === v)?.label ?? v;
+    // A value may repeat in a level under different parents ("other" under two industries): match the parent too.
+    const labelOf = (k: number, v: string, parent: string | undefined) => data[k]?.find((n) => n.value === v && (k === 0 || n.parent === parent))?.label ?? v;
+    /** Select `v` in level `i`'s <select>: the option under `parent`, not the first with that value. */
+    const write = (i: number, v: string, parent: string | undefined) => {
+      const s = selects[i];
+      const o = [...s.options].find((x) => x.value === v && (i === 0 || !v || x.getAttribute("data-parent") === parent));
+      if (o) o.selected = true;
+      else s.value = v;
+    };
 
     /* ---- the control ---- */
     const hidden = [...selects.map((s) => (s.closest(".at-select") as HTMLElement) ?? s), ...el.querySelectorAll<HTMLElement>(".at-cascader__next")];
@@ -94,7 +102,7 @@ export const cascader: Behavior = {
       path.replaceChildren();
       if (p.length) {
         const bdi = document.createElement("bdi");
-        bdi.textContent = p.map((v, k) => labelOf(k, v)).join(" / ");
+        bdi.textContent = p.map((v, k) => labelOf(k, v, p[k - 1])).join(" / ");
         path.append(bdi);
         path.classList.remove("at-cascader__placeholder");
       } else {
@@ -153,8 +161,9 @@ export const cascader: Behavior = {
       const chosen = active.slice(0, k + 1);
       selects.forEach((s, i) => {
         const v = chosen[i] ?? "";
-        if (s.value === v) return;
-        s.value = v;
+        const before = s.selectedOptions[0];
+        write(i, v, chosen[i - 1]);
+        if (s.selectedOptions[0] === before) return;
         s.dispatchEvent(new Event("change", { bubbles: true }));
       });
       showPath();
@@ -276,7 +285,7 @@ export const cascader: Behavior = {
       setOpen: (o) => setOpen(o),
       setValue(v) {
         const want = Array.isArray(v) ? v.map(String) : [];
-        selects.forEach((s, i) => (s.value = want[i] ?? ""));
+        selects.forEach((_, i) => write(i, want[i] ?? "", want[i - 1]));
         showPath();
         if (isOpen()) {
           active = current();

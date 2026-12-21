@@ -93,7 +93,7 @@ export function InlineEdit({ value, label, editHref, formAction, name, onSave, m
         />
         <button className="at-icon-btn at-icon-btn--sm" type="submit" aria-label="Lưu" aria-busy={busy || loading || undefined}>{svg("check")}</button>
         <button className="at-icon-btn at-icon-btn--sm" type="button" data-at-close="" aria-label="Huỷ">{svg("x")}</button>
-        {error && <p className="at-inline-edit__error" id={errId}>{error}</p>}
+        {error && <p className="at-inline-edit__error" id={errId} role="alert">{error}</p>}
       </form>
     </div>
   );

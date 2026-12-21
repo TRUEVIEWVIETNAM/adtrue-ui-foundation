@@ -833,6 +833,13 @@ describe("TreeSelect (spec 2026-12-17-components-3b-design.md §1)", () => {
     expect(html).toContain('aria-readonly="true" aria-invalid="true"');
     expect(html).toContain('<div class="at-tree-select__content" aria-busy="true">');
   });
+  it("readOnly: the tree's boxes cannot change before JS runs, and the picks still submit (review 2026-12-21)", () => {
+    const html = renderToStaticMarkup(<TreeSelect id="t" name="s[]" label="M" items={items} defaultValue={["b"]} readOnly />);
+    const boxes = html.match(/<input class="at-tree__check"[^>]*>/g)!;
+    expect(boxes).toHaveLength(3);
+    for (const b of boxes) expect(b).toContain('disabled=""');
+    expect(html.match(/<input type="hidden"[^>]*>/g)).toEqual(['<input type="hidden" name="s[]" value="b"/>']);
+  });
 });
 
 describe("Cascader (spec 2026-12-17-components-3b-design.md §2)", () => {

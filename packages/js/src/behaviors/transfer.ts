@@ -201,7 +201,14 @@ export const transfer: Behavior = {
           n++;
         }
       if (!n) return;
+      const button = toTarget ? add : remove;
+      const hadFocus = document.activeElement === button;
       render();
+      // The button is disabled now (nothing marked): keep focus in the pane the items left, not on a dead control.
+      if (hadFocus && button.disabled) {
+        const next = marks(from, true);
+        (next.find((m) => m.tabIndex === 0) ?? next[0] ?? marks(toTarget ? right : left, true)[0])?.focus();
+      }
       live.textContent = `${toTarget ? "Đã thêm" : "Đã bỏ"} ${n} ${noun}`;
       emit(el, "at:change", { value: value() });
     };
@@ -246,9 +253,20 @@ export const transfer: Behavior = {
     // The app (or React) may replace the items, e.g. after at:search: render again.
     const observer = new MutationObserver(() => render());
     observer.observe(source, { childList: true, subtree: true });
-    const form = el.closest("form");
-    const onReset = () => setTimeout(render);
-    form?.addEventListener("reset", onReset);
+    // The form puts the real boxes back to their markup; picks kept from items the app replaced are not in it.
+    // Listened on the document: the transfer may move into a form after it is attached.
+    const onReset = (e: Event) =>
+      (e.target as Node).contains(el) &&
+      setTimeout(() => {
+        for (const k of kept.values()) {
+          k.li.remove();
+          k.input.remove();
+        }
+        kept.clear();
+        picked.clear();
+        render();
+      });
+    document.addEventListener("reset", onReset, true);
     render();
 
     controllers.set(el, {
@@ -262,7 +280,7 @@ export const transfer: Behavior = {
     return () => {
       controllers.delete(el);
       observer.disconnect();
-      form?.removeEventListener("reset", onReset);
+      document.removeEventListener("reset", onReset, true);
       panes.remove();
       live.remove();
       keptInputs.remove();

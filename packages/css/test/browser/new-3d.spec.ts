@@ -52,6 +52,18 @@ test.describe("back to top", () => {
     expect(await page.evaluate(() => document.activeElement?.id)).toBe("top");
   });
 
+  test("a target without tabindex still takes focus, and gets no lasting tabindex (review 2026-12-21)", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await load(page, "back-to-top");
+    await page.evaluate(() => document.getElementById("top")!.removeAttribute("tabindex"));
+    await tall(page, 5);
+    await scrollTo(page, (await page.evaluate(() => innerHeight)) * 3);
+    await btn(page).click();
+    await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe("top");
+    await page.keyboard.press("Tab");
+    expect(await page.evaluate(() => document.getElementById("top")!.hasAttribute("tabindex"))).toBe(false);
+  });
+
   test("reduced motion: the jump is instant", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await load(page, "back-to-top");

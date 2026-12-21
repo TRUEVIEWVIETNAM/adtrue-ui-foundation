@@ -26,6 +26,8 @@ export const tabs: Behavior = {
     });
     // A locked tab (aria-disabled, no href, no panel) joins the tablist as a tab people cannot pick (state-debt §5).
     const locked = [...list.querySelectorAll<HTMLElement>('.at-tabs__tab[aria-disabled="true"]:not([data-at-tab])')];
+    // Their own role (often role="link" on an <a> without href, or none) comes back on destroy.
+    const ownRole = new Map(locked.map((t) => [t, t.getAttribute("role")]));
     locked.forEach((t) => {
       t.setAttribute("role", "tab");
       t.setAttribute("aria-selected", "false");
@@ -77,7 +79,9 @@ export const tabs: Behavior = {
       // Keep the selection for the next attach (StrictMode, Drupal detach/attach).
       if (current >= 0) tabEls[current].setAttribute("aria-current", "page");
       locked.forEach((t) => {
-        t.setAttribute("role", "link");
+        const role = ownRole.get(t);
+        if (role) t.setAttribute("role", role);
+        else t.removeAttribute("role");
         t.removeAttribute("aria-selected");
         t.removeAttribute("tabindex");
       });

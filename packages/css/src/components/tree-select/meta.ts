@@ -26,7 +26,7 @@ export default defineComponent({
   "modifiers": [],
   "states": [
     { "id": "disabled", "attr": "disabled", "meaning": "On the trigger (and the tree's checkboxes): the field cannot change" },
-    { "id": "readonly", "attr": "aria-readonly", "values": ["true"], "meaning": "On the trigger: tags are readable, the popup does not open, tags have no remove button" },
+    { "id": "readonly", "attr": "aria-readonly", "values": ["true"], "meaning": "On the trigger: tags are readable, the popup does not open, tags have no remove button. The tree's checkboxes are disabled (they cannot change before JS runs) and a hidden input per pick keeps the value in the form" },
     { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "On the trigger, with an at-field__error linked by aria-describedby" },
     { "id": "loading", "attr": "aria-busy", "values": ["true"], "meaning": "On the content while remote results (data-at-remote) load" }
   ],

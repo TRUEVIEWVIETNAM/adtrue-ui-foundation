@@ -60,10 +60,11 @@ export const colorPicker: Behavior = {
       }
     };
     let last = normalizeHex(native.value) ?? "#000000";
-    const commit = (hex: string, keepText = false) => {
+    /** Show and hold `hex`; `report` false keeps at:change for later (a 3-digit code may still be half of a 6-digit one). */
+    const commit = (hex: string, keepText = false, report = true) => {
       native.value = hex;
       paint(hex, keepText);
-      if (hex !== last) {
+      if (report && hex !== last) {
         last = hex;
         emit(el, "at:change", { value: hex });
       }
@@ -81,6 +82,12 @@ export const colorPicker: Behavior = {
       if (!text || readonly()) return;
       const hex = normalizeHex(text.value);
       setError(!hex && text.value.trim() !== "");
+      if (hex) commit(hex, true, /^#?[0-9a-f]{6}$/i.test(text.value.trim()));
+    };
+    // change (blur, Enter): what is typed is final, a 3-digit code too.
+    const onTextChange = () => {
+      if (!text || readonly()) return;
+      const hex = normalizeHex(text.value);
       if (hex) commit(hex, true);
     };
     const onBlur = () => {
@@ -111,8 +118,12 @@ export const colorPicker: Behavior = {
     const syncLock = () => {
       const ro = readonly();
       const off = native.disabled;
-      if (text) text.disabled = off;
-      for (const b of presets) b.disabled = off || ro || ownDisabled.has(b);
+      // Only real changes: the hex field's disabled is observed, and setting it again would wake the observer forever.
+      if (text && text.disabled !== off) text.disabled = off;
+      for (const b of presets) {
+        const want = off || ro || ownDisabled.has(b);
+        if (b.disabled !== want) b.disabled = want;
+      }
     };
     // data-at-js-only parts (hex field, presets, contrast line): usable once JS runs.
     const jsOnly = [...el.querySelectorAll<HTMLElement>(":scope > [data-at-js-only][hidden]")];
@@ -121,12 +132,16 @@ export const colorPicker: Behavior = {
     const ownDisabled = new Set(presets.filter((b) => b.disabled));
     syncLock();
     paint(last);
+    // React (or the app) can set readonly / disabled after attach: the presets follow.
+    const lockObserver = new MutationObserver(syncLock);
+    for (const n of [native, text]) if (n) lockObserver.observe(n, { attributes: true, attributeFilter: ["readonly", "disabled"] });
 
     native.addEventListener("input", onNative);
     native.addEventListener("change", onNative);
     native.addEventListener("click", block);
     native.addEventListener("keydown", blockKey);
     text?.addEventListener("input", onText);
+    text?.addEventListener("change", onTextChange);
     text?.addEventListener("blur", onBlur);
     el.addEventListener("click", onPreset);
     form?.addEventListener("reset", onReset);
@@ -147,6 +162,8 @@ export const colorPicker: Behavior = {
       native.removeEventListener("click", block);
       native.removeEventListener("keydown", blockKey);
       text?.removeEventListener("input", onText);
+      text?.removeEventListener("change", onTextChange);
+      lockObserver.disconnect();
       text?.removeEventListener("blur", onBlur);
       el.removeEventListener("click", onPreset);
       form?.removeEventListener("reset", onReset);

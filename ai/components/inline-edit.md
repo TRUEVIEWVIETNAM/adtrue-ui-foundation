@@ -64,7 +64,7 @@ Edit one short text value in place (a playlist or screen name) with a pencil, Sa
     <input class="at-input at-input--sm" name="name" value="Khuyến mãi Tết" aria-label="Tên playlist" required maxlength="80" aria-invalid="true" aria-describedby="ie-err">
     <button class="at-icon-btn at-icon-btn--sm" type="submit" aria-label="Lưu"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg></button>
     <button class="at-icon-btn at-icon-btn--sm" type="button" data-at-close aria-label="Huỷ"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button>
-    <p class="at-inline-edit__error" id="ie-err">Tên đã tồn tại.</p>
+    <p class="at-inline-edit__error" id="ie-err" role="alert">Tên đã tồn tại.</p>
   </form>
 </div></dd></div>
   <div class="at-dl__row"><dt class="at-dl__term">Đang lưu</dt><dd class="at-dl__detail"><div class="at-inline-edit" data-at-inline-edit data-state="editing">
@@ -213,7 +213,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "onChange">` (passed to the 
 
 - The pencil is named with the field and the value ("Sửa Tên playlist: Khuyến mãi Tết"); the input is named with the field.
 - Opening moves focus into the input with the text selected; Enter saves, Esc or Cancel restores the old value and returns focus to the pencil.
-- A polite live region says "Đã lưu" after a save; an error sets aria-invalid and is linked with aria-describedby.
+- A polite live region says "Đã lưu" after a save; an error sets aria-invalid, is linked with aria-describedby and is role="alert", so it is read when it appears.
 - MUST: `.at-inline-edit__edit` has `aria-label` or `aria-labelledby` — The pencil needs a name with the field and the value, e.g. "Sửa Tên playlist: Khuyến mãi Tết". (AT-ARIA-01)
 - MUST: `.at-inline-edit__form .at-input` has `aria-label` or `aria-labelledby` — The inline edit input needs a name (the field), e.g. aria-label="Tên playlist". (AT-ARIA-01)
 

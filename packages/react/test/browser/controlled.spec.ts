@@ -350,6 +350,8 @@ test("InlineEdit: onSave rejects → the input is invalid, the form stays open, 
   await expect(page.locator(".at-inline-edit__form")).toBeVisible();
   await expect(page.locator('.at-inline-edit__form button[type="submit"]')).not.toHaveAttribute("aria-busy", "true");
   await expect(page.locator(".at-inline-edit__error")).toHaveText("Tên đã tồn tại");
+  // Announced when it appears (review 2026-12-21): focus stays in the input, which only describes it.
+  await expect(page.locator(".at-inline-edit__error")).toHaveAttribute("role", "alert");
 });
 
 test("Transfer controlled: a move is reported and reverts when the parent keeps value", async ({ page }) => {

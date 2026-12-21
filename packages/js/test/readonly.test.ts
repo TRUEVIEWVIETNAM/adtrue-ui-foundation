@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it } from "vitest";
 import { isLocked, lockedBy } from "../src/core";
-import { init } from "../src/lib";
+import { destroy, init } from "../src/lib";
 
 // Spec 2026-12-16-state-debt-design.md §4: behaviors respect readonly / disabled at the moment people act.
 beforeEach(() => {
@@ -180,6 +180,15 @@ describe("tabs with a disabled tab (state-debt §5)", () => {
     expect(c.tabIndex).toBe(-1);
     c.click();
     expect(a.getAttribute("aria-selected")).toBe("true");
+  });
+  it("destroy puts back each disabled tab's own role, or none (review 2026-12-21)", () => {
+    const root = mount('<div class="at-tabs" data-at-tabs><nav class="at-tabs__list" aria-label="T"><a class="at-tabs__tab" href="?t=0" data-at-tab="p0" aria-current="page">A</a><span class="at-tabs__tab" aria-disabled="true">B</span><a class="at-tabs__tab" role="link" aria-disabled="true">C</a></nav><section class="at-tabs__panel" id="p0" aria-label="A"></section></div>');
+    const [, b, c] = [...root.querySelectorAll<HTMLElement>(".at-tabs__tab")];
+    expect(b.getAttribute("role")).toBe("tab");
+    destroy(root);
+    expect(b.hasAttribute("role")).toBe(false);
+    expect(c.getAttribute("role")).toBe("link");
+    expect(b.hasAttribute("tabindex")).toBe(false);
   });
 });
 

@@ -4463,7 +4463,7 @@
           "values": [
             "true"
           ],
-          "meaning": "On the trigger: tags are readable, the popup does not open, tags have no remove button"
+          "meaning": "On the trigger: tags are readable, the popup does not open, tags have no remove button. The tree's checkboxes are disabled (they cannot change before JS runs) and a hidden input per pick keeps the value in the form"
         },
         {
           "id": "invalid",

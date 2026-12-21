@@ -34,15 +34,22 @@ export const table: Behavior = {
         return td?.getAttribute("data-sort-value") ?? td?.textContent?.trim() ?? "";
       };
       // Detail rows (data-detail-for) travel with their row: sort the rows, then put each one's details back under it.
-      const details = new Map<string, HTMLTableRowElement[]>();
+      // A detail belongs to the row it follows (it sits right after it), so a row without an id keeps its details too.
+      const details = new Map<HTMLTableRowElement, HTMLTableRowElement[]>();
       const rows: HTMLTableRowElement[] = [];
+      const lead: HTMLTableRowElement[] = [];
       for (const tr of tbody.rows) {
-        const owner = tr.getAttribute("data-detail-for");
-        if (owner) details.set(owner, [...(details.get(owner) ?? []), tr]);
-        else rows.push(tr);
+        if (tr.hasAttribute("data-detail-for")) {
+          const owner = rows[rows.length - 1];
+          if (owner) details.get(owner)!.push(tr);
+          else lead.push(tr);
+        } else {
+          rows.push(tr);
+          details.set(tr, []);
+        }
       }
       rows.sort((a, b) => collator.compare(value(a), value(b)) * (dir === "ascending" ? 1 : -1));
-      tbody.append(...rows.flatMap((tr) => [tr, ...((tr.id && details.get(tr.id)) || [])]));
+      tbody.append(...lead, ...rows.flatMap((tr) => [tr, ...details.get(tr)!]));
     };
 
     // data-at-js-only controls that need this behavior: the column chooser (and a toolbar holding it).

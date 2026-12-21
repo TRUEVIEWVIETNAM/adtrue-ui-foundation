@@ -37,6 +37,34 @@ test.describe("color picker", () => {
     await expect(brand(page).locator('.at-color-picker__preset[aria-pressed="true"]')).toHaveAttribute("style", /#0e7490/i);
   });
 
+  test("typing a 6-digit code reports it once, not the 3-digit code on the way (review 2026-12-21)", async ({ page }) => {
+    await load(page, "color-picker");
+    await events(page);
+    await text(page).fill("");
+    await text(page).pressSequentially("#0e7490");
+    await text(page).blur();
+    expect(await page.evaluate(() => (window as unknown as { __cp: unknown[] }).__cp)).toEqual([{ value: "#0e7490" }]);
+  });
+  test("a 3-digit code is reported when it is final: on blur (review 2026-12-21)", async ({ page }) => {
+    await load(page, "color-picker");
+    await events(page);
+    await text(page).fill("abc");
+    expect(await page.evaluate(() => (window as unknown as { __cp: unknown[] }).__cp)).toEqual([]);
+    await text(page).blur();
+    expect(await page.evaluate(() => (window as unknown as { __cp: unknown[] }).__cp)).toEqual([{ value: "#aabbcc" }]);
+  });
+  test("presets follow readonly / disabled set after attach (React props change) (review 2026-12-21)", async ({ page }) => {
+    await load(page, "color-picker");
+    const presets = brand(page).locator(".at-color-picker__preset:not([data-own-disabled])");
+    await expect(presets.first()).toBeEnabled();
+    await text(page).evaluate((t: HTMLInputElement) => (t.readOnly = true));
+    await expect(presets.first()).toBeDisabled();
+    await text(page).evaluate((t: HTMLInputElement) => (t.readOnly = false));
+    await expect(presets.first()).toBeEnabled();
+    await native(page).evaluate((n: HTMLInputElement) => (n.disabled = true));
+    await expect(presets.first()).toBeDisabled();
+    await expect(text(page)).toBeDisabled();
+  });
   test("a pasted code with spaces, no # and 3 digits is accepted (review focus 1)", async ({ page }) => {
     await load(page, "color-picker");
     await text(page).fill("  abc ");

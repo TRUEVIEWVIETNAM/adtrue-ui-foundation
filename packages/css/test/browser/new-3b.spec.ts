@@ -73,6 +73,36 @@ test.describe("transfer", () => {
       }
       return new FormData(form).getAll("screens[]");
     });
+  test("moving by keyboard keeps focus in the transfer, never on the button it just disabled (review 2026-12-21)", async ({ page }) => {
+    await load(page, "transfer");
+    const source = page.locator('.at-transfer__pane[data-pane="source"] .at-transfer__list .at-checkbox__input');
+    await source.first().check({ force: true });
+    await page.locator('[data-move="add"]').focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator('[data-move="add"]')).toBeDisabled();
+    const active = await page.evaluate(() => {
+      const a = document.activeElement as HTMLInputElement;
+      return { inside: !!a.closest(".at-transfer"), disabled: !!a.disabled, list: !!a.closest('.at-transfer__pane[data-pane="source"] .at-transfer__list') };
+    });
+    expect(active).toEqual({ inside: true, disabled: false, list: true });
+  });
+  test("form.reset() drops the picks kept from replaced items (review 2026-12-21)", async ({ page }) => {
+    await load(page, "transfer");
+    await page.evaluate(() => {
+      const fs = document.querySelector(".at-transfer")!;
+      const form = document.createElement("form");
+      fs.before(form);
+      form.append(fs);
+      fs.setAttribute("data-at-remote", "");
+      fs.querySelector(":scope > .at-transfer__list")!.innerHTML = '<li><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="screens[]" value="lcd-hn-004"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Royal City · LCD 04</span></label></li>';
+    });
+    const target = page.locator('.at-transfer__pane[data-pane="target"]');
+    await expect(target.locator(".at-transfer__title")).toContainText("(3)");
+    await page.evaluate(() => document.querySelector("form")!.reset());
+    // The form returns to what its markup says: nothing in it is checked by default.
+    await expect(target.locator(".at-transfer__title")).toContainText("(0)");
+    expect(await formData(page)).toEqual([]);
+  });
   test("data-at-remote: the app replaces the items with search results; the picked items stay picked (review focus 5)", async ({ page }) => {
     await load(page, "transfer");
     await page.evaluate(() => {
@@ -199,6 +229,20 @@ test.describe("tree-select", () => {
     await page.keyboard.press("Escape");
     await expect(page.locator(".at-tree-select__content").first()).toBeHidden();
     await expect(trigger).toBeFocused();
+  });
+  test("read-only without JS: the tree's boxes cannot change and the picks still submit (review 2026-12-21)", async ({ page }) => {
+    await load(page, "tree-select", false, "states.html");
+    const ro = page.locator(".at-tree-select").filter({ has: page.locator('[aria-readonly="true"]') });
+    const boxes = ro.locator(".at-tree__check");
+    expect(await boxes.count()).toBeGreaterThan(0);
+    expect(await boxes.evaluateAll((bs) => bs.every((b) => (b as HTMLInputElement).disabled))).toBe(true);
+    const sent = await ro.evaluate((el) => {
+      const form = document.createElement("form");
+      el.before(form);
+      form.append(el);
+      return new FormData(form).getAll("screens[]");
+    });
+    expect(sent).toEqual(["royal"]);
   });
   test("Tab out of the popup closes it (review 2026-12-18)", async ({ page }) => {
     await load(page, "tree-select");
@@ -333,6 +377,22 @@ test.describe("cascader", () => {
     await expect(control(page)).toHaveAttribute("role", "combobox");
     await expect(control(page)).toHaveAttribute("aria-haspopup", "listbox");
     await expect(control(page)).toContainText("Bán lẻ / Siêu thị / Tiện lợi");
+  });
+  test("the same value under two parents: picking one keeps its own option and label (review 2026-12-21)", async ({ page }) => {
+    await load(page, "cascader");
+    await page.evaluate(() => {
+      const s = document.querySelectorAll<HTMLSelectElement>(".at-cascader select")[1];
+      s.insertAdjacentHTML("beforeend", '<option value="other" data-parent="retail">Khác (bán lẻ)</option><option value="other" data-parent="fnb">Khác (ăn uống)</option>');
+    });
+    await control(page).click();
+    await option(page, "Ăn uống").click();
+    await option(page, "Khác (ăn uống)").click();
+    await expect(control(page)).toContainText("Ăn uống / Khác (ăn uống)");
+    const chosen = await selects(page).nth(1).evaluate((s: HTMLSelectElement) => s.selectedOptions[0].getAttribute("data-parent"));
+    expect(chosen).toBe("fnb");
+    // Open again: the highlighted path is the picked one.
+    await control(page).click();
+    await expect(page.locator('.at-cascader__content:visible [role="option"][aria-selected="true"]')).toHaveText(["Ăn uống, có mục con", "Khác (ăn uống)"]);
   });
   test("Space on an option with children opens its column, like Enter; it never picks half a path (review 2026-12-18)", async ({ page }) => {
     await load(page, "cascader");

@@ -25,7 +25,14 @@ export const backToTop: Behavior = {
       e.preventDefault();
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
-      target?.focus({ preventScroll: true });
+      if (!target) return;
+      target.focus({ preventScroll: true });
+      // A heading without tabindex cannot take focus: lend it tabindex=-1 until focus leaves it.
+      if (document.activeElement !== target) {
+        target.tabIndex = -1;
+        target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
+        target.focus({ preventScroll: true });
+      }
     };
     el.addEventListener("click", onClick);
     return () => {

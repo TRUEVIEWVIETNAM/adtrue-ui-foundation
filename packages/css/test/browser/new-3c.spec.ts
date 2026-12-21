@@ -336,6 +336,19 @@ test.describe("table expand", () => {
     expect(await pairs()).toEqual([true, true, true, true]);
     await expect(detail(page, "cp-nb")).toBeVisible();
   });
+  test("client sort keeps a detail under its row when the row has no id (review 2026-12-21)", async ({ page }) => {
+    await load(page, "table", true, "expandable.html");
+    await page.evaluate(() => document.getElementById("cp-nb")!.removeAttribute("id"));
+    const order = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll<HTMLTableRowElement>(".at-table tbody tr")].map((r) => r.getAttribute("data-detail-for") ?? r.textContent ?? ""),
+      );
+    await page.locator('th[data-col="plays"] .at-table__sort').click();
+    const o = await order();
+    const i = o.indexOf("cp-nb");
+    expect(i).toBeGreaterThan(0);
+    expect(o[i - 1]).toContain("Thông báo nội bộ");
+  });
   test("select all counts parent rows only", async ({ page }) => {
     await load(page, "table", true, "expandable.html");
     await page.locator("[data-at-select-all]").check({ force: true });

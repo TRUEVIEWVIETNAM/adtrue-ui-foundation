@@ -52,10 +52,13 @@ export function TreeSelect({ id, name, label, items, value, defaultValue, onValu
     return () => el.removeEventListener("at:search", on);
   }, [node]);
   const picked = new Set(value ?? defaultValue ?? []);
+  // A checkbox has no readonly: read-only boxes are disabled (they cannot change before JS runs) and a hidden input
+  // sends each pick, as a read-only field still submits its value.
+  const locked = disabled || readOnly;
   const row = (it: TreeSelectItem): ReactNode =>
     it.children ? (
       <li key={it.value} className="at-tree__item">
-        <input className="at-tree__check" type="checkbox" aria-label={it.label} disabled={disabled} />
+        <input className="at-tree__check" type="checkbox" aria-label={it.label} disabled={locked} />
         <details className="at-tree__group">
           <summary className="at-tree__label">
             {it.label}
@@ -67,9 +70,10 @@ export function TreeSelect({ id, name, label, items, value, defaultValue, onValu
     ) : (
       <li key={it.value} className="at-tree__item">
         <label className="at-tree__leaf">
-          <input className="at-tree__check" type="checkbox" name={name} value={it.value} defaultChecked={picked.has(it.value)} disabled={disabled} />
+          <input className="at-tree__check" type="checkbox" name={name} value={it.value} defaultChecked={picked.has(it.value)} disabled={locked} />
           {it.label}
         </label>
+        {readOnly && !disabled && picked.has(it.value) && <input type="hidden" name={name} value={it.value} />}
       </li>
     );
   return (
