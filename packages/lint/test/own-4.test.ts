@@ -10,7 +10,7 @@ describe("deprecated error-page (review focus 2)", () => {
     const f = scanFile("a.html", page("at-error-page"));
     const dep = f.filter((x) => x.ruleId === "AT-DEPRECATED-01");
     expect(dep).toHaveLength(1);
-    expect(dep[0].message).toBe("at-error-page is deprecated since 1.22.0: use at-result with at-result__code.");
+    expect(dep[0].message).toBe("at-error-page is deprecated since 1.19.0: use at-result with at-result__code.");
     expect(f.filter((x) => x.ruleId === "AT-CLASS-01")).toEqual([]);
   });
   it("the replacement is quiet", () => {

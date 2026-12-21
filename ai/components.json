@@ -3926,6 +3926,7 @@
         "content",
         "title",
         "text",
+        "error",
         "actions"
       ],
       "freeElements": [],
@@ -3959,6 +3960,7 @@
         "examples": [
           "basic.html",
           "states.html",
+          "error.html",
           "longtext.html"
         ]
       },
@@ -4021,7 +4023,7 @@
             "name": "onConfirm",
             "type": "() => void | Promise<void>",
             "required": false,
-            "description": "Runs on confirm; while its promise is pending the confirm button is busy, then the popconfirm closes."
+            "description": "Runs on confirm; while its promise is pending the confirm button is busy, then the popconfirm closes. If it rejects, the popconfirm stays open and shows the error's message (role=\"alert\")."
           },
           {
             "name": "loading",
@@ -4034,6 +4036,12 @@
             "type": "ReactNode",
             "required": false,
             "description": "Label of the confirm button while busy (default: confirmLabel), announced through aria-live."
+          },
+          {
+            "name": "error",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Why the action failed, shown above the buttons (role=\"alert\"); a rejected onConfirm sets it too."
           },
           {
             "name": "formAction",

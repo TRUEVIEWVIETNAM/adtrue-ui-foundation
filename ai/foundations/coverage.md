@@ -197,4 +197,4 @@ Kept for existing markup, replaced, and removed in a major version. Never use th
 
 | Component | Since | Use instead |
 |---|---|---|
-| [error-page](../components/error-page.md) | 1.22.0 | [result](../components/result.md) |
+| [error-page](../components/error-page.md) | 1.19.0 | [result](../components/result.md) |

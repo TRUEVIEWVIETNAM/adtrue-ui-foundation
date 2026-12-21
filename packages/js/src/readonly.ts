@@ -15,11 +15,14 @@ interface Guard {
   pointer?: boolean;
   /** Put the value back if it changes anyway (a touch drag, assistive tech) and swallow the input / change event. */
   revert?: boolean;
+  /** Keys blocked with Alt held too (Alt+↓ opens a native <select> list on Windows and Linux); other Alt shortcuts pass. */
+  alt?: RegExp;
 }
 const ARROWS = "Arrow(?:Up|Down|Left|Right)|Home|End";
 const GUARDED: Guard[] = [
-  // <select> changes with arrows, Home/End, PageUp/PageDown, Space and type-ahead letters.
-  { selector: "select.at-select__control", keys: /^(Arrow(Up|Down|Left|Right)|Home|End|PageUp|PageDown| |Spacebar|.)$/u, pointer: true },
+  // <select> changes with arrows, Home/End, PageUp/PageDown, Space and type-ahead letters; Alt+↓ and F4 open its native
+  // list, where a pick never passes the page's key handlers, so a change that gets through anyway is put back.
+  { selector: "select.at-select__control", keys: /^(Arrow(Up|Down|Left|Right)|Home|End|PageUp|PageDown| |Spacebar|F4|.)$/u, pointer: true, revert: true, alt: /^Arrow(Up|Down)$/ },
   {
     selector: ".at-checkbox__input, .at-switch__input, .at-chip__input, .at-checkbox-card__input, .at-radio__input, .at-radio-card__input, .at-segmented__input, .at-swatch__input",
     keys: new RegExp(`^(${ARROWS})$`),
@@ -60,7 +63,7 @@ export function installReadonlyGuard(doc: Document = document): void {
   doc.addEventListener("click", (e) => guardOf(e.target)?.click && e.preventDefault(), true);
   doc.addEventListener("keydown", (e) => {
     const g = guardOf(e.target);
-    if (g && !e.ctrlKey && !e.metaKey && !e.altKey && g.keys.test(e.key)) e.preventDefault();
+    if (g && !e.ctrlKey && !e.metaKey && (e.altKey ? !!g.alt?.test(e.key) : g.keys.test(e.key))) e.preventDefault();
   }, true);
 }
 

@@ -25,7 +25,7 @@ describe("component registry", () => {
   });
 
   it("validateRegistry needs both languages in deprecatedComponent (spec 2026-12-18-own-components-review §3.2)", () => {
-    const c = { ...components.find((x) => x.name === "result")!, deprecatedComponent: { since: "1.22.0", use: { vi: "dùng x", en: "" }, map: {} } };
+    const c = { ...components.find((x) => x.name === "result")!, deprecatedComponent: { since: "1.19.0", use: { vi: "dùng x", en: "" }, map: {} } };
     expect(validateRegistry([c], css, readExample).join("\n")).toContain("deprecatedComponent");
   });
 

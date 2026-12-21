@@ -68,8 +68,8 @@ export default defineComponent({
     { "id": "custom", "attr": "data-state", "values": ["processing", "error"], "meaning": "File state: processing (transcode, dashed frame) or error (danger frame); pair it with at-media__status inside the frame" }
   ],
   "deprecated": [
-    { "modifier": "processing", "since": "1.22.0", "use": { "vi": "dùng data-state=\"processing\" trên at-media", "en": "use data-state=\"processing\" on at-media" } },
-    { "modifier": "error", "since": "1.22.0", "use": { "vi": "dùng data-state=\"error\" trên at-media", "en": "use data-state=\"error\" on at-media" } }
+    { "modifier": "processing", "since": "1.19.0", "use": { "vi": "dùng data-state=\"processing\" trên at-media", "en": "use data-state=\"processing\" on at-media" } },
+    { "modifier": "error", "since": "1.19.0", "use": { "vi": "dùng data-state=\"error\" trên at-media", "en": "use data-state=\"error\" on at-media" } }
   ],
   "parents": [],
   "mistakes": [

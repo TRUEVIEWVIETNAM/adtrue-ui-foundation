@@ -64,6 +64,22 @@ A small confirmation right at the button, for a reversible action.
 </div>
 ```
 
+### Error on confirm
+
+```html
+<details class="at-popconfirm" data-at-popconfirm open>
+  <summary class="at-popconfirm__trigger at-btn at-btn--sm at-btn--subtle">Gỡ</summary>
+  <div class="at-popconfirm__content" role="dialog" aria-labelledby="pc-e1-t">
+    <p class="at-popconfirm__title" id="pc-e1-t">Gỡ video khỏi playlist?</p>
+    <p class="at-popconfirm__error" role="alert">Mất kết nối, thử lại.</p>
+    <form class="at-popconfirm__actions" method="post" action="#">
+      <button class="at-btn at-btn--sm" type="button" data-at-close data-at-js-only hidden>Huỷ</button>
+      <button class="at-btn at-btn--sm at-btn--filled at-btn--danger" type="submit">Gỡ</button>
+    </form>
+  </div>
+</details>
+```
+
 ## React
 
 Import from `@adtrue/react`: `Popconfirm`.
@@ -92,6 +108,16 @@ export default function Example() {
 }
 ```
 
+### Error on confirm (React)
+
+```tsx
+import { Popconfirm } from "@adtrue/react";
+
+export default function Example() {
+  return <Popconfirm trigger="Gỡ" title="Gỡ video khỏi playlist?" titleId="pc-e1-t" confirmLabel="Gỡ" formAction="#" defaultOpen error="Mất kết nối, thử lại." />;
+}
+```
+
 ### Props of `Popconfirm`
 
 | Prop | Type | Required | Description |
@@ -104,9 +130,10 @@ export default function Example() {
 | `confirmLabel` | `ReactNode` | yes |  |
 | `cancelLabel` | `ReactNode` | no |  |
 | `tone` | `"primary" \| "danger"` | no | danger (default): filled danger confirm button; primary: filled primary. |
-| `onConfirm` | `() => void \| Promise<void>` | no | Runs on confirm; while its promise is pending the confirm button is busy, then the popconfirm closes. |
+| `onConfirm` | `() => void \| Promise<void>` | no | Runs on confirm; while its promise is pending the confirm button is busy, then the popconfirm closes. If it rejects, the popconfirm stays open and shows the error's message (role="alert"). |
 | `loading` | `boolean` | no | Confirm button busy (aria-busy), e.g. while your own request runs. |
 | `loadingLabel` | `ReactNode` | no | Label of the confirm button while busy (default: confirmLabel), announced through aria-live. |
+| `error` | `ReactNode` | no | Why the action failed, shown above the buttons (role="alert"); a rejected onConfirm sets it too. |
 | `formAction` | `string` | no | Without onConfirm: where the form posts (works without JavaScript). |
 | `open` | `boolean` | no |  |
 | `defaultOpen` | `boolean` | no |  |
@@ -118,7 +145,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "title" | "onToggle">` (
 ## Variants
 
 - Modifiers: `at-popconfirm--end`
-- Elements: `at-popconfirm__trigger`, `at-popconfirm__content`, `at-popconfirm__title`, `at-popconfirm__text`, `at-popconfirm__actions`
+- Elements: `at-popconfirm__trigger`, `at-popconfirm__content`, `at-popconfirm__title`, `at-popconfirm__text`, `at-popconfirm__error`, `at-popconfirm__actions`
 
 ## States
 
@@ -129,6 +156,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "title" | "onToggle">` (
 - The content is role="dialog" labelled by its title (aria-labelledby).
 - Opening moves focus to Cancel so a stray Enter does not confirm; Cancel and Esc close and return focus to the trigger.
 - A dangerous confirmation is a filled danger button, like confirm.
+- When the action fails the popconfirm stays open and the reason shows in at-popconfirm__error with role="alert", so it is announced; Cancel still closes it.
 - MUST: `.at-popconfirm__content` has `role`, `aria-labelledby` — The popconfirm content needs role="dialog" and aria-labelledby pointing at its title. (AT-ARIA-01)
 
 ## Without JavaScript

@@ -11,7 +11,7 @@ export interface MediaThumbProps extends HTMLAttributes<HTMLElement> {
 }
 /** Video or image preview (16:9 by default) in a <figure>. */
 export function MediaThumb({ shape, status, className, ...rest }: MediaThumbProps) {
-  // data-state since 1.22.0; at-media--processing / --error are deprecated (spec 2026-12-16-state-debt-design.md §9).
+  // data-state since 1.19.0; at-media--processing / --error are deprecated (spec 2026-12-16-state-debt-design.md §9).
   return <figure className={cx("at-media", shape && `at-media--${shape}`, className)} data-state={status} {...rest} />;
 }
 export interface MediaFrameProps extends HTMLAttributes<HTMLElement> {

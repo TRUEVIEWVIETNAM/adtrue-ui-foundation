@@ -60,6 +60,11 @@
   margin: var(--at-space-1) 0 0;
   color: var(--at-color-text-muted);
 }
+/* The action failed: the popconfirm stays open with the reason above its buttons (role="alert"). */
+.at-popconfirm__error {
+  margin: var(--at-space-2) 0 0;
+  color: var(--at-color-danger-light-text);
+}
 .at-popconfirm__actions {
   display: flex;
   flex-wrap: wrap;

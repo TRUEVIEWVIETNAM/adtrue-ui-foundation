@@ -36,7 +36,7 @@
 .at-media--audio .at-media__image {
   height: auto;
 }
-/* Processing (transcode) and error: a status layer over the whole frame. data-state since 1.22.0; the
+/* Processing (transcode) and error: a status layer over the whole frame. data-state since 1.19.0; the
    at-media--processing / --error modifiers are deprecated but still drawn (spec 2026-12-16-state-debt-design.md §9). */
 .at-media__status {
   box-sizing: border-box;

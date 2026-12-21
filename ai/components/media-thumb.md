@@ -125,8 +125,8 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 ## Variants
 
 - Modifiers: `at-media--square`, `at-media--portrait`, `at-media--audio`, `at-media--processing`, `at-media--error`
-- Deprecated: `at-media--processing` since 1.22.0, kept for existing markup; use data-state="processing" on at-media.
-- Deprecated: `at-media--error` since 1.22.0, kept for existing markup; use data-state="error" on at-media.
+- Deprecated: `at-media--processing` since 1.19.0, kept for existing markup; use data-state="processing" on at-media.
+- Deprecated: `at-media--error` since 1.19.0, kept for existing markup; use data-state="error" on at-media.
 - Elements: `at-media__frame`, `at-media__image`, `at-media__badge`, `at-media__status`, `at-media__title`
 
 ## States

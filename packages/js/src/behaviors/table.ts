@@ -49,17 +49,26 @@ export const table: Behavior = {
     wrap.querySelectorAll<HTMLElement>(".at-table__toolbar[data-at-js-only], .at-table__columns[data-at-js-only]").forEach((el) => (el.hidden = false));
 
     // Expandable rows: the buttons need JS; a detail shows when its button says aria-expanded="true".
-    const expanders = [...tbody.querySelectorAll<HTMLButtonElement>(".at-table__expand")];
+    // Rows can arrive after attach (data loaded later, pagination, React): a tbody observer sets up new buttons.
+    const expanders = () => [...tbody.querySelectorAll<HTMLButtonElement>(".at-table__expand")];
+    const ready = new WeakSet<HTMLElement>();
     const detailOf = (b: HTMLElement) => document.getElementById(b.getAttribute("aria-controls") ?? "");
     const showDetail = (b: HTMLElement) => {
       const d = detailOf(b);
       if (d) d.hidden = b.getAttribute("aria-expanded") !== "true";
     };
-    for (const b of expanders) {
-      b.hidden = false;
-      if (b.getAttribute("aria-expanded") !== "true") b.setAttribute("aria-expanded", "false");
-      showDetail(b);
-    }
+    const setUp = () => {
+      for (const b of expanders()) {
+        if (ready.has(b)) continue;
+        ready.add(b);
+        b.hidden = false;
+        if (b.getAttribute("aria-expanded") !== "true") b.setAttribute("aria-expanded", "false");
+        showDetail(b);
+      }
+    };
+    setUp();
+    const rowsObserver = new MutationObserver(setUp);
+    rowsObserver.observe(tbody, { childList: true, subtree: true });
     const toggleDetail = (b: HTMLElement) => {
       const open = b.getAttribute("aria-expanded") !== "true";
       b.setAttribute("aria-expanded", String(open));
@@ -261,7 +270,8 @@ export const table: Behavior = {
           t.removeAttribute("data-at-locked");
         }
       }
-      for (const b of expanders) {
+      rowsObserver.disconnect();
+      for (const b of expanders()) {
         b.hidden = true;
         const d = detailOf(b);
         if (d) d.hidden = false;

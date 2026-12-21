@@ -29,7 +29,7 @@ export default defineComponent({
   },
   "root": "at-error-page",
   "deprecatedComponent": {
-    "since": "1.22.0",
+    "since": "1.19.0",
     "use": { "vi": "dùng at-result với at-result__code", "en": "use at-result with at-result__code" },
     "map": { "at-error-page": "at-result", "at-error-page__code": "at-result__code", "at-error-page__title": "at-result__title", "at-error-page__text": "at-result__text", "at-error-page__actions": "at-result__actions" }
   },

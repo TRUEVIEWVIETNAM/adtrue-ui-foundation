@@ -146,10 +146,10 @@ describe("coverage (spec 2026-12-17-missing-components-design §1.2)", () => {
     expect(md).toContain("## AdTRUE only");
     expect(md).toMatch(/\| \[quick-filter\]\(\.\.\/components\/quick-filter\.md\) \| Filters a list/);
     expect(md).toContain("## Deprecated");
-    expect(md).toContain("| [error-page](../components/error-page.md) | 1.22.0 | [result](../components/result.md) |");
+    expect(md).toContain("| [error-page](../components/error-page.md) | 1.19.0 | [result](../components/result.md) |");
     // Deprecated component (spec 2026-12-18-own-components-review §3.2).
     const ep = readFileSync(join(repo, "ai", "components", "error-page.md"), "utf8");
-    expect(ep).toMatch(/# Error page\n\nDeprecated since 1\.22\.0: use \[result\]\(\.\/result\.md\)/);
+    expect(ep).toMatch(/# Error page\n\nDeprecated since 1\.19\.0: use \[result\]\(\.\/result\.md\)/);
     expect(ep).toContain("| `at-error-page__code` | `at-result__code` |");
     const tree = readFileSync(join(repo, "ai", "decision-tree.md"), "utf8");
     expect(tree).toContain("403 / 404 / 500 → [result](./components/result.md)");
@@ -172,7 +172,7 @@ describe("states (spec 2026-12-16-state-framework)", () => {
     expect(md).toContain("## Missing today");
   });
 
-  it("component files name canonical states; nothing is missing once the debt is paid (1.22.0)", () => {
+  it("component files name canonical states; nothing is missing once the debt is paid (1.19.0)", () => {
     expect(Object.entries(files).filter(([f, t]) => f.startsWith("components/") && t.includes("Missing states:")).map(([f]) => f)).toEqual([]);
     expect(files["foundations/states.md"]).toMatch(/## Missing today\n\n- None\./);
     expect(files["components/table.md"]).toContain("**skeleton**");

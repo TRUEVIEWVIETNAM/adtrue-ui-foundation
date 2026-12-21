@@ -30,12 +30,23 @@ export const treeSelect: Behavior = {
     jsOnly.forEach((n) => (n.hidden = false));
     el.setAttribute("data-at-enhanced", "");
     const hadId = content.hasAttribute("id");
-    if (!hadId) content.id = `at-tree-select-${++seq}`;
+    const n = ++seq;
+    if (!hadId) content.id = `at-tree-select-${n}`;
     trigger.setAttribute("aria-controls", content.id);
     content.hidden = true;
     const empty = emptyNote(content, "Không tìm thấy", "at-tree-select__empty");
     empty(1);
     const locked = () => trigger.disabled || trigger.getAttribute("aria-readonly") === "true";
+    // The tags sit outside the trigger: its name is the label plus a hidden summary of what is picked (like cascader).
+    const label = trigger.labels?.[0] ?? null;
+    const labelHadId = !!label?.id;
+    if (label && !labelHadId) label.id = `at-tree-select-label-${n}`;
+    const summary = generated(document.createElement("span"));
+    summary.className = "at-sr-only";
+    summary.id = `at-tree-select-value-${n}`;
+    control.append(summary);
+    const hadLabelledBy = trigger.getAttribute("aria-labelledby");
+    if (label && hadLabelledBy === null) trigger.setAttribute("aria-labelledby", `${label.id} ${summary.id}`);
 
     /* ---- selection: the tree's ticked rows, plus picks the current tree no longer holds (remote search) ---- */
     const textOf = (row: Element | null) => {
@@ -129,6 +140,7 @@ export const treeSelect: Behavior = {
         tags.append(more);
       }
       if (placeholder) placeholder.hidden = current.length > 0;
+      summary.textContent = current.map((t) => t.label).join(", ");
       // Picks the tree no longer shows still submit with the form.
       const inTree = new Set(leafBoxes().map((c) => c.value));
       kept.replaceChildren(
@@ -218,6 +230,15 @@ export const treeSelect: Behavior = {
       }
       emit(el, "at:openchange", { open });
     };
+    // Focus leaving the trigger and the popup (Tab past the tree) closes the popup. The popup takes focus itself
+    // (tabindex=-1, not a Tab stop), so a press on a blank part of it keeps focus inside instead of dropping it.
+    const hadTabindex = content.hasAttribute("tabindex");
+    if (!hadTabindex) content.tabIndex = -1;
+    const onFocusOut = (e: FocusEvent) => {
+      const to = e.relatedTarget as Node | null;
+      if (isOpen() && (!to || (!trigger.contains(to) && !content.contains(to)))) setOpen(false);
+    };
+    el.addEventListener("focusout", onFocusOut);
     const firstRow = () =>
       [...tree.querySelectorAll<HTMLElement>('[role="treeitem"]')].find((r) => r.tabIndex === 0 && r.getClientRects().length) ??
       [...tree.querySelectorAll<HTMLElement>('[role="treeitem"]')].find((r) => r.getClientRects().length);
@@ -298,9 +319,14 @@ export const treeSelect: Behavior = {
       trigger.removeEventListener("keydown", onTriggerKey);
       control.removeEventListener("click", onControlClick);
       el.removeEventListener("keydown", onKey);
+      el.removeEventListener("focusout", onFocusOut);
+      if (!hadTabindex) content.removeAttribute("tabindex");
       search?.removeEventListener("input", onSearch);
       tags.replaceChildren();
       kept.remove();
+      summary.remove();
+      if (label && hadLabelledBy === null) trigger.removeAttribute("aria-labelledby");
+      if (label && !labelHadId) label.removeAttribute("id");
       content.querySelector(".at-tree-select__empty")?.remove();
       if (placeholder) placeholder.hidden = false;
       jsOnly.forEach((n) => (n.hidden = true));

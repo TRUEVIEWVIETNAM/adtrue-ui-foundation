@@ -304,6 +304,29 @@ test("Popconfirm: onConfirm promise keeps the confirm button busy, then closes",
   expect(await page.evaluate(() => window.__confirmed)).toBe(1);
 });
 
+test("Popconfirm: a rejected onConfirm keeps it open and announces the error (review 2026-12-18)", async ({ page }) => {
+  await page.goto(fixture("popconfirm-reject"));
+  await ready(page);
+  await page.locator(".at-popconfirm__trigger").click();
+  const confirm = page.locator('.at-popconfirm button[type="submit"]');
+  await confirm.click();
+  await expect(page.locator(".at-popconfirm__error")).toHaveText("Mất kết nối, thử lại");
+  await expect(page.locator(".at-popconfirm__error")).toHaveAttribute("role", "alert");
+  await expect(page.locator(".at-popconfirm")).toHaveAttribute("open", "");
+  await expect(confirm).not.toHaveAttribute("aria-busy", "true");
+});
+
+test("Popconfirm controlled: closing after confirm calls onOpenChange(false) (review 2026-12-18)", async ({ page }) => {
+  await page.goto(fixture("popconfirm-controlled"));
+  await ready(page);
+  await page.locator(".at-popconfirm__trigger").click();
+  await expect(page.locator("#state")).toHaveText("true");
+  await page.locator('.at-popconfirm button[type="submit"]').click();
+  await expect(page.locator(".at-popconfirm")).not.toHaveAttribute("open", "");
+  await expect(page.locator("#state")).toHaveText("false");
+  expect(await page.evaluate(() => window.__popCalls)).toEqual([true, false]);
+});
+
 test("Popconfirm: pressing Enter again while busy does not confirm twice", async ({ page }) => {
   await page.goto(fixture("popconfirm-async"));
   await ready(page);

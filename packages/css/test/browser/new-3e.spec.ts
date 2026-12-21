@@ -171,6 +171,16 @@ test.describe("mentions", () => {
     await expect(ids(page)).toHaveCount(0);
   });
 
+  test("Tab out of the field with nothing active closes the list (review 2026-12-18)", async ({ page }) => {
+    await load(page, "mentions");
+    await box(page).pressSequentially("@zzz");
+    await expect(list(page)).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(box(page)).not.toBeFocused();
+    await expect(list(page)).toBeHidden();
+    await expect(box(page)).toHaveAttribute("aria-expanded", "false");
+  });
+
   test("without JS it is a plain textarea and the form sends the text", async ({ page }) => {
     await load(page, "mentions", false);
     await box(page).fill("Xin chào @Nguyễn Minh An");

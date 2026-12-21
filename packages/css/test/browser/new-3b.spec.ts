@@ -200,6 +200,40 @@ test.describe("tree-select", () => {
     await expect(page.locator(".at-tree-select__content").first()).toBeHidden();
     await expect(trigger).toBeFocused();
   });
+  test("Tab out of the popup closes it (review 2026-12-18)", async ({ page }) => {
+    await load(page, "tree-select");
+    await open(page);
+    // Opening moves focus to the search: wait for it, or the first Tab can start from the trigger.
+    await expect(page.locator(".at-tree-select__search").first()).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".at-tree-select__content").first()).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".at-tree-select__content").first()).toBeHidden();
+    await expect(page.locator(".at-tree-select__trigger").first()).toHaveAttribute("aria-expanded", "false");
+  });
+  test("a press on a blank part of the popup keeps it open", async ({ page }) => {
+    await load(page, "tree-select");
+    await open(page);
+    const box = (await page.locator(".at-tree-select__content").first().boundingBox())!;
+    // Inside the popup's bottom padding, below the last row.
+    await page.mouse.click(box.x + 2, box.y + box.height - 2);
+    await expect(page.locator(".at-tree-select__content").first()).toBeVisible();
+  });
+  test("the trigger's name carries the picked value for screen readers (review 2026-12-18)", async ({ page }) => {
+    await load(page, "tree-select");
+    const trigger = page.locator(".at-tree-select__trigger").first();
+    await expect(trigger).toHaveAccessibleName("Màn hình");
+    await open(page);
+    const tick = async (t: string) => {
+      await page.locator(".at-tree-select__search").first().fill(t);
+      await leaf(page, t).click();
+    };
+    await tick("Vincom Bà Triệu");
+    await expect(trigger).toHaveAccessibleName("Màn hình Vincom Bà Triệu · LED 01");
+    for (const t of ["Royal City", "Times City", "Landmark 81", "Aeon Tân Phú"]) await tick(t);
+    // Hà Nội is fully ticked (one tag), then Landmark 81, Aeon Tân Phú.
+    await expect(trigger).toHaveAccessibleName("Màn hình Hà Nội (3), Landmark 81 · LED 02, Aeon Tân Phú · Kiosk 03");
+  });
   test("a fully ticked branch shows one tag; more than 3 tags fold into +N; Backspace drops the last", async ({ page }) => {
     await load(page, "tree-select");
     await open(page);
@@ -299,6 +333,18 @@ test.describe("cascader", () => {
     await expect(control(page)).toHaveAttribute("role", "combobox");
     await expect(control(page)).toHaveAttribute("aria-haspopup", "listbox");
     await expect(control(page)).toContainText("Bán lẻ / Siêu thị / Tiện lợi");
+  });
+  test("Space on an option with children opens its column, like Enter; it never picks half a path (review 2026-12-18)", async ({ page }) => {
+    await load(page, "cascader");
+    const before = await values(page);
+    await control(page).focus();
+    await page.keyboard.press("Enter");
+    await expect(option(page, "Bán lẻ")).toBeFocused();
+    await page.keyboard.press("Space");
+    await expect(control(page)).toHaveAttribute("aria-expanded", "true");
+    expect(await values(page)).toEqual(before);
+    // Focus moved into Bán lẻ's column (level 1), as Enter and → do.
+    expect(await page.evaluate(() => document.activeElement?.closest<HTMLElement>(".at-cascader__column")?.dataset.level)).toBe("1");
   });
   test("keys: Enter opens, ↓ moves in the column, → opens the child column, ← goes back, Enter on a leaf picks and closes", async ({ page }) => {
     await load(page, "cascader");

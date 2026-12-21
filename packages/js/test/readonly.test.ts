@@ -112,6 +112,24 @@ describe("fields do not change while locked", () => {
     for (const c of cells) expect(c.readOnly).toBe(true);
   });
 
+  it("select with aria-readonly: Alt+↓ and F4 (open the native list on Windows) are blocked; a change anyway is put back (review 2026-12-18)", () => {
+    mount('<div class="at-select"><select class="at-select__control" aria-label="s" aria-readonly="true"><option>A</option><option>B</option></select></div>');
+    const select = document.querySelector("select")!;
+    const alt = new KeyboardEvent("keydown", { key: "ArrowDown", altKey: true, bubbles: true, cancelable: true });
+    select.dispatchEvent(alt);
+    expect(alt.defaultPrevented).toBe(true);
+    expect(key(select, "F4").defaultPrevented).toBe(true);
+    const altF = new KeyboardEvent("keydown", { key: "f", altKey: true, bubbles: true, cancelable: true });
+    select.dispatchEvent(altF);
+    expect(altF.defaultPrevented).toBe(false);
+    select.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+    let heard = false;
+    document.body.addEventListener("change", () => (heard = true));
+    select.value = "B";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(select.value).toBe("A");
+    expect(heard).toBe(false);
+  });
   it("select with aria-readonly: arrow keys and typing are blocked", () => {
     mount('<div class="at-select"><select class="at-select__control" aria-label="s" aria-readonly="true"><option>A</option><option>B</option></select></div>');
     const select = document.querySelector("select")!;

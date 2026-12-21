@@ -222,7 +222,7 @@ export const cascader: Behavior = {
       } else if (e.key === "Home" || e.key === "End") {
         const to = e.key === "Home" ? items[0] : items[items.length - 1];
         if (to) highlight(k, to.value);
-      } else if ((e.key === "ArrowRight" || e.key === "Enter") && node?.children.length) {
+      } else if ((e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") && node?.children.length) {
         active = [...active.slice(0, k), v, node.children[0].value];
         render();
         focusAt(k + 1, node.children[0].value);

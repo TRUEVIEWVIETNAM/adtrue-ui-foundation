@@ -198,7 +198,7 @@ describe("docs site build", () => {
       expect(d.querySelector("h1")?.textContent?.trim(), f).toBe("Error page");
       const warn = [...d.querySelectorAll(".at-alert--warning")].find((a) => a.querySelector('a[href$="components/result/"]'));
       expect(warn, `${f}: a warning links to Result`).toBeTruthy();
-      expect(warn!.textContent, f).toContain("1.22.0");
+      expect(warn!.textContent, f).toContain("1.19.0");
     }
     const sidebar = JSON.parse(readFileSync(join(__dirname, "..", "src", "component-sidebar.json"), "utf8")) as { items: { link: string; badge?: { text: string } }[] }[];
     const item = sidebar.flatMap((g) => g.items).find((i) => i.link === "/components/error-page/");
@@ -218,7 +218,7 @@ describe("docs site build", () => {
       const ownRow = [...table(own).querySelectorAll("tr")].find((tr) => tr.querySelector('a[href$="components/quick-filter/"]'));
       expect(ownRow?.textContent, f).toContain("Segmented");
       const depRow = [...table(dep).querySelectorAll("tr")].find((tr) => tr.querySelector('a[href$="components/error-page/"]'));
-      expect(depRow?.textContent, f).toContain("1.22.0");
+      expect(depRow?.textContent, f).toContain("1.19.0");
       expect(depRow?.querySelector('a[href$="components/result/"]'), f).toBeTruthy();
     }
   });

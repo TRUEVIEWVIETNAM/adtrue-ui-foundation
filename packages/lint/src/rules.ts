@@ -331,7 +331,7 @@ rules.push({
   level: "warn",
   category: "style",
   title: "Deprecated modifiers and components still work but have a replacement",
-  statement: "A modifier listed as deprecated in the component registry (`at-media--processing`, `at-media--error` since 1.22.0) SHOULD be replaced by what the registry names: state belongs in attributes such as `data-state`, not in classes. A deprecated component (`at-error-page` since 1.22.0) SHOULD be replaced by the component the registry names (`at-result` with `at-result__code`).",
+  statement: "A modifier listed as deprecated in the component registry (`at-media--processing`, `at-media--error` since 1.19.0) SHOULD be replaced by what the registry names: state belongs in attributes such as `data-state`, not in classes. A deprecated component (`at-error-page` since 1.19.0) SHOULD be replaced by the component the registry names (`at-result` with `at-result__code`).",
   rationale: "Deprecated modifiers keep drawing for existing markup, but they will leave in a major version, and a state written as a class is invisible to assistive tech and to the state checks.",
   bad: '<figure class="at-media at-media--error"><div class="at-media__frame"><span class="at-media__status" role="status">Lỗi file</span></div></figure>',
   good: '<figure class="at-media" data-state="error"><div class="at-media__frame"><span class="at-media__status" role="status">Lỗi file</span></div></figure>',

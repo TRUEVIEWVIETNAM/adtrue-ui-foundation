@@ -186,6 +186,13 @@ export function listbox(o: ListboxOptions) {
   list.addEventListener("mousedown", onDown);
   list.addEventListener("click", onClick);
   const stopOutside = onOutside([o.container], close);
+  // Focus leaving the field for somewhere outside (Tab, Shift+Tab) closes the list too; a press on an option keeps
+  // focus in the field (mousedown is prevented above).
+  const onFocusOut = (e: FocusEvent) => {
+    const to = e.relatedTarget as Node | null;
+    if (!to || !o.container.contains(to)) close();
+  };
+  field.addEventListener("focusout", onFocusOut);
   return {
     open,
     close,
@@ -194,6 +201,7 @@ export function listbox(o: ListboxOptions) {
       stopOutside();
       field.removeEventListener("keydown", onKey);
       field.removeEventListener("input", onInput);
+      field.removeEventListener("focusout", onFocusOut);
       list.removeEventListener("mousedown", onDown);
       list.removeEventListener("click", onClick);
       if (existing) list.innerHTML = "";

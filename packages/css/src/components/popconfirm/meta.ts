@@ -20,9 +20,10 @@ export default defineComponent({
   "a11y": [
     "The content is role=\"dialog\" labelled by its title (aria-labelledby).",
     "Opening moves focus to Cancel so a stray Enter does not confirm; Cancel and Esc close and return focus to the trigger.",
-    "A dangerous confirmation is a filled danger button, like confirm."
+    "A dangerous confirmation is a filled danger button, like confirm.",
+    "When the action fails the popconfirm stays open and the reason shows in at-popconfirm__error with role=\"alert\", so it is announced; Cancel still closes it."
   ],
-  "elements": ["trigger", "content", "title", "text", "actions"],
+  "elements": ["trigger", "content", "title", "text", "error", "actions"],
   "modifiers": ["end"],
   "states": [
     { "id": "loading", "attr": "aria-busy", "values": ["true"], "meaning": "On the confirm button while the action runs; the popconfirm stays open until it ends" }
@@ -37,6 +38,7 @@ export default defineComponent({
   "examples": [
     { "id": "basic", "title": { "vi": "Cơ bản", "en": "Basic" }, "file": "basic.html", "interactive": true },
     { "id": "states", "title": { "vi": "Trạng thái", "en": "States" }, "file": "states.html", "interactive": true },
+    { "id": "error", "title": { "vi": "Lỗi khi xác nhận", "en": "Error on confirm" }, "file": "error.html", "interactive": true },
     { "id": "longtext", "title": { "vi": "Chữ dài", "en": "Long text" }, "file": "longtext.html", "longText": true, "interactive": true }
   ]
 });

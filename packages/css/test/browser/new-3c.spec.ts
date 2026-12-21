@@ -293,6 +293,28 @@ test.describe("table expand", () => {
       { row: "cp-tet", expanded: false },
     ]);
   });
+  test("rows added after attach (data loaded later, React) get a working button and a closed detail", async ({ page }) => {
+    await load(page, "table", true, "expandable.html");
+    await page.evaluate(() => {
+      const row = document.getElementById("cp-tet")!.cloneNode(true) as HTMLElement;
+      const det = document.getElementById("cp-tet-detail")!.cloneNode(true) as HTMLElement;
+      row.id = "late";
+      det.id = "late-detail";
+      det.setAttribute("data-detail-for", "late");
+      det.hidden = false;
+      const b = row.querySelector<HTMLElement>(".at-table__expand")!;
+      b.hidden = true;
+      b.removeAttribute("aria-expanded");
+      b.setAttribute("aria-controls", "late-detail");
+      const tbody = document.querySelector(".at-table tbody")!;
+      tbody.append(row, det);
+    });
+    await expect(btn(page, "late")).toBeVisible();
+    await expect(btn(page, "late")).toHaveAttribute("aria-expanded", "false");
+    await expect(detail(page, "late")).toBeHidden();
+    await btn(page, "late").click();
+    await expect(detail(page, "late")).toBeVisible();
+  });
   test("without JS every detail shows and the buttons stay hidden", async ({ page }) => {
     await load(page, "table", false, "expandable.html");
     await expect(page.locator(".at-table__detail").first()).toBeVisible();
