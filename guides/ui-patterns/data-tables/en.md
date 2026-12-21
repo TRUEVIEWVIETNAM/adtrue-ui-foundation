@@ -64,6 +64,18 @@ Every page link repeats the filter (`?status=online&page=…`), so moving betwee
 
 ## Extending
 
+### Showing data over time
+
+| People need to see… | Use |
+|---|---|
+| a long list to filter and sort (campaigns, logs) | [Table](/components/table/) |
+| campaigns or playback by day across a month | [Event calendar](/components/event-calendar/) |
+| playback by hour within a day | [Schedule](/components/schedule/) |
+| a sequence of events in order (change history) | [Timeline](/components/timeline/) |
+
+- **Picking one of a few options compared by several columns (service plans, screen setups): use `at-table--choice` (Structured list).** Each row starts with a radio named after the row and a click anywhere on the row picks it; up to about 10 rows, beyond that use a normal table with bulk selection.
+- **A list inside a card with a title and actions: put `at-list` right inside `at-card--flush` (Contained list).** The card title names the list (`aria-labelledby`); with `--at-list-max-height` the list scrolls while the title stays.
+
 - **A column type the foundation lacks** (a thumbnail, a progress per row): put the existing component in the cell (`at-media` at small size, `at-progress`) and keep `data-label`. Do not add a new cell class.
 - **Many row actions**: keep the most used as a text link and put the rest in an `at-menu` (dropdown menu) with `role="menuitem"` items; destructive items use `at-menu__item--danger` and open a confirm.
 - **Wide tables**: hide less used columns by default with the column toggles in `at-table__toolbar`, rather than letting the table scroll sideways on desktop. Use `at-table--no-stack` only for tables that must stay a grid on phones (a small schedule), and then let `at-table-wrap` scroll.

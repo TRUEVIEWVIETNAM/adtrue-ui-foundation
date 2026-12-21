@@ -1,0 +1,49 @@
+/* Inline edit (spec 2026-12-17-components-3b-design.md §4): rename one short text value in place. */
+.at-inline-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--at-space-1);
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+}
+.at-inline-edit__value {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.at-inline-edit__edit {
+  flex: none;
+}
+.at-inline-edit__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--at-space-1);
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+.at-inline-edit__form[hidden] {
+  display: none;
+}
+.at-inline-edit__form > .at-input {
+  flex: 1 1 160px;
+  min-width: 120px;
+}
+.at-inline-edit__error {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--at-color-danger-light-text);
+  font-size: var(--at-font-size-sm);
+  line-height: var(--at-line-height-sm);
+}
+/* Editing: the form takes the place of the value and the pencil. */
+.at-inline-edit[data-state="editing"] {
+  display: flex;
+}
+.at-inline-edit[data-state="editing"] > .at-inline-edit__value,
+.at-inline-edit[data-state="editing"] > .at-inline-edit__edit {
+  display: none;
+}

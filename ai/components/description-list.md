@@ -5,6 +5,8 @@ Class root: `at-dl` · group: data
 
 Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant Descriptions · Carbon — · Mantine Table. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Label–value pairs in two columns (one on phones).
@@ -35,6 +37,16 @@ Label–value pairs in two columns (one on phones).
   <div class="at-dl__row"><dt class="at-dl__term">Vị trí</dt><dd class="at-dl__detail" data-at-longtext>Vincom Bà Triệu</dd></div>
   <div class="at-dl__row"><dt class="at-dl__term">Độ phân giải</dt><dd class="at-dl__detail">1920 × 1080</dd></div>
 </dl>
+<div class="at-prose"><h3>Rỗng</h3></div>
+<div class="at-empty"><p class="at-empty__title">Chưa có thông tin màn hình</p><p class="at-empty__text">Thông tin hiện sau khi màn hình kết nối lần đầu.</p></div>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<dl class="at-dl" aria-busy="true" aria-label="Đang tải thông tin màn hình">
+  <div class="at-dl__row"><dt class="at-dl__term">Mã màn hình</dt><dd class="at-dl__detail"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd></div>
+  <div class="at-dl__row"><dt class="at-dl__term">Vị trí</dt><dd class="at-dl__detail"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd></div>
+  <div class="at-dl__row"><dt class="at-dl__term">Độ phân giải</dt><dd class="at-dl__detail"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd></div>
+</dl>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được thông tin màn hình</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div>
 ```
 
 ## React
@@ -59,15 +71,52 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { DescriptionDetail, DescriptionList, DescriptionRow, DescriptionTerm } from "@adtrue/react";
+import { DescriptionDetail, DescriptionList, DescriptionRow, DescriptionTerm, EmptyState, Prose, Skeleton } from "@adtrue/react";
+import { LoadError } from "../_shared/data-states";
 
 export default function Example() {
   return (
+    <>
     <DescriptionList>
       <DescriptionRow><DescriptionTerm>Mã màn hình</DescriptionTerm><DescriptionDetail>LED-HN-001</DescriptionDetail></DescriptionRow>
       <DescriptionRow><DescriptionTerm>Vị trí</DescriptionTerm><DescriptionDetail data-at-longtext="">Vincom Bà Triệu</DescriptionDetail></DescriptionRow>
       <DescriptionRow><DescriptionTerm>Độ phân giải</DescriptionTerm><DescriptionDetail>1920 × 1080</DescriptionDetail></DescriptionRow>
     </DescriptionList>
+    <Prose><h3>Rỗng</h3></Prose>
+    <EmptyState title="Chưa có thông tin màn hình" description="Thông tin hiện sau khi màn hình kết nối lần đầu." />
+    <Prose><h3>Đang tải</h3></Prose>
+    <DescriptionList aria-busy aria-label="Đang tải thông tin màn hình">
+      <DescriptionRow><DescriptionTerm>Mã màn hình</DescriptionTerm><DescriptionDetail><Skeleton variant="text" /></DescriptionDetail></DescriptionRow>
+      <DescriptionRow><DescriptionTerm>Vị trí</DescriptionTerm><DescriptionDetail><Skeleton variant="text" /></DescriptionDetail></DescriptionRow>
+      <DescriptionRow><DescriptionTerm>Độ phân giải</DescriptionTerm><DescriptionDetail><Skeleton variant="text" /></DescriptionDetail></DescriptionRow>
+    </DescriptionList>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <LoadError title="Không tải được thông tin màn hình">Kiểm tra kết nối rồi thử lại.</LoadError>
+    </>
+  );
+}
+```
+
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
   );
 }
 ```
@@ -83,7 +132,9 @@ No own props.
 
 ## States
 
-- No special states.
+- **empty**: `at-empty`: No data: at-empty in place of the whole at-dl
+- **skeleton**: `at-skeleton`: Loading: aria-busy on at-dl; terms stay, at-skeleton in each detail
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole at-dl
 
 ## Accessibility
 

@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { Icon } from "@adtrue/icons";
 import { cx } from "../utils/cx";
 import { part } from "../utils/part";
@@ -11,9 +11,18 @@ export interface MediaThumbProps extends HTMLAttributes<HTMLElement> {
 }
 /** Video or image preview (16:9 by default) in a <figure>. */
 export function MediaThumb({ shape, status, className, ...rest }: MediaThumbProps) {
-  return <figure className={cx("at-media", shape && `at-media--${shape}`, status && `at-media--${status}`, className)} {...rest} />;
+  // data-state since 1.19.0; at-media--processing / --error are deprecated (spec 2026-12-16-state-debt-design.md §9).
+  return <figure className={cx("at-media", shape && `at-media--${shape}`, className)} data-state={status} {...rest} />;
 }
-export const MediaFrame = part("at-media__frame", "div", "MediaFrame");
+export interface MediaFrameProps extends HTMLAttributes<HTMLElement> {
+  /** The original file: the frame becomes a plain link to it. To open Image preview use MediaPreviewFrame. */
+  href?: string;
+}
+/** The 16:9 frame; with href a link to the original. Server-safe. */
+export function MediaFrame({ href, className, ...rest }: MediaFrameProps) {
+  if (href) return <a className={cx("at-media__frame", className)} href={href} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)} />;
+  return <div className={cx("at-media__frame", className)} {...rest} />;
+}
 export const MediaImage = part("at-media__image", "img", "MediaImage");
 /** A <video> preview: give it aria-label (alt does not apply). */
 export const MediaVideo = part("at-media__image", "video", "MediaVideo");

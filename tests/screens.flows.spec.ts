@@ -95,9 +95,9 @@ test("media: thumbnails grid is 2 columns at 360 and at least 4 at 1280; dropzon
 for (const code of ["403", "404", "500"]) {
   test(`error page ${code}: status code, message and a way back home`, async ({ page }) => {
     await openScreen(page, `error-${code}.html`);
-    await expect(page.locator(".at-error-page__code")).toHaveText(code);
-    await expect(page.locator("h1.at-error-page__title")).not.toBeEmpty();
-    await expect(page.locator('.at-error-page__actions a[href="dashboard.html"]')).toHaveCount(1);
+    await expect(page.locator(".at-result__code")).toHaveText(code);
+    await expect(page.locator("h1.at-result__title")).not.toBeEmpty();
+    await expect(page.locator('.at-result__actions a[href="dashboard.html"]')).toHaveCount(1);
   });
 }
 
@@ -119,16 +119,18 @@ test("assistant: composer submits, a new message appears in the log, suggestions
   await expect(page.locator(".at-composer__input")).toHaveValue(await page.locator(".at-suggestions__item").first().innerText());
 });
 
-test("assistant-panel: launcher opens the panel; Esc closes it and returns focus to the launcher", async ({ page }) => {
+test("assistant-panel: the topbar button opens the right panel with the chat; Esc closes it and returns focus", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await openScreen(page, "assistant-panel.html");
-  const launcher = page.locator(".at-chat__launcher");
-  await launcher.click();
-  const panel = page.locator("dialog.at-drawer");
+  const toggle = page.locator("[data-at-panel-toggle]");
+  await toggle.click();
+  const panel = page.locator("aside.at-shell__panel");
   await expect(panel).toBeVisible();
   await expect(panel.locator(".at-chat--panel")).toBeVisible();
+  await expect(page.locator(".at-chat__launcher")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(panel).toBeHidden();
-  await expect(launcher).toBeFocused();
+  await expect(toggle).toBeFocused();
 });
 
 test("login-id: the only action is the AdTRUE ID link to the dashboard", async ({ page }) => {

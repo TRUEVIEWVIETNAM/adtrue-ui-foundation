@@ -20,17 +20,18 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "Nhập màu tự do (ô nhập mã hex, bảng màu đầy đủ): không hỗ trợ",
+      "Nhập màu tự do (ô nhập mã hex, bảng màu đầy đủ): dùng Color picker",
       "Màu chỉ để trang trí, không mang nghĩa"
     ],
     "en": [
-      "Free colour input (typing a hex code, a full colour picker): not supported",
+      "Free colour input (typing a hex code, a full colour picker): use Color picker",
       "Colour that is decoration only and carries no meaning"
     ]
   },
   "root": "at-swatch",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Chọn một trong 8 màu phân loại dữ liệu; màu tự do dùng Color picker.", "en": "Picks one of the 8 data category colors; a free color uses Color picker." } },
   "group": "input",
-  "noJs": "Fully static: native radios, arrow keys move the choice.",
+  "noJs": "Fully static: native radios, arrow keys move the choice. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
   "a11y": [
     "A fieldset with a legend; every swatch has its colour name in at-swatch__label (hidden visually unless at-swatch--labelled), so screen readers say \"Purple, radio, 1 of 8\".",
     "The checked swatch has a ring and a tick, not a colour change alone; the tick uses --at-swatch-on, by default --at-color-category-on (3:1 or more on every category colour).",
@@ -43,11 +44,18 @@ export default defineComponent({
     "input",
     "label"
   ],
-  "aria": [],
+  "aria": [
+    {"selector": ".at-swatch__input", "requires": [], "forbids": ["aria-readonly"], "message": "aria-readonly goes on the radio group (role=\"radiogroup\"), not on a radio"},
+    {"selector": ".at-swatch[aria-readonly=\"true\"]", "requires": ["role"], "message": "a read-only radio group needs role=\"radiogroup\""}
+  ],
   "modifiers": [
     "labelled"
   ],
-  "states": [],
+  "stateExemptions": [{ "id": "invalid", "reason": {"vi": "Chỉ chọn trong bảng màu cố định nên không có giá trị sai.", "en": "Picks from a fixed palette, so there is no wrong value."} }],
+  "states": [
+    { "id": "readonly", "attr": "aria-readonly", "values": ["true"], "meaning": "Read-only: aria-readonly on the group with role=\"radiogroup\" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes" },
+    { "id": "disabled", "attr": "disabled", "meaning": "Colour cannot be picked; muted" }
+  ],
   "parents": [],
   "mistakes": [
     {

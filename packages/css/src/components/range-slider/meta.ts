@@ -29,9 +29,10 @@ export default defineComponent({
     ]
   },
   "root": "at-range-slider",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Thanh kéo chọn một khoảng, hai núm; ở Ant đây là Slider range.", "en": "A slider with two thumbs for a range; in Ant it is Slider with range." } },
   "mantine": "core/range-slider",
   "group": "input",
-  "noJs": "Two native range inputs, each with its own name and label; with JS they share one track and never cross.",
+  "noJs": "Two native range inputs, each with its own name and label; with JS they share one track and never cross. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
   "a11y": [
     "Each range input has its own label (aria-label \"Từ\" / \"Đến\"); the fieldset legend names the pair."
   ],
@@ -51,7 +52,11 @@ export default defineComponent({
     }
   ],
   "modifiers": [],
-  "states": [],
+  "states": [
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: aria-invalid on the range input; danger accent, reason in at-field__error" },
+    { "id": "readonly", "attr": "aria-readonly", "values": ["true"], "meaning": "Read-only: aria-readonly on the range input; the thumb cannot be dragged or moved by keys (@adtrue/js)" },
+    { "id": "disabled", "attr": "disabled", "meaning": "Cannot be moved; muted" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

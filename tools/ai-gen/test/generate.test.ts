@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { generateAi, loadInputs } from "../src/generate";
+import { coverageIntro, generateAi, loadInputs } from "../src/generate";
 
 const repo = join(__dirname, "..", "..", "..");
 const input = loadInputs(repo);
@@ -121,5 +121,74 @@ describe("generateAi", () => {
       }
       expect(onDisk, `ai/${name} is stale: run pnpm ai`).toBe(body);
     }
+  });
+});
+
+describe("coverage (spec 2026-12-17-missing-components-design §1.2)", () => {
+  it("says step 3 is complete once no row is in a batch (spec 2026-12-18-components-3e §3)", () => {
+    const done = coverageIntro([{ source: "ant", name: "Tour", status: "dropped", reason: { vi: "x", en: "x" } }]);
+    expect(done.page).toContain("Step 3 is complete");
+    expect(done.page).not.toContain("planned");
+    expect(done.index).not.toContain("planned");
+    const open = coverageIntro([{ source: "ant", name: "Mentions", status: "3e" }]);
+    expect(open.page).toContain("`3a`–`3e` is planned");
+    expect(open.index).toContain("the batch it is planned for");
+  });
+  it("writes foundations/coverage.md from the catalog, linked from llms.txt", () => {
+    const md = files["foundations/coverage.md"];
+    expect(md).toContain("# Coverage");
+    expect(md).toContain("| Popconfirm | ant | have | [popconfirm](../components/popconfirm.md) |");
+    expect(md).toContain("| Cascader | ant | have | [cascader](../components/cascader.md) |");
+    expect(md).toContain("| Calendar | ant | have | [event-calendar](../components/event-calendar.md) |");
+    expect(md).toContain("| Tour | ant | dropped |");
+    expect(md).toContain("| Mentions | ant | have | [mentions](../components/mentions.md) |");
+    // Coverage: AdTRUE only and Deprecated (spec 2026-12-18-own-components-review §4).
+    expect(md).toContain("## AdTRUE only");
+    expect(md).toMatch(/\| \[quick-filter\]\(\.\.\/components\/quick-filter\.md\) \| Filters a list/);
+    expect(md).toContain("## Deprecated");
+    expect(md).toContain("| [error-page](../components/error-page.md) | 1.19.0 | [result](../components/result.md) |");
+    // Deprecated component (spec 2026-12-18-own-components-review §3.2).
+    const ep = readFileSync(join(repo, "ai", "components", "error-page.md"), "utf8");
+    expect(ep).toMatch(/# Error page\n\nDeprecated since 1\.19\.0: use \[result\]\(\.\/result\.md\)/);
+    expect(ep).toContain("| `at-error-page__code` | `at-result__code` |");
+    const tree = readFileSync(join(repo, "ai", "decision-tree.md"), "utf8");
+    expect(tree).toContain("403 / 404 / 500 → [result](./components/result.md)");
+    expect(tree).not.toContain("components/error-page.md");
+    // One component, several Ant entries (spec 2026-12-18-own-components-review §2).
+    expect(readFileSync(join(repo, "ai", "components", "table.md"), "utf8")).toContain("Ant Table / Table (expandable rows)");
+    expect(md).toContain("Step 3 is complete");
+    expect(md).toContain("| Rate | ant | dropped |");
+    expect(md).toMatch(/\| Steps \| ant \| have \| \[stepper\]\(\.\.\/components\/stepper\.md\) \|/);
+    expect(files["llms.txt"]).toContain("foundations/coverage.md");
+  });
+});
+
+describe("states (spec 2026-12-16-state-framework)", () => {
+  it("writes foundations/states.md with vocabulary, matrix and debt", () => {
+    const md = files["foundations/states.md"];
+    expect(md).toContain("# States");
+    expect(md).toContain("data-validation");
+    expect(md).toContain("| input |");
+    expect(md).toContain("## Missing today");
+  });
+
+  it("component files name canonical states; nothing is missing once the debt is paid (1.19.0)", () => {
+    expect(Object.entries(files).filter(([f, t]) => f.startsWith("components/") && t.includes("Missing states:")).map(([f]) => f)).toEqual([]);
+    expect(files["foundations/states.md"]).toMatch(/## Missing today\n\n- None\./);
+    expect(files["components/table.md"]).toContain("**skeleton**");
+    expect(files["components/input.md"]).toContain("**readonly**");
+    expect(files["components/input.md"]).toContain("**invalid**");
+  });
+
+  it("components.json carries state ids and missingStates", () => {
+    const json = JSON.parse(files["components.json"]);
+    for (const [name, c] of Object.entries(json.components) as [string, { missingStates: string[] }][]) expect(c.missingStates, name).toEqual([]);
+    expect(json.components.input.missingStates).toEqual([]);
+    expect(json.components.input.states[0].id).toBeTruthy();
+  });
+
+  it("llms.txt points at states.md and rules.md has AT-STATE-01", () => {
+    expect(files["llms.txt"]).toContain("foundations/states.md");
+    expect(files["rules.md"]).toContain("AT-STATE-01");
   });
 });

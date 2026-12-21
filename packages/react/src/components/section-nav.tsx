@@ -17,8 +17,9 @@ export function SectionNav({ label, className, children, ...rest }: SectionNavPr
   );
 }
 
-export interface SectionNavLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
-  href: string;
+/** A link to a section ("#id"), or a locked entry: role="link", aria-disabled="true" and no href (state-debt §5). */
+export type SectionNavLinkProps = SectionNavLinkBase & ({ href: string } | { href?: undefined; role: "link"; "aria-disabled": "true" | true });
+interface SectionNavLinkBase extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "role" | "aria-disabled"> {
   /** Section at the top of the view (set by @adtrue/js on scroll). */
   current?: boolean;
 }

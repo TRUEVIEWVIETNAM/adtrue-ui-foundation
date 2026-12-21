@@ -1,0 +1,74 @@
+/* Popconfirm (spec 2026-12-17-missing-components-design.md §4.5): confirm a small, reversible action right at its button. */
+.at-popconfirm {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  vertical-align: middle;
+}
+.at-popconfirm__trigger {
+  list-style: none;
+}
+.at-popconfirm__trigger::-webkit-details-marker {
+  display: none;
+}
+.at-popconfirm__trigger::marker {
+  content: "";
+}
+.at-popconfirm__content {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(100% + var(--at-space-1));
+  left: 0;
+  z-index: var(--at-z-dropdown);
+  width: max-content;
+  max-width: min(320px, calc(100vw - var(--at-space-8)));
+  margin: 0;
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  box-shadow: var(--at-shadow-md);
+  color: var(--at-color-text);
+  font-family: var(--at-font-sans);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.at-popconfirm--end .at-popconfirm__content {
+  right: 0;
+  left: auto;
+}
+/* With JS: invisible until @adtrue/js has placed it (same as at-popover). */
+.at-popconfirm[data-state="ready"] > .at-popconfirm__content:not([data-at-placed]) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.at-popconfirm__content {
+  min-width: 240px;
+  padding: var(--at-space-4);
+  font-size: var(--at-font-size-sm);
+  line-height: var(--at-line-height-sm);
+}
+.at-popconfirm__title {
+  margin: 0;
+  font-size: var(--at-font-size-md);
+  font-weight: var(--at-font-weight-semibold);
+  line-height: var(--at-line-height-md);
+}
+.at-popconfirm__text {
+  margin: var(--at-space-1) 0 0;
+  color: var(--at-color-text-muted);
+}
+/* The action failed: the popconfirm stays open with the reason above its buttons (role="alert"). */
+.at-popconfirm__error {
+  margin: var(--at-space-2) 0 0;
+  color: var(--at-color-danger-light-text);
+}
+.at-popconfirm__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--at-space-2);
+  margin: var(--at-space-3) 0 0;
+}

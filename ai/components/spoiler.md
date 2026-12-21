@@ -5,6 +5,8 @@ Class root: `at-spoiler` · group: data · JS behavior: `data-at-spoiler`
 
 Visual reference: Mantine [Spoiler](https://mantine.dev/core/spoiler/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant — · Carbon — · Mantine Spoiler · AdTRUE only: Collapses long content behind a Show more button; close to Ant's Typography ellipsis expandable.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Shows the start of long content with Show more / Hide.

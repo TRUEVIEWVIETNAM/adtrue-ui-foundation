@@ -13,6 +13,7 @@ export default function Example() {
         <QuickFilterItem value="">Tất cả</QuickFilterItem>
         <QuickFilterItem value="offline" pressed count={20} tone="danger">Mất kết nối</QuickFilterItem>
         <QuickFilterItem value="hang" count={2} tone="warning">App treo</QuickFilterItem>
+        <QuickFilterItem value="power" count={0} disabled>Mất điện</QuickFilterItem>
       </QuickFilter>
     </Stack>
   );

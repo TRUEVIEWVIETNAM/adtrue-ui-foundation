@@ -189,3 +189,27 @@ test("demo screens show the theme pressed in the docs, not a stored choice", asy
   expect(await page.evaluate(() => localStorage.getItem("at-color-scheme")), "unchanged by the preview").toBe("dark");
   await page.evaluate(() => localStorage.removeItem("at-color-scheme"));
 });
+
+// An overlay open from the start (a "states" example) sits inside its example frame: Floating UI places it against the
+// viewport, so it spilled over the frame's tabs or its title (review 2026-12-21).
+for (const c of ["popconfirm", "popover", "dropdown-menu", "toggletip"]) {
+  test(`${c}: an open overlay stays inside its example frame, even scrolled`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/components/${c}/`);
+    const frames = page.locator(".at-doc-demo:has(details[open])");
+    expect(await frames.count()).toBeGreaterThan(0);
+    for (const frame of await frames.all()) {
+      await frame.scrollIntoViewIfNeeded();
+      // Near the bottom of the window too, where Floating UI would flip the overlay above its trigger.
+      await page.evaluate(() => window.scrollBy(0, -window.innerHeight + 200));
+      const out = await frame.evaluate((d) => {
+        const r = d.getBoundingClientRect();
+        return [...d.querySelectorAll("details[open] > [class$='__content']")].map((c) => {
+          const q = c.getBoundingClientRect();
+          return Math.round(Math.max(r.top - q.top, q.bottom - r.bottom, r.left - q.left, q.right - r.right));
+        });
+      });
+      expect(Math.max(...out), c).toBeLessThanOrEqual(0);
+    }
+  });
+}

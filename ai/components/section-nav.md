@@ -3,6 +3,8 @@
 
 Class root: `at-section-nav` · group: navigation · JS behavior: `data-at-section-nav`
 
+Equivalents: Ant Anchor · Carbon —. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 The table of contents of one long page or form (settings): a sticky column from 1024px, one row of links on phones.
@@ -40,6 +42,7 @@ The table of contents of one long page or form (settings): a sticky column from 
     <a class="at-section-nav__link" href="#sn-schedule">Lịch bật tắt</a>
     <a class="at-section-nav__link" href="#sn-alerts">Cảnh báo</a>
     <a class="at-section-nav__link" href="#sn-advanced">Nâng cao</a>
+    <a class="at-section-nav__link" role="link" aria-disabled="true">Bảo mật (cần quyền)</a>
   </nav>
   <div class="at-stack at-stack--gap-4">
     <section class="at-card" id="sn-general" aria-labelledby="sn-general-t">
@@ -113,6 +116,7 @@ export default function Example() {
         {SECTIONS.map(([id, title]) => (
           <SectionNavLink key={id} href={`#sn-${id}`}>{title}</SectionNavLink>
         ))}
+        <SectionNavLink role="link" aria-disabled="true">Bảo mật (cần quyền)</SectionNavLink>
       </SectionNav>
       <Stack gap={4}>
         {SECTIONS.map(([id, title, fields]) => (
@@ -148,13 +152,15 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
-- `aria-current` = `true`: Section now at the top of the view
+- **disabled**: `aria-disabled` = `true`: Cannot be used: aria-disabled="true" and no href on a link (disabled on a button); muted, not-allowed, no hover
+- **selected**: `aria-current` = `true`: Section now at the top of the view
 
 ## Accessibility
 
 - A <nav> with its own aria-label, so screen readers tell it apart from the main navigation.
 - With @adtrue/js the link of the section at the top of the view gets aria-current="true"; the current link is filled and has a 2px bar, not colour alone.
 - Every section is a heading-labelled region (at-card with aria-labelledby, or a section with an h2) with the id the link points to.
+- MUST: `.at-section-nav__link[aria-disabled="true"]` has `role` — a disabled link has role="link" (or its own role) and no href (state-debt §5) (AT-ARIA-01)
 - MUST: `.at-section-nav` has `aria-label` or `aria-labelledby` — section nav needs a name (aria-label) (AT-ARIA-01)
 
 ## Without JavaScript

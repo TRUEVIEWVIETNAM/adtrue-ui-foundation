@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-drawer",
+  "refs": { "ant": "Drawer", "carbon": "—" },
   "mantine": "core/drawer",
   "a11y": [
     "Same as dialog."

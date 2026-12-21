@@ -1,4 +1,4 @@
-import { setInputValue, type Behavior } from "../core";
+import { isLocked, setInputValue, type Behavior } from "../core";
 
 /** Search: show the clear button when there is a value; clearing refocuses the input. */
 export const search: Behavior = {
@@ -13,6 +13,7 @@ export const search: Behavior = {
       clear.hidden = input.value === "";
     };
     const onClear = () => {
+      if (isLocked(input)) return;
       setInputValue(input, "");
       input.dispatchEvent(new Event("input", { bubbles: true }));
       sync();

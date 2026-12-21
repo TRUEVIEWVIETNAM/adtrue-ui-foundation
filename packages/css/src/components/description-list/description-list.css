@@ -34,3 +34,8 @@
     gap: var(--at-space-4);
   }
 }
+/* Loading (spec 2026-12-16-state-debt-design.md §8): terms stay, each detail holds a bar in its line box. */
+.at-dl__detail > .at-skeleton--text {
+  display: inline-block;
+  vertical-align: middle;
+}

@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-popover",
+  "refs": { "ant": "Popover", "carbon": "Popover" },
   "mantine": "core/popover",
   "a11y": [
     "Esc closes and returns focus to the trigger."

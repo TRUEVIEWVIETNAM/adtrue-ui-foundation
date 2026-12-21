@@ -151,3 +151,32 @@
     height: var(--at-size-control-touch);
   }
 }
+/* Loading (spec 2026-12-16-state-debt-design.md §7): a spinner replaces the icon; the button cannot be pressed again. */
+.at-icon-btn[aria-busy="true"] {
+  pointer-events: none;
+  cursor: progress;
+}
+.at-icon-btn[aria-busy="true"] > .at-icon {
+  display: none;
+}
+.at-icon-btn[aria-busy="true"]::before {
+  content: "";
+  box-sizing: border-box;
+  flex: none;
+  width: var(--at-space-4);
+  height: var(--at-space-4);
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--at-radius-full);
+  animation: at-icon-btn-spin 0.8s linear infinite;
+}
+@keyframes at-icon-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-icon-btn[aria-busy="true"]::before {
+    animation-duration: 2.4s;
+  }
+}

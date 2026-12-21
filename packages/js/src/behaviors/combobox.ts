@@ -66,6 +66,7 @@ function attachSelect(el: HTMLElement, native: HTMLSelectElement) {
     input.type = "text";
     input.autocomplete = "off";
     if (native.disabled) input.disabled = true;
+    if (native.getAttribute("aria-readonly") === "true") input.readOnly = true;
     const placeholder = [...native.options].find((o) => o.value === "")?.text;
     if (placeholder) input.placeholder = placeholder;
     native.after(input);

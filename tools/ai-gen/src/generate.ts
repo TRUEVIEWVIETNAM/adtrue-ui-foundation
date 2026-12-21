@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readdirSync } from "node:fs";
-import { components as cssComponents, type ComponentMeta } from "@adtrue/css/registry";
+import { CATALOG, COMPONENT_GROUPS, type CatalogRow, GROUP_RECOMMENDED, GROUP_REQUIRED, STATE_SPECS, components as cssComponents, refNames, stateDebt, type ComponentMeta } from "@adtrue/css/registry";
 import { rules as lintRules, type Rule } from "@adtrue/lint";
 import { EXAMPLE_MARKER, KIND_DIR, SECTIONS, loadAllGuides, type Guide } from "@adtrue/guides";
 import type { TokenJson } from "@adtrue/tokens";
@@ -50,7 +50,7 @@ export function loadInputs(repo: string): AiInput {
     examples: Object.fromEntries(
       cssComponents.map((c) => {
         const dir = join(repo, "packages", "css", "src", "components", c.name, "examples");
-        return [c.name, Object.fromEntries(readdirSync(dir).sort().map((f) => [f, readFileSync(join(dir, f), "utf8")]))];
+        return [c.name, Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith(".html")).sort().map((f) => [f, readFileSync(join(dir, f), "utf8")]))];
       }),
     ),
     react: loadReact(join(repo, "packages", "react")),
@@ -174,8 +174,15 @@ export const mantineUrl = (path: string) => `https://mantine.dev/${path}/`;
 
 function componentMd(c: ComponentMeta, examples: Record<string, string>, version: string, react?: AiInput["react"][string], shared?: Record<string, string>): string {
   const fence = (html: string) => ["```html", html.trim(), "```"].join("\n");
-  const out = [header(version), `# ${c.title.en}`, "", `Class root: \`${c.root}\` · group: ${c.group}${c.behavior ? ` · JS behavior: \`data-at-${c.behavior}\`` : ""}`, "",
+  const dc = c.deprecatedComponent;
+  const target = dc && cssComponents.find((x) => x.root === dc.map[c.root]);
+  const deprecatedLines = dc
+    ? [`Deprecated since ${dc.since}: use ${target ? `[${target.name}](./${target.name}.md)` : dc.map[c.root]} (${dc.use.en}). Existing markup still works; it leaves in a major version.`, "",
+       "| Old class | New class |", "| --- | --- |", ...Object.entries(dc.map).map(([a, b]) => `| \`${a}\` | \`${b}\` |`), ""]
+    : [];
+  const out = [header(version), `# ${c.title.en}`, "", ...deprecatedLines, `Class root: \`${c.root}\` · group: ${c.group}${c.behavior ? ` · JS behavior: \`data-at-${c.behavior}\`` : ""}`, "",
     ...(c.mantine ? [`Visual reference: Mantine [${mantineName(c.mantine)}](${mantineUrl(c.mantine)}) (look only; build with the AdTRUE classes on this page, never Mantine's).`, ""] : []),
+    ...(equivalents(c) ? [`Equivalents: ${equivalents(c)}. See [Coverage](../foundations/coverage.md).`, ""] : []),
     "## Purpose", "", c.summary.en, "",
     "## Use when", "", ...c.use.en.map((u) => `- ${u}`), "",
     "## Do not use when", "", ...c.avoid.en.map((u) => `- ${u}`), "",
@@ -192,7 +199,8 @@ function componentMd(c: ComponentMeta, examples: Record<string, string>, version
     ...(c.freeElements?.length ? [`- May sit outside \`${c.root}\`: ${c.freeElements.map((e) => `\`${c.root}__${e}\``).join(", ")}`] : []),
     "",
     "## States", "",
-    ...(c.states.length ? c.states.map((st) => `- \`${st.attr}\`${st.values ? ` = ${st.values.map((v) => `\`${v}\``).join(" / ")}` : ""}: ${st.meaning}`) : ["- No special states."]),
+    ...(c.states.length ? c.states.map((st) => `- **${st.id}**: \`${st.attr}\`${st.values ? ` = ${st.values.map((v) => `\`${v}\``).join(" / ")}` : ""}: ${st.meaning}`) : ["- No special states."]),
+    ...(stateDebt(c).missing.length ? ["", `Missing states: ${stateDebt(c).missing.join(", ")} (do not draw them yourself; report the gap). See [States](../foundations/states.md).`] : []),
     "",
     "## Accessibility", "",
     ...c.a11y.map((a) => `- ${a}`),
@@ -220,6 +228,7 @@ function componentsJson(input: AiInput) {
           freeElements: c.freeElements ?? [],
           extraClasses: c.extraClasses ?? [],
           states: c.states,
+          missingStates: stateDebt(c).missing,
           aria: c.aria,
           parents: c.parents,
           behavior: c.behavior ?? null,
@@ -437,6 +446,73 @@ function tokensMd(input: AiInput): string {
   return out.join("\n");
 }
 
+/** "Ant Popconfirm · Carbon — · Mantine Anchor" from refs + mantine (spec 2026-12-17-missing-components-design.md §1.1). */
+export function equivalents(c: ComponentMeta): string {
+  const parts = [
+    c.refs?.ant && `Ant ${refNames(c.refs.ant).join(" / ")}`,
+    c.refs?.carbon && `Carbon ${refNames(c.refs.carbon).join(" / ")}`,
+    c.refs?.polaris && `Polaris ${refNames(c.refs.polaris).join(" / ")}`,
+    c.mantine && `Mantine ${mantineName(c.mantine)}`,
+  ].filter(Boolean);
+  if (c.refs?.own) parts.push(`AdTRUE only: ${c.refs.own.en}`);
+  return parts.join(" · ");
+}
+
+/**
+ * The Coverage intro and its llms.txt line: the batch sentence shows only while a row is still in a batch
+ * (spec 2026-12-18-components-3e §3).
+ */
+export function coverageIntro(rows: readonly CatalogRow[]): { page: string; index: string } {
+  const planned = rows.some((r) => /^3[a-e]$/.test(r.status));
+  const base = "Every Ant Design and Carbon component and where it stands in AdTRUE UI. Before building something yourself, look it up here: `have` names the AdTRUE component to use;";
+  return {
+    page: planned ? BATCH_PAGE : `${base} \`dropped\` says why it is not built. Step 3 is complete: every row is \`have\` or \`dropped\`.`,
+    index: `   [Coverage](./foundations/coverage.md): every Ant Design and Carbon component and the AdTRUE component to use${planned ? ", or the batch it is planned for" : ""}.`,
+  };
+}
+const BATCH_PAGE = "Every Ant Design and Carbon component and where it stands in AdTRUE UI. Before building something yourself, look it up here: `have` names the AdTRUE component to use; `3a`–`3e` is planned (report the need, do not invent classes); `dropped` says why it is not planned.";
+
+/** ai/foundations/coverage.md: the Ant Design / Carbon catalog (spec 2026-12-17-missing-components-design.md §1.2). */
+function coverageMd(input: AiInput): string {
+  const out = [header(input.version), "# Coverage", "",
+    coverageIntro(CATALOG).page, "",
+    "| Component | Source | Status | AdTRUE / reason |", "|---|---|---|---|",
+    ...CATALOG.map((r) => `| ${r.name} | ${r.source} | ${r.status} | ${r.adtrue ? `[${r.adtrue}](../components/${r.adtrue}.md)` : r.reason?.en ?? ""} |`),
+    "",
+    // Spec 2026-12-18-own-components-review-design.md §4.
+    "## AdTRUE only", "", "Components with no Ant Design or Carbon equivalent, and why AdTRUE needs them.", "",
+    "| Component | Reason |", "|---|---|",
+    ...input.components.filter((c) => c.refs?.own).sort((a, b) => a.name.localeCompare(b.name)).map((c) => `| [${c.name}](../components/${c.name}.md) | ${c.refs!.own!.en} |`),
+    "",
+    "## Deprecated", "", "Kept for existing markup, replaced, and removed in a major version. Never use them in new work.", "",
+    "| Component | Since | Use instead |", "|---|---|---|",
+    ...input.components.filter((c) => c.deprecatedComponent).map((c) => {
+      const to = input.components.find((x) => x.root === c.deprecatedComponent!.map[c.root]);
+      return `| [${c.name}](../components/${c.name}.md) | ${c.deprecatedComponent!.since} | ${to ? `[${to.name}](../components/${to.name}.md)` : c.deprecatedComponent!.map[c.root]} |`;
+    }),
+    ""];
+  return out.join("\n");
+}
+
+/** ai/foundations/states.md (spec 2026-12-16-state-framework-design.md). */
+function statesMd(input: AiInput): string {
+  const ids = (xs: string[]) => (xs.length ? xs.map((x) => `\`${x}\``).join(", ") : "none");
+  const out = [header(input.version), "# States", "",
+    "A state is an HTML / ARIA attribute, never a class (AT-STATE-01). Use exactly the markup below. When a component lacks a state you need, report the gap; do not draw the state yourself.", "",
+    "## Vocabulary", "",
+    "| id | Markup | Meaning | Visual rule |", "|---|---|---|---|",
+    ...STATE_SPECS.map((s) => `| \`${s.id}\` | ${s.attrs.map((a) => `\`${a}${s.values ? `="${s.values[0]}"` : ""}\``).join(", ")} | ${s.meaning.en} | ${s.visual.en} |`),
+    "", "Interaction states (`:hover`, `:focus-visible`, `:active`) are pseudo-classes and are not declared per component.", "",
+    "## Required by group", "",
+    "| Group | Required | Recommended |", "|---|---|---|",
+    ...COMPONENT_GROUPS.map((g) => `| ${g.id} | ${ids(GROUP_REQUIRED[g.id])} | ${ids(GROUP_RECOMMENDED[g.id])} |`),
+    "", "A component may add required states or exempt one with a reason (see `components/<name>.md`).", "",
+    "## Missing today", ""];
+  const missing = input.components.filter((c) => stateDebt(c).missing.length);
+  out.push(...(missing.length ? missing.map((c) => `- [${c.name}](../components/${c.name}.md): ${stateDebt(c).missing.join(", ")}`) : ["- None."]), "");
+  return out.join("\n");
+}
+
 function llmsTxt(input: AiInput): string {
   return [
     header(input.version),
@@ -449,6 +525,8 @@ function llmsTxt(input: AiInput): string {
     "## Start here",
     "",
     "1. [Rules](./rules.md): normative MUST / MUST NOT rules with IDs, plus the visual direction.",
+    "   [States](./foundations/states.md): the attribute for every state (disabled, readonly, invalid, loading, empty…) and which states each component still lacks.",
+    coverageIntro(CATALOG).index,
     "2. [Tokens](./tokens.md): every semantic token with light/dark values and when to use it; icons.",
     "3. [Decision tree](./decision-tree.md): which component fits the job.",
     "4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript). React / Next.js: use `@adtrue/react` instead (section React / Next.js in rules.md); every `components/<name>.md` has its React code and props.",
@@ -607,6 +685,8 @@ export function generateAi(input: AiInput): Record<string, string> {
     "examples/README.md": [header(input.version), EXAMPLES_README].join("\n"),
     "components.json": JSON.stringify(componentsJson(input), null, 2) + "\n",
     "decision-tree.md": tree,
+    "foundations/states.md": statesMd(input),
+    "foundations/coverage.md": coverageMd(input),
     "llms.txt": llms,
     "rules.md": rules,
     "tokens.md": tokens,

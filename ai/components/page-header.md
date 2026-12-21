@@ -3,6 +3,8 @@
 
 Class root: `at-page-header` · group: layout
 
+Equivalents: Ant — · Carbon — · AdTRUE only: Page title with description and main actions on every screen; Ant's old PageHeader moved to Pro components.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 The h1 title, a short description and the page's main actions.
@@ -79,7 +81,7 @@ import {
 } from "@adtrue/react";
 
 /** Demo content shared by the layout examples (mirrors the HTML examples). */
-export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
+export function DemoSidebar({ id = "at-nav", withDisabled = false }: { id?: string; withDisabled?: boolean }) {
   return (
     <Sidebar id={id} aria-label="Điều hướng chính">
       <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /><SidebarLogoMark src={`${ADTRUE_UI_BASE}/brand/logo-mark.png`} alt="AdTRUE" /></SidebarBrand>
@@ -90,6 +92,7 @@ export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
         <SidebarItem href="#" icon="playlist" count={12}>Playlists</SidebarItem>
         <SidebarSection>Thiết bị</SidebarSection>
         <SidebarItem href="#" icon="device-desktop">Màn hình</SidebarItem>
+        {withDisabled && <SidebarItem role="link" aria-disabled="true" icon="chart-bar">Báo cáo (sắp có)</SidebarItem>}
       </SidebarNav>
       <SidebarFooter>
         <SidebarItem href="#" icon="settings">Cài đặt</SidebarItem>

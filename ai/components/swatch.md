@@ -3,6 +3,8 @@
 
 Class root: `at-swatch` · group: input
 
+Equivalents: Ant — · Carbon — · AdTRUE only: Picks one of the 8 data category colors; a free color uses Color picker.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A row of round colour swatches that picks one colour (the eight category colours, or the stored colours of older data); native radios, each colour named for screen readers.
@@ -13,7 +15,7 @@ A row of round colour swatches that picks one colour (the eight category colours
 
 ## Do not use when
 
-- Free colour input (typing a hex code, a full colour picker): not supported
+- Free colour input (typing a hex code, a full colour picker): use Color picker
 - Colour that is decoration only and carries no meaning
 
 ## HTML
@@ -53,6 +55,7 @@ A row of round colour swatches that picks one colour (the eight category colours
 </fieldset>
 <p class="at-field__error" id="sw-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Chọn một màu cho nhóm.</p>
 </div>
+<fieldset class="at-swatch" role="radiogroup" aria-readonly="true"><legend class="at-swatch__legend">Màu nhóm (chỉ đọc)</legend><label class="at-swatch__item" style="--at-swatch: var(--at-color-category-1)"><input class="at-swatch__input" type="radio" name="sw-ro" value="1"><span class="at-swatch__label">Tím</span></label><label class="at-swatch__item" style="--at-swatch: var(--at-color-category-2)"><input class="at-swatch__input" type="radio" name="sw-ro" value="2"><span class="at-swatch__label">Xanh dương</span></label><label class="at-swatch__item" style="--at-swatch: var(--at-color-category-3)"><input class="at-swatch__input" type="radio" name="sw-ro" value="3" checked><span class="at-swatch__label">Xanh ngọc</span></label><label class="at-swatch__item" style="--at-swatch: var(--at-color-category-4)"><input class="at-swatch__input" type="radio" name="sw-ro" value="4"><span class="at-swatch__label">Xanh lá</span></label></fieldset>
 </div>
 ```
 
@@ -109,6 +112,7 @@ export default function Example() {
         <SwatchPicker legend="Màu nhóm mới" name="sw-new" required options={COLOURS} aria-describedby="sw-err" />
         <FormFieldError id="sw-err">Chọn một màu cho nhóm.</FormFieldError>
       </FormField>
+      <SwatchPicker legend="Màu nhóm (chỉ đọc)" name="sw-ro" defaultValue="3" readOnly options={COLOURS} />
     </Stack>
   );
 }
@@ -154,6 +158,7 @@ export default function Example() {
 | `onChange` | `(value: string, event: ChangeEvent<HTMLInputElement>) => void` | no |  |
 | `labelled` | `boolean` | no | Show each colour's name beside its swatch. |
 | `required` | `boolean` | no |  |
+| `readOnly` | `boolean` | no | Keeps the colour but blocks changes (role="radiogroup" + aria-readonly; |
 
 Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "onChange" | "defaultValue">` (passed to the underlying element).
 
@@ -164,7 +169,8 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "onChange" | "d
 
 ## States
 
-- No special states.
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the group with role="radiogroup" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes
+- **disabled**: `disabled`: Colour cannot be picked; muted
 
 ## Accessibility
 
@@ -172,10 +178,12 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "onChange" | "d
 - The checked swatch has a ring and a tick, not a colour change alone; the tick uses --at-swatch-on, by default --at-color-category-on (3:1 or more on every category colour).
 - --at-swatch takes any colour: data that already stores a hex code (#6b3ff2) keeps it. Check the tick against that colour (3:1) and set --at-swatch-on (var(--at-color-text) or #000) on a light one; the ring sits outside the swatch with a gap, so it does not depend on the colour.
 - For new data store the category index (1–8), not a hex code: the colours follow the theme. To move old data over, map each stored hex once, in a data migration, to the nearest category colour (smallest RGB distance to the light values of --at-color-category-1…8 in ai/tokens.md) and store its index.
+- MUST: `.at-swatch__input` has  — aria-readonly goes on the radio group (role="radiogroup"), not on a radio (AT-ARIA-01)
+- MUST: `.at-swatch[aria-readonly="true"]` has `role` — a read-only radio group needs role="radiogroup" (AT-ARIA-01)
 
 ## Without JavaScript
 
-Fully static: native radios, arrow keys move the choice.
+Fully static: native radios, arrow keys move the choice. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 

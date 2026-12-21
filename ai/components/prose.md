@@ -3,6 +3,8 @@
 
 Class root: `at-prose` · group: agent
 
+Equivalents: Ant Typography.Paragraph · Carbon —. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Typography for Markdown-rendered content (assistant answers, long descriptions): paragraphs, lists, tables, quotes, inline code.

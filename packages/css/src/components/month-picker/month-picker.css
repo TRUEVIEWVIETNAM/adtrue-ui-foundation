@@ -81,3 +81,13 @@
   outline: 2px solid var(--at-color-focus-ring);
   outline-offset: 2px;
 }
+/* Read-only (spec 2026-12-16-state-debt-design.md §3.1): readable and copyable, not editable; disabled wins. */
+.at-monthpicker:has(.at-input[readonly]) .at-monthpicker__toggle {
+  display: none;
+}
+/* Disabled (spec 2026-12-16-state-debt-design.md §3.2): the toggle goes quiet with the field. */
+.at-monthpicker:has(.at-input:disabled) .at-monthpicker__toggle {
+  color: var(--at-color-text-subtle);
+  cursor: not-allowed;
+  pointer-events: none;
+}

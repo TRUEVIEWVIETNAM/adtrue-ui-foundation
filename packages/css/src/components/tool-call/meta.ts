@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-tool-call",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Bước trợ lý AI gọi công cụ, kèm trạng thái và kết quả, trong khung trò chuyện.", "en": "A step where the AI assistant calls a tool, with status and result, in the chat." } },
   "elements": [
     "group",
     "summary",
@@ -45,7 +46,7 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "data-state",
+      "id": "custom", "attr": "data-state",
       "values": [
         "running",
         "done",

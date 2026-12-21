@@ -5,6 +5,8 @@ Class root: `at-tree` · group: data · JS behavior: `data-at-tree`
 
 Visual reference: Mantine [Tree](https://mantine.dev/core/tree/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant Tree · Carbon Tree view · Mantine Tree. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Expandable hierarchy built on <details>.
@@ -16,6 +18,7 @@ Expandable hierarchy built on <details>.
 ## Do not use when
 
 - Flat lists (use list)
+- Picking several items of a tree in one form field (use tree-select; to review a long selection use transfer)
 
 ## HTML
 
@@ -47,6 +50,12 @@ Expandable hierarchy built on <details>.
       <li class="at-tree__item"><a class="at-tree__leaf" href="#">Aeon Tân Phú · Kiosk 03</a></li>
     </ul></details></li>
 </ul>
+<div class="at-prose"><h3>Rỗng</h3></div>
+<div class="at-empty"><p class="at-empty__title">Chưa có nhóm màn hình</p><p class="at-empty__text">Tạo nhóm để quản lý màn hình theo khu vực.</p></div>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<div class="at-skeleton-group" role="region" aria-busy="true" aria-label="Đang tải nhóm màn hình"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></div>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được nhóm màn hình</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div>
 ```
 
 ### Checks and row actions
@@ -108,10 +117,12 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Tree, TreeGroup, TreeLeaf } from "@adtrue/react";
+import { EmptyState, Prose, Skeleton, SkeletonGroup, Tree, TreeGroup, TreeLeaf } from "@adtrue/react";
+import { LoadError } from "../_shared/data-states";
 
 export default function Example() {
   return (
+    <>
     <Tree aria-label="Nhóm màn hình">
       <TreeGroup label="Hà Nội" defaultOpen>
         <TreeLeaf href="#" data-at-longtext="">Vincom Bà Triệu · LED 01</TreeLeaf>
@@ -121,6 +132,13 @@ export default function Example() {
         <TreeLeaf href="#">Aeon Tân Phú · Kiosk 03</TreeLeaf>
       </TreeGroup>
     </Tree>
+    <Prose><h3>Rỗng</h3></Prose>
+    <EmptyState title="Chưa có nhóm màn hình" description="Tạo nhóm để quản lý màn hình theo khu vực." />
+    <Prose><h3>Đang tải</h3></Prose>
+    <SkeletonGroup label="Đang tải nhóm màn hình"><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /></SkeletonGroup>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <LoadError title="Không tải được nhóm màn hình">Kiểm tra kết nối rồi thử lại.</LoadError>
+    </>
   );
 }
 ```
@@ -173,6 +191,30 @@ export default function Example() {
 }
 ```
 
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
+  );
+}
+```
+
 ### Props of `Tree`
 
 | Prop | Type | Required | Description |
@@ -191,7 +233,9 @@ Also accepts: `HTMLAttributes<HTMLUListElement>` (passed to the underlying eleme
 
 ## States
 
-- No special states.
+- **empty**: `at-empty`: No data: at-empty in place of the whole list (an empty list means nothing to screen readers)
+- **skeleton**: `at-skeleton`: Loading: an at-skeleton-group (aria-busy) of text bars in place of the whole list (an empty list means nothing to screen readers)
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole list (an empty list means nothing to screen readers)
 
 ## Accessibility
 

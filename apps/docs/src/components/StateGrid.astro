@@ -1,0 +1,70 @@
+---
+/** The States foundation page (spec 2026-12-16-state-framework-design.md): vocabulary, group matrix and the component × state grid. */
+import { COMPONENT_GROUPS, GROUP_RECOMMENDED, GROUP_REQUIRED, STATE_SPECS, components, declaredStates, requiredStates, stateDebt } from "@adtrue/css/registry";
+interface Props { lang: "vi" | "en"; part: "vocabulary" | "matrix" | "grid" }
+const { lang, part } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const L = lang === "vi"
+  ? { state: "State", markup: "Markup", meaning: "Nghĩa", visual: "Quy tắc hiển thị", group: "Nhóm", required: "Bắt buộc", recommended: "Khuyến nghị", component: "Component", none: "—", exempt: "Miễn", missing: "Thiếu", vocab: "Bộ state chuẩn", matrix: "Ma trận theo nhóm", grid: "Component × state" }
+  : { state: "State", markup: "Markup", meaning: "Meaning", visual: "Visual rule", group: "Group", required: "Required", recommended: "Recommended", component: "Component", none: "—", exempt: "Exempt", missing: "Missing", vocab: "State vocabulary", matrix: "Required by group", grid: "Component × state" };
+const ids = STATE_SPECS.map((s) => s.id);
+const list = (xs: string[]) => (xs.length ? xs.join(", ") : L.none);
+const docHref = (name: string) => `${base}${lang === "vi" ? "/vi" : ""}/components/${name}/#states`;
+type Cell = { kind: "done" | "exempt" | "missing" | "none"; reason?: string };
+const cellOf = (c: (typeof components)[number], id: (typeof ids)[number]): Cell => {
+  const declared = declaredStates(c).includes(id) || (id === "overflow" && c.examples.some((e) => e.longText));
+  if (declared) return { kind: "done" };
+  const ex = c.stateExemptions?.find((e) => e.id === id);
+  if (ex) return { kind: "exempt", reason: ex.reason[lang] };
+  if (stateDebt(c).missing.includes(id)) return { kind: "missing" };
+  return { kind: "none" };
+};
+---
+{part === "vocabulary" && (
+  <div class="at-doc-scroll" tabindex="0" role="region" aria-label={L.vocab}>
+    <table class="at-doc-table">
+      <thead><tr><th>{L.state}</th><th>{L.markup}</th><th>{L.meaning}</th><th>{L.visual}</th></tr></thead>
+      <tbody>{STATE_SPECS.map((s) => (
+        <tr><td><code>{s.id}</code></td><td>{s.attrs.map((a, i) => <>{i > 0 && ", "}<code>{s.values ? `${a}="${s.values[0]}"` : a}</code></>)}</td><td>{s.meaning[lang]}</td><td>{s.visual[lang]}</td></tr>
+      ))}</tbody>
+    </table>
+  </div>
+)}
+{part === "matrix" && (
+  <div class="at-doc-scroll" tabindex="0" role="region" aria-label={L.matrix}>
+    <table class="at-doc-table">
+      <thead><tr><th>{L.group}</th><th>{L.required}</th><th>{L.recommended}</th></tr></thead>
+      <tbody>{COMPONENT_GROUPS.map((g) => (
+        <tr><td>{g[lang]}</td><td>{list(GROUP_REQUIRED[g.id])}</td><td>{list(GROUP_RECOMMENDED[g.id])}</td></tr>
+      ))}</tbody>
+    </table>
+  </div>
+)}
+{part === "grid" && (
+  <div class="at-doc-scroll" tabindex="0" role="region" aria-label={L.grid}>
+    <table class="at-doc-table at-doc-state-grid">
+      <thead><tr><th>{L.component}</th>{ids.map((id) => <th><code>{id}</code></th>)}</tr></thead>
+      {COMPONENT_GROUPS.map((g) => (
+        <tbody>
+          <tr><th colspan={ids.length + 1}>{g[lang]}</th></tr>
+          {components.filter((c) => c.group === g.id).map((c) => (
+            <tr>
+              <td><a href={docHref(c.name)}>{c.title.en}</a></td>
+              {ids.map((id) => {
+                const cell = cellOf(c, id);
+                const req = requiredStates(c).includes(id);
+                return (
+                  <td data-state-cell={`${c.name}:${id}`} data-kind={cell.kind} data-required={req ? "" : undefined} title={cell.reason}>
+                    {cell.kind === "done" && <a href={docHref(c.name)} aria-label={`${c.title.en}: ${id}`}>✓</a>}
+                    {cell.kind === "exempt" && <span tabindex="0" aria-label={`${L.exempt}: ${cell.reason}`}>{L.exempt}</span>}
+                    {cell.kind === "missing" && <strong>{L.missing}</strong>}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
+  </div>
+)}

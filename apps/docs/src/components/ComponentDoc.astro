@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
-import { components } from "@adtrue/css/registry";
+import { components, refNames, stateDebt } from "@adtrue/css/registry";
 import Demo from "./Demo.astro";
 import { guidePath, guides, href } from "./guides";
 
@@ -49,6 +49,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const usedIn = guides.filter((g) => g.meta.components.includes(c.name));
 /** Visual reference on mantine.dev (meta field `mantine`, e.g. "core/action-icon" → ActionIcon). */
 const mantine = c.mantine && { name: c.mantine.split("/").pop()!.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(""), url: `https://mantine.dev/${c.mantine}/` };
+/** Equivalent components elsewhere (meta field `refs`, spec 2026-12-17-missing-components-design.md §1.1). */
+/** A whole component kept for existing markup (spec 2026-12-18-own-components-review-design.md §3.2). */
+const dep = c.deprecatedComponent;
+const depTarget = dep && components.find((x) => x.root === dep.map[c.root]);
+const refs = [c.refs?.ant && `Ant ${refNames(c.refs.ant).join(" / ")}`, c.refs?.carbon && `Carbon ${refNames(c.refs.carbon).join(" / ")}`, c.refs?.polaris && `Polaris ${refNames(c.refs.polaris).join(" / ")}`].filter(Boolean) as string[];
 ---
 {section === "intro" && (
   <>
@@ -60,11 +65,32 @@ const mantine = c.mantine && { name: c.mantine.split("/").pop()!.split("-").map(
         {lang === "vi" ? " (chỉ tham khảo, dùng class AdTRUE)." : " (look only; use AdTRUE classes)."}
       </p>
     )}
+    {refs.length > 0 && (
+      <p class="at-doc-ref" data-equivalents>
+        {lang === "vi" ? "Tương đương: " : "Equivalents: "}{refs.join(" · ")}{c.refs?.own ? ` · ${lang === "vi" ? "Riêng AdTRUE" : "AdTRUE only"}: ${c.refs.own[lang]}` : ""} (<a href={`${base}${lang === "vi" ? "/vi" : ""}/foundations/coverage/`}>Coverage</a>)
+      </p>
+    )}
     {usedIn.length > 0 && (
       <p class="at-doc-used-in">
         {lang === "vi" ? "Dùng trong: " : "Used in: "}
         {usedIn.map((g, i) => <>{i > 0 && ", "}<a href={href(lang, guidePath(g.meta.kind, g.meta.id))}>{g.meta.title}</a></>)}
       </p>
+    )}
+    {dep && (
+      <div class="at-alert at-alert--warning not-content" role="note">
+        <div class="at-alert__body">
+          <p class="at-alert__title">{lang === "vi" ? `${c.title.en} không còn khuyên dùng từ ${dep.since}` : `${c.title.en} is deprecated since ${dep.since}`}</p>
+          <p class="at-alert__text">
+            {lang === "vi" ? "Vẫn chạy với markup cũ và sẽ bị gỡ ở bản major sau; " : "It still works for existing markup and leaves in a major version; "}
+            {depTarget ? <a href={`${base}${lang === "vi" ? "/vi" : ""}/components/${depTarget.name}/`}>{depTarget.title.en}</a> : null}
+            {`: ${dep.use[lang]}.`}
+          </p>
+          <table class="at-table">
+            <thead><tr><th scope="col">{lang === "vi" ? "Class cũ" : "Old class"}</th><th scope="col">{lang === "vi" ? "Class mới" : "New class"}</th></tr></thead>
+            <tbody>{Object.entries(dep.map).map(([from, to]) => <tr><td><code>{from}</code></td><td><code>{to}</code></td></tr>)}</tbody>
+          </table>
+        </div>
+      </div>
     )}
     {(c.deprecated ?? []).map((d) => (
       <div class="at-alert at-alert--warning not-content" role="note">
@@ -119,11 +145,14 @@ const mantine = c.mantine && { name: c.mantine.split("/").pop()!.split("-").map(
 )}
 {section === "states" && (c.states.length ? (
   <div class="at-doc-scroll" tabindex="0" role="region" aria-label={L.states}>
-    <table class="at-doc-table"><thead><tr><th>{L.attr}</th><th>{L.meaning}</th></tr></thead>
-      <tbody>{c.states.map((s) => <tr><td><code>{s.attr}{s.values ? `="${s.values.join(" | ")}"` : ""}</code></td><td>{s.meaning}</td></tr>)}</tbody>
+    <table class="at-doc-table"><thead><tr><th>State</th><th>{L.attr}</th><th>{L.meaning}</th></tr></thead>
+      <tbody>{c.states.map((s) => <tr><td><code>{s.id}</code></td><td><code>{s.attr}{s.values ? `="${s.values.join(" | ")}"` : ""}</code></td><td>{s.meaning}</td></tr>)}</tbody>
     </table>
   </div>
 ) : <p>{L.none}</p>)}
+{section === "states" && stateDebt(c).missing.length > 0 && (
+  <p><strong>{lang === "vi" ? "Còn thiếu" : "Missing"}: {stateDebt(c).missing.join(", ")}</strong> — <a href={`${base}${lang === "vi" ? "/vi" : ""}/foundations/states/`}>States</a></p>
+)}
 {section === "a11y" && (
   <ul>
     {c.a11y.map((a) => <li>{a}</li>)}

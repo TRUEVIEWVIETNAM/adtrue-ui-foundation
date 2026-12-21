@@ -5,6 +5,8 @@ Class root: `at-datetimepicker` · group: input · JS behavior: `data-at-datetim
 
 Visual reference: Mantine [DateTimePicker](https://mantine.dev/dates/date-time-picker/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant — · Carbon — · Mantine DateTimePicker · AdTRUE only: Date and time in one field for broadcast schedules; in Ant it is DatePicker with showTime.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 dd/mm/yyyy hh:mm field with a calendar and time input; submits yyyy-mm-ddTHH:mm.
@@ -45,6 +47,19 @@ dd/mm/yyyy hh:mm field with a calendar and time input; submits yyyy-mm-ddTHH:mm.
   <input class="at-input at-datetimepicker__input" id="dt-3" type="datetime-local" value="2026-12-24T20:00" disabled>
 </div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="dt-ro">Chỉ đọc</label>
+<div class="at-datetimepicker" data-at-datetimepicker>
+  <input class="at-input at-datetimepicker__input" id="dt-ro" type="datetime-local" value="2026-12-24T20:00" readonly>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="dt-inv">Thời điểm lỗi</label>
+<div class="at-datetimepicker" data-at-datetimepicker>
+  <input class="at-input at-datetimepicker__input" id="dt-inv" type="datetime-local" value="2026-01-01T08:00" aria-invalid="true" aria-describedby="dt-inv-e">
+</div>
+<p class="at-field__error" id="dt-inv-e">Thời điểm đã qua.</p>
+</div>
 ```
 
 ## React
@@ -83,6 +98,15 @@ export default function Example() {
         <label className="at-field__label" htmlFor="dt-3">Đã khoá</label>
         <DateTimePicker id="dt-3" defaultValue="2026-12-24T20:00" disabled />
       </div>
+      <div className="at-field">
+        <label className="at-field__label" htmlFor="dt-ro">Chỉ đọc</label>
+        <DateTimePicker id="dt-ro" defaultValue="2026-12-24T20:00" readOnly />
+      </div>
+      <div className="at-field">
+        <label className="at-field__label" htmlFor="dt-inv">Thời điểm lỗi</label>
+        <DateTimePicker id="dt-inv" defaultValue="2026-01-01T08:00" aria-invalid="true" aria-describedby="dt-inv-e" />
+        <p className="at-field__error" id="dt-inv-e">Thời điểm đã qua.</p>
+      </div>
     </>
   );
 }
@@ -112,7 +136,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
 ## Accessibility
 
@@ -122,7 +148,7 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 ## Without JavaScript
 
-<input type="datetime-local"> with the browser's own picker; the value is ISO yyyy-mm-ddTHH:mm.
+<input type="datetime-local"> with the browser's own picker; the value is ISO yyyy-mm-ddTHH:mm. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.
 
 ## Common mistakes
 

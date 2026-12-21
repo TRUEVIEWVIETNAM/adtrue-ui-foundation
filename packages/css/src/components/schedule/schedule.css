@@ -155,3 +155,15 @@
   background-color: transparent;
   color: var(--at-color-text-muted);
 }
+/* Empty, loading and load error span the whole schedule under the hour scale (spec 2026-12-16-state-debt-design.md §8). */
+.at-schedule > .at-empty,
+.at-schedule > .at-skeleton-group,
+.at-schedule > .at-alert {
+  grid-column: 1 / -1;
+}
+.at-schedule > .at-skeleton-group {
+  padding-block: var(--at-space-4);
+}
+.at-schedule > .at-alert {
+  margin-top: var(--at-space-4);
+}

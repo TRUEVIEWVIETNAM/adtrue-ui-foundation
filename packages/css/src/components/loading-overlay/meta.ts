@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-loading-overlay",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Lớp phủ đang tải trên một khối đã có nội dung; gần Spin bọc nội dung của Ant.", "en": "A loading layer over a block that already has content; close to Ant's Spin wrapping content." } },
   "mantine": "core/loading-overlay",
   "group": "feedback",
   "noJs": "Fully static: remove aria-busy to hide the layer.",

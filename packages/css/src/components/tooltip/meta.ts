@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-tooltip",
+  "refs": { "ant": "Tooltip", "carbon": "Tooltip" },
   "mantine": "core/tooltip",
   "a11y": [
     "The trigger references the tooltip with aria-describedby."

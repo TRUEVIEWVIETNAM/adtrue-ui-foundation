@@ -23,14 +23,15 @@ export default defineComponent({
   "avoid": {
     "vi": [
       "Dòng sự kiện theo thứ tự (dùng timeline)",
-      "Lịch nhiều ngày dạng tháng (dùng lịch)"
+      "Lịch nhiều ngày dạng tháng (dùng event-calendar)"
     ],
     "en": [
       "An ordered list of events (use timeline)",
-      "Multi-day month views (use a calendar)"
+      "Multi-day month views (use event-calendar)"
     ]
   },
   "root": "at-schedule",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Lịch phát DOOH theo làn 24 giờ; lịch của Ant và Carbon là lịch tháng.", "en": "DOOH broadcast schedule in 24-hour lanes; the Ant and Carbon calendars are month calendars." } },
   "group": "data",
   "noJs": "Fully static: positions come from --at-start / --at-end (minutes, 0–1440) in the style attribute.",
   "a11y": [
@@ -73,14 +74,18 @@ export default defineComponent({
     "at-schedule__block--gap"
   ],
   "modifiers": [],
+  "requiredStates": ["empty", "skeleton", "error"],
   "states": [
+    { "id": "empty", "attr": "at-empty", "meaning": "No data: at-empty in the schedule grid under the hour scale" },
+    { "id": "skeleton", "attr": "at-skeleton", "meaning": "Loading: text bars under the hour scale" },
+    { "id": "error", "attr": "at-alert", "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in the schedule grid under the hour scale" },
     {
-      "attr": "data-series",
+      "id": "custom", "attr": "data-series",
       "values": ["1", "2", "3", "4", "5", "6", "7", "8"],
       "meaning": "Block colour: chart-N fill, chart-N-on text"
     },
     {
-      "attr": "data-ticks",
+      "id": "custom", "attr": "data-ticks",
       "values": ["1", "3"],
       "meaning": "On at-schedule: a tick every hour or every 3 hours"
     }

@@ -1,4 +1,4 @@
-import { emit, generated, setInputValue, type Behavior } from "../core";
+import { emit, generated, isLocked, setInputValue, type Behavior } from "../core";
 import { spriteUrl } from "../overlay";
 
 const split = (s: string) => s.split(",").map((t) => t.trim()).filter(Boolean);
@@ -17,6 +17,7 @@ export const tagsInput: Behavior = {
     entry.className = "at-tags-input__entry";
     entry.autocomplete = "off";
     entry.disabled = source.disabled;
+    entry.readOnly = source.readOnly;
     entry.placeholder = source.placeholder;
     for (const a of ["aria-label", "aria-labelledby", "aria-describedby", "aria-invalid"]) {
       const v = source.getAttribute(a);
@@ -44,6 +45,7 @@ export const tagsInput: Behavior = {
         remove.type = "button";
         remove.className = "at-tag__remove";
         remove.disabled = source.disabled;
+        remove.hidden = source.readOnly;
         remove.dataset.value = t;
         remove.setAttribute("aria-label", vi ? `Bỏ ${t}` : `Remove ${t}`);
         remove.innerHTML = `<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="${spriteUrl()}#at-icon-x"/></svg>`;
@@ -67,6 +69,7 @@ export const tagsInput: Behavior = {
     const onKey = (e: KeyboardEvent) => {
       // Vietnamese / CJK input methods: Enter or Backspace that belongs to the composition is not ours.
       if (e.isComposing || e.keyCode === 229) return;
+      if (isLocked(source)) return;
       if (e.key === "Enter" && entry.value.trim()) add(entry.value);
       else if (e.key === "Backspace" && entry.value === "" && tags.length) commit(tags.slice(0, -1));
       else return;
@@ -76,10 +79,11 @@ export const tagsInput: Behavior = {
       syncRequired();
       if (entry.value.includes(",")) add(entry.value);
     };
-    const onBlur = () => entry.value.trim() && add(entry.value);
+    const onBlur = () => !isLocked(source) && entry.value.trim() && add(entry.value);
     const onClick = (e: Event) => {
       const remove = (e.target as Element).closest<HTMLButtonElement>(".at-tag__remove");
       if (remove) {
+        if (isLocked(source)) return;
         commit(tags.filter((t) => t !== remove.dataset.value));
         entry.focus();
       } else if (e.target === control) entry.focus();

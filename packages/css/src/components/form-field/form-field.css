@@ -18,6 +18,11 @@
   content: " *" / "";
   color: var(--at-color-danger-light-text);
 }
+/* Filled in by AI (spec 2026-12-18-components-3d-design.md §5): a thin primary bar until a person edits it (the app removes the modifier). */
+.at-field--ai {
+  padding-inline-start: var(--at-space-3);
+  border-inline-start: 2px solid color-mix(in srgb, var(--at-color-primary) 45%, transparent);
+}
 .at-field__control {
   min-width: 0;
 }
@@ -37,6 +42,12 @@
 }
 .at-field__hint {
   color: var(--at-color-text-muted);
+}
+.at-field__hint[data-validation="warning"] {
+  color: var(--at-color-warning-light-text);
+}
+.at-field__hint[data-validation="success"] {
+  color: var(--at-color-success-light-text);
 }
 .at-field__hint[hidden],
 .at-field__error[hidden] {

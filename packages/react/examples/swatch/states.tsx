@@ -10,6 +10,7 @@ export default function Example() {
         <SwatchPicker legend="Màu nhóm mới" name="sw-new" required options={COLOURS} aria-describedby="sw-err" />
         <FormFieldError id="sw-err">Chọn một màu cho nhóm.</FormFieldError>
       </FormField>
+      <SwatchPicker legend="Màu nhóm (chỉ đọc)" name="sw-ro" defaultValue="3" readOnly options={COLOURS} />
     </Stack>
   );
 }

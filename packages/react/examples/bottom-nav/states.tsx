@@ -7,7 +7,7 @@ export default function Example() {
       items={[
         { href: "#", label: "Tổng quan", icon: "layout-dashboard" },
         { href: "#", label: "Màn hình", icon: "device-desktop", badge: "99+" },
-        { href: "#", label: "Media", icon: "photo-video" },
+        { role: "link", "aria-disabled": "true", label: "Media", icon: "photo-video" },
         { href: "#", label: "Báo cáo", icon: "chart-bar", current: true },
         { href: "#", label: "Thêm", icon: "dots" },
       ]}

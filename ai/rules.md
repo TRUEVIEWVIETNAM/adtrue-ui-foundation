@@ -254,6 +254,28 @@ Good:
 
 **Fix:** Use a class listed in ai/components.json (root, root--modifier, root__element).
 
+### AT-STATE-01: States are attributes, not classes
+
+**Level:** error
+
+A state MUST be shown with its attribute from ai/foundations/states.md (disabled, readonly, aria-invalid, aria-busy, aria-selected…) and MUST NOT be drawn with a class such as at-input--error. If a component lacks a state, report it instead of styling one.
+
+*Why:* Attributes carry the state to screen readers and forms; a class only paints it, and every app would paint it differently.
+
+Bad:
+
+```html
+<input class="at-input at-input--error" aria-label="Email">
+```
+
+Good:
+
+```html
+<input class="at-input" aria-label="Email" aria-invalid="true" aria-describedby="email-error">
+```
+
+**Fix:** Remove the class and set the attribute named in the message.
+
 ### AT-ARIA-01: Required ARIA per component
 
 **Level:** error
@@ -362,7 +384,7 @@ Good:
 <header class="at-topbar"><span class="at-topbar__title">Công ty ATT Việt Nam</span><span class="at-topbar__spacer"></span><details class="at-menu at-menu--end" data-at-menu><summary class="at-menu__trigger at-topbar__action" aria-haspopup="menu" aria-label="Tài khoản"><span class="at-avatar at-avatar--sm" aria-hidden="true">DK</span></summary><div class="at-menu__content" role="menu" aria-label="Tài khoản"><p class="at-menu__label">user@attvietnam.vn</p><hr class="at-menu__separator"><form method="post" action="/logout"><button class="at-menu__item at-menu__item--danger" role="menuitem" type="submit">Đăng xuất</button></form></div></details></header>
 ```
 
-**Fix:** Add .at-topbar__title or .at-topbar__crumb on the left, move page actions to .at-page-header__actions, and move account / sign-out into details.at-menu.at-menu--end (see ui-patterns/navigation).
+**Fix:** Add .at-topbar__title or .at-topbar__crumb on the left, move page actions to .at-page-header__actions, and move account / sign-out into details.at-menu.at-menu--end (see ui-patterns/global-header).
 
 ### AT-TABS-01: Tabs move between sections, they are not filters or buttons
 
@@ -409,6 +431,138 @@ Good:
 ```
 
 **Fix:** Use a rule ID listed in ai/rules.md, or no ID to skip every rule on the next line.
+
+### AT-DEPRECATED-01: Deprecated modifiers and components still work but have a replacement
+
+**Level:** warn
+
+A modifier listed as deprecated in the component registry (`at-media--processing`, `at-media--error` since 1.19.0) SHOULD be replaced by what the registry names: state belongs in attributes such as `data-state`, not in classes. A deprecated component (`at-error-page` since 1.19.0) SHOULD be replaced by the component the registry names (`at-result` with `at-result__code`).
+
+*Why:* Deprecated modifiers keep drawing for existing markup, but they will leave in a major version, and a state written as a class is invisible to assistive tech and to the state checks.
+
+Bad:
+
+```html
+<figure class="at-media at-media--error"><div class="at-media__frame"><span class="at-media__status" role="status">Lỗi file</span></div></figure>
+```
+
+Good:
+
+```html
+<figure class="at-media" data-state="error"><div class="at-media__frame"><span class="at-media__status" role="status">Lỗi file</span></div></figure>
+```
+
+**Fix:** Replace the deprecated modifier or component with what the message names (data-state on at-media; at-result for at-error-page, class by class).
+
+### AT-LINK-01: A link that opens a new tab says so
+
+**Level:** error
+
+An `at-link` with `target="_blank"` MUST have `rel="noopener noreferrer"` and a visually hidden hint (`<span class="at-sr-only">(mở tab mới)</span>`) next to the `external-link` icon.
+
+*Why:* A new tab that opens without warning disorients screen-reader and keyboard users, and without noopener the new page can control the opener.
+
+Bad:
+
+```html
+<a class="at-link" href="https://example.vn/huong-dan" target="_blank">Hướng dẫn</a>
+```
+
+Good:
+
+```html
+<a class="at-link" href="https://example.vn/huong-dan" target="_blank" rel="noopener noreferrer">Hướng dẫn<svg class="at-icon at-link__icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-external-link"/></svg><span class="at-sr-only">(mở tab mới)</span></a>
+```
+
+**Fix:** Add rel="noopener noreferrer", the external-link icon and a visually hidden "(mở tab mới)"; or with React use <Link external>.
+
+### AT-TEXT-01: Text copy buttons name their field and point at the text
+
+**Level:** warn
+
+An `at-text__copy` button MUST have `data-at-copy` with the id of the text on the page and an `aria-label` naming the field ("Chép stream key"). `--at-lines` only works with `at-text--clamp`.
+
+*Why:* A copy button without a target copies nothing, and one without a name is announced as "button" only.
+
+Bad:
+
+```html
+<span class="at-text__wrap"><span class="at-text at-text--mono">live_8f3a…</span><button class="at-icon-btn at-icon-btn--sm at-text__copy" type="button"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-copy"/></svg></button></span>
+```
+
+Good:
+
+```html
+<span class="at-text__wrap"><span class="at-text at-text--mono" id="key">live_8f3a…</span><button class="at-icon-btn at-icon-btn--sm at-text__copy" type="button" aria-label="Chép stream key" data-at-copy="key" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-copy"/></svg></button></span>
+```
+
+**Fix:** Give the text an id, point data-at-copy at it and add aria-label="Chép <field>"; or with React use <Text copyable copyLabel>.
+
+### AT-RESULT-01: A result says what happened and offers the next step
+
+**Level:** warn
+
+An `at-result` SHOULD have an `at-result__title` saying what happened and at least one link or button in `at-result__actions`.
+
+*Why:* A result screen is the end of a flow: without a next step people are left on a dead end and use the back button.
+
+Bad:
+
+```html
+<section class="at-result at-result--success"><h1 class="at-result__title">Thành công</h1></section>
+```
+
+Good:
+
+```html
+<section class="at-result at-result--success"><h1 class="at-result__title">Đã gửi duyệt chiến dịch</h1><div class="at-result__actions"><a class="at-btn at-btn--filled" href="/campaigns">Về danh sách chiến dịch</a></div></section>
+```
+
+**Fix:** Write a title that says what happened and add the next step in at-result__actions.
+
+### AT-INLINE-EDIT-01: An inline edit is not inside another form
+
+**Level:** error
+
+An `at-inline-edit` MUST NOT be inside a `<form>`: it carries its own `at-inline-edit__form`.
+
+*Why:* Nested forms are invalid HTML. Browsers drop the inner form, so Save and Enter submit the outer form with every field on the page.
+
+Bad:
+
+```html
+<form method="post" action="/playlists/12"><div class="at-inline-edit" data-at-inline-edit><span class="at-inline-edit__value">Khuyến mãi Tết</span></div></form>
+```
+
+Good:
+
+```html
+<div class="at-inline-edit" data-at-inline-edit><span class="at-inline-edit__value">Khuyến mãi Tết</span></div>
+```
+
+**Fix:** Move the inline edit out of the page form, or edit the value as a normal field of that form.
+
+### AT-AI-01: An AI label names itself and explains what the AI did
+
+**Level:** warn
+
+An `at-ai-label` SHOULD have a trigger whose `aria-label` starts with "Nội dung do AI" (or "AI-generated") and a non-empty explanation in `at-toggletip__content`.
+
+*Why:* People need to know which content an AI made and how far to trust it. A bare "AI" is read out as two letters and says nothing about what was generated.
+
+Bad:
+
+```html
+<details class="at-toggletip at-ai-label" data-at-toggletip><summary class="at-toggletip__trigger at-ai-label__trigger">AI</summary><div class="at-toggletip__content" role="note"></div></details>
+```
+
+Good:
+
+```html
+<details class="at-toggletip at-ai-label" data-at-toggletip><summary class="at-toggletip__trigger at-ai-label__trigger" aria-label="Nội dung do AI tạo: xem giải thích">AI</summary><div class="at-toggletip__content" role="note"><p>Trợ lý AI tóm tắt từ số liệu 7 ngày. Hãy kiểm tra lại trước khi dùng.</p></div></details>
+```
+
+**Fix:** Name the trigger "Nội dung do AI tạo: xem giải thích" and say in the content what the AI did, when, and that people should check it.
 
 ## Icon
 

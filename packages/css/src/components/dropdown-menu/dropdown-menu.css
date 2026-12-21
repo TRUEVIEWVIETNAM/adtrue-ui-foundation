@@ -108,3 +108,27 @@
   opacity: 0;
   pointer-events: none;
 }
+/* Disabled (spec 2026-12-16-state-debt-design.md §5): muted, not-allowed, no hover. A disabled link drops its href. */
+.at-menu__item:disabled,
+.at-menu__item[aria-disabled="true"] {
+  color: var(--at-color-text-subtle);
+  cursor: not-allowed;
+}
+.at-menu__item:disabled:hover,
+.at-menu__item[aria-disabled="true"]:hover {
+  background-color: transparent;
+  color: var(--at-color-text-subtle);
+}
+/* Selected (spec 2026-12-16-state-debt-design.md §5): menuitemcheckbox / menuitemradio with aria-checked="true" shows a
+   check mark (an at-menu__check icon at the end), drawn the way the color-scheme menu draws it. */
+.at-menu__check {
+  margin-inline-start: auto;
+  visibility: hidden;
+}
+.at-menu__item[aria-checked="true"] {
+  font-weight: var(--at-font-weight-medium);
+}
+.at-menu__item[aria-checked="true"] .at-menu__check {
+  visibility: visible;
+  color: var(--at-color-primary-light-text);
+}

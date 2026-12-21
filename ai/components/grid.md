@@ -5,6 +5,8 @@ Class root: `at-grid` · group: layout
 
 Visual reference: Mantine [Grid](https://mantine.dev/core/grid/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant Grid · Carbon — · Mantine Grid. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A 2–4 column grid that becomes one column on phones.
@@ -16,6 +18,7 @@ A 2–4 column grid that becomes one column on phones.
 ## Do not use when
 
 - Tabular data (use a table)
+- Two panes people need to resize (use splitter)
 
 ## HTML
 

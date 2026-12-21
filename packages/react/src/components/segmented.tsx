@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "../utils/cx";
+import { type LockProps } from "../utils/lock";
 
 export interface SegmentedOption {
   label: ReactNode;
@@ -8,7 +9,7 @@ export interface SegmentedOption {
   /** URL of this view. When every option has one, the control renders links (aria-current on defaultIndex), no radios. */
   href?: string;
 }
-export interface SegmentedControlProps extends HTMLAttributes<HTMLDivElement> {
+export interface SegmentedControlProps extends HTMLAttributes<HTMLDivElement>, LockProps {
   /** Accessible name of the radio group. */
   label: string;
   /** Radio name (not used by the link form). */
@@ -18,7 +19,7 @@ export interface SegmentedControlProps extends HTMLAttributes<HTMLDivElement> {
   defaultIndex?: number;
 }
 /** 2–5 mutually exclusive options built on native radios, or links when the view lives in the URL (?range=). */
-export function SegmentedControl({ label, name, options, defaultIndex = 0, className, ...rest }: SegmentedControlProps) {
+export function SegmentedControl({ label, name, options, defaultIndex = 0, readOnly, invalid, className, ...rest }: SegmentedControlProps) {
   if (options.length > 0 && options.every((o) => o.href)) {
     return (
       <nav className={cx("at-segmented", className)} aria-label={label} {...rest}>
@@ -31,7 +32,7 @@ export function SegmentedControl({ label, name, options, defaultIndex = 0, class
     );
   }
   return (
-    <div className={cx("at-segmented", className)} role="radiogroup" aria-label={label} {...rest}>
+    <div className={cx("at-segmented", className)} role="radiogroup" aria-label={label} aria-readonly={readOnly ? true : undefined} aria-invalid={invalid ? true : undefined} {...rest}>
       {options.map((o, i) => (
         <label key={i} className="at-segmented__item">
           <input className="at-segmented__input" type="radio" name={name} value={o.value} defaultChecked={i === defaultIndex} disabled={o.disabled} />

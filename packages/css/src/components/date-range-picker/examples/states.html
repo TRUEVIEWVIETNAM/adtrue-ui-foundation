@@ -5,3 +5,27 @@
   <label class="at-daterange__label" for="dr-2-to">Đến</label>
   <input class="at-input at-daterange__to" id="dr-2-to" type="date" name="to">
 </fieldset>
+<fieldset class="at-daterange" data-at-daterange>
+  <legend class="at-daterange__legend">Khoảng ngày (chỉ đọc)</legend>
+  <label class="at-daterange__label" for="dr-ro-from">Từ</label>
+  <input class="at-input at-daterange__from" id="dr-ro-from" type="date" name="from-ro" value="2026-12-01" readonly>
+  <label class="at-daterange__label" for="dr-ro-to">Đến</label>
+  <input class="at-input at-daterange__to" id="dr-ro-to" type="date" name="to-ro" value="2026-12-31" readonly>
+</fieldset>
+<div class="at-field">
+<fieldset class="at-daterange" data-at-daterange>
+  <legend class="at-daterange__legend">Khoảng ngày lỗi</legend>
+  <label class="at-daterange__label" for="dr-inv-from">Từ</label>
+  <input class="at-input at-daterange__from" id="dr-inv-from" type="date" name="from-inv" value="2026-12-31" aria-invalid="true" aria-describedby="dr-inv-e">
+  <label class="at-daterange__label" for="dr-inv-to">Đến</label>
+  <input class="at-input at-daterange__to" id="dr-inv-to" type="date" name="to-inv" value="2026-12-01" aria-invalid="true" aria-describedby="dr-inv-e">
+</fieldset>
+<p class="at-field__error" id="dr-inv-e">Ngày kết thúc phải sau ngày bắt đầu.</p>
+</div>
+<fieldset class="at-daterange" data-at-daterange>
+  <legend class="at-daterange__legend">Đã khoá</legend>
+  <label class="at-daterange__label" for="dr-dis-from">Từ</label>
+  <input class="at-input at-daterange__from" id="dr-dis-from" type="date" name="from-dis" value="2026-12-01" disabled>
+  <label class="at-daterange__label" for="dr-dis-to">Đến</label>
+  <input class="at-input at-daterange__to" id="dr-dis-to" type="date" name="to-dis" value="2026-12-31" disabled>
+</fieldset>

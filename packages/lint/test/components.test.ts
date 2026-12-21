@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { components } from "@adtrue/css/registry";
 import { scanFile } from "../src/scan";
 
 const find = (file: string, html: string, id: string) => scanFile(file, html).filter((f) => f.ruleId === id);
@@ -24,6 +25,13 @@ describe("component checks from the registry", () => {
     expect(f[0].message).toContain("aria-label");
   });
 
+  it("disabled nav link keeps href (state-debt §5)", () => {
+    const f = find("a.html", '<nav class="at-sidebar" aria-label="Menu"><a class="at-sidebar__item" role="link" aria-disabled="true" href="/x">X</a></nav>', "AT-ARIA-01");
+    expect(f).toHaveLength(1);
+    expect(f[0].message).toContain("no href");
+    expect(f[0].message).toContain("remove href");
+  });
+
   it("table th without scope", () => {
     expect(find("a.html", '<table class="at-table"><caption>x</caption><tr><th>Tên</th></tr></table>', "AT-ARIA-01")).toHaveLength(1);
   });
@@ -41,9 +49,11 @@ describe("component checks from the registry", () => {
   it("all component examples are clean", () => {
     const root = join(__dirname, "..", "..", "css", "src", "components");
     for (const c of readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory())) {
-      for (const f of readdirSync(join(root, c.name, "examples"))) {
+      for (const f of readdirSync(join(root, c.name, "examples")).filter((n) => n.endsWith(".html"))) {
         const file = join(root, c.name, "examples", f);
-        expect(scanFile(file, readFileSync(file, "utf8")), file).toEqual([]);
+        // A deprecated component's own page still shows its old markup (spec 2026-12-18-own-components-review §3.2).
+        const own = components.find((x) => x.name === c.name)?.deprecatedComponent;
+        expect(scanFile(file, readFileSync(file, "utf8")).filter((x) => !(own && x.ruleId === "AT-DEPRECATED-01")), file).toEqual([]);
       }
     }
   });
@@ -230,5 +240,31 @@ describe("PHP concatenation: conditional attributes and joined literals (52)", (
   it("joined literals and a dynamic class keep the attributes after them", () => {
     const src = `<?php\nreturn '<span class="at-progress' . ($tone !== '' ? ' at-progress--' . $tone : '') . '"' . ' role="progressbar" aria-valuenow="' . $pct . '" aria-valuemin="0" aria-valuemax="100" aria-label="' . check_plain($l) . '"' . ' style="--at-progress: ' . $pct . '%"></span>';\n`;
     expect(find("a.inc", src, "AT-ARIA-01")).toEqual([]);
+  });
+});
+
+describe("AT-STATE-01: states are attributes, not classes (spec 2026-12-16-state-framework)", () => {
+  it("an unknown state modifier is AT-STATE-01 with the attribute to use", () => {
+    const html = '<input class="at-input at-input--error" aria-label="Email">';
+    const f = find("a.html", html, "AT-STATE-01");
+    expect(f).toHaveLength(1);
+    expect(f[0].fix).toContain("aria-invalid");
+    expect(find("a.html", html, "AT-CLASS-01")).toEqual([]);
+  });
+
+  it("disabled points at the disabled attribute", () => {
+    const f = find("a.html", '<button class="at-btn at-btn--disabled" type="button">x</button>', "AT-STATE-01");
+    expect(f).toHaveLength(1);
+    expect(f[0].fix).toContain("disabled");
+  });
+
+  it("real modifiers are left alone", () => {
+    expect(find("a.html", '<div class="at-alert at-alert--success" role="status">x</div>', "AT-STATE-01")).toEqual([]);
+    expect(find("a.html", '<div class="at-media at-media--error">x</div>', "AT-STATE-01")).toEqual([]);
+  });
+
+  it("other unknown classes stay AT-CLASS-01", () => {
+    expect(find("a.html", '<button class="at-buton" type="button">x</button>', "AT-STATE-01")).toEqual([]);
+    expect(find("a.html", '<button class="at-buton" type="button">x</button>', "AT-CLASS-01")).toHaveLength(1);
   });
 });

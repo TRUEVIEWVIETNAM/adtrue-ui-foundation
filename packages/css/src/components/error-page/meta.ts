@@ -28,6 +28,12 @@ export default defineComponent({
     ]
   },
   "root": "at-error-page",
+  "deprecatedComponent": {
+    "since": "1.19.0",
+    "use": { "vi": "dùng at-result với at-result__code", "en": "use at-result with at-result__code" },
+    "map": { "at-error-page": "at-result", "at-error-page__code": "at-result__code", "at-error-page__title": "at-result__title", "at-error-page__text": "at-result__text", "at-error-page__actions": "at-result__actions" }
+  },
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Trang lỗi 403, 404, 500; đã thay bằng Result có mã lỗi (Ant Result).", "en": "The 403, 404, 500 page; replaced by Result with an error code (Ant Result)." } },
   "noJs": "Fully static.",
   "a11y": [
     "The title is the page's h1."

@@ -30,6 +30,7 @@ export default defineComponent({
     ]
   },
   "root": "at-chart",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Khung biểu đồ dùng Chart.js với màu và chữ của AdTRUE; Ant và Carbon để biểu đồ cho thư viện riêng (Ant Charts, Carbon Charts).", "en": "A chart frame on Chart.js with AdTRUE colors and type; Ant and Carbon keep charts in separate libraries (Ant Charts, Carbon Charts)." } },
   "elements": [
     "header",
     "title",
@@ -85,7 +86,12 @@ export default defineComponent({
     "heatmap",
     "tiles"
   ],
-  "states": [],
+  "requiredStates": ["empty", "skeleton", "error"],
+  "states": [
+    { "id": "skeleton", "attr": "at-skeleton", "meaning": "Loading: aria-busy=\"true\" on the data region, at-skeleton in the shape of the data (a block the size of the canvas)" },
+    { "id": "error", "attr": "at-alert", "meaning": "Load failed: a danger at-alert with a Retry button (at-btn--sm) in at-alert__body, in place of the data" },
+    { "id": "empty", "attr": "at-empty", "meaning": "No data, or the filter left nothing: at-empty inside the data region" }
+  ],
   "parents": [],
   "examples": [
     {

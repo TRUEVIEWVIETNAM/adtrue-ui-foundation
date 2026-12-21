@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-composer",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Ô nhập của trợ lý AI, có đính kèm và gợi ý @; Ant và Carbon không có.", "en": "The AI assistant's input with attachments and @ suggestions; Ant and Carbon have none." } },
   "elements": [
     "input",
     "bar",
@@ -40,7 +41,7 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "data-state",
+      "id": "custom", "attr": "data-state",
       "values": [
         "running"
       ],

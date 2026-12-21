@@ -3,6 +3,8 @@
 
 Class root: `at-sidebar` · group: navigation
 
+Equivalents: Ant Menu · Carbon UI shell left panel. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 The navy main navigation that carries the AdTRUE identity.
@@ -48,6 +50,7 @@ The navy main navigation that carries the AdTRUE identity.
     <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-playlist"/></svg><span class="at-sidebar__label">Playlists</span><span class="at-sidebar__count">12</span></a>
     <p class="at-sidebar__section">Thiết bị</p>
     <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg><span class="at-sidebar__label">Màn hình</span></a>
+    <a class="at-sidebar__item" role="link" aria-disabled="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chart-bar"/></svg><span class="at-sidebar__label">Báo cáo (sắp có)</span></a>
   </nav>
   <div class="at-sidebar__footer">
     <a class="at-sidebar__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-settings"/></svg><span class="at-sidebar__label">Cài đặt</span></a>
@@ -101,7 +104,7 @@ export default function Example() {
 import { DemoSidebar } from "../_shared/layout";
 
 export default function Example() {
-  return <DemoSidebar id="at-nav-2" />;
+  return <DemoSidebar id="at-nav-2" withDisabled />;
 }
 ```
 
@@ -143,7 +146,7 @@ import {
 } from "@adtrue/react";
 
 /** Demo content shared by the layout examples (mirrors the HTML examples). */
-export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
+export function DemoSidebar({ id = "at-nav", withDisabled = false }: { id?: string; withDisabled?: boolean }) {
   return (
     <Sidebar id={id} aria-label="Điều hướng chính">
       <SidebarBrand><SidebarLogo src={`${ADTRUE_UI_BASE}/brand/logo.png`} alt="AdTRUE" /><SidebarLogoMark src={`${ADTRUE_UI_BASE}/brand/logo-mark.png`} alt="AdTRUE" /></SidebarBrand>
@@ -154,6 +157,7 @@ export function DemoSidebar({ id = "at-nav" }: { id?: string }) {
         <SidebarItem href="#" icon="playlist" count={12}>Playlists</SidebarItem>
         <SidebarSection>Thiết bị</SidebarSection>
         <SidebarItem href="#" icon="device-desktop">Màn hình</SidebarItem>
+        {withDisabled && <SidebarItem role="link" aria-disabled="true" icon="chart-bar">Báo cáo (sắp có)</SidebarItem>}
       </SidebarNav>
       <SidebarFooter>
         <SidebarItem href="#" icon="settings">Cài đặt</SidebarItem>
@@ -205,7 +209,8 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
-- `aria-current` = `page`: The active item
+- **disabled**: `aria-disabled` = `true`: Cannot be used: aria-disabled="true" and no href on a link (disabled on a button); muted, not-allowed, no hover
+- **selected**: `aria-current` = `page`: The active item
 
 ## Accessibility
 
@@ -214,6 +219,7 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 - Focus ring uses color-sidebar-focus-ring for contrast on navy.
 - Groups are native <details>: the summary is keyboard-operable and announces expanded / collapsed. Mark the current subitem with aria-current="page" and print `open` on its group.
 - In the rail (collapsed sidebar) a group opens as a flyout on hover or focus; Esc closes it and returns focus to the group.
+- MUST: `.at-sidebar__item[aria-disabled="true"], .at-sidebar__subitem[aria-disabled="true"]` has `role` — a disabled link has role="link" (or its own role) and no href (state-debt §5) (AT-ARIA-01)
 - MUST: `.at-sidebar` has `aria-label` or `aria-labelledby` — sidebar needs an accessible name (AT-ARIA-01)
 - MUST: `.at-sidebar__nav` has `aria-label` or `aria-labelledby` — sidebar nav needs an accessible name (AT-ARIA-01)
 - MUST: `.at-sidebar__logo` has `alt` — logo needs alt text (AT-ARIA-01)

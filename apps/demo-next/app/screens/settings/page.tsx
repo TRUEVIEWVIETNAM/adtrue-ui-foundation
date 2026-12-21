@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Button, CardBody, CardFooter, CardHeader, CardTitle, FormField, FormFieldControl, FormFieldLabel, Input, Select, Switch, Tab, TabList, TabPanel, Tabs } from "@adtrue/react";
+import { Button, CardBody, CardFooter, CardHeader, CardTitle, ColorPicker, FormField, FormFieldControl, FormFieldHint, FormFieldLabel, Input, Select, Switch, Tab, TabList, TabPanel, Tabs } from "@adtrue/react";
 import { DemoShell, Header } from "../_ui/shell";
 
 export const metadata = { title: "Cài đặt · AdTRUE" };
@@ -28,6 +28,7 @@ export default function Page() {
         <TabPanel value="set-general" aria-label="Chung">
           <Block id="set-general-t" title="Thông tin công ty" gap={4}>
             <FormField><FormFieldLabel htmlFor="set-name">Tên công ty</FormFieldLabel><FormFieldControl><Input id="set-name" name="company" defaultValue="Công ty ATT Việt Nam" /></FormFieldControl></FormField>
+            <FormField><FormFieldLabel htmlFor="set-brand">Màu thương hiệu</FormFieldLabel><ColorPicker id="set-brand" name="brand_color" defaultValue="#5b3cc4" labels={{ hex: "Mã màu thương hiệu (hex)" }} /><FormFieldHint>Dùng cho nút và tiêu đề trên màn hình quảng cáo.</FormFieldHint></FormField>
             <FormField><FormFieldLabel htmlFor="set-lang">Ngôn ngữ giao diện</FormFieldLabel><Select id="set-lang" name="lang" defaultValue="Tiếng Việt"><option>Tiếng Việt</option><option>English</option><option>日本語</option></Select></FormField>
             <FormField><FormFieldLabel htmlFor="set-tz">Múi giờ</FormFieldLabel><Select id="set-tz" name="tz" defaultValue="(GMT+7) Hà Nội"><option>(GMT+7) Hà Nội</option><option>(GMT+9) Tokyo</option></Select></FormField>
           </Block>

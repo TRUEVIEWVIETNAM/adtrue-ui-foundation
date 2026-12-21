@@ -165,3 +165,13 @@
   grid-column: 4;
   margin-right: var(--at-space-1);
 }
+/* Read-only (spec 2026-12-16-state-debt-design.md §3.1): readable and copyable, not editable; disabled wins. */
+.at-daterange:has(.at-input[readonly]) > .at-daterange__toggle {
+  display: none;
+}
+/* Disabled (spec 2026-12-16-state-debt-design.md §3.2): the toggle goes quiet with the fields. */
+.at-daterange:has(.at-input:disabled) > .at-daterange__toggle {
+  color: var(--at-color-text-subtle);
+  cursor: not-allowed;
+  pointer-events: none;
+}

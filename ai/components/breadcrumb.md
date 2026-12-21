@@ -5,6 +5,8 @@ Class root: `at-breadcrumb` · group: navigation
 
 Visual reference: Mantine [Breadcrumbs](https://mantine.dev/core/breadcrumbs/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant Breadcrumb · Carbon Breadcrumb · Mantine Breadcrumbs. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Shows where the current page sits. On phones only the nearest parent remains.
@@ -96,7 +98,7 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
-- `aria-current` = `page`: Current page (last item)
+- **selected**: `aria-current` = `page`: Current page (last item)
 
 ## Accessibility
 

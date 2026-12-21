@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-pin-input",
+  "refs": { "ant": "Input.OTP", "carbon": "—" },
   "mantine": "core/pin-input",
   "group": "input",
   "noJs": "One field (.at-pin-input__single) with maxlength and autocomplete=\"one-time-code\" holds the whole code; with JS it is hidden and still submits the joined value.",
@@ -49,7 +50,11 @@ export default defineComponent({
     }
   ],
   "modifiers": ["xs", "sm", "lg", "xl"],
-  "states": [],
+  "states": [
+    { "id": "disabled", "attr": "disabled", "meaning": "Cannot be used; the field looks like a disabled at-input" },
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error" },
+    { "id": "readonly", "attr": "readonly", "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

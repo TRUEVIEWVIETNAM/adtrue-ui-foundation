@@ -89,7 +89,7 @@ A title with no explanation and no action leaves people at a dead end.
 
 - **Empty state inside a card or chart.** Put `at-empty` inside the card body; `at-chart` already has `at-chart__empty` for a chart with no data. Keep the card title so people know what is empty.
 - **Empty state in a small panel** (a side list, a dropdown). Drop the icon and the action area, keep `at-empty__title` and `at-empty__text`; the action can be a plain link in the text.
-- **Empty because of missing permission.** If people cannot see the records at all, that is a 403 (`at-error-page`), not an empty list; see [Degraded experiences](../ui-patterns/degraded-experiences.md).
+- **Empty because of missing permission.** If people cannot see the records at all, that is a 403 page ([Result](../components/result.md) with `at-result__code`), not an empty list; see [Degraded experiences](../ui-patterns/degraded-experiences.md).
 - **Two actions.** Use one filled action and, at most, one default button or link next to it ("Xem hướng dẫn"). More choices belong in the page itself.
 - **Partly empty.** If one column or one widget has no data, write "Chưa có" or "—" in that cell instead of an empty-state block; a full empty state is for the whole list.
 - Do not invent illustrations, custom empty-state classes or coloured backgrounds: the foundation has no illustration set, and `at-empty` is intentionally quiet so the action stands out.

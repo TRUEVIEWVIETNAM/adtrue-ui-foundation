@@ -5,6 +5,8 @@ Class root: `at-slider` · group: input
 
 Visual reference: Mantine [Slider](https://mantine.dev/core/slider/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant Slider · Carbon Slider · Mantine Slider. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Pick a value within a range.
@@ -27,7 +29,7 @@ Pick a value within a range.
 ### States
 
 ```html
-<input class="at-slider" aria-label="Khoá" type="range" disabled value="30">
+<div class="at-stack at-stack--gap-4"><input class="at-slider" aria-label="Khoá" type="range" disabled value="30"><input class="at-slider" aria-label="Âm lượng (chỉ đọc)" type="range" aria-readonly="true" value="60"><div class="at-field"><label class="at-field__label" for="sl-inv">Tỷ lệ chia ngân sách</label><input class="at-slider" id="sl-inv" type="range" aria-invalid="true" aria-describedby="sl-err" value="95"><p class="at-field__error" id="sl-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Tỷ lệ không được vượt 90%.</p></div></div>
 ```
 
 ## React
@@ -51,11 +53,19 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Slider } from "@adtrue/react";
+import { FormField, FormFieldError, FormFieldLabel, Slider, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <Slider aria-label="Khoá" disabled defaultValue={30} />
+    <Stack gap={4}>
+      <Slider aria-label="Khoá" disabled defaultValue={30} />
+      <Slider aria-label="Âm lượng (chỉ đọc)" readOnly defaultValue={60} />
+      <FormField>
+        <FormFieldLabel htmlFor="sl-inv">Tỷ lệ chia ngân sách</FormFieldLabel>
+        <Slider id="sl-inv" invalid aria-describedby="sl-err" defaultValue={95} />
+        <FormFieldError id="sl-err">Tỷ lệ không được vượt 90%.</FormFieldError>
+      </FormField>
+    </Stack>
   );
 }
 ```
@@ -71,7 +81,9 @@ No own props.
 
 ## States
 
-- No special states.
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the range input; danger accent, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the range input; the thumb cannot be dragged or moved by keys (@adtrue/js)
+- **disabled**: `disabled`: Cannot be moved; muted
 
 ## Accessibility
 
@@ -79,7 +91,7 @@ No own props.
 
 ## Without JavaScript
 
-Fully static (native control).
+Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 

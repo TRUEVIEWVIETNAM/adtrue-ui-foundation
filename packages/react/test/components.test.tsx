@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { vi } from "vitest";
-import { Preset, PresetItem, SwatchPicker, SectionNav, SectionNavLink, QuickFilter, QuickFilterItem, QuickFilterMore, DropdownMenu, MenuItem, AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Metric, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction } from "../src";
+import { Preset, PresetItem, SwatchPicker, SectionNav, SectionNavLink, QuickFilter, QuickFilterItem, QuickFilterMore, DropdownMenu, MenuItem, AppShell, AppShellMain, AppShellSidebar, AppShellTopbar, Avatar, Card, NumberInput, PasswordInput, PinInput, TagsInput, IconButton, Alert, Badge, Tag, Button, Tabs, MultiSelect, Checkbox, CheckboxGroup, CommandPalette, Confirm, DataTable, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, SegmentedControl, Grid, Progress, ListBodyLink, FormActions, Metric, Chip, ChipButton, ChipGroup, ChipLink, Fieldset, RangeSlider, ThemeIcon, Indicator, RingProgress, Kbd, Notification, LoadingOverlay, HoverCard, Pagination, paginationItems, FormField, FormFieldControl, FormFieldError, FormFieldHint, Input, Sidebar, SidebarFooter, SidebarLogoMark, SidebarToggle, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableSub, Topbar, TopbarAccount, TopbarCrumb, TopbarSep, TopbarCurrent, TopbarMenu, TopbarSearch, Stack, AuthTile, AuthHeadline, AuthEyebrow, AuthLegal, AuthRow, AuthNote, AuthShowcase, AuthDesc, InputAction, MediaThumb, Link, Text, InlineLoading, Result, InlineEdit, Transfer, TreeSelect, Cascader, Splitter, SplitterPane, AppShell, AppShellPanel, TopbarPanelToggle, TableSummary, TableExpandCell, TableDetailRow, DataTable, Table, TableColumnToggle, TableColumnsReset, EventCalendar } from "../src";
 import type { InputProps } from "../src";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -722,5 +722,249 @@ describe("Preset", () => {
     const html = renderToStaticMarkup(<Preset label="Ngày" size="sm" tiles inline><PresetItem values={{ days: ["6", "7"] }}>T7, CN</PresetItem></Preset>);
     expect(html).toContain('class="at-preset at-preset--sm at-preset--tiles at-preset--inline"');
     expect(html).toContain("&quot;days&quot;:[&quot;6&quot;,&quot;7&quot;]");
+  });
+});
+
+describe("MediaThumb state (state-debt §9)", () => {
+  it("status writes data-state, not the deprecated modifier", () => {
+    const html = renderToStaticMarkup(<MediaThumb status="error" />);
+    expect(html).toContain('data-state="error"');
+    expect(html).not.toContain("at-media--error");
+  });
+});
+
+describe("Link (spec 2026-12-17-missing-components §4.1)", () => {
+  it("disabled drops href even when one is passed", () => {
+    const html = renderToStaticMarkup(<Link href="/x" disabled>Xem</Link>);
+    expect(html).not.toContain("href=");
+    expect(html).toContain('aria-disabled="true"');
+  });
+  it("external adds target, rel, the icon and the screen-reader hint", () => {
+    const html = renderToStaticMarkup(<Link href="/x" external>Hướng dẫn</Link>);
+    for (const s of ['target="_blank"', 'rel="noopener noreferrer"', "(mở tab mới)", "at-icon-external-link"]) expect(html).toContain(s);
+  });
+  it("modifiers", () => {
+    expect(renderToStaticMarkup(<Link href="/x" inline dimmed>Xem</Link>)).toContain('class="at-link at-link--inline at-link--dimmed"');
+  });
+});
+
+describe("Text (spec 2026-12-17-missing-components §4.2)", () => {
+  it("truncate and lines map to modifiers, data-at-text and --at-lines", () => {
+    expect(renderToStaticMarkup(<Text truncate tone="dimmed">Vincom</Text>)).toBe('<span class="at-text at-text--truncate at-text--dimmed" data-at-text="">Vincom</span>');
+    const html = renderToStaticMarkup(<Text lines={3}>Mô tả</Text>);
+    expect(html).toContain("at-text--clamp");
+    expect(html).toContain("--at-lines:3");
+  });
+  it("copyable renders a wrap and a copy button pointing at the text", () => {
+    const html = renderToStaticMarkup(<Text mono copyable copyLabel="Chép stream key" id="k1">abc</Text>);
+    expect(html).toContain('class="at-text__wrap"');
+    expect(html).toContain('data-at-copy="k1"');
+    expect(html).toContain('aria-label="Chép stream key"');
+  });
+});
+
+describe("InlineLoading and Result (spec 2026-12-17-missing-components §4.3, §4.6)", () => {
+  it("InlineLoading picks the indicator from status", () => {
+    const l = renderToStaticMarkup(<InlineLoading status="loading">Đang lưu…</InlineLoading>);
+    expect(l).toContain('role="status"');
+    expect(l).toContain('data-state="loading"');
+    expect(l).toContain("at-spinner");
+    expect(renderToStaticMarkup(<InlineLoading status="success">Đã lưu</InlineLoading>)).toContain("at-icon-check");
+    expect(renderToStaticMarkup(<InlineLoading status="error">Không lưu được</InlineLoading>)).toContain("at-icon-alert-circle");
+  });
+  it("Result code: an error page shows the code and no icon (spec 2026-12-18-own-components-review §3.1)", () => {
+    const r = renderToStaticMarkup(<Result code={404} icon="alert-circle" title="Không tìm thấy trang" actions={<a className="at-btn" href="/">Về trang tổng quan</a>} />);
+    expect(r).toContain('<p class="at-result__code">404</p>');
+    expect(r).not.toContain("at-result__icon");
+    expect(r).toMatch(/<h1 class="at-result__title"/);
+  });
+  it("Result: colour modifier, heading level, processing", () => {
+    const r = renderToStaticMarkup(<Result color="success" icon="circle-check" title="Đã gửi duyệt" titleAs="h2" actions={<a className="at-btn" href="/">Về danh sách</a>} />);
+    expect(r).toContain('class="at-result at-result--success"');
+    expect(r).toContain('<h2 class="at-result__title">Đã gửi duyệt</h2>');
+    const p = renderToStaticMarkup(<Result processing title="Đang xử lý video" />);
+    expect(p).toContain('role="status"');
+    expect(p).toContain("at-spinner");
+  });
+});
+
+describe("InlineEdit (spec 2026-12-17-components-3b-design.md §4)", () => {
+  it("renders the value, a pencil link named with field and value, and a hidden JS-only form", () => {
+    const html = renderToStaticMarkup(<InlineEdit value="Khuyến mãi Tết" label="Tên playlist" editHref="/playlists/12/edit" formAction="/playlists/12/rename" name="name" />);
+    expect(html).toContain('<span class="at-inline-edit__value"');
+    expect(html).toContain('href="/playlists/12/edit"');
+    expect(html).toContain('aria-label="Sửa Tên playlist: Khuyến mãi Tết"');
+    expect(html).toMatch(/<form class="at-inline-edit__form"[^>]*hidden=""/);
+    expect(html).toContain('aria-label="Tên playlist"');
+  });
+  it("disabled: the pencil is a disabled button; readOnly: no pencil", () => {
+    expect(renderToStaticMarkup(<InlineEdit value="A" label="Tên" editHref="/e" disabled />)).toMatch(/<button[^>]*at-inline-edit__edit[^>]*disabled=""/);
+    expect(renderToStaticMarkup(<InlineEdit value="A" label="Tên" editHref="/e" readOnly />)).not.toContain("at-inline-edit__edit");
+  });
+});
+
+describe("Transfer (spec 2026-12-17-components-3b-design.md §3)", () => {
+  it("renders one named checkbox list in a fieldset; the picked items start ticked", () => {
+    const html = renderToStaticMarkup(<Transfer name="screens[]" label="Màn hình" items={[{ value: "a", label: "A" }, { value: "b", label: "B", disabled: true }]} defaultValue={["a"]} />);
+    expect(html).toMatch(/^<fieldset class="at-transfer" data-at-transfer="">/);
+    expect(html).toContain('<legend class="at-transfer__legend">Màn hình</legend>');
+    expect(html).toMatch(/name="screens\[\]" checked="" value="a"/);
+    expect(html).toMatch(/<input[^>]*disabled=""[^>]*value="b"|<input[^>]*value="b"[^>]*disabled=""/);
+  });
+  it("error links aria-describedby; loading sets aria-busy", () => {
+    const html = renderToStaticMarkup(<Transfer name="s" label="M" items={[]} error="Chọn một" errorId="e1" loading />);
+    expect(html).toContain('aria-invalid="true" aria-describedby="e1" aria-busy="true"');
+    expect(html).toContain('<p class="at-transfer__error" id="e1">Chọn một</p>');
+  });
+});
+
+describe("TreeSelect (spec 2026-12-17-components-3b-design.md §1)", () => {
+  const items = [{ value: "hn", label: "Hà Nội", children: [{ value: "a", label: "A" }, { value: "b", label: "B" }] }];
+  it("renders a JS-only combobox trigger and the checkbox tree with leaf counts", () => {
+    const html = renderToStaticMarkup(<TreeSelect id="t" name="s[]" label="Màn hình" items={items} defaultValue={["b"]} />);
+    expect(html).toMatch(/<div class="at-tree-select__control" data-at-js-only="" hidden="">/);
+    expect(html).toContain('role="combobox" aria-haspopup="tree" aria-expanded="false"');
+    expect(html).toContain('<ul class="at-tree" data-at-tree="" data-at-tree-check="" aria-label="Màn hình">');
+    expect(html).toContain('<span class="at-tree__count">2</span>');
+    expect(html).toMatch(/name="s\[\]" checked="" value="b"/);
+  });
+  it("readOnly and invalid go on the trigger; loading on the content", () => {
+    const html = renderToStaticMarkup(<TreeSelect id="t" name="s" label="M" items={items} readOnly invalid loading />);
+    expect(html).toContain('aria-readonly="true" aria-invalid="true"');
+    expect(html).toContain('<div class="at-tree-select__content" aria-busy="true">');
+  });
+  it("readOnly: the tree's boxes cannot change before JS runs, and the picks still submit (review 2026-12-21)", () => {
+    const html = renderToStaticMarkup(<TreeSelect id="t" name="s[]" label="M" items={items} defaultValue={["b"]} readOnly />);
+    const boxes = html.match(/<input class="at-tree__check"[^>]*>/g)!;
+    expect(boxes).toHaveLength(3);
+    for (const b of boxes) expect(b).toContain('disabled=""');
+    expect(html.match(/<input type="hidden"[^>]*>/g)).toEqual(['<input type="hidden" name="s[]" value="b"/>']);
+  });
+});
+
+describe("Cascader (spec 2026-12-17-components-3b-design.md §2)", () => {
+  const items = [{ value: "retail", label: "Bán lẻ", children: [{ value: "supermarket", label: "Siêu thị" }] }, { value: "other", label: "Khác" }];
+  it("renders one named select per level, deeper options grouped by parent with data-parent", () => {
+    const html = renderToStaticMarkup(<Cascader name="industry" label="Ngành hàng" levels={["Ngành", "Nhóm"]} items={items} defaultValue={["retail"]} />);
+    expect(html).toMatch(/^<fieldset class="at-cascader" data-at-cascader="">/);
+    expect(html).toContain('<select class="at-select__control" name="industry[0]" aria-label="Ngành">');
+    expect(html).toContain('<option value="">Chọn ngành</option>');
+    expect(html).toContain('<optgroup label="Bán lẻ"><option value="supermarket" data-parent="retail">Siêu thị</option></optgroup>');
+    expect(html).toContain('<option value="retail" selected="">Bán lẻ</option>');
+    expect(html).toMatch(/<button class="at-btn at-btn--sm at-cascader__next"[^>]*type="submit"[^>]*>Nạp tầng tiếp<\/button>/);
+  });
+  it("readOnly marks each select; error sets aria-invalid on the fieldset", () => {
+    const html = renderToStaticMarkup(<Cascader name="i" label="N" levels={["Ngành"]} items={items} readOnly error="Sai" errorId="e" />);
+    expect(html).toContain('aria-invalid="true" aria-describedby="e"');
+    expect(html).toContain('aria-label="Ngành" aria-readonly="true"');
+  });
+});
+
+describe("Splitter (spec 2026-12-17-components-3c-design.md §1)", () => {
+  it("renders two panes with a JS-only separator between them, controlling the first pane", () => {
+    const html = renderToStaticMarkup(
+      <Splitter defaultSize={40} handleLabel="Đổi độ rộng danh sách">
+        <SplitterPane id="p1" label="Danh sách">A</SplitterPane>
+        <SplitterPane label="Nội dung">B</SplitterPane>
+      </Splitter>,
+    );
+    expect(html).toContain('class="at-splitter" data-at-splitter="" style="--at-splitter-start:40%"');
+    expect(html).toContain('<section class="at-splitter__pane" aria-label="Danh sách" id="p1">A</section>');
+    expect(html).toMatch(/<div class="at-splitter__handle" role="separator" aria-orientation="vertical" aria-controls="p1" aria-label="Đổi độ rộng danh sách" tabindex="0" data-at-js-only="" hidden=""><\/div>/);
+  });
+  it("vertical, disabled and persist", () => {
+    const html = renderToStaticMarkup(
+      <Splitter vertical disabled persist="k" height="480px" handleLabel="H">
+        <SplitterPane id="p1" label="A">A</SplitterPane>
+        <SplitterPane label="B">B</SplitterPane>
+      </Splitter>,
+    );
+    expect(html).toContain('class="at-splitter at-splitter--vertical" data-at-splitter="" data-at-persist="k"');
+    expect(html).toContain("--at-splitter-height:480px");
+    expect(html).toContain('aria-orientation="horizontal"');
+    expect(html).toContain('aria-disabled="true"');
+  });
+});
+
+describe("AppShellPanel (spec 2026-12-17-components-3c-design.md §2)", () => {
+  it("renders an aside named by its title, a close link and the body; the toggle links to it", () => {
+    const html = renderToStaticMarkup(
+      <AppShell skipLink={false} defaultPanelOpen>
+        <TopbarPanelToggle panel="p" label="Trợ lý" icon="robot" />
+        <AppShellPanel id="p" title="Trợ lý AdTRUE" closeLabel="Đóng trợ lý" wide persist="assistant">Chat</AppShellPanel>
+      </AppShell>,
+    );
+    expect(html).toContain('data-panel="open"');
+    expect(html).toContain('<a class="at-topbar__action" href="#p" aria-controls="p" aria-label="Trợ lý" data-at-panel-toggle="">');
+    expect(html).toContain('<aside id="p" class="at-shell__panel at-shell__panel--wide" aria-labelledby="p-title" data-at-persist="assistant">');
+    expect(html).toContain('<h2 class="at-shell__panel-title" id="p-title">Trợ lý AdTRUE</h2>');
+    expect(html).toContain('<a class="at-icon-btn at-icon-btn--sm" href="#" aria-label="Đóng trợ lý" data-at-panel-close="">');
+    expect(html).toContain('<div class="at-shell__panel-body">Chat</div>');
+  });
+});
+
+describe("TableSummary (spec 2026-12-17-components-3c-design.md §3.2)", () => {
+  it("renders the total row footer", () => {
+    expect(renderToStaticMarkup(<table><TableSummary><tr><th scope="row">Tổng</th></tr></TableSummary></table>)).toBe(
+      '<table><tfoot class="at-table__summary"><tr><th scope="row">Tổng</th></tr></tfoot></table>',
+    );
+  });
+});
+
+describe("Table expandable rows (spec 2026-12-17-components-3c-design.md §3.1)", () => {
+  it("the expand cell holds a JS-only chevron button that controls the detail row", () => {
+    const html = renderToStaticMarkup(<table><tbody><tr id="r1"><TableExpandCell controls="r1-detail" label="Lịch phát của A" defaultExpanded /></tr></tbody></table>);
+    expect(html).toContain('<td data-label="Chi tiết"><button class="at-table__expand" type="button" aria-expanded="true" aria-controls="r1-detail" aria-label="Lịch phát của A" data-at-js-only="" hidden="">');
+    expect(html).toContain("#at-icon-chevron-right");
+  });
+  it("the detail row follows its row and spans the columns", () => {
+    expect(renderToStaticMarkup(<table><tbody><TableDetailRow id="r1-detail" for="r1" colSpan={5}>D</TableDetailRow></tbody></table>)).toBe(
+      '<table><tbody><tr class="at-table__detail" id="r1-detail" data-detail-for="r1"><td colSpan="5">D</td></tr></tbody></table>',
+    );
+  });
+});
+
+describe("Table column settings (spec 2026-12-17-components-3c-design.md §3.3–3.4)", () => {
+  it("DataTable persist, Table resizable, a required toggle and the reset button", () => {
+    const html = renderToStaticMarkup(
+      <DataTable persist="campaigns">
+        <TableColumnToggle column="name" label="Chiến dịch" required />
+        <TableColumnsReset label="Đặt lại cột" />
+        <Table resizable />
+      </DataTable>,
+    );
+    expect(html).toContain('data-at-table="" data-at-persist="campaigns"');
+    expect(html).toMatch(/<input class="at-checkbox__input" type="checkbox" (?=[^>]*checked="")(?=[^>]*disabled="")[^>]*data-at-col-toggle="name"/);
+    expect(html).toContain('<button class="at-btn at-btn--subtle at-btn--sm" type="button" data-at-col-reset="">');
+    expect(html).toContain('class="at-table at-table--resizable"');
+  });
+});
+
+describe("EventCalendar (spec 2026-12-18-components-3d-design.md §1)", () => {
+  const cell = (doc: Document, date: string) => doc.querySelector(`time[datetime="${date}"]`)?.closest("td");
+  const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
+  it("a multi-day event across the month edge is in every day it covers, outside days too (review focus 2)", () => {
+    const doc = parse(renderToStaticMarkup(<EventCalendar month="2027-01" events={[{ id: "tet", title: "Khuyến mãi Tết", start: "2026-12-28", end: "2027-01-03", href: "#tet" }]} />));
+    for (const d of ["2026-12-28", "2026-12-31", "2027-01-01", "2027-01-03"]) expect(cell(doc, d)?.textContent, d).toContain("Khuyến mãi Tết");
+    expect(cell(doc, "2026-12-28")?.hasAttribute("data-outside")).toBe(true);
+    expect(cell(doc, "2027-01-04")?.textContent).not.toContain("Khuyến mãi Tết");
+  });
+  it("more than maxPerDay: 3 shown and +N sự kiện listing all; today gets aria-current", () => {
+    const events = [1, 2, 3, 4, 5].map((n) => ({ id: `e${n}`, title: `Chiến dịch ${n}`, start: "2027-01-15", href: `#e${n}` }));
+    const doc = parse(renderToStaticMarkup(<EventCalendar month="2027-01" today="2027-01-15" events={events} />));
+    const td = cell(doc, "2027-01-15")!;
+    expect(td.getAttribute("aria-current")).toBe("date");
+    expect([...td.children].find((c) => c.matches("ul.at-event-calendar__events"))!.querySelectorAll(".at-event-calendar__event")).toHaveLength(3);
+    expect(td.querySelector(".at-event-calendar__more summary")?.textContent).toContain("+2 sự kiện");
+    expect(td.querySelectorAll(".at-event-calendar__more .at-event-calendar__event")).toHaveLength(5);
+  });
+  it("links to ?month= without onMonthChange, buttons with it", () => {
+    const links = parse(renderToStaticMarkup(<EventCalendar month="2027-01" today="2027-01-15" events={[]} />));
+    expect(links.querySelector('a[aria-label="Tháng trước"]')?.getAttribute("href")).toBe("?month=2026-12");
+    expect(links.querySelector('a[aria-label="Tháng sau"]')?.getAttribute("href")).toBe("?month=2027-02");
+    const months: string[] = [];
+    const { el } = mount(<EventCalendar month="2027-01" events={[]} onMonthChange={(m) => months.push(m)} />);
+    act(() => el.querySelector<HTMLButtonElement>('button[aria-label="Tháng sau"]')!.click());
+    expect(months).toEqual(["2027-02"]);
   });
 });

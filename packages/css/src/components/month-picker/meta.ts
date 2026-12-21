@@ -27,9 +27,10 @@ export default defineComponent({
     ]
   },
   "root": "at-monthpicker",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Chọn tháng cho báo cáo; ở Ant đây là DatePicker picker month.", "en": "Picks a month for reports; in Ant it is DatePicker with picker month." } },
   "mantine": "dates/month-picker-input",
   "group": "input",
-  "noJs": "<input type=\"month\"> where supported; the value is yyyy-mm.",
+  "noJs": "<input type=\"month\"> where supported; the value is yyyy-mm. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.",
   "a11y": [
     "With JS: months are buttons with aria-pressed; year buttons move the grid; Esc closes.",
     "The form still submits yyyy-mm through a hidden input."
@@ -55,7 +56,11 @@ export default defineComponent({
     }
   ],
   "modifiers": [],
-  "states": [],
+  "states": [
+    { "id": "disabled", "attr": "disabled", "meaning": "Cannot be used; the field looks like a disabled at-input" },
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error" },
+    { "id": "readonly", "attr": "readonly", "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

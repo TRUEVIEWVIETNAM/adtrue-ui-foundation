@@ -29,6 +29,7 @@ export default defineComponent({
     ]
   },
   "root": "at-notification",
+  "refs": { "ant": "Notification", "carbon": "—" },
   "mantine": "core/notification",
   "group": "feedback",
   "noJs": "Fully static; the close button needs JS (leave it out, or use a link that reloads without the notice).",

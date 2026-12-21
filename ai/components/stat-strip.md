@@ -5,6 +5,8 @@ Class root: `at-stats` · group: data
 
 Visual reference: Mantine [Paper](https://mantine.dev/core/paper/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant — · Carbon — · Mantine Paper · AdTRUE only: A row of headline figures in one frame, split by thin rules; one figure in a card uses Metric (Ant Statistic).. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Key figures in one frame separated by thin lines (mockup E).
@@ -38,6 +40,17 @@ Key figures in one frame separated by thin lines (mockup E).
   <div class="at-stats__item"><dt class="at-stats__label">Đạt kế hoạch phát</dt><dd class="at-stats__value">1,4%</dd><dd class="at-stats__delta at-stats__delta--down">223 / 15.442 lượt</dd></div>
   <div class="at-stats__item"><dt class="at-stats__label" data-at-longtext>Lỗi phát</dt><dd class="at-stats__value">0</dd><dd class="at-stats__delta">Không đổi</dd></div>
 </dl>
+<div class="at-prose"><h3>Rỗng</h3></div>
+<div class="at-empty"><p class="at-empty__title">Chưa có số liệu hôm nay</p><p class="at-empty__text">Số liệu cập nhật sau lượt phát đầu tiên trong ngày.</p></div>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<dl class="at-stats" aria-busy="true" aria-label="Đang tải số liệu hôm nay">
+  <div class="at-stats__item"><dt class="at-stats__label">Màn hình online</dt><dd class="at-stats__value"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd><dd class="at-stats__delta"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd></div>
+  <div class="at-stats__item"><dt class="at-stats__label">Phát thành công</dt><dd class="at-stats__value"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd><dd class="at-stats__delta"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd></div>
+  <div class="at-stats__item"><dt class="at-stats__label">Đạt kế hoạch phát</dt><dd class="at-stats__value"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd><dd class="at-stats__delta"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd></div>
+  <div class="at-stats__item"><dt class="at-stats__label">Lỗi phát</dt><dd class="at-stats__value"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd><dd class="at-stats__delta"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></dd></div>
+</dl>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được số liệu hôm nay</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div>
 ```
 
 ## React
@@ -63,16 +76,54 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Stat, StatDelta, StatLabel, StatStrip, StatTotal, StatValue } from "@adtrue/react";
+import { EmptyState, Prose, Skeleton, Stat, StatDelta, StatLabel, StatStrip, StatTotal, StatValue } from "@adtrue/react";
+import { LoadError } from "../_shared/data-states";
 
 export default function Example() {
   return (
+    <>
     <StatStrip>
       <Stat><StatLabel>Màn hình online</StatLabel><StatValue>2 <StatTotal>/ 43</StatTotal></StatValue><StatDelta trend="up">+1 so với hôm qua</StatDelta></Stat>
       <Stat><StatLabel>Phát thành công</StatLabel><StatValue>100%</StatValue><StatDelta>64 lượt phát</StatDelta></Stat>
       <Stat><StatLabel>Đạt kế hoạch phát</StatLabel><StatValue>1,4%</StatValue><StatDelta trend="down">223 / 15.442 lượt</StatDelta></Stat>
       <Stat><StatLabel data-at-longtext="">Lỗi phát</StatLabel><StatValue>0</StatValue><StatDelta>Không đổi</StatDelta></Stat>
     </StatStrip>
+    <Prose><h3>Rỗng</h3></Prose>
+    <EmptyState title="Chưa có số liệu hôm nay" description="Số liệu cập nhật sau lượt phát đầu tiên trong ngày." />
+    <Prose><h3>Đang tải</h3></Prose>
+    <StatStrip aria-busy aria-label="Đang tải số liệu hôm nay">
+        <Stat><StatLabel>Màn hình online</StatLabel><StatValue><Skeleton variant="text" /></StatValue><StatDelta><Skeleton variant="text" /></StatDelta></Stat>
+        <Stat><StatLabel>Phát thành công</StatLabel><StatValue><Skeleton variant="text" /></StatValue><StatDelta><Skeleton variant="text" /></StatDelta></Stat>
+        <Stat><StatLabel>Đạt kế hoạch phát</StatLabel><StatValue><Skeleton variant="text" /></StatValue><StatDelta><Skeleton variant="text" /></StatDelta></Stat>
+        <Stat><StatLabel>Lỗi phát</StatLabel><StatValue><Skeleton variant="text" /></StatValue><StatDelta><Skeleton variant="text" /></StatDelta></Stat>
+    </StatStrip>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <LoadError title="Không tải được số liệu hôm nay">Kiểm tra kết nối rồi thử lại.</LoadError>
+    </>
+  );
+}
+```
+
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
   );
 }
 ```
@@ -93,7 +144,9 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
-- No special states.
+- **empty**: `at-empty`: No data: at-empty in place of the whole at-stats
+- **skeleton**: `at-skeleton`: Loading: aria-busy on at-stats; labels stay, at-skeleton in each value and delta (same height)
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole at-stats
 
 ## Accessibility
 

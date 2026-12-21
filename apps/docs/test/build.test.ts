@@ -183,6 +183,124 @@ describe("docs site build", () => {
     expect(h1("scenarios")).toBe("Scenarios");
   });
 
+  it("Forms allows inline edit of one value and links to the component (spec 2026-12-17-components-3b §4)", () => {
+    for (const f of ["ui-patterns/forms", "vi/ui-patterns/forms"]) {
+      const html = readFileSync(join(outRoot, f, "index.html"), "utf8");
+      expect(html, f).not.toContain("rather than turning text into an input in place");
+      expect(html, f).not.toContain("thay vì biến chữ thành ô nhập tại chỗ");
+      expect(html, f).toMatch(/href="[^"]*components\/inline-edit\/"/);
+    }
+  });
+
+  it("deprecated error-page (spec 2026-12-18-own-components-review §3.2, review focus 5)", () => {
+    for (const f of ["components/error-page", "vi/components/error-page"]) {
+      const d = parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+      expect(d.querySelector("h1")?.textContent?.trim(), f).toBe("Error page");
+      const warn = [...d.querySelectorAll(".at-alert--warning")].find((a) => a.querySelector('a[href$="components/result/"]'));
+      expect(warn, `${f}: a warning links to Result`).toBeTruthy();
+      expect(warn!.textContent, f).toContain("1.19.0");
+    }
+    const sidebar = JSON.parse(readFileSync(join(__dirname, "..", "src", "component-sidebar.json"), "utf8")) as { items: { link: string; badge?: { text: string } }[] }[];
+    const item = sidebar.flatMap((g) => g.items).find((i) => i.link === "/components/error-page/");
+    expect(item?.badge?.text).toBe("Deprecated");
+  });
+
+  it("Coverage lists AdTRUE-only and deprecated components (spec 2026-12-18-own-components-review §4)", () => {
+    for (const [f, own, dep] of [["foundations/coverage", "AdTRUE only", "Deprecated"], ["vi/foundations/coverage", "Riêng AdTRUE", "Đã bỏ"]] as const) {
+      const d = parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+      const table = (h: string) => {
+        const h2 = [...d.querySelectorAll("main h2")].find((x) => x.textContent?.trim() === h);
+        expect(h2, `${f}: h2 ${h}`).toBeTruthy();
+        let el = h2!.nextElementSibling;
+        while (el && !el.querySelector("table") && el.tagName !== "TABLE") el = el.nextElementSibling;
+        return el!;
+      };
+      const ownRow = [...table(own).querySelectorAll("tr")].find((tr) => tr.querySelector('a[href$="components/quick-filter/"]'));
+      expect(ownRow?.textContent, f).toContain("Segmented");
+      const depRow = [...table(dep).querySelectorAll("tr")].find((tr) => tr.querySelector('a[href$="components/error-page/"]'));
+      expect(depRow?.textContent, f).toContain("1.19.0");
+      expect(depRow?.querySelector('a[href$="components/result/"]'), f).toBeTruthy();
+    }
+  });
+
+  it("equivalents list every name of one system (spec 2026-12-18-own-components-review §2)", () => {
+    for (const f of ["components/dropdown-menu", "vi/components/dropdown-menu"]) {
+      const line = parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document.querySelector("[data-equivalents]")?.textContent ?? "";
+      expect(line, f).toContain("Menu buttons");
+      expect(line, f).toContain("Overflow menu");
+    }
+  });
+
+  it("batch 3e guides (spec 2026-12-18-components-3e §4): Forms picks colors and mentions; Coverage says step 3 is done", () => {
+    const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+    for (const f of ["ui-patterns/forms", "vi/ui-patterns/forms"]) {
+      const items = [...doc(f).querySelectorAll("main li")];
+      const colors = items.find((li) => li.querySelector('a[href$="components/color-picker/"]') && li.querySelector('a[href$="components/swatch/"]'));
+      expect(colors, `${f}: one rule links Color picker and Swatch`).toBeTruthy();
+      expect(colors!.textContent, f).toContain("data-at-contrast-with");
+      const mention = items.find((li) => li.querySelector('a[href$="components/mentions/"]'));
+      expect(mention, `${f}: a rule links Mentions`).toBeTruthy();
+      expect(mention!.textContent, f).toContain("mentions[]");
+    }
+    for (const f of ["foundations/coverage", "vi/foundations/coverage"]) {
+      const html = readFileSync(join(outRoot, f, "index.html"), "utf8");
+      expect(html, f).not.toContain("3a–3e");
+      expect(html, f).not.toContain("Batch 3");
+    }
+  });
+
+  it("batch 3d guides (spec 2026-12-18-components-3d §7): time views table, Back to top, AI content", () => {
+    const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+    for (const f of ["ui-patterns/data-tables", "vi/ui-patterns/data-tables"]) {
+      const tables = [...doc(f).querySelectorAll("main table")];
+      const timeTable = tables.find((t) => t.querySelector('a[href$="components/event-calendar/"]') && t.querySelector('a[href$="components/schedule/"]'));
+      expect(timeTable, `${f}: one table links Event calendar and Schedule`).toBeTruthy();
+      const html = doc(f).querySelector("main")!.innerHTML;
+      expect(html, f).toContain("at-table--choice");
+    }
+    for (const f of ["ui-patterns/overflow-content", "vi/ui-patterns/overflow-content"]) expect(doc(f).querySelector('main a[href$="components/back-to-top/"]'), f).not.toBeNull();
+    for (const f of ["foundations/content", "vi/foundations/content"]) expect(doc(f).querySelector('main a[href$="components/ai-label/"]'), f).not.toBeNull();
+  });
+
+  it("Overflow content and Status indicators pages (spec 2026-12-17-missing-components §4.7–4.8): both locales, placed in the sidebar", () => {
+    const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+    for (const [slug, title] of [["overflow-content", "Overflow content"], ["status-indicators", "Status indicators"]]) {
+      for (const f of [`ui-patterns/${slug}`, `vi/ui-patterns/${slug}`]) expect(norm(doc(f).querySelector("h1")?.textContent ?? ""), f).toBe(title);
+    }
+    for (const f of ["ui-patterns/overflow-content", "vi/ui-patterns/overflow-content"]) {
+      const labels = [...doc(f).querySelectorAll("#starlight__sidebar a")].map((a) => norm(a.textContent ?? ""));
+      expect(labels.indexOf("Overflow content"), f).toBe(labels.indexOf("Empty states") + 1);
+      expect(labels.indexOf("Status indicators"), f).toBe(labels.indexOf("Notification messaging") + 1);
+    }
+  });
+
+  it("Common actions page (spec 2026-12-17-components-3b §5): both locales, right after Data tables, with the 17 standard labels", () => {
+    const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+    for (const f of ["ui-patterns/common-actions", "vi/ui-patterns/common-actions"]) {
+      expect(norm(doc(f).querySelector("h1")?.textContent ?? ""), f).toBe("Common actions");
+      const labels = [...doc(f).querySelectorAll("#starlight__sidebar a")].map((a) => norm(a.textContent ?? ""));
+      expect(labels.indexOf("Common actions"), f).toBe(labels.indexOf("Data tables & lists") + 1);
+      const text = doc(f).querySelector("main")?.textContent ?? "";
+      for (const label of ["Thêm", "Tạo", "Sửa", "Lưu", "Huỷ", "Xoá", "Gỡ", "Đóng", "Xuất", "Nhập", "Lọc", "Tìm", "Làm mới", "Đặt lại", "Nhân bản", "Chép", "Gửi duyệt"]) expect(text, `${f}: ${label}`).toContain(label);
+    }
+  });
+
+  it("Dialogs and Global header pages (spec 2026-12-17-components-3c §4–5): both locales, placed in the sidebar; Topbar anatomy moved off Navigation", () => {
+    const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+    for (const [f, h1] of [["ui-patterns/dialogs", "Dialogs"], ["vi/ui-patterns/dialogs", "Dialogs"], ["ui-patterns/global-header", "Global header"], ["vi/ui-patterns/global-header", "Global header"]]) {
+      expect(norm(doc(f).querySelector("h1")?.textContent ?? ""), f).toBe(h1);
+      const labels = [...doc(f).querySelectorAll("#starlight__sidebar a")].map((a) => norm(a.textContent ?? ""));
+      expect(labels.indexOf("Global header"), f).toBe(labels.indexOf("Navigation") + 1);
+      expect(labels.indexOf("Dialogs"), f).toBe(labels.indexOf("Common actions") + 1);
+    }
+    for (const [f, h3, link] of [["ui-patterns/navigation", "Topbar anatomy", "/ui-patterns/global-header/"], ["vi/ui-patterns/navigation", "Cấu trúc Topbar chuẩn", "/vi/ui-patterns/global-header/"]]) {
+      const d = doc(f);
+      expect([...d.querySelectorAll("main h3")].map((h) => norm(h.textContent ?? "")), f).not.toContain(h3);
+      expect(d.querySelector(`main a[href="${link}"]`), f).not.toBeNull();
+    }
+    for (const f of ["ui-patterns/global-header", "vi/ui-patterns/global-header"]) expect(doc(f).querySelector("main")?.textContent ?? "", f).toContain("AT-TOPBAR-01");
+  });
+
   it("guide sections use the page language; Built from and Related close the page", () => {
     const en = readFileSync(join(outRoot, "ui-patterns", "navigation", "index.html"), "utf8");
     const vi = readFileSync(join(outRoot, "vi", "ui-patterns", "navigation", "index.html"), "utf8");
@@ -201,6 +319,36 @@ describe("docs site build", () => {
     expect(labels.indexOf("Icons")).toBeLessThan(labels.indexOf("UI patterns"));
     expect(labels.indexOf("Navigation")).toBeGreaterThan(labels.indexOf("UI patterns"));
     expect(labels.indexOf("Scenarios")).toBeLessThan(labels.indexOf("Components"));
+  });
+
+  it("Coverage page (spec 2026-12-17-missing-components): both locales, right after States, rows from the catalog", () => {
+    const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+    for (const f of ["foundations/coverage", "vi/foundations/coverage"]) {
+      expect(norm(doc(f).querySelector("h1")?.textContent ?? ""), f).toBe("Coverage");
+      const labels = [...doc(f).querySelectorAll("#starlight__sidebar a")].map((a) => norm(a.textContent ?? ""));
+      expect(labels.indexOf("Coverage"), f).toBe(labels.indexOf("States") + 1);
+    }
+    expect(norm(doc("foundations/coverage").querySelector('[data-coverage-row="ant:Rate"] [data-coverage-status]')?.textContent ?? "")).toBe("Dropped");
+    expect(norm(doc("vi/foundations/coverage").querySelector('[data-coverage-row="ant:Rate"] [data-coverage-status]')?.textContent ?? "")).toBe("Bỏ");
+    expect(doc("foundations/coverage").querySelector('[data-coverage-row="ant:Steps"] a')?.getAttribute("href")).toBe("/components/stepper/");
+  });
+
+  it("States page (spec 2026-12-16-state-framework): both locales, after Typography, grid shows no missing state and the exemptions", () => {
+    const doc = (f: string) => parseHTML(readFileSync(join(outRoot, f, "index.html"), "utf8")).document;
+    for (const f of ["foundations/states", "vi/foundations/states"]) expect(norm(doc(f).querySelector("h1")?.textContent ?? ""), f).toBe("States");
+    for (const f of ["foundations/states", "vi/foundations/states"]) {
+      const labels = [...doc(f).querySelectorAll("#starlight__sidebar a")].map((a) => norm(a.textContent ?? ""));
+      expect(labels.indexOf("States"), f).toBe(labels.indexOf("Typography") + 1);
+    }
+    const cell = (row: string, state: string) => doc("foundations/states").querySelector(`[data-state-cell="${row}:${state}"]`);
+    expect(norm(cell("table", "skeleton")?.textContent ?? "")).toBe("✓");
+    expect([...doc("foundations/states").querySelectorAll("[data-state-cell]")].filter((c) => norm(c.textContent ?? "") === "Missing").length).toBe(0);
+    expect(norm(cell("button-group", "loading")?.textContent ?? "")).toBe("Exempt");
+    expect(cell("button-group", "loading")?.getAttribute("title")).toBeTruthy();
+    expect(cell("input", "invalid")?.querySelector("a")?.getAttribute("href")).toBe("/components/input/#states");
+    expect([...doc("vi/foundations/states").querySelectorAll("[data-state-cell]")].filter((c) => norm(c.textContent ?? "") === "Thiếu").length).toBe(0);
+    expect(decode(readFileSync(join(outRoot, "components", "table", "index.html"), "utf8"))).not.toContain("Missing:");
+    expect(decode(readFileSync(join(outRoot, "components", "input", "index.html"), "utf8"))).not.toContain("Missing:");
   });
 
   it("dont examples are marked, say why and list the broken rules", () => {

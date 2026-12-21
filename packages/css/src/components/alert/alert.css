@@ -106,3 +106,7 @@
   color: inherit;
   text-decoration: underline;
 }
+/* An action inside the body (e.g. "Thử lại" on a load error, spec 2026-12-16-state-debt-design.md §8). */
+.at-alert__body > .at-btn {
+  margin-top: var(--at-space-2);
+}

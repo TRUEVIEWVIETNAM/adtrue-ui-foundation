@@ -19,6 +19,7 @@
       ],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-divider--vertical",
@@ -76,12 +77,19 @@
       "elements": [
         "sidebar",
         "topbar",
-        "main"
+        "main",
+        "panel",
+        "panel-head",
+        "panel-title",
+        "panel-body"
       ],
       "freeElements": [],
-      "extraClasses": [],
+      "extraClasses": [
+        "at-shell__panel--wide"
+      ],
       "states": [
         {
+          "id": "custom",
           "attr": "data-state",
           "values": [
             "open",
@@ -90,15 +98,41 @@
           "meaning": "Mobile drawer open (set by JS); without JS the sidebar opens via :target"
         },
         {
+          "id": "custom",
           "attr": "data-collapsed",
           "values": [
             "true",
             "false"
           ],
           "meaning": "Desktop sidebar collapsed to rail (set by JS and persisted in localStorage \"at-sidebar-collapsed\"; set by server from cookie to prevent flicker; control with data-at-persist)"
+        },
+        {
+          "id": "custom",
+          "attr": "data-panel",
+          "values": [
+            "open",
+            "closed"
+          ],
+          "meaning": "Right panel open (set by JS, or by the server to render it open; persisted under \"at-panel:<key>\" with data-at-persist on the panel); without JS the panel opens via :target"
         }
       ],
+      "missingStates": [],
       "aria": [
+        {
+          "selector": ".at-shell__panel",
+          "requires": [
+            "aria-labelledby|aria-label"
+          ],
+          "message": "The right panel needs a name: aria-labelledby on its title."
+        },
+        {
+          "selector": "[data-at-panel-toggle]",
+          "requires": [
+            "aria-controls",
+            "aria-label|aria-labelledby"
+          ],
+          "message": "A right panel toggle needs aria-controls on the panel and a name."
+        },
         {
           "selector": ".at-shell__main",
           "requires": [
@@ -109,13 +143,14 @@
       ],
       "parents": [],
       "behavior": "shell",
-      "noJs": "Below 768px the menu link (href=\"#at-nav\") opens the sidebar via :target and the close link (href=\"#\") hides it. The desktop collapse toggle carries data-at-js-only hidden so it stays hidden without JS; if the server renders data-collapsed=\"true\" from a cookie, the rail layout applies immediately without flicker.",
+      "noJs": "Below 768px the menu link (href=\"#at-nav\") opens the sidebar via :target and the close link (href=\"#\") hides it. The desktop collapse toggle carries data-at-js-only hidden so it stays hidden without JS; if the server renders data-collapsed=\"true\" from a cookie, the rail layout applies immediately without flicker. The right panel opens by :target from its toggle (href=\"#at-panel\") and its close link (href=\"#\") hides it.",
       "files": {
         "doc": "components/app-shell.md",
         "examples": [
           "basic.html",
           "states.html",
-          "longtext.html"
+          "longtext.html",
+          "panel.html"
         ]
       },
       "react": {
@@ -124,7 +159,8 @@
           "AppShell",
           "AppShellSidebar",
           "AppShellTopbar",
-          "AppShellMain"
+          "AppShellMain",
+          "AppShellPanel"
         ],
         "client": true,
         "props": [
@@ -187,6 +223,12 @@
             "type": "string",
             "required": false,
             "description": "Id of AppShellMain, the skip link target (default \"content\"). AppShellMain takes it unless it has its own id. No other element of the page may use it: pass another mainId if the host page already has an id=\"content\"."
+          },
+          {
+            "name": "defaultPanelOpen",
+            "type": "boolean",
+            "required": false,
+            "description": "Render the right panel (AppShellPanel) open on the server, e.g. from a cookie (sets data-panel=\"open\")."
           }
         ],
         "extends": [
@@ -222,6 +264,15 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "disabled",
+          "attr": "aria-disabled",
+          "values": [
+            "true"
+          ],
+          "meaning": "Cannot be used: aria-disabled=\"true\" and no href on a link (disabled on a button); muted, not-allowed, no hover"
+        },
+        {
+          "id": "selected",
           "attr": "aria-current",
           "values": [
             "page"
@@ -229,7 +280,18 @@
           "meaning": "The active item"
         }
       ],
+      "missingStates": [],
       "aria": [
+        {
+          "selector": ".at-sidebar__item[aria-disabled=\"true\"], .at-sidebar__subitem[aria-disabled=\"true\"]",
+          "requires": [
+            "role"
+          ],
+          "forbids": [
+            "href"
+          ],
+          "message": "a disabled link has role=\"link\" (or its own role) and no href (state-debt §5)"
+        },
         {
           "selector": ".at-sidebar",
           "requires": [
@@ -329,7 +391,17 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "selected",
+          "attr": "aria-current",
+          "values": [
+            "page"
+          ],
+          "meaning": "The current page, on at-topbar__current"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-topbar__menu, .at-topbar__action, .at-topbar__search",
@@ -363,6 +435,7 @@
           "TopbarMenu",
           "TopbarAction",
           "TopbarSearch",
+          "TopbarPanelToggle",
           "TopbarAccount"
         ],
         "client": false,
@@ -467,6 +540,7 @@
       ],
       "states": [
         {
+          "id": "custom",
           "attr": "data-scheme",
           "values": [
             "light",
@@ -476,6 +550,7 @@
           "meaning": "Scheme the user picked, set on the root by JS; the trigger shows its icon"
         },
         {
+          "id": "selected",
           "attr": "aria-checked",
           "values": [
             "true",
@@ -484,6 +559,7 @@
           "meaning": "Set on each menuitemradio by JS"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": "[data-at-scheme-value]",
@@ -570,6 +646,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "selected",
           "attr": "aria-current",
           "values": [
             "page"
@@ -577,6 +654,7 @@
           "meaning": "Current page (last item)"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-breadcrumb",
@@ -649,6 +727,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -688,6 +767,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -738,6 +818,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -805,6 +886,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -896,10 +978,12 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "disabled",
           "attr": "disabled",
           "meaning": "Not available"
         },
         {
+          "id": "loading",
           "attr": "aria-busy",
           "values": [
             "true"
@@ -907,6 +991,7 @@
           "meaning": "Working; clicks are ignored and a spinner shows"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-btn[aria-busy='true']",
@@ -1013,7 +1098,22 @@
       "elements": [],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "Busy: aria-busy on the button; a spinner replaces the icon and the button cannot be pressed again; keep aria-label"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be pressed; muted"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-icon-btn",
@@ -1070,6 +1170,12 @@
             "type": "ControlSize",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "Busy: aria-busy=\"true\" shows a spinner in place of the icon; the button cannot be pressed again."
           }
         ],
         "extends": [
@@ -1087,6 +1193,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-btn-group",
@@ -1159,6 +1266,28 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "success",
+          "attr": "data-validation",
+          "values": [
+            "success"
+          ],
+          "meaning": "Checked and fine: success border; say so in at-field__hint data-validation=\"success\""
+        },
+        {
+          "id": "warning",
+          "attr": "data-validation",
+          "values": [
+            "warning"
+          ],
+          "meaning": "Accepted but worth a look: warning border; say why in at-field__hint data-validation=\"warning\""
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden"
+        },
+        {
+          "id": "invalid",
           "attr": "aria-invalid",
           "values": [
             "true"
@@ -1166,10 +1295,12 @@
           "meaning": "Value has an error"
         },
         {
+          "id": "disabled",
           "attr": "disabled",
           "meaning": "Not editable"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-input, .at-textarea, .at-select__control",
@@ -1288,6 +1419,33 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "success",
+          "attr": "data-validation",
+          "values": [
+            "success"
+          ],
+          "meaning": "Checked and fine: success border; say so in at-field__hint data-validation=\"success\""
+        },
+        {
+          "id": "warning",
+          "attr": "data-validation",
+          "values": [
+            "warning"
+          ],
+          "meaning": "Accepted but worth a look: warning border; say why in at-field__hint data-validation=\"warning\""
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be edited; muted"
+        },
+        {
+          "id": "invalid",
           "attr": "aria-invalid",
           "values": [
             "true"
@@ -1295,6 +1453,7 @@
           "meaning": "Value has an error"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-input, .at-textarea, .at-select__control",
@@ -1352,6 +1511,36 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "success",
+          "attr": "data-validation",
+          "values": [
+            "success"
+          ],
+          "meaning": "Checked and fine: success border; say so in at-field__hint data-validation=\"success\""
+        },
+        {
+          "id": "warning",
+          "attr": "data-validation",
+          "values": [
+            "warning"
+          ],
+          "meaning": "Accepted but worth a look: warning border; say why in at-field__hint data-validation=\"warning\""
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the native select (it has no readonly); @adtrue/js blocks changes, the arrow is hidden"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be changed; muted"
+        },
+        {
+          "id": "invalid",
           "attr": "aria-invalid",
           "values": [
             "true"
@@ -1359,6 +1548,7 @@
           "meaning": "Value has an error"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-input, .at-textarea, .at-select__control",
@@ -1370,7 +1560,7 @@
       ],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static (native control).",
+      "noJs": "Fully static (native control). A read-only select (aria-readonly=\"true\") needs @adtrue/js to block changes; without it, render the value as read-only text (at-input readonly).",
       "files": {
         "doc": "components/select.md",
         "examples": [
@@ -1427,18 +1617,42 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the input; danger border, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be changed; muted"
+        },
+        {
+          "id": "selected",
           "attr": "checked",
           "meaning": "Selected"
         },
         {
+          "id": "indeterminate",
           "attr": "indeterminate",
           "meaning": "Partly selected (set by JS)"
         }
       ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static (native control).",
+      "noJs": "Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/checkbox.md",
         "examples": [
@@ -1482,7 +1696,8 @@
           }
         ],
         "extends": [
-          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\">"
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\" | \"readOnly\">",
+          "LockProps"
         ],
         "companions": []
       }
@@ -1507,8 +1722,46 @@
         "legend"
       ],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the group; danger border on every option, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the group with role=\"radiogroup\" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be chosen; muted"
+        }
+      ],
+      "missingStates": [],
       "aria": [
+        {
+          "selector": ".at-radio__input",
+          "requires": [],
+          "forbids": [
+            "aria-readonly"
+          ],
+          "message": "aria-readonly goes on the radio group (role=\"radiogroup\"), not on a radio"
+        },
+        {
+          "selector": ".at-radio__group[aria-readonly=\"true\"]",
+          "requires": [
+            "role"
+          ],
+          "message": "a read-only radio group needs role=\"radiogroup\""
+        },
         {
           "selector": ".at-radio__group:not(fieldset)",
           "requires": [
@@ -1519,7 +1772,7 @@
       ],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static (native control).",
+      "noJs": "Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/radio.md",
         "examples": [
@@ -1570,7 +1823,30 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the input; danger border, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be toggled; muted"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-switch__input",
@@ -1582,7 +1858,7 @@
       ],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static (native control).",
+      "noJs": "Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/switch.md",
         "examples": [
@@ -1612,7 +1888,8 @@
           }
         ],
         "extends": [
-          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"role\" | \"size\">"
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"role\" | \"size\" | \"readOnly\">",
+          "LockProps"
         ],
         "companions": []
       }
@@ -1625,7 +1902,30 @@
       "elements": [],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the range input; danger accent, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the range input; the thumb cannot be dragged or moved by keys (@adtrue/js)"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be moved; muted"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-slider",
@@ -1637,7 +1937,7 @@
       ],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static (native control).",
+      "noJs": "Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/slider.md",
         "examples": [
@@ -1662,7 +1962,8 @@
       "title": "Form field",
       "root": "at-field",
       "modifiers": [
-        "required"
+        "required",
+        "ai"
       ],
       "elements": [
         "label",
@@ -1672,7 +1973,33 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "success",
+          "attr": "data-validation",
+          "values": [
+            "success"
+          ],
+          "meaning": "Checked and fine: success border; say so in at-field__hint data-validation=\"success\""
+        },
+        {
+          "id": "warning",
+          "attr": "data-validation",
+          "values": [
+            "warning"
+          ],
+          "meaning": "Accepted but worth a look: warning border; say why in at-field__hint data-validation=\"warning\""
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the control, the reason in at-field__error linked by aria-describedby"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-field [aria-invalid='true']",
@@ -1709,6 +2036,12 @@
             "type": "boolean",
             "required": false,
             "description": "Shows a decorative asterisk; also set `required` on the control."
+          },
+          {
+            "name": "ai",
+            "type": "boolean",
+            "required": false,
+            "description": "Filled in by AI (at-field--ai): drop it once a person edits the value. Pair it with an AILabel in the label row."
           }
         ],
         "extends": [
@@ -1728,7 +2061,35 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "Results loading: aria-busy on at-search; a spinner replaces the clear button"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be used; the field looks like a disabled at-input"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-search",
@@ -1774,6 +2135,12 @@
             "type": "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\">",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "Busy: aria-busy=\"true\" shows a spinner in place of the clear button while results load."
           }
         ],
         "extends": [
@@ -1794,7 +2161,27 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Field and step buttons cannot be used; a step button is also disabled at min / max"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-number-input__control",
@@ -1858,7 +2245,27 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be used; the field looks like a disabled at-input"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-password-input__control",
@@ -1921,7 +2328,27 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be used; the field looks like a disabled at-input"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-pin-input__single",
@@ -1991,7 +2418,35 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "Checking tags: aria-busy on at-tags-input; a spinner shows at the end of the box"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be used; the field looks like a disabled at-input"
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: put aria-invalid and aria-describedby on the source input; the behavior mirrors them"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-tags-input__source",
@@ -2036,6 +2491,12 @@
             "type": "(tags: string[]) => void",
             "required": false,
             "description": "Called with the tags after one is added or removed."
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "Busy: aria-busy=\"true\" shows a spinner at the end of the box (e.g. while tags are checked)."
           }
         ],
         "extends": [
@@ -2073,11 +2534,34 @@
         "list"
       ],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the input; danger border, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be picked; muted"
+        }
+      ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static: a real checkbox or radio inside the label.",
+      "noJs": "Fully static: a real checkbox or radio inside the label. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/chip.md",
         "examples": [
@@ -2129,7 +2613,8 @@
           }
         ],
         "extends": [
-          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\">"
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\" | \"readOnly\">",
+          "LockProps"
         ],
         "companions": []
       }
@@ -2147,7 +2632,22 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Every control inside is disabled by the browser; the legend is muted"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "A group with a wrong value (a radio or checkbox set): danger border, reason in at-field__error"
+        }
+      ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -2198,7 +2698,30 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the range input; danger accent, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the range input; the thumb cannot be dragged or moved by keys (@adtrue/js)"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be moved; muted"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-range-slider__input",
@@ -2210,7 +2733,7 @@
       ],
       "parents": [],
       "behavior": "range-slider",
-      "noJs": "Two native range inputs, each with its own name and label; with JS they share one track and never cross.",
+      "noJs": "Two native range inputs, each with its own name and label; with JS they share one track and never cross. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/range-slider.md",
         "examples": [
@@ -2294,7 +2817,8 @@
           }
         ],
         "extends": [
-          "Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, \"defaultValue\" | \"onChange\">"
+          "Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, \"defaultValue\" | \"onChange\">",
+          "LockProps"
         ],
         "companions": []
       }
@@ -2322,7 +2846,27 @@
         "at-calendar__weekday",
         "at-calendar__day"
       ],
-      "states": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be used; the field looks like a disabled at-input"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-datetimepicker__input",
@@ -2334,7 +2878,7 @@
       ],
       "parents": [],
       "behavior": "datetimepicker",
-      "noJs": "<input type=\"datetime-local\"> with the browser's own picker; the value is ISO yyyy-mm-ddTHH:mm.",
+      "noJs": "<input type=\"datetime-local\"> with the browser's own picker; the value is ISO yyyy-mm-ddTHH:mm. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.",
       "files": {
         "doc": "components/date-time-picker.md",
         "examples": [
@@ -2428,7 +2972,27 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be used; the field looks like a disabled at-input"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-monthpicker__input",
@@ -2440,7 +3004,7 @@
       ],
       "parents": [],
       "behavior": "monthpicker",
-      "noJs": "<input type=\"month\"> where supported; the value is yyyy-mm.",
+      "noJs": "<input type=\"month\"> where supported; the value is yyyy-mm. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.",
       "files": {
         "doc": "components/month-picker.md",
         "examples": [
@@ -2530,6 +3094,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": "accordion",
@@ -2591,6 +3156,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -2674,6 +3240,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -2750,6 +3317,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-ring-progress",
@@ -2834,6 +3402,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -2866,6 +3435,2156 @@
         "companions": []
       }
     },
+    "link": {
+      "group": "navigation",
+      "title": "Link",
+      "root": "at-link",
+      "modifiers": [
+        "inline",
+        "dimmed"
+      ],
+      "elements": [
+        "icon"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "aria-disabled",
+          "values": [
+            "true"
+          ],
+          "meaning": "Not available: no href, subtle text, not-allowed cursor"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-link[aria-disabled=\"true\"]",
+          "requires": [],
+          "forbids": [
+            "href"
+          ],
+          "message": "A disabled link must not have href: it would still navigate."
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/link.md",
+        "examples": [
+          "basic.html",
+          "external.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Link"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "external",
+            "type": "boolean",
+            "required": false,
+            "description": "Opens a new tab: adds target, rel, the external-link icon and a visually hidden \"(mở tab mới)\"."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Not available: renders without href and with aria-disabled=\"true\"."
+          },
+          {
+            "name": "dimmed",
+            "type": "boolean",
+            "required": false,
+            "description": "Muted text colour, for meta lines."
+          },
+          {
+            "name": "inline",
+            "type": "boolean",
+            "required": false,
+            "description": "Always underlined, for a link inside a sentence."
+          },
+          {
+            "name": "icon",
+            "type": "\"id\" | \"layout-dashboard\" | \"robot\" | \"photo-video\" | \"playlist\" | \"calendar-month\" | \"inbox\" | \"device-desktop\" | \"devices\" | \"chart-bar\" | \"settings\" | \"user\" | \"users\" | \"building\" | \"history\" | \"search\" | \"plus\" | \"pencil\" | \"trash\" | \"download\" | \"upload\" | \"filter\" | \"dots-vertical\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"chevron-up\" | \"bell\" | \"x\" | \"check\" | \"info-circle\" | \"alert-triangle\" | \"alert-circle\" | \"circle-check\" | \"menu-2\" | \"eye\" | \"eye-off\" | \"send\" | \"player-stop\" | \"paperclip\" | \"copy\" | \"thumb-up\" | \"thumb-down\" | \"tool\" | \"file-text\" | \"table\" | \"file-type-pdf\" | \"file\" | \"dots\" | \"calendar-time\" | \"calendar-event\" | \"login-2\" | \"shield-check\" | \"mail\" | \"player-play\" | \"layout-sidebar-left-collapse\" | \"logout\" | \"sun\" | \"moon\" | \"grip-vertical\" | \"external-link\" | \"arrow-up\"",
+            "required": false,
+            "description": "Tabler icon before the text."
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "AnchorHTMLAttributes<HTMLAnchorElement>"
+        ],
+        "companions": []
+      }
+    },
+    "text": {
+      "group": "data",
+      "title": "Text",
+      "root": "at-text",
+      "modifiers": [
+        "truncate",
+        "clamp",
+        "mono",
+        "dimmed",
+        "danger",
+        "success",
+        "warning",
+        "xs",
+        "sm",
+        "lg"
+      ],
+      "elements": [
+        "wrap",
+        "copy"
+      ],
+      "freeElements": [
+        "wrap",
+        "copy"
+      ],
+      "extraClasses": [],
+      "states": [],
+      "missingStates": [],
+      "aria": [],
+      "parents": [],
+      "behavior": "text",
+      "noJs": "Cutting and clamping are CSS. Without JS there is no title with the full text and the copy button stays hidden (data-at-js-only).",
+      "files": {
+        "doc": "components/text.md",
+        "examples": [
+          "basic.html",
+          "copy.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Text"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "as",
+            "type": "\"div\" | \"p\" | \"span\" | \"strong\"",
+            "required": false,
+            "description": "Element to render (default span)."
+          },
+          {
+            "name": "truncate",
+            "type": "boolean",
+            "required": false,
+            "description": "One line, cut with \"…\"; the full text shows as a tooltip (title) while cut."
+          },
+          {
+            "name": "lines",
+            "type": "number",
+            "required": false,
+            "description": "Clamp to this many lines, cut with \"…\"."
+          },
+          {
+            "name": "tone",
+            "type": "\"success\" | \"warning\" | \"danger\" | \"dimmed\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"lg\" | \"xs\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "mono",
+            "type": "boolean",
+            "required": false,
+            "description": "Monospace with tabular figures, for codes and keys."
+          },
+          {
+            "name": "copyable",
+            "type": "boolean",
+            "required": false,
+            "description": "Adds a copy button after the text."
+          },
+          {
+            "name": "copyLabel",
+            "type": "string",
+            "required": false,
+            "description": "Accessible name of the copy button, e.g. \"Chép stream key\"."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLElement>"
+        ],
+        "companions": []
+      }
+    },
+    "inline-loading": {
+      "group": "feedback",
+      "title": "Inline loading",
+      "root": "at-inline-loading",
+      "modifiers": [],
+      "elements": [
+        "indicator",
+        "text"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "custom",
+          "attr": "data-state",
+          "values": [
+            "loading",
+            "success",
+            "error"
+          ],
+          "meaning": "loading: at-spinner--sm indicator, muted text; success: check icon, success text; error: alert-circle icon, danger text"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-inline-loading",
+          "requires": [
+            "role"
+          ],
+          "message": "Inline loading needs role=\"status\" so the change is announced."
+        }
+      ],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Static: the server renders the state; scripts change data-state, the indicator and the text.",
+      "files": {
+        "doc": "components/inline-loading.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "InlineLoading"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "status",
+            "type": "\"success\" | \"loading\" | \"error\"",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "textProps",
+            "type": "HTMLAttributes<HTMLSpanElement> & Record<`data-${string}`, string>",
+            "required": false,
+            "description": "Props for the text span (at-inline-loading__text)."
+          }
+        ],
+        "extends": [
+          "HTMLAttributes<HTMLSpanElement>"
+        ],
+        "companions": []
+      }
+    },
+    "result": {
+      "group": "feedback",
+      "title": "Result",
+      "root": "at-result",
+      "modifiers": [
+        "success",
+        "danger",
+        "warning",
+        "info"
+      ],
+      "elements": [
+        "icon",
+        "code",
+        "title",
+        "text",
+        "actions",
+        "extra"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "custom",
+          "attr": "role",
+          "values": [
+            "status"
+          ],
+          "meaning": "Processing: no colour modifier, an at-spinner--lg in at-result__icon, role=\"status\" on at-result"
+        }
+      ],
+      "missingStates": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Fully static.",
+      "files": {
+        "doc": "components/result.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "in-card.html",
+          "http-errors.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Result"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "color",
+            "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "processing",
+            "type": "boolean",
+            "required": false,
+            "description": "Shows a spinner in the icon slot and role=\"status\"; no colour."
+          },
+          {
+            "name": "icon",
+            "type": "IconSource",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "code",
+            "type": "string | number",
+            "required": false,
+            "description": "HTTP error code (403, 404, 500): shown big instead of the icon; the result becomes the error page."
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "titleAs",
+            "type": "\"h1\" | \"h2\" | \"h3\"",
+            "required": false,
+            "description": "h1 when the result is the whole page (default), h2 / h3 inside a card."
+          },
+          {
+            "name": "titleId",
+            "type": "string",
+            "required": false,
+            "description": "Id of the title, e.g. for aria-labelledby on the section."
+          },
+          {
+            "name": "actions",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Links or buttons: the next step."
+          },
+          {
+            "name": "extra",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Extra content under the actions, e.g. the list of skipped rows."
+          },
+          {
+            "name": "as",
+            "type": "\"section\" | \"div\"",
+            "required": false,
+            "description": "Root element (default section)."
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLElement>, \"title\">"
+        ],
+        "companions": []
+      }
+    },
+    "toggletip": {
+      "group": "overlay",
+      "title": "Toggletip",
+      "root": "at-toggletip",
+      "modifiers": [
+        "end"
+      ],
+      "elements": [
+        "trigger",
+        "content"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-toggletip__trigger",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "The ⓘ trigger needs a name saying what it explains."
+        },
+        {
+          "selector": ".at-toggletip__content",
+          "requires": [
+            "role"
+          ],
+          "message": "The toggletip content needs role=\"note\"."
+        }
+      ],
+      "parents": [],
+      "behavior": "toggletip",
+      "noJs": "<details>/<summary> opens and closes it in place.",
+      "files": {
+        "doc": "components/toggletip.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Toggletip"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Name of the ⓘ trigger: what it explains, e.g. \"Giải thích Lượt phát\"."
+          },
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultOpen",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "align",
+            "type": "\"end\" | \"start\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDetailsElement>, \"onToggle\">"
+        ],
+        "companions": []
+      }
+    },
+    "popconfirm": {
+      "group": "overlay",
+      "title": "Popconfirm",
+      "root": "at-popconfirm",
+      "modifiers": [
+        "end"
+      ],
+      "elements": [
+        "trigger",
+        "content",
+        "title",
+        "text",
+        "error",
+        "actions"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the confirm button while the action runs; the popconfirm stays open until it ends"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-popconfirm__content",
+          "requires": [
+            "role",
+            "aria-labelledby"
+          ],
+          "message": "The popconfirm content needs role=\"dialog\" and aria-labelledby pointing at its title."
+        }
+      ],
+      "parents": [],
+      "behavior": "popconfirm",
+      "noJs": "<details>/<summary> opens it; the actions are a form that posts; Cancel (data-at-js-only) stays hidden and clicking the trigger again closes it.",
+      "files": {
+        "doc": "components/popconfirm.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "error.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Popconfirm"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "trigger",
+            "type": "ReactNode",
+            "required": true,
+            "description": "Trigger content: the action, e.g. \"Gỡ\"."
+          },
+          {
+            "name": "triggerClassName",
+            "type": "string",
+            "required": false,
+            "description": "Classes of the trigger button besides at-btn at-btn--sm (default at-btn--subtle)."
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "titleId",
+            "type": "string",
+            "required": false,
+            "description": "Id of the title (default generated)."
+          },
+          {
+            "name": "text",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "confirmLabel",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "cancelLabel",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "tone",
+            "type": "\"primary\" | \"danger\"",
+            "required": false,
+            "description": "danger (default): filled danger confirm button; primary: filled primary."
+          },
+          {
+            "name": "onConfirm",
+            "type": "() => void | Promise<void>",
+            "required": false,
+            "description": "Runs on confirm; while its promise is pending the confirm button is busy, then the popconfirm closes. If it rejects, the popconfirm stays open and shows the error's message (role=\"alert\")."
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "Confirm button busy (aria-busy), e.g. while your own request runs."
+          },
+          {
+            "name": "loadingLabel",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Label of the confirm button while busy (default: confirmLabel), announced through aria-live."
+          },
+          {
+            "name": "error",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Why the action failed, shown above the buttons (role=\"alert\"); a rejected onConfirm sets it too."
+          },
+          {
+            "name": "formAction",
+            "type": "string",
+            "required": false,
+            "description": "Without onConfirm: where the form posts (works without JavaScript)."
+          },
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultOpen",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "align",
+            "type": "\"end\" | \"start\"",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDetailsElement>, \"title\" | \"onToggle\">"
+        ],
+        "companions": []
+      }
+    },
+    "inline-edit": {
+      "group": "input",
+      "title": "Inline edit",
+      "root": "at-inline-edit",
+      "modifiers": [],
+      "elements": [
+        "value",
+        "edit",
+        "form",
+        "error"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "The pencil is a disabled button: the value cannot be changed now"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the input, with at-inline-edit__error linked by aria-describedby; the form stays open"
+        },
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the Save button while the value is being saved"
+        },
+        {
+          "id": "custom",
+          "attr": "data-state",
+          "values": [
+            "editing"
+          ],
+          "meaning": "Set by the behavior while the form is shown"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-inline-edit__edit",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "The pencil needs a name with the field and the value, e.g. \"Sửa Tên playlist: Khuyến mãi Tết\"."
+        },
+        {
+          "selector": ".at-inline-edit__form .at-input",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "The inline edit input needs a name (the field), e.g. aria-label=\"Tên playlist\"."
+        }
+      ],
+      "parents": [],
+      "behavior": "inline-edit",
+      "noJs": "The pencil is a link to the edit page; the form stays hidden (data-at-js-only).",
+      "files": {
+        "doc": "components/inline-edit.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "in-table.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "InlineEdit"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "description": "The saved value shown as text."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Name of the field, e.g. \"Tên playlist\": names the input and the pencil (\"Sửa Tên playlist: …\")."
+          },
+          {
+            "name": "editHref",
+            "type": "string",
+            "required": false,
+            "description": "The edit page: the pencil links there without JavaScript."
+          },
+          {
+            "name": "formAction",
+            "type": "string",
+            "required": false,
+            "description": "Where the form posts when there is no onSave."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onSave",
+            "type": "(value: string) => Promise<void> | void",
+            "required": false,
+            "description": "Saves the value; while pending Save is busy; a rejection shows its message and keeps the form open."
+          },
+          {
+            "name": "maxLength",
+            "type": "number",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "required",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "The pencil is a disabled button."
+          },
+          {
+            "name": "readOnly",
+            "type": "boolean",
+            "required": false,
+            "description": "Plain text, no pencil."
+          },
+          {
+            "name": "draft",
+            "type": "string",
+            "required": false,
+            "description": "Render the form open (e.g. after a failed post), with this text in the input."
+          },
+          {
+            "name": "error",
+            "type": "string",
+            "required": false,
+            "description": "Error under the input (aria-invalid); renders the form open."
+          },
+          {
+            "name": "errorId",
+            "type": "string",
+            "required": false,
+            "description": "Id of the error text (default generated)."
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "Save button busy (aria-busy); renders the form open."
+          },
+          {
+            "name": "valueProps",
+            "type": "HTMLAttributes<HTMLSpanElement> & Record<`data-${string}`, string>",
+            "required": false,
+            "description": "Props for the value text (at-inline-edit__value)."
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDivElement>, \"onChange\">"
+        ],
+        "companions": []
+      }
+    },
+    "transfer": {
+      "group": "input",
+      "title": "Transfer",
+      "root": "at-transfer",
+      "modifiers": [],
+      "elements": [
+        "legend",
+        "error",
+        "list",
+        "panes",
+        "pane",
+        "head",
+        "title",
+        "count",
+        "tools",
+        "search",
+        "all",
+        "item",
+        "empty",
+        "moves",
+        "arrow-x",
+        "arrow-y"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "The fieldset is disabled: nothing can move and nothing submits"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the fieldset, with an at-transfer__error linked by aria-describedby (\"Chọn ít nhất một màn hình\")"
+        },
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the fieldset while a remote search (data-at-remote) is on its way"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": "div.at-transfer",
+          "requires": [
+            "aria-labelledby"
+          ],
+          "message": "A transfer that is not a fieldset with a legend needs aria-labelledby."
+        }
+      ],
+      "parents": [],
+      "behavior": "transfer",
+      "noJs": "One list of real checkboxes in a fieldset: the ticked items are the selection and submit as name[].",
+      "files": {
+        "doc": "components/transfer.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Transfer"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "description": "Field name of the checkboxes, e.g. \"screens[]\"."
+          },
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true,
+            "description": "The legend."
+          },
+          {
+            "name": "items",
+            "type": "TransferItem[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "value",
+            "type": "string[]",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: string[]) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "titles",
+            "type": "[string, string]",
+            "required": false,
+            "description": "Pane titles (default \"Có thể chọn\", \"Đã chọn\")."
+          },
+          {
+            "name": "noun",
+            "type": "string",
+            "required": false,
+            "description": "Noun in the announcement \"Đã thêm 3 màn hình\" (default \"mục\")."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "error",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Error under the panes (aria-invalid on the fieldset)."
+          },
+          {
+            "name": "errorId",
+            "type": "string",
+            "required": false,
+            "description": "Id of the error text (default generated)."
+          },
+          {
+            "name": "remote",
+            "type": "boolean",
+            "required": false,
+            "description": "Remote search: no filtering in the browser, onSearch gets the query; replace items with the results."
+          },
+          {
+            "name": "onSearch",
+            "type": "(query: string, pane: \"source\" | \"target\") => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "aria-busy while remote results load."
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "labelProps",
+            "type": "(item: TransferItem) => Record<string, string> | undefined",
+            "required": false,
+            "description": "Props for an item's label text, by value (e.g. data-at-longtext)."
+          }
+        ],
+        "extends": [],
+        "companions": []
+      }
+    },
+    "tree-select": {
+      "group": "input",
+      "title": "Tree select",
+      "root": "at-tree-select",
+      "modifiers": [],
+      "elements": [
+        "control",
+        "tags",
+        "more",
+        "trigger",
+        "placeholder",
+        "content",
+        "search",
+        "empty"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "On the trigger (and the tree's checkboxes): the field cannot change"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the trigger: tags are readable, the popup does not open, tags have no remove button. The tree's checkboxes are disabled (they cannot change before JS runs) and a hidden input per pick keeps the value in the form"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the trigger, with an at-field__error linked by aria-describedby"
+        },
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the content while remote results (data-at-remote) load"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-tree-select .at-tree",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "The tree in a tree select needs a name: without JS it is the field."
+        },
+        {
+          "selector": ".at-tree-select__trigger",
+          "requires": [
+            "role",
+            "aria-haspopup",
+            "aria-expanded"
+          ],
+          "message": "The tree select trigger needs role=\"combobox\", aria-haspopup=\"tree\" and aria-expanded."
+        }
+      ],
+      "parents": [],
+      "behavior": "tree-select",
+      "noJs": "The control (data-at-js-only) stays hidden; the checkbox tree sits on the page and submits the ticked leaves as name[].",
+      "files": {
+        "doc": "components/tree-select.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "TreeSelect"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "Id of the trigger: point the field's <label htmlFor> at it."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "description": "Field name of the leaf checkboxes, e.g. \"screens[]\"."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Names the tree and the search box (the visible label is the field's own <label>)."
+          },
+          {
+            "name": "items",
+            "type": "TreeSelectItem[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "value",
+            "type": "string[]",
+            "required": false,
+            "description": "Picked leaf values."
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: string[]) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "required": false,
+            "description": "Trigger text when nothing is picked (default \"Chọn…\")."
+          },
+          {
+            "name": "searchPlaceholder",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "invalid",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "\"aria-describedby\"",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "readOnly",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "remote",
+            "type": "boolean",
+            "required": false,
+            "description": "Remote search: no filtering in the browser, onSearch gets the query; replace items with the results."
+          },
+          {
+            "name": "onSearch",
+            "type": "(query: string) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "aria-busy on the popup while remote results load."
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [],
+        "companions": []
+      }
+    },
+    "cascader": {
+      "group": "input",
+      "title": "Cascader",
+      "root": "at-cascader",
+      "modifiers": [],
+      "elements": [
+        "legend",
+        "error",
+        "next",
+        "control",
+        "path",
+        "placeholder",
+        "content",
+        "column",
+        "option"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "On the fieldset: every level select and the control are disabled"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the level selects (native selects have no readonly): the control shows the path, the popup does not open"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the fieldset, with an at-cascader__error linked by aria-describedby; the control takes both"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-cascader select",
+          "requires": [
+            "aria-label|aria-labelledby"
+          ],
+          "message": "Each level select of a cascader needs its own name (aria-label=\"Nhóm\")."
+        }
+      ],
+      "parents": [],
+      "behavior": "cascader",
+      "noJs": "One native select per level in a fieldset, each option of a deeper level grouped under its parent (optgroup) and marked data-parent; \"Nạp tầng tiếp\" (at-cascader__next) submits so the server can narrow the next level. With JS the selects and that button hide behind one control.",
+      "files": {
+        "doc": "components/cascader.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Cascader"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "description": "Base field name: level k submits as `${name}[k]`."
+          },
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true,
+            "description": "The legend."
+          },
+          {
+            "name": "levels",
+            "type": "string[]",
+            "required": true,
+            "description": "Name of each level (\"Ngành\", \"Nhóm\", \"Loại\"): one select per entry."
+          },
+          {
+            "name": "placeholders",
+            "type": "string[]",
+            "required": false,
+            "description": "Empty option of each level (default \"Chọn <level>\")."
+          },
+          {
+            "name": "items",
+            "type": "CascaderItem[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "value",
+            "type": "string[]",
+            "required": false,
+            "description": "The picked path, e.g. [\"retail\", \"supermarket\", \"convenience\"]."
+          },
+          {
+            "name": "defaultValue",
+            "type": "string[]",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: string[]) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "readOnly",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "error",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Error under the field (aria-invalid on the fieldset)."
+          },
+          {
+            "name": "errorId",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "nextLabel",
+            "type": "string",
+            "required": false,
+            "description": "Label of the no-JS button that asks the server for the next level (default \"Nạp tầng tiếp\")."
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "legendProps",
+            "type": "Record<string, string>",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [],
+        "companions": []
+      }
+    },
+    "splitter": {
+      "group": "layout",
+      "title": "Splitter",
+      "root": "at-splitter",
+      "modifiers": [
+        "vertical"
+      ],
+      "elements": [
+        "pane",
+        "handle"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "aria-disabled",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the handle: the ratio is fixed, the handle still shows"
+        },
+        {
+          "id": "custom",
+          "attr": "data-state",
+          "values": [
+            "collapsed"
+          ],
+          "meaning": "On the root while the first pane is collapsed (set by JS)"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-splitter__handle",
+          "requires": [
+            "aria-label|aria-labelledby",
+            "aria-controls"
+          ],
+          "message": "A splitter handle needs a name (\"Đổi độ rộng danh sách playlist\") and aria-controls on the pane it resizes."
+        }
+      ],
+      "parents": [],
+      "behavior": "splitter",
+      "noJs": "The panes keep their start ratio (--at-splitter-start) and the handle (data-at-js-only) stays hidden.",
+      "files": {
+        "doc": "components/splitter.md",
+        "examples": [
+          "basic.html",
+          "vertical.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Splitter",
+          "SplitterPane"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "defaultSize",
+            "type": "number",
+            "required": false,
+            "description": "First pane size in percent on first render (default 50)."
+          },
+          {
+            "name": "size",
+            "type": "number",
+            "required": false,
+            "description": "Controlled first pane size in percent."
+          },
+          {
+            "name": "onSizeChange",
+            "type": "(size: number) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "min",
+            "type": "number",
+            "required": false,
+            "description": "Minimum of each pane in px (default 240; 120 tall when vertical)."
+          },
+          {
+            "name": "vertical",
+            "type": "boolean",
+            "required": false,
+            "description": "Panes on top of each other (give the splitter a height)."
+          },
+          {
+            "name": "height",
+            "type": "string",
+            "required": false,
+            "description": "Height of a vertical splitter (CSS length)."
+          },
+          {
+            "name": "persist",
+            "type": "string",
+            "required": false,
+            "description": "Remember the size in localStorage under this key."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "handleLabel",
+            "type": "string",
+            "required": true,
+            "description": "Name of the handle, e.g. \"Đổi độ rộng danh sách playlist\"."
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true,
+            "description": "Two SplitterPane."
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDivElement>, \"onChange\">"
+        ],
+        "companions": []
+      }
+    },
+    "back-to-top": {
+      "group": "navigation",
+      "title": "Back to top",
+      "root": "at-back-to-top",
+      "modifiers": [],
+      "elements": [],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "custom",
+          "attr": "data-state",
+          "values": [
+            "visible"
+          ],
+          "meaning": "Shown (set by JS past two screens of scrolling; set it in markup to show it always)"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-back-to-top",
+          "requires": [
+            "aria-label"
+          ],
+          "message": "Back to top is an icon link: name it with aria-label (\"Lên đầu trang\")."
+        }
+      ],
+      "parents": [],
+      "behavior": "back-to-top",
+      "noJs": "With data-at-back-to-top the button needs JS (data-at-js-only) and stays hidden; people still have the Home key. Without that attribute it always shows.",
+      "files": {
+        "doc": "components/back-to-top.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "BackToTop"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "target",
+            "type": "string",
+            "required": false,
+            "description": "Id of the element to go back to (the page's first heading, with tabIndex={-1})."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": false,
+            "description": "Accessible name (default \"Lên đầu trang\")."
+          },
+          {
+            "name": "visible",
+            "type": "boolean",
+            "required": false,
+            "description": "Always show it (no scroll threshold, no JS needed)."
+          }
+        ],
+        "extends": [
+          "AnchorHTMLAttributes<HTMLAnchorElement>"
+        ],
+        "companions": []
+      }
+    },
+    "ai-label": {
+      "group": "feedback",
+      "title": "AI label",
+      "root": "at-ai-label",
+      "modifiers": [
+        "sm"
+      ],
+      "elements": [
+        "trigger"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-ai-label__trigger",
+          "requires": [
+            "aria-label"
+          ],
+          "message": "The AI label trigger needs aria-label, e.g. \"Nội dung do AI tạo: xem giải thích\"."
+        }
+      ],
+      "parents": [],
+      "behavior": "toggletip",
+      "noJs": "A native <details>: the explanation opens and closes on click without JS; with JS it is placed to stay on screen and closes on Esc or a click outside.",
+      "files": {
+        "doc": "components/ai-label.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "AILabel"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true,
+            "description": "What the AI did, when, and a reminder to check it."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\"",
+            "required": false,
+            "description": "16px pill for field labels and table cells."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": false,
+            "description": "Name of the pill (must start with \"Nội dung do AI\" or \"AI-generated\")."
+          },
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultOpen",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLDetailsElement>, \"onToggle\">"
+        ],
+        "companions": []
+      }
+    },
+    "image-preview": {
+      "group": "data",
+      "title": "Image preview",
+      "root": "at-image-preview",
+      "modifiers": [],
+      "elements": [
+        "bar",
+        "count",
+        "stage",
+        "image",
+        "spinner",
+        "error",
+        "caption",
+        "original",
+        "prev",
+        "next"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": "[data-at-preview]:not(a[href])",
+          "requires": [],
+          "forbids": [
+            "data-at-preview"
+          ],
+          "message": "data-at-preview goes on the thumbnail's link to the original image (a.at-media__frame with href), so it still works without JS."
+        }
+      ],
+      "parents": [],
+      "behavior": "preview",
+      "noJs": "Each thumbnail frame is a link to the original file, so without JS a click opens the image itself.",
+      "files": {
+        "doc": "components/image-preview.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "ImagePreview"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "images",
+            "type": "ImagePreviewImage[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": false,
+            "description": "Controlled open."
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "index",
+            "type": "number",
+            "required": false,
+            "description": "Controlled image index (from 0)."
+          },
+          {
+            "name": "onIndexChange",
+            "type": "(index: number) => void",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [],
+        "companions": []
+      }
+    },
+    "event-calendar": {
+      "group": "data",
+      "title": "Event calendar",
+      "root": "at-event-calendar",
+      "modifiers": [],
+      "elements": [
+        "header",
+        "title",
+        "nav",
+        "grid",
+        "date",
+        "day-label",
+        "events",
+        "event",
+        "more",
+        "more-trigger",
+        "empty"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [],
+      "missingStates": [],
+      "aria": [],
+      "parents": [],
+      "behavior": null,
+      "noJs": "Rendered on the server: month navigation is links (?month=YYYY-MM) and \"+N sự kiện\" is a <details> that opens natively. With JS the popover behavior closes it on an outside click or Esc.",
+      "files": {
+        "doc": "components/event-calendar.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "EventCalendar"
+        ],
+        "client": false,
+        "props": [
+          {
+            "name": "month",
+            "type": "string",
+            "required": true,
+            "description": "\"YYYY-MM\"."
+          },
+          {
+            "name": "events",
+            "type": "CalendarEvent[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "today",
+            "type": "string",
+            "required": false,
+            "description": "\"YYYY-MM-DD\": gets aria-current=\"date\"; also the month of the \"Hôm nay\" link."
+          },
+          {
+            "name": "maxPerDay",
+            "type": "number",
+            "required": false,
+            "description": "Events listed in a day before \"+N sự kiện\" (default 3)."
+          },
+          {
+            "name": "labels",
+            "type": "EventCalendarLabels",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onMonthChange",
+            "type": "(month: string) => void",
+            "required": false,
+            "description": "Navigation becomes buttons calling this; without it they are ?month= links."
+          },
+          {
+            "name": "titleId",
+            "type": "string",
+            "required": false,
+            "description": "Id of the month title (default \"ec-<month>\")."
+          },
+          {
+            "name": "actions",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Extra content in the header after the navigation (e.g. a filter)."
+          },
+          {
+            "name": "eventProps",
+            "type": "(e: CalendarEvent) => AnchorHTMLAttributes<HTMLAnchorElement> & Record<`data-${string}`, string>",
+            "required": false,
+            "description": "Extra attributes for each event link (data attributes, target…)."
+          }
+        ],
+        "extends": [
+          "Omit<HTMLAttributes<HTMLElement>, \"title\">"
+        ],
+        "companions": []
+      }
+    },
+    "color-picker": {
+      "group": "input",
+      "title": "Color picker",
+      "root": "at-color-picker",
+      "modifiers": [
+        "sm",
+        "lg"
+      ],
+      "elements": [
+        "native",
+        "input",
+        "presets",
+        "preset",
+        "contrast"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "On the colour input, the hex field and every preset"
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "On the hex field (a colour input ignores readonly, and aria-readonly is not allowed on the wrapper): @adtrue/js turns the presets off and keeps the colour dialog shut. Without JS the colour box still opens, so the server must ignore the value"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the hex field while the typed code is wrong (JS), or on the colour input when the server rejects the colour"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-color-picker__preset",
+          "requires": [
+            "aria-label"
+          ],
+          "message": "color-picker: a preset is a disc only; name it with its code and colour (aria-label=\"#5B3CC4 · Tím AdTRUE\")."
+        }
+      ],
+      "parents": [],
+      "behavior": "color-picker",
+      "noJs": "Only the colour box shows (the hex field, presets and contrast line are data-at-js-only); it opens the system colour dialog, which has its own hex field, and the form still sends a valid #rrggbb.",
+      "files": {
+        "doc": "components/color-picker.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "ColorPicker"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "description": "Id of the colour input (the field's <label for>)."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "description": "Controlled value (\"#5b3cc4\"): the colour goes back to it unless the parent updates it from onChange."
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onChange",
+            "type": "(value: string) => void",
+            "required": false,
+            "description": "Called with the new colour, lower case (\"#0e7490\")."
+          },
+          {
+            "name": "presets",
+            "type": "ColorPickerPreset[]",
+            "required": false,
+            "description": "Preset discs (JS only), up to 12."
+          },
+          {
+            "name": "contrastWith",
+            "type": "string",
+            "required": false,
+            "description": "Background the colour is read against: shows the contrast line (\"Tương phản 7,1:1 với nền: đạt\")."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"lg\"",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "readOnly",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "invalid",
+            "type": "boolean",
+            "required": false,
+            "description": "aria-invalid on the colour input (a server error); point aria-describedby at the message."
+          },
+          {
+            "name": "\"aria-describedby\"",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "\"aria-label\"",
+            "type": "string",
+            "required": false,
+            "description": "Name of the colour input when it has no <label for> (inside a fieldset)."
+          },
+          {
+            "name": "labels",
+            "type": "{ hex?: string; presets?: string; }",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [],
+        "companions": []
+      }
+    },
+    "mentions": {
+      "group": "input",
+      "title": "Mentions",
+      "root": "at-mentions",
+      "modifiers": [],
+      "elements": [
+        "input",
+        "people",
+        "listbox",
+        "option",
+        "match",
+        "description",
+        "empty"
+      ],
+      "freeElements": [],
+      "extraClasses": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "On the textarea; the list never opens"
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "On the textarea; the list never opens"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "On the textarea, with aria-describedby to the error"
+        },
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "On at-mentions while the app fetches people (after at:search): a spinner in the corner"
+        }
+      ],
+      "missingStates": [],
+      "aria": [],
+      "parents": [],
+      "behavior": "mentions",
+      "noJs": "A plain textarea: people type \"@Name\" themselves and the form sends the text only, no mentions[] ids; the server may look names up if it wants.",
+      "files": {
+        "doc": "components/mentions.md",
+        "examples": [
+          "basic.html",
+          "states.html",
+          "longtext.html"
+        ]
+      },
+      "react": {
+        "import": "@adtrue/react",
+        "components": [
+          "Mentions"
+        ],
+        "client": true,
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "people",
+            "type": "MentionsPerson[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "description": "The text. When it changes, ids whose \"@Name\" left the text are dropped (and onMentionsChange fires)."
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onChange",
+            "type": "(text: string) => void",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onMentionsChange",
+            "type": "(ids: string[]) => void",
+            "required": false,
+            "description": "Ids of the people mentioned, from picks only."
+          },
+          {
+            "name": "onSearch",
+            "type": "(query: string) => void",
+            "required": false,
+            "description": "The text after \"@\" while it changes: fetch people and pass them in `people`."
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "aria-busy while people load."
+          },
+          {
+            "name": "mentionsName",
+            "type": "string",
+            "required": false,
+            "description": "Name of the hidden id inputs."
+          },
+          {
+            "name": "rows",
+            "type": "number",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "readOnly",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "invalid",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "\"aria-describedby\"",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "required": false,
+            "description": ""
+          }
+        ],
+        "extends": [],
+        "companions": []
+      }
+    },
     "skip-link": {
       "group": "layout",
       "title": "Skip link",
@@ -2875,6 +5594,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -2918,6 +5638,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -2969,7 +5690,24 @@
         "at-metric__delta--up",
         "at-metric__delta--down"
       ],
-      "states": [],
+      "states": [
+        {
+          "id": "empty",
+          "attr": "at-empty",
+          "meaning": "No data: at-empty in the card body, in place of at-metric"
+        },
+        {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: a bar for the label and a block the height of the value, in the card body"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in the card body, in place of at-metric"
+        }
+      ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -3062,6 +5800,12 @@
       ],
       "states": [
         {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "A filter that cannot be picked (disabled on the button); muted, not-allowed, no hover"
+        },
+        {
+          "id": "selected",
           "attr": "aria-current",
           "values": [
             "page"
@@ -3069,6 +5813,7 @@
           "meaning": "Selected filter (links)"
         },
         {
+          "id": "selected",
           "attr": "aria-pressed",
           "values": [
             "true",
@@ -3077,7 +5822,16 @@
           "meaning": "Selected filter (buttons)"
         }
       ],
+      "missingStates": [],
       "aria": [
+        {
+          "selector": ".at-quick-filter__item[aria-disabled=\"true\"]",
+          "requires": [],
+          "forbids": [
+            "href"
+          ],
+          "message": "a disabled filter is a button, not a link with href (state-debt §5)"
+        },
         {
           "selector": ".at-quick-filter",
           "requires": [
@@ -3164,6 +5918,15 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "disabled",
+          "attr": "aria-disabled",
+          "values": [
+            "true"
+          ],
+          "meaning": "Cannot be used: aria-disabled=\"true\" and no href on a link (disabled on a button); muted, not-allowed, no hover"
+        },
+        {
+          "id": "selected",
           "attr": "aria-current",
           "values": [
             "true"
@@ -3171,7 +5934,18 @@
           "meaning": "Section now at the top of the view"
         }
       ],
+      "missingStates": [],
       "aria": [
+        {
+          "selector": ".at-section-nav__link[aria-disabled=\"true\"]",
+          "requires": [
+            "role"
+          ],
+          "forbids": [
+            "href"
+          ],
+          "message": "a disabled link has role=\"link\" (or its own role) and no href (state-debt §5)"
+        },
         {
           "selector": ".at-section-nav",
           "requires": [
@@ -3227,11 +6001,42 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
-      "aria": [],
+      "states": [
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the group with role=\"radiogroup\" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Colour cannot be picked; muted"
+        }
+      ],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-swatch__input",
+          "requires": [],
+          "forbids": [
+            "aria-readonly"
+          ],
+          "message": "aria-readonly goes on the radio group (role=\"radiogroup\"), not on a radio"
+        },
+        {
+          "selector": ".at-swatch[aria-readonly=\"true\"]",
+          "requires": [
+            "role"
+          ],
+          "message": "a read-only radio group needs role=\"radiogroup\""
+        }
+      ],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static: native radios, arrow keys move the choice.",
+      "noJs": "Fully static: native radios, arrow keys move the choice. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/swatch.md",
         "examples": [
@@ -3296,6 +6101,12 @@
             "type": "boolean",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "readOnly",
+            "type": "boolean",
+            "required": false,
+            "description": "Keeps the colour but blocks changes (role=\"radiogroup\" + aria-readonly;"
           }
         ],
         "extends": [
@@ -3325,6 +6136,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "selected",
           "attr": "aria-pressed",
           "values": [
             "true",
@@ -3333,6 +6145,7 @@
           "meaning": "The fields hold this button's values (set by @adtrue/js)"
         },
         {
+          "id": "disabled",
           "attr": "disabled",
           "values": [
             ""
@@ -3340,6 +6153,7 @@
           "meaning": "Not available; the hint says why"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-preset",
@@ -3436,6 +6250,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "custom",
           "attr": "data-dragging",
           "values": [
             ""
@@ -3443,6 +6258,7 @@
           "meaning": "On the row being dragged (table tr, at-list__item, at-tree__item): lifted with --at-shadow-md"
         },
         {
+          "id": "custom",
           "attr": "data-drop",
           "values": [
             "before",
@@ -3452,6 +6268,7 @@
           "meaning": "With data-drop-target on the row under the pointer: a 2px primary line above or below, or a tinted row for inside"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-drag-handle",
@@ -3515,6 +6332,22 @@
       ],
       "states": [
         {
+          "id": "empty",
+          "attr": "at-empty",
+          "meaning": "No data: at-empty in the schedule grid under the hour scale"
+        },
+        {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: text bars under the hour scale"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in the schedule grid under the hour scale"
+        },
+        {
+          "id": "custom",
           "attr": "data-series",
           "values": [
             "1",
@@ -3529,6 +6362,7 @@
           "meaning": "Block colour: chart-N fill, chart-N-on text"
         },
         {
+          "id": "custom",
           "attr": "data-ticks",
           "values": [
             "1",
@@ -3537,6 +6371,7 @@
           "meaning": "On at-schedule: a tick every hour or every 3 hours"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-schedule",
@@ -3612,6 +6447,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": "spoiler",
@@ -3668,6 +6504,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-hover-card__dropdown",
@@ -3743,6 +6580,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -3802,6 +6640,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": "notification",
@@ -3890,6 +6729,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -3971,7 +6811,24 @@
         "at-stats__delta--up",
         "at-stats__delta--down"
       ],
-      "states": [],
+      "states": [
+        {
+          "id": "empty",
+          "attr": "at-empty",
+          "meaning": "No data: at-empty in place of the whole at-stats"
+        },
+        {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: aria-busy on at-stats; labels stay, at-skeleton in each value and delta (same height)"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole at-stats"
+        }
+      ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -4026,6 +6883,22 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "empty",
+          "attr": "at-empty",
+          "meaning": "No data: at-empty in place of the whole list (an empty list means nothing to screen readers)"
+        },
+        {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: an at-skeleton-group (aria-busy) of text bars in place of the whole list (an empty list means nothing to screen readers)"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole list (an empty list means nothing to screen readers)"
+        },
+        {
+          "id": "selected",
           "attr": "aria-selected",
           "values": [
             "true"
@@ -4033,6 +6906,7 @@
           "meaning": "Selected row in an interactive list"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-list[role='listbox'] .at-list__item",
@@ -4052,7 +6926,8 @@
           "basic.html",
           "states.html",
           "longtext.html",
-          "linked.html"
+          "linked.html",
+          "contained.html"
         ]
       },
       "react": {
@@ -4085,7 +6960,24 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "empty",
+          "attr": "at-empty",
+          "meaning": "No data: at-empty in place of the whole at-dl"
+        },
+        {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: aria-busy on at-dl; terms stay, at-skeleton in each detail"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole at-dl"
+        }
+      ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -4133,6 +7025,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -4195,6 +7088,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-status__dot",
@@ -4268,6 +7162,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-tag__remove",
@@ -4348,6 +7243,7 @@
         "at-avatar-group"
       ],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-avatar:not(:has(img)):not([aria-hidden=\"true\"])",
@@ -4433,7 +7329,24 @@
         "at-timeline__item--danger",
         "at-timeline__item--info"
       ],
-      "states": [],
+      "states": [
+        {
+          "id": "empty",
+          "attr": "at-empty",
+          "meaning": "No data: at-empty in place of the whole list (an empty list means nothing to screen readers)"
+        },
+        {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: an at-skeleton-group (aria-busy) of text bars in place of the whole list (an empty list means nothing to screen readers)"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole list (an empty list means nothing to screen readers)"
+        }
+      ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -4489,7 +7402,18 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "custom",
+          "attr": "data-state",
+          "values": [
+            "processing",
+            "error"
+          ],
+          "meaning": "File state: processing (transcode, dashed frame) or error (danger frame); pair it with at-media__status inside the frame"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-media__image:not(video, audio)",
@@ -4540,7 +7464,7 @@
           },
           {
             "name": "status",
-            "type": "\"processing\" | \"error\"",
+            "type": "\"error\" | \"processing\"",
             "required": false,
             "description": "Processing (transcode) or error: pair it with MediaStatus inside the frame."
           }
@@ -4562,7 +7486,9 @@
         "bordered",
         "sticky-header",
         "sticky-first-col",
-        "sticky-last-col"
+        "sticky-last-col",
+        "resizable",
+        "choice"
       ],
       "elements": [
         "toolbar",
@@ -4574,7 +7500,12 @@
         "num",
         "actions",
         "sub",
-        "empty"
+        "empty",
+        "summary",
+        "expand",
+        "detail",
+        "resize",
+        "choice"
       ],
       "freeElements": [],
       "extraClasses": [
@@ -4585,6 +7516,22 @@
       ],
       "states": [
         {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: aria-busy=\"true\" on the data region, at-skeleton in the shape of the data (3 rows, same row height)"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button (at-btn--sm) in at-alert__body, in place of the data"
+        },
+        {
+          "id": "empty",
+          "attr": "at-empty",
+          "meaning": "No data, or the filter left nothing: at-empty inside the data region"
+        },
+        {
+          "id": "custom",
           "attr": "aria-sort",
           "values": [
             "none",
@@ -4594,6 +7541,7 @@
           "meaning": "Sort state of a column"
         },
         {
+          "id": "selected",
           "attr": "aria-selected",
           "values": [
             "true"
@@ -4601,7 +7549,17 @@
           "meaning": "Selected row (set by JS)"
         }
       ],
+      "missingStates": [],
       "aria": [
+        {
+          "selector": ".at-table__expand",
+          "requires": [
+            "aria-expanded",
+            "aria-controls",
+            "aria-label|aria-labelledby"
+          ],
+          "message": "A row expand button needs aria-expanded, aria-controls on its detail row and a name (\"Lịch phát của Khuyến mãi Tết\")."
+        },
         {
           "selector": ".at-table th",
           "requires": [
@@ -4610,7 +7568,7 @@
           "message": "every th needs scope"
         },
         {
-          "selector": ".at-table:not(.at-table--no-stack) tbody td:not(.at-table__empty)",
+          "selector": ".at-table:not(.at-table--no-stack) tbody tr:not(.at-table__detail) > td:not(.at-table__empty)",
           "requires": [
             "data-label"
           ],
@@ -4630,7 +7588,11 @@
           "sticky-first-col.html",
           "sticky-last-col.html",
           "empty.html",
-          "num-tones.html"
+          "num-tones.html",
+          "summary.html",
+          "expandable.html",
+          "resizable.html",
+          "choice.html"
         ]
       },
       "react": {
@@ -4647,11 +7609,16 @@
           "TableBulk",
           "TableColumns",
           "TableColumnToggle",
+          "TableColumnsReset",
           "TableHeaderCell",
           "TableCell",
           "TableSelectAll",
           "TableSelectRow",
-          "TableSub"
+          "TableSub",
+          "TableSummary",
+          "TableExpandCell",
+          "TableDetailRow",
+          "TableChoiceCell"
         ],
         "client": true,
         "props": [
@@ -4684,6 +7651,18 @@
             "type": "boolean",
             "required": false,
             "description": "Last column (usually the actions column) stays at the right edge while the table scrolls sideways (768px and up)."
+          },
+          {
+            "name": "resizable",
+            "type": "boolean",
+            "required": false,
+            "description": "Columns (th with column) get a drag handle; widths can be remembered with DataTable persist."
+          },
+          {
+            "name": "choice",
+            "type": "boolean",
+            "required": false,
+            "description": "Pick one row: each row starts with a TableChoiceCell (Carbon structured list)."
           }
         ],
         "extends": [
@@ -4716,6 +7695,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-alert",
@@ -4806,6 +7786,7 @@
       ],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-progress",
@@ -4869,6 +7850,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-spinner:not([aria-hidden=\"true\"])",
@@ -4930,6 +7912,7 @@
         "at-skeleton-group"
       ],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-skeleton-group",
@@ -4986,6 +7969,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -5050,6 +8034,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -5118,7 +8103,8 @@
         "content",
         "item",
         "label",
-        "separator"
+        "separator",
+        "check"
       ],
       "freeElements": [],
       "extraClasses": [
@@ -5126,10 +8112,28 @@
       ],
       "states": [
         {
+          "id": "selected",
+          "attr": "aria-checked",
+          "values": [
+            "true"
+          ],
+          "meaning": "menuitemcheckbox / menuitemradio that is on: a check mark (at-menu__check) at the end"
+        },
+        {
+          "id": "disabled",
+          "attr": "aria-disabled",
+          "values": [
+            "true"
+          ],
+          "meaning": "Cannot be used: aria-disabled=\"true\" and no href on a link (disabled on a button); muted, not-allowed, no hover"
+        },
+        {
+          "id": "expanded",
           "attr": "open",
           "meaning": "Menu is open (details)"
         },
         {
+          "id": "expanded",
           "attr": "aria-expanded",
           "values": [
             "true",
@@ -5138,7 +8142,18 @@
           "meaning": "Set on the trigger by JS"
         }
       ],
+      "missingStates": [],
       "aria": [
+        {
+          "selector": ".at-menu__item[aria-disabled=\"true\"]",
+          "requires": [
+            "role"
+          ],
+          "forbids": [
+            "href"
+          ],
+          "message": "a disabled link has role=\"link\" (or its own role) and no href (state-debt §5)"
+        },
         {
           "selector": ".at-menu__trigger",
           "requires": [
@@ -5241,6 +8256,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-popover__content",
@@ -5329,6 +8345,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-tooltip__content",
@@ -5400,6 +8417,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-dialog",
@@ -5511,6 +8529,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-confirm",
@@ -5635,6 +8654,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-drawer",
@@ -5693,6 +8713,7 @@
         "at-toaster"
       ],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-toaster",
@@ -5771,6 +8792,15 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "disabled",
+          "attr": "aria-disabled",
+          "values": [
+            "true"
+          ],
+          "meaning": "Cannot be used: aria-disabled=\"true\" and no href on a link (disabled on a button); muted, not-allowed, no hover"
+        },
+        {
+          "id": "selected",
           "attr": "aria-current",
           "values": [
             "page"
@@ -5778,6 +8808,7 @@
           "meaning": "Active tab without JS"
         },
         {
+          "id": "selected",
           "attr": "aria-selected",
           "values": [
             "true",
@@ -5786,7 +8817,18 @@
           "meaning": "Active tab with JS"
         }
       ],
+      "missingStates": [],
       "aria": [
+        {
+          "selector": ".at-tabs__tab[aria-disabled=\"true\"]",
+          "requires": [
+            "role"
+          ],
+          "forbids": [
+            "href"
+          ],
+          "message": "a disabled link has role=\"link\" (or its own role) and no href (state-debt §5)"
+        },
         {
           "selector": ".at-tabs__list",
           "requires": [
@@ -5869,8 +8911,39 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the group; danger border on every option, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the group with role=\"radiogroup\" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Option cannot be picked; muted"
+        }
+      ],
+      "missingStates": [],
       "aria": [
+        {
+          "selector": ".at-segmented__input",
+          "requires": [],
+          "forbids": [
+            "aria-readonly"
+          ],
+          "message": "aria-readonly goes on the radio group (role=\"radiogroup\"), not on a radio"
+        },
         {
           "selector": ".at-segmented:not(nav)",
           "requires": [
@@ -5889,7 +8962,7 @@
       ],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static.",
+      "noJs": "Fully static. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/segmented.md",
         "examples": [
@@ -5933,7 +9006,8 @@
           }
         ],
         "extends": [
-          "HTMLAttributes<HTMLDivElement>"
+          "HTMLAttributes<HTMLDivElement>",
+          "LockProps"
         ],
         "companions": []
       }
@@ -5952,6 +9026,15 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "disabled",
+          "attr": "aria-disabled",
+          "values": [
+            "true"
+          ],
+          "meaning": "Cannot be used: aria-disabled=\"true\" and no href on a link (disabled on a button); muted, not-allowed, no hover"
+        },
+        {
+          "id": "selected",
           "attr": "aria-current",
           "values": [
             "page"
@@ -5959,7 +9042,18 @@
           "meaning": "The page the person is on."
         }
       ],
+      "missingStates": [],
       "aria": [
+        {
+          "selector": ".at-bottom-nav__item[aria-disabled=\"true\"]",
+          "requires": [
+            "role"
+          ],
+          "forbids": [
+            "href"
+          ],
+          "message": "a disabled link has role=\"link\" (or its own role) and no href (state-debt §5)"
+        },
         {
           "selector": ".at-bottom-nav",
           "requires": [
@@ -6030,18 +9124,53 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the group; danger border on every option, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the group with role=\"radiogroup\" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes"
+        },
+        {
+          "id": "selected",
           "attr": "checked",
           "meaning": "Selected: primary border and light primary background."
         },
         {
+          "id": "disabled",
           "attr": "disabled",
           "meaning": "Cannot be selected; muted, no hover change."
         }
       ],
-      "aria": [],
+      "missingStates": [],
+      "aria": [
+        {
+          "selector": ".at-radio-card__input",
+          "requires": [],
+          "forbids": [
+            "aria-readonly"
+          ],
+          "message": "aria-readonly goes on the radio group (role=\"radiogroup\"), not on a radio"
+        },
+        {
+          "selector": ".at-radio-card__group[aria-readonly=\"true\"]",
+          "requires": [
+            "role"
+          ],
+          "message": "a read-only radio group needs role=\"radiogroup\""
+        }
+      ],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static: a native radio inside a label; the checked look comes from :has(:checked).",
+      "noJs": "Fully static: a native radio inside a label; the checked look comes from :has(:checked). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/radio-card.md",
         "examples": [
@@ -6059,6 +9188,12 @@
         "client": false,
         "props": [
           {
+            "name": "invalid",
+            "type": "boolean",
+            "required": false,
+            "description": "Wrong value on this option (aria-invalid); usually set invalid on the RadioCardGroup instead."
+          },
+          {
             "name": "title",
             "type": "ReactNode",
             "required": true,
@@ -6072,7 +9207,7 @@
           }
         ],
         "extends": [
-          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"title\">"
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"title\" | \"readOnly\">"
         ],
         "companions": []
       }
@@ -6098,18 +9233,37 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid on the input; danger border, reason in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes"
+        },
+        {
+          "id": "selected",
           "attr": "checked",
           "meaning": "Selected: primary border and light primary background."
         },
         {
+          "id": "disabled",
           "attr": "disabled",
           "meaning": "Cannot be selected; muted, no hover change."
         }
       ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
-      "noJs": "Fully static: a native checkbox inside a label; the checked look comes from :has(:checked).",
+      "noJs": "Fully static: a native checkbox inside a label; the checked look comes from :has(:checked). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/checkbox-card.md",
         "examples": [
@@ -6140,7 +9294,8 @@
           }
         ],
         "extends": [
-          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"title\">"
+          "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"title\" | \"readOnly\">",
+          "LockProps"
         ],
         "companions": []
       }
@@ -6164,8 +9319,28 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "selected",
+          "attr": "aria-current",
+          "values": [
+            "page"
+          ],
+          "meaning": "The current page"
+        }
+      ],
+      "missingStates": [],
       "aria": [
+        {
+          "selector": ".at-pagination__prev[aria-disabled=\"true\"], .at-pagination__next[aria-disabled=\"true\"], .at-pagination__page[aria-disabled=\"true\"]",
+          "requires": [
+            "role"
+          ],
+          "forbids": [
+            "href"
+          ],
+          "message": "a disabled link has role=\"link\" (or its own role) and no href (state-debt §5)"
+        },
         {
           "selector": ".at-pagination",
           "requires": [
@@ -6270,6 +9445,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "custom",
           "attr": "data-state",
           "values": [
             "complete",
@@ -6279,6 +9455,7 @@
           "meaning": "Step status"
         },
         {
+          "id": "selected",
           "attr": "aria-current",
           "values": [
             "step"
@@ -6286,6 +9463,7 @@
           "meaning": "Current step"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-stepper",
@@ -6355,7 +9533,24 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "empty",
+          "attr": "at-empty",
+          "meaning": "No data: at-empty in place of the whole list (an empty list means nothing to screen readers)"
+        },
+        {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: an at-skeleton-group (aria-busy) of text bars in place of the whole list (an empty list means nothing to screen readers)"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole list (an empty list means nothing to screen readers)"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-tree",
@@ -6438,7 +9633,25 @@
         "kbd"
       ],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "aria-disabled",
+          "values": [
+            "true"
+          ],
+          "meaning": "An option shown but not choosable: \"disabled\": true in the items JSON; the arrow keys skip it"
+        },
+        {
+          "id": "selected",
+          "attr": "aria-selected",
+          "values": [
+            "true"
+          ],
+          "meaning": "The active option, set by the behavior while moving with the arrow keys"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-command__input",
@@ -6556,7 +9769,35 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "Suggestions loading: aria-busy on at-combobox; a spinner shows at the end of the input"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be used; the field looks like a disabled at-input"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-combobox__input",
@@ -6568,7 +9809,7 @@
       ],
       "parents": [],
       "behavior": "combobox",
-      "noJs": "<input list> with a <datalist> gives native suggestions. A select.at-combobox__native stays a plain <select> and submits the same value.",
+      "noJs": "<input list> with a <datalist> gives native suggestions. A select.at-combobox__native stays a plain <select> and submits the same value. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.",
       "files": {
         "doc": "components/combobox.md",
         "examples": [
@@ -6614,6 +9855,12 @@
             "type": "(value: string) => void",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "Busy: aria-busy=\"true\" shows a spinner at the end of the field while suggestions load."
           }
         ],
         "extends": [
@@ -6641,7 +9888,38 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "Options loading: aria-busy on at-multiselect; a spinner shows at the end of the box"
+        },
+        {
+          "id": "readonly",
+          "attr": "aria-readonly",
+          "values": [
+            "true"
+          ],
+          "meaning": "Read-only: aria-readonly on the native select (it has no readonly); tags stay readable, remove buttons hidden, the list does not open"
+        },
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Disabled: on the native select; @adtrue/js disables the text input and the remove buttons; muted box"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: put aria-invalid and aria-describedby on the native select; the behavior mirrors them"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-multiselect__native",
@@ -6653,7 +9931,7 @@
       ],
       "parents": [],
       "behavior": "multiselect",
-      "noJs": "A native <select multiple> (Ctrl/⌘-click to pick several).",
+      "noJs": "A native <select multiple> (Ctrl/⌘-click to pick several). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
       "files": {
         "doc": "components/multi-select.md",
         "examples": [
@@ -6716,6 +9994,36 @@
             "type": "(value: string[]) => void",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "invalid",
+            "type": "boolean",
+            "required": false,
+            "description": "Sets aria-invalid=\"true\" on the native select;"
+          },
+          {
+            "name": "\"aria-describedby\"",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Disabled: the select, its text input and the tag remove buttons."
+          },
+          {
+            "name": "readOnly",
+            "type": "boolean",
+            "required": false,
+            "description": "Read-only: aria-readonly on the select (it has no readonly); tags stay readable, cannot be added or removed."
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "Busy: aria-busy=\"true\" shows a spinner at the end of the box while options load."
           }
         ],
         "extends": [],
@@ -6742,7 +10050,27 @@
         "at-calendar__weekday",
         "at-calendar__day"
       ],
-      "states": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be used; the field looks like a disabled at-input"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-datepicker__input",
@@ -6754,7 +10082,7 @@
       ],
       "parents": [],
       "behavior": "datepicker",
-      "noJs": "<input type=\"date\"> with the browser's own picker; the value is ISO yyyy-mm-dd.",
+      "noJs": "<input type=\"date\"> with the browser's own picker; the value is ISO yyyy-mm-dd. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.",
       "files": {
         "doc": "components/date-picker.md",
         "examples": [
@@ -6843,7 +10171,27 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be used; the field looks like a disabled at-input"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-timepicker__input",
@@ -6855,7 +10203,7 @@
       ],
       "parents": [],
       "behavior": "timepicker",
-      "noJs": "<input type=\"time\">.",
+      "noJs": "<input type=\"time\">. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.",
       "files": {
         "doc": "components/time-picker.md",
         "examples": [
@@ -6932,11 +10280,31 @@
       ],
       "freeElements": [],
       "extraClasses": [],
-      "states": [],
+      "states": [
+        {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Cannot be used; the field looks like a disabled at-input"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error"
+        },
+        {
+          "id": "readonly",
+          "attr": "readonly",
+          "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden"
+        }
+      ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": "daterange",
-      "noJs": "Two <input type=\"date\"> fields (from, to).",
+      "noJs": "Two <input type=\"date\"> fields (from, to). Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.",
       "files": {
         "doc": "components/date-range-picker.md",
         "examples": [
@@ -7023,6 +10391,12 @@
             "type": "HTMLAttributes<HTMLLegendElement>",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "fieldProps",
+            "type": "Pick<InputHTMLAttributes<HTMLInputElement>, \"aria-describedby\" | \"aria-invalid\" | \"disabled\" | \"readOnly\">",
+            "required": false,
+            "description": "Attributes for both date fields: readOnly, disabled, aria-invalid, aria-describedby (state-debt §3)."
           }
         ],
         "extends": [
@@ -7053,6 +10427,28 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "disabled",
+          "attr": "disabled",
+          "meaning": "Disabled: on the input; the zone is muted, does not open the picker and ignores drops (@adtrue/js)"
+        },
+        {
+          "id": "invalid",
+          "attr": "aria-invalid",
+          "values": [
+            "true"
+          ],
+          "meaning": "Wrong or missing file: aria-invalid on the input; danger border on the drop zone, reason in at-field__error"
+        },
+        {
+          "id": "loading",
+          "attr": "aria-busy",
+          "values": [
+            "true"
+          ],
+          "meaning": "A file row still uploading: aria-busy on at-upload__file; a spinner replaces the remove button, the progress bar stays"
+        },
+        {
+          "id": "custom",
           "attr": "data-state",
           "values": [
             "dragover"
@@ -7060,6 +10456,7 @@
           "meaning": "A file is being dragged over the zone"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-upload__input",
@@ -7147,6 +10544,30 @@
             "type": "HTMLAttributes<HTMLSpanElement>",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Disabled: the zone is muted, opens no picker and ignores drops."
+          },
+          {
+            "name": "required",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "invalid",
+            "type": "boolean",
+            "required": false,
+            "description": "Wrong or missing file (aria-invalid): danger border on the zone. Point aria-describedby at the at-field__error."
+          },
+          {
+            "name": "\"aria-describedby\"",
+            "type": "string",
+            "required": false,
+            "description": "Extra ids added after the hint and the built-in error (e.g. an at-field__error)."
           }
         ],
         "extends": [],
@@ -7190,7 +10611,24 @@
         "at-chart-status-danger",
         "at-chart-status-info"
       ],
-      "states": [],
+      "states": [
+        {
+          "id": "skeleton",
+          "attr": "at-skeleton",
+          "meaning": "Loading: aria-busy=\"true\" on the data region, at-skeleton in the shape of the data (a block the size of the canvas)"
+        },
+        {
+          "id": "error",
+          "attr": "at-alert",
+          "meaning": "Load failed: a danger at-alert with a Retry button (at-btn--sm) in at-alert__body, in place of the data"
+        },
+        {
+          "id": "empty",
+          "attr": "at-empty",
+          "meaning": "No data, or the filter left nothing: at-empty inside the data region"
+        }
+      ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-chart__canvas",
@@ -7318,6 +10756,7 @@
         "at-auth__tile--subtle"
       ],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -7387,6 +10826,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "custom",
           "attr": "data-state",
           "values": [
             "streaming",
@@ -7395,6 +10835,7 @@
           "meaning": "streaming: the answer is still arriving (blinking caret); error: the answer failed (meta says so in text)"
         }
       ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -7484,6 +10925,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -7521,6 +10963,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-code__copy",
@@ -7608,6 +11051,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "custom",
           "attr": "data-state",
           "values": [
             "running",
@@ -7617,6 +11061,7 @@
           "meaning": "Shown by the icon in .at-tool-call__icon (check, spinner, alert-circle) plus the word in .at-tool-call__status (visually hidden when done)"
         }
       ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -7713,6 +11158,7 @@
       ],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-attachment__remove",
@@ -7817,6 +11263,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -7913,6 +11360,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "custom",
           "attr": "data-state",
           "values": [
             "approved",
@@ -7921,6 +11369,7 @@
           "meaning": "Decided: buttons are disabled and .at-proposal__result says what happened"
         }
       ],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -8024,6 +11473,7 @@
       "freeElements": [],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [],
       "parents": [],
       "behavior": null,
@@ -8061,6 +11511,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "selected",
           "attr": "aria-pressed",
           "values": [
             "true",
@@ -8069,6 +11520,7 @@
           "meaning": "The current vote (at most one pressed)"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-feedback",
@@ -8172,6 +11624,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "selected",
           "attr": "aria-current",
           "values": [
             "page"
@@ -8179,6 +11632,7 @@
           "meaning": "The conversation that is open"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-conversations",
@@ -8246,6 +11700,7 @@
       "extraClasses": [],
       "states": [
         {
+          "id": "custom",
           "attr": "data-state",
           "values": [
             "running"
@@ -8253,6 +11708,7 @@
           "meaning": "The assistant is answering: Send is replaced by Stop and Enter does not send"
         }
       ],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-composer__attach",
@@ -8405,6 +11861,7 @@
       ],
       "extraClasses": [],
       "states": [],
+      "missingStates": [],
       "aria": [
         {
           "selector": ".at-chat__log",

@@ -5,6 +5,8 @@ Class root: `at-stepper` · group: navigation
 
 Visual reference: Mantine [Stepper](https://mantine.dev/core/stepper/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant Steps · Carbon Progress indicator · Mantine Stepper. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Steps of a process; horizontal on desktop, vertical on phones.
@@ -81,8 +83,8 @@ Also accepts: `HTMLAttributes<HTMLOListElement>` (passed to the underlying eleme
 
 ## States
 
-- `data-state` = `complete` / `current` / `upcoming`: Step status
-- `aria-current` = `step`: Current step
+- **custom**: `data-state` = `complete` / `current` / `upcoming`: Step status
+- **selected**: `aria-current` = `step`: Current step
 
 ## Accessibility
 

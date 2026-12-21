@@ -34,6 +34,7 @@ export default defineComponent({
     ]
   },
   "root": "at-tabs",
+  "refs": { "ant": "Tabs", "carbon": "Tabs" },
   "mantine": "core/tabs",
   "noJs": "Tabs are links (?tab=…); the server renders the active panel and marks the tab aria-current=\"page\".",
   "a11y": [
@@ -45,15 +46,16 @@ export default defineComponent({
     "panel"
   ],
   "states": [
+    { "id": "disabled", "attr": "aria-disabled", "values": ["true"], "meaning": "Cannot be used: aria-disabled=\"true\" and no href on a link (disabled on a button); muted, not-allowed, no hover" },
     {
-      "attr": "aria-current",
+      "id": "selected", "attr": "aria-current",
       "values": [
         "page"
       ],
       "meaning": "Active tab without JS"
     },
     {
-      "attr": "aria-selected",
+      "id": "selected", "attr": "aria-selected",
       "values": [
         "true",
         "false"
@@ -62,6 +64,7 @@ export default defineComponent({
     }
   ],
   "aria": [
+    { "selector": ".at-tabs__tab[aria-disabled=\"true\"]", "requires": ["role"], "forbids": ["href"], "message": "a disabled link has role=\"link\" (or its own role) and no href (state-debt §5)" },
     {
       "selector": ".at-tabs__list",
       "requires": [

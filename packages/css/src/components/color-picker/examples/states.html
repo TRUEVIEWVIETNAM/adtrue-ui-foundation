@@ -1,0 +1,35 @@
+<div class="at-stack">
+<div class="at-field">
+  <label class="at-field__label" for="cp-ro">Màu thương hiệu (chỉ xem)</label>
+  <div class="at-color-picker" data-at-color-picker>
+    <input class="at-color-picker__native" type="color" id="cp-ro" name="brand_color_ro" value="#0e7490">
+    <input class="at-input at-color-picker__input" data-at-js-only hidden aria-label="Mã màu (hex)" value="#0E7490" maxlength="7" spellcheck="false" autocomplete="off" readonly>
+    <div class="at-color-picker__presets" role="group" aria-label="Màu gợi ý" data-at-js-only hidden><button type="button" class="at-color-picker__preset" style="--at-swatch: #5b3cc4" aria-label="#5B3CC4 · Tím AdTRUE" aria-pressed="false"></button><button type="button" class="at-color-picker__preset" style="--at-swatch: #0e7490" aria-label="#0E7490 · Xanh ngọc" aria-pressed="true"></button><button type="button" class="at-color-picker__preset" style="--at-swatch: #1b1440" aria-label="#1B1440 · Xanh đêm" aria-pressed="false"></button><button type="button" class="at-color-picker__preset" style="--at-swatch: #c92a2a" aria-label="#C92A2A · Đỏ thương hiệu" aria-pressed="false"></button><button type="button" class="at-color-picker__preset" style="--at-swatch: #2f9e44" aria-label="#2F9E44 · Xanh lá" aria-pressed="false"></button><button type="button" class="at-color-picker__preset" style="--at-swatch: #e8590c" aria-label="#E8590C · Cam" aria-pressed="false"></button></div>
+  </div>
+</div>
+<div class="at-field">
+  <label class="at-field__label" for="cp-off">Màu nền thẻ (đang khoá)</label>
+  <div class="at-color-picker at-color-picker--sm" data-at-color-picker>
+    <input class="at-color-picker__native" type="color" id="cp-off" name="card_color" value="#c92a2a" disabled>
+    <input class="at-input at-input--sm at-color-picker__input" data-at-js-only hidden aria-label="Mã màu (hex)" value="#C92A2A" maxlength="7" spellcheck="false" autocomplete="off" disabled>
+    <div class="at-color-picker__presets" role="group" aria-label="Màu gợi ý" data-at-js-only hidden><button type="button" class="at-color-picker__preset" style="--at-swatch: #5b3cc4" aria-label="#5B3CC4 · Tím AdTRUE" disabled aria-pressed="false"></button><button type="button" class="at-color-picker__preset" style="--at-swatch: #0e7490" aria-label="#0E7490 · Xanh ngọc" disabled aria-pressed="false"></button><button type="button" class="at-color-picker__preset" style="--at-swatch: #1b1440" aria-label="#1B1440 · Xanh đêm" disabled aria-pressed="false"></button><button type="button" class="at-color-picker__preset" style="--at-swatch: #c92a2a" aria-label="#C92A2A · Đỏ thương hiệu" disabled aria-pressed="true"></button><button type="button" class="at-color-picker__preset" style="--at-swatch: #2f9e44" aria-label="#2F9E44 · Xanh lá" disabled aria-pressed="false"></button><button type="button" class="at-color-picker__preset" style="--at-swatch: #e8590c" aria-label="#E8590C · Cam" disabled aria-pressed="false"></button></div>
+  </div>
+  <p class="at-field__hint">Gói Cơ bản dùng màu nền mặc định.</p>
+</div>
+<div class="at-field">
+  <label class="at-field__label" for="cp-err">Màu chữ tiêu đề</label>
+  <div class="at-color-picker at-color-picker--lg" data-at-color-picker>
+    <input class="at-color-picker__native" type="color" id="cp-err" name="title_color" value="#ffffff" aria-invalid="true" aria-describedby="cp-err-msg">
+    <input class="at-input at-input--lg at-color-picker__input" data-at-js-only hidden aria-label="Mã màu (hex)" value="#FFFFFF" maxlength="7" spellcheck="false" autocomplete="off">
+  </div>
+  <p class="at-field__error" id="cp-err-msg"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Màu trùng màu nền của layout.</p>
+</div>
+<fieldset class="at-fieldset">
+  <legend class="at-fieldset__legend">Màu viền khung phát</legend>
+  <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" name="custom_border" value="1"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Dùng màu riêng</span></label>
+  <div class="at-color-picker" data-at-color-picker>
+    <input class="at-color-picker__native" type="color" aria-label="Màu viền khung phát" name="border_color" value="#5b3cc4">
+    <input class="at-input at-color-picker__input" data-at-js-only hidden aria-label="Mã màu viền (hex)" value="#5B3CC4" maxlength="7" spellcheck="false" autocomplete="off">
+  </div>
+</fieldset>
+</div>

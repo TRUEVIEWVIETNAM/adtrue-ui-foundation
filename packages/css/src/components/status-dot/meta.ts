@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-status",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Chấm kèm chữ, cách hiện trạng thái mặc định trong bảng; gần Badge kiểu status của Ant, còn Badge của AdTRUE là pill.", "en": "A dot with text, the default way to show status in tables; close to Ant's status Badge, while the AdTRUE Badge is a pill." } },
   "noJs": "Fully static.",
   "a11y": [
     "The dot is aria-hidden; the text is the status."

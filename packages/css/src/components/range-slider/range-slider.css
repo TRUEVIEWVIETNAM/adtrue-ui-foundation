@@ -123,3 +123,21 @@
   outline: 2px solid var(--at-color-focus-ring);
   outline-offset: 2px;
 }
+/* Read-only and invalid (spec 2026-12-16-state-debt-design.md §6): read-only keeps the selection with a read-only
+   fill and a primary mark, no hover; invalid draws a danger border. Disabled wins over both. */
+.at-range-slider__input[aria-readonly="true"]:not(:disabled) {
+  cursor: default;
+}
+.at-range-slider[data-state="ready"]:has(> .at-range-slider__input[aria-readonly="true"]:not(:disabled))::before {
+  background-color: var(--at-color-bg-readonly);
+  box-shadow: inset 0 0 0 1px var(--at-color-border);
+}
+.at-range-slider__input[aria-invalid="true"]:not(:disabled) {
+  accent-color: var(--at-color-danger);
+}
+.at-range-slider[data-state="ready"] > .at-range-slider__input[aria-invalid="true"]::-webkit-slider-thumb {
+  border-color: var(--at-color-danger);
+}
+.at-range-slider[data-state="ready"] > .at-range-slider__input[aria-invalid="true"]::-moz-range-thumb {
+  border-color: var(--at-color-danger);
+}

@@ -3,6 +3,8 @@
 
 Class root: `at-bottom-nav` · group: navigation
 
+Equivalents: Ant — · Carbon — · AdTRUE only: The bottom navigation bar on phones for the operations app; Ant and Carbon have none.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Main navigation on phones: up to five links fixed to the bottom edge, hidden from 768px.
@@ -27,7 +29,7 @@ Main navigation on phones: up to five links fixed to the bottom edge, hidden fro
 ### Another item current, long badge
 
 ```html
-<nav class="at-bottom-nav" aria-label="Điều hướng chính"><a class="at-bottom-nav__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-dashboard"/></svg><span class="at-bottom-nav__label">Tổng quan</span></a><a class="at-bottom-nav__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg><span class="at-bottom-nav__label">Màn hình</span><span class="at-bottom-nav__badge">99+</span></a><a class="at-bottom-nav__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-photo-video"/></svg><span class="at-bottom-nav__label">Media</span></a><a class="at-bottom-nav__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chart-bar"/></svg><span class="at-bottom-nav__label">Báo cáo</span></a><a class="at-bottom-nav__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dots"/></svg><span class="at-bottom-nav__label">Thêm</span></a></nav>
+<nav class="at-bottom-nav" aria-label="Điều hướng chính"><a class="at-bottom-nav__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-layout-dashboard"/></svg><span class="at-bottom-nav__label">Tổng quan</span></a><a class="at-bottom-nav__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-device-desktop"/></svg><span class="at-bottom-nav__label">Màn hình</span><span class="at-bottom-nav__badge">99+</span></a><a class="at-bottom-nav__item" role="link" aria-disabled="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-photo-video"/></svg><span class="at-bottom-nav__label">Media</span></a><a class="at-bottom-nav__item" href="#" aria-current="page"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chart-bar"/></svg><span class="at-bottom-nav__label">Báo cáo</span></a><a class="at-bottom-nav__item" href="#"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-dots"/></svg><span class="at-bottom-nav__label">Thêm</span></a></nav>
 ```
 
 ### Inside the app shell
@@ -118,7 +120,7 @@ export default function Example() {
       items={[
         { href: "#", label: "Tổng quan", icon: "layout-dashboard" },
         { href: "#", label: "Màn hình", icon: "device-desktop", badge: "99+" },
-        { href: "#", label: "Media", icon: "photo-video" },
+        { role: "link", "aria-disabled": "true", label: "Media", icon: "photo-video" },
         { href: "#", label: "Báo cáo", icon: "chart-bar", current: true },
         { href: "#", label: "Thêm", icon: "dots" },
       ]}
@@ -206,13 +208,15 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## States
 
-- `aria-current` = `page`: The page the person is on.
+- **disabled**: `aria-disabled` = `true`: Cannot be used: aria-disabled="true" and no href on a link (disabled on a button); muted, not-allowed, no hover
+- **selected**: `aria-current` = `page`: The page the person is on.
 
 ## Accessibility
 
 - A <nav> with an aria-label.
 - The current item has aria-current="page"; every item has a visible label, not only an icon.
 - Items are at least 44px tall.
+- MUST: `.at-bottom-nav__item[aria-disabled="true"]` has `role` — a disabled link has role="link" (or its own role) and no href (state-debt §5) (AT-ARIA-01)
 - MUST: `.at-bottom-nav` has `aria-label` or `aria-labelledby` — bottom nav needs a name (aria-label) (AT-ARIA-01)
 
 ## Without JavaScript

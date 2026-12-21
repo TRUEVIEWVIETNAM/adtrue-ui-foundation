@@ -30,6 +30,7 @@ export default defineComponent({
     ]
   },
   "root": "at-pagination",
+  "refs": { "ant": "Pagination", "carbon": "Pagination" },
   "mantine": "core/pagination",
   "noJs": "Fully static.",
   "a11y": [
@@ -46,6 +47,7 @@ export default defineComponent({
     "summary"
   ],
   "aria": [
+    { "selector": ".at-pagination__prev[aria-disabled=\"true\"], .at-pagination__next[aria-disabled=\"true\"], .at-pagination__page[aria-disabled=\"true\"]", "requires": ["role"], "forbids": ["href"], "message": "a disabled link has role=\"link\" (or its own role) and no href (state-debt §5)" },
     {
       "selector": ".at-pagination",
       "requires": [
@@ -66,7 +68,10 @@ export default defineComponent({
     "lg",
     "start"
   ],
-  "states": [],
+  "stateExemptions": [{ "id": "disabled", "reason": {"vi": "Mũi tên ở trang đầu / cuối đã thành span aria-hidden không nhận focus (PaginationPrev / PaginationNext disabled); không có trường hợp khoá nào khác.", "en": "At the first / last page the arrow becomes an inert span aria-hidden (PaginationPrev / PaginationNext disabled); there is no other locked case."} }],
+  "states": [
+    { "id": "selected", "attr": "aria-current", "values": ["page"], "meaning": "The current page" }
+  ],
   "parents": [],
   "mistakes": [
     {

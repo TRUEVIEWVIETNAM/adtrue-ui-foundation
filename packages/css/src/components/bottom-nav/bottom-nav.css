@@ -67,3 +67,11 @@
   line-height: var(--at-space-4);
   text-align: center;
 }
+/* Disabled (spec 2026-12-16-state-debt-design.md §5): muted, not-allowed, no hover. A disabled link drops its href. */
+.at-bottom-nav__item[aria-disabled="true"] {
+  color: var(--at-color-text-subtle);
+  cursor: not-allowed;
+}
+.at-bottom-nav__item[aria-disabled="true"]:hover {
+  color: var(--at-color-text-subtle);
+}

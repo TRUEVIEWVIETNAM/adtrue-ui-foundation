@@ -3,6 +3,8 @@
 
 Class root: `at-file-card` · group: agent
 
+Equivalents: Ant — · Carbon — · AdTRUE only: A file the AI assistant made or received, shown in a message.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A file the assistant produced (Excel report, CSV, PDF): name, format, size, download button.

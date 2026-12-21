@@ -1,8 +1,9 @@
 import {
-  Card, CardBody, CardHeader, CardTitle, DescriptionDetail, DescriptionList, DescriptionRow, DescriptionTerm, DropdownMenu, Grid, MenuItem, MenuSeparator,
+  Button, Card, CardBody, CardFooter, CardHeader, CardTitle, DescriptionDetail, DescriptionList, DescriptionRow, DescriptionTerm, DropdownMenu, FormField, FormFieldHint, FormFieldLabel, Grid, Mentions, MenuItem, MenuSeparator,
   StatusDot, Tab, TabList, TabPanel, Tabs, Timeline, TimelineItem, TimelineTime, TimelineTitle,
 } from "@adtrue/react";
 import { DemoShell, Header } from "../_ui/shell";
+import { PEOPLE } from "../_ui/data";
 
 export const metadata = { title: "Vincom Bà Triệu · LED 01 · AdTRUE" };
 
@@ -57,6 +58,13 @@ export default function Page() {
                 </DescriptionList>
               </CardBody>
             </Card>
+            <form className="at-card at-grid__cell" method="post" action="detail" aria-labelledby="det-note">
+              <CardHeader><CardTitle id="det-note">Ghi chú cho đồng nghiệp</CardTitle></CardHeader>
+              <CardBody>
+                <FormField><FormFieldLabel htmlFor="det-note-text">Ghi chú</FormFieldLabel><Mentions id="det-note-text" name="note" people={PEOPLE} aria-describedby="det-note-h" /><FormFieldHint id="det-note-h">Gõ @ để nhắc đồng nghiệp; người được nhắc nhận thông báo.</FormFieldHint></FormField>
+              </CardBody>
+              <CardFooter><Button type="submit" variant="filled">Gửi ghi chú</Button></CardFooter>
+            </form>
           </Grid>
         </TabPanel>
         <TabPanel value="tab-schedule" aria-label="Lịch phát">

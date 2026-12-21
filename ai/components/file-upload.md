@@ -5,6 +5,8 @@ Class root: `at-upload` · group: input · JS behavior: `data-at-upload`
 
 Visual reference: Mantine [FileInput](https://mantine.dev/core/file-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant Upload · Carbon File uploader · Mantine FileInput. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Drop zone with type and size checks and a file list with progress.
@@ -37,6 +39,27 @@ Drop zone with type and size checks and a file list with progress.
   <p class="at-upload__error" id="up-2-err" role="alert" hidden></p>
   <ul class="at-upload__list" aria-label="File đã chọn"></ul>
 </div>
+<div class="at-upload" data-at-upload>
+  <label class="at-upload__zone" for="up-off"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-upload"/></svg><span class="at-upload__text">Tải lên đang tạm khoá</span><span class="at-upload__hint" id="up-off-hint">Mở lại khi chiến dịch kết thúc</span></label>
+  <input class="at-upload__input" id="up-off" type="file" name="files-off" disabled aria-describedby="up-off-hint up-off-err">
+  <p class="at-upload__error" id="up-off-err" role="alert" hidden></p>
+  <ul class="at-upload__list" aria-label="File đã chọn"></ul>
+</div>
+<div class="at-field">
+<div class="at-upload" data-at-upload>
+  <label class="at-upload__zone" for="up-inv"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-upload"/></svg><span class="at-upload__text">Kéo thả hợp đồng vào đây hoặc <span class="at-upload__browse">chọn file</span></span><span class="at-upload__hint" id="up-inv-hint">PDF, tối đa 10 MB</span></label>
+  <input class="at-upload__input" id="up-inv" type="file" name="contract" accept="application/pdf" required aria-invalid="true" aria-describedby="up-inv-hint up-inv-err up-inv-msg">
+  <p class="at-upload__error" id="up-inv-err" role="alert" hidden></p>
+  <ul class="at-upload__list" aria-label="File đã chọn"></ul>
+</div>
+<p class="at-field__error" id="up-inv-msg"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Cần tải lên hợp đồng đã ký (PDF).</p>
+</div>
+<div class="at-upload">
+  <label class="at-upload__zone" for="up-busy"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-upload"/></svg><span class="at-upload__text">Kéo thả file vào đây hoặc <span class="at-upload__browse">chọn file</span></span><span class="at-upload__hint" id="up-busy-hint">MP4, tối đa 50 MB</span></label>
+  <input class="at-upload__input" id="up-busy" type="file" name="files-busy" multiple aria-describedby="up-busy-hint up-busy-err">
+  <p class="at-upload__error" id="up-busy-err" role="alert" hidden></p>
+  <ul class="at-upload__list" aria-label="File đã chọn"><li class="at-upload__file" aria-busy="true"><span class="at-upload__name">banner-tet.mp4</span><span class="at-upload__size">18,4 MB</span><button class="at-icon-btn at-icon-btn--sm at-upload__remove" type="button" aria-label="Xoá banner-tet.mp4"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button><div class="at-progress" role="progressbar" aria-label="banner-tet.mp4" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 40%"><span class="at-progress__bar"></span></div></li></ul>
+</div>
 ```
 
 ## React
@@ -55,10 +78,41 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { FileUpload } from "@adtrue/react";
+import { FileUpload, FormField, FormFieldError } from "@adtrue/react";
+import { Icon } from "@adtrue/icons";
+import type { CSSProperties } from "react";
 
 export default function Example() {
-  return <FileUpload id="up-2" name="files" accept="video/mp4,image/png" maxSize={5242880} multiple hint="MP4 hoặc PNG, tối đa 5 MB" />;
+  return (
+    <>
+      <FileUpload id="up-2" name="files" accept="video/mp4,image/png" maxSize={5242880} multiple hint="MP4 hoặc PNG, tối đa 5 MB" />
+      <FileUpload id="up-off" name="files-off" text="Tải lên đang tạm khoá" hint="Mở lại khi chiến dịch kết thúc" disabled />
+      <FormField>
+        <FileUpload id="up-inv" name="contract" accept="application/pdf" required invalid aria-describedby="up-inv-msg" hint="PDF, tối đa 10 MB" text={<>Kéo thả hợp đồng vào đây hoặc <span className="at-upload__browse">chọn file</span></>} />
+        <FormFieldError id="up-inv-msg">Cần tải lên hợp đồng đã ký (PDF).</FormFieldError>
+      </FormField>
+      {/* Server-rendered while a file is still uploading: no behavior, the row comes from the server. */}
+      <div className="at-upload">
+        <label className="at-upload__zone" htmlFor="up-busy">
+          <Icon name="upload" size={24} />
+          <span className="at-upload__text">Kéo thả file vào đây hoặc <span className="at-upload__browse">chọn file</span></span>
+          <span className="at-upload__hint" id="up-busy-hint">MP4, tối đa 50 MB</span>
+        </label>
+        <input className="at-upload__input" id="up-busy" type="file" name="files-busy" multiple aria-describedby="up-busy-hint up-busy-err" />
+        <p className="at-upload__error" id="up-busy-err" role="alert" hidden />
+        <ul className="at-upload__list" aria-label="File đã chọn">
+          <li className="at-upload__file" aria-busy="true">
+            <span className="at-upload__name">banner-tet.mp4</span>
+            <span className="at-upload__size">18,4 MB</span>
+            <button className="at-icon-btn at-icon-btn--sm at-upload__remove" type="button" aria-label="Xoá banner-tet.mp4"><Icon name="x" size={16} /></button>
+            <div className="at-progress" role="progressbar" aria-label="banner-tet.mp4" aria-valuenow={40} aria-valuemin={0} aria-valuemax={100} style={{ "--at-progress": "40%" } as CSSProperties}>
+              <span className="at-progress__bar" />
+            </div>
+          </li>
+        </ul>
+      </div>
+    </>
+  );
 }
 ```
 
@@ -76,6 +130,10 @@ export default function Example() {
 | `listLabel` | `string` | no |  |
 | `onFilesChange` | `(files: File[]) => void` | no | All accepted files after each add or remove (rejected files never appear). |
 | `textProps` | `HTMLAttributes<HTMLSpanElement>` | no |  |
+| `disabled` | `boolean` | no | Disabled: the zone is muted, opens no picker and ignores drops. |
+| `required` | `boolean` | no |  |
+| `invalid` | `boolean` | no | Wrong or missing file (aria-invalid): danger border on the zone. Point aria-describedby at the at-field__error. |
+| `"aria-describedby"` | `string` | no | Extra ids added after the hint and the built-in error (e.g. an at-field__error). |
 
 ## Variants
 
@@ -84,7 +142,10 @@ export default function Example() {
 
 ## States
 
-- `data-state` = `dragover`: A file is being dragged over the zone
+- **disabled**: `disabled`: Disabled: on the input; the zone is muted, does not open the picker and ignores drops (@adtrue/js)
+- **invalid**: `aria-invalid` = `true`: Wrong or missing file: aria-invalid on the input; danger border on the drop zone, reason in at-field__error
+- **loading**: `aria-busy` = `true`: A file row still uploading: aria-busy on at-upload__file; a spinner replaces the remove button, the progress bar stays
+- **custom**: `data-state` = `dragover`: A file is being dragged over the zone
 
 ## Accessibility
 

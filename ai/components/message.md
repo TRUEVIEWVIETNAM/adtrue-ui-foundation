@@ -3,6 +3,8 @@
 
 Class root: `at-message` · group: agent
 
+Equivalents: Ant — · Carbon — · AdTRUE only: One message in the chat with the AdTRUE AI assistant.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 One message in an assistant conversation: user, assistant or system; with streaming and error states.
@@ -84,7 +86,7 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
-- `data-state` = `streaming` / `error`: streaming: the answer is still arriving (blinking caret); error: the answer failed (meta says so in text)
+- **custom**: `data-state` = `streaming` / `error`: streaming: the answer is still arriving (blinking caret); error: the answer failed (meta says so in text)
 
 ## Accessibility
 

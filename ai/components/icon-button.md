@@ -5,6 +5,8 @@ Class root: `at-icon-btn` · group: action
 
 Visual reference: Mantine [ActionIcon](https://mantine.dev/core/action-icon/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant — · Carbon — · Mantine ActionIcon · AdTRUE only: An icon-only button with a required aria-label and a full touch target; in Ant and Carbon it is a Button option.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A square, icon-only button, transparent by default.
@@ -26,7 +28,7 @@ A square, icon-only button, transparent by default.
 ### States
 
 ```html
-<div class="at-stack at-stack--row at-stack--gap-1"><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Đóng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button><button class="at-icon-btn at-icon-btn--default" type="button" aria-label="Tải xuống"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg></button><button class="at-icon-btn at-icon-btn--lg" type="button" aria-label="Xoá" disabled><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-trash"/></svg></button></div>
+<div class="at-stack at-stack--row at-stack--gap-1"><button class="at-icon-btn at-icon-btn--sm" type="button" aria-label="Đóng"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button><button class="at-icon-btn at-icon-btn--default" type="button" aria-label="Tải xuống"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg></button><button class="at-icon-btn at-icon-btn--lg" type="button" aria-label="Xoá" disabled><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-trash"/></svg></button><button class="at-icon-btn at-icon-btn--default" type="button" aria-label="Đang tải xuống" aria-busy="true"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-download"/></svg></button></div>
 ```
 
 ## React
@@ -58,6 +60,7 @@ export default function Example() {
       <IconButton label="Đóng" icon="x" size="sm" />
       <IconButton label="Tải xuống" variant="default" icon="download" />
       <IconButton label="Xoá" icon="trash" size="lg" disabled />
+      <IconButton label="Đang tải xuống" variant="default" icon="download" loading />
     </Stack>
   );
 }
@@ -72,6 +75,7 @@ export default function Example() {
 | `variant` | `"light" \| "filled" \| "outline" \| "default" \| "subtle"` | no | None: transparent with a muted icon. |
 | `color` | `ToneColor` | no | A color without a variant renders filled. |
 | `size` | `ControlSize` | no |  |
+| `loading` | `boolean` | no | Busy: aria-busy="true" shows a spinner in place of the icon; the button cannot be pressed again. |
 
 Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">` (passed to the underlying element).
 
@@ -82,7 +86,8 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">` (passed t
 
 ## States
 
-- No special states.
+- **loading**: `aria-busy` = `true`: Busy: aria-busy on the button; a spinner replaces the icon and the button cannot be pressed again; keep aria-label
+- **disabled**: `disabled`: Cannot be pressed; muted
 
 ## Accessibility
 

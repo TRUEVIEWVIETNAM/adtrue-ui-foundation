@@ -5,6 +5,8 @@ Class root: `at-hover-card` · group: feedback · JS behavior: `data-at-hover-ca
 
 Visual reference: Mantine [HoverCard](https://mantine.dev/core/hover-card/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant — · Carbon — · Mantine HoverCard · AdTRUE only: A quick preview card on hovering a screen or person name; close to Ant's hover Popover.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Extra details shown when a link is hovered or focused.

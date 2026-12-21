@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-number-input",
+  "refs": { "ant": "InputNumber", "carbon": "Number input" },
   "mantine": "core/number-input",
   "group": "input",
   "noJs": "Native <input type=\"number\"> with the browser's own spinner; the AdTRUE step buttons appear with JS.",
@@ -50,7 +51,11 @@ export default defineComponent({
     }
   ],
   "modifiers": [],
-  "states": [],
+  "states": [
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error" },
+    { "id": "readonly", "attr": "readonly", "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden" },
+    { "id": "disabled", "attr": "disabled", "meaning": "Field and step buttons cannot be used; a step button is also disabled at min / max" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

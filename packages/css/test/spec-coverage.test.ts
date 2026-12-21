@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { components } from "../src/components";
+import { STEP3_COMPONENTS } from "../src/registry/catalog";
 
 /** Spec §6 (2026-11-30-adtrue-ui-foundation-design.md) mapped to component names. "Nền" items live in tokens/icons (M1). */
 const SPEC_6 = {
@@ -29,6 +30,8 @@ const SPEC_6 = {
   cloudBatch3E: ["quick-filter", "section-nav", "swatch"],
   // Group G (spec 2026-12-15-cloud-feedback-batch3g-design.md): at-preset (pilot proposal).
   cloudBatch3G: ["preset"],
+  // Missing components from Carbon and Ant Design (spec 2026-12-17-missing-components-design.md), added batch by batch.
+  step3: [...STEP3_COMPONENTS],
   agent: ["message", "prose", "code-block", "tool-call", "attachment", "file-card", "proposal", "suggestions", "feedback", "composer", "conversation-list", "chat"],
 };
 

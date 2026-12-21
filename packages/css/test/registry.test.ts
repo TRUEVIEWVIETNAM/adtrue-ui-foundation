@@ -24,6 +24,11 @@ describe("component registry", () => {
     expect(folders.sort()).toEqual([...names].sort());
   });
 
+  it("validateRegistry needs both languages in deprecatedComponent (spec 2026-12-18-own-components-review §3.2)", () => {
+    const c = { ...components.find((x) => x.name === "result")!, deprecatedComponent: { since: "1.19.0", use: { vi: "dùng x", en: "" }, map: {} } };
+    expect(validateRegistry([c], css, readExample).join("\n")).toContain("deprecatedComponent");
+  });
+
   it("validateRegistry reports no errors", () => {
     expect(validateRegistry(components, css, readExample)).toEqual([]);
   });
@@ -53,9 +58,32 @@ describe("component registry", () => {
       for (const ex of c.examples) {
         const file = join(src, c.name, "examples", ex.file);
         expect(existsSync(file), file).toBe(true);
-        expect(scanFile(file, readFileSync(file, "utf8")), file).toEqual([]);
+        // A deprecated component's own examples keep their old markup (spec 2026-12-18-own-components-review §3.2).
+        const found = scanFile(file, readFileSync(file, "utf8")).filter((x) => !(c.deprecatedComponent && x.ruleId === "AT-DEPRECATED-01"));
+        expect(found, file).toEqual([]);
       }
     }
+  });
+
+  it("satisfies() fails when a forbidden attribute is present (state-debt §5)", () => {
+    const { document } = parseHTML('<a class="x" href="/x" aria-disabled="true">X</a><a class="y" aria-disabled="true">Y</a>');
+    expect(satisfies(document.querySelector(".x")!, [], ["href"])).toBe(false);
+    expect(satisfies(document.querySelector(".y")!, [], ["href"])).toBe(true);
+    expect(satisfies(document.querySelector(".x")!, ["href"])).toBe(true);
+  });
+
+  it("disabled navigation links have no href (state-debt §5)", () => {
+    const want = ["sidebar__item", "sidebar__subitem", "quick-filter__item", "section-nav__link", "tabs__tab", "bottom-nav__item", "pagination__prev", "pagination__next", "pagination__page", "menu__item"];
+    const rules = components.flatMap((c) => c.aria.filter((r) => r.forbids?.includes("href")).map((r) => r.selector));
+    for (const w of want) expect(rules.some((s) => s.includes(`.at-${w}[aria-disabled="true"]`)), w).toBe(true);
+  });
+
+  it("aria-readonly goes on the radio group, not on a radio (state-debt §6)", () => {
+    const rules = components.flatMap((c) => c.aria);
+    const { document } = parseHTML('<fieldset class="at-radio__group"><input class="at-radio__input" type="radio" aria-readonly="true"></fieldset><fieldset class="at-radio__group" aria-readonly="true"></fieldset>');
+    const bad = (el: Element) => rules.some((r) => el.matches(r.selector) && !satisfies(el, r.requires, r.forbids));
+    expect(bad(document.querySelector(".at-radio__input")!)).toBe(true);
+    expect(bad(document.querySelector('.at-radio__group[aria-readonly]')!)).toBe(true);
   });
 
   it("every example satisfies its aria requirements", () => {
@@ -64,7 +92,7 @@ describe("component registry", () => {
         const { document } = parseHTML(`<!doctype html><html><body>${readExample(c.name, ex.file)}</body></html>`);
         for (const req of c.aria) {
           for (const el of document.querySelectorAll(req.selector)) {
-            expect(satisfies(el, req.requires), `${c.name}/${ex.file}: ${req.message}`).toBe(true);
+            expect(satisfies(el, req.requires, req.forbids), `${c.name}/${ex.file}: ${req.message}`).toBe(true);
           }
         }
       }

@@ -5,6 +5,8 @@ Class root: `at-table` · group: data · JS behavior: `data-at-table`
 
 Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant Table / Table (expandable rows) / Table (column settings) / Table (summary row) · Carbon Data table / Structured list · Mantine Table. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 14px table with sorting, row selection and column toggles; becomes cards on phones.
@@ -88,6 +90,30 @@ Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; b
 <tbody>
 <tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Vincom Bà Triệu · LED 01" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Màn hình" data-col="name" data-sort-value="Vincom Bà Triệu · LED 01"><span>Vincom Bà Triệu · LED 01</span></td><td data-label="Nhóm" data-col="group">Hà Nội</td><td data-label="Trạng thái" data-col="status"><span class="at-status at-status--success"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Online</span></span></td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="1204">1.204</td><td class="at-table__actions" data-label="Thao tác"><a href="#">Xem</a></td></tr><tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Aeon Tân Phú · Kiosk 03" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Màn hình" data-col="name" data-sort-value="Aeon Tân Phú · Kiosk 03"><span>Aeon Tân Phú · Kiosk 03</span></td><td data-label="Nhóm" data-col="group">TP.HCM</td><td data-label="Trạng thái" data-col="status"><span class="at-status at-status--danger"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Offline 3 giờ</span></span></td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="0">0</td><td class="at-table__actions" data-label="Thao tác"><a href="#">Xem</a></td></tr><tr><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Big C Đà Nẵng · LCD 12" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Màn hình" data-col="name" data-sort-value="Big C Đà Nẵng · LCD 12"><span>Big C Đà Nẵng · LCD 12</span></td><td data-label="Nhóm" data-col="group">Miền Trung</td><td data-label="Trạng thái" data-col="status"><span class="at-status at-status--warning"><span class="at-status__dot" aria-hidden="true"></span><span class="at-status__text">Lỗi file</span></span></td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="87">87</td><td class="at-table__actions" data-label="Thao tác"><a href="#">Xem</a></td></tr>
 </tbody>
+</table>
+</div>
+<div class="at-prose"><h3>Rỗng</h3></div>
+<div class="at-table-wrap" data-at-table>
+<table class="at-table">
+<caption class="at-sr-only">Chiến dịch đang chạy</caption>
+<thead><tr><th scope="col">Chiến dịch</th><th scope="col">Trạng thái</th><th scope="col" class="at-table__num">Lượt phát</th></tr></thead>
+<tbody><tr><td class="at-table__empty" colspan="3"><div class="at-empty"><p class="at-empty__title">Chưa có chiến dịch nào đang chạy</p><p class="at-empty__text">Chiến dịch sẽ hiện ở đây khi đến giờ phát.</p></div></td></tr></tbody>
+</table>
+</div>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<div class="at-table-wrap" data-at-table>
+<table class="at-table" aria-busy="true">
+<caption class="at-sr-only">Chiến dịch đang chạy (đang tải)</caption>
+<thead><tr><th scope="col">Chiến dịch</th><th scope="col">Trạng thái</th><th scope="col" class="at-table__num">Lượt phát</th></tr></thead>
+<tbody><tr><td data-label="Chiến dịch"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td data-label="Trạng thái"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td class="at-table__num" data-label="Lượt phát"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td></tr><tr><td data-label="Chiến dịch"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td data-label="Trạng thái"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td class="at-table__num" data-label="Lượt phát"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td></tr><tr><td data-label="Chiến dịch"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td data-label="Trạng thái"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td><td class="at-table__num" data-label="Lượt phát"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></td></tr></tbody>
+</table>
+</div>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<div class="at-table-wrap" data-at-table>
+<table class="at-table">
+<caption class="at-sr-only">Chiến dịch đang chạy (lỗi tải)</caption>
+<thead><tr><th scope="col">Chiến dịch</th><th scope="col">Trạng thái</th><th scope="col" class="at-table__num">Lượt phát</th></tr></thead>
+<tbody><tr><td class="at-table__empty" colspan="3"><div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được danh sách chiến dịch</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div></td></tr></tbody>
 </table>
 </div>
 ```
@@ -175,9 +201,123 @@ Visual reference: Mantine [Table](https://mantine.dev/core/table/) (look only; b
 </div>
 ```
 
+### Summary row
+
+```html
+<div class="at-table-wrap" data-at-table>
+<div class="at-table__toolbar" hidden data-at-js-only>
+  <fieldset class="at-table__columns"><legend class="at-sr-only">Hiện cột</legend>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked data-at-col-toggle="code"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Mã</span></label>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked data-at-col-toggle="plays"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Lượt phát</span></label>
+  </fieldset>
+</div>
+<table class="at-table at-table--sticky-header">
+<caption class="at-sr-only">Lượt phát theo chiến dịch, tháng 11/2026</caption>
+<thead><tr>
+<th scope="col" data-col="code">Mã</th>
+<th scope="col" data-col="name">Chiến dịch</th>
+<th scope="col" class="at-table__num" data-col="screens">Màn hình</th>
+<th scope="col" class="at-table__num" data-col="plays">Lượt phát</th>
+<th scope="col" class="at-table__num" data-col="rate">Tỉ lệ phát đúng</th>
+</tr></thead>
+<tbody>
+<tr><td data-label="Mã" data-col="code">KM-TET</td><td data-label="Chiến dịch" data-col="name">Khuyến mãi Tết</td><td class="at-table__num" data-label="Màn hình" data-col="screens">18</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">24.800</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">98,2%</td></tr>
+<tr><td data-label="Mã" data-col="code">TB-NB</td><td data-label="Chiến dịch" data-col="name">Thông báo nội bộ</td><td class="at-table__num" data-label="Màn hình" data-col="screens">43</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">9.120</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">99,6%</td></tr>
+<tr><td data-label="Mã" data-col="code">QC-VIN</td><td data-label="Chiến dịch" data-col="name">Quảng cáo Vinamilk</td><td class="at-table__num" data-label="Màn hình" data-col="screens">12</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">15.430</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">97,4%</td></tr>
+<tr><td data-label="Mã" data-col="code">QC-HL</td><td data-label="Chiến dịch" data-col="name">Quảng cáo Highlands</td><td class="at-table__num" data-label="Màn hình" data-col="screens">9</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">7.210</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">96,8%</td></tr>
+<tr><td data-label="Mã" data-col="code">SK-8-3</td><td data-label="Chiến dịch" data-col="name">Sự kiện 8/3</td><td class="at-table__num" data-label="Màn hình" data-col="screens">6</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">3.380</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">99,1%</td></tr>
+<tr><td data-label="Mã" data-col="code">QC-TPB</td><td data-label="Chiến dịch" data-col="name">Quảng cáo TPBank</td><td class="at-table__num" data-label="Màn hình" data-col="screens">14</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">11.960</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">98,7%</td></tr>
+<tr><td data-label="Mã" data-col="code">HD-AT</td><td data-label="Chiến dịch" data-col="name">Hướng dẫn an toàn</td><td class="at-table__num" data-label="Màn hình" data-col="screens">43</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">6.450</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">100%</td></tr>
+<tr><td data-label="Mã" data-col="code">QC-GRAB</td><td data-label="Chiến dịch" data-col="name">Quảng cáo Grab</td><td class="at-table__num" data-label="Màn hình" data-col="screens">10</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">8.840</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">97,9%</td></tr>
+</tbody>
+<tfoot class="at-table__summary">
+<tr><th scope="row" data-label="Tổng" data-col="code">Tổng</th><td data-label="Chiến dịch" data-col="name">8 chiến dịch</td><td class="at-table__num" data-label="Màn hình" data-col="screens">43</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">87.190</td><td class="at-table__num" data-label="Tỉ lệ phát đúng" data-col="rate">98,4%</td></tr>
+</tfoot>
+</table>
+</div>
+```
+
+### Expandable rows
+
+```html
+<div class="at-table-wrap" data-at-table data-at-sort="client">
+<div class="at-table__bulk" hidden data-at-js-only><span>Đã chọn <span class="at-table__bulk-count">0</span></span><button class="at-btn at-btn--sm at-btn--light" type="button">Tạm dừng</button></div>
+<table class="at-table">
+<caption class="at-sr-only">Chiến dịch đang chạy</caption>
+<thead><tr>
+<th scope="col" class="at-table__select"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn tất cả" data-at-select-all><span class="at-checkbox__box"></span></label></th>
+<th scope="col"><span class="at-sr-only">Chi tiết</span></th>
+<th scope="col" data-col="name" aria-sort="none"><a class="at-table__sort" href="?sort=name">Chiến dịch<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter"/></svg></a></th>
+<th scope="col" class="at-table__num" data-col="screens">Màn hình</th>
+<th scope="col" class="at-table__num" data-col="plays" aria-sort="none"><a class="at-table__sort" href="?sort=plays">Lượt phát<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-filter"/></svg></a></th>
+</tr></thead>
+<tbody>
+<tr id="cp-tet"><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Khuyến mãi Tết" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Chi tiết"><button class="at-table__expand" type="button" aria-expanded="false" aria-controls="cp-tet-detail" aria-label="Lịch phát của Khuyến mãi Tết" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></button></td><td data-label="Chiến dịch" data-col="name">Khuyến mãi Tết</td><td class="at-table__num" data-label="Màn hình" data-col="screens">18</td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="24800">24.800</td></tr>
+<tr class="at-table__detail" id="cp-tet-detail" data-detail-for="cp-tet"><td colspan="5"><ul class="at-list" aria-label="Lịch phát của Khuyến mãi Tết"><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Vincom Bà Triệu · LED 01</span><span class="at-list__meta">08:00–22:00 · 1.420 lượt</span></div></li><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Royal City · LED 04</span><span class="at-list__meta">09:00–21:00 · 1.180 lượt</span></div></li></ul></td></tr>
+<tr id="cp-vin"><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Quảng cáo Vinamilk" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Chi tiết"><button class="at-table__expand" type="button" aria-expanded="true" aria-controls="cp-vin-detail" aria-label="Lịch phát của Quảng cáo Vinamilk" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></button></td><td data-label="Chiến dịch" data-col="name">Quảng cáo Vinamilk</td><td class="at-table__num" data-label="Màn hình" data-col="screens">12</td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="15430">15.430</td></tr>
+<tr class="at-table__detail" id="cp-vin-detail" data-detail-for="cp-vin"><td colspan="5"><ul class="at-list" aria-label="Lịch phát của Quảng cáo Vinamilk"><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Aeon Long Biên · Kiosk 02</span><span class="at-list__meta">10:00–20:00 · 860 lượt</span></div></li><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Big C Thăng Long · LCD 07</span><span class="at-list__meta">08:00–22:00 · 1.050 lượt</span></div></li></ul></td></tr>
+<tr id="cp-nb"><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Thông báo nội bộ" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Chi tiết"><button class="at-table__expand" type="button" aria-expanded="false" aria-controls="cp-nb-detail" aria-label="Lịch phát của Thông báo nội bộ" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></button></td><td data-label="Chiến dịch" data-col="name">Thông báo nội bộ</td><td class="at-table__num" data-label="Màn hình" data-col="screens">43</td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="9120">9.120</td></tr>
+<tr class="at-table__detail" id="cp-nb-detail" data-detail-for="cp-nb"><td colspan="5"><ul class="at-list" aria-label="Lịch phát của Thông báo nội bộ"><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Tất cả màn hình</span><span class="at-list__meta">07:30–08:00 · 9.120 lượt</span></div></li></ul></td></tr>
+<tr id="cp-grab"><td class="at-table__select" data-label="Chọn"><label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" aria-label="Chọn Quảng cáo Grab" data-at-select-row><span class="at-checkbox__box"></span></label></td><td data-label="Chi tiết"><button class="at-table__expand" type="button" aria-expanded="false" aria-controls="cp-grab-detail" aria-label="Lịch phát của Quảng cáo Grab" data-at-js-only hidden><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-right"/></svg></button></td><td data-label="Chiến dịch" data-col="name">Quảng cáo Grab</td><td class="at-table__num" data-label="Màn hình" data-col="screens">10</td><td class="at-table__num" data-label="Lượt phát" data-col="plays" data-sort-value="8840">8.840</td></tr>
+<tr class="at-table__detail" id="cp-grab-detail" data-detail-for="cp-grab"><td colspan="5"><ul class="at-list" aria-label="Lịch phát của Quảng cáo Grab"><li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Vincom Đồng Khởi · LED 02</span><span class="at-list__meta">11:00–14:00 · 640 lượt</span></div></li></ul></td></tr>
+</tbody>
+</table>
+</div>
+```
+
+### Resizable and saved columns
+
+```html
+<div class="at-table-wrap" data-at-table data-at-persist="campaigns">
+<div class="at-table__toolbar" hidden data-at-js-only>
+  <fieldset class="at-table__columns"><legend class="at-sr-only">Hiện cột</legend>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked data-at-col-toggle="code"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Mã</span></label>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked disabled data-at-col-toggle="name"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Chiến dịch</span></label>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked data-at-col-toggle="screens"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Màn hình</span></label>
+    <label class="at-checkbox"><input class="at-checkbox__input" type="checkbox" checked data-at-col-toggle="plays"><span class="at-checkbox__box"></span><span class="at-checkbox__label">Lượt phát</span></label>
+  </fieldset>
+  <button class="at-btn at-btn--subtle at-btn--sm" type="button" data-at-col-reset>Đặt lại cột</button>
+</div>
+<table class="at-table at-table--resizable">
+<caption class="at-sr-only">Chiến dịch đang chạy</caption>
+<thead><tr>
+<th scope="col" data-col="code">Mã</th>
+<th scope="col" data-col="name">Chiến dịch</th>
+<th scope="col" class="at-table__num" data-col="screens">Màn hình</th>
+<th scope="col" class="at-table__num" data-col="plays">Lượt phát</th>
+</tr></thead>
+<tbody>
+<tr><td data-label="Mã" data-col="code">KM-TET</td><td data-label="Chiến dịch" data-col="name">Khuyến mãi Tết</td><td class="at-table__num" data-label="Màn hình" data-col="screens">18</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">24.800</td></tr>
+<tr><td data-label="Mã" data-col="code">TB-NB</td><td data-label="Chiến dịch" data-col="name">Thông báo nội bộ</td><td class="at-table__num" data-label="Màn hình" data-col="screens">43</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">9.120</td></tr>
+<tr><td data-label="Mã" data-col="code">QC-VIN</td><td data-label="Chiến dịch" data-col="name">Quảng cáo Vinamilk</td><td class="at-table__num" data-label="Màn hình" data-col="screens">12</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">15.430</td></tr>
+<tr><td data-label="Mã" data-col="code">QC-GRAB</td><td data-label="Chiến dịch" data-col="name">Quảng cáo Grab</td><td class="at-table__num" data-label="Màn hình" data-col="screens">10</td><td class="at-table__num" data-label="Lượt phát" data-col="plays">8.840</td></tr>
+</tbody>
+</table>
+</div>
+```
+
+### Pick one row (structured list)
+
+```html
+<form class="at-stack" method="post" action="#">
+<div class="at-table-wrap">
+<table class="at-table at-table--choice">
+  <caption>Chọn gói phát</caption>
+  <thead><tr><th scope="col" class="at-table__choice"><span class="at-sr-only">Chọn</span></th><th scope="col">Gói</th><th scope="col" class="at-table__num">Số màn hình</th><th scope="col" class="at-table__num">Dung lượng</th><th scope="col" class="at-table__num">Giá mỗi tháng</th><th scope="col"><span class="at-sr-only">Chi tiết</span></th></tr></thead>
+  <tbody>
+    <tr><td class="at-table__choice" data-label="Chọn"><label class="at-radio"><input class="at-radio__input" type="radio" name="plan" value="basic" aria-label="Cơ bản" checked><span class="at-radio__box"></span></label></td><td data-label="Gói">Cơ bản</td><td data-label="Số màn hình" class="at-table__num">10</td><td data-label="Dung lượng" class="at-table__num">20 GB</td><td data-label="Giá mỗi tháng" class="at-table__num">1.500.000 ₫</td><td data-label="Chi tiết"><a class="at-link" href="#">Xem chi tiết</a></td></tr>
+    <tr><td class="at-table__choice" data-label="Chọn"><label class="at-radio"><input class="at-radio__input" type="radio" name="plan" value="standard" aria-label="Tiêu chuẩn"><span class="at-radio__box"></span></label></td><td data-label="Gói">Tiêu chuẩn</td><td data-label="Số màn hình" class="at-table__num">50</td><td data-label="Dung lượng" class="at-table__num">100 GB</td><td data-label="Giá mỗi tháng" class="at-table__num">6.000.000 ₫</td><td data-label="Chi tiết"><a class="at-link" href="#">Xem chi tiết</a></td></tr>
+    <tr><td class="at-table__choice" data-label="Chọn"><label class="at-radio"><input class="at-radio__input" type="radio" name="plan" value="enterprise" aria-label="Doanh nghiệp"><span class="at-radio__box"></span></label></td><td data-label="Gói">Doanh nghiệp</td><td data-label="Số màn hình" class="at-table__num">200</td><td data-label="Dung lượng" class="at-table__num">500 GB</td><td data-label="Giá mỗi tháng" class="at-table__num">20.000.000 ₫</td><td data-label="Chi tiết"><a class="at-link" href="#">Xem chi tiết</a></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="at-form-actions"><button class="at-btn at-btn--filled" type="submit">Đổi gói</button></div>
+</form>
+```
+
 ## React
 
-Import from `@adtrue/react`: `DataTable`, `Table`, `TableCaption`, `TableHead`, `TableBody`, `TableRow`, `TableToolbar`, `TableBulkCount`, `TableBulk`, `TableColumns`, `TableColumnToggle`, `TableHeaderCell`, `TableCell`, `TableSelectAll`, `TableSelectRow`, `TableSub`.
+Import from `@adtrue/react`: `DataTable`, `Table`, `TableCaption`, `TableHead`, `TableBody`, `TableRow`, `TableToolbar`, `TableBulkCount`, `TableBulk`, `TableColumns`, `TableColumnToggle`, `TableColumnsReset`, `TableHeaderCell`, `TableCell`, `TableSelectAll`, `TableSelectRow`, `TableSub`, `TableSummary`, `TableExpandCell`, `TableDetailRow`, `TableChoiceCell`.
 Client component (`"use client"`): it attaches the `table` behavior from @adtrue/js on mount and removes it on unmount. Use it from Server Components freely; only event-handler props need a client parent.
 
 ```tsx
@@ -277,10 +417,31 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Button, DataTable, StatusDot, Table, TableBody, TableBulk, TableBulkCount, TableCaption, TableCell, TableColumnToggle, TableColumns, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableToolbar } from "@adtrue/react";
+import { Button, DataTable, EmptyState, Prose, Skeleton, StatusDot, Table, TableBody, TableBulk, TableBulkCount, TableCaption, TableCell, TableColumnToggle, TableColumns, TableHead, TableHeaderCell, TableRow, TableSelectAll, TableSelectRow, TableToolbar } from "@adtrue/react";
+import type { ReactNode } from "react";
+import { LoadError } from "../_shared/data-states";
+
+function States({ caption, busy, children }: { caption: string; busy?: boolean; children: ReactNode }) {
+  return (
+    <DataTable>
+      <Table aria-busy={busy || undefined}>
+        <TableCaption className="at-sr-only">{caption}</TableCaption>
+        <TableHead>
+          <TableRow>
+            <TableHeaderCell>Chiến dịch</TableHeaderCell>
+            <TableHeaderCell>Trạng thái</TableHeaderCell>
+            <TableHeaderCell kind="num">Lượt phát</TableHeaderCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>{children}</TableBody>
+      </Table>
+    </DataTable>
+  );
+}
 
 export default function Example() {
   return (
+    <>
     <DataTable>
       <TableToolbar>
         <TableColumns legend="Hiện cột"><TableColumnToggle column="plays" label="Lượt phát" /></TableColumns>
@@ -326,6 +487,25 @@ export default function Example() {
         </TableBody>
       </Table>
     </DataTable>
+    <Prose><h3>Rỗng</h3></Prose>
+    <States caption="Chiến dịch đang chạy">
+      <TableRow><TableCell kind="empty" colSpan={3}><EmptyState title="Chưa có chiến dịch nào đang chạy" description="Chiến dịch sẽ hiện ở đây khi đến giờ phát." /></TableCell></TableRow>
+    </States>
+    <Prose><h3>Đang tải</h3></Prose>
+    <States caption="Chiến dịch đang chạy (đang tải)" busy>
+      {[0, 1, 2].map((i) => (
+        <TableRow key={i}>
+          <TableCell label="Chiến dịch"><Skeleton variant="text" /></TableCell>
+          <TableCell label="Trạng thái"><Skeleton variant="text" /></TableCell>
+          <TableCell kind="num" label="Lượt phát"><Skeleton variant="text" /></TableCell>
+        </TableRow>
+      ))}
+    </States>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <States caption="Chiến dịch đang chạy (lỗi tải)">
+      <TableRow><TableCell kind="empty" colSpan={3}><LoadError title="Không tải được danh sách chiến dịch">Kiểm tra kết nối rồi thử lại.</LoadError></TableCell></TableRow>
+    </States>
+    </>
   );
 }
 ```
@@ -501,6 +681,249 @@ export default function Example() {
 }
 ```
 
+### Summary row (React)
+
+```tsx
+import { DataTable, Table, TableCell, TableColumns, TableColumnToggle, TableHeaderCell, TableSummary, TableToolbar } from "@adtrue/react";
+
+const rows = [
+  ["KM-TET", "Khuyến mãi Tết", 18, 24800, "98,2%"],
+  ["TB-NB", "Thông báo nội bộ", 43, 9120, "99,6%"],
+  ["QC-VIN", "Quảng cáo Vinamilk", 12, 15430, "97,4%"],
+  ["QC-HL", "Quảng cáo Highlands", 9, 7210, "96,8%"],
+  ["SK-8-3", "Sự kiện 8/3", 6, 3380, "99,1%"],
+  ["QC-TPB", "Quảng cáo TPBank", 14, 11960, "98,7%"],
+  ["HD-AT", "Hướng dẫn an toàn", 43, 6450, "100%"],
+  ["QC-GRAB", "Quảng cáo Grab", 10, 8840, "97,9%"],
+] as const;
+const fmt = (n: number) => n.toLocaleString("vi-VN");
+const total = rows.reduce((t, r) => t + r[3], 0);
+
+export default function Example() {
+  return (
+    <DataTable>
+      <TableToolbar hidden data-at-js-only="">
+        <TableColumns legend="Hiện cột">
+          <TableColumnToggle column="code" label="Mã" />
+          <TableColumnToggle column="plays" label="Lượt phát" />
+        </TableColumns>
+      </TableToolbar>
+      <Table stickyHeader>
+        <caption className="at-sr-only">Lượt phát theo chiến dịch, tháng 11/2026</caption>
+        <thead>
+          <tr>
+            <TableHeaderCell column="code">Mã</TableHeaderCell>
+            <TableHeaderCell column="name">Chiến dịch</TableHeaderCell>
+            <TableHeaderCell column="screens" kind="num">Màn hình</TableHeaderCell>
+            <TableHeaderCell column="plays" kind="num">Lượt phát</TableHeaderCell>
+            <TableHeaderCell column="rate" kind="num">Tỉ lệ phát đúng</TableHeaderCell>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([code, name, screens, plays, rate]) => (
+            <tr key={code}>
+              <TableCell label="Mã" column="code">{code}</TableCell>
+              <TableCell label="Chiến dịch" column="name">{name}</TableCell>
+              <TableCell label="Màn hình" column="screens" kind="num">{screens}</TableCell>
+              <TableCell label="Lượt phát" column="plays" kind="num">{fmt(plays)}</TableCell>
+              <TableCell label="Tỉ lệ phát đúng" column="rate" kind="num">{rate}</TableCell>
+            </tr>
+          ))}
+        </tbody>
+        <TableSummary>
+          <tr>
+            <th scope="row" data-label="Tổng" data-col="code">Tổng</th>
+            <TableCell label="Chiến dịch" column="name">8 chiến dịch</TableCell>
+            <TableCell label="Màn hình" column="screens" kind="num">43</TableCell>
+            <TableCell label="Lượt phát" column="plays" kind="num">{fmt(total)}</TableCell>
+            <TableCell label="Tỉ lệ phát đúng" column="rate" kind="num">98,4%</TableCell>
+          </tr>
+        </TableSummary>
+      </Table>
+    </DataTable>
+  );
+}
+```
+
+### Expandable rows (React)
+
+```tsx
+import { Button, DataTable, Table, TableBulk, TableBulkCount, TableCell, TableDetailRow, TableExpandCell, TableHeaderCell, TableSelectAll, TableSelectRow } from "@adtrue/react";
+import { Fragment } from "react";
+
+const campaigns = [
+  { id: "cp-tet", name: "Khuyến mãi Tết", screens: 18, plays: 24800, schedule: [["Vincom Bà Triệu · LED 01", "08:00–22:00", "1.420"], ["Royal City · LED 04", "09:00–21:00", "1.180"]] },
+  { id: "cp-vin", name: "Quảng cáo Vinamilk", screens: 12, plays: 15430, open: true, schedule: [["Aeon Long Biên · Kiosk 02", "10:00–20:00", "860"], ["Big C Thăng Long · LCD 07", "08:00–22:00", "1.050"]] },
+  { id: "cp-nb", name: "Thông báo nội bộ", screens: 43, plays: 9120, schedule: [["Tất cả màn hình", "07:30–08:00", "9.120"]] },
+  { id: "cp-grab", name: "Quảng cáo Grab", screens: 10, plays: 8840, schedule: [["Vincom Đồng Khởi · LED 02", "11:00–14:00", "640"]] },
+];
+const fmt = (n: number) => n.toLocaleString("vi-VN");
+
+export default function Example() {
+  return (
+    <DataTable clientSort>
+      <TableBulk><span>Đã chọn <TableBulkCount>0</TableBulkCount></span><Button size="sm" variant="light">Tạm dừng</Button></TableBulk>
+      <Table>
+        <caption className="at-sr-only">Chiến dịch đang chạy</caption>
+        <thead>
+          <tr>
+            <TableHeaderCell kind="select"><TableSelectAll label="Chọn tất cả" /></TableHeaderCell>
+            <TableHeaderCell><span className="at-sr-only">Chi tiết</span></TableHeaderCell>
+            <TableHeaderCell column="name" sort="none" sortHref="?sort=name">Chiến dịch</TableHeaderCell>
+            <TableHeaderCell column="screens" kind="num">Màn hình</TableHeaderCell>
+            <TableHeaderCell column="plays" kind="num" sort="none" sortHref="?sort=plays">Lượt phát</TableHeaderCell>
+          </tr>
+        </thead>
+        <tbody>
+          {campaigns.map((c) => (
+            <Fragment key={c.id}>
+              <tr id={c.id}>
+                <TableCell kind="select" label="Chọn"><TableSelectRow label={`Chọn ${c.name}`} /></TableCell>
+                <TableExpandCell controls={`${c.id}-detail`} label={`Lịch phát của ${c.name}`} defaultExpanded={c.open} />
+                <TableCell label="Chiến dịch" column="name">{c.name}</TableCell>
+                <TableCell label="Màn hình" column="screens" kind="num">{c.screens}</TableCell>
+                <TableCell label="Lượt phát" column="plays" kind="num" sortValue={c.plays}>{fmt(c.plays)}</TableCell>
+              </tr>
+              <TableDetailRow id={`${c.id}-detail`} for={c.id} colSpan={5}>
+                <ul className="at-list" aria-label={`Lịch phát của ${c.name}`}>
+                  {c.schedule.map(([screen, time, plays]) => (
+                    <li className="at-list__item" key={screen}>
+                      <div className="at-list__body"><span className="at-list__title">{screen}</span><span className="at-list__meta">{time} · {plays} lượt</span></div>
+                    </li>
+                  ))}
+                </ul>
+              </TableDetailRow>
+            </Fragment>
+          ))}
+        </tbody>
+      </Table>
+    </DataTable>
+  );
+}
+```
+
+### Resizable and saved columns (React)
+
+```tsx
+import { DataTable, Table, TableCell, TableColumns, TableColumnsReset, TableColumnToggle, TableHeaderCell, TableToolbar } from "@adtrue/react";
+
+const rows = [
+  ["KM-TET", "Khuyến mãi Tết", 18, 24800],
+  ["TB-NB", "Thông báo nội bộ", 43, 9120],
+  ["QC-VIN", "Quảng cáo Vinamilk", 12, 15430],
+  ["QC-GRAB", "Quảng cáo Grab", 10, 8840],
+] as const;
+const fmt = (n: number) => n.toLocaleString("vi-VN");
+
+export default function Example() {
+  return (
+    <DataTable persist="campaigns">
+      <TableToolbar hidden data-at-js-only="">
+        <TableColumns legend="Hiện cột">
+          <TableColumnToggle column="code" label="Mã" />
+          <TableColumnToggle column="name" label="Chiến dịch" required />
+          <TableColumnToggle column="screens" label="Màn hình" />
+          <TableColumnToggle column="plays" label="Lượt phát" />
+        </TableColumns>
+        <TableColumnsReset label="Đặt lại cột" />
+      </TableToolbar>
+      <Table resizable>
+        <caption className="at-sr-only">Chiến dịch đang chạy</caption>
+        <thead>
+          <tr>
+            <TableHeaderCell column="code">Mã</TableHeaderCell>
+            <TableHeaderCell column="name">Chiến dịch</TableHeaderCell>
+            <TableHeaderCell column="screens" kind="num">Màn hình</TableHeaderCell>
+            <TableHeaderCell column="plays" kind="num">Lượt phát</TableHeaderCell>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([code, name, screens, plays]) => (
+            <tr key={code}>
+              <TableCell label="Mã" column="code">{code}</TableCell>
+              <TableCell label="Chiến dịch" column="name">{name}</TableCell>
+              <TableCell label="Màn hình" column="screens" kind="num">{screens}</TableCell>
+              <TableCell label="Lượt phát" column="plays" kind="num">{fmt(plays)}</TableCell>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+    </DataTable>
+  );
+}
+```
+
+### Pick one row (structured list) (React)
+
+```tsx
+import { Button, FormActions, Link, Table, TableBody, TableCaption, TableCell, TableChoiceCell, TableHead, TableHeaderCell, TableRow } from "@adtrue/react";
+
+const plans = [
+  { value: "basic", name: "Cơ bản", screens: 10, storage: "20 GB", price: "1.500.000 ₫" },
+  { value: "standard", name: "Tiêu chuẩn", screens: 50, storage: "100 GB", price: "6.000.000 ₫" },
+  { value: "enterprise", name: "Doanh nghiệp", screens: 200, storage: "500 GB", price: "20.000.000 ₫" },
+];
+
+export default function Example() {
+  return (
+    <form className="at-stack" method="post" action="#">
+      <div className="at-table-wrap">
+        <Table choice>
+          <TableCaption>Chọn gói phát</TableCaption>
+          <TableHead>
+            <TableRow>
+              <TableHeaderCell kind="choice"><span className="at-sr-only">Chọn</span></TableHeaderCell>
+              <TableHeaderCell>Gói</TableHeaderCell>
+              <TableHeaderCell kind="num">Số màn hình</TableHeaderCell>
+              <TableHeaderCell kind="num">Dung lượng</TableHeaderCell>
+              <TableHeaderCell kind="num">Giá mỗi tháng</TableHeaderCell>
+              <TableHeaderCell><span className="at-sr-only">Chi tiết</span></TableHeaderCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {plans.map((p, i) => (
+              <TableRow key={p.value}>
+                <TableChoiceCell name="plan" value={p.value} label={p.name} defaultChecked={i === 0} />
+                <TableCell label="Gói">{p.name}</TableCell>
+                <TableCell label="Số màn hình" kind="num">{p.screens}</TableCell>
+                <TableCell label="Dung lượng" kind="num">{p.storage}</TableCell>
+                <TableCell label="Giá mỗi tháng" kind="num">{p.price}</TableCell>
+                <TableCell label="Chi tiết"><Link href="#">Xem chi tiết</Link></TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+      <FormActions><Button variant="filled" type="submit">Đổi gói</Button></FormActions>
+    </form>
+  );
+}
+```
+
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
+  );
+}
+```
+
 ### Props of `Table`
 
 | Prop | Type | Required | Description |
@@ -510,29 +933,39 @@ export default function Example() {
 | `stickyHeader` | `boolean` | no | Header row stays at the top while the table scrolls. |
 | `stickyFirstCol` | `boolean` | no | First column (and the select column before it) stays while the table scrolls sideways (768px and up). |
 | `stickyLastCol` | `boolean` | no | Last column (usually the actions column) stays at the right edge while the table scrolls sideways (768px and up). |
+| `resizable` | `boolean` | no | Columns (th with column) get a drag handle; widths can be remembered with DataTable persist. |
+| `choice` | `boolean` | no | Pick one row: each row starts with a TableChoiceCell (Carbon structured list). |
 
 Also accepts: `TableHTMLAttributes<HTMLTableElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-table--compact`, `at-table--no-stack`, `at-table--striped`, `at-table--bordered`, `at-table--sticky-header`, `at-table--sticky-first-col`, `at-table--sticky-last-col`
-- Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`, `at-table__sub`, `at-table__empty`
+- Modifiers: `at-table--compact`, `at-table--no-stack`, `at-table--striped`, `at-table--bordered`, `at-table--sticky-header`, `at-table--sticky-first-col`, `at-table--sticky-last-col`, `at-table--resizable`, `at-table--choice`
+- Elements: `at-table__toolbar`, `at-table__columns`, `at-table__bulk`, `at-table__bulk-count`, `at-table__select`, `at-table__sort`, `at-table__num`, `at-table__actions`, `at-table__sub`, `at-table__empty`, `at-table__summary`, `at-table__expand`, `at-table__detail`, `at-table__resize`, `at-table__choice`
 - Also: `at-table-wrap`, `at-table__num--success`, `at-table__num--warning`, `at-table__num--danger`
 
 ## States
 
-- `aria-sort` = `none` / `ascending` / `descending`: Sort state of a column
-- `aria-selected` = `true`: Selected row (set by JS)
+- **skeleton**: `at-skeleton`: Loading: aria-busy="true" on the data region, at-skeleton in the shape of the data (3 rows, same row height)
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button (at-btn--sm) in at-alert__body, in place of the data
+- **empty**: `at-empty`: No data, or the filter left nothing: at-empty inside the data region
+- **custom**: `aria-sort` = `none` / `ascending` / `descending`: Sort state of a column
+- **selected**: `aria-selected` = `true`: Selected row (set by JS)
 
 ## Accessibility
 
 - Give the table a <caption> (visually hidden with at-sr-only if needed).
 - Sortable headers carry aria-sort.
 - Row checkboxes have aria-label naming the row.
+- A choice table (at-table--choice, Carbon structured list) starts each row with a native radio named after the row (aria-label); the radio's label covers the row, so a click anywhere picks it, and arrow keys move the choice. Use it for up to about 10 options compared by a few columns.
+- Expandable rows: a button.at-table__expand (aria-expanded, aria-controls on the detail row, a name such as "Lịch phát của Khuyến mãi Tết") opens a tr.at-table__detail placed right after its row (data-detail-for = the row id) with one cell spanning every column. Without JS the details show and the buttons stay hidden; client sort keeps each detail under its row.
+- Column settings: at-table--resizable gets a separator handle per th[data-col] (← → 16px, Home to the floor of 64px or 80px for figures, double click resets, hidden on phones). A disabled column toggle marks a required column; the last visible column's toggle locks. data-at-persist="<key>" on the wrapper remembers hidden columns and widths under "at-table:<key>"; a [data-at-col-reset] button clears them. Changes emit at:columnschange { hidden, widths }.
+- A total row is a <tfoot class="at-table__summary"> whose first cell is <th scope="row">; the server computes it (filters and pagination change it). Its cells keep data-col and data-label, so column toggles and stacked cards cover it; with at-table--sticky-header it sticks to the bottom.
 - A coloured figure (at-table__num--success|warning|danger) keeps its sign (+12, -3) or a header that says what the colour means: colour never carries the meaning alone.
 - An empty table keeps its header row; the one cell of the empty row is td.at-table__empty with colspan covering every column (it needs no data-label).
+- MUST: `.at-table__expand` has `aria-expanded`, `aria-controls`, `aria-label` or `aria-labelledby` — A row expand button needs aria-expanded, aria-controls on its detail row and a name ("Lịch phát của Khuyến mãi Tết"). (AT-ARIA-01)
 - MUST: `.at-table th` has `scope` — every th needs scope (AT-ARIA-01)
-- MUST: `.at-table:not(.at-table--no-stack) tbody td:not(.at-table__empty)` has `data-label` — cells need data-label so the phone card layout can label them (AT-ARIA-01)
+- MUST: `.at-table:not(.at-table--no-stack) tbody tr:not(.at-table__detail) > td:not(.at-table__empty)` has `data-label` — cells need data-label so the phone card layout can label them (AT-ARIA-01)
 
 ## Without JavaScript
 

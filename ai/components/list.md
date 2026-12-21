@@ -5,6 +5,8 @@ Class root: `at-list` · group: data
 
 Visual reference: Mantine [List](https://mantine.dev/core/list/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant List · Carbon Contained list / List · Mantine List. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Rows with a title, meta and actions.
@@ -33,6 +35,12 @@ Rows with a title, meta and actions.
   <li class="at-list__item" role="option" aria-selected="true" tabindex="0"><div class="at-list__body"><span class="at-list__title">Đang chọn</span><span class="at-list__meta">12 video</span></div></li>
   <li class="at-list__item" role="option" aria-selected="false" tabindex="-1"><div class="at-list__body"><span class="at-list__title">Chưa chọn</span><span class="at-list__meta">4 video</span></div></li>
 </ul>
+<div class="at-prose"><h3>Rỗng</h3></div>
+<div class="at-empty"><p class="at-empty__title">Chưa có playlist nào</p><p class="at-empty__text">Tạo playlist để gom video phát theo lịch.</p></div>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<div class="at-skeleton-group" role="region" aria-busy="true" aria-label="Đang tải playlist"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></div>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được playlist</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div>
 ```
 
 ### Linked rows
@@ -43,6 +51,26 @@ Rows with a title, meta and actions.
   <li class="at-list__item"><a class="at-list__body" href="?screen=led-02"><span class="at-list__title">LED 02 · Aeon Long Biên phát sai lịch</span><span class="at-list__meta">09:15 · 39 phút trước</span></a><div class="at-list__actions"><a class="at-list__link" href="?log=led-02">Xem log</a></div></li>
   <li class="at-list__item"><a class="at-list__body" href="?screen=kiosk-07"><span class="at-list__title">Kiosk 07 · Lotte Mart online trở lại</span><span class="at-list__meta">08:50 · 1 giờ trước</span></a></li>
 </ul>
+```
+
+### In a card with a header (contained list)
+
+```html
+<section class="at-card at-card--flush" aria-labelledby="cl-t">
+  <header class="at-card__header"><h2 class="at-card__title" id="cl-t">Màn hình trong nhóm Tầng 1</h2><div class="at-card__actions"><button class="at-btn at-btn--sm" type="button">Thêm màn hình</button></div></header>
+  <ul class="at-list" aria-labelledby="cl-t" style="--at-list-max-height: 240px">
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 01 · Sảnh chính</span><span class="at-list__meta">Đang phát</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 02 · Thang máy A</span><span class="at-list__meta">Đang phát</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 03 · Thang máy B</span><span class="at-list__meta">Mất kết nối</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 04 · Quầy lễ tân</span><span class="at-list__meta">Đang phát</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 05 · Cửa Đông</span><span class="at-list__meta">Đang phát</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 06 · Cửa Tây</span><span class="at-list__meta">Tạm dừng</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 07 · Khu ẩm thực</span><span class="at-list__meta">Đang phát</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 08 · Bãi xe B1</span><span class="at-list__meta">Đang phát</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 09 · Bãi xe B2</span><span class="at-list__meta">Mất kết nối</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">LED 10 · Hành lang</span><span class="at-list__meta">Đang phát</span></div><div class="at-list__actions"><a class="at-list__link" href="#">Sửa</a></div></li>
+  </ul>
+</section>
 ```
 
 ## React
@@ -71,14 +99,23 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { List, ListBody, ListItem, ListMeta, ListTitle } from "@adtrue/react";
+import { EmptyState, List, ListBody, ListItem, ListMeta, ListTitle, Prose, Skeleton, SkeletonGroup } from "@adtrue/react";
+import { LoadError } from "../_shared/data-states";
 
 export default function Example() {
   return (
+    <>
     <List role="listbox" aria-label="Chọn playlist">
       <ListItem role="option" aria-selected="true" tabIndex={0}><ListBody><ListTitle>Đang chọn</ListTitle><ListMeta>12 video</ListMeta></ListBody></ListItem>
       <ListItem role="option" aria-selected="false" tabIndex={-1}><ListBody><ListTitle>Chưa chọn</ListTitle><ListMeta>4 video</ListMeta></ListBody></ListItem>
     </List>
+    <Prose><h3>Rỗng</h3></Prose>
+    <EmptyState title="Chưa có playlist nào" description="Tạo playlist để gom video phát theo lịch." />
+    <Prose><h3>Đang tải</h3></Prose>
+    <SkeletonGroup label="Đang tải playlist"><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /></SkeletonGroup>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <LoadError title="Không tải được playlist">Kiểm tra kết nối rồi thử lại.</LoadError>
+    </>
   );
 }
 ```
@@ -106,6 +143,61 @@ export default function Example() {
 }
 ```
 
+### In a card with a header (contained list) (React)
+
+```tsx
+import type { CSSProperties } from "react";
+import { Button, Card, CardActions, CardHeader, CardTitle, List, ListActions, ListBody, ListItem, ListLink, ListMeta, ListTitle } from "@adtrue/react";
+
+const screens = [
+  ["LED 01 · Sảnh chính", "Đang phát"], ["LED 02 · Thang máy A", "Đang phát"], ["LED 03 · Thang máy B", "Mất kết nối"], ["LED 04 · Quầy lễ tân", "Đang phát"], ["LED 05 · Cửa Đông", "Đang phát"],
+  ["LED 06 · Cửa Tây", "Tạm dừng"], ["LED 07 · Khu ẩm thực", "Đang phát"], ["LED 08 · Bãi xe B1", "Đang phát"], ["LED 09 · Bãi xe B2", "Mất kết nối"], ["LED 10 · Hành lang", "Đang phát"],
+];
+
+export default function Example() {
+  return (
+    <Card flush aria-labelledby="cl-t">
+      <CardHeader>
+        <CardTitle id="cl-t">Màn hình trong nhóm Tầng 1</CardTitle>
+        <CardActions><Button size="sm" type="button">Thêm màn hình</Button></CardActions>
+      </CardHeader>
+      <List aria-labelledby="cl-t" style={{ "--at-list-max-height": "240px" } as CSSProperties}>
+        {screens.map(([t, m]) => (
+          <ListItem key={t}>
+            <ListBody><ListTitle>{t}</ListTitle><ListMeta>{m}</ListMeta></ListBody>
+            <ListActions><ListLink href="#">Sửa</ListLink></ListActions>
+          </ListItem>
+        ))}
+      </List>
+    </Card>
+  );
+}
+```
+
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
+  );
+}
+```
+
 ### Props of `List`
 
 No own props.
@@ -117,10 +209,14 @@ No own props.
 
 ## States
 
-- `aria-selected` = `true`: Selected row in an interactive list
+- **empty**: `at-empty`: No data: at-empty in place of the whole list (an empty list means nothing to screen readers)
+- **skeleton**: `at-skeleton`: Loading: an at-skeleton-group (aria-busy) of text bars in place of the whole list (an empty list means nothing to screen readers)
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole list (an empty list means nothing to screen readers)
+- **selected**: `aria-selected` = `true`: Selected row in an interactive list
 
 ## Accessibility
 
+- A contained list (Carbon contained list) is an at-list right inside an at-card--flush: the card header names it (aria-labelledby on the list) and holds its actions; with --at-list-max-height the list scrolls under a header that stays put.
 - MUST: `.at-list[role='listbox'] .at-list__item` has `role`, `aria-selected` — listbox items need role=option and aria-selected (AT-ARIA-01)
 
 ## Without JavaScript

@@ -29,6 +29,7 @@ export default defineComponent({
     ]
   },
   "root": "at-metric",
+  "refs": { "ant": "Statistic", "carbon": "—" },
   "group": "data",
   "noJs": "Fully static.",
   "a11y": [
@@ -50,7 +51,12 @@ export default defineComponent({
     "at-metric__delta--up",
     "at-metric__delta--down"
   ],
-  "states": [],
+  "requiredStates": ["empty", "skeleton", "error"],
+  "states": [
+    { "id": "empty", "attr": "at-empty", "meaning": "No data: at-empty in the card body, in place of at-metric" },
+    { "id": "skeleton", "attr": "at-skeleton", "meaning": "Loading: a bar for the label and a block the height of the value, in the card body" },
+    { "id": "error", "attr": "at-alert", "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in the card body, in place of at-metric" }
+  ],
   "parents": [],
   "mistakes": [
     {

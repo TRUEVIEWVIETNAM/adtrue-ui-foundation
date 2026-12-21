@@ -29,6 +29,7 @@ export default defineComponent({
     ]
   },
   "root": "at-drag-handle",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Nút kéo đổi thứ tự dòng, dùng được bằng bàn phím; Ant và Carbon để việc này cho thư viện kéo thả.", "en": "A handle to reorder rows that also works from the keyboard; Ant and Carbon leave it to drag-and-drop libraries." } },
   "group": "data",
   "noJs": "A styled button; the drag itself comes from the page's script (Drupal tabledrag, SortableJS…). AdTRUE only styles the states.",
   "a11y": [
@@ -49,14 +50,14 @@ export default defineComponent({
   "modifiers": [],
   "states": [
     {
-      "attr": "data-dragging",
+      "id": "custom", "attr": "data-dragging",
       "values": [
         ""
       ],
       "meaning": "On the row being dragged (table tr, at-list__item, at-tree__item): lifted with --at-shadow-md"
     },
     {
-      "attr": "data-drop",
+      "id": "custom", "attr": "data-drop",
       "values": [
         "before",
         "after",

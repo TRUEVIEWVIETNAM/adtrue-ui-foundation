@@ -5,6 +5,8 @@ Class root: `at-indicator` · group: data
 
 Visual reference: Mantine [Indicator](https://mantine.dev/core/indicator/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant — · Carbon — · Mantine Indicator · AdTRUE only: A dot or small count on the corner of an element; close to Ant's count Badge.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A dot or count on the corner of an element (avatar, icon).

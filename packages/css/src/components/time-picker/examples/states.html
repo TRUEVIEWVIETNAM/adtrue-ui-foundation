@@ -4,3 +4,22 @@
   <input class="at-input at-timepicker__input" id="tp-2" type="time" name="time" value="08:00">
 </div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="tp-ro">Chỉ đọc</label>
+<div class="at-timepicker" data-at-timepicker data-step="15">
+  <input class="at-input at-timepicker__input" id="tp-ro" type="time" name="time-ro" value="08:00" readonly>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="tp-inv">Giờ lỗi</label>
+<div class="at-timepicker" data-at-timepicker data-step="15">
+  <input class="at-input at-timepicker__input" id="tp-inv" type="time" value="23:50" aria-invalid="true" aria-describedby="tp-inv-e">
+</div>
+<p class="at-field__error" id="tp-inv-e">Giờ phát phải trước 22:00.</p>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="tp-dis">Đã khoá</label>
+<div class="at-timepicker" data-at-timepicker data-step="15">
+  <input class="at-input at-timepicker__input" id="tp-dis" type="time" value="08:00" disabled>
+</div>
+</div>

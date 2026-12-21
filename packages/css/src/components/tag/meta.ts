@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-tag",
+  "refs": { "ant": "Tag", "carbon": "Tag" },
   "mantine": "core/pill",
   "noJs": "The remove control is a real <button>; inside a form it can submit to remove the filter server-side.",
   "a11y": [],

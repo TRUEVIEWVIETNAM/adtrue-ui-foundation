@@ -28,9 +28,12 @@ export default defineComponent({
     ]
   },
   "root": "at-list",
+  "refs": { "ant": "List", "carbon": ["Contained list", "List"] },
   "mantine": "core/list",
   "noJs": "Fully static.",
-  "a11y": [],
+  "a11y": [
+    "A contained list (Carbon contained list) is an at-list right inside an at-card--flush: the card header names it (aria-labelledby on the list) and holds its actions; with --at-list-max-height the list scrolls under a header that stays put."
+  ],
   "elements": [
     "item",
     "body",
@@ -39,9 +42,13 @@ export default defineComponent({
     "actions",
     "link"
   ],
+  "requiredStates": ["empty", "skeleton", "error"],
   "states": [
+    { "id": "empty", "attr": "at-empty", "meaning": "No data: at-empty in place of the whole list (an empty list means nothing to screen readers)" },
+    { "id": "skeleton", "attr": "at-skeleton", "meaning": "Loading: an at-skeleton-group (aria-busy) of text bars in place of the whole list (an empty list means nothing to screen readers)" },
+    { "id": "error", "attr": "at-alert", "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole list (an empty list means nothing to screen readers)" },
     {
-      "attr": "aria-selected",
+      "id": "selected", "attr": "aria-selected",
       "values": [
         "true"
       ],
@@ -100,6 +107,14 @@ export default defineComponent({
         "en": "Linked rows"
       },
       "file": "linked.html"
+    },
+    {
+      "id": "contained",
+      "title": {
+        "vi": "Trong thẻ có header (contained list)",
+        "en": "In a card with a header (contained list)"
+      },
+      "file": "contained.html"
     }
   ]
 });

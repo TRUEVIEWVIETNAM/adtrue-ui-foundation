@@ -62,7 +62,7 @@ Một tiêu đề không giải thích, không hành động để người dùn
 
 - **Trạng thái trống trong card hoặc biểu đồ.** Đặt `at-empty` trong thân card; `at-chart` đã có sẵn `at-chart__empty` cho biểu đồ chưa có dữ liệu. Giữ tiêu đề card để người dùng biết cái gì đang trống.
 - **Trạng thái trống trong khung nhỏ** (danh sách bên, dropdown). Bỏ icon và vùng hành động, giữ `at-empty__title` và `at-empty__text`; hành động có thể là một link trong câu.
-- **Trống vì thiếu quyền.** Nếu người dùng không được xem các bản ghi, đó là 403 (`at-error-page`), không phải danh sách trống; xem [Degraded experiences](/ui-patterns/degraded-experiences/).
+- **Trống vì thiếu quyền.** Nếu người dùng không được xem các bản ghi, đó là trang 403 ([Result](/components/result/) với `at-result__code`), không phải danh sách trống; xem [Degraded experiences](/ui-patterns/degraded-experiences/).
 - **Hai hành động.** Một hành động đậm và tối đa một nút thường hoặc link bên cạnh ("Xem hướng dẫn"). Nhiều lựa chọn hơn thì thuộc về chính trang đó.
 - **Trống một phần.** Nếu chỉ một cột hay một widget không có dữ liệu, ghi "Chưa có" hoặc "—" trong ô đó thay vì cả khối trạng thái trống; khối trạng thái trống dành cho cả danh sách.
 - Không tự chế hình minh hoạ, class trạng thái trống riêng hay nền màu: foundation không có bộ hình minh hoạ, và `at-empty` cố ý nhẹ nhàng để hành động nổi bật.

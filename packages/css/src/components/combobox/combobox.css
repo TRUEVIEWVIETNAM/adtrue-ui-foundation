@@ -95,3 +95,32 @@
   font-size: var(--at-font-size-sm);
   line-height: var(--at-line-height-sm);
 }
+/* Loading (spec 2026-12-16-state-debt-design.md §7): aria-busy="true" on the wrapper while results load. */
+.at-combobox[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--at-space-3);
+  box-sizing: border-box;
+  width: var(--at-space-4);
+  height: var(--at-space-4);
+  margin-top: calc(var(--at-space-4) / -2);
+  border: 2px solid var(--at-color-text-muted);
+  border-right-color: transparent;
+  border-radius: var(--at-radius-full);
+  pointer-events: none;
+  animation: at-combobox-spin 0.8s linear infinite;
+}
+@keyframes at-combobox-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-combobox[aria-busy="true"]::after {
+    animation-duration: 2.4s;
+  }
+}
+.at-combobox[aria-busy="true"] .at-combobox__input {
+  padding-right: calc(var(--at-space-4) + var(--at-space-3) * 2);
+}

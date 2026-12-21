@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-tags-input",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Ô nhập nhiều từ khoá tự do thành thẻ; gần Select mode tags của Ant nhưng không cần danh sách gợi ý.", "en": "Free keywords typed into tags; close to Ant's Select in tags mode but without a list of options." } },
   "mantine": "core/tags-input",
   "group": "input",
   "noJs": "A text input with the comma-separated value; with JS it is hidden and kept in sync.",
@@ -50,7 +51,13 @@ export default defineComponent({
     }
   ],
   "modifiers": ["xs", "sm", "lg", "xl"],
-  "states": [],
+  "requiredStates": ["loading"],
+  "states": [
+    { "id": "loading", "attr": "aria-busy", "values": ["true"], "meaning": "Checking tags: aria-busy on at-tags-input; a spinner shows at the end of the box" },
+    { "id": "disabled", "attr": "disabled", "meaning": "Cannot be used; the field looks like a disabled at-input" },
+    { "id": "readonly", "attr": "readonly", "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden" },
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: put aria-invalid and aria-describedby on the source input; the behavior mirrors them" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

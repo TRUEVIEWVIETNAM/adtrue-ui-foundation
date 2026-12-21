@@ -5,6 +5,8 @@ Class root: `at-kbd` · group: data
 
 Visual reference: Mantine [Kbd](https://mantine.dev/core/kbd/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant — · Carbon — · Mantine Kbd · AdTRUE only: Shows a keyboard shortcut (⌘K) in text and tooltips; Ant and Carbon have no component for it.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Shows a keyboard key.

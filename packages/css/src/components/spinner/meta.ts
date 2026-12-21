@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-spinner",
+  "refs": { "ant": "Spin", "carbon": "Loading" },
   "mantine": "core/loader",
   "noJs": "Fully static.",
   "a11y": [],

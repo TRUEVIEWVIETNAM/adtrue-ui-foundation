@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-accordion",
+  "refs": { "ant": "Collapse", "carbon": "Accordion" },
   "mantine": "core/accordion",
   "group": "data",
   "noJs": "Native <details>: every item opens and closes on its own.",

@@ -29,6 +29,7 @@ export default defineComponent({
     ]
   },
   "root": "at-input",
+  "refs": { "ant": "Input", "carbon": "Text input" },
   "mantine": "core/text-input",
   "group": "input",
   "noJs": "Native control. Copy / reveal actions (data-at-copy, data-at-reveal) need @adtrue/js; mark them data-at-js-only hidden so they stay hidden without JS.",
@@ -53,15 +54,18 @@ export default defineComponent({
     "action"
   ],
   "states": [
+    { "id": "success", "attr": "data-validation", "values": ["success"], "meaning": "Checked and fine: success border; say so in at-field__hint data-validation=\"success\"" },
+    { "id": "warning", "attr": "data-validation", "values": ["warning"], "meaning": "Accepted but worth a look: warning border; say why in at-field__hint data-validation=\"warning\"" },
+    { "id": "readonly", "attr": "readonly", "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden" },
     {
-      "attr": "aria-invalid",
+      "id": "invalid", "attr": "aria-invalid",
       "values": [
         "true"
       ],
       "meaning": "Value has an error"
     },
     {
-      "attr": "disabled",
+      "id": "disabled", "attr": "disabled",
       "meaning": "Not editable"
     }
   ],

@@ -56,6 +56,17 @@
           }
         }
       },
+      "bg-readonly": {
+        "$type": "color",
+        "$value": "#f6f8fb",
+        "$extensions": {
+          "at": {
+            "dark": "#161b28",
+            "usage": "background of read-only fields",
+            "avoid": "disabled fields, page background"
+          }
+        }
+      },
       "border": {
         "$type": "color",
         "$value": "{color.neutral.200}",

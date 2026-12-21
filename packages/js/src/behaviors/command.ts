@@ -6,6 +6,8 @@ interface CommandItem {
   group?: string;
   label: string;
   href?: string;
+  /** Shown but not choosable: aria-disabled, skipped by the arrow keys (state-debt §5). */
+  disabled?: boolean;
 }
 
 /** Command palette: Ctrl/⌘+K or the trigger opens it; type to filter (diacritic-insensitive); Enter opens. */
@@ -27,14 +29,18 @@ export const command: Behavior = {
     let release: (() => void) | undefined;
 
     const options = () => [...list.querySelectorAll<HTMLElement>(".at-command__option")];
-    const setActive = (i: number) => {
+    /** Moves to option i, or past disabled options in direction `dir` (wrapping), so the arrow keys skip them. */
+    const setActive = (i: number, dir: 1 | -1 = 1) => {
       const opts = options();
-      if (!opts.length) {
+      const usable = opts.filter((o) => o.getAttribute("aria-disabled") !== "true").length;
+      if (!usable) {
         active = -1;
+        opts.forEach((o) => o.setAttribute("aria-selected", "false"));
         input.removeAttribute("aria-activedescendant");
         return;
       }
       active = (i + opts.length) % opts.length;
+      while (opts[active].getAttribute("aria-disabled") === "true") active = (active + dir + opts.length) % opts.length;
       opts.forEach((o, j) => o.setAttribute("aria-selected", String(j === active)));
       input.setAttribute("aria-activedescendant", opts[active].id);
       opts[active].scrollIntoView({ block: "nearest" });
@@ -60,12 +66,14 @@ export const command: Behavior = {
         li.setAttribute("aria-selected", "false");
         li.textContent = it.label;
         if (it.href) li.dataset.href = it.href;
+        if (it.disabled) li.setAttribute("aria-disabled", "true");
         list.append(li);
       });
       if (empty) empty.hidden = matches.length > 0;
       setActive(0);
     };
     const go = (opt: HTMLElement | undefined) => {
+      if (opt?.getAttribute("aria-disabled") === "true") return;
       const href = opt?.dataset.href;
       if (href) {
         dlg.close();
@@ -97,7 +105,7 @@ export const command: Behavior = {
     };
     const onInputKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowDown") setActive(active + 1);
-      else if (e.key === "ArrowUp") setActive(active - 1);
+      else if (e.key === "ArrowUp") setActive(active - 1, -1);
       else if (e.key === "Enter") go(options()[active]);
       else return;
       e.preventDefault();

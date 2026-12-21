@@ -1,4 +1,4 @@
-import { emit, generated, setInputValue, type Behavior } from "../core";
+import { emit, generated, isLocked, setInputValue, type Behavior } from "../core";
 
 /** Pin input: one cell per character over a single field that keeps the joined value for the form. */
 export const pinInput: Behavior = {
@@ -22,6 +22,7 @@ export const pinInput: Behavior = {
       c.maxLength = length;
       c.autocomplete = i === 0 ? "one-time-code" : "off";
       c.disabled = single.disabled;
+      c.readOnly = single.readOnly;
       c.setAttribute("aria-label", vi ? `${name}, ô ${i + 1} / ${length}` : `${name}, digit ${i + 1} of ${length}`);
       // The single field is hidden: the hint, the error and "required" move to the cells people type in.
       for (const [a, v] of shared) c.setAttribute(a, v!);
@@ -52,6 +53,7 @@ export const pinInput: Behavior = {
     };
     const onKey = (e: KeyboardEvent) => {
       const i = cells.indexOf(e.target as HTMLInputElement);
+      if (e.key === "Backspace" && isLocked(single)) return;
       if (e.key === "Backspace" && cells[i].value === "" && i > 0) {
         cells[i - 1].value = "";
         focus(i - 1);
@@ -62,6 +64,7 @@ export const pinInput: Behavior = {
       e.preventDefault();
     };
     const onPaste = (e: Event) => {
+      if (isLocked(single)) return;
       const text = (e as ClipboardEvent).clipboardData?.getData("text") ?? "";
       if (!only(text)) return;
       e.preventDefault();

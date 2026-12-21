@@ -5,6 +5,8 @@ Class root: `at-pin-input` · group: input · JS behavior: `data-at-pin-input`
 
 Visual reference: Mantine [PinInput](https://mantine.dev/core/pin-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant Input.OTP · Carbon — · Mantine PinInput. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 OTP / PIN entry, one cell per character; paste the whole code at once.
@@ -36,6 +38,19 @@ OTP / PIN entry, one cell per character; paste the whole code at once.
 <label class="at-field__label" for="pin-2">Mã PIN</label>
 <div class="at-pin-input" data-at-pin-input data-length="4"><input class="at-input at-pin-input__single" id="pin-2" name="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="4" value="2026"></div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="pin-ro">Chỉ đọc</label>
+<div class="at-pin-input" data-at-pin-input data-length="4"><input class="at-input at-pin-input__single" id="pin-ro" name="pin-ro" inputmode="numeric" maxlength="4" value="2026" readonly></div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="pin-inv">Mã PIN sai</label>
+<div class="at-pin-input" data-at-pin-input data-length="4"><input class="at-input at-pin-input__single" id="pin-inv" name="pin-inv" inputmode="numeric" maxlength="4" value="1234" aria-invalid="true" aria-describedby="pin-inv-e"></div>
+<p class="at-field__error" id="pin-inv-e">Mã PIN không đúng.</p>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="pin-dis">Đã khoá</label>
+<div class="at-pin-input" data-at-pin-input data-length="4"><input class="at-input at-pin-input__single" id="pin-dis" name="pin-dis" inputmode="numeric" maxlength="4" value="2026" disabled></div>
+</div>
 ```
 
 ## React
@@ -66,10 +81,25 @@ import { PinInput } from "@adtrue/react";
 
 export default function Example() {
   return (
+    <>
     <div className="at-field">
       <label className="at-field__label" htmlFor="pin-2">Mã PIN</label>
       <PinInput id="pin-2" name="pin" length={4} defaultValue="2026" />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="pin-ro">Chỉ đọc</label>
+      <PinInput id="pin-ro" name="pin-ro" length={4} defaultValue="2026" readOnly autoComplete={undefined} />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="pin-inv">Mã PIN sai</label>
+      <PinInput id="pin-inv" name="pin-inv" length={4} defaultValue="1234" aria-invalid="true" aria-describedby="pin-inv-e" autoComplete={undefined} />
+      <p className="at-field__error" id="pin-inv-e">Mã PIN không đúng.</p>
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="pin-dis">Đã khoá</label>
+      <PinInput id="pin-dis" name="pin-dis" length={4} defaultValue="2026" disabled autoComplete={undefined} />
+    </div>
+    </>
   );
 }
 ```
@@ -91,7 +121,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "ma
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
 ## Accessibility
 

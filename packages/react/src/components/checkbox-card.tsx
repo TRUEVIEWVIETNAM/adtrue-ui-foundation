@@ -1,13 +1,16 @@
 import type { FieldsetHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
 import { choiceCard, choiceCardGroup } from "../utils/choice-card";
+import type { LockProps } from "../utils/lock";
 
-export interface CheckboxCardProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title"> {
+export interface CheckboxCardProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "title" | "readOnly">, LockProps {
   /** The option's name, shown in bold. */
   title: ReactNode;
   /** One line that explains the option. */
   description?: ReactNode;
 }
 export interface CheckboxCardGroupProps extends FieldsetHTMLAttributes<HTMLFieldSetElement> {
+  /** Wrong value for the whole group (aria-invalid); read-only goes on each CheckboxCard. */
+  invalid?: boolean;
   /** The question the cards answer. */
   legend: ReactNode;
 }

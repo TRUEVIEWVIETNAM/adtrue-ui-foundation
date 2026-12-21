@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-confirm",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Hộp xác nhận trước hành động khó hoàn tác; ở Ant đây là Modal.confirm, ở Carbon là Modal danger.", "en": "Asks before an action that is hard to undo; in Ant it is Modal.confirm, in Carbon a danger Modal." } },
   "mantine": "x/modals",
   "a11y": [
     "role=\"alertdialog\"; put autofocus on the Cancel button.",

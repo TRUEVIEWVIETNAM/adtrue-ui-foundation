@@ -29,6 +29,7 @@ export default defineComponent({
     ]
   },
   "root": "at-section-nav",
+  "refs": { "ant": "Anchor", "carbon": "—" },
   "group": "navigation",
   "behavior": "section-nav",
   "noJs": "Plain anchor links: they jump to each section. Nothing is marked as current unless the server sets aria-current.",
@@ -41,6 +42,7 @@ export default defineComponent({
     "link"
   ],
   "aria": [
+    { "selector": ".at-section-nav__link[aria-disabled=\"true\"]", "requires": ["role"], "forbids": ["href"], "message": "a disabled link has role=\"link\" (or its own role) and no href (state-debt §5)" },
     {
       "selector": ".at-section-nav",
       "requires": [
@@ -51,8 +53,9 @@ export default defineComponent({
   ],
   "modifiers": [],
   "states": [
+    { "id": "disabled", "attr": "aria-disabled", "values": ["true"], "meaning": "Cannot be used: aria-disabled=\"true\" and no href on a link (disabled on a button); muted, not-allowed, no hover" },
     {
-      "attr": "aria-current",
+      "id": "selected", "attr": "aria-current",
       "values": [
         "true"
       ],

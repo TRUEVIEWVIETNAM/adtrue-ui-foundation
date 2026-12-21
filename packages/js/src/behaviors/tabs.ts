@@ -24,6 +24,15 @@ export const tabs: Behavior = {
         p.tabIndex = 0;
       }
     });
+    // A locked tab (aria-disabled, no href, no panel) joins the tablist as a tab people cannot pick (state-debt §5).
+    const locked = [...list.querySelectorAll<HTMLElement>('.at-tabs__tab[aria-disabled="true"]:not([data-at-tab])')];
+    // Their own role (often role="link" on an <a> without href, or none) comes back on destroy.
+    const ownRole = new Map(locked.map((t) => [t, t.getAttribute("role")]));
+    locked.forEach((t) => {
+      t.setAttribute("role", "tab");
+      t.setAttribute("aria-selected", "false");
+      t.tabIndex = -1;
+    });
     let current = -1;
     const select = (i: number, focus: boolean, quiet = false) => {
       const changed = i !== current;
@@ -42,7 +51,8 @@ export const tabs: Behavior = {
       const t = (e.target as Element).closest<HTMLElement>(".at-tabs__tab");
       if (!t) return;
       e.preventDefault();
-      select(tabEls.indexOf(t), true);
+      const i = tabEls.indexOf(t);
+      if (i >= 0) select(i, true);
     };
     const onKey = (e: KeyboardEvent) => {
       const i = tabEls.indexOf(document.activeElement as HTMLElement);
@@ -68,6 +78,13 @@ export const tabs: Behavior = {
       list.removeEventListener("keydown", onKey);
       // Keep the selection for the next attach (StrictMode, Drupal detach/attach).
       if (current >= 0) tabEls[current].setAttribute("aria-current", "page");
+      locked.forEach((t) => {
+        const role = ownRole.get(t);
+        if (role) t.setAttribute("role", role);
+        else t.removeAttribute("role");
+        t.removeAttribute("aria-selected");
+        t.removeAttribute("tabindex");
+      });
     };
   },
 };

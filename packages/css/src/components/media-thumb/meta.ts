@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-media",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Ảnh xem trước video hoặc ảnh quảng cáo theo tỉ lệ màn hình DOOH, kèm trạng thái xử lý.", "en": "A preview of an ad video or image in DOOH screen ratios, with its processing state." } },
   "noJs": "Fully static.",
   "a11y": [
     "A <video> or <audio> preview takes aria-label (or aria-labelledby pointing at the title), not alt.",
@@ -63,7 +64,13 @@ export default defineComponent({
       "message": "video and audio need aria-label or aria-labelledby (alt does not apply)"
     }
   ],
-  "states": [],
+  "states": [
+    { "id": "custom", "attr": "data-state", "values": ["processing", "error"], "meaning": "File state: processing (transcode, dashed frame) or error (danger frame); pair it with at-media__status inside the frame" }
+  ],
+  "deprecated": [
+    { "modifier": "processing", "since": "1.19.0", "use": { "vi": "dùng data-state=\"processing\" trên at-media", "en": "use data-state=\"processing\" on at-media" } },
+    { "modifier": "error", "since": "1.19.0", "use": { "vi": "dùng data-state=\"error\" trên at-media", "en": "use data-state=\"error\" on at-media" } }
+  ],
   "parents": [],
   "mistakes": [
     {

@@ -1,4 +1,4 @@
-import { Card, CardHeader, CardTitle, Chart, DateRangePicker, DropdownMenu, MenuItem, Stack, Stat, StatDelta, StatLabel, StatStrip, StatTotal, StatValue, Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, TableRow } from "@adtrue/react";
+import { AILabel, Card, CardBody, CardHeader, CardTitle, Chart, DateRangePicker, DropdownMenu, MenuItem, Stack, Stat, StatDelta, StatLabel, StatStrip, StatTotal, StatValue, Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, TableRow } from "@adtrue/react";
 import { DemoBars } from "../_ui/bars";
 import { num } from "../_ui/data";
 import { DemoShell, Header } from "../_ui/shell";
@@ -27,6 +27,15 @@ export default function Page() {
           <Stat><StatLabel>Thời lượng phát</StatLabel><StatValue>702 giờ</StatValue><StatDelta>Trung bình 100 giờ/ngày</StatDelta></Stat>
           <Stat><StatLabel>Màn hình có phát</StatLabel><StatValue>41 <StatTotal>/ 43</StatTotal></StatValue><StatDelta>2 màn hình không phát</StatDelta></Stat>
         </StatStrip>
+        <Card aria-labelledby="rp-summary">
+          <CardHeader>
+            <Stack direction="row" gap={2}>
+              <CardTitle id="rp-summary">Tóm tắt</CardTitle>
+              <AILabel><p>Trợ lý AI tóm tắt từ số liệu lượt phát 24/11–30/11/2026.</p><p>Hãy kiểm tra lại trước khi dùng.</p></AILabel>
+            </Stack>
+          </CardHeader>
+          <CardBody><p>Lượt phát tăng 12% so với kỳ trước, cao nhất vào thứ Năm với 1.540 lượt. 2 màn hình không phát cả tuần: nên kiểm tra kết nối.</p></CardBody>
+        </Card>
         <Chart title="Lượt phát theo ngày" titleId="rp-chart" meta="24/11 – 30/11/2026" ratio="3 / 1" summary="Biểu đồ cột lượt phát từ 24/11 đến 30/11/2026, cao nhất thứ Năm 1.540 lượt">
           <DemoBars />
         </Chart>

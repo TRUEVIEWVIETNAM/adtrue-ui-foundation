@@ -3,6 +3,8 @@
 
 Class root: `at-auth` · group: layout
 
+Equivalents: Ant — · Carbon — · AdTRUE only: The AdTRUE sign-in layout; Ant and Carbon have none.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Sign-in page: navy brand panel on the left (label, greeting, showcase tiles), the form in a bordered card centred on the right, with a sign-in-with-AdTRUE-ID button; on phones the brand panel becomes a top strip.

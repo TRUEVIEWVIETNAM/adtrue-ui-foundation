@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-menu",
+  "refs": { "ant": "Dropdown", "carbon": ["Menu", "Menu buttons", "Overflow menu"] },
   "mantine": "core/menu",
   "a11y": [
     "Arrow Up/Down, Home/End and type-ahead move between items; Esc closes and returns focus to the trigger."
@@ -40,18 +41,21 @@ export default defineComponent({
     "content",
     "item",
     "label",
-    "separator"
+    "separator",
+    "check"
   ],
   "extraClasses": [
     "at-menu__item--danger"
   ],
   "states": [
+    { "id": "selected", "attr": "aria-checked", "values": ["true"], "meaning": "menuitemcheckbox / menuitemradio that is on: a check mark (at-menu__check) at the end" },
+    { "id": "disabled", "attr": "aria-disabled", "values": ["true"], "meaning": "Cannot be used: aria-disabled=\"true\" and no href on a link (disabled on a button); muted, not-allowed, no hover" },
     {
-      "attr": "open",
+      "id": "expanded", "attr": "open",
       "meaning": "Menu is open (details)"
     },
     {
-      "attr": "aria-expanded",
+      "id": "expanded", "attr": "aria-expanded",
       "values": [
         "true",
         "false"
@@ -60,6 +64,7 @@ export default defineComponent({
     }
   ],
   "aria": [
+    { "selector": ".at-menu__item[aria-disabled=\"true\"]", "requires": ["role"], "forbids": ["href"], "message": "a disabled link has role=\"link\" (or its own role) and no href (state-debt §5)" },
     {
       "selector": ".at-menu__trigger",
       "requires": [

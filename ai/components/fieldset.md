@@ -5,6 +5,8 @@ Class root: `at-fieldset` · group: input
 
 Visual reference: Mantine [Fieldset](https://mantine.dev/core/fieldset/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant — · Carbon — · Mantine Fieldset · AdTRUE only: Groups form fields under a legend; Ant and Carbon use Form and FormGroup for this.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Groups related fields under a legend.
@@ -47,6 +49,13 @@ Groups related fields under a legend.
 <div class="at-field">
 <label class="at-field__label" for="fs-4">Tên</label>
 <input class="at-input" id="fs-4" value="LED 01">
+</div>
+</fieldset>
+<fieldset class="at-fieldset" aria-invalid="true" aria-describedby="fs-5-e"><legend class="at-fieldset__legend">Khung giờ phát</legend>
+<div class="at-field">
+<label class="at-field__label" for="fs-5">Giờ bắt đầu</label>
+<input class="at-input" id="fs-5" aria-invalid="true" aria-describedby="fs-5-e" value="25:00">
+<p class="at-field__error" id="fs-5-e">Chọn giờ từ 00:00 đến 23:59.</p>
 </div>
 </fieldset>
 ```
@@ -97,6 +106,13 @@ export default function Example() {
           <input className="at-input" id="fs-4" defaultValue="LED 01" />
         </div>
       </Fieldset>
+      <Fieldset legend="Khung giờ phát" aria-invalid="true" aria-describedby="fs-5-e">
+        <div className="at-field">
+          <label className="at-field__label" htmlFor="fs-5">Giờ bắt đầu</label>
+          <input className="at-input" id="fs-5" aria-invalid="true" aria-describedby="fs-5-e" defaultValue="25:00" />
+          <p className="at-field__error" id="fs-5-e">Chọn giờ từ 00:00 đến 23:59.</p>
+        </div>
+      </Fieldset>
     </>
   );
 }
@@ -118,7 +134,8 @@ Also accepts: `FieldsetHTMLAttributes<HTMLFieldSetElement>` (passed to the under
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Every control inside is disabled by the browser; the legend is muted
+- **invalid**: `aria-invalid` = `true`: A group with a wrong value (a radio or checkbox set): danger border, reason in at-field__error
 
 ## Accessibility
 

@@ -21,13 +21,12 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "Ít lựa chọn (dùng select / radio)"
-    ],
+      "Ít lựa chọn (dùng select / radio)", "Lựa chọn nhiều tầng mà người dùng đi theo từng tầng (dùng cascader)"],
     "en": [
-      "Few options (use select / radio)"
-    ]
+      "Few options (use select / radio)", "Options in several levels that people walk level by level (use cascader)"]
   },
   "root": "at-combobox",
+  "refs": { "ant": "AutoComplete", "carbon": "Combo box" },
   "mantine": "core/autocomplete",
   "a11y": [
     "With JS: role=combobox, aria-expanded, aria-controls, aria-activedescendant; options role=option.",
@@ -52,9 +51,15 @@ export default defineComponent({
     }
   ],
   "behavior": "combobox",
-  "noJs": "<input list> with a <datalist> gives native suggestions. A select.at-combobox__native stays a plain <select> and submits the same value.",
+  "noJs": "<input list> with a <datalist> gives native suggestions. A select.at-combobox__native stays a plain <select> and submits the same value. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.",
   "modifiers": [],
-  "states": [],
+  "requiredStates": ["loading"],
+  "states": [
+    { "id": "loading", "attr": "aria-busy", "values": ["true"], "meaning": "Suggestions loading: aria-busy on at-combobox; a spinner shows at the end of the input" },
+    { "id": "disabled", "attr": "disabled", "meaning": "Cannot be used; the field looks like a disabled at-input" },
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error" },
+    { "id": "readonly", "attr": "readonly", "meaning": "Read-only: readable and copyable, still submitted; interactive parts hidden" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

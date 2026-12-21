@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-alert",
+  "refs": { "ant": "Alert", "carbon": "Notification" },
   "mantine": "core/alert",
   "noJs": "The close control is a form/link handled by the server.",
   "a11y": [

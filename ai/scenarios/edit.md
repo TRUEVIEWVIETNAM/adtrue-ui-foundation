@@ -27,7 +27,7 @@ Edit uses the same form as [Create](../scenarios/create.md), with the values fil
 - **Name the save button after the record.** "Lưu playlist" confirms what is being saved; "OK" or "Submit" does not.
 - **Keep Cancel quiet.** Cancel is a subtle gray link so it never competes with the one filled save button.
 - **Warn before discarding unsaved changes.** Losing ten minutes of reordering to a stray click is the most frustrating edit failure.
-- **Edit in place only for one value.** Renaming one field inline is fine; several fields need the full form so validation and saving stay in one place.
+- **Edit in place only for one value.** Renaming one field inline is fine, with [Inline edit](../components/inline-edit.md); several fields need the full form so validation and saving stay in one place.
 
 ## Do and don't
 

@@ -3,6 +3,8 @@
 
 Class root: `at-feedback` · group: agent · JS behavior: `data-at-feedback`
 
+Equivalents: Ant — · Carbon — · AdTRUE only: Thumbs up / down and comments on an AI assistant answer.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Thumbs up / down on an assistant answer; press again to clear.
@@ -77,7 +79,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "defaultValue">` (passed to 
 
 ## States
 
-- `aria-pressed` = `true` / `false`: The current vote (at most one pressed)
+- **selected**: `aria-pressed` = `true` / `false`: The current vote (at most one pressed)
 
 ## Accessibility
 

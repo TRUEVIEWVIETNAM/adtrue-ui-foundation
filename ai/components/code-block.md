@@ -5,6 +5,8 @@ Class root: `at-code` · group: agent · JS behavior: `data-at-copy`
 
 Visual reference: Mantine [CodeHighlight](https://mantine.dev/x/code-highlight/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant — · Carbon Code snippet · Mantine CodeHighlight. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Code in an answer: language label, copy button, horizontal scrolling for long lines.

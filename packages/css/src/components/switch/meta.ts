@@ -27,9 +27,10 @@ export default defineComponent({
     ]
   },
   "root": "at-switch",
+  "refs": { "ant": "Switch", "carbon": "Toggle" },
   "mantine": "core/switch",
   "group": "input",
-  "noJs": "Fully static (native control).",
+  "noJs": "Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
   "a11y": [
     "<input type=\"checkbox\" role=\"switch\"> announces on/off.",
     "In a form, give it name and value (value=\"1\"); an unchecked switch submits nothing, so the server reads a missing field as off."
@@ -52,7 +53,11 @@ export default defineComponent({
     "sm",
     "lg"
   ],
-  "states": [],
+  "states": [
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: aria-invalid on the input; danger border, reason in at-field__error" },
+    { "id": "readonly", "attr": "aria-readonly", "values": ["true"], "meaning": "Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes" },
+    { "id": "disabled", "attr": "disabled", "meaning": "Cannot be toggled; muted" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

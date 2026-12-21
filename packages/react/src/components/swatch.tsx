@@ -1,5 +1,6 @@
 import type { CSSProperties, ChangeEvent, FieldsetHTMLAttributes, ReactNode } from "react";
 import { cx } from "../utils/cx";
+import { groupLock } from "../utils/lock";
 
 export interface SwatchOption {
   value: string;
@@ -21,11 +22,13 @@ export interface SwatchPickerProps extends Omit<FieldsetHTMLAttributes<HTMLField
   /** Show each colour's name beside its swatch. */
   labelled?: boolean;
   required?: boolean;
+  /** Keeps the colour but blocks changes (role="radiogroup" + aria-readonly; @adtrue/js blocks clicks and keys). */
+  readOnly?: boolean;
 }
 /** Pick one colour (for new data store the category index, not a hex code). Native radios: arrow keys move the choice. */
-export function SwatchPicker({ legend, name, options, value, defaultValue, onChange, labelled, required, disabled, className, ...rest }: SwatchPickerProps) {
+export function SwatchPicker({ legend, name, options, value, defaultValue, onChange, labelled, required, disabled, readOnly, className, ...rest }: SwatchPickerProps) {
   return (
-    <fieldset className={cx("at-swatch", labelled && "at-swatch--labelled", className)} disabled={disabled} {...rest}>
+    <fieldset className={cx("at-swatch", labelled && "at-swatch--labelled", className)} disabled={disabled} {...groupLock({ readOnly })} {...rest}>
       <legend className="at-swatch__legend">{legend}</legend>
       {options.map((o, i) => (
         <label key={o.value} className="at-swatch__item" style={{ "--at-swatch": o.color, ...(o.on ? { "--at-swatch-on": o.on } : {}) } as CSSProperties}>

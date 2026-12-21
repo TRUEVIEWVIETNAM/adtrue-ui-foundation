@@ -32,6 +32,7 @@ export default defineComponent({
     ]
   },
   "root": "at-scheme",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Nút đổi Sáng / Tối / Theo hệ thống trên topbar; Ant và Carbon để việc này cho ứng dụng.", "en": "Light / Dark / System switch on the topbar; Ant and Carbon leave it to the app." } },
   "mantine": "theming/color-schemes",
   "modifiers": [],
   "elements": [
@@ -43,9 +44,10 @@ export default defineComponent({
     "at-scheme__icon--dark",
     "at-scheme__icon--system"
   ],
+  "stateExemptions": [{ "id": "disabled", "reason": {"vi": "Đổi giao diện sáng/tối luôn dùng được; không có trường hợp khoá.", "en": "Switching light / dark is always available; there is no locked case."} }],
   "states": [
     {
-      "attr": "data-scheme",
+      "id": "custom", "attr": "data-scheme",
       "values": [
         "light",
         "dark",
@@ -54,7 +56,7 @@ export default defineComponent({
       "meaning": "Scheme the user picked, set on the root by JS; the trigger shows its icon"
     },
     {
-      "attr": "aria-checked",
+      "id": "selected", "attr": "aria-checked",
       "values": [
         "true",
         "false"

@@ -19,7 +19,7 @@ const CONTROL = ["xs", "sm", "md", "lg", "xl"] as const;
 const SIZES = ["xs", "sm", "md", "lg", "xl", "2xl", "3xl"] as const;
 
 export const SEMANTIC_NAMES = [
-  "color-bg", "color-surface", "color-surface-subtle", "color-surface-hover", "color-surface-selected",
+  "color-bg", "color-surface", "color-surface-subtle", "color-surface-hover", "color-surface-selected", "color-bg-readonly",
   "color-border", "color-border-strong", "color-border-input", "color-focus-ring",
   "color-text", "color-text-muted", "color-text-subtle", "color-text-on-primary", "color-link",
   "color-primary", "color-primary-hover", "color-primary-active",
@@ -109,6 +109,7 @@ describe("AdTRUE token values", () => {
     ["text", "bg"], ["text", "surface"], ["text-muted", "surface"], ["link", "surface"],
     ["text-muted", "bg"], ["text-muted", "surface-subtle"], ["text-muted", "surface-hover"], ["text-muted", "surface-selected"],
     ["text", "surface-hover"], ["text", "surface-selected"],
+    ["text", "bg-readonly"], ["text-muted", "bg-readonly"],
     ["text-on-primary", "primary"], ["text-on-primary", "primary-hover"], ["text-on-primary", "danger"],
     ...COLORS.flatMap((col): [string, string][] => [
       [`${col}-light-text`, `${col}-light`],
@@ -220,6 +221,12 @@ describe("AdTRUE token values", () => {
   it("placeholder text is not text-subtle", () => {
     expect(get("color-text-subtle").usage).not.toMatch(/placeholder/i);
     expect(get("color-border").usage).not.toMatch(/input/i);
+  });
+
+  it("bg-readonly differs from disabled, surface and page background in both modes", () => {
+    for (const m of ["light", "dark"] as const)
+      for (const other of ["color-surface-subtle", "color-surface", "color-bg"])
+        expect(get("color-bg-readonly")[m], `${m} vs ${other}`).not.toBe(get(other)[m]);
   });
 
   it("every semantic color has usage", () => {

@@ -5,6 +5,8 @@ Class root: `at-tag` · group: data
 
 Visual reference: Mantine [Pill](https://mantine.dev/core/pill/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant Tag · Carbon Tag · Mantine Pill. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Removable label for active filters and selected values.

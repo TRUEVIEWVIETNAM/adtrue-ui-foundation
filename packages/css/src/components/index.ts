@@ -88,6 +88,23 @@ import indicatorMeta from "./indicator/meta";
 import themeIconMeta from "./theme-icon/meta";
 import ringProgressMeta from "./ring-progress/meta";
 import kbdMeta from "./kbd/meta";
+import linkMeta from "./link/meta";
+import textMeta from "./text/meta";
+import inlineLoadingMeta from "./inline-loading/meta";
+import resultMeta from "./result/meta";
+import toggletipMeta from "./toggletip/meta";
+import popconfirmMeta from "./popconfirm/meta";
+import inlineEditMeta from "./inline-edit/meta";
+import transferMeta from "./transfer/meta";
+import treeSelectMeta from "./tree-select/meta";
+import cascaderMeta from "./cascader/meta";
+import splitterMeta from "./splitter/meta";
+import backToTopMeta from "./back-to-top/meta";
+import aiLabelMeta from "./ai-label/meta";
+import imagePreviewMeta from "./image-preview/meta";
+import eventCalendarMeta from "./event-calendar/meta";
+import colorPickerMeta from "./color-picker/meta";
+import mentionsMeta from "./mentions/meta";
 import skipLinkMeta from "./skip-link/meta";
 import formActionsMeta from "./form-actions/meta";
 import metricMeta from "./metric/meta";
@@ -140,6 +157,23 @@ export const components: ComponentMeta[] = [
   themeIconMeta,
   ringProgressMeta,
   kbdMeta,
+  linkMeta,
+  textMeta,
+  inlineLoadingMeta,
+  resultMeta,
+  toggletipMeta,
+  popconfirmMeta,
+  inlineEditMeta,
+  transferMeta,
+  treeSelectMeta,
+  cascaderMeta,
+  splitterMeta,
+  backToTopMeta,
+  aiLabelMeta,
+  imagePreviewMeta,
+  eventCalendarMeta,
+  colorPickerMeta,
+  mentionsMeta,
   skipLinkMeta,
   formActionsMeta,
   metricMeta,

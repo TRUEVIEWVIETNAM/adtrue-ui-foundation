@@ -11,7 +11,7 @@ Thứ tự luôn như nhau: dựng màn hình chạy được chỉ với HTML v
 | JavaScript | Điều hướng, menu, tab, dialog, form | Drawer `:target`, menu `<details>`, tab là link, dialog theo route (`<dialog open>` trong trang), form thường |
 | Một control thật sự cần JavaScript | Phần còn lại của trang; control không hiện | `data-at-js-only` kèm `hidden` |
 | Mạng, hoặc một yêu cầu | Những gì đã tải; phần lỗi tự nói ra | `at-alert` có thử lại, giá trị ghi "—" |
-| Quyền | Mọi thứ vai trò được xem; trang bị cấm giải thích vì sao | `at-error-page` (403) |
+| Quyền | Mọi thứ vai trò được xem; trang bị cấm giải thích vì sao | `at-result` kèm `at-result__code` (403) |
 | Một phần dữ liệu | Những phần đã tải | Thông báo theo từng widget thay vì lỗi cả trang |
 
 ## Quy tắc
@@ -59,7 +59,7 @@ Tab là nút, không có URL: không có JavaScript thì không bao giờ mở �
 
 <!-- example: offline -->
 
-- **Thiếu quyền.** Cả trang không được xem thì hiện `at-error-page` mã 403, tiêu đề gọi tên thứ không được xem, và ai cấp được quyền. Trong một trang, ẩn hành động mà vai trò không làm được thay vì vô hiệu hoá không lý do; nếu vai trò cần biết hành động đó tồn tại, để disabled kèm gợi ý nói vì sao.
+- **Thiếu quyền.** Cả trang không được xem thì hiện [Result](/components/result/) với `at-result__code` 403, tiêu đề gọi tên thứ không được xem, và ai cấp được quyền. Trong một trang, ẩn hành động mà vai trò không làm được thay vì vô hiệu hoá không lý do; nếu vai trò cần biết hành động đó tồn tại, để disabled kèm gợi ý nói vì sao.
 
 <!-- example: forbidden -->
 

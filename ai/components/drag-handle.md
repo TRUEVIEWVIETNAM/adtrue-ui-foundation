@@ -3,6 +3,8 @@
 
 Class root: `at-drag-handle` · group: data
 
+Equivalents: Ant — · Carbon — · AdTRUE only: A handle to reorder rows that also works from the keyboard; Ant and Carbon leave it to drag-and-drop libraries.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A grip button to reorder rows of a table, list or tree.
@@ -124,8 +126,8 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type">` (passed to
 
 ## States
 
-- `data-dragging` = ``: On the row being dragged (table tr, at-list__item, at-tree__item): lifted with --at-shadow-md
-- `data-drop` = `before` / `after` / `inside`: With data-drop-target on the row under the pointer: a 2px primary line above or below, or a tinted row for inside
+- **custom**: `data-dragging` = ``: On the row being dragged (table tr, at-list__item, at-tree__item): lifted with --at-shadow-md
+- **custom**: `data-drop` = `before` / `after` / `inside`: With data-drop-target on the row under the pointer: a 2px primary line above or below, or a tinted row for inside
 
 ## Accessibility
 

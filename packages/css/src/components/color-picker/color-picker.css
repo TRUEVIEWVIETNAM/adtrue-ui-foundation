@@ -1,0 +1,117 @@
+/*
+ * Color picker (spec 2026-12-18-components-3e-design.md §1): any colour, as a hex code. The native colour input
+ * carries the name and the value (always a valid #rrggbb); with JS a hex field and preset discs sit beside it.
+ */
+.at-color-picker {
+  --at-color-picker-size: var(--at-size-control-md);
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--at-space-2) var(--at-space-3);
+  min-width: 0;
+  font-family: var(--at-font-sans);
+}
+.at-color-picker--sm {
+  --at-color-picker-size: var(--at-size-control-sm);
+}
+.at-color-picker--lg {
+  --at-color-picker-size: var(--at-size-control-lg);
+}
+.at-color-picker__native {
+  box-sizing: border-box;
+  flex: none;
+  width: var(--at-color-picker-size);
+  height: var(--at-color-picker-size);
+  margin: 0;
+  padding: var(--at-space-1);
+  border: 1px solid var(--at-color-border-strong);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  cursor: pointer;
+  appearance: none;
+}
+.at-color-picker__native::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.at-color-picker__native::-webkit-color-swatch {
+  border: 0;
+  border-radius: var(--at-radius-sm);
+}
+.at-color-picker__native::-moz-color-swatch {
+  border: 0;
+  border-radius: var(--at-radius-sm);
+}
+.at-color-picker__native:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+.at-color-picker__native[aria-invalid="true"] {
+  border-color: var(--at-color-danger);
+}
+.at-color-picker__native:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.at-color-picker:has(> .at-color-picker__input[readonly]) .at-color-picker__native {
+  cursor: default;
+}
+.at-color-picker__input {
+  flex: 0 1 8rem;
+  width: 8rem;
+  min-width: 0;
+  min-height: var(--at-color-picker-size);
+  font-family: var(--at-font-mono);
+  text-transform: uppercase;
+}
+.at-color-picker__presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--at-space-2);
+  min-width: 0;
+}
+/* A 20px disc like Swatch, inside a 28px target; the pressed one gets a ring outside it. */
+.at-color-picker__preset {
+  box-sizing: border-box;
+  position: relative;
+  width: var(--at-size-control-xs);
+  height: var(--at-size-control-xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--at-radius-full);
+  background: transparent;
+  cursor: pointer;
+}
+.at-color-picker__preset::before {
+  content: "";
+  position: absolute;
+  top: var(--at-space-1);
+  left: var(--at-space-1);
+  width: calc(100% - 2 * var(--at-space-1));
+  height: calc(100% - 2 * var(--at-space-1));
+  box-sizing: border-box;
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-full);
+  background-color: var(--at-swatch, var(--at-color-category-1));
+}
+.at-color-picker__preset[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--at-color-text);
+}
+.at-color-picker__preset:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
+}
+.at-color-picker__preset:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+/* The contrast line and the typing error take a row of their own under the controls. */
+.at-color-picker__contrast,
+.at-color-picker > .at-field__error {
+  flex: 1 0 100%;
+}
+.at-color-picker__contrast:empty {
+  display: none;
+}

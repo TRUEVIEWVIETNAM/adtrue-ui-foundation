@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-skip-link",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Link \"Bỏ qua tới nội dung\" cho người dùng bàn phím; Carbon có trong UI shell, Ant không có.", "en": "\"Skip to content\" link for keyboard users; Carbon has it inside the UI shell, Ant has none." } },
   "group": "layout",
   "noJs": "Fully static.",
   "a11y": [

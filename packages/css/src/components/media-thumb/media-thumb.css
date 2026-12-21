@@ -36,7 +36,8 @@
 .at-media--audio .at-media__image {
   height: auto;
 }
-/* Processing (transcode) and error: a status layer over the whole frame. */
+/* Processing (transcode) and error: a status layer over the whole frame. data-state since 1.19.0; the
+   at-media--processing / --error modifiers are deprecated but still drawn (spec 2026-12-16-state-debt-design.md §9). */
 .at-media__status {
   box-sizing: border-box;
   position: absolute;
@@ -54,12 +55,15 @@
   line-height: var(--at-line-height-sm);
   text-align: center;
 }
+.at-media[data-state="processing"] .at-media__frame,
 .at-media--processing .at-media__frame {
   border-style: dashed;
 }
+.at-media[data-state="error"] .at-media__frame,
 .at-media--error .at-media__frame {
   border-color: var(--at-color-danger);
 }
+.at-media[data-state="error"] .at-media__status,
 .at-media--error .at-media__status {
   background-color: var(--at-color-danger-light);
   color: var(--at-color-danger-light-text);
@@ -81,4 +85,14 @@
   line-height: var(--at-line-height-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* A frame that is a link to the original (Image preview, spec 2026-12-18-components-3d-design.md §2). */
+.at-media__frame[href] {
+  display: block;
+  color: inherit;
+  cursor: zoom-in;
+}
+.at-media__frame[href]:focus-visible {
+  outline: 2px solid var(--at-color-focus-ring);
+  outline-offset: 2px;
 }

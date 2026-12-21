@@ -27,9 +27,10 @@ export default defineComponent({
     ]
   },
   "root": "at-slider",
+  "refs": { "ant": "Slider", "carbon": "Slider" },
   "mantine": "core/slider",
   "group": "input",
-  "noJs": "Fully static (native control).",
+  "noJs": "Fully static (native control). Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
   "a11y": [],
   "aria": [
     {
@@ -42,7 +43,11 @@ export default defineComponent({
   ],
   "modifiers": [],
   "elements": [],
-  "states": [],
+  "states": [
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: aria-invalid on the range input; danger accent, reason in at-field__error" },
+    { "id": "readonly", "attr": "aria-readonly", "values": ["true"], "meaning": "Read-only: aria-readonly on the range input; the thumb cannot be dragged or moved by keys (@adtrue/js)" },
+    { "id": "disabled", "attr": "disabled", "meaning": "Cannot be moved; muted" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

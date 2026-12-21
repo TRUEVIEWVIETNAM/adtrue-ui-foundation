@@ -10,6 +10,10 @@ export default function Example() {
       <Input suffix="giây" aria-label="Thời lượng" defaultValue="15" />
       <Input size="sm" aria-label="Nhỏ" placeholder="Nhỏ" />
       <Input size="lg" aria-label="Lớn" placeholder="Lớn" />
+      <Input aria-label="Chỉ đọc" readOnly defaultValue="LED 01 · Vincom Bà Triệu" />
+      <Input aria-label="Khoá, chỉ đọc" readOnly disabled defaultValue="Khoá" />
+      <Input aria-label="Cảnh báo" data-validation="warning" defaultValue="Trùng tên" />
+      <Input aria-label="Hợp lệ" data-validation="success" defaultValue="LED-01" />
     </Stack>
   );
 }

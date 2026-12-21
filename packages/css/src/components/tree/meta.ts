@@ -21,13 +21,16 @@ export default defineComponent({
   },
   "avoid": {
     "vi": [
-      "Danh sách phẳng (dùng list)"
+      "Danh sách phẳng (dùng list)",
+      "Chọn nhiều mục của cây trong một ô của form (dùng tree-select; cần rà lại danh sách đã chọn dài thì dùng transfer)"
     ],
     "en": [
-      "Flat lists (use list)"
+      "Flat lists (use list)",
+      "Picking several items of a tree in one form field (use tree-select; to review a long selection use transfer)"
     ]
   },
   "root": "at-tree",
+  "refs": { "ant": "Tree", "carbon": "Tree view" },
   "mantine": "core/tree",
   "noJs": "<details>/<summary> expand and collapse; leaves are links.",
   "a11y": [
@@ -57,7 +60,12 @@ export default defineComponent({
   ],
   "behavior": "tree",
   "modifiers": [],
-  "states": [],
+  "requiredStates": ["empty", "skeleton", "error"],
+  "states": [
+    { "id": "empty", "attr": "at-empty", "meaning": "No data: at-empty in place of the whole list (an empty list means nothing to screen readers)" },
+    { "id": "skeleton", "attr": "at-skeleton", "meaning": "Loading: an at-skeleton-group (aria-busy) of text bars in place of the whole list (an empty list means nothing to screen readers)" },
+    { "id": "error", "attr": "at-alert", "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole list (an empty list means nothing to screen readers)" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

@@ -8,7 +8,7 @@ const meta: GuideMeta = {
     vi: "Văn phong và định dạng: xưng hô, nút, câu lỗi, số, ngày, giờ, tiền, đơn vị, viết hoa.",
     en: "Voice and formatting: address, buttons, error messages, numbers, dates, times, money, units, capitalisation.",
   },
-  components: ["button", "form-field", "input", "description-list"],
+  components: ["button", "form-field", "input", "description-list", "ai-label"],
   related: ["foundation/principles", "ui-pattern/forms", "ui-pattern/notification-messaging", "ui-pattern/empty-states"],
   examples: [
     { id: "button-verbs", file: "button-verbs.html", title: { vi: "Nút là động từ", en: "Buttons are verbs" }, kind: "do" },

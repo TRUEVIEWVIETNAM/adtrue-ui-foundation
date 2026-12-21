@@ -1,0 +1,62 @@
+---
+/** The Coverage foundation page (spec 2026-12-17-missing-components-design.md §1.2): Ant Design and Carbon against AdTRUE UI. */
+import { CATALOG, components } from "@adtrue/css/registry";
+/** kind "own" / "deprecated": spec 2026-12-18-own-components-review-design.md §4. */
+interface Props { lang: "vi" | "en"; kind?: "catalog" | "own" | "deprecated" }
+const { lang, kind = "catalog" } = Astro.props;
+const page = (name: string) => `${base}${lang === "vi" ? "/vi" : ""}/components/${name}/`;
+const own = components.filter((c) => c.refs?.own).sort((a, b) => a.name.localeCompare(b.name));
+const deprecated = components.filter((c) => c.deprecatedComponent);
+const byRoot = (root: string) => components.find((c) => c.root === root);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const L = lang === "vi"
+  ? { component: "Component", status: "Trạng thái", adtrue: "AdTRUE / lý do", have: "Đã có", dropped: "Bỏ", planned: "Đợt", ant: "Ant Design", carbon: "Carbon" }
+  : { component: "Component", status: "Status", adtrue: "AdTRUE / reason", have: "Have", dropped: "Dropped", planned: "Batch", ant: "Ant Design", carbon: "Carbon" };
+const label = (s: string) => (s === "have" ? L.have : s === "dropped" ? L.dropped : `${L.planned} ${s}`);
+const sources = ["ant", "carbon"] as const;
+const T = lang === "vi"
+  ? { own: "Riêng AdTRUE", reason: "Lý do", deprecated: "Đã bỏ", since: "Từ phiên bản", use: "Dùng thay" }
+  : { own: "AdTRUE only", reason: "Reason", deprecated: "Deprecated", since: "Since", use: "Use instead" };
+---
+{kind === "own" && (
+  <>
+    <h2 id="coverage-own">{T.own}</h2>
+    <div class="at-doc-scroll" tabindex="0" role="region" aria-label={T.own}>
+      <table class="at-doc-table">
+        <thead><tr><th>{L.component}</th><th>{T.reason}</th></tr></thead>
+        <tbody>{own.map((c) => <tr><td><a href={page(c.name)}><code>{c.name}</code></a></td><td>{c.refs!.own![lang]}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </>
+)}
+{kind === "deprecated" && (
+  <>
+    <h2 id="coverage-deprecated">{T.deprecated}</h2>
+    <div class="at-doc-scroll" tabindex="0" role="region" aria-label={T.deprecated}>
+      <table class="at-doc-table">
+        <thead><tr><th>{L.component}</th><th>{T.since}</th><th>{T.use}</th></tr></thead>
+        <tbody>{deprecated.map((c) => {
+          const to = byRoot(c.deprecatedComponent!.map[c.root]);
+          return <tr><td><a href={page(c.name)}><code>{c.name}</code></a></td><td>{c.deprecatedComponent!.since}</td><td>{to ? <a href={page(to.name)}><code>{to.name}</code></a> : null} {c.deprecatedComponent!.use[lang]}</td></tr>;
+        })}</tbody>
+      </table>
+    </div>
+  </>
+)}
+{kind === "catalog" && sources.map((src) => (
+  <>
+    <h2 id={`coverage-${src}`}>{L[src]}</h2>
+    <div class="at-doc-scroll" tabindex="0" role="region" aria-label={L[src]}>
+      <table class="at-doc-table">
+        <thead><tr><th>{L.component}</th><th>{L.status}</th><th>{L.adtrue}</th></tr></thead>
+        <tbody>{CATALOG.filter((r) => r.source === src).map((r) => (
+          <tr data-coverage-row={`${r.source}:${r.name}`}>
+            <td>{r.name}</td>
+            <td data-coverage-status>{label(r.status)}</td>
+            <td>{r.adtrue ? <a href={`${base}${lang === "vi" ? "/vi" : ""}/components/${r.adtrue}/`}><code>{r.adtrue}</code></a> : (r.reason?.[lang] ?? "")}</td>
+          </tr>
+        ))}</tbody>
+      </table>
+    </div>
+  </>
+))}

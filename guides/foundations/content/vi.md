@@ -48,3 +48,5 @@ Liên kết nằm trong đoạn văn luôn có gạch chân: màu liên kết so
 **Đơn vị.** Dùng dạng ngắn mà người dùng đã quen: MB, GB, px, giây, phút, giờ. Trong bảng, đặt đơn vị ở tiêu đề cột ("Thời lượng (giây)") và để ô chỉ có số, để số luôn căn phải (`at-table__num`).
 
 **Từ tiếng Anh.** Giữ các thuật ngữ sản phẩm mà người dùng vẫn nói bằng tiếng Anh (playlist, media, DOOH, CTR) và tên component trong tài liệu; còn lại dịch hết. Không trộn nhãn tiếng Anh và tiếng Việt trên cùng một màn hình.
+
+**Nội dung do AI tạo.** Gắn [AI label](/components/ai-label/) ngay cạnh chỗ nội dung xuất hiện (tiêu đề đoạn tóm tắt, nhãn ô AI điền sẵn), không gom vào một ghi chú cuối trang. Phần giải thích nói cụ thể AI đã làm gì và từ dữ liệu nào ("Tóm tắt từ số liệu lượt phát 24/11–30/11/2026"), kèm lời nhắc kiểm tra lại. Không đặt chữ "AI" vào tiêu đề ("Tóm tắt AI") thay cho nhãn: tiêu đề không mở được giải thích và trình đọc màn hình không biết đó là nội dung do máy tạo.

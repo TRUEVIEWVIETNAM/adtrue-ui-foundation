@@ -5,7 +5,7 @@ const meta: GuideMeta = {
   kind: "ui-pattern",
   title: "Degraded experiences",
   summary: { vi: "Chạy được khi không có JavaScript, mất mạng, thiếu quyền hoặc thiếu một phần dữ liệu.", en: "Working without JavaScript, offline, without permission or with partial data." },
-  components: ["app-shell", "dropdown-menu", "tabs", "dialog", "alert", "error-page", "stat-strip", "button"],
+  components: ["app-shell", "dropdown-menu", "tabs", "dialog", "alert", "result", "stat-strip", "button"],
   related: ["foundation/principles", "ui-pattern/navigation", "ui-pattern/notification-messaging", "ui-pattern/empty-states", "ui-pattern/loading", "ui-pattern/saving"],
   examples: [
     { id: "details-menu", file: "details-menu.html", title: { vi: "Menu dùng details", en: "Menu built on details" }, kind: "do" },

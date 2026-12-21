@@ -126,3 +126,9 @@
     left: calc(var(--at-size-control-sm) / 2);
   }
 }
+/* Read-only and invalid (spec 2026-12-16-state-debt-design.md §6): read-only keeps the selection with a read-only
+   fill and a primary mark, no hover; invalid draws a danger border. Disabled wins over both. */
+.at-swatch[aria-readonly="true"] .at-swatch__item,
+.at-swatch[aria-readonly="true"] .at-swatch__label {
+  cursor: default;
+}

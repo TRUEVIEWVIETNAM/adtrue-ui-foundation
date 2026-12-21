@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-page-header",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Tiêu đề trang kèm mô tả và nút chính, dùng chung mọi màn; PageHeader cũ của Ant đã chuyển sang Pro components.", "en": "Page title with description and main actions on every screen; Ant's old PageHeader moved to Pro components." } },
   "elements": [
     "main",
     "title",

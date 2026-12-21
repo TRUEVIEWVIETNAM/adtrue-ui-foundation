@@ -3,6 +3,8 @@
 
 Class root: `at-tool-call` · group: agent
 
+Equivalents: Ant — · Carbon — · AdTRUE only: A step where the AI assistant calls a tool, with status and result, in the chat.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 One step where the assistant calls a tool, as a plain line: status icon, readable name, tool name, duration; expands to show input and output.
@@ -84,7 +86,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLDetailsElement>, "name" | "title">` (pass
 
 ## States
 
-- `data-state` = `running` / `done` / `error`: Shown by the icon in .at-tool-call__icon (check, spinner, alert-circle) plus the word in .at-tool-call__status (visually hidden when done)
+- **custom**: `data-state` = `running` / `done` / `error`: Shown by the icon in .at-tool-call__icon (check, spinner, alert-circle) plus the word in .at-tool-call__status (visually hidden when done)
 
 ## Accessibility
 

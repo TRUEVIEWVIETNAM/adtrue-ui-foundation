@@ -5,6 +5,8 @@ Class root: `at-chip` · group: input
 
 Visual reference: Mantine [Chip](https://mantine.dev/core/chip/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant — · Carbon — · Mantine Chip · AdTRUE only: Pill-shaped checkbox or radio for a few short options; close to Ant's Tag.CheckableTag.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Checkbox or radio drawn as a pill; fills when checked.
@@ -31,8 +33,8 @@ Checkbox or radio drawn as a pill; fills when checked.
 ### States
 
 ```html
-<fieldset class="at-chip__group"><legend class="at-chip__legend">Biến thể khi chọn</legend><div class="at-chip__list"><label class="at-chip"><input class="at-chip__input" type="checkbox" name="v1" value="a" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Filled</span></label><label class="at-chip at-chip--light"><input class="at-chip__input" type="checkbox" name="v2" value="a" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Light</span></label><label class="at-chip at-chip--outline"><input class="at-chip__input" type="checkbox" name="v3" value="a" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Outline</span></label><label class="at-chip at-chip--success"><input class="at-chip__input" type="checkbox" name="v4" value="a" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Thành công</span></label><label class="at-chip"><input class="at-chip__input" type="checkbox" name="v5" value="a" disabled><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Đã khoá</span></label></div></fieldset>
-<fieldset class="at-chip__group"><legend class="at-chip__legend">Chọn một</legend><div class="at-chip__list"><label class="at-chip at-chip--sm"><input class="at-chip__input" type="radio" name="one" value="day" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Ngày</span></label><label class="at-chip at-chip--sm"><input class="at-chip__input" type="radio" name="one" value="week"><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Tuần</span></label><label class="at-chip at-chip--sm"><input class="at-chip__input" type="radio" name="one" value="month"><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Tháng</span></label></div></fieldset>
+<div class="at-stack at-stack--gap-4"><fieldset class="at-chip__group"><legend class="at-chip__legend">Biến thể khi chọn</legend><div class="at-chip__list"><label class="at-chip"><input class="at-chip__input" type="checkbox" name="v1" value="a" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Filled</span></label><label class="at-chip at-chip--light"><input class="at-chip__input" type="checkbox" name="v2" value="a" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Light</span></label><label class="at-chip at-chip--outline"><input class="at-chip__input" type="checkbox" name="v3" value="a" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Outline</span></label><label class="at-chip at-chip--success"><input class="at-chip__input" type="checkbox" name="v4" value="a" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Thành công</span></label><label class="at-chip"><input class="at-chip__input" type="checkbox" name="v5" value="a" disabled><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Đã khoá</span></label></div></fieldset>
+<fieldset class="at-chip__group"><legend class="at-chip__legend">Chọn một</legend><div class="at-chip__list"><label class="at-chip at-chip--sm"><input class="at-chip__input" type="radio" name="one" value="day" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Ngày</span></label><label class="at-chip at-chip--sm"><input class="at-chip__input" type="radio" name="one" value="week"><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Tuần</span></label><label class="at-chip at-chip--sm"><input class="at-chip__input" type="radio" name="one" value="month"><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Tháng</span></label></div></fieldset><fieldset class="at-chip__group"><legend class="at-chip__legend">Nền tảng (chỉ đọc)</legend><div class="at-chip__list"><label class="at-chip"><input class="at-chip__input" type="checkbox" name="pf-ro" value="web" aria-readonly="true" checked><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Web</span></label><label class="at-chip"><input class="at-chip__input" type="checkbox" name="pf-ro" value="ios" aria-readonly="true"><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>iOS</span></label></div></fieldset><div class="at-field"><fieldset class="at-chip__group" aria-describedby="chip-err"><legend class="at-chip__legend">Nền tảng mục tiêu</legend><div class="at-chip__list"><label class="at-chip"><input class="at-chip__input" type="checkbox" name="pf-inv" value="web" aria-invalid="true" aria-describedby="chip-err"><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>Web</span></label><label class="at-chip"><input class="at-chip__input" type="checkbox" name="pf-inv" value="ios" aria-invalid="true" aria-describedby="chip-err"><span class="at-chip__label"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-check"/></svg>iOS</span></label></div></fieldset><p class="at-field__error" id="chip-err"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Chọn ít nhất một nền tảng.</p></div></div>
 ```
 
 ### Filter buttons
@@ -66,11 +68,11 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Chip, ChipGroup } from "@adtrue/react";
+import { Chip, ChipGroup, FormField, FormFieldError, Stack } from "@adtrue/react";
 
 export default function Example() {
   return (
-    <>
+    <Stack gap={4}>
       <ChipGroup legend="Biến thể khi chọn">
         <Chip name="v1" value="a" defaultChecked>Filled</Chip>
         <Chip name="v2" value="a" variant="light" defaultChecked>Light</Chip>
@@ -83,7 +85,18 @@ export default function Example() {
         <Chip type="radio" size="sm" name="one" value="week">Tuần</Chip>
         <Chip type="radio" size="sm" name="one" value="month">Tháng</Chip>
       </ChipGroup>
-    </>
+      <ChipGroup legend="Nền tảng (chỉ đọc)">
+        <Chip name="pf-ro" value="web" readOnly defaultChecked>Web</Chip>
+        <Chip name="pf-ro" value="ios" readOnly>iOS</Chip>
+      </ChipGroup>
+      <FormField>
+        <ChipGroup legend="Nền tảng mục tiêu" aria-describedby="chip-err">
+          <Chip name="pf-inv" value="web" invalid aria-describedby="chip-err">Web</Chip>
+          <Chip name="pf-inv" value="ios" invalid aria-describedby="chip-err">iOS</Chip>
+        </ChipGroup>
+        <FormFieldError id="chip-err">Chọn ít nhất một nền tảng.</FormFieldError>
+      </FormField>
+    </Stack>
   );
 }
 ```
@@ -122,7 +135,7 @@ export default function Example() {
 | `size` | `"sm" \| "md" \| "lg"` | no | sm / md / lg: 28 / 32 / 36px. |
 | `children` | `ReactNode` | yes |  |
 
-Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (passed to the underlying element).
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "readOnly">`, `LockProps` (passed to the underlying element).
 
 ## Variants
 
@@ -132,7 +145,9 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## States
 
-- No special states.
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid on the input; danger border, reason in at-field__error
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the input; keeps the selection with a read-only fill, no hover; @adtrue/js blocks changes
+- **disabled**: `disabled`: Cannot be picked; muted
 
 ## Accessibility
 
@@ -141,7 +156,7 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size">` (pa
 
 ## Without JavaScript
 
-Fully static: a real checkbox or radio inside the label.
+Fully static: a real checkbox or radio inside the label. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.
 
 ## Common mistakes
 

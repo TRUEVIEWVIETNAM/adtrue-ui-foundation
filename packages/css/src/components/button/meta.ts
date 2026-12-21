@@ -27,6 +27,7 @@ export default defineComponent({
     ]
   },
   "root": "at-btn",
+  "refs": { "ant": "Button", "carbon": "Button" },
   "mantine": "core/button",
   "group": "action",
   "noJs": "Fully static (native control).",
@@ -58,11 +59,11 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "disabled",
+      "id": "disabled", "attr": "disabled",
       "meaning": "Not available"
     },
     {
-      "attr": "aria-busy",
+      "id": "loading", "attr": "aria-busy",
       "values": [
         "true"
       ],

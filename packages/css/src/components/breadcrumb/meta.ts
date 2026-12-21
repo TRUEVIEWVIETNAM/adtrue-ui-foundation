@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-breadcrumb",
+  "refs": { "ant": "Breadcrumb", "carbon": "Breadcrumb" },
   "mantine": "core/breadcrumbs",
   "elements": [
     "list",
@@ -35,9 +36,10 @@ export default defineComponent({
     "link",
     "current"
   ],
+  "stateExemptions": [{ "id": "disabled", "reason": {"vi": "Mục cuối là trang hiện tại; không có mục nào bị khoá.", "en": "The last item is the current page; no item is ever locked."} }],
   "states": [
     {
-      "attr": "aria-current",
+      "id": "selected", "attr": "aria-current",
       "values": [
         "page"
       ],

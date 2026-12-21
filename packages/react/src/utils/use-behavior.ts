@@ -15,6 +15,10 @@ export interface BehaviorHandlers {
   onStop?: () => void;
   /** `at:apply` from the preset behavior: the values a button just put in the form. */
   onApply?: (values: Record<string, string | string[]>) => void;
+  /** `at:expand` from the table behavior: a row's detail opened or closed. */
+  onExpand?: (detail: { row: string; expanded: boolean }) => void;
+  /** `at:columnschange` from the table behavior: hidden columns and dragged widths. */
+  onColumnsChange?: (detail: { hidden: string[]; widths: Record<string, number> }) => void;
 }
 
 /**
@@ -49,6 +53,14 @@ export function useBehavior<T extends HTMLElement>(handlers: BehaviorHandlers = 
     const onApply = (e: Event) => {
       if (e.target === el) latest.current.onApply?.((e as CustomEvent<{ values: Record<string, string | string[]> }>).detail.values);
     };
+    const onExpand = (e: Event) => {
+      if (e.target === el) latest.current.onExpand?.((e as CustomEvent<{ row: string; expanded: boolean }>).detail);
+    };
+    const onColumns = (e: Event) => {
+      if (e.target === el) latest.current.onColumnsChange?.((e as CustomEvent<{ hidden: string[]; widths: Record<string, number> }>).detail);
+    };
+    el.addEventListener("at:expand", onExpand);
+    el.addEventListener("at:columnschange", onColumns);
     el.addEventListener("at:apply", onApply);
     el.addEventListener("at:sort", onSort);
     el.addEventListener("at:submit", onSubmit);
@@ -58,6 +70,8 @@ export function useBehavior<T extends HTMLElement>(handlers: BehaviorHandlers = 
       el.removeEventListener("at:change", onChange);
       el.removeEventListener("at:openchange", onOpen);
       el.removeEventListener("at:apply", onApply);
+      el.removeEventListener("at:expand", onExpand);
+      el.removeEventListener("at:columnschange", onColumns);
       el.removeEventListener("at:sort", onSort);
       el.removeEventListener("at:submit", onSubmit);
       el.removeEventListener("at:stop", onStop);

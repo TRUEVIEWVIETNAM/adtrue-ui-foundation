@@ -4,3 +4,24 @@
   <p class="at-upload__error" id="up-2-err" role="alert" hidden></p>
   <ul class="at-upload__list" aria-label="File đã chọn"></ul>
 </div>
+<div class="at-upload" data-at-upload>
+  <label class="at-upload__zone" for="up-off"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-upload"/></svg><span class="at-upload__text">Tải lên đang tạm khoá</span><span class="at-upload__hint" id="up-off-hint">Mở lại khi chiến dịch kết thúc</span></label>
+  <input class="at-upload__input" id="up-off" type="file" name="files-off" disabled aria-describedby="up-off-hint up-off-err">
+  <p class="at-upload__error" id="up-off-err" role="alert" hidden></p>
+  <ul class="at-upload__list" aria-label="File đã chọn"></ul>
+</div>
+<div class="at-field">
+<div class="at-upload" data-at-upload>
+  <label class="at-upload__zone" for="up-inv"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-upload"/></svg><span class="at-upload__text">Kéo thả hợp đồng vào đây hoặc <span class="at-upload__browse">chọn file</span></span><span class="at-upload__hint" id="up-inv-hint">PDF, tối đa 10 MB</span></label>
+  <input class="at-upload__input" id="up-inv" type="file" name="contract" accept="application/pdf" required aria-invalid="true" aria-describedby="up-inv-hint up-inv-err up-inv-msg">
+  <p class="at-upload__error" id="up-inv-err" role="alert" hidden></p>
+  <ul class="at-upload__list" aria-label="File đã chọn"></ul>
+</div>
+<p class="at-field__error" id="up-inv-msg"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg>Cần tải lên hợp đồng đã ký (PDF).</p>
+</div>
+<div class="at-upload">
+  <label class="at-upload__zone" for="up-busy"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-upload"/></svg><span class="at-upload__text">Kéo thả file vào đây hoặc <span class="at-upload__browse">chọn file</span></span><span class="at-upload__hint" id="up-busy-hint">MP4, tối đa 50 MB</span></label>
+  <input class="at-upload__input" id="up-busy" type="file" name="files-busy" multiple aria-describedby="up-busy-hint up-busy-err">
+  <p class="at-upload__error" id="up-busy-err" role="alert" hidden></p>
+  <ul class="at-upload__list" aria-label="File đã chọn"><li class="at-upload__file" aria-busy="true"><span class="at-upload__name">banner-tet.mp4</span><span class="at-upload__size">18,4 MB</span><button class="at-icon-btn at-icon-btn--sm at-upload__remove" type="button" aria-label="Xoá banner-tet.mp4"><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-x"/></svg></button><div class="at-progress" role="progressbar" aria-label="banner-tet.mp4" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--at-progress: 40%"><span class="at-progress__bar"></span></div></li></ul>
+</div>

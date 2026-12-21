@@ -1,0 +1,25 @@
+---
+title: States
+description: Thuộc tính cho từng trạng thái, nhóm nào bắt buộc trạng thái nào, và component nào còn thiếu.
+---
+import StateGrid from '../../../../components/StateGrid.astro';
+
+Trạng thái là thuộc tính HTML hoặc ARIA, không bao giờ là class: viết `aria-invalid="true"`, không viết `at-input--error` (quy tắc AT-STATE-01). Dùng đúng markup trong bảng dưới. Khi component chưa có trạng thái bạn cần, hãy báo thiếu thay vì tự vẽ.
+
+## Bộ state chuẩn
+
+<StateGrid lang="vi" part="vocabulary" />
+
+Trạng thái tương tác (`:hover`, `:focus-visible`, `:active`) là pseudo-class, không khai báo riêng cho từng component.
+
+## Ma trận theo nhóm
+
+Mỗi component có thể thêm state bắt buộc, hoặc được miễn một state kèm lý do.
+
+<StateGrid lang="vi" part="matrix" />
+
+## Component × state
+
+✓ component đã có state đó (mở mục States của component) · **Thiếu** bắt buộc nhưng chưa làm · Miễn không áp dụng, kèm lý do · trống: không bắt buộc.
+
+<StateGrid lang="vi" part="grid" />

@@ -105,15 +105,15 @@ test.describe("media video, audio and status (C2)", () => {
     expect(await css(page, "video.at-media__image", "object-fit")).toBe("contain");
     expect(await css(page, ".at-media--audio .at-media__image", "display")).toBe("block");
     expect(await css(page, ".at-media--audio .at-media__frame", "aspect-ratio")).toBe("auto");
-    const status = page.locator(".at-media--processing .at-media__status");
+    const status = page.locator(".at-media[data-state=\"processing\"] .at-media__status");
     const box = (await status.boundingBox())!;
-    const pframe = (await page.locator(".at-media--processing .at-media__frame").boundingBox())!;
+    const pframe = (await page.locator(".at-media[data-state=\"processing\"] .at-media__frame").boundingBox())!;
     expect(Math.abs(box.width - (pframe.width - 2))).toBeLessThanOrEqual(1);
     expect(Math.abs(box.height - (pframe.height - 2))).toBeLessThanOrEqual(1);
-    expect(await css(page, ".at-media--processing .at-media__status", "position")).toBe("absolute");
-    expect(await page.locator(".at-media--processing .at-media__status .at-spinner").count()).toBe(1);
-    expect(await css(page, ".at-media--error .at-media__status", "color")).toBe(await token(page, "--at-color-danger-light-text"));
-    expect(await css(page, ".at-media--error .at-media__frame", "border-top-color")).toBe(await token(page, "--at-color-danger"));
+    expect(await css(page, ".at-media[data-state=\"processing\"] .at-media__status", "position")).toBe("absolute");
+    expect(await page.locator(".at-media[data-state=\"processing\"] .at-media__status .at-spinner").count()).toBe(1);
+    expect(await css(page, ".at-media[data-state=\"error\"] .at-media__status", "color")).toBe(await token(page, "--at-color-danger-light-text"));
+    expect(await css(page, ".at-media[data-state=\"error\"] .at-media__frame", "border-top-color")).toBe(await token(page, "--at-color-danger"));
   });
 });
 

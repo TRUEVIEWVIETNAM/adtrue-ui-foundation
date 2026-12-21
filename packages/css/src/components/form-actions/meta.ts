@@ -29,6 +29,7 @@ export default defineComponent({
     ]
   },
   "root": "at-form-actions",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Hàng nút kết thúc form, có bản dính đáy cho form dài; Ant và Carbon để việc này cho ứng dụng.", "en": "The row of buttons ending a form, sticky for long forms; Ant and Carbon leave it to the app." } },
   "group": "input",
   "noJs": "Fully static.",
   "a11y": [
@@ -39,6 +40,7 @@ export default defineComponent({
   "modifiers": [
     "sticky"
   ],
+  "stateExemptions": [{ "id": "disabled", "reason": {"vi": "Chỉ là hàng nút cuối form; trạng thái nằm trên từng nút.", "en": "Only the button row that ends a form; states live on each button."} },{ "id": "readonly", "reason": {"vi": "Chỉ là hàng nút cuối form; trạng thái nằm trên từng nút.", "en": "Only the button row that ends a form; states live on each button."} },{ "id": "invalid", "reason": {"vi": "Chỉ là hàng nút cuối form; trạng thái nằm trên từng nút.", "en": "Only the button row that ends a form; states live on each button."} }],
   "states": [],
   "parents": [],
   "mistakes": [

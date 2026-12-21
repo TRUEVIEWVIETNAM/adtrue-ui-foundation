@@ -5,6 +5,8 @@ Class root: `at-daterange` · group: input · JS behavior: `data-at-daterange`
 
 Visual reference: Mantine [DatePickerInput](https://mantine.dev/dates/date-picker-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant DatePicker.RangePicker · Carbon — · Mantine DatePickerInput. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Pick start and end dates with presets (Today, 7 days, 30 days, This month).
@@ -39,6 +41,30 @@ Pick start and end dates with presets (Today, 7 days, 30 days, This month).
   <label class="at-daterange__label" for="dr-2-to">Đến</label>
   <input class="at-input at-daterange__to" id="dr-2-to" type="date" name="to">
 </fieldset>
+<fieldset class="at-daterange" data-at-daterange>
+  <legend class="at-daterange__legend">Khoảng ngày (chỉ đọc)</legend>
+  <label class="at-daterange__label" for="dr-ro-from">Từ</label>
+  <input class="at-input at-daterange__from" id="dr-ro-from" type="date" name="from-ro" value="2026-12-01" readonly>
+  <label class="at-daterange__label" for="dr-ro-to">Đến</label>
+  <input class="at-input at-daterange__to" id="dr-ro-to" type="date" name="to-ro" value="2026-12-31" readonly>
+</fieldset>
+<div class="at-field">
+<fieldset class="at-daterange" data-at-daterange>
+  <legend class="at-daterange__legend">Khoảng ngày lỗi</legend>
+  <label class="at-daterange__label" for="dr-inv-from">Từ</label>
+  <input class="at-input at-daterange__from" id="dr-inv-from" type="date" name="from-inv" value="2026-12-31" aria-invalid="true" aria-describedby="dr-inv-e">
+  <label class="at-daterange__label" for="dr-inv-to">Đến</label>
+  <input class="at-input at-daterange__to" id="dr-inv-to" type="date" name="to-inv" value="2026-12-01" aria-invalid="true" aria-describedby="dr-inv-e">
+</fieldset>
+<p class="at-field__error" id="dr-inv-e">Ngày kết thúc phải sau ngày bắt đầu.</p>
+</div>
+<fieldset class="at-daterange" data-at-daterange>
+  <legend class="at-daterange__legend">Đã khoá</legend>
+  <label class="at-daterange__label" for="dr-dis-from">Từ</label>
+  <input class="at-input at-daterange__from" id="dr-dis-from" type="date" name="from-dis" value="2026-12-01" disabled>
+  <label class="at-daterange__label" for="dr-dis-to">Đến</label>
+  <input class="at-input at-daterange__to" id="dr-dis-to" type="date" name="to-dis" value="2026-12-31" disabled>
+</fieldset>
 ```
 
 ## React
@@ -60,7 +86,17 @@ export default function Example() {
 import { DateRangePicker } from "@adtrue/react";
 
 export default function Example() {
-  return <DateRangePicker id="dr-2" legend="Khoảng ngày" />;
+  return (
+    <>
+      <DateRangePicker id="dr-2" legend="Khoảng ngày" />
+      <DateRangePicker id="dr-ro" legend="Khoảng ngày (chỉ đọc)" nameFrom="from-ro" nameTo="to-ro" defaultValue={{ from: "2026-12-01", to: "2026-12-31" }} fieldProps={{ readOnly: true }} />
+      <div className="at-field">
+        <DateRangePicker id="dr-inv" legend="Khoảng ngày lỗi" nameFrom="from-inv" nameTo="to-inv" defaultValue={{ from: "2026-12-31", to: "2026-12-01" }} fieldProps={{ "aria-invalid": true, "aria-describedby": "dr-inv-e" }} />
+        <p className="at-field__error" id="dr-inv-e">Ngày kết thúc phải sau ngày bắt đầu.</p>
+      </div>
+      <DateRangePicker id="dr-dis" legend="Đã khoá" nameFrom="from-dis" nameTo="to-dis" defaultValue={{ from: "2026-12-01", to: "2026-12-31" }} fieldProps={{ disabled: true }} />
+    </>
+  );
 }
 ```
 
@@ -80,6 +116,7 @@ export default function Example() {
 | `lang` | `string` | no |  |
 | `pickLabel` | `string` | no |  |
 | `legendProps` | `HTMLAttributes<HTMLLegendElement>` | no |  |
+| `fieldProps` | `Pick<InputHTMLAttributes<HTMLInputElement>, "aria-describedby" \| "aria-invalid" \| "disabled" \| "readOnly">` | no | Attributes for both date fields: readOnly, disabled, aria-invalid, aria-describedby (state-debt §3). |
 
 Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue">` (passed to the underlying element).
 
@@ -90,7 +127,9 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue">
 
 ## States
 
-- No special states.
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
 ## Accessibility
 
@@ -98,7 +137,7 @@ Also accepts: `Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "defaultValue">
 
 ## Without JavaScript
 
-Two <input type="date"> fields (from, to).
+Two <input type="date"> fields (from, to). Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.
 
 ## Common mistakes
 

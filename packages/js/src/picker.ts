@@ -1,4 +1,4 @@
-import { generated } from "./core";
+import { generated, isLocked } from "./core";
 import { iconButton } from "./behaviors/datepicker";
 import { restoreFocus } from "./focus";
 import { float, onOutside } from "./overlay";
@@ -29,6 +29,7 @@ export function pickerPopover(el: HTMLElement, input: HTMLInputElement, root: st
     if (focus) restoreFocus(toggle);
   };
   const open = (moveFocus = true) => {
+    if (isLocked(input)) return;
     const was = !pop.hidden;
     pop.hidden = false;
     toggle.setAttribute("aria-expanded", "true");

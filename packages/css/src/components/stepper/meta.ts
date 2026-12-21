@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-stepper",
+  "refs": { "ant": "Steps", "carbon": "Progress indicator" },
   "mantine": "core/stepper",
   "noJs": "Fully static.",
   "a11y": [],
@@ -36,9 +37,10 @@ export default defineComponent({
     "marker",
     "label"
   ],
+  "stateExemptions": [{ "id": "disabled", "reason": {"vi": "Stepper chỉ hiển thị tiến độ; không có bước nào bấm được để khoá.", "en": "The stepper only shows progress; it has no clickable step to lock."} }],
   "states": [
     {
-      "attr": "data-state",
+      "id": "custom", "attr": "data-state",
       "values": [
         "complete",
         "current",
@@ -47,7 +49,7 @@ export default defineComponent({
       "meaning": "Step status"
     },
     {
-      "attr": "aria-current",
+      "id": "selected", "attr": "aria-current",
       "values": [
         "step"
       ],

@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-badge",
+  "refs": { "ant": "Badge", "carbon": "—" },
   "mantine": "core/badge",
   "noJs": "Fully static.",
   "a11y": [],

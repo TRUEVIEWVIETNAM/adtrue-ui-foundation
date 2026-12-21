@@ -289,3 +289,137 @@ test("Preset fills a controlled input through React state and reports onApply", 
   await expect(page.locator(".at-preset__item")).toHaveAttribute("aria-pressed", "true");
   expect(await page.evaluate(() => window.__applied)).toEqual([{ budget: "5000000" }]);
 });
+
+test("Popconfirm: onConfirm promise keeps the confirm button busy, then closes", async ({ page }) => {
+  await page.goto(fixture("popconfirm-async"));
+  await ready(page);
+  await page.locator(".at-popconfirm__trigger").click();
+  await expect(page.locator(".at-popconfirm [data-at-close]")).toBeFocused();
+  const confirm = page.locator('.at-popconfirm button[type="submit"]');
+  await confirm.click();
+  await expect(confirm).toHaveAttribute("aria-busy", "true");
+  await expect(page.locator(".at-popconfirm")).toHaveAttribute("open", "");
+  await page.evaluate(() => window.__resolve?.());
+  await expect(page.locator(".at-popconfirm")).not.toHaveAttribute("open", "");
+  expect(await page.evaluate(() => window.__confirmed)).toBe(1);
+});
+
+test("Popconfirm: a rejected onConfirm keeps it open and announces the error (review 2026-12-18)", async ({ page }) => {
+  await page.goto(fixture("popconfirm-reject"));
+  await ready(page);
+  await page.locator(".at-popconfirm__trigger").click();
+  const confirm = page.locator('.at-popconfirm button[type="submit"]');
+  await confirm.click();
+  await expect(page.locator(".at-popconfirm__error")).toHaveText("Mất kết nối, thử lại");
+  await expect(page.locator(".at-popconfirm__error")).toHaveAttribute("role", "alert");
+  await expect(page.locator(".at-popconfirm")).toHaveAttribute("open", "");
+  await expect(confirm).not.toHaveAttribute("aria-busy", "true");
+});
+
+test("Popconfirm controlled: closing after confirm calls onOpenChange(false) (review 2026-12-18)", async ({ page }) => {
+  await page.goto(fixture("popconfirm-controlled"));
+  await ready(page);
+  await page.locator(".at-popconfirm__trigger").click();
+  await expect(page.locator("#state")).toHaveText("true");
+  await page.locator('.at-popconfirm button[type="submit"]').click();
+  await expect(page.locator(".at-popconfirm")).not.toHaveAttribute("open", "");
+  await expect(page.locator("#state")).toHaveText("false");
+  expect(await page.evaluate(() => window.__popCalls)).toEqual([true, false]);
+});
+
+test("Popconfirm: pressing Enter again while busy does not confirm twice", async ({ page }) => {
+  await page.goto(fixture("popconfirm-async"));
+  await ready(page);
+  await page.locator(".at-popconfirm__trigger").click();
+  const confirm = page.locator('.at-popconfirm button[type="submit"]');
+  await confirm.focus();
+  await page.keyboard.press("Enter");
+  await expect(confirm).toHaveAttribute("aria-busy", "true");
+  await page.keyboard.press("Enter");
+  expect(await page.evaluate(() => window.__calls)).toBe(1);
+});
+
+test("InlineEdit: onSave rejects → the input is invalid, the form stays open, Save is not busy", async ({ page }) => {
+  await page.goto(fixture("inline-edit-save"));
+  await ready(page);
+  await page.locator(".at-inline-edit__edit").click();
+  await page.locator(".at-inline-edit__form input").fill("Khuyến mãi hè");
+  await page.keyboard.press("Enter");
+  const input = page.locator(".at-inline-edit__form input");
+  await expect(input).toHaveAttribute("aria-invalid", "true");
+  await expect(page.locator(".at-inline-edit__form")).toBeVisible();
+  await expect(page.locator('.at-inline-edit__form button[type="submit"]')).not.toHaveAttribute("aria-busy", "true");
+  await expect(page.locator(".at-inline-edit__error")).toHaveText("Tên đã tồn tại");
+  // Announced when it appears (review 2026-12-21): focus stays in the input, which only describes it.
+  await expect(page.locator(".at-inline-edit__error")).toHaveAttribute("role", "alert");
+});
+
+test("Transfer controlled: a move is reported and reverts when the parent keeps value", async ({ page }) => {
+  await page.goto(fixture("transfer-controlled"));
+  await ready(page);
+  await page.locator('.at-transfer__pane[data-pane="source"] .at-transfer__list .at-checkbox__input').first().check({ force: true });
+  await page.locator('[data-move="add"]').click();
+  await expect.poll(() => page.evaluate(() => window.__values.at(-1)?.length)).toBe(2);
+  await expect(page.locator('.at-transfer__pane[data-pane="target"] .at-transfer__item')).toHaveCount(1);
+});
+
+test("TreeSelect controlled: a tick is reported and reverts when the parent keeps value", async ({ page }) => {
+  await page.goto(fixture("tree-select-controlled"));
+  await ready(page);
+  await page.locator(".at-tree-select__trigger").click();
+  await page.locator(".at-tree-select .at-tree__item:has(> .at-tree__group) > .at-tree__check").nth(1).check({ force: true });
+  await expect.poll(() => page.evaluate(() => window.__values.at(-1))).toEqual(["royal", "landmark"]);
+  await expect(page.locator(".at-tree-select .at-tag")).toHaveCount(1);
+  await expect(page.locator(".at-tree-select .at-tag")).toContainText("Royal City · LCD 04");
+});
+
+test("Splitter controlled: a key press is reported and the size goes back when the parent keeps size", async ({ page }) => {
+  await page.goto(fixture("splitter-controlled"));
+  await ready(page);
+  const h = page.locator(".at-splitter__handle");
+  await h.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => page.evaluate(() => window.__values.at(-1))).toBe(45);
+  await expect(h).toHaveAttribute("aria-valuenow", "40");
+});
+
+test("AppShellPanel controlled: the toggle reports open and the panel stays closed while the parent keeps open={false}", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(fixture("shell-panel-controlled"));
+  await ready(page);
+  await page.locator("[data-at-panel-toggle]").click();
+  await expect.poll(() => page.evaluate(() => window.__open.at(-1))).toBe(true);
+  await expect(page.locator(".at-shell__panel")).toBeHidden();
+});
+
+test("ImagePreview controlled: → is reported and the counter stays 1 / 3 while the parent keeps index={0}", async ({ page }) => {
+  await page.goto(fixture("image-preview-controlled"));
+  await ready(page);
+  const count = page.locator("dialog.at-image-preview .at-image-preview__count");
+  await expect(count).toHaveText("1 / 3");
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => page.evaluate(() => window.__index.at(-1))).toBe(1);
+  await expect(count).toHaveText("1 / 3");
+});
+
+test("ColorPicker controlled: a typed code is reported and the colour goes back when the parent keeps value", async ({ page }) => {
+  await page.goto(fixture("color-picker-controlled"));
+  await ready(page);
+  await page.locator(".at-color-picker__input").fill("#0e7490");
+  await expect.poll(() => page.evaluate(() => window.__values.at(-1))).toBe("#0e7490");
+  await expect(page.locator(".at-color-picker__native")).toHaveValue("#5b3cc4");
+});
+
+test("Mentions controlled: a pick reports the id; a new value from the parent drops it (review focus 4)", async ({ page }) => {
+  await page.goto(fixture("mentions-controlled"));
+  await ready(page);
+  await page.locator(".at-mentions__input").pressSequentially("@ng");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect.poll(() => page.evaluate(() => window.__values.at(-1))).toEqual(["u-12"]);
+  await expect(page.locator('.at-mentions input[type="hidden"]')).toHaveCount(1);
+  await page.getByRole("button", { name: "Đặt lại" }).click();
+  await expect(page.locator(".at-mentions__input")).toHaveValue("Không nhắc ai");
+  await expect(page.locator('.at-mentions input[type="hidden"]')).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => window.__values.at(-1))).toEqual([]);
+});

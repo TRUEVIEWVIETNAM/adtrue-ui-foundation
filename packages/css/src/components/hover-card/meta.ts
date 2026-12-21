@@ -29,6 +29,7 @@ export default defineComponent({
     ]
   },
   "root": "at-hover-card",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Thẻ xem nhanh khi rê chuột lên tên màn hình hay người; gần Popover mở khi hover của Ant.", "en": "A quick preview card on hovering a screen or person name; close to Ant's hover Popover." } },
   "mantine": "core/hover-card",
   "group": "feedback",
   "noJs": "Only the link remains; the dropdown stays hidden.",

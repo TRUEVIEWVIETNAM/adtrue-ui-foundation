@@ -154,3 +154,15 @@
     transition: none;
   }
 }
+/* Disabled (spec 2026-12-16-state-debt-design.md §5): muted, not-allowed, no hover. A disabled link drops its href. */
+.at-quick-filter__item:disabled,
+.at-quick-filter__item[aria-disabled="true"] {
+  color: var(--at-color-text-subtle);
+  cursor: not-allowed;
+}
+.at-quick-filter__item:disabled:hover,
+.at-quick-filter__item[aria-disabled="true"]:hover {
+  border-color: var(--at-color-border-strong);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text-subtle);
+}

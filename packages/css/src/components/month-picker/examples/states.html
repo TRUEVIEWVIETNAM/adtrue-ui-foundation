@@ -10,3 +10,16 @@
   <input class="at-input at-monthpicker__input" id="mp-3" type="month" placeholder="yyyy-mm" pattern="[0-9]{4}-[0-9]{2}" value="2026-11" disabled>
 </div>
 </div>
+<div class="at-field">
+<label class="at-field__label" for="mp-ro">Chỉ đọc</label>
+<div class="at-monthpicker" data-at-monthpicker>
+  <input class="at-input at-monthpicker__input" id="mp-ro" type="month" placeholder="yyyy-mm" pattern="[0-9]{4}-[0-9]{2}" value="2026-11" readonly>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="mp-inv">Tháng lỗi</label>
+<div class="at-monthpicker" data-at-monthpicker>
+  <input class="at-input at-monthpicker__input" id="mp-inv" type="month" placeholder="yyyy-mm" pattern="[0-9]{4}-[0-9]{2}" value="2020-01" aria-invalid="true" aria-describedby="mp-inv-e">
+</div>
+<p class="at-field__error" id="mp-inv-e">Chỉ chọn được từ tháng này.</p>
+</div>

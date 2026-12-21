@@ -5,6 +5,8 @@ Class root: `at-select` · group: input
 
 Visual reference: Mantine [NativeSelect](https://mantine.dev/core/native-select/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant Select · Carbon Dropdown / Select · Mantine NativeSelect. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 The browser's native select with a theme-colored arrow.
@@ -16,6 +18,7 @@ The browser's native select with a theme-colored arrow.
 ## Do not use when
 
 - More than 15 options or search (use combobox)
+- Options in several levels, picking one leaf (use cascader)
 
 ## HTML
 
@@ -29,6 +32,9 @@ The browser's native select with a theme-colored arrow.
 ```html
 <div class="at-select"><select class="at-select__control" aria-label="Lỗi" aria-invalid="true"><option>Chưa chọn</option></select></div>
 <div class="at-select at-select--sm"><select class="at-select__control" aria-label="Khoá" disabled><option>Khoá</option></select></div>
+<div class="at-select"><select class="at-select__control" aria-label="Chỉ đọc" aria-readonly="true"><option>Hà Nội</option></select></div>
+<div class="at-select"><select class="at-select__control" aria-label="Cảnh báo" data-validation="warning"><option>Gói cũ</option></select></div>
+<div class="at-select"><select class="at-select__control" aria-label="Hợp lệ" data-validation="success"><option>Gói mới</option></select></div>
 ```
 
 ## React
@@ -67,6 +73,15 @@ export default function Example() {
       <Select size="sm" aria-label="Khoá" disabled>
         <option>Khoá</option>
       </Select>
+      <Select aria-label="Chỉ đọc" aria-readonly="true">
+        <option>Hà Nội</option>
+      </Select>
+      <Select aria-label="Cảnh báo" data-validation="warning">
+        <option>Gói cũ</option>
+      </Select>
+      <Select aria-label="Hợp lệ" data-validation="success">
+        <option>Gói mới</option>
+      </Select>
     </>
   );
 }
@@ -88,7 +103,11 @@ Also accepts: `Omit<SelectHTMLAttributes<HTMLSelectElement>, "size">` (passed to
 
 ## States
 
-- `aria-invalid` = `true`: Value has an error
+- **success**: `data-validation` = `success`: Checked and fine: success border; say so in at-field__hint data-validation="success"
+- **warning**: `data-validation` = `warning`: Accepted but worth a look: warning border; say why in at-field__hint data-validation="warning"
+- **readonly**: `aria-readonly` = `true`: Read-only: aria-readonly on the native select (it has no readonly); @adtrue/js blocks changes, the arrow is hidden
+- **disabled**: `disabled`: Cannot be changed; muted
+- **invalid**: `aria-invalid` = `true`: Value has an error
 
 ## Accessibility
 
@@ -96,7 +115,7 @@ Also accepts: `Omit<SelectHTMLAttributes<HTMLSelectElement>, "size">` (passed to
 
 ## Without JavaScript
 
-Fully static (native control).
+Fully static (native control). A read-only select (aria-readonly="true") needs @adtrue/js to block changes; without it, render the value as read-only text (at-input readonly).
 
 ## Common mistakes
 

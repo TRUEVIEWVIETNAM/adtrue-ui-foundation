@@ -1,0 +1,144 @@
+/* Tree select (spec 2026-12-17-components-3b-design.md §1): pick several items of a hierarchy in one form field. */
+.at-tree-select {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  width: 100%;
+  font-family: var(--at-font-sans);
+}
+.at-tree-select__control {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--at-space-1);
+  min-height: var(--at-size-control-md);
+  padding: var(--at-space-1) var(--at-space-2);
+  border: 1px solid var(--at-color-border-input);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text);
+  cursor: pointer;
+}
+.at-tree-select__control[hidden] {
+  display: none;
+}
+.at-tree-select__control:has(> .at-tree-select__trigger:focus-visible),
+.at-tree-select__control:has(> .at-tree-select__trigger[aria-expanded="true"]) {
+  border-color: var(--at-color-primary);
+  box-shadow: var(--at-shadow-focus);
+}
+.at-tree-select__tags {
+  display: contents;
+}
+.at-tree-select__tags .at-tag {
+  max-width: 100%;
+}
+.at-tree-select__more {
+  padding: 0 var(--at-space-1);
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+.at-tree-select__trigger {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 120px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--at-space-2);
+  min-width: 0;
+  min-height: 24px;
+  margin: 0;
+  padding: 0 var(--at-space-1);
+  border: 0;
+  background: none;
+  color: var(--at-color-text);
+  font: inherit;
+  font-size: var(--at-font-size-md);
+  text-align: start;
+  cursor: inherit;
+}
+.at-tree-select__trigger:focus-visible {
+  outline: none;
+}
+.at-tree-select__trigger > .at-icon {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--at-color-text-muted);
+}
+.at-tree-select__placeholder {
+  overflow: hidden;
+  color: var(--at-color-text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* States, drawn on the control from its trigger. */
+.at-tree-select__control:has(> .at-tree-select__trigger[aria-invalid="true"]) {
+  border-color: var(--at-color-danger);
+}
+.at-tree-select__control:has(> .at-tree-select__trigger:disabled) {
+  background-color: var(--at-color-surface-subtle);
+  color: var(--at-color-text-muted);
+  cursor: not-allowed;
+}
+.at-tree-select__control:has(> .at-tree-select__trigger[aria-readonly="true"]) {
+  border-color: transparent;
+  background-color: var(--at-color-bg-readonly);
+  cursor: default;
+}
+.at-tree-select__trigger[aria-readonly="true"] > .at-icon {
+  visibility: hidden;
+}
+/* Without JS the tree sits on the page in a plain frame. */
+.at-tree-select__content {
+  box-sizing: border-box;
+  padding: var(--at-space-2);
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-md);
+  background-color: var(--at-color-surface);
+  color: var(--at-color-text);
+}
+.at-tree-select__content[hidden] {
+  display: none;
+}
+/* With JS it is a popup, placed by @adtrue/js. */
+.at-tree-select[data-at-enhanced] > .at-tree-select__content {
+  position: absolute;
+  top: calc(100% + var(--at-space-1));
+  left: 0;
+  z-index: var(--at-z-dropdown);
+  min-width: 280px;
+  max-height: 360px;
+  overflow: auto;
+  box-shadow: var(--at-shadow-md);
+  overscroll-behavior: contain;
+}
+.at-tree-select__search {
+  width: 100%;
+  margin-block-end: var(--at-space-2);
+}
+.at-tree-select__search[hidden] {
+  display: none;
+}
+.at-tree-select__content[aria-busy="true"] > .at-tree {
+  opacity: 0.6;
+  cursor: progress;
+}
+.at-tree-select__content .at-tree__item[hidden] {
+  display: none;
+}
+.at-tree-select__empty {
+  margin: 0;
+  padding: var(--at-space-2);
+  color: var(--at-color-text-muted);
+  font-size: var(--at-font-size-sm);
+}
+.at-tree-select__empty[hidden] {
+  display: none;
+}
+@media (forced-colors: active) {
+  .at-tree-select__control {
+    border-color: CanvasText;
+  }
+}

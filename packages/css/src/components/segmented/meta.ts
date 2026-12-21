@@ -34,8 +34,9 @@ export default defineComponent({
     ]
   },
   "root": "at-segmented",
+  "refs": { "ant": "Segmented", "carbon": "Content switcher" },
   "mantine": "core/segmented-control",
-  "noJs": "Fully static.",
+  "noJs": "Fully static. Read-only needs @adtrue/js to block changes; without it the control still changes on screen, so the server must ignore the submitted value. On pages without JS, show the value as text (description-list) instead of a control.",
   "a11y": [
     "Native radios: arrow keys move the selection."
   ],
@@ -45,6 +46,7 @@ export default defineComponent({
     "label"
   ],
   "aria": [
+    {"selector": ".at-segmented__input", "requires": [], "forbids": ["aria-readonly"], "message": "aria-readonly goes on the radio group (role=\"radiogroup\"), not on a radio"},
     {
       "selector": ".at-segmented:not(nav)",
       "requires": [
@@ -65,7 +67,11 @@ export default defineComponent({
     "sm",
     "lg"
   ],
-  "states": [],
+  "states": [
+    { "id": "invalid", "attr": "aria-invalid", "values": ["true"], "meaning": "Wrong value: aria-invalid on the group; danger border on every option, reason in at-field__error" },
+    { "id": "readonly", "attr": "aria-readonly", "values": ["true"], "meaning": "Read-only: aria-readonly on the group with role=\"radiogroup\" (a radio cannot carry it); keeps the selection, no hover; @adtrue/js blocks changes" },
+    { "id": "disabled", "attr": "disabled", "meaning": "Option cannot be picked; muted" }
+  ],
   "parents": [],
   "mistakes": [],
   "examples": [

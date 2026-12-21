@@ -3,6 +3,8 @@
 
 Class root: `at-proposal` · group: agent
 
+Equivalents: Ant — · Carbon — · AdTRUE only: A change the AI assistant proposes for the user to approve or discard.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 The assistant proposes a change that needs human approval (create a schedule, send a command to screens): reason, scope, Approve / Skip, outcome.
@@ -82,7 +84,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underl
 
 ## States
 
-- `data-state` = `approved` / `rejected`: Decided: buttons are disabled and .at-proposal__result says what happened
+- **custom**: `data-state` = `approved` / `rejected`: Decided: buttons are disabled and .at-proposal__result says what happened
 
 ## Accessibility
 

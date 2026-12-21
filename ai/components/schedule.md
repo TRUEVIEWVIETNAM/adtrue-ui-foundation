@@ -3,6 +3,8 @@
 
 Class root: `at-schedule` · group: data
 
+Equivalents: Ant — · Carbon — · AdTRUE only: DOOH broadcast schedule in 24-hour lanes; the Ant and Carbon calendars are month calendars.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 A 24-hour timeline in lanes: each block is a playback slot placed by minute of the day.
@@ -15,7 +17,7 @@ A 24-hour timeline in lanes: each block is a playback slot placed by minute of t
 ## Do not use when
 
 - An ordered list of events (use timeline)
-- Multi-day month views (use a calendar)
+- Multi-day month views (use event-calendar)
 
 ## HTML
 
@@ -37,6 +39,21 @@ A 24-hour timeline in lanes: each block is a playback slot placed by minute of t
   <div class="at-schedule__lane"><span class="at-schedule__label" id="ss-3">Mặc định</span><ul class="at-schedule__track" aria-labelledby="ss-3"><li class="at-schedule__block at-schedule__block--default" data-series="5" style="--at-start: 0; --at-end: 1440"><span class="at-schedule__time">00:00–24:00</span><span class="at-schedule__name">Nội dung mặc định của màn hình</span></li></ul></div>
   <div class="at-schedule__lane"><span class="at-schedule__label" id="ss-4">Khoảng trống</span><ul class="at-schedule__track" aria-labelledby="ss-4"><li class="at-schedule__block at-schedule__block--gap" style="--at-start: 360; --at-end: 480"><span class="at-schedule__time">06:00–08:00</span><span class="at-schedule__name">Chưa có lịch</span></li><li class="at-schedule__block" data-series="3" style="--at-start: 480; --at-end: 960"><span class="at-schedule__time">08:00–16:00</span><span class="at-schedule__name">Thông báo nội bộ</span></li></ul></div>
   <div class="at-schedule__lane"><span class="at-schedule__label" id="ss-5">Màu người dùng chọn</span><ul class="at-schedule__track" aria-labelledby="ss-5"><li class="at-schedule__block" style="--at-start: 600; --at-end: 900; --at-schedule-block: var(--at-color-category-5); --at-schedule-block-on: var(--at-color-category-on)"><span class="at-schedule__time">10:00–15:00</span><span class="at-schedule__name">Lịch khách hàng Aeon</span></li></ul></div>
+</div>
+<div class="at-prose"><h3>Rỗng</h3></div>
+<div class="at-schedule" data-ticks="1" role="region" aria-label="Lịch phát hôm nay (rỗng)" tabindex="0">
+  <div class="at-schedule__scale" aria-hidden="true"><span class="at-schedule__hour" style="--at-start: 0">00:00</span><span class="at-schedule__hour" style="--at-start: 180">03:00</span><span class="at-schedule__hour" style="--at-start: 360">06:00</span><span class="at-schedule__hour" style="--at-start: 540">09:00</span><span class="at-schedule__hour" style="--at-start: 720">12:00</span><span class="at-schedule__hour" style="--at-start: 900">15:00</span><span class="at-schedule__hour" style="--at-start: 1080">18:00</span><span class="at-schedule__hour" style="--at-start: 1260">21:00</span></div>
+  <div class="at-empty"><p class="at-empty__title">Chưa có lịch phát hôm nay</p><p class="at-empty__text">Thêm khối lịch để màn hình bắt đầu phát.</p></div>
+</div>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<div class="at-schedule" data-ticks="1" role="region" aria-label="Lịch phát hôm nay (đang tải)" tabindex="0">
+  <div class="at-schedule__scale" aria-hidden="true"><span class="at-schedule__hour" style="--at-start: 0">00:00</span><span class="at-schedule__hour" style="--at-start: 180">03:00</span><span class="at-schedule__hour" style="--at-start: 360">06:00</span><span class="at-schedule__hour" style="--at-start: 540">09:00</span><span class="at-schedule__hour" style="--at-start: 720">12:00</span><span class="at-schedule__hour" style="--at-start: 900">15:00</span><span class="at-schedule__hour" style="--at-start: 1080">18:00</span><span class="at-schedule__hour" style="--at-start: 1260">21:00</span></div>
+  <div class="at-skeleton-group" role="region" aria-busy="true" aria-label="Đang tải lịch phát"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></div>
+</div>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<div class="at-schedule" data-ticks="1" role="region" aria-label="Lịch phát hôm nay (lỗi tải)" tabindex="0">
+  <div class="at-schedule__scale" aria-hidden="true"><span class="at-schedule__hour" style="--at-start: 0">00:00</span><span class="at-schedule__hour" style="--at-start: 180">03:00</span><span class="at-schedule__hour" style="--at-start: 360">06:00</span><span class="at-schedule__hour" style="--at-start: 540">09:00</span><span class="at-schedule__hour" style="--at-start: 720">12:00</span><span class="at-schedule__hour" style="--at-start: 900">15:00</span><span class="at-schedule__hour" style="--at-start: 1080">18:00</span><span class="at-schedule__hour" style="--at-start: 1260">21:00</span></div>
+  <div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được lịch phát</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div>
 </div>
 ```
 
@@ -69,10 +86,12 @@ export default function Example() {
 
 ```tsx
 import type { CSSProperties } from "react";
-import { Schedule, ScheduleBlock, ScheduleLane } from "@adtrue/react";
+import { EmptyState, Prose, Schedule, ScheduleBlock, ScheduleLane, Skeleton, SkeletonGroup } from "@adtrue/react";
+import { LoadError } from "../_shared/data-states";
 
 export default function Example() {
   return (
+    <>
     <Schedule ticks={1} label="Trạng thái khối lịch">
       <ScheduleLane label="Đã duyệt" labelId="ss-1">
         <ScheduleBlock start={480} end={720} series={1}>Khuyến mãi Tết</ScheduleBlock>
@@ -91,6 +110,37 @@ export default function Example() {
         <ScheduleBlock start={600} end={900} style={{ "--at-schedule-block": "var(--at-color-category-5)", "--at-schedule-block-on": "var(--at-color-category-on)" } as CSSProperties}>Lịch khách hàng Aeon</ScheduleBlock>
       </ScheduleLane>
     </Schedule>
+    <Prose><h3>Rỗng</h3></Prose>
+    <Schedule ticks={1} label="Lịch phát hôm nay (rỗng)"><EmptyState title="Chưa có lịch phát hôm nay" description="Thêm khối lịch để màn hình bắt đầu phát." /></Schedule>
+    <Prose><h3>Đang tải</h3></Prose>
+    <Schedule ticks={1} label="Lịch phát hôm nay (đang tải)"><SkeletonGroup label="Đang tải lịch phát"><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /></SkeletonGroup></Schedule>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <Schedule ticks={1} label="Lịch phát hôm nay (lỗi tải)"><LoadError title="Không tải được lịch phát">Kiểm tra kết nối rồi thử lại.</LoadError></Schedule>
+    </>
+  );
+}
+```
+
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
   );
 }
 ```
@@ -113,8 +163,11 @@ Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element
 
 ## States
 
-- `data-series` = `1` / `2` / `3` / `4` / `5` / `6` / `7` / `8`: Block colour: chart-N fill, chart-N-on text
-- `data-ticks` = `1` / `3`: On at-schedule: a tick every hour or every 3 hours
+- **empty**: `at-empty`: No data: at-empty in the schedule grid under the hour scale
+- **skeleton**: `at-skeleton`: Loading: text bars under the hour scale
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button in at-alert__body, in the schedule grid under the hour scale
+- **custom**: `data-series` = `1` / `2` / `3` / `4` / `5` / `6` / `7` / `8`: Block colour: chart-N fill, chart-N-on text
+- **custom**: `data-ticks` = `1` / `3`: On at-schedule: a tick every hour or every 3 hours
 
 ## Accessibility
 

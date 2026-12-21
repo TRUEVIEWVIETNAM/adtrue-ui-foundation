@@ -5,6 +5,8 @@ Class root: `at-textarea` · group: input
 
 Visual reference: Mantine [Textarea](https://mantine.dev/core/textarea/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant — · Carbon Text area · Mantine Textarea. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Multi-line input, vertically resizable.
@@ -29,6 +31,9 @@ Multi-line input, vertically resizable.
 ```html
 <textarea class="at-textarea" aria-label="Lỗi" aria-invalid="true">Quá ngắn</textarea>
 <textarea class="at-textarea" aria-label="Khoá" disabled>Không sửa được</textarea>
+<textarea class="at-textarea" aria-label="Chỉ đọc" readonly>Ghi chú đã duyệt, không sửa được.</textarea>
+<textarea class="at-textarea" aria-label="Cảnh báo" data-validation="warning">Hơi dài</textarea>
+<textarea class="at-textarea" aria-label="Hợp lệ" data-validation="success">Đã kiểm tra</textarea>
 ```
 
 ## React
@@ -59,6 +64,9 @@ export default function Example() {
     <>
       <Textarea aria-label="Lỗi" invalid defaultValue="Quá ngắn" />
       <Textarea aria-label="Khoá" disabled defaultValue="Không sửa được" />
+      <Textarea aria-label="Chỉ đọc" readOnly defaultValue="Ghi chú đã duyệt, không sửa được." />
+      <Textarea aria-label="Cảnh báo" data-validation="warning" defaultValue="Hơi dài" />
+      <Textarea aria-label="Hợp lệ" data-validation="success" defaultValue="Đã kiểm tra" />
     </>
   );
 }
@@ -79,7 +87,11 @@ Also accepts: `TextareaHTMLAttributes<HTMLTextAreaElement>` (passed to the under
 
 ## States
 
-- `aria-invalid` = `true`: Value has an error
+- **success**: `data-validation` = `success`: Checked and fine: success border; say so in at-field__hint data-validation="success"
+- **warning**: `data-validation` = `warning`: Accepted but worth a look: warning border; say why in at-field__hint data-validation="warning"
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
+- **disabled**: `disabled`: Cannot be edited; muted
+- **invalid**: `aria-invalid` = `true`: Value has an error
 
 ## Accessibility
 

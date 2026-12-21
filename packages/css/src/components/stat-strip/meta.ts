@@ -30,6 +30,7 @@ export default defineComponent({
     ]
   },
   "root": "at-stats",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Một hàng chỉ số tổng quan chung một khung, ngăn bằng đường kẻ; một số trong thẻ dùng Metric (Ant Statistic).", "en": "A row of headline figures in one frame, split by thin rules; one figure in a card uses Metric (Ant Statistic)." } },
   "mantine": "core/paper",
   "noJs": "Fully static.",
   "a11y": [
@@ -47,7 +48,12 @@ export default defineComponent({
     "at-stats__delta--up",
     "at-stats__delta--down"
   ],
-  "states": [],
+  "requiredStates": ["empty", "skeleton", "error"],
+  "states": [
+    { "id": "empty", "attr": "at-empty", "meaning": "No data: at-empty in place of the whole at-stats" },
+    { "id": "skeleton", "attr": "at-skeleton", "meaning": "Loading: aria-busy on at-stats; labels stay, at-skeleton in each value and delta (same height)" },
+    { "id": "error", "attr": "at-alert", "meaning": "Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole at-stats" }
+  ],
   "aria": [],
   "parents": [],
   "mistakes": [],

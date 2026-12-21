@@ -17,6 +17,7 @@ export default defineComponent({
     en: ["More than five items (use the app shell drawer)", "On desktop (the sidebar does this)", "Actions on the page (use buttons)"],
   },
   root: "at-bottom-nav",
+  refs: { "ant": "—", "carbon": "—", "own": { "vi": "Thanh điều hướng dưới đáy màn hình điện thoại cho ứng dụng vận hành; Ant và Carbon không có.", "en": "The bottom navigation bar on phones for the operations app; Ant and Carbon have none." } },
   noJs: "Fully static: plain links; the current page carries aria-current=\"page\".",
   a11y: [
     "A <nav> with an aria-label.",
@@ -25,10 +26,14 @@ export default defineComponent({
   ],
   elements: ["item", "label", "badge"],
   aria: [
+    { selector: ".at-bottom-nav__item[aria-disabled=\"true\"]", requires: ["role"], forbids: ["href"], message: "a disabled link has role=\"link\" (or its own role) and no href (state-debt §5)" },
     { selector: ".at-bottom-nav", requires: ["aria-label|aria-labelledby"], message: "bottom nav needs a name (aria-label)" },
   ],
   modifiers: [],
-  states: [{ attr: "aria-current", values: ["page"], meaning: "The page the person is on." }],
+  states: [
+    { id: "disabled", attr: "aria-disabled", values: ["true"], meaning: "Cannot be used: aria-disabled=\"true\" and no href on a link (disabled on a button); muted, not-allowed, no hover" },
+    { id: "selected", attr: "aria-current", values: ["page"], meaning: "The page the person is on." },
+  ],
   parents: [],
   mistakes: [
     { bad: "Six or more items in .at-bottom-nav", good: "At most five; the last is \"Thêm\" linking to the full menu", why: "Labels get cut and targets get too narrow on a 360px phone." },

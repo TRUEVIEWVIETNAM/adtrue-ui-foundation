@@ -28,13 +28,14 @@ export default defineComponent({
     ]
   },
   "root": "at-feedback",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Nút thích / không thích và góp ý cho câu trả lời của trợ lý AI.", "en": "Thumbs up / down and comments on an AI assistant answer." } },
   "elements": [
     "up",
     "down"
   ],
   "states": [
     {
-      "attr": "aria-pressed",
+      "id": "selected", "attr": "aria-pressed",
       "values": [
         "true",
         "false"

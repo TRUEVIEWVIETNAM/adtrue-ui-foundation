@@ -5,6 +5,8 @@ Class root: `at-input` · group: input
 
 Visual reference: Mantine [TextInput](https://mantine.dev/core/text-input/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant Input · Carbon Text input · Mantine TextInput. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Single-line text input, optionally with a prefix or suffix.
@@ -35,6 +37,10 @@ Single-line text input, optionally with a prefix or suffix.
 <div class="at-input__wrap"><input class="at-input at-input--suffix" aria-label="Thời lượng" value="15"><span class="at-input__suffix">giây</span></div>
 <input class="at-input at-input--sm" aria-label="Nhỏ" placeholder="Nhỏ">
 <input class="at-input at-input--lg" aria-label="Lớn" placeholder="Lớn">
+<input class="at-input" aria-label="Chỉ đọc" readonly value="LED 01 · Vincom Bà Triệu">
+<input class="at-input" aria-label="Khoá, chỉ đọc" readonly disabled value="Khoá">
+<input class="at-input" aria-label="Cảnh báo" data-validation="warning" value="Trùng tên">
+<input class="at-input" aria-label="Hợp lệ" data-validation="success" value="LED-01">
 </div>
 ```
 
@@ -106,6 +112,10 @@ export default function Example() {
       <Input suffix="giây" aria-label="Thời lượng" defaultValue="15" />
       <Input size="sm" aria-label="Nhỏ" placeholder="Nhỏ" />
       <Input size="lg" aria-label="Lớn" placeholder="Lớn" />
+      <Input aria-label="Chỉ đọc" readOnly defaultValue="LED 01 · Vincom Bà Triệu" />
+      <Input aria-label="Khoá, chỉ đọc" readOnly disabled defaultValue="Khoá" />
+      <Input aria-label="Cảnh báo" data-validation="warning" defaultValue="Trùng tên" />
+      <Input aria-label="Hợp lệ" data-validation="success" defaultValue="LED-01" />
     </Stack>
   );
 }
@@ -190,8 +200,11 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "children"
 
 ## States
 
-- `aria-invalid` = `true`: Value has an error
-- `disabled`: Not editable
+- **success**: `data-validation` = `success`: Checked and fine: success border; say so in at-field__hint data-validation="success"
+- **warning**: `data-validation` = `warning`: Accepted but worth a look: warning border; say why in at-field__hint data-validation="warning"
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
+- **invalid**: `aria-invalid` = `true`: Value has an error
+- **disabled**: `disabled`: Not editable
 
 ## Accessibility
 

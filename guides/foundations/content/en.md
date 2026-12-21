@@ -48,3 +48,5 @@ A link inside running text stays underlined: the link colour is less than 3:1 ag
 **Units.** Use the short forms people already know: MB, GB, px, "giây", "phút", "giờ". In tables, put the unit in the column header ("Thời lượng (giây)") and keep the cells numeric, so numbers stay right-aligned (`at-table__num`).
 
 **English words.** Keep product terms that users say in English (playlist, media, DOOH, CTR) and component names in the docs; translate everything else. Do not mix English and Vietnamese labels on one screen.
+
+**AI-generated content.** Put an [AI label](/components/ai-label/) right where the content appears (the title of a summary, the label of a field the AI filled in), not in one note at the bottom of the page. The explanation says exactly what the AI did and from which data ("Tóm tắt từ số liệu lượt phát 24/11–30/11/2026"), with a reminder to check it. Do not put "AI" in the title ("Tóm tắt AI") instead of the label: a title cannot open an explanation, and screen readers do not learn the content was machine-made.

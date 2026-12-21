@@ -1,8 +1,8 @@
 import { parseHTML } from "linkedom";
-import { allClasses, components, satisfies, type ComponentMeta } from "@adtrue/css/registry";
+import { allClasses, BANNED_STATE_MODIFIERS, components, satisfies, stateSpec, type ComponentMeta, type StateId } from "@adtrue/css/registry";
 
 export interface ComponentFinding {
-  ruleId: "AT-CLASS-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01" | "AT-TOPBAR-01" | "AT-TABS-01";
+  ruleId: "AT-CLASS-01" | "AT-STATE-01" | "AT-ARIA-01" | "AT-NEST-01" | "AT-DATE-01" | "AT-ACTIONS-01" | "AT-TOPBAR-01" | "AT-TABS-01" | "AT-DEPRECATED-01" | "AT-LINK-01" | "AT-TEXT-01" | "AT-RESULT-01" | "AT-INLINE-EDIT-01" | "AT-AI-01";
   offset: number;
   message?: string;
   fix?: string;
@@ -30,7 +30,17 @@ function suggest(cls: string): string | undefined {
   return best;
 }
 
-/** AT-CLASS-01 on class / className attribute strings (static only). */
+/** Modifier name → canonical state, for AT-STATE-01 (spec 2026-12-16-state-framework-design.md). */
+const STATE_ALIAS: Record<string, StateId> = { error: "invalid", active: "selected" };
+
+/** The canonical state an unknown `at-x--<state>` class tries to draw, if any. */
+function stateOfModifier(cls: string): StateId | undefined {
+  const m = /--([a-z]+)$/.exec(cls);
+  if (!m || !(BANNED_STATE_MODIFIERS.includes(m[1]) || m[1] === "warning" || m[1] === "success")) return undefined;
+  return STATE_ALIAS[m[1]] ?? (m[1] as StateId);
+}
+
+/** AT-CLASS-01 (and AT-STATE-01 for state-like modifiers) on class / className attribute strings (static only). */
 export function checkClasses(text: string): ComponentFinding[] {
   const out: ComponentFinding[] = [];
   for (const m of text.matchAll(/(?<![\w-])(?:class|className)\s*=\s*(["'])([^"'{}$<>]*?)\1/g)) {
@@ -38,8 +48,16 @@ export function checkClasses(text: string): ComponentFinding[] {
     for (const cls of m[2].split(/(\s+)/)) {
       // Only class names: at-tabs__tab([^ (a regular expression in PHP) or at-x$1 is not a class someone wrote.
       if (/^at-[a-z0-9_-]+$/.test(cls) && !known.has(cls)) {
-        const s = suggest(cls);
-        out.push({ ruleId: "AT-CLASS-01", offset: pos, message: `Unknown AdTRUE UI class "${cls}".`, fix: s ? `Did you mean "${s}"?` : undefined });
+        const state = stateOfModifier(cls);
+        const attrs = state ? stateSpec(state)?.attrs : undefined;
+        if (state && attrs) {
+          const spec = stateSpec(state)!;
+          const use = spec.values ? attrs.map((a) => `${a}="${spec.values![0]}"`) : attrs;
+          out.push({ ruleId: "AT-STATE-01", offset: pos, message: `"${cls}" draws a state with a class.`, fix: `Use ${use.join(" or ")} instead.` });
+        } else {
+          const s = suggest(cls);
+          out.push({ ruleId: "AT-CLASS-01", offset: pos, message: `Unknown AdTRUE UI class "${cls}".`, fix: s ? `Did you mean "${s}"?` : undefined });
+        }
       }
       pos += cls.length;
     }
@@ -142,8 +160,10 @@ export function checkStructure(source: string, opts: { nesting: boolean } = { ne
       }
       for (const el of els) {
         if (TEMPLATE.test(rawTag(text, pos(el)))) continue;
-        if (!satisfies(el, req.requires)) {
-          out.push({ ruleId: "AT-ARIA-01", offset: pos(el), message: `${c.name}: ${req.message} (needs ${req.requires.join(", ")}).` });
+        if (!satisfies(el, req.requires, req.forbids)) {
+          const bad = (req.forbids ?? []).filter((a) => el.hasAttribute(a));
+          const why = bad.length ? `remove ${bad.join(", ")}` : `needs ${req.requires.join(", ")}`;
+          out.push({ ruleId: "AT-ARIA-01", offset: pos(el), message: `${c.name}: ${req.message} (${why}).` });
         }
       }
     }
@@ -152,6 +172,15 @@ export function checkStructure(source: string, opts: { nesting: boolean } = { ne
   checkActions(document, pos, out);
   checkTopbar(document, text, pos, out);
   checkTabs(document, pos, out);
+  checkDeprecated(document, pos, out);
+  checkLinks(document, pos, out);
+  checkText(document, pos, out);
+  checkResult(document, pos, out);
+  checkAiLabel(document, pos, out);
+  checkEventCalendar(document, pos, out);
+  checkInlineEdit(document, pos, out);
+  checkColorPicker(document, pos, out);
+  checkMentions(document, pos, out);
   if (!opts.nesting) return out;
   for (const el of document.querySelectorAll("[class*='at-']")) {
     for (const cls of [...el.classList].filter((x) => x.startsWith("at-"))) {
@@ -204,6 +233,124 @@ function checkActions(document: Document, pos: (el: Element) => number, out: Com
       out.push({ ruleId: "AT-ACTIONS-01", offset: pos(box), message: `${btns.length} buttons in .${cls}: keep one primary action and move the rest into an at-menu ("Thao tác").` });
     if (filled >= 2) out.push({ ruleId: "AT-ACTIONS-01", offset: pos(box), message: `${filled} filled buttons in .${cls}: one primary action per area.` });
   }
+}
+
+/** AT-LINK-01: an at-link that opens a new tab needs rel="noopener" and a visually hidden hint (spec 2026-12-17-missing-components-design.md §4.1). */
+function checkLinks(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const a of document.querySelectorAll('.at-link[target="_blank"]')) {
+    const rel = (a.getAttribute("rel") ?? "").split(/\s+/);
+    if (!rel.includes("noopener") && !rel.includes("noreferrer"))
+      out.push({ ruleId: "AT-LINK-01", offset: pos(a), message: 'An at-link with target="_blank" needs rel="noopener noreferrer".' });
+    if (!a.querySelector(".at-sr-only"))
+      out.push({ ruleId: "AT-LINK-01", offset: pos(a), message: 'An at-link with target="_blank" needs a visually hidden hint: <span class="at-sr-only">(mở tab mới)</span>.' });
+  }
+}
+
+/** AT-TEXT-01: at-text copy buttons and --at-lines (spec 2026-12-17-missing-components-design.md §4.2). */
+function checkText(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const b of document.querySelectorAll(".at-text__copy")) {
+    const target = b.getAttribute("data-at-copy");
+    if (!target) out.push({ ruleId: "AT-TEXT-01", offset: pos(b), message: "at-text__copy needs data-at-copy with the id of the text to copy." });
+    else if (!document.getElementById(target)) out.push({ ruleId: "AT-TEXT-01", offset: pos(b), message: `at-text__copy points at #${target}, which is not on the page.` });
+    if (!b.getAttribute("aria-label")?.trim()) out.push({ ruleId: "AT-TEXT-01", offset: pos(b), message: 'at-text__copy needs an aria-label naming the field, e.g. "Chép stream key".' });
+  }
+  for (const el of document.querySelectorAll('.at-text[style*="--at-lines"]:not(.at-text--clamp)'))
+    out.push({ ruleId: "AT-TEXT-01", offset: pos(el), message: "--at-lines only works with at-text--clamp." });
+}
+
+/** AT-RESULT-01: a result says what happened and offers the next step (spec 2026-12-17-missing-components-design.md §4.6). */
+function checkResult(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const r of document.querySelectorAll(".at-result")) {
+    if (!r.querySelector(".at-result__title")) out.push({ ruleId: "AT-RESULT-01", offset: pos(r), message: "at-result needs an at-result__title saying what happened." });
+    if (!r.querySelector(".at-result__actions :is(a, button)")) out.push({ ruleId: "AT-RESULT-01", offset: pos(r), message: "at-result needs at least one link or button in at-result__actions: a result always offers the next step." });
+  }
+}
+
+/** AT-AI-01 (spec 2026-12-18-components-3d-design.md §5): an AI label says it is AI content and explains what the AI did. */
+/** Event calendar (spec 2026-12-18-components-3d-design.md §1): weekday headers th scope="col", each day a time[datetime]. */
+function checkEventCalendar(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const grid of document.querySelectorAll(".at-event-calendar__grid")) {
+    const ths = [...grid.querySelectorAll("thead th")];
+    if (ths.length !== 7 || ths.some((th) => th.getAttribute("scope") !== "col"))
+      out.push({ ruleId: "AT-ARIA-01", offset: pos(grid), message: 'event-calendar: the grid needs a thead with 7 th scope="col" (T2 … CN), so screen readers say the weekday of each cell.' });
+    for (const td of grid.querySelectorAll("tbody td")) {
+      const time = [...td.children].find((c) => c.matches("time.at-event-calendar__date"));
+      // React writes dateTime; linkedom keeps the attribute's case.
+      if (!(time?.getAttribute("datetime") || time?.getAttribute("dateTime")))
+        out.push({ ruleId: "AT-ARIA-01", offset: pos(td), message: 'event-calendar: each day cell starts with <time class="at-event-calendar__date" datetime="YYYY-MM-DD">.' });
+    }
+  }
+}
+
+function checkAiLabel(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const r of document.querySelectorAll(".at-ai-label")) {
+    const name = r.querySelector(":scope > summary")?.getAttribute("aria-label")?.trim() ?? "";
+    if (!/^(Nội dung do AI|AI-generated)/i.test(name))
+      out.push({ ruleId: "AT-AI-01", offset: pos(r), message: 'The AI label trigger needs an aria-label that starts with "Nội dung do AI" (or "AI-generated"), e.g. "Nội dung do AI tạo: xem giải thích".' });
+    if (!r.querySelector(":scope > .at-toggletip__content")?.textContent?.trim())
+      out.push({ ruleId: "AT-AI-01", offset: pos(r), message: "The AI label needs an explanation in at-toggletip__content: what the AI did, when, and a reminder to check it." });
+  }
+}
+
+/** Color picker (spec 2026-12-18-components-3e-design.md §1): a named colour input, and a contrast line when asked for. */
+function checkColorPicker(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const r of document.querySelectorAll(".at-color-picker")) {
+    const native = r.querySelector(".at-color-picker__native");
+    const id = native?.getAttribute("id");
+    const labelled = native?.getAttribute("aria-label")?.trim() || (id && [...document.querySelectorAll("label[for]")].some((l) => l.getAttribute("for") === id));
+    if (native && !labelled)
+      out.push({ ruleId: "AT-ARIA-01", offset: pos(native), message: 'color-picker: the colour input needs a name: a <label for> pointing at its id, or aria-label in a fieldset.' });
+    if (r.hasAttribute("data-at-contrast-with") && !r.querySelector(".at-color-picker__contrast"))
+      out.push({ ruleId: "AT-ARIA-01", offset: pos(r), message: 'color-picker: data-at-contrast-with needs a <p class="at-field__hint at-color-picker__contrast" aria-live="polite"> to write the ratio into.' });
+  }
+}
+
+/** Mentions (spec 2026-12-18-components-3e-design.md §2): a textarea and a datalist of people with ids. */
+function checkMentions(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const r of document.querySelectorAll(".at-mentions")) {
+    const input = r.querySelector(".at-mentions__input");
+    if (input && input.tagName.toLowerCase() !== "textarea")
+      out.push({ ruleId: "AT-ARIA-01", offset: pos(input), message: "mentions: at-mentions__input must be a <textarea> (the list follows the caret's line)." });
+    const people = r.querySelector("datalist.at-mentions__people");
+    if (!people) out.push({ ruleId: "AT-ARIA-01", offset: pos(r), message: 'mentions: put the people in <datalist class="at-mentions__people"> inside at-mentions.' });
+    for (const o of people?.querySelectorAll("option") ?? [])
+      if (!o.getAttribute("data-id")) out.push({ ruleId: "AT-ARIA-01", offset: pos(o), message: 'mentions: each person needs data-id (sent in mentions[]); the value is the name shown.' });
+  }
+}
+
+/** AT-INLINE-EDIT-01 (spec 2026-12-17-components-3b-design.md §4): an inline edit carries its own <form>, so it must not sit in another one. */
+function checkInlineEdit(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const r of document.querySelectorAll(".at-inline-edit")) {
+    if (r.parentElement?.closest("form")) out.push({ ruleId: "AT-INLINE-EDIT-01", offset: pos(r), message: "at-inline-edit has its own form and must not be inside another <form>: nested forms are invalid HTML and Save would submit the outer form. Move it out of the page form, or use a plain field in that form." });
+  }
+}
+
+/** Deprecated modifiers that a rule of their own already reports with a better fix. */
+const DEPRECATED_HANDLED = new Set(["at-tabs--pills"]);
+
+/**
+ * AT-DEPRECATED-01: a modifier listed in a component's `deprecated` (spec 2026-12-16-state-debt-design.md §9), or the root
+ * of a component with `deprecatedComponent` (spec 2026-12-18-own-components-review-design.md §3.2): one warning per root.
+ */
+function checkDeprecated(document: Document, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const c of components) {
+    const dc = c.deprecatedComponent;
+    if (dc)
+      for (const el of document.querySelectorAll(`.${c.root}`))
+        out.push({
+          ruleId: "AT-DEPRECATED-01",
+          offset: pos(el),
+          message: `${c.root} is deprecated since ${dc.since}: ${dc.use.en}.`,
+          fix: `Rename the classes: ${Object.entries(dc.map).map(([from, to]) => `${from} → ${to}`).join(", ")}.`,
+        });
+  }
+  for (const c of components)
+    for (const d of c.deprecated ?? []) {
+      const cls = `${c.root}--${d.modifier}`;
+      if (DEPRECATED_HANDLED.has(cls)) continue;
+      for (const el of document.querySelectorAll(`.${cls}`))
+        out.push({ ruleId: "AT-DEPRECATED-01", offset: pos(el), message: `${cls} is deprecated since ${d.since}: ${d.use.en}.`, fix: `Replace ${cls}: ${d.use.en}.` });
+    }
 }
 
 /** AT-TABS-01: tabs used as a range switch, a filter or buttons (pills, aria-pressed, inside role=group). */

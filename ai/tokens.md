@@ -34,6 +34,7 @@ Tailwind v4 (import after `tailwindcss`; it loads tokens.css itself and removes 
 |---|---|---|---|---|---|
 | color-backdrop | `--at-color-backdrop` | `rgb(0 0 0 / 0.4)` | `rgb(0 0 0 / 0.6)` | modal dialog and drawer backdrop only | any surface, text or border |
 | color-bg | `--at-color-bg` | `#f3f5f9` | `#0b0e14` | page background behind surfaces | cards, inputs, dialogs |
+| color-bg-readonly | `--at-color-bg-readonly` | `#f6f8fb` | `#161b28` | background of read-only fields | disabled fields, page background |
 | color-border | `--at-color-border` | `#e2e8f0` | `#242b3d` | 1px borders of cards, tables, menus and dividers | input and control outlines (use border-input), text, icons |
 | color-border-input | `--at-color-border-input` | `#cbd5e1` | `#334155` | resting outline of inputs, selects, textareas, default buttons and chips (Mantine-light, below 3:1 by design; no hover change, focus uses primary + focus halo) | cards, tables, dividers |
 | color-border-strong | `--at-color-border-strong` | `#64748b` | `#64748b` | checkbox/radio outline, meaningful separators | decorative dividers |
@@ -269,7 +270,7 @@ Where an `<svg>` cannot go (labels whose markup a CMS filters, `::before` icons)
 <span class="at-icon-mask" style="--at-icon: var(--at-icon-pencil)" aria-hidden="true"></span>
 ```
 
-Available names: `layout-dashboard`, `robot`, `photo-video`, `playlist`, `calendar-month`, `inbox`, `device-desktop`, `devices`, `chart-bar`, `settings`, `user`, `users`, `building`, `history`, `search`, `plus`, `pencil`, `trash`, `download`, `upload`, `filter`, `dots-vertical`, `chevron-left`, `chevron-right`, `chevron-down`, `chevron-up`, `bell`, `x`, `check`, `info-circle`, `alert-triangle`, `alert-circle`, `circle-check`, `menu-2`, `eye`, `eye-off`, `send`, `player-stop`, `paperclip`, `copy`, `thumb-up`, `thumb-down`, `tool`, `file-text`, `table`, `file-type-pdf`, `file`, `dots`, `calendar-time`, `calendar-event`, `id`, `login-2`, `shield-check`, `mail`, `player-play`, `layout-sidebar-left-collapse`, `logout`, `sun`, `moon`, `grip-vertical`.
+Available names: `layout-dashboard`, `robot`, `photo-video`, `playlist`, `calendar-month`, `inbox`, `device-desktop`, `devices`, `chart-bar`, `settings`, `user`, `users`, `building`, `history`, `search`, `plus`, `pencil`, `trash`, `download`, `upload`, `filter`, `dots-vertical`, `chevron-left`, `chevron-right`, `chevron-down`, `chevron-up`, `bell`, `x`, `check`, `info-circle`, `alert-triangle`, `alert-circle`, `circle-check`, `menu-2`, `eye`, `eye-off`, `send`, `player-stop`, `paperclip`, `copy`, `thumb-up`, `thumb-down`, `tool`, `file-text`, `table`, `file-type-pdf`, `file`, `dots`, `calendar-time`, `calendar-event`, `id`, `login-2`, `shield-check`, `mail`, `player-play`, `layout-sidebar-left-collapse`, `logout`, `sun`, `moon`, `grip-vertical`, `external-link`, `arrow-up`.
 
 ## Primitive scales (do not use directly)
 

@@ -5,6 +5,8 @@ Class root: `at-combobox` · group: input · JS behavior: `data-at-combobox`
 
 Visual reference: Mantine [Autocomplete](https://mantine.dev/core/autocomplete/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant AutoComplete · Carbon Combo box · Mantine Autocomplete. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Type to filter suggestions; diacritic-insensitive.
@@ -16,6 +18,7 @@ Type to filter suggestions; diacritic-insensitive.
 ## Do not use when
 
 - Few options (use select / radio)
+- Options in several levels that people walk level by level (use cascader)
 
 ## HTML
 
@@ -37,6 +40,35 @@ Type to filter suggestions; diacritic-insensitive.
 <div class="at-combobox" data-at-combobox>
   <input class="at-input at-combobox__input" id="cb-2" list="cb-2-list" autocomplete="off" placeholder="Gõ để tìm…" value="Aeon Tân Phú · Kiosk 03">
   <datalist id="cb-2-list"><option value="Vincôm Bà Triệu · LED 01"></option><option value="Aeon Tân Phú · Kiosk 03"></option><option value="Big C Đà Nẵng · LCD 12"></option><option value="Royal City · LCD 04"></option></datalist>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="cb-ro">Chỉ đọc</label>
+<div class="at-combobox" data-at-combobox>
+  <input class="at-input at-combobox__input" id="cb-ro" list="cb-ro-list" autocomplete="off" value="Aeon Tân Phú · Kiosk 03" readonly>
+  <datalist id="cb-ro-list"><option value="Aeon Tân Phú · Kiosk 03"></option><option value="Royal City · LCD 04"></option></datalist>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="cb-inv">Màn hình lỗi</label>
+<div class="at-combobox" data-at-combobox>
+  <input class="at-input at-combobox__input" id="cb-inv" list="cb-inv-list" autocomplete="off" value="Không có" aria-invalid="true" aria-describedby="cb-inv-e">
+  <datalist id="cb-inv-list"><option value="Aeon Tân Phú · Kiosk 03"></option></datalist>
+</div>
+<p class="at-field__error" id="cb-inv-e">Chọn một màn hình trong danh sách.</p>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="cb-dis">Đã khoá</label>
+<div class="at-combobox" data-at-combobox>
+  <input class="at-input at-combobox__input" id="cb-dis" list="cb-dis-list" autocomplete="off" value="Royal City · LCD 04" disabled>
+  <datalist id="cb-dis-list"><option value="Royal City · LCD 04"></option></datalist>
+</div>
+</div>
+<div class="at-field">
+<label class="at-field__label" for="cb-busy">Đang tải gợi ý</label>
+<div class="at-combobox" data-at-combobox aria-busy="true">
+  <input class="at-input at-combobox__input" id="cb-busy" list="cb-busy-list" autocomplete="off" value="Vinc">
+  <datalist id="cb-busy-list"><option value="Vincom Bà Triệu · LED 01"></option></datalist>
 </div>
 </div>
 ```
@@ -81,10 +113,29 @@ const options = ["Vincôm Bà Triệu · LED 01", "Aeon Tân Phú · Kiosk 03", 
 
 export default function Example() {
   return (
+    <>
     <div className="at-field">
       <label className="at-field__label" htmlFor="cb-2">Màn hình</label>
       <Combobox id="cb-2" options={options} placeholder="Gõ để tìm…" defaultValue="Aeon Tân Phú · Kiosk 03" />
     </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="cb-ro">Chỉ đọc</label>
+      <Combobox id="cb-ro" options={["Aeon Tân Phú · Kiosk 03", "Royal City · LCD 04"]} defaultValue="Aeon Tân Phú · Kiosk 03" readOnly />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="cb-inv">Màn hình lỗi</label>
+      <Combobox id="cb-inv" options={["Aeon Tân Phú · Kiosk 03"]} defaultValue="Không có" aria-invalid="true" aria-describedby="cb-inv-e" />
+      <p className="at-field__error" id="cb-inv-e">Chọn một màn hình trong danh sách.</p>
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="cb-dis">Đã khoá</label>
+      <Combobox id="cb-dis" options={["Royal City · LCD 04"]} defaultValue="Royal City · LCD 04" disabled />
+    </div>
+    <div className="at-field">
+      <label className="at-field__label" htmlFor="cb-busy">Đang tải gợi ý</label>
+      <Combobox id="cb-busy" options={["Vincom Bà Triệu · LED 01"]} defaultValue="Vinc" loading />
+    </div>
+    </>
   );
 }
 ```
@@ -120,6 +171,7 @@ export default function Example() {
 | `value` | `string` | no |  |
 | `defaultValue` | `string` | no |  |
 | `onValueChange` | `(value: string) => void` | no |  |
+| `loading` | `boolean` | no | Busy: aria-busy="true" shows a spinner at the end of the field while suggestions load. |
 
 Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue">` (passed to the underlying element).
 
@@ -130,7 +182,10 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 ## States
 
-- No special states.
+- **loading**: `aria-busy` = `true`: Suggestions loading: aria-busy on at-combobox; a spinner shows at the end of the input
+- **disabled**: `disabled`: Cannot be used; the field looks like a disabled at-input
+- **invalid**: `aria-invalid` = `true`: Wrong value: aria-invalid and aria-describedby on the field; the message sits in at-field__error
+- **readonly**: `readonly`: Read-only: readable and copyable, still submitted; interactive parts hidden
 
 ## Accessibility
 
@@ -140,7 +195,7 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultVal
 
 ## Without JavaScript
 
-<input list> with a <datalist> gives native suggestions. A select.at-combobox__native stays a plain <select> and submits the same value.
+<input list> with a <datalist> gives native suggestions. A select.at-combobox__native stays a plain <select> and submits the same value. Read-only blocks the popup only with @adtrue/js; the native input stays read-only without it.
 
 ## Common mistakes
 

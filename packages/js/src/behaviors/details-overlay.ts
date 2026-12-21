@@ -2,13 +2,18 @@ import { controllers, emit, type Behavior } from "../core";
 import { restoreFocus } from "../focus";
 import { float, onOutside } from "../overlay";
 
-/** Shared logic for <details>-based overlays (menu, popover). */
-function attachDetails(el: HTMLElement, opts: { root: string; roving: boolean }) {
+/**
+ * Shared logic for <details>-based overlays (menu, popover, toggletip, popconfirm).
+ * initialFocus: selector inside the content focused when it opens (popconfirm: Cancel).
+ * Any [data-at-close] inside the content closes it and returns focus to the trigger;
+ * [data-at-js-only][hidden] inside the content shows once JS runs (spec 2026-12-17-missing-components-design.md §4.5).
+ */
+function attachDetails(el: HTMLElement, opts: { root: string; roving: boolean; initialFocus?: string }) {
   const details = el as HTMLDetailsElement;
   const trigger = el.querySelector<HTMLElement>(`.${opts.root}__trigger`);
   const content = el.querySelector<HTMLElement>(`.${opts.root}__content`);
   if (!trigger || !content) return;
-  const items = () => [...content.querySelectorAll<HTMLElement>(`.${opts.root}__item:not([disabled])`)];
+  const items = () => [...content.querySelectorAll<HTMLElement>(`.${opts.root}__item:not([disabled]):not([aria-disabled="true"])`)];
   let stopFloat: (() => void) | undefined;
   let stopOutside: (() => void) | undefined;
   /** Set by setOpen(): the next toggle event is programmatic and emits nothing. */
@@ -21,6 +26,7 @@ function attachDetails(el: HTMLElement, opts: { root: string; roving: boolean })
       last = details.open;
       if (quiet) quiet = false;
       else emit(el, "at:openchange", { open: details.open });
+      if (details.open && opts.initialFocus) content.querySelector<HTMLElement>(opts.initialFocus)?.focus();
     }
     if (details.open) {
       stopFloat?.();
@@ -70,8 +76,11 @@ function attachDetails(el: HTMLElement, opts: { root: string; roving: boolean })
     }
   };
   const onItemClick = (e: Event) => {
-    if ((e.target as Element).closest(`.${opts.root}__item`)) close(true);
+    const t = e.target as Element;
+    if (t.closest(`.${opts.root}__item`) || t.closest("[data-at-close]")) close(true);
   };
+  const jsOnly = [...content.querySelectorAll<HTMLElement>("[data-at-js-only][hidden]")];
+  jsOnly.forEach((x) => (x.hidden = false));
 
   // Registered for the element's lifetime: the toggle event is async, so a quick outside click must still close it.
   stopOutside = onOutside([el], () => {
@@ -99,8 +108,15 @@ function attachDetails(el: HTMLElement, opts: { root: string; roving: boolean })
     content.removeEventListener("click", onItemClick);
     stopFloat?.();
     stopOutside?.();
+    jsOnly.forEach((x) => (x.hidden = true));
   };
 }
 
 export const menu: Behavior = { name: "menu", selector: "details[data-at-menu]", attach: (el) => attachDetails(el, { root: "at-menu", roving: true }) };
 export const popover: Behavior = { name: "popover", selector: "details[data-at-popover]", attach: (el) => attachDetails(el, { root: "at-popover", roving: false }) };
+export const toggletip: Behavior = { name: "toggletip", selector: "details[data-at-toggletip]", attach: (el) => attachDetails(el, { root: "at-toggletip", roving: false }) };
+export const popconfirm: Behavior = {
+  name: "popconfirm",
+  selector: "details[data-at-popconfirm]",
+  attach: (el) => attachDetails(el, { root: "at-popconfirm", roving: false, initialFocus: "[data-at-close]" }),
+};

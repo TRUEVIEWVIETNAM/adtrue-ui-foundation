@@ -41,7 +41,8 @@ describe("static parity: React markup equals the HTML examples", () => {
         it(`${c.name}/${ex.file}`, async () => {
           const mod = await import(join(examplesDir, c.name, ex.file.replace(/\.html$/, ".tsx")));
           const html = renderToStaticMarkup(createElement(mod.default));
-          expect(scanFile(`${c.name}-${ex.file}`, html)).toEqual([]);
+          // A deprecated component's own examples keep their old markup (spec 2026-12-18-own-components-review §3.2).
+          expect(scanFile(`${c.name}-${ex.file}`, html).filter((x) => !(c.deprecatedComponent && x.ruleId === "AT-DEPRECATED-01"))).toEqual([]);
         });
       }
     }

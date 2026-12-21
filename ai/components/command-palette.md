@@ -5,6 +5,8 @@ Class root: `at-command` · group: navigation · JS behavior: `data-at-command`
 
 Visual reference: Mantine [Spotlight](https://mantine.dev/x/spotlight/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant — · Carbon — · Mantine Spotlight · AdTRUE only: Quick search for every screen and command (⌘K); Ant and Carbon have none.. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Quick search for pages and actions, Ctrl/⌘+K. Needs JS; without it the trigger links to the search page.
@@ -105,7 +107,8 @@ export default function Example() {
 
 ## States
 
-- No special states.
+- **disabled**: `aria-disabled` = `true`: An option shown but not choosable: "disabled": true in the items JSON; the arrow keys skip it
+- **selected**: `aria-selected` = `true`: The active option, set by the behavior while moving with the arrow keys
 
 ## Accessibility
 

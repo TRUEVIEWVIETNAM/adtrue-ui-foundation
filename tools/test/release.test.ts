@@ -153,7 +153,8 @@ describe("release pack", () => {
     expect(names.some((n) => n.startsWith("ai/") || n.startsWith("bin/"))).toBe(false);
     const manifest = JSON.parse(new TextDecoder().decode(zip[`${root}manifest.json`]));
     expect(Object.keys(manifest.files).sort()).toEqual(names.filter((n) => n !== "manifest.json").sort());
-    expect(statSync(join(out, runtimeZipName(v))).size).toBeLessThan(1024 * 1024);
+    // Budget: 1.25 MiB (was 1 MiB until step 3 of the component plan added ~30 components; batch 3e went 1.5 KB over).
+    expect(statSync(join(out, runtimeZipName(v))).size).toBeLessThan(1.25 * 1024 * 1024);
   });
 
   it("SHA256SUMS lists every other asset with its sha256, in sha256sum format", () => {

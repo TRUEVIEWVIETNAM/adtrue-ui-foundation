@@ -1,3 +1,4 @@
+import { stateMarkupOk } from "./states";
 import postcss from "postcss";
 import type { ComponentMeta } from "./types";
 
@@ -25,9 +26,9 @@ export function cssClassNames(css: string): Set<string> {
   return out;
 }
 
-/** True when the element has every required attribute ("a|b" = at least one of). */
-export function satisfies(el: Element, requires: string[]): boolean {
-  return requires.every((req) => req.split("|").some((attr) => el.hasAttribute(attr)));
+/** True when the element has every required attribute ("a|b" = at least one of) and none of the forbidden ones. */
+export function satisfies(el: Element, requires: string[], forbids: string[] = []): boolean {
+  return requires.every((req) => req.split("|").some((attr) => el.hasAttribute(attr))) && !forbids.some((attr) => el.hasAttribute(attr));
 }
 
 /** Cross-checks meta against the bundled CSS and the example files. Returns human-readable errors. */
@@ -43,6 +44,9 @@ export function validateRegistry(
   for (const c of components) {
     if (seen.has(c.name)) errors.push(`duplicate component ${c.name}`);
     seen.add(c.name);
+    const dep = c.deprecatedComponent;
+    if (dep && (!dep.since || !dep.use.vi || !dep.use.en)) errors.push(`${c.name}: deprecatedComponent needs since and use in both languages`);
+    for (const st of c.states) if (!stateMarkupOk(st)) errors.push(`${c.name}: state ${st.attr} is not valid markup for ${st.id}`);
     for (const cls of allClasses([c])) {
       if (!UTILITY_CLASSES.includes(cls) && !defined.has(cls)) errors.push(`${c.name}: .${cls} is not defined in CSS`);
     }

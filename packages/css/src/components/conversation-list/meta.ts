@@ -30,6 +30,7 @@ export default defineComponent({
     ]
   },
   "root": "at-conversations",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Danh sách các cuộc trò chuyện với trợ lý AI.", "en": "The list of chats with the AI assistant." } },
   "elements": [
     "list",
     "item",
@@ -40,7 +41,7 @@ export default defineComponent({
   ],
   "states": [
     {
-      "attr": "aria-current",
+      "id": "selected", "attr": "aria-current",
       "values": [
         "page"
       ],

@@ -8,6 +8,8 @@
 ## Start here
 
 1. [Rules](./rules.md): normative MUST / MUST NOT rules with IDs, plus the visual direction.
+   [States](./foundations/states.md): the attribute for every state (disabled, readonly, invalid, loading, empty…) and which states each component still lacks.
+   [Coverage](./foundations/coverage.md): every Ant Design and Carbon component and the AdTRUE component to use.
 2. [Tokens](./tokens.md): every semantic token with light/dark values and when to use it; icons.
 3. [Decision tree](./decision-tree.md): which component fits the job.
 4. JavaScript: load `adtrue.js` and follow the init/destroy rules in [rules.md](./rules.md) (section JavaScript). React / Next.js: use `@adtrue/react` instead (section React / Next.js in rules.md); every `components/<name>.md` has its React code and props.
@@ -23,12 +25,17 @@ Why AdTRUE screens look and behave the way they do. When no component or screen 
 - [Foundation: Responsive](./foundations/responsive.md): The official breakpoints, tables as cards on phones, drawer or bottom nav, 44px touch targets.
 - [Foundation: Content](./foundations/content.md): Voice and formatting: address, buttons, error messages, numbers, dates, times, money, units, capitalisation.
 - [UI pattern: Navigation](./ui-patterns/navigation.md): Sidebar on desktop, drawer or bottom nav on phones, breadcrumb and tabs.
+- [UI pattern: Global header](./ui-patterns/global-header.md): The 56px topbar: the fixed order of context, search, icon buttons and the account menu; how many buttons fit; how it shrinks on phones.
 - [UI pattern: Forms](./ui-patterns/forms.md): Labels above inputs, one column, errors at the field, one primary button.
 - [UI pattern: Data tables & lists](./ui-patterns/data-tables.md): Filter row, table, pagination, bulk selection; when a list or media grid fits better.
+- [UI pattern: Common actions](./ui-patterns/common-actions.md): Which action leads, where it sits and what it is called: button hierarchy and the standard labels of 17 common actions.
+- [UI pattern: Dialogs](./ui-patterns/dialogs.md): Pick the right overlay (confirm, popconfirm, dialog, drawer, right panel, popover) and how each one opens, closes and lays out its buttons.
 - [UI pattern: Loading](./ui-patterns/loading.md): Skeleton, spinner, loading overlay or progress, chosen by the wait and the work.
 - [UI pattern: Saving](./ui-patterns/saving.md): Explicit save or autosave; saving, saved and failed states; leaving with unsaved changes.
 - [UI pattern: Empty states](./ui-patterns/empty-states.md): Nothing yet, no results, failed to load: always with a next action.
+- [UI pattern: Overflow content](./ui-patterns/overflow-content.md): Text longer than its space: when to truncate, wrap, clamp, expand or move into a "…" menu.
 - [UI pattern: Notification messaging](./ui-patterns/notification-messaging.md): Choosing between in-page alert, temporary notification/toast and blocking dialog; severity colours and wording.
+- [UI pattern: Status indicators](./ui-patterns/status-indicators.md): Choosing a status dot, badge, alert or inline loading; AdTRUE's standard statuses with their colour and icon.
 - [UI pattern: Degraded experiences](./ui-patterns/degraded-experiences.md): Working without JavaScript, offline, without permission or with partial data.
 - [UI pattern: Progressive disclosure](./ui-patterns/progressive-disclosure.md): Accordion, spoiler, "Advanced" sections and hover card: hide what is rarely needed, never what is required.
 - [UI pattern: Data visualization](./ui-patterns/data-visualization.md): When to use a chart, stat strip, ring progress or just a number or table; series colours and number formats.

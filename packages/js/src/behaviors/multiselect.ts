@@ -1,4 +1,4 @@
-import { controllers, emit, generated, type Behavior } from "../core";
+import { controllers, emit, generated, isLocked, type Behavior } from "../core";
 import { listbox } from "../listbox";
 import { spriteUrl } from "../overlay";
 import { fold } from "../text";
@@ -32,6 +32,11 @@ export const multiselect: Behavior = {
     if (wasRequired) input.setAttribute("aria-required", "true");
     const mirrored = (["aria-describedby", "aria-invalid"] as const).filter((a) => native.hasAttribute(a) && !input.hasAttribute(a));
     for (const a of mirrored) input.setAttribute(a, native.getAttribute(a)!);
+    // A <select> has no readonly: aria-readonly on it locks the control (state-debt §7); disabled locks it too.
+    const readOnly = native.getAttribute("aria-readonly") === "true";
+    const lockedInput = { readOnly: input.readOnly, disabled: input.disabled };
+    if (readOnly) input.readOnly = true;
+    if (native.disabled) input.disabled = true;
     const validate = () => {
       if (!wasRequired) return;
       native.required = true;
@@ -50,6 +55,8 @@ export const multiselect: Behavior = {
         tag.querySelector(".at-tag__label")!.textContent = o.text;
         const btn = tag.querySelector("button")!;
         btn.setAttribute("aria-label", `${removeLabel} ${o.text}`);
+        btn.hidden = readOnly;
+        btn.disabled = native.disabled;
         btn.addEventListener("click", () => toggle(o.text));
         control.insertBefore(tag, input);
       }
@@ -57,7 +64,7 @@ export const multiselect: Behavior = {
     };
     const toggle = (text: string) => {
       const o = options().find((x) => x.text === text);
-      if (!o) return;
+      if (!o || isLocked(native)) return;
       o.selected = !o.selected;
       native.dispatchEvent(new Event("change", { bubbles: true }));
       renderTags();
@@ -80,6 +87,7 @@ export const multiselect: Behavior = {
       }
     };
     const onClick = () => {
+      if (native.disabled) return;
       input.focus();
       lb.open(input.value);
     };
@@ -100,6 +108,8 @@ export const multiselect: Behavior = {
       input.setCustomValidity("");
       if (wasRequired) input.removeAttribute("aria-required");
       for (const a of mirrored) input.removeAttribute(a);
+      input.readOnly = lockedInput.readOnly;
+      input.disabled = lockedInput.disabled;
       input.removeEventListener("keydown", onKey);
       control.removeEventListener("click", onClick);
       control.querySelectorAll(".at-tag").forEach((t) => t.remove());

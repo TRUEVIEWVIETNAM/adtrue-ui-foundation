@@ -5,6 +5,8 @@ Class root: `at-timeline` · group: data
 
 Visual reference: Mantine [Timeline](https://mantine.dev/core/timeline/) (look only; build with the AdTRUE classes on this page, never Mantine's).
 
+Equivalents: Ant Timeline · Carbon — · Mantine Timeline. See [Coverage](../foundations/coverage.md).
+
 ## Purpose
 
 Events in time order with status dots.
@@ -35,6 +37,12 @@ Events in time order with status dots.
   <li class="at-timeline__item at-timeline__item--danger"><span class="at-timeline__dot" aria-hidden="true"></span><div class="at-timeline__body"><p class="at-timeline__title">Mất kết nối</p><time class="at-timeline__time" datetime="2026-11-30T09:10">09:10</time></div></li>
   <li class="at-timeline__item"><span class="at-timeline__dot" aria-hidden="true"></span><div class="at-timeline__body"><p class="at-timeline__title">Kết nối lại</p><time class="at-timeline__time" datetime="2026-11-30T09:15">09:15</time></div></li>
 </ol>
+<div class="at-prose"><h3>Rỗng</h3></div>
+<div class="at-empty"><p class="at-empty__title">Chưa có hoạt động</p><p class="at-empty__text">Hoạt động của màn hình sẽ hiện ở đây.</p></div>
+<div class="at-prose"><h3>Đang tải</h3></div>
+<div class="at-skeleton-group" role="region" aria-busy="true" aria-label="Đang tải hoạt động"><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span><span class="at-skeleton at-skeleton--text" aria-hidden="true"></span></div>
+<div class="at-prose"><h3>Lỗi tải</h3></div>
+<div class="at-alert at-alert--danger" role="alert"><svg class="at-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-circle"/></svg><div class="at-alert__body"><p class="at-alert__title">Không tải được lịch sử hoạt động</p><p class="at-alert__text">Kiểm tra kết nối rồi thử lại.</p><button class="at-btn at-btn--sm" type="button">Thử lại</button></div></div>
 ```
 
 ## React
@@ -59,15 +67,48 @@ export default function Example() {
 ### States (React)
 
 ```tsx
-import { Timeline, TimelineItem, TimelineTime, TimelineTitle } from "@adtrue/react";
+import { EmptyState, Prose, Skeleton, SkeletonGroup, Timeline, TimelineItem, TimelineTime, TimelineTitle } from "@adtrue/react";
+import { LoadError } from "../_shared/data-states";
 
 export default function Example() {
   return (
+    <>
     <Timeline>
       <TimelineItem status="success"><TimelineTitle data-at-longtext="">Bắt đầu phát playlist</TimelineTitle><TimelineTime dateTime="2026-11-30T08:30">08:30</TimelineTime></TimelineItem>
       <TimelineItem status="danger"><TimelineTitle>Mất kết nối</TimelineTitle><TimelineTime dateTime="2026-11-30T09:10">09:10</TimelineTime></TimelineItem>
       <TimelineItem><TimelineTitle>Kết nối lại</TimelineTitle><TimelineTime dateTime="2026-11-30T09:15">09:15</TimelineTime></TimelineItem>
     </Timeline>
+    <Prose><h3>Rỗng</h3></Prose>
+    <EmptyState title="Chưa có hoạt động" description="Hoạt động của màn hình sẽ hiện ở đây." />
+    <Prose><h3>Đang tải</h3></Prose>
+    <SkeletonGroup label="Đang tải hoạt động"><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /><Skeleton variant="text" /></SkeletonGroup>
+    <Prose><h3>Lỗi tải</h3></Prose>
+    <LoadError title="Không tải được lịch sử hoạt động">Kiểm tra kết nối rồi thử lại.</LoadError>
+    </>
+  );
+}
+```
+
+### Helper used by the examples above (`_shared/data-states.tsx`)
+
+These are docs helpers, not part of @adtrue/react: copy the parts you need.
+
+```tsx
+// Data states shared by the React twins of states.html (spec 2026-12-16-state-debt-design.md §8).
+import { Icon } from "@adtrue/icons";
+import type { ReactNode } from "react";
+
+/** A load error in place of the data: danger alert with a Retry button inside its body. */
+export function LoadError({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="at-alert at-alert--danger" role="alert">
+      <Icon name="alert-circle" size={20} />
+      <div className="at-alert__body">
+        <p className="at-alert__title">{title}</p>
+        <p className="at-alert__text">{children}</p>
+        <button className="at-btn at-btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
   );
 }
 ```
@@ -88,7 +129,9 @@ Also accepts: `LiHTMLAttributes<HTMLLIElement>` (passed to the underlying elemen
 
 ## States
 
-- No special states.
+- **empty**: `at-empty`: No data: at-empty in place of the whole list (an empty list means nothing to screen readers)
+- **skeleton**: `at-skeleton`: Loading: an at-skeleton-group (aria-busy) of text bars in place of the whole list (an empty list means nothing to screen readers)
+- **error**: `at-alert`: Load failed: a danger at-alert with a Retry button in at-alert__body, in place of the whole list (an empty list means nothing to screen readers)
 
 ## Accessibility
 

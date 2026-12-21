@@ -28,6 +28,7 @@ export default defineComponent({
     ]
   },
   "root": "at-container",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Khung giới hạn bề rộng nội dung theo lưới AdTRUE; Ant và Carbon dùng Grid cho việc này.", "en": "Caps content width on the AdTRUE grid; Ant and Carbon use their Grid for this." } },
   "mantine": "core/container",
   "modifiers": [
     "narrow"

@@ -30,6 +30,7 @@ export default defineComponent({
     ]
   },
   "root": "at-suggestions",
+  "refs": { "ant": "—", "carbon": "—", "own": { "vi": "Câu hỏi gợi ý để bắt đầu trò chuyện với trợ lý AI.", "en": "Suggested prompts to start a chat with the AI assistant." } },
   "elements": [
     "item"
   ],
