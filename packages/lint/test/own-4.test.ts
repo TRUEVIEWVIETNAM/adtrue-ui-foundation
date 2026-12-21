@@ -13,6 +13,16 @@ describe("deprecated error-page (review focus 2)", () => {
     expect(dep[0].message).toBe("at-error-page is deprecated since 1.19.0: use at-result with at-result__code.");
     expect(f.filter((x) => x.ruleId === "AT-CLASS-01")).toEqual([]);
   });
+  it("its fix names the class map, not the at-media modifier fix (review 2026-12-21)", () => {
+    const dep = scanFile("a.html", page("at-error-page")).filter((x) => x.ruleId === "AT-DEPRECATED-01");
+    expect(dep[0].fix).toBe(
+      "Rename the classes: at-error-page → at-result, at-error-page__code → at-result__code, at-error-page__title → at-result__title, at-error-page__text → at-result__text, at-error-page__actions → at-result__actions.",
+    );
+  });
+  it("a deprecated modifier's fix still names its replacement", () => {
+    const dep = scanFile("a.html", '<figure class="at-media at-media--error"><div class="at-media__frame"></div></figure>').filter((x) => x.ruleId === "AT-DEPRECATED-01");
+    expect(dep.map((d) => d.fix)).toEqual(["Replace at-media--error: use data-state=\"error\" on at-media."]);
+  });
   it("the replacement is quiet", () => {
     expect(scanFile("a.html", page("at-result"))).toEqual([]);
   });

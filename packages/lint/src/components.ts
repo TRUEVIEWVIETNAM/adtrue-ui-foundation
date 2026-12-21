@@ -337,14 +337,19 @@ function checkDeprecated(document: Document, pos: (el: Element) => number, out: 
     const dc = c.deprecatedComponent;
     if (dc)
       for (const el of document.querySelectorAll(`.${c.root}`))
-        out.push({ ruleId: "AT-DEPRECATED-01", offset: pos(el), message: `${c.root} is deprecated since ${dc.since}: ${dc.use.en}.` });
+        out.push({
+          ruleId: "AT-DEPRECATED-01",
+          offset: pos(el),
+          message: `${c.root} is deprecated since ${dc.since}: ${dc.use.en}.`,
+          fix: `Rename the classes: ${Object.entries(dc.map).map(([from, to]) => `${from} → ${to}`).join(", ")}.`,
+        });
   }
   for (const c of components)
     for (const d of c.deprecated ?? []) {
       const cls = `${c.root}--${d.modifier}`;
       if (DEPRECATED_HANDLED.has(cls)) continue;
       for (const el of document.querySelectorAll(`.${cls}`))
-        out.push({ ruleId: "AT-DEPRECATED-01", offset: pos(el), message: `${cls} is deprecated since ${d.since}: ${d.use.en}.` });
+        out.push({ ruleId: "AT-DEPRECATED-01", offset: pos(el), message: `${cls} is deprecated since ${d.since}: ${d.use.en}.`, fix: `Replace ${cls}: ${d.use.en}.` });
     }
 }
 

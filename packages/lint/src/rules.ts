@@ -335,7 +335,7 @@ rules.push({
   rationale: "Deprecated modifiers keep drawing for existing markup, but they will leave in a major version, and a state written as a class is invisible to assistive tech and to the state checks.",
   bad: '<figure class="at-media at-media--error"><div class="at-media__frame"><span class="at-media__status" role="status">Lỗi file</span></div></figure>',
   good: '<figure class="at-media" data-state="error"><div class="at-media__frame"><span class="at-media__status" role="status">Lỗi file</span></div></figure>',
-  fix: "Replace the modifier with what the message names (data-state on at-media).",
+  fix: "Replace the deprecated modifier or component with what the message names (data-state on at-media; at-result for at-error-page, class by class).",
   exampleFile: "x.html",
 });
 ruleById.set("AT-DEPRECATED-01", rules[rules.length - 1]);

@@ -572,7 +572,7 @@ Good:
 <figure class="at-media" data-state="error"><div class="at-media__frame"><span class="at-media__status" role="status">Lỗi file</span></div></figure>
 ```
 
-**Fix:** Replace the modifier with what the message names (data-state on at-media).
+**Fix:** Replace the deprecated modifier or component with what the message names (data-state on at-media; at-result for at-error-page, class by class).
 
 ### AT-LINK-01: A link that opens a new tab says so
 
