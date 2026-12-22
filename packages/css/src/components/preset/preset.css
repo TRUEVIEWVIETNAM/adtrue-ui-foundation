@@ -115,10 +115,10 @@
   color: var(--at-color-text-muted);
   font-size: var(--at-font-size-sm);
 }
-/* Tiles: a grid of cells with a second line (hours, dates). */
+/* Tiles: a grid of cells with a second line (hours, dates); 120px keeps two columns in a padded card on a 375px phone. */
 .at-preset--tiles .at-preset__list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr));
 }
 .at-preset--tiles .at-preset__item {
   align-items: flex-start;

@@ -98,7 +98,11 @@
 .at-card--flush > .at-table thead th,
 .at-card--flush > .at-card__body > .at-table thead th,
 .at-card--flush > .at-table-wrap > .at-table thead th,
-.at-card--flush > .at-card__body > .at-table-wrap > .at-table thead th {
+.at-card--flush > .at-card__body > .at-table-wrap > .at-table thead th,
+.at-card--flush > .at-table tbody > tr > *,
+.at-card--flush > .at-card__body > .at-table tbody > tr > *,
+.at-card--flush > .at-table-wrap > .at-table tbody > tr > *,
+.at-card--flush > .at-card__body > .at-table-wrap > .at-table tbody > tr > * {
   border-radius: 0;
 }
 /* Stacked table (< 768px) in a flush card: the rows are a flat list aligned with the header, not cards in a card. */
