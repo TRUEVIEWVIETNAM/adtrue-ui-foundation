@@ -373,6 +373,18 @@ test("TreeSelect controlled: a tick is reported and reverts when the parent keep
   await expect(page.locator(".at-tree-select .at-tag")).toContainText("Royal City · LCD 04");
 });
 
+test("TreeSelect single: the parent's value drives the trigger, a pick is reported as a string (95)", async ({ page }) => {
+  await page.goto(fixture("tree-select-single"));
+  await ready(page);
+  const shown = page.locator(".at-tree-select__value");
+  await expect(shown).toHaveText("Media › 2026");
+  await page.locator("#outside").click();
+  await expect(shown).toHaveText("Media › 2026 › Tết");
+  await page.locator(".at-tree-select__trigger").click();
+  await page.locator('.at-tree__check[value="media"]').click();
+  await expect(shown).toHaveText("Media");
+});
+
 test("Splitter controlled: a key press is reported and the size goes back when the parent keeps size", async ({ page }) => {
   await page.goto(fixture("splitter-controlled"));
   await ready(page);

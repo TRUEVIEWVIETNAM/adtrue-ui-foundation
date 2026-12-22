@@ -1,4 +1,5 @@
 import { emit, generated, isLocked, setInputValue, type Behavior } from "../core";
+import { isVi, langOf } from "../lang";
 
 /** Pin input: one cell per character over a single field that keeps the joined value for the form. */
 export const pinInput: Behavior = {
@@ -8,7 +9,7 @@ export const pinInput: Behavior = {
     const single = el.querySelector<HTMLInputElement>(".at-pin-input__single");
     if (!single) return;
     const length = Number(el.getAttribute("data-length") || single.maxLength) || 6;
-    const vi = (el.closest("[lang]")?.getAttribute("lang") ?? "vi").startsWith("vi");
+    const vi = isVi(langOf(el));
     const label = single.id ? el.ownerDocument.querySelector<HTMLLabelElement>(`label[for="${CSS.escape(single.id)}"]`) : null;
     const name = single.getAttribute("aria-label") ?? label?.textContent?.trim() ?? (vi ? "Mã" : "Code");
     const required = single.required;

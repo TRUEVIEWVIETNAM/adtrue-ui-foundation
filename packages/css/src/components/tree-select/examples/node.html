@@ -1,0 +1,29 @@
+<form>
+  <div class="at-field">
+    <label class="at-field__label" for="ts-n">Vị trí phát</label>
+    <div class="at-tree-select" data-at-tree-select>
+      <div class="at-tree-select__control" data-at-js-only hidden>
+        <span class="at-tree-select__tags"></span>
+        <button class="at-tree-select__trigger" id="ts-n" type="button" role="combobox" aria-haspopup="tree" aria-expanded="false"><span class="at-tree-select__placeholder">Chọn vị trí</span><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-down"/></svg></button>
+      </div>
+      <div class="at-tree-select__content">
+        <input class="at-input at-input--sm at-tree-select__search" type="search" placeholder="Tìm" aria-label="Tìm Vị trí phát" autocomplete="off" data-at-js-only hidden>
+        <ul class="at-tree" data-at-tree data-at-tree-check="node" aria-label="Vị trí phát">
+          <li class="at-tree__item"><input class="at-tree__check" type="checkbox" name="targets[]" value="toa-a" aria-label="Toà A"><details class="at-tree__group"><summary class="at-tree__label">Toà A</summary>
+            <ul class="at-tree__children">
+              <li class="at-tree__item"><input class="at-tree__check" type="checkbox" name="targets[]" value="tang-1" aria-label="Tầng 1"><details class="at-tree__group"><summary class="at-tree__label">Tầng 1</summary>
+                <ul class="at-tree__children">
+                  <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="targets[]" value="sanh">Sảnh</label></li>
+                  <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="targets[]" value="thang-may">Thang máy</label></li>
+                </ul></details></li>
+              <li class="at-tree__item"><input class="at-tree__check" type="checkbox" name="targets[]" value="tang-2" aria-label="Tầng 2"><details class="at-tree__group"><summary class="at-tree__label">Tầng 2</summary>
+                <ul class="at-tree__children">
+                  <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="targets[]" value="hanh-lang">Hành lang</label></li>
+                  <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="targets[]" value="phong-hop">Phòng họp (đang bảo trì)</label></li>
+                </ul></details></li>
+            </ul></details></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</form>

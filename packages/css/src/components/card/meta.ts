@@ -13,10 +13,12 @@ export default defineComponent({
   },
   "use": {
     "vi": [
-      "Gom một nhóm nội dung có tiêu đề"
+      "Gom một nhóm nội dung có tiêu đề",
+      "Vùng nguy hiểm của trang cài đặt (at-card--danger): thao tác không hoàn tác được, đặt sau form và thanh Lưu, ngoài mọi form"
     ],
     "en": [
-      "Group related content under a title"
+      "Group related content under a title",
+      "The danger zone of a settings page (at-card--danger): actions that cannot be undone, after the form and its save bar, outside every form"
     ]
   },
   "avoid": {
@@ -37,7 +39,8 @@ export default defineComponent({
   "modifiers": [
     "flush",
     "shadow",
-    "flat"
+    "flat",
+    "danger"
   ],
   "elements": [
     "header",
@@ -89,6 +92,15 @@ export default defineComponent({
         "en": "Table in a card"
       },
       "file": "table.html"
+    },
+    {
+      "id": "danger",
+      "title": {
+        "vi": "Vùng nguy hiểm",
+        "en": "Danger zone"
+      },
+      "file": "danger.html",
+      "interactive": true
     },
     {
       "id": "longtext",

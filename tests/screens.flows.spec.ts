@@ -148,3 +148,18 @@ test("login: the AdTRUE ID link sits under the \"hoặc\" divider", async ({ pag
   const link = (await page.getByRole("link", { name: "Đăng nhập bằng AdTRUE ID" }).boundingBox())!;
   expect(divider.y).toBeLessThan(link.y);
 });
+
+test("settings: the danger zone is outside every form and asks before it runs", async ({ page }) => {
+  await openScreen(page, "settings.html");
+  const zone = page.getByRole("region", { name: "Vùng nguy hiểm" });
+  await expect(zone).toBeVisible();
+  expect(await zone.evaluate((e) => !e.closest("form") && !e.querySelector("form"))).toBe(true);
+  // A link: without JavaScript it goes to the server's confirm page.
+  const button = zone.getByRole("link", { name: "Xoá nhật ký" });
+  await button.click();
+  const ask = page.getByRole("alertdialog");
+  await expect(ask).toBeVisible();
+  await ask.getByRole("button", { name: "Huỷ" }).click();
+  await expect(ask).toBeHidden();
+  await expect(button).toBeFocused();
+});

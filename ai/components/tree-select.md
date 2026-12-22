@@ -7,12 +7,14 @@ Equivalents: Ant TreeSelect · Carbon —. See [Coverage](../foundations/coverag
 
 ## Purpose
 
-Pick several items of a hierarchy in one form field: a checkbox tree in a popup, with search.
+Pick several items of a hierarchy, or one, in one form field: a tree in a popup, with search.
 
 ## Use when
 
 - Picking screens by province → building → screen for a campaign
 - Picking a whole branch (all of "Hà Nội") with one tick
+- Picking floors, zones or spots for a campaign: a picked floor is the floor itself, with the screens added to it later (data-at-tree-check="node")
+- Picking one folder at any level, such as nested media folders (data-at-tree-select="single")
 
 ## Do not use when
 
@@ -143,6 +145,74 @@ Pick several items of a hierarchy in one form field: a checkbox tree in a popup,
 </div>
 ```
 
+### Pick a node
+
+```html
+<form>
+  <div class="at-field">
+    <label class="at-field__label" for="ts-n">Vị trí phát</label>
+    <div class="at-tree-select" data-at-tree-select>
+      <div class="at-tree-select__control" data-at-js-only hidden>
+        <span class="at-tree-select__tags"></span>
+        <button class="at-tree-select__trigger" id="ts-n" type="button" role="combobox" aria-haspopup="tree" aria-expanded="false"><span class="at-tree-select__placeholder">Chọn vị trí</span><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-down"/></svg></button>
+      </div>
+      <div class="at-tree-select__content">
+        <input class="at-input at-input--sm at-tree-select__search" type="search" placeholder="Tìm" aria-label="Tìm Vị trí phát" autocomplete="off" data-at-js-only hidden>
+        <ul class="at-tree" data-at-tree data-at-tree-check="node" aria-label="Vị trí phát">
+          <li class="at-tree__item"><input class="at-tree__check" type="checkbox" name="targets[]" value="toa-a" aria-label="Toà A"><details class="at-tree__group"><summary class="at-tree__label">Toà A</summary>
+            <ul class="at-tree__children">
+              <li class="at-tree__item"><input class="at-tree__check" type="checkbox" name="targets[]" value="tang-1" aria-label="Tầng 1"><details class="at-tree__group"><summary class="at-tree__label">Tầng 1</summary>
+                <ul class="at-tree__children">
+                  <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="targets[]" value="sanh">Sảnh</label></li>
+                  <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="targets[]" value="thang-may">Thang máy</label></li>
+                </ul></details></li>
+              <li class="at-tree__item"><input class="at-tree__check" type="checkbox" name="targets[]" value="tang-2" aria-label="Tầng 2"><details class="at-tree__group"><summary class="at-tree__label">Tầng 2</summary>
+                <ul class="at-tree__children">
+                  <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="targets[]" value="hanh-lang">Hành lang</label></li>
+                  <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="targets[]" value="phong-hop">Phòng họp (đang bảo trì)</label></li>
+                </ul></details></li>
+            </ul></details></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</form>
+```
+
+### Single node
+
+```html
+<form>
+  <div class="at-field">
+    <label class="at-field__label" for="ts-s">Thư mục</label>
+    <div class="at-tree-select" data-at-tree-select="single">
+      <div class="at-tree-select__control" data-at-js-only hidden>
+        <button class="at-tree-select__trigger" id="ts-s" type="button" role="combobox" aria-haspopup="tree" aria-expanded="false"><span class="at-tree-select__placeholder">Chọn thư mục</span><span class="at-tree-select__value"></span><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-down"/></svg></button>
+      </div>
+      <div class="at-tree-select__content">
+        <input class="at-input at-input--sm at-tree-select__search" type="search" placeholder="Tìm" aria-label="Tìm Thư mục" autocomplete="off" data-at-js-only hidden>
+        <ul class="at-tree" data-at-tree data-at-tree-check="single" aria-label="Thư mục">
+          <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="radio" name="folder" value="" checked>Mọi thư mục</label></li>
+          <li class="at-tree__item"><input class="at-tree__check" type="radio" name="folder" value="media" aria-label="Media"><details class="at-tree__group"><summary class="at-tree__label">Media</summary>
+            <ul class="at-tree__children">
+              <li class="at-tree__item"><input class="at-tree__check" type="radio" name="folder" value="2026" aria-label="2026"><details class="at-tree__group"><summary class="at-tree__label">2026</summary>
+                <ul class="at-tree__children">
+                  <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="radio" name="folder" value="tet">Tết</label></li>
+                  <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="radio" name="folder" value="he">Hè</label></li>
+                </ul></details></li>
+              <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="radio" name="folder" value="logo">Logo</label></li>
+            </ul></details></li>
+          <li class="at-tree__item"><input class="at-tree__check" type="radio" name="folder" value="bao-cao" aria-label="Báo cáo"><details class="at-tree__group"><summary class="at-tree__label">Báo cáo</summary>
+            <ul class="at-tree__children">
+              <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="radio" name="folder" value="tuan">Tuần</label></li>
+            </ul></details></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</form>
+```
+
 ## React
 
 Import from `@adtrue/react`: `TreeSelect`.
@@ -199,6 +269,64 @@ export default function Example() {
 }
 ```
 
+### Pick a node (React)
+
+```tsx
+import { TreeSelect } from "@adtrue/react";
+
+const items = [
+  {
+    value: "toa-a",
+    label: "Toà A",
+    children: [
+      { value: "tang-1", label: "Tầng 1", children: [{ value: "sanh", label: "Sảnh" }, { value: "thang-may", label: "Thang máy" }] },
+      { value: "tang-2", label: "Tầng 2", children: [{ value: "hanh-lang", label: "Hành lang" }, { value: "phong-hop", label: "Phòng họp (đang bảo trì)" }] },
+    ],
+  },
+];
+
+export default function Example() {
+  return (
+    <form>
+      <div className="at-field">
+        <label className="at-field__label" htmlFor="ts-n">Vị trí phát</label>
+        <TreeSelect id="ts-n" name="targets[]" label="Vị trí phát" checkMode="node" items={items} placeholder="Chọn vị trí" />
+      </div>
+    </form>
+  );
+}
+```
+
+### Single node (React)
+
+```tsx
+import { TreeSelect } from "@adtrue/react";
+
+const items = [
+  { value: "", label: "Mọi thư mục" },
+  {
+    value: "media",
+    label: "Media",
+    children: [
+      { value: "2026", label: "2026", children: [{ value: "tet", label: "Tết" }, { value: "he", label: "Hè" }] },
+      { value: "logo", label: "Logo" },
+    ],
+  },
+  { value: "bao-cao", label: "Báo cáo", children: [{ value: "tuan", label: "Tuần" }] },
+];
+
+export default function Example() {
+  return (
+    <form>
+      <div className="at-field">
+        <label className="at-field__label" htmlFor="ts-s">Thư mục</label>
+        <TreeSelect single id="ts-s" name="folder" label="Thư mục" items={items} defaultValue="" placeholder="Chọn thư mục" />
+      </div>
+    </form>
+  );
+}
+```
+
 ### Helper used by the examples above (`_shared/screen-tree.tsx`)
 
 These are docs helpers, not part of @adtrue/react: copy the parts you need.
@@ -218,28 +346,18 @@ export const screenTree = (royal = "Royal City · LCD 04"): TreeSelectItem[] => 
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `id` | `string` | yes | Id of the trigger: point the field's <label htmlFor> at it. |
-| `name` | `string` | yes | Field name of the leaf checkboxes, e.g. "screens[]". |
-| `label` | `string` | yes | Names the tree and the search box (the visible label is the field's own <label>). |
-| `items` | `TreeSelectItem[]` | yes |  |
-| `value` | `string[]` | no | Picked leaf values. |
+| `single` | `false` | no |  |
+| `checkMode` | `"leaf" \| "node"` | no | "leaf" (default): a branch ticks its leaves, the values are leaves. "node": a tick picks that node itself and includes its descendants. |
+| `value` | `string[]` | no | Picked values: leaves, or nodes with checkMode="node". |
 | `defaultValue` | `string[]` | no |  |
 | `onValueChange` | `(value: string[]) => void` | no |  |
-| `placeholder` | `string` | no | Trigger text when nothing is picked (default "Chọn…"). |
-| `searchPlaceholder` | `string` | no |  |
-| `invalid` | `boolean` | no |  |
-| `"aria-describedby"` | `string` | no |  |
-| `disabled` | `boolean` | no |  |
-| `readOnly` | `boolean` | no |  |
-| `remote` | `boolean` | no | Remote search: no filtering in the browser, onSearch gets the query; replace items with the results. |
-| `onSearch` | `(query: string) => void` | no |  |
-| `loading` | `boolean` | no | aria-busy on the popup while remote results load. |
-| `className` | `string` | no |  |
+
+Also accepts: `TreeSelectBaseProps` (passed to the underlying element).
 
 ## Variants
 
 - Modifiers: none
-- Elements: `at-tree-select__control`, `at-tree-select__tags`, `at-tree-select__more`, `at-tree-select__trigger`, `at-tree-select__placeholder`, `at-tree-select__content`, `at-tree-select__search`, `at-tree-select__empty`
+- Elements: `at-tree-select__control`, `at-tree-select__tags`, `at-tree-select__more`, `at-tree-select__trigger`, `at-tree-select__placeholder`, `at-tree-select__value`, `at-tree-select__path`, `at-tree-select__name`, `at-tree-select__content`, `at-tree-select__search`, `at-tree-select__empty`
 
 ## States
 
@@ -253,12 +371,15 @@ export const screenTree = (royal = "Royal City · LCD 04"): TreeSelectItem[] => 
 - The trigger is a button with role="combobox", aria-haspopup="tree" and aria-expanded, named by the field label; the tags sit beside it so each remove button stays a button of its own.
 - Enter, Space or ArrowDown opens and focuses the search; ArrowDown moves into the tree, where the tree's own keys work (arrows, Space ticks); Esc closes and returns focus to the trigger; Backspace in an empty search drops the last tag.
 - A fully ticked branch shows as one tag ("Hà Nội (3)"); more than 3 tags fold into "+N"; "Không tìm thấy" is a role=status line.
+- data-at-tree-check="node" on the tree: each ticked node is one tag with its own label, without a count. With data-at-remote return each match inside its ancestors: a result that comes alone, and was never shown under its parent, cannot be known to belong to a picked node, so the server still drops descendants of a picked one.
+- All boxes of one tree share one name and each value is unique in the tree (building-1, floor-1, not 1 and 1): picks are kept by value and sent under that name.
+- data-at-tree-select="single" on the root, data-at-tree-check="single" on the tree, one radio per node with the same name: the trigger shows the path ("Media › 2026 › Tết") in at-tree-select__value. A leaf or a radio (click), Space on any row or Enter on a leaf picks and closes; a group's name, or Enter on it, only opens the branch. The picked row has aria-selected. There is no clear button: give an optional field a first node with value="" ("Mọi thư mục"). Radios group by name inside a form, or in the whole page without one: give each single tree select its own form or its own name.
 - MUST: `.at-tree-select .at-tree` has `aria-label` or `aria-labelledby` — The tree in a tree select needs a name: without JS it is the field. (AT-ARIA-01)
 - MUST: `.at-tree-select__trigger` has `role`, `aria-haspopup`, `aria-expanded` — The tree select trigger needs role="combobox", aria-haspopup="tree" and aria-expanded. (AT-ARIA-01)
 
 ## Without JavaScript
 
-The control (data-at-js-only) stays hidden; the checkbox tree sits on the page and submits the ticked leaves as name[].
+The control (data-at-js-only) stays hidden; the checkbox tree sits on the page and submits the ticked leaves as name[]. In a "node" tree the server drops the descendants of a ticked node; a single one is a radio tree that submits one value.
 
 ## Common mistakes
 

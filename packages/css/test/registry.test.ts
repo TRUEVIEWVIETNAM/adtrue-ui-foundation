@@ -112,8 +112,9 @@ describe("component registry", () => {
         for (const sel of rule.selectors) {
           expect(sel.trim(), `${c.name}: bare element selector`).toMatch(/^[.:]/);
           // the first compound must start with one of this component's own classes; a whole selector wrapped in
-          // :where(…) (specificity 0, so a project's own class always wins) counts by its first compound too
-          const first = /^(?::where\()?\.([\w-]+)/.exec(sel.trim())?.[1] ?? "";
+          // :where(…) (specificity 0, so a project's own class always wins) counts by its first compound too, and so does
+          // :root:has(…): the page's variables while it holds one of this component's elements
+          const first = /^(?::where\(|:root:has\()?\.([\w-]+)/.exec(sel.trim())?.[1] ?? "";
           expect(first.startsWith(c.root) || (c.extraClasses ?? []).some((x) => first.startsWith(x)), `${c.name}: ${sel}`).toBe(true);
         }
       });

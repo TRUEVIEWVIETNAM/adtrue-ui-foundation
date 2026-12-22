@@ -1,5 +1,6 @@
 import { emit, generated, isLocked, setInputValue, type Behavior } from "../core";
 import { spriteUrl } from "../overlay";
+import { isVi, langOf } from "../lang";
 
 const split = (s: string) => s.split(",").map((t) => t.trim()).filter(Boolean);
 
@@ -10,7 +11,7 @@ export const tagsInput: Behavior = {
   attach(el) {
     const source = el.querySelector<HTMLInputElement>(".at-tags-input__source");
     if (!source) return;
-    const vi = (el.closest("[lang]")?.getAttribute("lang") ?? "vi").startsWith("vi");
+    const vi = isVi(langOf(el));
     const control = generated(document.createElement("div"));
     control.className = "at-tags-input__control";
     const entry = document.createElement("input");

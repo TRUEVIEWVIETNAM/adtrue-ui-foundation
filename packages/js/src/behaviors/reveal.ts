@@ -1,5 +1,6 @@
 import { type Behavior } from "../core";
 import { spriteUrl } from "../overlay";
+import { isVi, langOf } from "../lang";
 
 const icon = (n: string) => `<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="${spriteUrl()}#at-icon-${n}"/></svg>`;
 
@@ -11,7 +12,7 @@ export const reveal: Behavior = {
     const input = document.getElementById(btn.getAttribute("data-at-reveal") ?? "");
     if (!(input instanceof HTMLInputElement)) return;
     const b = btn as HTMLButtonElement;
-    const vi = (btn.closest("[lang]")?.getAttribute("lang") ?? "vi").startsWith("vi");
+    const vi = isVi(langOf(btn));
     const hadLabel = btn.hasAttribute("aria-label");
     if (!hadLabel) btn.setAttribute("aria-label", vi ? "Hiện giá trị" : "Show value");
     const oldHtml = btn.innerHTML;

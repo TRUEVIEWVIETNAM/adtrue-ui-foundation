@@ -1,4 +1,5 @@
 import { generated, type Behavior } from "../core";
+import { isVi, langOf } from "../lang";
 
 /** Distance from the bottom (px) that still counts as "reading the latest message". */
 const NEAR_BOTTOM = 48;
@@ -15,7 +16,7 @@ export const chat: Behavior = {
   attach(el) {
     const log = el.querySelector<HTMLElement>(".at-chat__log");
     if (!log) return;
-    const vi = (el.closest("[lang]")?.getAttribute("lang") || "vi").startsWith("vi");
+    const vi = isVi(langOf(el));
     const jump = generated(document.createElement("button"));
     jump.type = "button";
     jump.className = "at-btn at-btn--sm at-chat__jump";

@@ -5,7 +5,8 @@
 .at-back-to-top {
   box-sizing: border-box;
   position: fixed;
-  inset-block-end: var(--at-space-4);
+  /* Above a floating at-chat__launcher when the page has one. */
+  inset-block-end: var(--at-shell-float-clearance, var(--at-space-4));
   inset-inline-end: var(--at-space-4);
   z-index: var(--at-z-sticky);
   display: inline-flex;
@@ -37,7 +38,7 @@
 /* Phones in a shell with a bottom nav: stand above the bar (same offset the shell gives its main area). */
 @media (max-width: 767.98px) {
   .at-back-to-top:where(.at-shell--bottom-nav *) {
-    inset-block-end: calc(var(--at-size-control-xl) + var(--at-space-4) + env(safe-area-inset-bottom));
+    inset-block-end: var(--at-shell-float-clearance, calc(var(--at-size-control-xl) + var(--at-space-4) + env(safe-area-inset-bottom)));
   }
 }
 /* An open right panel: move left of it. */

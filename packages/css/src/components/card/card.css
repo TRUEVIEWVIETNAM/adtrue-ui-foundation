@@ -71,6 +71,10 @@
   color: var(--at-color-text-muted);
   font-size: var(--at-font-size-sm);
 }
+/* Danger zone: actions that cannot be undone. Only the border says danger; the card is never filled, the title stays normal. */
+.at-card--danger {
+  border-color: var(--at-color-danger);
+}
 .at-card--flush {
   padding: 0;
   overflow: hidden;
@@ -102,7 +106,11 @@
 .at-card--flush > .at-table tbody > tr > *,
 .at-card--flush > .at-card__body > .at-table tbody > tr > *,
 .at-card--flush > .at-table-wrap > .at-table tbody > tr > *,
-.at-card--flush > .at-card__body > .at-table-wrap > .at-table tbody > tr > * {
+.at-card--flush > .at-card__body > .at-table-wrap > .at-table tbody > tr > *,
+.at-card--flush > .at-table .at-table__summary tr > *,
+.at-card--flush > .at-card__body > .at-table .at-table__summary tr > *,
+.at-card--flush > .at-table-wrap > .at-table .at-table__summary tr > *,
+.at-card--flush > .at-card__body > .at-table-wrap > .at-table .at-table__summary tr > * {
   border-radius: 0;
 }
 /* Stacked table (< 768px) in a flush card: the rows are a flat list aligned with the header, not cards in a card. */

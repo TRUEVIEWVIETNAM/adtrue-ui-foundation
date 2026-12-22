@@ -1,11 +1,27 @@
 import { emit, type Behavior } from "../core";
 
 const ROW = ".at-tree__label, .at-tree__leaf";
+/** A box locked here because an ancestor is ticked ("node" trees): shown as ticked, never sent. */
+const INCLUDED = "data-at-included";
+/** Set by tree-select on a result whose picked ancestor is not among the rows (remote search). */
+export const UNDER_PICK = "data-at-under-pick";
+
+/** An ancestor of this box's node is ticked itself, so the ancestor already stands for it ("node" trees). */
+export const isCovered = (box: Element): boolean => box.hasAttribute(UNDER_PICK) || underTicked(box);
+
+/** The same, looking at the rows only. */
+export function underTicked(box: Element): boolean {
+  let li = box.closest(".at-tree__item");
+  while ((li = li?.parentElement?.closest(".at-tree__item") ?? null)) if (li.querySelector<HTMLInputElement>(":scope > .at-tree__check")?.checked) return true;
+  return false;
+}
 
 /**
  * Tree: ARIA tree semantics and arrow-key navigation over a <details>-based hierarchy.
  * data-at-tree-check: checkboxes (.at-tree__check) in rows tick whole branches and show indeterminate for partial ones;
- * Space on a row ticks it. data-at-tree-select="single": rows with data-value are options (aria-selected), click /
+ * Space on a row ticks it. data-at-tree-check="node": a tick picks that node itself, its descendants are included and
+ * locked, nothing rolls up. data-at-tree-check="single": radios, one node (the tree inside a single tree select).
+ * data-at-tree-select="single": rows with data-value are options (aria-selected), click /
  * Enter / Space picks one. Both report through at:change.
  */
 export const tree: Behavior = {
@@ -34,6 +50,8 @@ export const tree: Behavior = {
       });
     };
     const checkMode = root.hasAttribute("data-at-tree-check");
+    const nodeMode = root.getAttribute("data-at-tree-check") === "node";
+    const radioMode = root.getAttribute("data-at-tree-check") === "single";
     const selectMode = root.getAttribute("data-at-tree-select") === "single";
     // A leaf holds its checkbox; a group's checkbox sits before its <details> (not inside the summary).
     const checkOf = (row: Element | null) =>
@@ -61,10 +79,57 @@ export const tree: Behavior = {
         if (c) markRow(row, c);
       });
     };
-    const checkedValues = () => [...root.querySelectorAll<HTMLInputElement>(".at-tree__leaf > .at-tree__check:checked")].map((c) => c.value);
+    /** The row of a box: the leaf around it, or the label of the group after it. */
+    const rowOf = (c: HTMLInputElement) => c.closest<HTMLElement>(".at-tree__leaf") ?? c.parentElement!.querySelector<HTMLElement>(":scope > .at-tree__group > .at-tree__label");
+    const boxes = () => [...root.querySelectorAll<HTMLInputElement>(".at-tree__check")];
+    /** Unlock what cover() locked. keepTicks: after a form reset the boxes already hold their first values. */
+    const uncover = (keepTicks = false) => {
+      for (const c of boxes()) {
+        if (!c.hasAttribute(INCLUDED)) continue;
+        // "locked": the app had disabled it already, so it is not ours to enable.
+        if (c.getAttribute(INCLUDED) !== "locked") c.disabled = false;
+        c.removeAttribute(INCLUDED);
+        if (!keepTicks) c.checked = false;
+        rowOf(c)?.removeAttribute("aria-disabled");
+      }
+    };
+    /** The nearest ticked ancestor is disabled as well: the whole field is read-only, so the box shows what the node includes. */
+    const underLocked = (c: Element) => {
+      let li = c.closest(".at-tree__item");
+      while ((li = li?.parentElement?.closest(".at-tree__item") ?? null)) {
+        const own = li.querySelector<HTMLInputElement>(":scope > .at-tree__check");
+        if (own?.checked) return own.disabled;
+      }
+      return false;
+    };
+    /** Lock every box under a ticked node. A box the server disabled on its own (one spot under repair) keeps its state. */
+    const cover = (keepTicks = false) => {
+      uncover(keepTicks);
+      for (const c of boxes()) {
+        const row = rowOf(c);
+        if (isCovered(c) && (!c.disabled || (!c.checked && underLocked(c)))) {
+          c.setAttribute(INCLUDED, c.disabled ? "locked" : "");
+          c.checked = c.disabled = true;
+          row?.setAttribute("aria-disabled", "true");
+        }
+        if (row) markRow(row, c);
+      }
+      locks?.takeRecords();
+    };
+    // The app may disable the whole field and enable it again (while saving): lock the included boxes again.
+    const locks = nodeMode ? new MutationObserver(() => cover()) : null;
+    const markPicked = () => boxes().forEach((c) => rowOf(c)?.setAttribute("aria-selected", String(c.checked)));
+    const refresh = (reset = false) => (nodeMode ? cover(reset) : radioMode ? markPicked() : rollUp());
+    const checkedValues = () => (nodeMode ? boxes().filter((c) => c.checked && !isCovered(c)).map((c) => c.value) : leafValues());
+    const leafValues = () => [...root.querySelectorAll<HTMLInputElement>(".at-tree__leaf > .at-tree__check:checked")].map((c) => c.value);
     const onCheck = (e: Event) => {
       const c = e.target as HTMLInputElement;
       if (!checkMode || !c.matches?.(".at-tree__check")) return;
+      if (nodeMode || radioMode) {
+        refresh();
+        emit(root, "at:change", { value: radioMode ? c.value : checkedValues() });
+        return;
+      }
       const group = c.parentElement?.matches(".at-tree__item") ? c.parentElement.querySelector(":scope > .at-tree__group") : null;
       if (group) {
         group.querySelectorAll<HTMLInputElement>(":scope > .at-tree__children .at-tree__check").forEach((x) => {
@@ -101,7 +166,9 @@ export const tree: Behavior = {
         c.tabIndex = -1;
         c.setAttribute("aria-hidden", "true");
       });
-      rollUp();
+      if (radioMode) root.setAttribute("aria-multiselectable", "false");
+      refresh();
+      locks?.observe(root, { subtree: true, attributes: true, attributeFilter: ["disabled"] });
     }
     if (selectMode) {
       root.setAttribute("aria-multiselectable", "false");
@@ -124,7 +191,8 @@ export const tree: Behavior = {
       const vis = visible();
       const i = vis.indexOf(cur);
       const d = detailsOf(cur);
-      if (e.key === " " && checkMode && checkOf(cur)) checkOf(cur)!.click();
+      // One pick: Enter on a leaf picks it too; on a group it still opens / closes the branch.
+      if ((e.key === " " || (e.key === "Enter" && radioMode && !d)) && checkMode && checkOf(cur)) checkOf(cur)!.click();
       else if ((e.key === "Enter" || e.key === " ") && selectMode && cur.hasAttribute("data-value")) {
         select(cur);
         // Enter on a group row still opens / closes it.
@@ -142,9 +210,9 @@ export const tree: Behavior = {
       } else return;
       e.preventDefault();
     };
-    // A form reset puts the boxes back after the event: roll the groups up once it is done.
+    // A form reset puts the boxes back after the event: update the rows once it is done.
     const form = root.closest("form");
-    const onReset = () => setTimeout(() => checkMode && rollUp());
+    const onReset = () => setTimeout(() => checkMode && refresh(true));
     root.addEventListener("keydown", onKey);
     root.addEventListener("toggle", sync, true);
     root.addEventListener("change", onCheck);
@@ -156,6 +224,8 @@ export const tree: Behavior = {
       root.removeEventListener("change", onCheck);
       root.removeEventListener("click", onClick);
       form?.removeEventListener("reset", onReset);
+      locks?.disconnect();
+      if (nodeMode) uncover();
       // Give the markup back as the server wrote it (data-selected stays: it is the server's own mark).
       root.removeAttribute("aria-multiselectable");
       if (ownRole === null) root.removeAttribute("role");

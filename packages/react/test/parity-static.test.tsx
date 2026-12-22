@@ -12,13 +12,16 @@ const examplesDir = join(__dirname, "..", "examples");
 const htmlDir = (c: string) => join(__dirname, "..", "..", "css", "src", "components", c, "examples");
 const withReact = components.filter((c) => existsSync(join(examplesDir, c.name)));
 
+// React sets autofocus (Confirm's Cancel) through a ref, never in the markup; the browser parity tests cover it.
+const noAutofocus = (html: string) => html.replace(/ autofocus=""/g, "");
+
 describe("static parity: React markup equals the HTML examples", () => {
   for (const c of withReact.filter((x) => !isClientComponent(x))) {
     for (const ex of c.examples) {
       it(`${c.name}/${ex.file}`, async () => {
         const mod = await import(join(examplesDir, c.name, ex.file.replace(/\.html$/, ".tsx")));
         const react = renderToStaticMarkup(createElement(mod.default));
-        expect(normalizeHtml(react)).toBe(normalizeHtml(readFileSync(join(htmlDir(c.name), ex.file), "utf8")));
+        expect(normalizeHtml(react)).toBe(noAutofocus(normalizeHtml(readFileSync(join(htmlDir(c.name), ex.file), "utf8"))));
       });
     }
   }

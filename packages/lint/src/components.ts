@@ -181,6 +181,7 @@ export function checkStructure(source: string, opts: { nesting: boolean } = { ne
   checkInlineEdit(document, pos, out);
   checkColorPicker(document, pos, out);
   checkMentions(document, pos, out);
+  checkTreeRadios(document, text, pos, out);
   if (!opts.nesting) return out;
   for (const el of document.querySelectorAll("[class*='at-']")) {
     for (const cls of [...el.classList].filter((x) => x.startsWith("at-"))) {
@@ -302,6 +303,26 @@ function checkColorPicker(document: Document, pos: (el: Element) => number, out:
       out.push({ ruleId: "AT-ARIA-01", offset: pos(native), message: 'color-picker: the colour input needs a name: a <label for> pointing at its id, or aria-label in a fieldset.' });
     if (r.hasAttribute("data-at-contrast-with") && !r.querySelector(".at-color-picker__contrast"))
       out.push({ ruleId: "AT-ARIA-01", offset: pos(r), message: 'color-picker: data-at-contrast-with needs a <p class="at-field__hint at-color-picker__contrast" aria-live="polite"> to write the ratio into.' });
+  }
+}
+
+/** Single trees (spec 2026-12-21-cloud-feedback-batch4-design.md, 95): one radio group, every node with a value. */
+function checkTreeRadios(document: Document, text: string, pos: (el: Element) => number, out: ComponentFinding[]) {
+  for (const tree of document.querySelectorAll('.at-tree[data-at-tree-check="single"]')) {
+    let name: string | undefined;
+    let mixed = false;
+    for (const r of tree.querySelectorAll(".at-tree__check")) {
+      if (TEMPLATE.test(rawTag(text, pos(r)))) continue;
+      const own = r.getAttribute("name");
+      if (!own || !r.hasAttribute("value"))
+        out.push({ ruleId: "AT-ARIA-01", offset: pos(r), message: 'tree-select: each radio of a single tree needs name and value (value="" is allowed, for "all").' });
+      if (!own) continue;
+      name ??= own;
+      if (own !== name && !mixed) {
+        mixed = true;
+        out.push({ ruleId: "AT-ARIA-01", offset: pos(r), message: `tree-select: the radios of a single tree share one name ("${name}"), or the form sends two values.` });
+      }
+    }
   }
 }
 

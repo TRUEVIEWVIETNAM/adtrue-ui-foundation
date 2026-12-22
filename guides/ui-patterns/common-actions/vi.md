@@ -39,7 +39,7 @@ Cùng một hành động mà ba màn hình gọi là "Lưu", "Cập nhật" và
 - **Mỗi vùng một nút filled.** Page header, form, dialog và thanh thao tác hàng loạt mỗi nơi có tối đa một `at-btn--filled`; hành động phụ dùng `at-btn`, hành động ít quan trọng dùng `at-btn--subtle`.
 - **Nút phụ trước, nút chính sau, căn cuối dòng** trong form và dialog, như [Form actions](/components/form-actions/) và [Confirm](/components/confirm/) đang làm.
 - **Page header tối đa 3 nút, dòng bảng tối đa 2 nút,** phần còn lại vào menu "…".
-- **Hành động nguy hiểm màu đỏ và đứng cuối menu.** Xoá hỏi lại bằng [Confirm](/components/confirm/); gỡ dùng [Popconfirm](/components/popconfirm/) hoặc toast có "Hoàn tác".
+- **Hành động nguy hiểm màu đỏ và đứng cuối menu.** Xoá hỏi lại bằng [Confirm](/components/confirm/); gỡ dùng [Popconfirm](/components/popconfirm/) hoặc toast có "Hoàn tác". Trên trang cài đặt, chúng nằm trong vùng nguy hiểm: một [Card](/components/card/) riêng (`at-card--danger`) sau form, không đặt cạnh nút Lưu.
 - **Nhãn là động từ + danh từ** ("Lưu playlist", "Thêm màn hình"). Không dùng "OK", "Gửi" hay "Đồng ý": nhãn phải nói điều gì sẽ xảy ra.
 - **Dùng nhãn chuẩn ở bảng trên** cho các hành động này, kèm đúng icon hoặc không icon, giống nhau ở mọi màn hình.
 - **Nút icon mang động từ trong `aria-label`** ("Gỡ khỏi playlist: Tết 2027 · 15 giây"), kèm tên mục khi trang có nhiều nút giống nhau.
@@ -76,4 +76,5 @@ Cùng một hành động mà ba màn hình gọi là "Lưu", "Cập nhật" và
 | vài lựa chọn vừa đủ chỗ trên form | Nhóm [Checkbox](/components/checkbox/) |
 | nhiều lựa chọn trong danh sách phẳng, có tìm | [Multi-select](/components/multi-select/) |
 | nhiều mục trong dữ liệu nhiều tầng, trong một ô | [Tree select](/components/tree-select/) |
+| một nút ở bất kỳ cấp nào của dữ liệu nhiều tầng (một thư mục) | [Tree select](/components/tree-select/) chọn một |
 | rất nhiều mục, cần rà lại trước khi lưu | [Transfer](/components/transfer/) |

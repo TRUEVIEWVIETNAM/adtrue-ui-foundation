@@ -58,6 +58,7 @@ export { focusable, restoreFocus, trapFocus } from "./focus";
 export { toast, type ToastOptions } from "./behaviors/toast";
 export { alert, confirm, type AlertOptions, type ConfirmOptions } from "./confirm";
 export { fold } from "./text";
+export { isVi, langOf } from "./lang";
 export { contrastRatio, formatRatio, normalizeHex } from "./color";
 export { ringPath } from "./ring";
 export { COLOR_SCHEME_KEY, colorSchemeScript, getColorScheme, setColorScheme, type ColorScheme } from "./scheme";

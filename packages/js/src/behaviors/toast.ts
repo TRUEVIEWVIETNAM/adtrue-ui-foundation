@@ -1,5 +1,6 @@
 import { generated, type Behavior } from "../core";
 import { spriteUrl } from "../overlay";
+import { isVi } from "../lang";
 
 export interface ToastOptions {
   message: string;
@@ -51,7 +52,7 @@ function toaster(): HTMLElement {
     el = generated(document.createElement("section"));
     el.className = "at-toaster";
     el.setAttribute("role", "region");
-    el.setAttribute("aria-label", document.documentElement.lang.startsWith("vi") ? "Thông báo" : "Notifications");
+    el.setAttribute("aria-label", isVi(document.documentElement.lang) ? "Thông báo" : "Notifications");
     el.setAttribute("data-at-toaster", "");
     document.body.append(el);
   }
@@ -83,7 +84,7 @@ export function toast(opts: ToastOptions): HTMLElement {
   const close = document.createElement("button");
   close.className = "at-icon-btn at-icon-btn--sm";
   close.type = "button";
-  close.setAttribute("aria-label", document.documentElement.lang.startsWith("vi") ? "Đóng" : "Close");
+  close.setAttribute("aria-label", isVi(document.documentElement.lang) ? "Đóng" : "Close");
   close.setAttribute("data-at-toast-close", "");
   close.setAttribute("data-at-wired", "");
   close.addEventListener("click", () => el.remove());

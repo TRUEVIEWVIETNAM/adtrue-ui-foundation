@@ -1,11 +1,12 @@
 import { generated, type Behavior } from "../core";
+import { isVi, langOf } from "../lang";
 
 /** Copy button: copies the text (or, for an input / textarea, the value) of the element whose id is in data-at-copy, then says "Đã chép" for 2 s. */
 export const copy: Behavior = {
   name: "copy",
   selector: "[data-at-copy]",
   attach(btn) {
-    const vi = (btn.closest("[lang]")?.getAttribute("lang") || "vi").startsWith("vi");
+    const vi = isVi(langOf(btn));
     const status = generated(document.createElement("span"));
     status.className = "at-sr-only";
     status.setAttribute("role", "status");

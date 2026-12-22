@@ -121,9 +121,26 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr));
 }
 .at-preset--tiles .at-preset__item {
+  position: relative;
   align-items: flex-start;
   min-height: var(--at-size-control-xl);
   padding: var(--at-space-2) var(--at-space-3);
+}
+/* The tick sits in the top right corner and its room on the first line is always kept, so picking a tile moves nothing. */
+.at-preset--tiles .at-preset__check {
+  position: absolute;
+  top: var(--at-space-2);
+  right: var(--at-space-2);
+}
+.at-preset--tiles .at-preset__body {
+  display: block;
+  flex: 1;
+}
+.at-preset--tiles .at-preset__body::before {
+  content: "";
+  float: inline-end;
+  width: 24px;
+  height: calc(1em * var(--at-line-height-sm));
 }
 /* Inline: the label on the row of buttons (a short label such as "Ngày:"). */
 .at-preset--inline {

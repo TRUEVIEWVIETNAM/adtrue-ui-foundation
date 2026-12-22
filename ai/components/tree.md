@@ -14,6 +14,7 @@ Expandable hierarchy built on <details>.
 ## Use when
 
 - Screen groups by region, media folders
+- Ticking one node at any level: a whole floor, with the screens added to it later (data-at-tree-check="node")
 
 ## Do not use when
 
@@ -73,6 +74,28 @@ Expandable hierarchy built on <details>.
       <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="screens[]" value="landmark">Landmark 81 · LED 02</label></li>
     </ul></details></li>
 </ul>
+```
+
+### Pick a node
+
+```html
+<form>
+  <ul class="at-tree" aria-label="Vị trí phát" data-at-tree data-at-tree-check="node">
+    <li class="at-tree__item"><input class="at-tree__check" type="checkbox" name="targets[]" value="toa-a" aria-label="Toà A"><details class="at-tree__group" open><summary class="at-tree__label">Toà A</summary>
+      <ul class="at-tree__children">
+        <li class="at-tree__item"><input class="at-tree__check" type="checkbox" name="targets[]" value="tang-1" aria-label="Tầng 1"><details class="at-tree__group" open><summary class="at-tree__label">Tầng 1</summary>
+          <ul class="at-tree__children">
+            <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="targets[]" value="sanh">Sảnh</label></li>
+            <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="targets[]" value="thang-may">Thang máy</label></li>
+          </ul></details></li>
+        <li class="at-tree__item"><input class="at-tree__check" type="checkbox" name="targets[]" value="tang-2" aria-label="Tầng 2"><details class="at-tree__group" open><summary class="at-tree__label">Tầng 2</summary>
+          <ul class="at-tree__children">
+            <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="targets[]" value="hanh-lang">Hành lang</label></li>
+            <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="checkbox" name="targets[]" value="phong-hop" disabled>Phòng họp (đang bảo trì)</label></li>
+          </ul></details></li>
+      </ul></details></li>
+  </ul>
+</form>
 ```
 
 ### Single select
@@ -171,6 +194,33 @@ export default function Example() {
 }
 ```
 
+### Pick a node (React)
+
+```tsx
+import { Tree, TreeGroup, TreeLeaf } from "@adtrue/react";
+
+const name = "targets[]";
+
+export default function Example() {
+  return (
+    <form>
+      <Tree aria-label="Vị trí phát" check="node">
+        <TreeGroup label="Toà A" check={{ name, value: "toa-a" }} defaultOpen>
+          <TreeGroup label="Tầng 1" check={{ name, value: "tang-1" }} defaultOpen>
+            <TreeLeaf check={{ name, value: "sanh" }}>Sảnh</TreeLeaf>
+            <TreeLeaf check={{ name, value: "thang-may" }}>Thang máy</TreeLeaf>
+          </TreeGroup>
+          <TreeGroup label="Tầng 2" check={{ name, value: "tang-2" }} defaultOpen>
+            <TreeLeaf check={{ name, value: "hanh-lang" }}>Hành lang</TreeLeaf>
+            <TreeLeaf check={{ name, value: "phong-hop", disabled: true }}>Phòng họp (đang bảo trì)</TreeLeaf>
+          </TreeGroup>
+        </TreeGroup>
+      </Tree>
+    </form>
+  );
+}
+```
+
 ### Single select (React)
 
 ```tsx
@@ -220,9 +270,9 @@ export function LoadError({ title, children }: { title: ReactNode; children: Rea
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `"aria-label"` | `string` | yes | Defines a string value that labels the current element. |
-| `check` | `boolean` | no | Checkboxes tick whole branches; partial branches show indeterminate (data-at-tree-check). |
+| `check` | `boolean \| "node"` | no | true: checkboxes tick whole branches; partial branches show indeterminate. "node": a tick picks that node itself and includes its descendants (give every TreeGroup and TreeLeaf a `check`). |
 | `select` | `"single"` | no | "single": rows with a value are options; one is selected (data-at-tree-select). |
-| `onValueChange` | `(value: string[] \| string) => void` | no | check: the ticked leaf values; select: the picked value. |
+| `onValueChange` | `(value: string[] \| string) => void` | no | check: the ticked leaf values ("node": the ticked nodes); select: the picked value. |
 
 Also accepts: `HTMLAttributes<HTMLUListElement>` (passed to the underlying element).
 
@@ -241,9 +291,11 @@ Also accepts: `HTMLAttributes<HTMLUListElement>` (passed to the underlying eleme
 
 - With JS: role=tree/treeitem/group, aria-expanded, aria-level; Arrow keys move, Right/Left expand/collapse.
 - data-at-tree-check: rows carry aria-checked (true / false / mixed), Space ticks the focused row; the checkboxes leave the tab order and the accessibility tree (the tree is one tab stop). Put a group's checkbox before its <details>, not inside the summary, and give it an aria-label.
+- data-at-tree-check="node": every node (groups too) has a checkbox with the tree's one name and a value of its own; a tick picks that node, with whatever is added under it later. Its descendants show as included (data-at-included, set by JS: ticked, disabled, not sent; aria-checked=true, aria-disabled=true). Nothing rolls up and no row is mixed. Without JS people can tick a node and its descendants: the server drops the descendants of a ticked node.
 - data-at-tree-select="single": rows with data-value carry aria-selected; click, Enter or Space picks one and at:change reports its data-value.
 - Row actions (at-tree__actions) show on hover and keyboard focus, and always on touch screens; each icon button needs an aria-label that names the row.
 - MUST: `.at-tree` has `aria-label` or `aria-labelledby` — tree needs a name (AT-ARIA-01)
+- MUST: `.at-tree[data-at-tree-check="node"] .at-tree__check` has `name`, `value` — in a data-at-tree-check="node" tree every checkbox, a group's too, is a choice of its own (AT-ARIA-01)
 
 ## Without JavaScript
 

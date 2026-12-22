@@ -82,6 +82,30 @@
   accent-color: var(--at-color-primary);
   cursor: pointer;
 }
+/* "node" trees: an ancestor's tick already includes this one. Browsers draw a disabled tick too faint, so it is drawn here
+   like a disabled checked at-checkbox. */
+.at-tree__check[data-at-included] {
+  box-sizing: border-box;
+  border: 1px solid var(--at-color-border);
+  border-radius: var(--at-radius-xs);
+  background-color: var(--at-color-surface-subtle);
+  appearance: none;
+  cursor: default;
+}
+.at-tree__check[data-at-included]::after {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  background-color: var(--at-color-text-muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.4 11.2 3.2 8l1.1-1.1 2.1 2.1 5.3-5.3 1.1 1.1z'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+@media (forced-colors: active) {
+  .at-tree__check[data-at-included]::after {
+    background-color: GrayText;
+    forced-color-adjust: none;
+  }
+}
 /* A group's checkbox sits before its <details> (a checkbox inside <summary> would be nested interactive content). */
 .at-tree__item:has(> .at-tree__check) {
   display: grid;

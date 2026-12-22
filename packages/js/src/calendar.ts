@@ -1,4 +1,5 @@
 import { spriteUrl } from "./overlay";
+import { isVi } from "./lang";
 
 export const toISO = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 export const fromISO = (s: string | null | undefined): Date | null => {
@@ -8,9 +9,9 @@ export const fromISO = (s: string | null | undefined): Date | null => {
   return d.getMonth() === Number(m[2]) - 1 ? d : null;
 };
 export const formatDate = (d: Date | null, lang: string) =>
-  !d ? "" : lang.startsWith("vi") ? `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}` : toISO(d);
+  !d ? "" : isVi(lang) ? `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}` : toISO(d);
 export const parseDate = (s: string, lang: string): Date | null => {
-  if (!lang.startsWith("vi")) return fromISO(s.trim());
+  if (!isVi(lang)) return fromISO(s.trim());
   const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s.trim());
   if (!m) return null;
   const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
@@ -28,7 +29,7 @@ const today = () => {
 };
 
 export const strings = (lang: string) =>
-  lang.startsWith("vi")
+  isVi(lang)
     ? { weekdays: ["T2", "T3", "T4", "T5", "T6", "T7", "CN"], prev: "Tháng trước", next: "Tháng sau", pick: "Chọn ngày", pickRange: "Chọn khoảng ngày", calendar: "Lịch", presets: ["Hôm nay", "7 ngày", "30 ngày", "Tháng này"] }
     : { weekdays: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], prev: "Previous month", next: "Next month", pick: "Pick a date", pickRange: "Pick a date range", calendar: "Calendar", presets: ["Today", "7 days", "30 days", "This month"] };
 

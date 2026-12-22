@@ -1,5 +1,6 @@
 import { generated, type Behavior } from "../core";
 import { spriteUrl } from "../overlay";
+import { isVi, langOf } from "../lang";
 
 const icon = (n: string) => `<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="${spriteUrl()}#at-icon-${n}"/></svg>`;
 
@@ -10,7 +11,7 @@ export const passwordInput: Behavior = {
   attach(el) {
     const input = el.querySelector<HTMLInputElement>(".at-password-input__control");
     if (!input) return;
-    const vi = (el.closest("[lang]")?.getAttribute("lang") ?? "vi").startsWith("vi");
+    const vi = isVi(langOf(el));
     // Adopt a toggle rendered by a framework (React) or create one.
     const existing = el.querySelector<HTMLButtonElement>(".at-password-input__toggle");
     const toggle = existing ?? generated(document.createElement("button"));

@@ -75,10 +75,48 @@
   border-width: 0;
   border-radius: 0;
 }
+/*
+ * The launcher is the only floating button of a page. While one is shown, :root says how far it stands from the bottom
+ * edge and how much room the end of the page, toasts and back-to-top leave for it. No launcher: neither variable exists.
+ */
+:root:has(.at-chat__launcher:not([hidden])) {
+  --at-chat-launcher-offset: var(--at-space-6);
+  --at-shell-float-clearance: calc(var(--at-chat-launcher-offset) + var(--at-size-control-md) + var(--at-space-4));
+}
+/* Above a one-row sticky bar: a 36px button, 12px paddings, the 12px inset of --card and a gap. */
+:root:has(.at-chat__launcher:not([hidden])):has(.at-form-actions--sticky:not(dialog *)) {
+  --at-chat-launcher-offset: calc(var(--at-size-control-md) + 3 * var(--at-space-3) + var(--at-space-4));
+}
+/* In a fit shell main scrolls, and a sticky bar stands above main's own padding. */
+:root:has(.at-chat__launcher:not([hidden])):has(.at-shell--fit .at-form-actions--sticky:not(dialog *)) {
+  --at-chat-launcher-offset: calc(var(--at-size-control-md) + 3 * var(--at-space-3) + var(--at-space-4) + var(--at-space-6));
+}
+/* Phones with a bottom nav: above the bar (same offset as back-to-top); the lifted offsets are higher than that already. */
+@media (max-width: 767.98px) {
+  :root:has(.at-chat__launcher:not([hidden])):has(.at-shell--bottom-nav) {
+    --at-chat-launcher-offset: calc(var(--at-size-control-xl) + var(--at-space-4) + env(safe-area-inset-bottom));
+  }
+  :root:has(.at-chat__launcher:not([hidden])):has(.at-shell--bottom-nav):has(.at-form-actions--sticky:not(dialog *)) {
+    --at-chat-launcher-offset: max(
+      calc(var(--at-size-control-xl) + var(--at-space-4) + env(safe-area-inset-bottom)),
+      calc(var(--at-size-control-md) + 3 * var(--at-space-3) + var(--at-space-4) + var(--at-space-6))
+    );
+  }
+  /* The page scrolls (no fit shell): the bar stands on the nav, the launcher above both. */
+  :root:has(.at-chat__launcher:not([hidden])):has(.at-shell--bottom-nav:not(.at-shell--fit) .at-form-actions--sticky:not(dialog *)) {
+    --at-chat-launcher-offset: calc(var(--at-size-control-xl) + env(safe-area-inset-bottom) + var(--at-size-control-md) + 3 * var(--at-space-3) + var(--at-space-4));
+  }
+}
 .at-chat__launcher {
   position: fixed;
   right: var(--at-space-6);
-  bottom: var(--at-space-6);
+  bottom: var(--at-chat-launcher-offset, var(--at-space-6));
   z-index: var(--at-z-dropdown);
   box-shadow: var(--at-shadow-md);
+}
+/* An open right panel: move left of it, like back-to-top. */
+@media (min-width: 768px) {
+  .at-chat__launcher:where(.at-shell[data-panel="open"] *) {
+    right: calc(min(var(--at-shell-panel-width, 360px), 100vw - var(--at-space-16)) + var(--at-space-6));
+  }
 }

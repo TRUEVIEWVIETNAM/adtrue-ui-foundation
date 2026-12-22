@@ -1,6 +1,7 @@
 import { controllers, emit, generated, setInputValue, type Behavior } from "../core";
 import { listbox, type ListItem } from "../listbox";
 import { fold } from "../text";
+import { isVi } from "../lang";
 
 /** Options rendered at once: past this a last row asks for more letters (lists of thousands stay fast). */
 const LIMIT = 100;
@@ -87,7 +88,7 @@ function attachSelect(el: HTMLElement, native: HTMLSelectElement) {
   }
   const mirrored = (["aria-describedby", "aria-invalid"] as const).filter((a) => native.hasAttribute(a) && !input.hasAttribute(a));
   for (const a of mirrored) input.setAttribute(a, native.getAttribute(a)!);
-  const vi = document.documentElement.lang.startsWith("vi");
+  const vi = isVi(document.documentElement.lang);
   const moreLabel = el.getAttribute("data-at-more-label") || (vi ? "Gõ thêm để thu hẹp ({n} kết quả nữa)" : "Type more to narrow down ({n} more)");
 
   const items = (): ListItem[] =>

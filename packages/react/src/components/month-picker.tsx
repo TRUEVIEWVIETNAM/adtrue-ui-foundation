@@ -3,11 +3,12 @@ import { useEffect, useState, type InputHTMLAttributes } from "react";
 import { Icon } from "@adtrue/icons";
 import { cx } from "../utils/cx";
 import { useBehaviorNode, useControlledValue } from "../utils/use-behavior";
+import { isVi } from "@adtrue/js/lib";
 
 /** yyyy-mm → mm/yyyy (vi) for the visible input. */
 export const formatIsoMonth = (iso: string | undefined, lang = "vi") => {
   const m = /^(\d{4})-(\d{2})$/.exec(iso ?? "");
-  return !m ? "" : lang.startsWith("vi") ? `${m[2]}/${m[1]}` : iso!;
+  return !m ? "" : isVi(lang) ? `${m[2]}/${m[1]}` : iso!;
 };
 
 export interface MonthPickerProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "type" | "size"> {
@@ -52,7 +53,7 @@ export function MonthPicker({ size, id, name, value, defaultValue, onValueChange
         id={id}
         type={upgraded ? "text" : "month"}
         // Firefox / Safari have no month input: without JavaScript a pattern keeps the submitted text yyyy-mm.
-        placeholder={upgraded ? ((lang ?? "vi").startsWith("vi") ? "mm/yyyy" : "yyyy-mm") : "yyyy-mm"}
+        placeholder={upgraded ? (isVi(lang ?? "vi") ? "mm/yyyy" : "yyyy-mm") : "yyyy-mm"}
         pattern={upgraded ? undefined : "[0-9]{4}-[0-9]{2}"}
         name={upgraded ? undefined : name}
         defaultValue={(upgraded ? formatIsoMonth(iso, fmt) : initial) || undefined}

@@ -73,6 +73,28 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+/* One pick (data-at-tree-select="single"): its path, on one line. Too long: the ancestors are cut, the picked name stays. */
+.at-tree-select__value {
+  display: flex;
+  min-width: 0;
+}
+.at-tree-select__value[hidden] {
+  display: none;
+}
+.at-tree-select__path,
+.at-tree-select__name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: pre;
+  text-overflow: ellipsis;
+}
+.at-tree-select__path {
+  color: var(--at-color-text-muted);
+}
+.at-tree-select__name {
+  flex: none;
+  max-width: 100%;
+}
 /* States, drawn on the control from its trigger. */
 .at-tree-select__control:has(> .at-tree-select__trigger[aria-invalid="true"]) {
   border-color: var(--at-color-danger);

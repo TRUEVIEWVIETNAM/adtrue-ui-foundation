@@ -165,7 +165,8 @@ Both can live together: with a bottom nav, the drawer is still there for the ful
 - **A badge on a destination** (new alerts, offline screens): use `at-sidebar__count` in the sidebar and `at-bottom-nav__badge` in the bottom nav; keep the number short ("99+").
 - **Collapsible desktop sidebar:** place `at-sidebar__toggle` inside `at-sidebar__footer` (with `data-at-js-only hidden`) so desktop users (`>=1200px`) can collapse to the 64px rail with floating tooltips and `localStorage` persistence; for SSR without flicker, set `data-collapsed="true|false"` on `.at-shell` from a cookie. Placing `at-sidebar__logo-mark` (`brand/logo-mark.png`) next to `at-sidebar__logo` inside `at-sidebar__brand` switches automatically to the 32×32px square mark in rail mode (optional; omitting it keeps the legacy cropped fallback).
 - **Filters that look like tabs**: a range or a view ("Hôm nay", "Tuần này", "7 / 14 / 30 ngày") is `at-segmented`; a list filter with counts is `at-quick-filter`. Neither is tabs, because they filter one view rather than move between sections.
-- Do not invent a top navigation bar, mega menu or floating action button: none exists in the foundation, and each would compete with the sidebar. If a product truly needs one, raise it with the design system team.
+- **The only floating button is `at-chat__launcher`** ([Chat](../components/chat.md)), one per page: it opens the AI assistant when the assistant must stay in reach while people scroll, or when the page has no topbar. The end of the page, toasts and [Back to top](../components/back-to-top.md) already leave room for it, so add no offsets of your own.
+- Do not invent a top navigation bar, mega menu or any other floating action button: none exists in the foundation, and each would compete with the sidebar. If a product truly needs one, raise it with the design system team.
 
 ## Built from
 

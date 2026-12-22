@@ -192,6 +192,13 @@ Thứ tự A → B → C. Các nhóm không phụ thuộc nhau. Trong C, 94 làm
 - Test: không JS gửi đúng một giá trị; chọn nút giữa; trigger hiện đường dẫn; Esc đóng không đổi giá trị; readonly và
   disabled như bản nhiều giá trị.
 
+## Bổ sung sau khi rà PR 2 (1.20.0, duyệt 2026-12-22)
+
+- **Bảng ẩn cột đầu hoặc cuối:** góc bo theo ô *hiện* đầu và cuối, ở header, dòng cuối và dòng tổng.
+- **`lang` viết hoa:** `VI`, `VI-VN` là tiếng Việt trong mọi behavior (`lang` không phân biệt hoa thường trong HTML); một hàm dùng
+  chung cho cả gói. Mã khác bắt đầu bằng "vi" (`vic`) không phải tiếng Việt.
+- **Preset dạng ô không nhảy chiều cao khi bấm:** dấu tích ở góc trên phải và luôn có chỗ sẵn; dòng phụ dùng hết chiều rộng.
+
 ## Để lại cho người làm
 
 - Chi tiết cách rút gọn đường dẫn trên trigger (95) khi quá dài: theo `at-text` cắt chữ có sẵn.

@@ -193,6 +193,7 @@ export default function Example() {
 | `error` | `string` | no | Error under the input (aria-invalid); renders the form open. |
 | `errorId` | `string` | no | Id of the error text (default generated). |
 | `loading` | `boolean` | no | Save button busy (aria-busy); renders the form open. |
+| `savedText` | `string` | no | What screen readers hear after a save (default "Đã lưu", or "Saved" when the nearest lang is not Vietnamese). |
 | `valueProps` | `HTMLAttributes<HTMLSpanElement> & Record<`data-${string}`, string>` | no | Props for the value text (at-inline-edit__value). |
 
 Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "onChange">` (passed to the underlying element).
@@ -213,7 +214,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLDivElement>, "onChange">` (passed to the 
 
 - The pencil is named with the field and the value ("Sửa Tên playlist: Khuyến mãi Tết"); the input is named with the field.
 - Opening moves focus into the input with the text selected; Enter saves, Esc or Cancel restores the old value and returns focus to the pencil.
-- A polite live region says "Đã lưu" after a save ("Saved" when the nearest lang is not Vietnamese); an error sets aria-invalid, is linked with aria-describedby and is role="alert", so it is read when it appears.
+- A polite live region says "Đã lưu" after a save ("Saved" when the nearest lang is not Vietnamese; data-at-saved-text sets another text, e.g. for a Japanese page); an error sets aria-invalid, is linked with aria-describedby and is role="alert", so it is read when it appears.
 - MUST: `.at-inline-edit__edit` has `aria-label` or `aria-labelledby` — The pencil needs a name with the field and the value, e.g. "Sửa Tên playlist: Khuyến mãi Tết". (AT-ARIA-01)
 - MUST: `.at-inline-edit__form .at-input` has `aria-label` or `aria-labelledby` — The inline edit input needs a name (the field), e.g. aria-label="Tên playlist". (AT-ARIA-01)
 

@@ -1,4 +1,5 @@
 import { controllers, generated, setInputValue, type Behavior } from "../core";
+import { isVi, langOf } from "../lang";
 
 /**
  * Inline edit (spec 2026-12-17-components-3b-design.md §4): the pencil (a link to the edit page without JS) opens a small
@@ -88,8 +89,8 @@ export const inlineEdit: Behavior = {
         input.removeAttribute("aria-invalid");
         if (el.getAttribute("data-state") === "editing") {
           close(false);
-          const vi = (el.closest("[lang]")?.getAttribute("lang") || "vi").startsWith("vi");
-          live.textContent = vi ? "Đã lưu" : "Saved";
+          const vi = isVi(langOf(el));
+          live.textContent = el.getAttribute("data-at-saved-text") || (vi ? "Đã lưu" : "Saved");
         }
       },
     });

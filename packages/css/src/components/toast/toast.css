@@ -2,7 +2,8 @@
   box-sizing: border-box;
   position: fixed;
   right: var(--at-space-4);
-  bottom: var(--at-space-4);
+  /* Above a floating at-chat__launcher when the page has one. */
+  bottom: var(--at-shell-float-clearance, var(--at-space-4));
   z-index: var(--at-z-toast);
   display: flex;
   flex-direction: column;

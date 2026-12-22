@@ -3,11 +3,12 @@ import { useEffect, useState, type InputHTMLAttributes } from "react";
 import { Icon } from "@adtrue/icons";
 import { cx } from "../utils/cx";
 import { useBehaviorNode, useControlledValue } from "../utils/use-behavior";
+import { isVi } from "@adtrue/js/lib";
 
 /** ISO yyyy-mm-ddTHH:mm → dd/mm/yyyy HH:mm (vi) for the visible input. */
 export const formatIsoDateTime = (iso: string | undefined, lang = "vi") => {
   const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})$/.exec(iso ?? "");
-  return !m ? "" : lang.startsWith("vi") ? `${m[3]}/${m[2]}/${m[1]} ${m[4]}` : `${m[1]}-${m[2]}-${m[3]} ${m[4]}`;
+  return !m ? "" : isVi(lang) ? `${m[3]}/${m[2]}/${m[1]} ${m[4]}` : `${m[1]}-${m[2]}-${m[3]} ${m[4]}`;
 };
 
 export interface DateTimePickerProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "type" | "size"> {
