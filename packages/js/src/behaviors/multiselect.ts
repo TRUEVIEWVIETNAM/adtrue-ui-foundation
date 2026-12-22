@@ -2,6 +2,7 @@ import { controllers, emit, generated, isLocked, type Behavior } from "../core";
 import { listbox } from "../listbox";
 import { spriteUrl } from "../overlay";
 import { fold } from "../text";
+import { isVi } from "../lang";
 
 /** Multi-select: tags + searchable listbox driving a hidden native <select multiple>. */
 export const multiselect: Behavior = {
@@ -44,7 +45,7 @@ export const multiselect: Behavior = {
       native.required = false;
       input.setCustomValidity(message);
     };
-    const removeLabel = document.documentElement.lang.startsWith("vi") ? "Bỏ" : "Remove";
+    const removeLabel = isVi(document.documentElement.lang) ? "Bỏ" : "Remove";
     const options = () => [...native.options];
     const renderTags = () => {
       control.querySelectorAll(".at-tag").forEach((t) => t.remove());

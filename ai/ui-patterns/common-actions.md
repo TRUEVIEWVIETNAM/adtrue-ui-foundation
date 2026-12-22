@@ -47,7 +47,7 @@ The same action is called "Lưu", "Cập nhật" and "OK" on three screens, two 
 - **One filled button per area.** A page header, a form, a dialog and a bulk bar each have at most one `at-btn--filled`; secondary actions use `at-btn`, minor ones `at-btn--subtle`.
 - **Secondary first, main last, aligned to the end** in forms and dialogs, as [Form actions](../components/form-actions.md) and [Confirm](../components/confirm.md) do.
 - **At most 3 buttons in a page header and 2 on a table row,** the rest go into a "…" menu.
-- **Dangerous actions are red and come last in a menu.** Delete asks for confirmation with [Confirm](../components/confirm.md); remove uses [Popconfirm](../components/popconfirm.md) or an undo toast.
+- **Dangerous actions are red and come last in a menu.** Delete asks for confirmation with [Confirm](../components/confirm.md); remove uses [Popconfirm](../components/popconfirm.md) or an undo toast. On a settings page they go in a danger zone: a separate [Card](../components/card.md) (`at-card--danger`) after the form, never beside its save button.
 - **Labels are a verb plus a noun** ("Lưu playlist", "Thêm màn hình"). Never "OK", "Gửi" or "Đồng ý": the label must say what happens.
 - **Use the standard label of the table above** for these actions, with its icon or with none, the same on every screen.
 - **Icon buttons carry the verb in `aria-label`** ("Gỡ khỏi playlist: Tết 2027 · 15 giây"), naming the item when there are several on the page.
@@ -112,6 +112,7 @@ The same action is called "Lưu", "Cập nhật" and "OK" on three screens, two 
 | a few options that fit on the form | [Checkbox](../components/checkbox.md) group |
 | several options from a flat list with search | [Multi-select](../components/multi-select.md) |
 | several items of a hierarchy, in one field | [Tree select](../components/tree-select.md) |
+| one node at any level of a hierarchy (a folder) | single [Tree select](../components/tree-select.md) |
 | many items they need to review before saving | [Transfer](../components/transfer.md) |
 
 ## Built from

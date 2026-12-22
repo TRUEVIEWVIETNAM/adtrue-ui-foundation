@@ -8,9 +8,9 @@ export const isClientComponent = (c: ComponentMeta) => Boolean(c.behavior) || CL
 
 /**
  * Server components whose examples hold a client component (auth-layout: a PasswordInput; event-calendar: the "+N sự kiện"
- * popover), which load @adtrue/js.
+ * popover; card: the danger zone's Confirm), which load @adtrue/js.
  */
-export const CLIENT_EXAMPLES = new Set(["auth-layout", "event-calendar"]);
+export const CLIENT_EXAMPLES = new Set(["auth-layout", "event-calendar", "card"]);
 
 /** The example must render on a client page (demo-next interactive kitchen sink). */
 export const hasClientExample = (c: ComponentMeta) => isClientComponent(c) || CLIENT_EXAMPLES.has(c.name);

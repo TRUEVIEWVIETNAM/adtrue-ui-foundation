@@ -18,7 +18,7 @@ A round button bottom right that shows past two screens of scrolling and takes p
 
 - Pages shorter than two screens
 - Inside a dialog, a drawer or its own scroll area
-- Other floating action buttons (FloatButton): AdTRUE does not use them
+- Other floating action buttons (FloatButton): the only floating button is the assistant's at-chat__launcher, one per page; back-to-top stands above it by itself
 
 ## HTML
 

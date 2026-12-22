@@ -4245,6 +4245,12 @@
             "description": "Save button busy (aria-busy); renders the form open."
           },
           {
+            "name": "savedText",
+            "type": "string",
+            "required": false,
+            "description": "What screen readers hear after a save (default \"Đã lưu\", or \"Saved\" when the nearest lang is not Vietnamese)."
+          },
+          {
             "name": "valueProps",
             "type": "HTMLAttributes<HTMLSpanElement> & Record<`data-${string}`, string>",
             "required": false,
@@ -4445,6 +4451,9 @@
         "more",
         "trigger",
         "placeholder",
+        "value",
+        "path",
+        "name",
         "content",
         "search",
         "empty"
@@ -4503,12 +4512,14 @@
       ],
       "parents": [],
       "behavior": "tree-select",
-      "noJs": "The control (data-at-js-only) stays hidden; the checkbox tree sits on the page and submits the ticked leaves as name[].",
+      "noJs": "The control (data-at-js-only) stays hidden; the checkbox tree sits on the page and submits the ticked leaves as name[]. In a \"node\" tree the server drops the descendants of a ticked node; a single one is a radio tree that submits one value.",
       "files": {
         "doc": "components/tree-select.md",
         "examples": [
           "basic.html",
           "states.html",
+          "node.html",
+          "single.html",
           "longtext.html"
         ]
       },
@@ -4520,34 +4531,22 @@
         "client": true,
         "props": [
           {
-            "name": "id",
-            "type": "string",
-            "required": true,
-            "description": "Id of the trigger: point the field's <label htmlFor> at it."
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "description": "Field name of the leaf checkboxes, e.g. \"screens[]\"."
-          },
-          {
-            "name": "label",
-            "type": "string",
-            "required": true,
-            "description": "Names the tree and the search box (the visible label is the field's own <label>)."
-          },
-          {
-            "name": "items",
-            "type": "TreeSelectItem[]",
-            "required": true,
+            "name": "single",
+            "type": "false",
+            "required": false,
             "description": ""
+          },
+          {
+            "name": "checkMode",
+            "type": "\"leaf\" | \"node\"",
+            "required": false,
+            "description": "\"leaf\" (default): a branch ticks its leaves, the values are leaves. \"node\": a tick picks that node itself and includes its descendants."
           },
           {
             "name": "value",
             "type": "string[]",
             "required": false,
-            "description": "Picked leaf values."
+            "description": "Picked values: leaves, or nodes with checkMode=\"node\"."
           },
           {
             "name": "defaultValue",
@@ -4560,69 +4559,11 @@
             "type": "(value: string[]) => void",
             "required": false,
             "description": ""
-          },
-          {
-            "name": "placeholder",
-            "type": "string",
-            "required": false,
-            "description": "Trigger text when nothing is picked (default \"Chọn…\")."
-          },
-          {
-            "name": "searchPlaceholder",
-            "type": "string",
-            "required": false,
-            "description": ""
-          },
-          {
-            "name": "invalid",
-            "type": "boolean",
-            "required": false,
-            "description": ""
-          },
-          {
-            "name": "\"aria-describedby\"",
-            "type": "string",
-            "required": false,
-            "description": ""
-          },
-          {
-            "name": "disabled",
-            "type": "boolean",
-            "required": false,
-            "description": ""
-          },
-          {
-            "name": "readOnly",
-            "type": "boolean",
-            "required": false,
-            "description": ""
-          },
-          {
-            "name": "remote",
-            "type": "boolean",
-            "required": false,
-            "description": "Remote search: no filtering in the browser, onSearch gets the query; replace items with the results."
-          },
-          {
-            "name": "onSearch",
-            "type": "(query: string) => void",
-            "required": false,
-            "description": ""
-          },
-          {
-            "name": "loading",
-            "type": "boolean",
-            "required": false,
-            "description": "aria-busy on the popup while remote results load."
-          },
-          {
-            "name": "className",
-            "type": "string",
-            "required": false,
-            "description": ""
           }
         ],
-        "extends": [],
+        "extends": [
+          "TreeSelectBaseProps"
+        ],
         "companions": []
       }
     },
@@ -5632,7 +5573,8 @@
       "title": "Form actions",
       "root": "at-form-actions",
       "modifiers": [
-        "sticky"
+        "sticky",
+        "card"
       ],
       "elements": [],
       "freeElements": [],
@@ -5648,6 +5590,7 @@
         "examples": [
           "basic.html",
           "states.html",
+          "cards.html",
           "longtext.html"
         ]
       },
@@ -5663,6 +5606,12 @@
             "type": "boolean",
             "required": false,
             "description": "Stays at the bottom of the screen (or of AppShellMain with fit) while a long form scrolls."
+          },
+          {
+            "name": "card",
+            "type": "boolean",
+            "required": false,
+            "description": "Looks like a card: for a long form made of several cards on the page background."
           }
         ],
         "extends": [
@@ -6716,7 +6665,8 @@
       "modifiers": [
         "flush",
         "shadow",
-        "flat"
+        "flat",
+        "danger"
       ],
       "elements": [
         "header",
@@ -6741,6 +6691,7 @@
           "shadow.html",
           "states.html",
           "table.html",
+          "danger.html",
           "longtext.html"
         ]
       },
@@ -6774,6 +6725,12 @@
             "type": "boolean",
             "required": false,
             "description": "Disable the default resting contact shadow (--at-shadow-xs)."
+          },
+          {
+            "name": "danger",
+            "type": "boolean",
+            "required": false,
+            "description": "Danger border, for the danger zone of a settings page (actions that cannot be undone)."
           },
           {
             "name": "as",
@@ -9558,6 +9515,14 @@
             "aria-label|aria-labelledby"
           ],
           "message": "tree needs a name"
+        },
+        {
+          "selector": ".at-tree[data-at-tree-check=\"node\"] .at-tree__check",
+          "requires": [
+            "name",
+            "value"
+          ],
+          "message": "in a data-at-tree-check=\"node\" tree every checkbox, a group's too, is a choice of its own"
         }
       ],
       "parents": [],
@@ -9570,6 +9535,7 @@
           "states.html",
           "longtext.html",
           "check.html",
+          "node.html",
           "select.html"
         ]
       },
@@ -9590,9 +9556,9 @@
           },
           {
             "name": "check",
-            "type": "boolean",
+            "type": "boolean | \"node\"",
             "required": false,
-            "description": "Checkboxes tick whole branches; partial branches show indeterminate (data-at-tree-check)."
+            "description": "true: checkboxes tick whole branches; partial branches show indeterminate. \"node\": a tick picks that node itself and includes its descendants (give every TreeGroup and TreeLeaf a `check`)."
           },
           {
             "name": "select",
@@ -9604,7 +9570,7 @@
             "name": "onValueChange",
             "type": "(value: string[] | string) => void",
             "required": false,
-            "description": "check: the ticked leaf values; select: the picked value."
+            "description": "check: the ticked leaf values (\"node\": the ticked nodes); select: the picked value."
           }
         ],
         "extends": [

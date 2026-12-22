@@ -51,10 +51,11 @@
 .at-table--sticky-last-col thead th {
   white-space: nowrap;
 }
-.at-table thead th:first-child {
+/* Corners go to the first and last column shown. :where() adds no weight, so a flush card still wins. */
+.at-table thead th:where(:nth-child(1 of :not([hidden]))) {
   border-top-left-radius: var(--at-radius-md);
 }
-.at-table thead th:last-child {
+.at-table thead th:where(:nth-last-child(1 of :not([hidden]))) {
   border-top-right-radius: var(--at-radius-md);
 }
 .at-table tbody tr:last-child td,
@@ -64,17 +65,17 @@
 /* The row shown last (closed detail rows or filtered rows may follow it) rounds the table's bottom corners, so a cell with its own
    background (even row, sticky column) does not stick out of them. A tfoot rounds its own row. Stacked rows are cards. */
 @media (min-width: 768px) {
-  .at-table :where(tbody:last-child > tr:not([hidden], :has(~ tr:not([hidden])))) > :first-child {
+  .at-table :where(tbody:last-child > tr:not([hidden], :has(~ tr:not([hidden])))) > :where(:nth-child(1 of :not([hidden]))) {
     border-bottom-left-radius: var(--at-radius-md);
   }
-  .at-table :where(tbody:last-child > tr:not([hidden], :has(~ tr:not([hidden])))) > :last-child {
+  .at-table :where(tbody:last-child > tr:not([hidden], :has(~ tr:not([hidden])))) > :where(:nth-last-child(1 of :not([hidden]))) {
     border-bottom-right-radius: var(--at-radius-md);
   }
 }
-.at-table--no-stack :where(tbody:last-child > tr:not([hidden], :has(~ tr:not([hidden])))) > :first-child {
+.at-table--no-stack :where(tbody:last-child > tr:not([hidden], :has(~ tr:not([hidden])))) > :where(:nth-child(1 of :not([hidden]))) {
   border-bottom-left-radius: var(--at-radius-md);
 }
-.at-table--no-stack :where(tbody:last-child > tr:not([hidden], :has(~ tr:not([hidden])))) > :last-child {
+.at-table--no-stack :where(tbody:last-child > tr:not([hidden], :has(~ tr:not([hidden])))) > :where(:nth-last-child(1 of :not([hidden]))) {
   border-bottom-right-radius: var(--at-radius-md);
 }
 .at-table tbody tr:hover {
@@ -275,10 +276,10 @@
   letter-spacing: normal;
   text-transform: none;
 }
-.at-table__summary tr:last-child > :first-child {
+.at-table__summary tr:last-child > :where(:nth-child(1 of :not([hidden]))) {
   border-bottom-left-radius: var(--at-radius-md);
 }
-.at-table__summary tr:last-child > :last-child {
+.at-table__summary tr:last-child > :where(:nth-last-child(1 of :not([hidden]))) {
   border-bottom-right-radius: var(--at-radius-md);
 }
 .at-table--sticky-header .at-table__summary th,

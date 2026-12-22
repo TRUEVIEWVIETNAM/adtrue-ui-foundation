@@ -73,7 +73,7 @@ Answer the questions top to bottom; each leaf links to the component file.
 
 ## Building an AI assistant UI
 
-- The conversation itself (page, or a panel opened from any page) → [chat](./components/chat.md); for the panel put it in a [drawer](./components/drawer.md) opened by `.at-chat__launcher`
+- The conversation itself (page, or a panel opened from any page) → [chat](./components/chat.md); with a topbar, a topbar button opens `at-shell__panel` ([app-shell](./components/app-shell.md)); when it must stay in reach while scrolling or there is no topbar, `.at-chat__launcher` opens a [drawer](./components/drawer.md). The only floating button is `at-chat__launcher`, one per page
 - One turn of the conversation → [message](./components/message.md) (`--user`, `--assistant`, `--system`; `data-state="streaming"` while the answer arrives)
 - Markdown the model wrote → [prose](./components/prose.md); code in an answer → [code-block](./components/code-block.md)
 - Showing what the assistant did (queries, exports, commands) → [tool-call](./components/tool-call.md)

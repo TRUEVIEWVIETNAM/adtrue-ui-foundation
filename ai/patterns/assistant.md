@@ -11,7 +11,9 @@ components: [chat, message, prose, code-block, tool-call, attachment, file-card,
 ## Structure
 
 - Page: `at-page-header`, then one `at-chat`. History (past conversations, `at-conversations`) opens in a `at-drawer` from the chat header.
-- Panel: an `.at-chat__launcher` button (`data-at-dialog-open`) opens an `at-drawer` whose body holds `at-chat at-chat--panel`; the chat header has the close button (`data-at-dialog-close`).
+- Panel, one of two ways:
+  - In an app shell with a topbar (default): a topbar button with `data-at-panel-toggle` opens `at-shell__panel`, so people ask while they read the page.
+  - When the assistant must stay in reach while scrolling, or the page has no topbar: an `.at-chat__launcher` button (`data-at-dialog-open`) opens an `at-drawer` whose body holds `at-chat at-chat--panel`; the chat header has the close button (`data-at-dialog-close`). The only floating button is `at-chat__launcher`, one per page.
 - Inside `at-chat`: `at-chat__head` (h2 + icon tools), `at-chat__log` (`role="log"`, `aria-live="polite"`), `at-chat__foot` with the `at-composer` and a one-line note ("Trợ lý có thể sai…"). Messages are `--at-space-4` apart (from the log).
 - An assistant answer (`at-message--assistant`) contains, in order: the tool steps (`at-tool-call__group`, plain lines, `--at-space-2` above the text; give each step an `at-tool-call__title` such as "Tìm màn hình"), the text (`at-prose`), produced files (`at-file-card`, compact download button in a chat), and any `at-proposal`, `--at-space-3` apart. Under it one footer row: `at-message__meta` on the left, `at-message__actions` (copy, `at-feedback`) on the right.
 
@@ -49,6 +51,8 @@ Behavior rules:
 - MUST NOT fill the user's bubble with brand purple; it uses the selected surface.
 - MUST NOT add a spinner for streaming; the message state shows it.
 - MUST NOT run an assistant-proposed change without the proposal's approval.
+- MUST NOT use both the topbar panel and the launcher on one page.
+- MUST NOT add your own offsets for the launcher: main, toasts and back-to-top already clear it.
 
 ## Example
 

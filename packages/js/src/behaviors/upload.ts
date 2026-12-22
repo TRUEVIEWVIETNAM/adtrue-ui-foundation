@@ -1,5 +1,6 @@
 import { emit, isLocked, type Behavior } from "../core";
 import { spriteUrl } from "../overlay";
+import { isVi, langOf } from "../lang";
 
 const fmtSize = (n: number, lang: string) => {
   const units = ["B", "KB", "MB", "GB"];
@@ -30,8 +31,8 @@ export const upload: Behavior = {
     const list = el.querySelector<HTMLElement>(".at-upload__list");
     const error = el.querySelector<HTMLElement>(".at-upload__error");
     if (!input || !list) return;
-    const lang = el.closest("[lang]")?.getAttribute("lang") || "vi";
-    const vi = lang.startsWith("vi");
+    const lang = langOf(el);
+    const vi = isVi(lang);
     const max = Number(el.getAttribute("data-max-size") || 0);
     /** Accepted files: the list and input.files always show exactly these. */
     let accepted: File[] = [];

@@ -13,10 +13,11 @@ The row of buttons that ends a form, aligned to the end; a sticky variant for lo
 
 - Save / Cancel at the end of a form
 - Long forms on phones (create or approve a schedule): at-form-actions--sticky keeps Save in reach
+- A long form made of several at-cards on the page background (settings, system configuration): add at-form-actions--card so the bar looks like one of the cards
 
 ## Do not use when
 
-- Buttons of a card or dialog (use at-card__footer, at-dialog__footer)
+- Buttons of a card or dialog (use at-card__footer, at-dialog__footer; never at-form-actions--card there, they already have a frame)
 
 ## HTML
 
@@ -28,6 +29,26 @@ The row of buttons that ends a form, aligned to the end; a sticky variant for lo
 
 ```html
 <form class="at-stack"><div class="at-field"><label class="at-field__label" for="fa-10">Tên lịch</label><div class="at-field__control"><input class="at-input" id="fa-10" value="Lịch Tết 2027"></div></div><div class="at-field"><label class="at-field__label" for="fa-11">Playlist</label><div class="at-field__control"><input class="at-input" id="fa-11" value="Khuyến mãi Tết"></div></div><div class="at-field"><label class="at-field__label" for="fa-12">Ngày bắt đầu</label><div class="at-field__control"><input class="at-input" id="fa-12" value="01/01/2027"></div></div><div class="at-field"><label class="at-field__label" for="fa-13">Ngày kết thúc</label><div class="at-field__control"><input class="at-input" id="fa-13" value="15/02/2027"></div></div><div class="at-field"><label class="at-field__label" for="fa-14">Giờ bắt đầu</label><div class="at-field__control"><input class="at-input" id="fa-14" value="06:00"></div></div><div class="at-field"><label class="at-field__label" for="fa-15">Giờ kết thúc</label><div class="at-field__control"><input class="at-input" id="fa-15" value="22:00"></div></div><div class="at-field"><label class="at-field__label" for="fa-16">Lặp lại</label><div class="at-field__control"><input class="at-input" id="fa-16" value="Hằng ngày"></div></div><div class="at-field"><label class="at-field__label" for="fa-17">Khu vực</label><div class="at-field__control"><input class="at-input" id="fa-17" value="Hà Nội"></div></div><div class="at-field"><label class="at-field__label" for="fa-18">Nhóm màn hình</label><div class="at-field__control"><input class="at-input" id="fa-18" value="LED ngoài trời"></div></div><div class="at-field"><label class="at-field__label" for="fa-19">Độ ưu tiên</label><div class="at-field__control"><input class="at-input" id="fa-19" value="Cao"></div></div><div class="at-field"><label class="at-field__label" for="fa-20">Người duyệt</label><div class="at-field__control"><input class="at-input" id="fa-20" value="Nguyễn Văn An"></div></div><div class="at-field"><label class="at-field__label" for="fa-21">Ghi chú</label><div class="at-field__control"><input class="at-input" id="fa-21" value="Ưu tiên giờ cao điểm"></div></div><div class="at-form-actions at-form-actions--sticky"><button class="at-btn" type="button">Huỷ</button><button class="at-btn at-btn--filled" type="submit">Lưu lịch</button></div></form>
+```
+
+### Long form of cards
+
+```html
+<form class="at-stack at-stack--gap-4">
+  <section class="at-card" aria-labelledby="fa-c1">
+    <header class="at-card__header"><h2 class="at-card__title" id="fa-c1">Phát nội dung</h2></header>
+    <div class="at-card__body at-stack at-stack--gap-4"><div class="at-field"><label class="at-field__label" for="fa-40">Playlist mặc định</label><div class="at-field__control"><input class="at-input" id="fa-40" value="Khuyến mãi Tết"></div></div><div class="at-field"><label class="at-field__label" for="fa-41">Thời lượng mỗi ảnh (giây)</label><div class="at-field__control"><input class="at-input" id="fa-41" value="10"></div></div></div>
+  </section>
+  <section class="at-card" aria-labelledby="fa-c2">
+    <header class="at-card__header"><h2 class="at-card__title" id="fa-c2">Kết nối</h2></header>
+    <div class="at-card__body at-stack at-stack--gap-4"><div class="at-field"><label class="at-field__label" for="fa-42">Địa chỉ máy chủ</label><div class="at-field__control"><input class="at-input" id="fa-42" value="player.adtrue.vn"></div></div><div class="at-field"><label class="at-field__label" for="fa-43">Chu kỳ đồng bộ (phút)</label><div class="at-field__control"><input class="at-input" id="fa-43" value="15"></div></div></div>
+  </section>
+  <section class="at-card" aria-labelledby="fa-c3">
+    <header class="at-card__header"><h2 class="at-card__title" id="fa-c3">Báo cáo</h2></header>
+    <div class="at-card__body at-stack at-stack--gap-4"><div class="at-field"><label class="at-field__label" for="fa-44">Email nhận báo cáo</label><div class="at-field__control"><input class="at-input" id="fa-44" value="vanhanh@congty.vn"></div></div><div class="at-field"><label class="at-field__label" for="fa-45">Giờ gửi</label><div class="at-field__control"><input class="at-input" id="fa-45" value="08:00"></div></div></div>
+  </section>
+  <div class="at-form-actions at-form-actions--sticky at-form-actions--card"><button class="at-btn" type="button">Huỷ</button><button class="at-btn at-btn--filled" type="submit">Lưu cấu hình</button></div>
+</form>
 ```
 
 ## React
@@ -74,17 +95,53 @@ export default function Example() {
 }
 ```
 
+### Long form of cards (React)
+
+```tsx
+import { Button, Card, CardBody, CardHeader, CardTitle, FormActions, FormField, FormFieldControl, FormFieldLabel, Input } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <form className="at-stack at-stack--gap-4">
+      <Card aria-labelledby="fa-c1">
+        <CardHeader><CardTitle id="fa-c1">Phát nội dung</CardTitle></CardHeader>
+        <CardBody className="at-stack at-stack--gap-4">
+          <FormField><FormFieldLabel htmlFor="fa-40">Playlist mặc định</FormFieldLabel><FormFieldControl><Input id="fa-40" defaultValue="Khuyến mãi Tết" /></FormFieldControl></FormField>
+          <FormField><FormFieldLabel htmlFor="fa-41">Thời lượng mỗi ảnh (giây)</FormFieldLabel><FormFieldControl><Input id="fa-41" defaultValue="10" /></FormFieldControl></FormField>
+        </CardBody>
+      </Card>
+      <Card aria-labelledby="fa-c2">
+        <CardHeader><CardTitle id="fa-c2">Kết nối</CardTitle></CardHeader>
+        <CardBody className="at-stack at-stack--gap-4">
+          <FormField><FormFieldLabel htmlFor="fa-42">Địa chỉ máy chủ</FormFieldLabel><FormFieldControl><Input id="fa-42" defaultValue="player.adtrue.vn" /></FormFieldControl></FormField>
+          <FormField><FormFieldLabel htmlFor="fa-43">Chu kỳ đồng bộ (phút)</FormFieldLabel><FormFieldControl><Input id="fa-43" defaultValue="15" /></FormFieldControl></FormField>
+        </CardBody>
+      </Card>
+      <Card aria-labelledby="fa-c3">
+        <CardHeader><CardTitle id="fa-c3">Báo cáo</CardTitle></CardHeader>
+        <CardBody className="at-stack at-stack--gap-4">
+          <FormField><FormFieldLabel htmlFor="fa-44">Email nhận báo cáo</FormFieldLabel><FormFieldControl><Input id="fa-44" defaultValue="vanhanh@congty.vn" /></FormFieldControl></FormField>
+          <FormField><FormFieldLabel htmlFor="fa-45">Giờ gửi</FormFieldLabel><FormFieldControl><Input id="fa-45" defaultValue="08:00" /></FormFieldControl></FormField>
+        </CardBody>
+      </Card>
+      <FormActions sticky card><Button>Huỷ</Button><Button variant="filled" type="submit">Lưu cấu hình</Button></FormActions>
+    </form>
+  );
+}
+```
+
 ### Props of `FormActions`
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
 | `sticky` | `boolean` | no | Stays at the bottom of the screen (or of AppShellMain with fit) while a long form scrolls. |
+| `card` | `boolean` | no | Looks like a card: for a long form made of several cards on the page background. |
 
 Also accepts: `HTMLAttributes<HTMLDivElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-form-actions--sticky`
+- Modifiers: `at-form-actions--sticky`, `at-form-actions--card`
 - Elements: none
 
 ## States

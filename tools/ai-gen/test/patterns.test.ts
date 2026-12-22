@@ -71,6 +71,17 @@ describe("ai/patterns", () => {
     expect(files["examples/README.md"]).toContain("../adtrue-ui/");
   });
 
+  it("the settings pattern keeps destructive actions in a danger zone", () => {
+    const md = files["patterns/settings.md"];
+    expect(section(md, "Structure")).toContain("at-card--danger");
+    expect(md).toContain("MUST NOT put a destructive action inside the settings form or next to its save button");
+    expect(md).toContain("MUST NOT run a destructive action without Confirm");
+  });
+  it("the launcher is the only floating button, and the assistant pattern says when to use it or the right panel", () => {
+    expect(files["patterns/assistant.md"]).toContain("at-shell__panel");
+    expect(files["patterns/assistant.md"]).toContain("at-chat__launcher");
+    expect(files["components/back-to-top.md"]).toContain("at-chat__launcher");
+  });
   it("assistant pattern covers streaming, tool calls, file output, proposals and the reader-position rule", () => {
     const md = files["patterns/assistant.md"];
     for (const w of ["data-state=\"streaming\"", "at-tool-call", "at-file-card", "at-proposal", "role=\"log\"", "bottom"]) expect(md, w).toContain(w);

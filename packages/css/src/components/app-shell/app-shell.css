@@ -248,10 +248,28 @@
   }
 }
 
+/* A floating at-chat__launcher (chat.css sets the variable): the end of the page scrolls clear of it. A fit shell uses a
+   spacer instead of padding: main scrolls there, and its padding would push a sticky save bar up as well. */
+.at-shell:not(.at-shell--fit) > .at-shell__main:where(:root:has(.at-chat__launcher:not([hidden])) *) {
+  padding-block-end: var(--at-shell-float-clearance);
+}
+.at-shell--fit > .at-shell__main:where(:root:has(.at-chat__launcher:not([hidden])) *)::after {
+  content: "";
+  flex: none;
+  height: calc(var(--at-shell-float-clearance) - var(--at-space-4));
+}
 /* With a bottom nav (phones): keep the end of the page reachable above the bar. */
 @media (max-width: 767px) {
   .at-shell--bottom-nav .at-shell__main {
     padding-block-end: calc(var(--at-size-control-xl) + var(--at-space-4) + env(safe-area-inset-bottom));
+  }
+  /* A sticky save bar (at-form-actions) stands on the bottom nav, not behind it. A fit shell's main already ends above the
+     nav, and a dialog has its own edge. */
+  .at-shell--bottom-nav:not(.at-shell--fit) {
+    --at-shell-bottom-inset: calc(var(--at-size-control-xl) + env(safe-area-inset-bottom));
+  }
+  .at-shell--bottom-nav dialog {
+    --at-shell-bottom-inset: 0px;
   }
 }
 

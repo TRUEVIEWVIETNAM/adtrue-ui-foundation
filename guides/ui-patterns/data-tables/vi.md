@@ -9,7 +9,7 @@ Từ trên xuống, trong `at-stack at-stack--gap-4`:
 1. **Page header** có tiêu đề, một dòng đếm ("43 màn hình · 39 đang online") và tối đa một hành động chính ("Thêm màn hình").
 2. **Hàng lọc**: [Search](/components/search/) đứng đầu, sau đó là các bộ lọc `at-select` hoặc `at-multiselect` có nhãn trong `at-field`, đặt trong `at-stack at-stack--row at-stack--wrap at-stack--align-end`. Bộ lọc là form GET, nên URL giữ được nó. Trong hàng, field chứa select rộng tối đa 16rem, nên một tùy chọn dài (tên công ty) không kéo giãn hàng.
 3. **Bảng** ([Table](/components/table/)) trong `at-table-wrap` có `data-at-table`: thanh thao tác hàng loạt (`at-table__bulk`), cột chọn (`at-table__select`), tiêu đề sắp xếp được (`at-table__sort`, `aria-sort`), số canh phải (`at-table__num`), thao tác theo hàng ở cuối (`at-table__actions`).
-4. **Phân trang** ([Pagination](/components/pagination/)) dưới bảng, căn phải (mặc định), mọi link giữ nguyên bộ lọc hiện tại. Khi có nút nổi ở góc dưới phải (trợ lý), dùng `at-pagination--start` để nút trang không bị che.
+4. **Phân trang** ([Pagination](/components/pagination/)) dưới bảng, căn phải (mặc định), mọi link giữ nguyên bộ lọc hiện tại. Trang đã tự chừa chỗ cho nút trợ lý (`at-chat__launcher`). Chỉ khi có nút nổi của bên thứ ba ở góc dưới phải (ví dụ khung hỗ trợ) mới dùng `at-pagination--start` để nút trang không bị che.
 
 Khi không có kết quả, bảng được thay bằng trạng thái trống có lối ra (xem [Empty states](/ui-patterns/empty-states/)).
 

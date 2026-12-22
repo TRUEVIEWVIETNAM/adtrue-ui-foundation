@@ -1,5 +1,6 @@
 import { emit, generated, isLocked, setInputValue, type Behavior } from "../core";
 import { spriteUrl } from "../overlay";
+import { isVi, langOf } from "../lang";
 
 const icon = (n: string) => `<svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="${spriteUrl()}#at-icon-${n}"/></svg>`;
 const decimals = (n: string) => (n.includes(".") ? n.split(".")[1].length : 0);
@@ -11,7 +12,7 @@ export const numberInput: Behavior = {
   attach(el) {
     const input = el.querySelector<HTMLInputElement>(".at-number-input__control");
     if (!input) return;
-    const vi = (el.closest("[lang]")?.getAttribute("lang") ?? "vi").startsWith("vi");
+    const vi = isVi(langOf(el));
     const steps = generated(document.createElement("div"));
     steps.className = "at-number-input__steps";
     const make = (dir: 1 | -1) => {

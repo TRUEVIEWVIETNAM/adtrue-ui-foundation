@@ -2,9 +2,10 @@ import { controllers, emit, generated, isLocked, type Behavior } from "../core";
 import { Calendar, formatDate, fromISO, parseDate, strings, toISO } from "../calendar";
 import { restoreFocus } from "../focus";
 import { clickFromLabel, float, onOutside, spriteUrl } from "../overlay";
+import { isVi, langOf } from "../lang";
 
 /** Lang for date formatting: nearest [lang], defaulting to vi. */
-export const langOf = (el: Element) => el.closest("[lang]")?.getAttribute("lang") || "vi";
+export { langOf };
 
 /** How a picker shows and reads its value: ISO for the form, display text for people. */
 export interface ValueCodec<T> {
@@ -19,7 +20,7 @@ export interface ValueCodec<T> {
 
 export const dateCodec: ValueCodec<Date> = {
   native: "date",
-  placeholder: (lang) => (lang.startsWith("vi") ? "dd/mm/yyyy" : "yyyy-mm-dd"),
+  placeholder: (lang) => (isVi(lang) ? "dd/mm/yyyy" : "yyyy-mm-dd"),
   fromISO,
   toISO,
   format: formatDate,

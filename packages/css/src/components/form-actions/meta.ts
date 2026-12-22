@@ -13,19 +13,21 @@ export default defineComponent({
   "use": {
     "vi": [
       "Nút Lưu / Huỷ cuối form",
-      "Form dài trên điện thoại (tạo lịch, duyệt lịch): dùng at-form-actions--sticky để nút Lưu luôn trong tầm tay"
+      "Form dài trên điện thoại (tạo lịch, duyệt lịch): dùng at-form-actions--sticky để nút Lưu luôn trong tầm tay",
+      "Form dài gồm nhiều at-card trên nền trang (cài đặt, cấu hình hệ thống): thêm at-form-actions--card để thanh nút trông như một thẻ"
     ],
     "en": [
       "Save / Cancel at the end of a form",
-      "Long forms on phones (create or approve a schedule): at-form-actions--sticky keeps Save in reach"
+      "Long forms on phones (create or approve a schedule): at-form-actions--sticky keeps Save in reach",
+      "A long form made of several at-cards on the page background (settings, system configuration): add at-form-actions--card so the bar looks like one of the cards"
     ]
   },
   "avoid": {
     "vi": [
-      "Nút trong card hoặc hộp thoại (dùng at-card__footer, at-dialog__footer)"
+      "Nút trong card hoặc hộp thoại (dùng at-card__footer, at-dialog__footer; ở đó không dùng at-form-actions--card vì đã có khung)"
     ],
     "en": [
-      "Buttons of a card or dialog (use at-card__footer, at-dialog__footer)"
+      "Buttons of a card or dialog (use at-card__footer, at-dialog__footer; never at-form-actions--card there, they already have a frame)"
     ]
   },
   "root": "at-form-actions",
@@ -38,7 +40,8 @@ export default defineComponent({
   "elements": [],
   "aria": [],
   "modifiers": [
-    "sticky"
+    "sticky",
+    "card"
   ],
   "stateExemptions": [{ "id": "disabled", "reason": {"vi": "Chỉ là hàng nút cuối form; trạng thái nằm trên từng nút.", "en": "Only the button row that ends a form; states live on each button."} },{ "id": "readonly", "reason": {"vi": "Chỉ là hàng nút cuối form; trạng thái nằm trên từng nút.", "en": "Only the button row that ends a form; states live on each button."} },{ "id": "invalid", "reason": {"vi": "Chỉ là hàng nút cuối form; trạng thái nằm trên từng nút.", "en": "Only the button row that ends a form; states live on each button."} }],
   "states": [],
@@ -66,6 +69,14 @@ export default defineComponent({
         "en": "Sticky in a long form"
       },
       "file": "states.html"
+    },
+    {
+      "id": "cards",
+      "title": {
+        "vi": "Form dài nhiều thẻ",
+        "en": "Long form of cards"
+      },
+      "file": "cards.html"
     },
     {
       "id": "longtext",

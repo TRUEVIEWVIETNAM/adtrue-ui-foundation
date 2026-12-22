@@ -20,7 +20,7 @@ export default defineComponent({
   "a11y": [
     "The pencil is named with the field and the value (\"Sửa Tên playlist: Khuyến mãi Tết\"); the input is named with the field.",
     "Opening moves focus into the input with the text selected; Enter saves, Esc or Cancel restores the old value and returns focus to the pencil.",
-    "A polite live region says \"Đã lưu\" after a save (\"Saved\" when the nearest lang is not Vietnamese); an error sets aria-invalid, is linked with aria-describedby and is role=\"alert\", so it is read when it appears."
+    "A polite live region says \"Đã lưu\" after a save (\"Saved\" when the nearest lang is not Vietnamese; data-at-saved-text sets another text, e.g. for a Japanese page); an error sets aria-invalid, is linked with aria-describedby and is role=\"alert\", so it is read when it appears."
   ],
   "elements": ["value", "edit", "form", "error"],
   "modifiers": [],

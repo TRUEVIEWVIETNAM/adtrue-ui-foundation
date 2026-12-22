@@ -13,10 +13,12 @@ export default defineComponent({
   },
   "use": {
     "vi": [
-      "Nhóm màn hình theo vùng, thư mục media"
+      "Nhóm màn hình theo vùng, thư mục media",
+      "Tick đúng một nút ở bất kỳ cấp nào: cả tầng, gồm cả màn hình thêm sau (data-at-tree-check=\"node\")"
     ],
     "en": [
-      "Screen groups by region, media folders"
+      "Screen groups by region, media folders",
+      "Ticking one node at any level: a whole floor, with the screens added to it later (data-at-tree-check=\"node\")"
     ]
   },
   "avoid": {
@@ -36,6 +38,7 @@ export default defineComponent({
   "a11y": [
     "With JS: role=tree/treeitem/group, aria-expanded, aria-level; Arrow keys move, Right/Left expand/collapse.",
     "data-at-tree-check: rows carry aria-checked (true / false / mixed), Space ticks the focused row; the checkboxes leave the tab order and the accessibility tree (the tree is one tab stop). Put a group's checkbox before its <details>, not inside the summary, and give it an aria-label.",
+    "data-at-tree-check=\"node\": every node (groups too) has a checkbox with the tree's one name and a value of its own; a tick picks that node, with whatever is added under it later. Its descendants show as included (data-at-included, set by JS: ticked, disabled, not sent; aria-checked=true, aria-disabled=true). Nothing rolls up and no row is mixed. Without JS people can tick a node and its descendants: the server drops the descendants of a ticked node.",
     "data-at-tree-select=\"single\": rows with data-value carry aria-selected; click, Enter or Space picks one and at:change reports its data-value.",
     "Row actions (at-tree__actions) show on hover and keyboard focus, and always on touch screens; each icon button needs an aria-label that names the row."
   ],
@@ -56,6 +59,11 @@ export default defineComponent({
         "aria-label|aria-labelledby"
       ],
       "message": "tree needs a name"
+    },
+    {
+      "selector": ".at-tree[data-at-tree-check=\"node\"] .at-tree__check",
+      "requires": ["name", "value"],
+      "message": "in a data-at-tree-check=\"node\" tree every checkbox, a group's too, is a choice of its own"
     }
   ],
   "behavior": "tree",
@@ -101,6 +109,14 @@ export default defineComponent({
         "en": "Checks and row actions"
       },
       "file": "check.html"
+    },
+    {
+      "id": "node",
+      "title": {
+        "vi": "Chọn đúng một nút",
+        "en": "Pick a node"
+      },
+      "file": "node.html"
     },
     {
       "id": "select",

@@ -1,5 +1,6 @@
 import { generated, type Behavior } from "../core";
 import { nextId } from "../listbox";
+import { isVi, langOf } from "../lang";
 
 /**
  * Spoiler over <details>: without JS the content hides behind "Xem thêm"; with JS the first max-height pixels show,
@@ -14,7 +15,7 @@ export const spoiler: Behavior = {
     const summary = child("at-spoiler__control");
     const content = child("at-spoiler__content");
     if (!summary || !content) return;
-    const vi = (el.closest("[lang]")?.getAttribute("lang") ?? "vi").startsWith("vi");
+    const vi = isVi(langOf(el));
     const max = Number(el.getAttribute("data-max-height")) || 120;
     const showLabel = summary.textContent?.trim() || (vi ? "Xem thêm" : "Show more");
     const hideLabel = el.getAttribute("data-hide-label") || (vi ? "Thu gọn" : "Hide");

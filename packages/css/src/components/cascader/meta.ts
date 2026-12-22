@@ -10,8 +10,8 @@ export default defineComponent({
     "en": ["An advertiser's industry → group → type", "Province → building when creating a screen"]
   },
   "avoid": {
-    "vi": ["Chọn nhiều mục (dùng tree-select)", "Chỉ một tầng (dùng select hoặc combobox)", "Người dùng biết tên mục cuối và muốn gõ thẳng (dùng combobox có nhóm)"],
-    "en": ["Picking several items (use tree-select)", "A single level (use select or combobox)", "Users know the leaf's name and want to type it (use a combobox with groups)"]
+    "vi": ["Chọn nhiều mục (dùng tree-select)", "Chọn được cả nút giữa, không chỉ mục cuối (dùng tree-select với data-at-tree-select=\"single\")", "Chỉ một tầng (dùng select hoặc combobox)", "Người dùng biết tên mục cuối và muốn gõ thẳng (dùng combobox có nhóm)"],
+    "en": ["Picking several items (use tree-select)", "Any node can be the pick, not only a leaf (use tree-select with data-at-tree-select=\"single\")", "A single level (use select or combobox)", "Users know the leaf's name and want to type it (use a combobox with groups)"]
   },
   "root": "at-cascader",
   "refs": { "ant": "Cascader", "carbon": "—", "mantine": "—" },

@@ -14,6 +14,7 @@ A surface block with a 1px border, 8px radius and subtle contact shadow (--at-sh
 ## Use when
 
 - Group related content under a title
+- The danger zone of a settings page (at-card--danger): actions that cannot be undone, after the form and its save bar, outside every form
 
 ## Do not use when
 
@@ -68,6 +69,30 @@ A surface block with a 1px border, 8px radius and subtle contact shadow (--at-sh
     </div>
   </div>
 </section>
+```
+
+### Danger zone
+
+```html
+<section class="at-card at-card--flush at-card--danger" aria-labelledby="cd-dz-t">
+  <header class="at-card__header"><h2 class="at-card__title" id="cd-dz-t">Vùng nguy hiểm</h2></header>
+  <ul class="at-list" aria-labelledby="cd-dz-t">
+    <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Xoá nhật ký gọi playlist</span><span class="at-list__meta">Chạy riêng, không hoàn tác</span></div><div class="at-list__actions"><a class="at-btn at-btn--outline at-btn--danger" href="#" data-at-dialog-open="cd-dz-logs" aria-haspopup="dialog">Xoá nhật ký</a></div></li>
+    <li class="at-list__item"><div class="at-list__body"><span class="at-list__title">Đặt lại cấu hình màn hình</span><span class="at-list__meta">43 màn hình về giá trị mặc định, không hoàn tác</span></div><div class="at-list__actions"><a class="at-btn at-btn--outline at-btn--danger" href="#" data-at-dialog-open="cd-dz-reset" aria-haspopup="dialog">Đặt lại cấu hình</a></div></li>
+  </ul>
+</section>
+<dialog class="at-dialog at-dialog--sm at-confirm" id="cd-dz-logs" role="alertdialog" aria-labelledby="cd-dz-logs-t" aria-describedby="cd-dz-logs-d">
+  <div class="at-confirm__icon"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg></div>
+  <h2 class="at-confirm__title" id="cd-dz-logs-t">Xoá nhật ký gọi playlist?</h2>
+  <p class="at-confirm__text" id="cd-dz-logs-d">Mọi lượt gọi playlist đã ghi sẽ mất khỏi báo cáo. Không thể hoàn tác.</p>
+  <div class="at-confirm__actions"><button class="at-btn" type="button" data-at-dialog-close autofocus>Huỷ</button><button class="at-btn at-btn--filled at-btn--danger" type="button">Xoá nhật ký</button></div>
+</dialog>
+<dialog class="at-dialog at-dialog--sm at-confirm" id="cd-dz-reset" role="alertdialog" aria-labelledby="cd-dz-reset-t" aria-describedby="cd-dz-reset-d">
+  <div class="at-confirm__icon"><svg class="at-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-alert-triangle"/></svg></div>
+  <h2 class="at-confirm__title" id="cd-dz-reset-t">Đặt lại cấu hình của 43 màn hình?</h2>
+  <p class="at-confirm__text" id="cd-dz-reset-d">Cấu hình riêng của từng màn hình sẽ mất. Không thể hoàn tác.</p>
+  <div class="at-confirm__actions"><button class="at-btn" type="button" data-at-dialog-close autofocus>Huỷ</button><button class="at-btn at-btn--filled at-btn--danger" type="button">Đặt lại cấu hình</button></div>
+</dialog>
 ```
 
 ## React
@@ -170,6 +195,28 @@ export default function Example() {
 }
 ```
 
+### Danger zone (React)
+
+```tsx
+import { Card, CardHeader, CardTitle, Confirm, DialogTrigger, List, ListActions, ListBody, ListItem, ListMeta, ListTitle } from "@adtrue/react";
+
+export default function Example() {
+  return (
+    <>
+      <Card flush danger aria-labelledby="cd-dz-t">
+        <CardHeader><CardTitle id="cd-dz-t">Vùng nguy hiểm</CardTitle></CardHeader>
+        <List aria-labelledby="cd-dz-t">
+          <ListItem><ListBody><ListTitle>Xoá nhật ký gọi playlist</ListTitle><ListMeta>Chạy riêng, không hoàn tác</ListMeta></ListBody><ListActions><DialogTrigger target="cd-dz-logs" asChild variant="outline" color="danger"><a href="#">Xoá nhật ký</a></DialogTrigger></ListActions></ListItem>
+          <ListItem><ListBody><ListTitle>Đặt lại cấu hình màn hình</ListTitle><ListMeta>43 màn hình về giá trị mặc định, không hoàn tác</ListMeta></ListBody><ListActions><DialogTrigger target="cd-dz-reset" asChild variant="outline" color="danger"><a href="#">Đặt lại cấu hình</a></DialogTrigger></ListActions></ListItem>
+        </List>
+      </Card>
+      <Confirm id="cd-dz-logs" title="Xoá nhật ký gọi playlist?" description="Mọi lượt gọi playlist đã ghi sẽ mất khỏi báo cáo. Không thể hoàn tác." confirmLabel="Xoá nhật ký" />
+      <Confirm id="cd-dz-reset" title="Đặt lại cấu hình của 43 màn hình?" description="Cấu hình riêng của từng màn hình sẽ mất. Không thể hoàn tác." confirmLabel="Đặt lại cấu hình" />
+    </>
+  );
+}
+```
+
 ### Props of `Card`
 
 | Prop | Type | Required | Description |
@@ -177,6 +224,7 @@ export default function Example() {
 | `flush` | `boolean` | no | No padding (for a table inside). |
 | `shadow` | `boolean` | no | Stronger elevation (--at-shadow-sm). |
 | `flat` | `boolean` | no | Disable the default resting contact shadow (--at-shadow-xs). |
+| `danger` | `boolean` | no | Danger border, for the danger zone of a settings page (actions that cannot be undone). |
 | `as` | `"section" \| "div" \| "article" \| "a"` | no | "a" makes the whole card a link (with href): not underlined, with a hover and focus ring. |
 | `href` | `string` | no |  |
 
@@ -184,7 +232,7 @@ Also accepts: `HTMLAttributes<HTMLElement>` (passed to the underlying element).
 
 ## Variants
 
-- Modifiers: `at-card--flush`, `at-card--shadow`, `at-card--flat`
+- Modifiers: `at-card--flush`, `at-card--shadow`, `at-card--flat`, `at-card--danger`
 - Elements: `at-card__header`, `at-card__title`, `at-card__actions`, `at-card__link`, `at-card__body`, `at-card__footer`
 
 ## States

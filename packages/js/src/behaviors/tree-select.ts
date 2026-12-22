@@ -3,15 +3,19 @@ import { emptyNote } from "../filter";
 import { float, onOutside, spriteUrl } from "../overlay";
 import { restoreFocus } from "../focus";
 import { fold } from "../text";
+import { isCovered, UNDER_PICK, underTicked } from "./tree";
 
 let seq = 0;
 const MORE_AFTER = 3;
+const PATH = " › ";
 
 /**
  * Tree select (spec 2026-12-17-components-3b-design.md §1). The server renders a checkbox tree (data-at-tree-check)
  * inside .at-tree-select__content and a hidden control (data-at-js-only). With JS the content becomes a popup under the
  * control, the ticked rows show as tags, and the search filters the tree. The tree behavior keeps its own keys and
  * roll-up; this one never changes tree.ts and re-attaches it when the tree's rows are replaced (remote search).
+ * With data-at-tree-check="node" on the tree each ticked node is one pick; data-at-tree-select="single" holds a radio
+ * tree and one pick, shown as its path in the trigger (spec 2026-12-21-cloud-feedback-batch4-design.md, 94 and 95).
  */
 export const treeSelect: Behavior = {
   name: "tree-select",
@@ -22,9 +26,18 @@ export const treeSelect: Behavior = {
     const content = el.querySelector<HTMLElement>(":scope > .at-tree-select__content");
     const tree = content?.querySelector<HTMLElement>(".at-tree");
     if (!control || !trigger || !content || !tree) return;
-    const tags = control.querySelector<HTMLElement>(".at-tree-select__tags") ?? control.insertBefore(generated(document.createElement("span")), trigger);
+    const single = el.getAttribute("data-at-tree-select") === "single";
+    const nodeMode = tree.getAttribute("data-at-tree-check") === "node";
+    const tags = control.querySelector<HTMLElement>(".at-tree-select__tags") ?? generated(document.createElement("span"));
     tags.classList.add("at-tree-select__tags");
+    if (!single && !tags.isConnected) control.insertBefore(tags, trigger);
     const placeholder = trigger.querySelector<HTMLElement>(".at-tree-select__placeholder");
+    // One pick: its path is text in the trigger.
+    const shown = single ? (trigger.querySelector<HTMLElement>(".at-tree-select__value") ?? generated(document.createElement("span"))) : null;
+    if (shown && !shown.isConnected) {
+      shown.className = "at-tree-select__value";
+      trigger.insertBefore(shown, placeholder?.nextSibling ?? trigger.firstChild);
+    }
     const search = content.querySelector<HTMLInputElement>(".at-tree-select__search");
     const jsOnly = [...el.querySelectorAll<HTMLElement>("[data-at-js-only][hidden]")].filter((n) => !tree.contains(n));
     jsOnly.forEach((n) => (n.hidden = false));
@@ -55,18 +68,71 @@ export const treeSelect: Behavior = {
       c.querySelectorAll(".at-tree__count, .at-tree__actions, .at-tree__check").forEach((n) => n.remove());
       return (c.textContent ?? "").replace(/\s+/g, " ").trim();
     };
-    const leafBoxes = () => [...tree.querySelectorAll<HTMLInputElement>(".at-tree__leaf > .at-tree__check")];
-    let fieldName = leafBoxes().find((c) => c.name)?.name ?? "";
-    /** value → label of every picked leaf, in the order picked; survives the tree being replaced. */
+    /** Every box that stands for a value: the leaves, or every node when a node is a pick of its own. */
+    const valueBoxes = () => [...tree.querySelectorAll<HTMLInputElement>(single || nodeMode ? ".at-tree__check" : ".at-tree__leaf > .at-tree__check")];
+    /** Those that can count now: not the ones an ancestor's tick already includes. */
+    const pickBoxes = () => (nodeMode ? valueBoxes().filter((c) => !isCovered(c)) : valueBoxes());
+    const rowText = (li: Element) => textOf(li.querySelector(":scope > .at-tree__leaf, :scope > .at-tree__group > .at-tree__label"));
+    /** The node's own label; for one pick its path, "Media › 2026 › Tết". */
+    const labelOf = (c: HTMLInputElement) => {
+      const path: string[] = [];
+      for (let li = c.closest(".at-tree__item"); li && tree.contains(li); li = single ? (li.parentElement?.closest(".at-tree__item") ?? null) : null) path.unshift(rowText(li));
+      return path.join(PATH);
+    };
+    let fieldName = valueBoxes().find((c) => c.name)?.name ?? "";
+    /** value → label of every pick, in the order picked; survives the tree being replaced. */
     const picked = new Map<string, string>();
-    const readTree = () => {
-      for (const c of leafBoxes()) {
-        fieldName ||= c.name;
-        if (c.checked) picked.set(c.value, textOf(c.parentElement));
-        else picked.delete(c.value);
+    /**
+     * Node mode: value → the values of its ancestors, learnt from every tree shown so far. Search results may come
+     * without their ancestors; a pick and its descendant must still never be sent together.
+     */
+    const above = new Map<string, string[]>();
+    const learn = () => {
+      if (!nodeMode) return;
+      for (const c of valueBoxes()) {
+        const list: string[] = [];
+        for (let li = c.closest(".at-tree__item")?.parentElement?.closest(".at-tree__item"); li && tree.contains(li); li = li.parentElement?.closest(".at-tree__item")) {
+          const own = li.querySelector<HTMLInputElement>(":scope > .at-tree__check");
+          if (own) list.push(own.value);
+        }
+        if (list.length >= (above.get(c.value)?.length ?? 0)) above.set(c.value, list);
       }
     };
+    const underPick = (value: string) => !!above.get(value)?.some((a) => picked.has(a));
+    const dropCovered = () => [...picked.keys()].filter(underPick).forEach((v) => picked.delete(v));
+    /** Mark results whose picked ancestor is not above them in the rows; true when a mark changed. */
+    const markUnderPick = () => {
+      let changed = false;
+      if (nodeMode)
+        for (const c of valueBoxes()) {
+          const on = underPick(c.value) && !underTicked(c);
+          if (on === c.hasAttribute(UNDER_PICK)) continue;
+          c.toggleAttribute(UNDER_PICK, on);
+          changed = true;
+        }
+      return changed;
+    };
+    const readTree = () => {
+      learn();
+      const boxes = pickBoxes();
+      fieldName ||= boxes.find((c) => c.name)?.name ?? "";
+      if (single) {
+        // Nothing ticked: the pick may be a node the tree does not hold now (remote search).
+        const c = boxes.find((x) => x.checked);
+        if (c) picked.clear();
+        else for (const x of boxes) picked.delete(x.value);
+        if (c) picked.set(c.value, labelOf(c));
+        return;
+      }
+      const can = new Set(boxes);
+      for (const c of valueBoxes()) {
+        if (c.checked && can.has(c)) picked.set(c.value, labelOf(c));
+        else picked.delete(c.value);
+      }
+      dropCovered();
+    };
     readTree();
+    const initial = new Map(picked);
     const kept = generated(document.createElement("span"));
     kept.hidden = true;
     control.append(kept);
@@ -76,6 +142,10 @@ export const treeSelect: Behavior = {
     const collect = (): Tag[] => {
       const out: Tag[] = [];
       const inTree = new Set<string>();
+      if (nodeMode) {
+        for (const c of valueBoxes()) inTree.add(c.value);
+        for (const c of pickBoxes()) if (c.checked) out.push({ label: labelOf(c), drop: () => c.click() });
+      }
       const walk = (list: Element) => {
         for (const li of list.querySelectorAll<HTMLElement>(":scope > .at-tree__item")) {
           const leafBox = li.querySelector<HTMLInputElement>(":scope > .at-tree__leaf > .at-tree__check");
@@ -94,14 +164,15 @@ export const treeSelect: Behavior = {
           } else if (kids) walk(kids);
         }
       };
-      walk(tree);
+      if (!nodeMode) walk(tree);
       for (const [value, label] of picked)
         if (!inTree.has(value))
           out.push({
             label,
             drop: () => {
               picked.delete(value);
-              render();
+              if (markUnderPick()) resync();
+              else render();
               changed();
             },
           });
@@ -109,6 +180,24 @@ export const treeSelect: Behavior = {
     };
     let current: Tag[] = [];
     const render = () => {
+      if (shown) {
+        const label = [...picked.values()][0] ?? "";
+        // The ancestors are cut first when the path is too long: the picked node's own name matters most.
+        const cut = label.lastIndexOf(PATH);
+        const part = (cls: string, text: string) => {
+          const s = document.createElement("span");
+          s.className = `at-tree-select__${cls}`;
+          s.textContent = text;
+          return s;
+        };
+        shown.replaceChildren(...(cut < 0 ? [] : [part("path", label.slice(0, cut + PATH.length))]), part("name", label.slice(cut < 0 ? 0 : cut + PATH.length)));
+        shown.title = label;
+        shown.hidden = picked.size === 0;
+        summary.textContent = label;
+        if (placeholder) placeholder.hidden = picked.size > 0;
+        keepOutside();
+        return;
+      }
       current = collect();
       const sprite = spriteUrl();
       const ro = locked();
@@ -141,8 +230,11 @@ export const treeSelect: Behavior = {
       }
       if (placeholder) placeholder.hidden = current.length > 0;
       summary.textContent = current.map((t) => t.label).join(", ");
-      // Picks the tree no longer shows still submit with the form.
-      const inTree = new Set(leafBoxes().map((c) => c.value));
+      keepOutside();
+    };
+    /** Picks the tree no longer shows still submit with the form. */
+    const keepOutside = () => {
+      const inTree = new Set(valueBoxes().map((c) => c.value));
       kept.replaceChildren(
         ...[...picked.keys()]
           .filter((v) => !inTree.has(v) && fieldName)
@@ -155,14 +247,15 @@ export const treeSelect: Behavior = {
           }),
       );
     };
-    const changed = () => emit(el, "at:change", { value: [...picked.keys()] });
+    const changed = () => emit(el, "at:change", { value: single ? ([...picked.keys()][0] ?? "") : [...picked.keys()] });
 
     /* ---- the tree behavior's own at:change becomes ours, with picks outside the tree included ---- */
     const onTreeChange = (e: Event) => {
       if (e.target === el) return;
       e.stopPropagation();
       readTree();
-      render();
+      if (markUnderPick()) resync();
+      else render();
       changed();
     };
     el.addEventListener("at:change", onTreeChange, true);
@@ -275,6 +368,21 @@ export const treeSelect: Behavior = {
         current[current.length - 1].drop();
       }
     };
+    // A pick by the person closes the popup (also the node already picked, which changes nothing); setValue does not come here.
+    const onPick = (e: Event) => {
+      if (single && (e.target as Element).matches(".at-tree__check")) setOpen(false, true);
+    };
+    // A form reset puts the boxes back after the event: show the first picks again.
+    const form = el.closest("form");
+    const onReset = () =>
+      setTimeout(() => {
+        picked.clear();
+        initial.forEach((label, value) => picked.set(value, label));
+        // Not the boxes' own defaults: replaced rows (remote search) carry none.
+        resync();
+      });
+    tree.addEventListener("click", onPick);
+    form?.addEventListener("reset", onReset);
     trigger.addEventListener("click", onTriggerClick);
     trigger.addEventListener("keydown", onTriggerKey);
     control.addEventListener("click", onControlClick);
@@ -285,8 +393,12 @@ export const treeSelect: Behavior = {
     let syncing = false;
     const resync = () => {
       syncing = true;
-      for (const c of leafBoxes()) c.checked = picked.has(c.value);
+      // Detach first: a node tree unlocks (and unticks) the boxes it had included.
       destroy(tree);
+      learn();
+      dropCovered();
+      for (const c of valueBoxes()) c.checked = picked.has(c.value);
+      markUnderPick();
       init(tree);
       if (search?.value && !remote()) filter(search.value);
       render();
@@ -302,11 +414,13 @@ export const treeSelect: Behavior = {
     controllers.set(el, {
       setOpen: (o) => setOpen(o),
       setValue(v) {
-        const want = Array.isArray(v) ? v.map(String) : [];
+        const boxes = new Map(valueBoxes().map((c) => [c.value, c]));
+        // One pick: "" is a node of its own ("Mọi thư mục") when the tree has it, else no pick.
+        const one = v == null || (v === "" && !boxes.has("")) ? [] : [String(v)];
+        const want = single ? one : Array.isArray(v) ? v.map(String) : [];
         const labels = new Map(picked);
         picked.clear();
-        const boxes = new Map(leafBoxes().map((c) => [c.value, c]));
-        for (const value of want) picked.set(value, boxes.has(value) ? textOf(boxes.get(value)!.parentElement) : (labels.get(value) ?? value));
+        for (const value of want) picked.set(value, boxes.has(value) ? labelOf(boxes.get(value)!) : (labels.get(value) ?? value));
         resync();
       },
     });
@@ -315,6 +429,8 @@ export const treeSelect: Behavior = {
       observer.disconnect();
       setOpen(false);
       el.removeEventListener("at:change", onTreeChange, true);
+      tree.removeEventListener("click", onPick);
+      form?.removeEventListener("reset", onReset);
       trigger.removeEventListener("click", onTriggerClick);
       trigger.removeEventListener("keydown", onTriggerKey);
       control.removeEventListener("click", onControlClick);
@@ -323,6 +439,13 @@ export const treeSelect: Behavior = {
       if (!hadTabindex) content.removeAttribute("tabindex");
       search?.removeEventListener("input", onSearch);
       tags.replaceChildren();
+      valueBoxes().forEach((c) => c.removeAttribute(UNDER_PICK));
+      if (shown?.hasAttribute("data-at-generated")) shown.remove();
+      else if (shown) {
+        shown.textContent = "";
+        shown.hidden = false;
+        shown.removeAttribute("title");
+      }
       kept.remove();
       summary.remove();
       if (label && hadLabelledBy === null) trigger.removeAttribute("aria-labelledby");

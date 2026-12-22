@@ -2,13 +2,14 @@ import { controllers, emit, type Behavior } from "../core";
 import { pickerPopover } from "../picker";
 import { spriteUrl } from "../overlay";
 import { langOf, splitInput, type ValueCodec } from "./datepicker";
+import { isVi } from "../lang";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const make = (y: number, m: number) => (m >= 1 && m <= 12 && y >= 1000 ? `${y}-${pad(m)}` : null);
 
 export const monthCodec: ValueCodec<string> = {
   native: "month",
-  placeholder: (lang) => (lang.startsWith("vi") ? "mm/yyyy" : "yyyy-mm"),
+  placeholder: (lang) => (isVi(lang) ? "mm/yyyy" : "yyyy-mm"),
   fromISO: (s) => {
     const m = /^(\d{4})-(\d{2})$/.exec(s);
     return m ? make(+m[1], +m[2]) : null;
@@ -17,12 +18,12 @@ export const monthCodec: ValueCodec<string> = {
   format: (v, lang) => {
     if (!v) return "";
     const [y, m] = v.split("-");
-    return lang.startsWith("vi") ? `${m}/${y}` : v;
+    return isVi(lang) ? `${m}/${y}` : v;
   },
   parse: (text, lang) => {
     const t = text.trim();
     const vi = /^(\d{1,2})\/(\d{4})$/.exec(t);
-    if (lang.startsWith("vi") && vi) return make(+vi[2], +vi[1]);
+    if (isVi(lang) && vi) return make(+vi[2], +vi[1]);
     const iso = /^(\d{4})-(\d{1,2})$/.exec(t);
     return iso ? make(+iso[1], +iso[2]) : null;
   },
@@ -36,7 +37,7 @@ export const monthpicker: Behavior = {
     const input = el.querySelector<HTMLInputElement>(".at-monthpicker__input");
     if (!input) return;
     const lang = langOf(el);
-    const vi = lang.startsWith("vi");
+    const vi = isVi(lang);
     const changed = (v: string | null) => emit(el, "at:change", { value: v ?? "" });
     const value = splitInput(input, lang, monthCodec, changed);
     const names = Array.from({ length: 12 }, (_, i) => (vi ? `Tháng ${i + 1}` : new Date(2000, i, 1).toLocaleString(lang, { month: "short" })));

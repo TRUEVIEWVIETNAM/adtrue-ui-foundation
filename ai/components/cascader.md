@@ -17,6 +17,7 @@ Pick one leaf of a fixed, deep tree, one level per column, opening to the right.
 ## Do not use when
 
 - Picking several items (use tree-select)
+- Any node can be the pick, not only a leaf (use tree-select with data-at-tree-select="single")
 - A single level (use select or combobox)
 - Users know the leaf's name and want to type it (use a combobox with groups)
 

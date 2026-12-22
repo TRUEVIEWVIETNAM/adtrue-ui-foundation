@@ -2,6 +2,7 @@ import { controllers, emit, type Behavior } from "../core";
 import { Calendar, fromISO, strings, toISO } from "../calendar";
 import { pickerPopover } from "../picker";
 import { langOf, splitInput, type ValueCodec } from "./datepicker";
+import { isVi } from "../lang";
 
 const pad = (n: number | string) => String(n).padStart(2, "0");
 /** yyyy-mm-ddTHH:mm from parts, or null when the date or time does not exist. */
@@ -12,7 +13,7 @@ const make = (y: number, m: number, d: number, h: number, min: number) => {
 
 export const dateTimeCodec: ValueCodec<string> = {
   native: "datetime-local",
-  placeholder: (lang) => (lang.startsWith("vi") ? "dd/mm/yyyy hh:mm" : "yyyy-mm-dd hh:mm"),
+  placeholder: (lang) => (isVi(lang) ? "dd/mm/yyyy hh:mm" : "yyyy-mm-dd hh:mm"),
   fromISO: (s) => {
     const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(s);
     return m ? make(+m[1], +m[2], +m[3], +m[4], +m[5]) : null;
@@ -22,12 +23,12 @@ export const dateTimeCodec: ValueCodec<string> = {
     if (!v) return "";
     const [date, time] = v.split("T");
     const [y, m, d] = date.split("-");
-    return lang.startsWith("vi") ? `${d}/${m}/${y} ${time}` : `${date} ${time}`;
+    return isVi(lang) ? `${d}/${m}/${y} ${time}` : `${date} ${time}`;
   },
   parse: (text, lang) => {
     const t = text.trim();
     const vi = /^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})$/.exec(t);
-    if (lang.startsWith("vi") && vi) return make(+vi[3], +vi[2], +vi[1], +vi[4], +vi[5]);
+    if (isVi(lang) && vi) return make(+vi[3], +vi[2], +vi[1], +vi[4], +vi[5]);
     const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})$/.exec(t);
     return iso ? make(+iso[1], +iso[2], +iso[3], +iso[4], +iso[5]) : null;
   },
@@ -41,7 +42,7 @@ export const datetimepicker: Behavior = {
     const input = el.querySelector<HTMLInputElement>(".at-datetimepicker__input");
     if (!input) return;
     const lang = langOf(el);
-    const vi = lang.startsWith("vi");
+    const vi = isVi(lang);
     const s = strings(lang);
     const changed = (v: string | null) => emit(el, "at:change", { value: v ?? "" });
     const value = splitInput(input, lang, dateTimeCodec, changed);

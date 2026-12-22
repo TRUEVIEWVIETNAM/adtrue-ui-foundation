@@ -31,6 +31,8 @@ export interface InlineEditProps extends Omit<HTMLAttributes<HTMLDivElement>, "o
   errorId?: string;
   /** Save button busy (aria-busy); renders the form open. */
   loading?: boolean;
+  /** What screen readers hear after a save (default "Đã lưu", or "Saved" when the nearest lang is not Vietnamese). */
+  savedText?: string;
   /** Props for the value text (at-inline-edit__value). */
   valueProps?: HTMLAttributes<HTMLSpanElement> & Record<`data-${string}`, string>;
 }
@@ -38,7 +40,7 @@ export interface InlineEditProps extends Omit<HTMLAttributes<HTMLDivElement>, "o
 const svg = (name: "pencil" | "check" | "x") => <Icon name={name} size={16} />;
 
 /** Edit one short text value in place (spec 2026-12-17-components-3b-design.md §4). Never inside another <form>. */
-export function InlineEdit({ value, label, editHref, formAction, name, onSave, maxLength, required, disabled, readOnly, draft, error: errorProp, errorId, loading, valueProps, className, ...rest }: InlineEditProps) {
+export function InlineEdit({ value, label, editHref, formAction, name, onSave, maxLength, required, disabled, readOnly, draft, error: errorProp, errorId, loading, savedText, valueProps, className, ...rest }: InlineEditProps) {
   const { ref, node } = useBehaviorNode<HTMLDivElement>();
   const autoId = useId();
   const errId = errorId ?? autoId;
@@ -73,7 +75,7 @@ export function InlineEdit({ value, label, editHref, formAction, name, onSave, m
   const editLabel = `Sửa ${label}: ${value}`;
   const openAtStart = draft !== undefined || errorProp !== undefined || loading;
   return (
-    <div ref={ref} className={cx("at-inline-edit", className)} data-at-inline-edit="" data-state={openAtStart ? "editing" : undefined} {...rest}>
+    <div ref={ref} className={cx("at-inline-edit", className)} data-at-inline-edit="" data-at-saved-text={savedText} data-state={openAtStart ? "editing" : undefined} {...rest}>
       {valueEl}
       {disabled || !editHref ? (
         <button className="at-icon-btn at-icon-btn--sm at-inline-edit__edit" type="button" disabled={disabled} aria-label={editLabel}>{svg("pencil")}</button>

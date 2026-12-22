@@ -33,6 +33,8 @@ async function capture(page: Page, url: string, width: number, act?: (p: Page) =
   await page.setViewportSize({ width, height: 900 });
   await page.goto(url);
   await page.waitForLoadState("load");
+  // On a slow machine Next hydrates after "load": wait until @adtrue/js has attached (the shell then carries its state).
+  await page.waitForFunction(() => [...document.querySelectorAll("[data-at-shell]")].every((s) => s.hasAttribute("data-state")));
   await page.mouse.move(width - 1, 899);
   if (act) await act(page);
   await page.evaluate(async () => {

@@ -401,9 +401,13 @@ describe("navigation variants", () => {
     expect(renderToStaticMarkup(<Metric label="Lỗi" value="3" />)).toBe('<div class="at-metric"><p class="at-metric__label">Lỗi</p><p class="at-metric__value">3</p></div>');
   });
 
+  it("Card danger", () => {
+    expect(renderToStaticMarkup(<Card danger flush />)).toBe('<section class="at-card at-card--flush at-card--danger"></section>');
+  });
   it("FormActions sticky", () => {
     expect(renderToStaticMarkup(<FormActions sticky />)).toBe('<div class="at-form-actions at-form-actions--sticky"></div>');
     expect(renderToStaticMarkup(<FormActions />)).toBe('<div class="at-form-actions"></div>');
+    expect(renderToStaticMarkup(<FormActions sticky card />)).toBe('<div class="at-form-actions at-form-actions--sticky at-form-actions--card"></div>');
   });
 
   it("Tabs flush adds at-tabs--flush", () => {
@@ -796,10 +800,12 @@ describe("InlineEdit (spec 2026-12-17-components-3b-design.md §4)", () => {
     expect(html).toContain('aria-label="Sửa Tên playlist: Khuyến mãi Tết"');
     expect(html).toMatch(/<form class="at-inline-edit__form"[^>]*hidden=""/);
     expect(html).toContain('aria-label="Tên playlist"');
+    expect(html).not.toContain("data-at-saved-text");
   });
   it("disabled: the pencil is a disabled button; readOnly: no pencil", () => {
     expect(renderToStaticMarkup(<InlineEdit value="A" label="Tên" editHref="/e" disabled />)).toMatch(/<button[^>]*at-inline-edit__edit[^>]*disabled=""/);
     expect(renderToStaticMarkup(<InlineEdit value="A" label="Tên" editHref="/e" readOnly />)).not.toContain("at-inline-edit__edit");
+    expect(renderToStaticMarkup(<InlineEdit value="A" label="Tên" editHref="/e" savedText="保存しました" />)).toContain('data-at-saved-text="保存しました"');
   });
 });
 
@@ -839,6 +845,22 @@ describe("TreeSelect (spec 2026-12-17-components-3b-design.md §1)", () => {
     expect(boxes).toHaveLength(3);
     for (const b of boxes) expect(b).toContain('disabled=""');
     expect(html.match(/<input type="hidden"[^>]*>/g)).toEqual(['<input type="hidden" name="s[]" value="b"/>']);
+  });
+  it("checkMode node: groups are choices of their own; read-only sends one value (94)", () => {
+    const html = renderToStaticMarkup(<TreeSelect id="t" name="s[]" label="M" items={items} checkMode="node" defaultValue={["hn"]} />);
+    expect(html).toContain('data-at-tree-check="node"');
+    expect(html).toMatch(/<input class="at-tree__check" type="checkbox" aria-label="Hà Nội"[^>]*name="s\[\]"[^>]*checked=""[^>]*value="hn"/);
+    const ro = renderToStaticMarkup(<TreeSelect id="t" name="s[]" label="M" items={items} checkMode="node" defaultValue={["hn", "a"]} readOnly />);
+    expect(ro.match(/<input type="hidden"[^>]*>/g)).toEqual(['<input type="hidden" name="s[]" value="hn"/>']);
+  });
+  it("single: radios with one name; read-only sends the picked node (95)", () => {
+    const html = renderToStaticMarkup(<TreeSelect single id="t" name="f" label="M" items={items} defaultValue="hn" />);
+    expect(html).toContain('data-at-tree-select="single"');
+    expect(html).toContain('data-at-tree-check="single"');
+    expect(html.match(/type="radio"/g)).toHaveLength(3);
+    expect(html.match(/checked=""/g)).toHaveLength(1);
+    const ro = renderToStaticMarkup(<TreeSelect single id="t" name="f" label="M" items={items} defaultValue="hn" readOnly />);
+    expect(ro.match(/<input type="hidden"[^>]*>/g)).toEqual(['<input type="hidden" name="f" value="hn"/>']);
   });
 });
 

@@ -2,6 +2,7 @@ import { generated } from "./core";
 import { restoreFocus, trapFocus } from "./focus";
 import { nextId } from "./listbox";
 import { spriteUrl } from "./overlay";
+import { isVi } from "./lang";
 
 export interface ConfirmOptions {
   title: string;
@@ -40,7 +41,7 @@ export function alert(opts: AlertOptions): Promise<void> {
 }
 
 function openDialog(opts: ConfirmOptions, withCancel: boolean): Promise<boolean> {
-  const vi = document.documentElement.lang.startsWith("vi");
+  const vi = isVi(document.documentElement.lang);
   const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const id = nextId("at-confirm");
   const dialog = generated(document.createElement("dialog"));

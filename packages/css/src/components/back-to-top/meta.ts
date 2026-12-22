@@ -10,8 +10,8 @@ export default defineComponent({
     "en": ["Pages longer than three screens: reports, settings, logs", "Long pages on phones, where there is no Home key"]
   },
   "avoid": {
-    "vi": ["Trang ngắn hơn hai màn hình", "Bên trong dialog, drawer hay vùng cuộn riêng", "Nút thao tác nổi khác (FloatButton): AdTRUE không dùng"],
-    "en": ["Pages shorter than two screens", "Inside a dialog, a drawer or its own scroll area", "Other floating action buttons (FloatButton): AdTRUE does not use them"]
+    "vi": ["Trang ngắn hơn hai màn hình", "Bên trong dialog, drawer hay vùng cuộn riêng", "Nút thao tác nổi khác (FloatButton): nút nổi duy nhất là at-chat__launcher của trợ lý, mỗi trang một nút; Back to top tự đứng trên nút đó"],
+    "en": ["Pages shorter than two screens", "Inside a dialog, a drawer or its own scroll area", "Other floating action buttons (FloatButton): the only floating button is the assistant's at-chat__launcher, one per page; back-to-top stands above it by itself"]
   },
   "root": "at-back-to-top",
   "refs": { "ant": "FloatButton.BackTop", "carbon": "—", "mantine": "—" },

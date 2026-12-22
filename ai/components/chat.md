@@ -12,7 +12,8 @@ The assistant conversation: header, message log, composer, note. As a page, or a
 ## Use when
 
 - The AI assistant page
-- An assistant panel docked on the right of any page
+- An assistant panel at the right of a page: in an app shell with a topbar, a topbar button opens at-shell__panel
+- An assistant that must stay in reach while scrolling, or a page without a topbar: at-chat__launcher opens a drawer; one per page
 
 ## Do not use when
 
@@ -173,6 +174,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "title">` (passed to the underl
 - The log follows new messages only while the reader is at the bottom; otherwise a "Tin mới" button appears.
 - While a message has data-state="streaming" the log is aria-busy="true" (set by the chat behavior), so the answer is announced once it is complete, not chunk by chunk.
 - The panel form lives in an at-drawer (focus trap, Esc closes, focus returns to the launcher).
+- Inside at-shell the end of the page scrolls clear of at-chat__launcher. A page without an app shell adds that room itself: padding-block-end: var(--at-shell-float-clearance) on its scrolling content (the variable exists while a launcher is shown).
 - MUST: `.at-chat__log` has `role`, `aria-label` — The log needs role="log" and a name. (AT-ARIA-01)
 
 ## Without JavaScript

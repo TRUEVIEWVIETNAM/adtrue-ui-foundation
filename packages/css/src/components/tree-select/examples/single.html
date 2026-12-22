@@ -1,0 +1,29 @@
+<form>
+  <div class="at-field">
+    <label class="at-field__label" for="ts-s">Thư mục</label>
+    <div class="at-tree-select" data-at-tree-select="single">
+      <div class="at-tree-select__control" data-at-js-only hidden>
+        <button class="at-tree-select__trigger" id="ts-s" type="button" role="combobox" aria-haspopup="tree" aria-expanded="false"><span class="at-tree-select__placeholder">Chọn thư mục</span><span class="at-tree-select__value"></span><svg class="at-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/adtrue-ui/icons/sprite.svg#at-icon-chevron-down"/></svg></button>
+      </div>
+      <div class="at-tree-select__content">
+        <input class="at-input at-input--sm at-tree-select__search" type="search" placeholder="Tìm" aria-label="Tìm Thư mục" autocomplete="off" data-at-js-only hidden>
+        <ul class="at-tree" data-at-tree data-at-tree-check="single" aria-label="Thư mục">
+          <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="radio" name="folder" value="" checked>Mọi thư mục</label></li>
+          <li class="at-tree__item"><input class="at-tree__check" type="radio" name="folder" value="media" aria-label="Media"><details class="at-tree__group"><summary class="at-tree__label">Media</summary>
+            <ul class="at-tree__children">
+              <li class="at-tree__item"><input class="at-tree__check" type="radio" name="folder" value="2026" aria-label="2026"><details class="at-tree__group"><summary class="at-tree__label">2026</summary>
+                <ul class="at-tree__children">
+                  <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="radio" name="folder" value="tet">Tết</label></li>
+                  <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="radio" name="folder" value="he">Hè</label></li>
+                </ul></details></li>
+              <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="radio" name="folder" value="logo">Logo</label></li>
+            </ul></details></li>
+          <li class="at-tree__item"><input class="at-tree__check" type="radio" name="folder" value="bao-cao" aria-label="Báo cáo"><details class="at-tree__group"><summary class="at-tree__label">Báo cáo</summary>
+            <ul class="at-tree__children">
+              <li class="at-tree__item"><label class="at-tree__leaf"><input class="at-tree__check" type="radio" name="folder" value="tuan">Tuần</label></li>
+            </ul></details></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</form>
