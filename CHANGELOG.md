@@ -10,6 +10,19 @@ Mọi gói `@adtrue/*`, file zip dist và gói `@adtrue/ui` chung một số phi
 - **Bỏ hẳn:** chỉ ở bản major (2.0).
 - **Ghi chú phát hành:** bản minor có chỉnh giá trị hiển thị thì có mục "Thay đổi giao diện"; bản major có mục "Breaking".
 
+## 1.19.1 (2026-12-22)
+
+Sửa ba lỗi từ góp ý AdTRUE Cloud (mục 93, 96, 100). Sản phẩm không cần sửa markup.
+
+**Thay đổi giao diện**
+
+- **Preset (`at-preset--tiles`):** ô tối thiểu 120px thay cho 140px, nên trên điện thoại 375px có hai cột thay vì một. Trên màn hình rộng, một hàng có thể chứa nhiều ô hơn.
+- **Bảng (`table.css`):** hai góc dưới bo theo góc bảng, nên nền của dòng cuối (dòng chẵn, đang hover, cột ghim) không còn lòi ra ngoài viền. Góc bo nằm ở dòng hiện cuối cùng, kể cả khi sau nó có dòng ẩn. Dòng này cũng không còn đường kẻ dưới chồng lên viền bảng khi dòng chi tiết cuối đang đóng. Bảng trong `at-card--flush` và bảng xếp thẻ trên điện thoại giữ nguyên.
+
+**JS (`@adtrue/js`)**
+
+- **Inline edit:** trình đọc màn hình nghe "Đã lưu" trên trang tiếng Việt và "Saved" trên trang ngôn ngữ khác, theo `lang` gần nhất; trang không có `lang` vẫn nghe "Đã lưu". Trước đây luôn là "Đã lưu".
+
 ## 1.19.0 (2026-12-21)
 
 Làm giàu design system để các team không còn thiếu component hay thiếu state: bộ state chuẩn và test độ phủ, trả hết nợ state, 17 component và 5 pattern còn thiếu so với Carbon và Ant Design, rà các component tự chế. Không có breaking change: thứ không còn khuyên dùng vẫn chạy tới bản 2.0.
