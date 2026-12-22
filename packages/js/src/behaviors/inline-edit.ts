@@ -88,7 +88,8 @@ export const inlineEdit: Behavior = {
         input.removeAttribute("aria-invalid");
         if (el.getAttribute("data-state") === "editing") {
           close(false);
-          live.textContent = "Đã lưu";
+          const vi = (el.closest("[lang]")?.getAttribute("lang") || "vi").startsWith("vi");
+          live.textContent = vi ? "Đã lưu" : "Saved";
         }
       },
     });
