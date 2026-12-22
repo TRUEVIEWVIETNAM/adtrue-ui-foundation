@@ -57,23 +57,24 @@
 .at-table thead th:last-child {
   border-top-right-radius: var(--at-radius-md);
 }
-.at-table tbody tr:last-child td {
+.at-table tbody tr:last-child td,
+.at-table :where(tbody > tr:not([hidden], :has(~ tr:not([hidden])))) > td {
   border-bottom: 0;
 }
-/* The row shown last (a closed detail row may follow it) rounds the table's bottom corners, so a cell with its own
+/* The row shown last (closed detail rows or filtered rows may follow it) rounds the table's bottom corners, so a cell with its own
    background (even row, sticky column) does not stick out of them. A tfoot rounds its own row. Stacked rows are cards. */
 @media (min-width: 768px) {
-  .at-table :where(tbody:last-child > tr:last-child:not([hidden]), tbody:last-child > tr:has(+ tr[hidden]:last-child)) > :first-child {
+  .at-table :where(tbody:last-child > tr:not([hidden], :has(~ tr:not([hidden])))) > :first-child {
     border-bottom-left-radius: var(--at-radius-md);
   }
-  .at-table :where(tbody:last-child > tr:last-child:not([hidden]), tbody:last-child > tr:has(+ tr[hidden]:last-child)) > :last-child {
+  .at-table :where(tbody:last-child > tr:not([hidden], :has(~ tr:not([hidden])))) > :last-child {
     border-bottom-right-radius: var(--at-radius-md);
   }
 }
-.at-table--no-stack :where(tbody:last-child > tr:last-child:not([hidden]), tbody:last-child > tr:has(+ tr[hidden]:last-child)) > :first-child {
+.at-table--no-stack :where(tbody:last-child > tr:not([hidden], :has(~ tr:not([hidden])))) > :first-child {
   border-bottom-left-radius: var(--at-radius-md);
 }
-.at-table--no-stack :where(tbody:last-child > tr:last-child:not([hidden]), tbody:last-child > tr:has(+ tr[hidden]:last-child)) > :last-child {
+.at-table--no-stack :where(tbody:last-child > tr:not([hidden], :has(~ tr:not([hidden])))) > :last-child {
   border-bottom-right-radius: var(--at-radius-md);
 }
 .at-table tbody tr:hover {

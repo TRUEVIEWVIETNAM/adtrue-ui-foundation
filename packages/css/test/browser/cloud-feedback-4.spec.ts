@@ -79,6 +79,23 @@ test.describe("table bottom corners (100)", () => {
     expect(await corners(page, ".at-table tbody > tr:nth-last-child(2)")).toEqual(["0px", "0px"]);
     expect(await corners(page, LAST)).toEqual(["8px", "8px"]);
   });
+  test("several hidden rows at the end leave the corners to the row shown last", async ({ page }) => {
+    await open(page, "table", "basic.html");
+    await page.locator(".at-table tbody").first().evaluate((b) => [...b.children].slice(-2).forEach((tr) => ((tr as HTMLElement).hidden = true)));
+    const shown = page.locator(".at-table").first().locator("tbody > tr:not([hidden])").last();
+    expect(await shown.evaluate((tr) => [getComputedStyle(tr.firstElementChild!).borderBottomLeftRadius, getComputedStyle(tr.lastElementChild!).borderBottomRightRadius])).toEqual(["8px", "8px"]);
+    expect(await shown.evaluate((tr) => getComputedStyle(tr.lastElementChild!).borderBottomWidth)).toBe("0px");
+  });
+  test("closed detail at the end: the row shown last has no line of its own on the table's border", async ({ page }) => {
+    await open(page, "table", "expandable.html", { js: true });
+    const line = (row: string) => page.locator(`.at-table tbody > ${row}`).evaluate((tr) => getComputedStyle(tr.lastElementChild!).borderBottomWidth);
+    await expect(page.locator("#cp-grab-detail")).toBeHidden();
+    expect(await line("#cp-grab")).toBe("0px");
+    expect(await line("#cp-nb")).toBe("1px");
+    await page.locator("#cp-grab .at-table__expand").click();
+    await expect(page.locator("#cp-grab-detail")).toBeVisible();
+    expect(await line("#cp-grab-detail")).toBe("0px");
+  });
   test("one empty cell across the table rounds both corners", async ({ page }) => {
     await open(page, "table", "basic.html");
     await page.locator(".at-table tbody").first().evaluate((b) => (b.innerHTML = '<tr><td class="at-table__empty" colspan="9">Chưa có dữ liệu</td></tr>'));
@@ -104,6 +121,13 @@ test.describe("table bottom corners (100)", () => {
       expect(await corners(page, `.at-card--flush ${LAST}`)).toEqual(["0px", "0px"]);
     });
   }
+  test("square in the shipped flush card (at-card__body around at-table-wrap)", async ({ page }) => {
+    await open(page, "table", "in-card.html");
+    await expect(page.locator(".at-card--flush > .at-card__body > .at-table-wrap > .at-table")).toHaveCount(1);
+    expect(await corners(page, `.at-card--flush ${LAST}`)).toEqual(["0px", "0px"]);
+    await page.locator(".at-card--flush .at-card__body").evaluate((b) => b.replaceChildren(b.querySelector(".at-table")!));
+    expect(await corners(page, `.at-card--flush > .at-card__body > ${LAST}`)).toEqual(["0px", "0px"]);
+  });
   test("phones: a stacked table's cells stay square, --no-stack is rounded", async ({ page }) => {
     await open(page, "table", "basic.html", { width: 375 });
     expect(await corners(page, LAST)).toEqual(["0px", "0px"]);
